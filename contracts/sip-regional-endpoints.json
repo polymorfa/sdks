@@ -509,6 +509,13 @@
             "description": "Unix timestamp in seconds when the oldest counted request leaves the rolling window, when the per-team request limiter applies. Follow Retry-After on a rejected request.",
             "schema": { "type": "integer", "minimum": 0 }
           }
+        },
+        "securitySchemes": {
+          "ApiKeyAuth": {
+            "type": "http",
+            "scheme": "bearer",
+            "description": "Send your team API key or project token as `Authorization: Bearer <token>`. Treat credentials as opaque strings. Never parse them or assume a fixed length; store at least 512 characters. Permissions and ownership come from the live issuance record. Project tokens can access only their own project."
+          }
         }
       }
     }

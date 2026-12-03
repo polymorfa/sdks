@@ -52,6 +52,13 @@ test("fails when the pin is released or moves to another commit", () => {
   assert.throws(run((json) => (json(pin).published = true)));
   assert.throws(run((json) => (json(pin).commit = "b".repeat(40))));
   assert.throws(run((json) => (json(inventory).baselineUnchanged = false)));
+  assert.throws(
+    run(
+      (json) =>
+        delete json(pin).sources.platform.components.securitySchemes.ApiKeyAuth,
+    ),
+    /lacks security scheme ApiKeyAuth/,
+  );
 });
 
 test("fails when a language loses its attribution or evidence", () => {

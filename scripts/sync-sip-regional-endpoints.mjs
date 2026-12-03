@@ -20,6 +20,48 @@ const provenance = {
   note: "Regional SIP endpoint source candidate. The API pull request is not merged. Package publication, staging acceptance and baseline reconciliation remain separate gates.",
 };
 
+function resolveSchema(document, value) {
+  const seen = new Set();
+  while (typeof value?.$ref === "string") {
+    if (seen.has(value.$ref)) return undefined;
+    seen.add(value.$ref);
+    const match = /^#\/components\/([^/]+)\/([^/]+)$/.exec(value.$ref);
+    value = match && document.components?.[match[1]]?.[match[2]];
+  }
+  return value;
+}
+
+// Refuse a source that predates the regional contract, such as the API
+// baseline, so a wrong --commit cannot overwrite the pin.
+function assertRegionalResponse(document, paths) {
+  const operation = paths["/platform/sip/endpoint"]?.get;
+  const response = resolveSchema(
+    document,
+    operation?.responses?.["200"]?.content?.["application/json"]?.schema,
+  );
+  const data = resolveSchema(document, response?.properties?.data);
+  for (const region of ["eu", "br"])
+    if (!data?.required?.includes(region) || !data.properties?.[region])
+      throw new Error(
+        `GET /platform/sip/endpoint must return a required ${region} endpoint`,
+      );
+}
+
+export function readSipRegionalSource(apiRoot, commit, git = runGit) {
+  if (!/^[a-f0-9]{40}$/.test(commit))
+    throw new Error("An exact API commit is required");
+  if (git(["-C", apiRoot, "cat-file", "-t", commit]).trim() !== "commit")
+    throw new Error("--commit must name a commit object");
+  return git(["-C", apiRoot, "show", `${commit}:${SIP_REGIONAL_SOURCE_PATH}`]);
+}
+
+function runGit(args) {
+  return execFileSync("git", args, {
+    encoding: "utf8",
+    maxBuffer: 32 * 1024 * 1024,
+  });
+}
+
 export function extractSipRegionalContract(raw, commit) {
   if (!/^[a-f0-9]{40}$/.test(commit))
     throw new Error("An exact API commit is required");
@@ -50,6 +92,15 @@ export function extractSipRegionalContract(raw, commit) {
     for (const nested of Object.values(value)) visit(nested);
   }
   visit(paths);
+  for (const methods of Object.values(paths))
+    for (const operation of Object.values(methods))
+      for (const requirement of operation.security ?? document.security ?? [])
+        for (const name of Object.keys(requirement)) {
+          const scheme = document.components?.securitySchemes?.[name];
+          if (!scheme) throw new Error(`Missing security scheme ${name}`);
+          (components.securitySchemes ??= {})[name] = scheme;
+        }
+  assertRegionalResponse(document, paths);
   return {
     repository: "polymorfa/polymorfa",
     commit,
@@ -79,13 +130,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     throw new Error(
       "Use --api-root <own API checkout> --commit <full SHA> [--check]",
     );
-  if (!/^[a-f0-9]{40}$/.test(commit))
-    throw new Error("An exact API commit is required");
-  const raw = execFileSync(
-    "git",
-    ["-C", apiRoot, "show", `${commit}:${SIP_REGIONAL_SOURCE_PATH}`],
-    { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 },
-  );
+  const raw = readSipRegionalSource(apiRoot, commit);
   const bytes = await format(
     JSON.stringify(extractSipRegionalContract(raw, commit)),
     { ...(await resolveConfig(output)), filepath: output },

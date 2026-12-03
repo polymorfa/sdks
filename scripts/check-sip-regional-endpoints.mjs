@@ -73,6 +73,13 @@ export function checkSipRegionalEndpoints({
   assert.deepEqual(operation.regions, regional.required);
   const pinned = platform.paths[operation.path]?.get;
   assert.equal(pinned?.operationId, operation.operationId);
+  assert.ok(pinned.security?.length, "The pinned operation lost its security");
+  for (const requirement of pinned.security)
+    for (const name of Object.keys(requirement))
+      assert.ok(
+        platform.components.securitySchemes?.[name],
+        `The pin lacks security scheme ${name}`,
+      );
   assert.equal(
     pinned.responses["200"].content["application/json"].schema.$ref,
     schemaRef("PlatformAccessGetSipEndpointResponse"),
