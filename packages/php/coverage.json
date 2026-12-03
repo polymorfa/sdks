@@ -5397,6 +5397,12 @@
       "published": false,
       "language": "php"
     },
+    "sipRegionalEndpoints": {
+      "inventory": "contracts/native-sip-regional-endpoints.json",
+      "baselineUnchanged": true,
+      "published": false,
+      "language": "php"
+    },
     "interactiveMessages": {
       "inventory": "contracts/native-interactive-messages.json",
       "language": "php",

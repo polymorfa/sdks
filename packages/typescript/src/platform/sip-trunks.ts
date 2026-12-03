@@ -81,7 +81,7 @@ export interface SipEndpointRtp {
   readonly portMax: number;
 }
 
-/** The environment accepts SIP at `host`. */
+/** The region accepts SIP at `host`. */
 export interface SipEndpointHosted {
   readonly status: "hosted";
   /** Host name your PBX sends SIP to. Allow its addresses for SIP and RTP. */
@@ -91,7 +91,7 @@ export interface SipEndpointHosted {
   readonly rtp: SipEndpointRtp;
 }
 
-/** The environment has no SIP address. */
+/** The region has no SIP address. */
 export interface SipEndpointNotHosted {
   readonly status: "sip_not_hosted";
   readonly host: null;
@@ -100,13 +100,27 @@ export interface SipEndpointNotHosted {
 }
 
 /**
- * The environment's SIP address: where your PBX sends SIP and which addresses
- * and ports to allow in your firewall. It is the same for every project and
- * trunk. Narrow on `status`: `hosted` carries the `host`, `transports` and
- * `rtp` range; `sip_not_hosted` carries a `null` `host` and `rtp` and no
- * transports.
+ * One region's SIP address: where your PBX sends SIP and which addresses and
+ * ports to allow in your firewall. Narrow on `status`: `hosted` carries the
+ * `host`, `transports` and `rtp` range; `sip_not_hosted` carries a `null`
+ * `host` and `rtp` and no transports.
  */
 export type SipEndpoint = SipEndpointHosted | SipEndpointNotHosted;
+
+/** A Connection region that has its own SIP address. */
+export type SipEndpointRegion = "eu" | "br";
+
+/**
+ * The SIP address of each Connection region. Use the entry for the region of
+ * the Connection the trunk calls through: `eu` for the EU region, `br` for the
+ * Brazil region. Both keys are always present, and each reports `hosted` or
+ * `sip_not_hosted` on its own. The addresses are the same for every project
+ * and trunk.
+ */
+export interface SipRegionalEndpoints {
+  readonly eu: SipEndpoint;
+  readonly br: SipEndpoint;
+}
 
 export interface SipTrunkDeleted {
   readonly id: string;
@@ -206,14 +220,17 @@ export class SipTrunksResource<O extends ClientOwner> {
   }
 
   /**
-   * Returns the SIP address your PBX points at. Narrow the result on `status`
-   * to read the host, transports and RTP range; `sip_not_hosted` is data, not
-   * an error, when the environment has no SIP address. Needs `connections:read`;
-   * client tokens are refused.
+   * Returns the SIP address of each Connection region, under `eu` and `br`.
+   * Pick the entry for the region of the Connection the trunk calls through,
+   * then narrow it on `status` to read the host, transports and RTP range.
+   * `sip_not_hosted` is data, not an error, when a region has no SIP address.
+   * Needs `connections:read`; client tokens are refused.
    */
-  endpoint(options: RequestOptions = {}): Promise<ApiResponse<SipEndpoint>> {
+  endpoint(
+    options: RequestOptions = {},
+  ): Promise<ApiResponse<SipRegionalEndpoints>> {
     return this.transport
-      .request<DataEnvelope<SipEndpoint>>({
+      .request<DataEnvelope<SipRegionalEndpoints>>({
         method: "GET",
         path: "/platform/sip/endpoint",
         ...options,

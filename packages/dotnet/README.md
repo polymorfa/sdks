@@ -1259,3 +1259,25 @@ Source-only usage fragment with an already constructed team client:
 ```csharp
 var page = await client.AudienceProfiles.ListAsync(new() { Tag = "vip", PhonePrefix = "+44" });
 ```
+
+## Regional SIP endpoints (unreleased source)
+
+`SipTrunks.EndpointAsync()` returns `SipRegionalEndpoints`. `Eu` is the SIP
+address for Connections in the EU region and `Br` for Connections in the Brazil
+region. Each is a `SipEndpoint` with `Status` `hosted` or `sip_not_hosted`. A
+region without a SIP address has a null `Host` and `Rtp` and no transports. A
+response without both regions throws `PolymorfaServerException` with code
+`invalid_response`. This is a breaking change: `EndpointAsync` previously
+returned one `SipEndpoint`.
+
+```csharp
+var regions = (await platform.SipTrunks.EndpointAsync()).Data;
+if (regions.Eu.Status == "hosted")
+    Console.WriteLine($"{regions.Eu.Host} {regions.Eu.Rtp!.PortMin}-{regions.Eu.Rtp.PortMax}");
+```
+
+The regional SIP supplement is pinned separately to API source
+`14425b5e17027ded6ab17fb49d65ffb6c6477cea` (polymorfa/polymorfa#1226) in
+`contracts/sip-regional-endpoints.json`. The existing API baseline remains
+unchanged. This source does not establish hosted availability or package
+publication.

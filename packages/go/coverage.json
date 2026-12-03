@@ -5260,6 +5260,12 @@
       "published": false,
       "language": "go"
     },
+    "sipRegionalEndpoints": {
+      "inventory": "contracts/native-sip-regional-endpoints.json",
+      "baselineUnchanged": true,
+      "published": false,
+      "language": "go"
+    },
     "interactiveMessages": {
       "inventory": "contracts/native-interactive-messages.json",
       "language": "go",

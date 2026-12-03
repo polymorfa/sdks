@@ -145,6 +145,12 @@ export function expectedContract(channel = "stable") {
           readFileSync(join(root, "contracts/calls-simultaneous-calls.json")),
         ),
       ),
+      // Breaking regional SIP response: held until the baseline is reconciled.
+      ...multiSourcePins(
+        JSON.parse(
+          readFileSync(join(root, "contracts/sip-regional-endpoints.json")),
+        ),
+      ),
       JSON.parse(
         readFileSync(join(root, "contracts/analytics-device-signals.json")),
       ),

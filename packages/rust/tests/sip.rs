@@ -115,7 +115,7 @@ async fn team_sip_trunk_configuration_credentials_and_endpoint_native_wire() {
         "GET",
         "/platform/sip/endpoint",
         None,
-        json!({"data":{"status":"hosted","host":"sip.example.com","transports":[{"transport":"tls","port":5061,"srtp":"required"}],"rtp":{"protocol":"udp","portMin":10000,"portMax":20000}}}),
+        json!({"data":{"eu":hosted_endpoint(),"br":not_hosted_endpoint()}}),
         client.sip_trunks().endpoint(RequestOptions::default())
     );
     wire_unwrapped_team!(
@@ -123,9 +123,72 @@ async fn team_sip_trunk_configuration_credentials_and_endpoint_native_wire() {
         "GET",
         "/platform/sip/endpoint",
         None,
-        json!({"data":{"status":"sip_not_hosted","host":null,"transports":[],"rtp":null}}),
+        json!({"data":{"eu":hosted_endpoint(),"br":brazil_endpoint()}}),
         client.sip_trunks().endpoint(RequestOptions::default())
     );
+}
+fn hosted_endpoint() -> serde_json::Value {
+    json!({"status":"hosted","host":"sip.example.com","transports":[{"transport":"tls","port":5061,"srtp":"required"}],"rtp":{"protocol":"udp","portMin":10000,"portMax":20000}})
+}
+fn brazil_endpoint() -> serde_json::Value {
+    json!({"status":"hosted","host":"sip-br.example.com","transports":[{"transport":"udp","port":5060,"srtp":"not_supported"}],"rtp":{"protocol":"udp","portMin":30000,"portMax":30999}})
+}
+fn not_hosted_endpoint() -> serde_json::Value {
+    json!({"status":"sip_not_hosted","host":null,"transports":[],"rtp":null})
+}
+#[tokio::test]
+async fn regional_sip_endpoints_decode_each_region_native_wire() {
+    let (base, server) = support::wire(
+        "GET",
+        "/platform/sip/endpoint",
+        None,
+        json!({"data":{"eu":hosted_endpoint(),"br":not_hosted_endpoint()}}),
+    )
+    .await;
+    let regions = support::team(base)
+        .sip_trunks()
+        .endpoint(RequestOptions::default())
+        .await
+        .unwrap()
+        .data;
+    server.await.unwrap();
+    match regions.eu {
+        SipEndpoint::Hosted {
+            host,
+            transports,
+            rtp,
+        } => {
+            assert_eq!(host, "sip.example.com");
+            assert_eq!(transports.len(), 1);
+            assert_eq!((rtp.port_min, rtp.port_max), (10000, 20000));
+        }
+        other => panic!("expected an EU address, got {other:?}"),
+    }
+    assert!(matches!(regions.br, SipEndpoint::NotHosted { .. }));
+}
+#[tokio::test]
+async fn regional_sip_endpoints_refuse_a_missing_region_native_wire() {
+    for data in [
+        json!({"eu":hosted_endpoint()}),
+        json!({"eu":null,"br":not_hosted_endpoint()}),
+        hosted_endpoint(),
+    ] {
+        let (base, server) = support::wire(
+            "GET",
+            "/platform/sip/endpoint",
+            None,
+            json!({ "data": data }),
+        )
+        .await;
+        let error = support::team(base)
+            .sip_trunks()
+            .endpoint(RequestOptions::default())
+            .await
+            .unwrap_err();
+        server.await.unwrap();
+        assert_eq!(error.kind, ErrorKind::Server);
+        assert_eq!(error.code.as_deref(), Some("invalid_response"));
+    }
 }
 #[tokio::test]
 async fn immutable_project_sip_methods_and_foreign_project_refusal_native_wire() {

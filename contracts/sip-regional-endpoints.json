@@ -1,0 +1,516 @@
+{
+  "repository": "polymorfa/polymorfa",
+  "commit": "14425b5e17027ded6ab17fb49d65ffb6c6477cea",
+  "branch": "rajeh/regional-sip-backend",
+  "pullRequest": "polymorfa/polymorfa#1226",
+  "published": false,
+  "releaseStatus": "source-only",
+  "note": "Regional SIP endpoint source candidate. The API pull request is not merged. Package publication, staging acceptance and baseline reconciliation remain separate gates.",
+  "sources": {
+    "platform": {
+      "sourcePath": "apps/api/docs/openapi.management.json",
+      "sourceSha256": "5c62bdf9c4e72b0ff287a04632b6f2d055d6465ceea8017c353820321c6064b2",
+      "paths": {
+        "/platform/sip/endpoint": {
+          "get": {
+            "operationId": "getSipEndpoint",
+            "tags": ["SIP Trunks"],
+            "summary": "Get regional SIP addresses",
+            "description": "**Required scope:** `connections:read`\n\nReturns the host, SIP ports and RTP range your PBX uses, for each Connection region. Use the `eu` or `br` entry that matches the region of the Connection the trunk calls through. A region without a SIP address reports `sip_not_hosted`. The addresses are the same for every trunk of every project.",
+            "security": [{ "ApiKeyAuth": [] }],
+            "x-required-scope": "connections:read",
+            "responses": {
+              "200": {
+                "description": "The SIP addresses for the EU and Brazil regions.",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PlatformAccessGetSipEndpointResponse"
+                    }
+                  }
+                },
+                "headers": {
+                  "X-RateLimit-Limit": {
+                    "$ref": "#/components/headers/X-RateLimit-Limit"
+                  },
+                  "X-RateLimit-Remaining": {
+                    "$ref": "#/components/headers/X-RateLimit-Remaining"
+                  },
+                  "X-RateLimit-Reset": {
+                    "$ref": "#/components/headers/X-RateLimit-Reset"
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad request — request body or params failed validation",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PlatformAccessPublicError"
+                    },
+                    "example": {
+                      "error": {
+                        "type": "invalid_request_error",
+                        "code": "invalid_parameter",
+                        "message": "Correct the invalid request field.",
+                        "param": null,
+                        "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
+                      },
+                      "data": null,
+                      "docs": "https://docs.polymorfa.com/api/errors#invalid-parameter"
+                    }
+                  }
+                },
+                "headers": {
+                  "X-RateLimit-Limit": {
+                    "$ref": "#/components/headers/X-RateLimit-Limit"
+                  },
+                  "X-RateLimit-Remaining": {
+                    "$ref": "#/components/headers/X-RateLimit-Remaining"
+                  },
+                  "X-RateLimit-Reset": {
+                    "$ref": "#/components/headers/X-RateLimit-Reset"
+                  }
+                }
+              },
+              "401": {
+                "description": "Missing or invalid authentication token",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PlatformAccessPublicError"
+                    },
+                    "example": {
+                      "error": {
+                        "type": "authentication_error",
+                        "code": "invalid_credential",
+                        "message": "Supply a valid credential.",
+                        "param": null,
+                        "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
+                      },
+                      "data": null,
+                      "docs": "https://docs.polymorfa.com/api/errors#invalid-credential"
+                    }
+                  }
+                },
+                "headers": {
+                  "X-RateLimit-Limit": {
+                    "$ref": "#/components/headers/X-RateLimit-Limit"
+                  },
+                  "X-RateLimit-Remaining": {
+                    "$ref": "#/components/headers/X-RateLimit-Remaining"
+                  },
+                  "X-RateLimit-Reset": {
+                    "$ref": "#/components/headers/X-RateLimit-Reset"
+                  }
+                }
+              },
+              "403": {
+                "description": "Authenticated but not permitted (missing scope or rule violation)",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PlatformAccessPublicError"
+                    },
+                    "example": {
+                      "error": {
+                        "type": "permission_error",
+                        "code": "permission_denied",
+                        "message": "The credential does not have access to this resource.",
+                        "param": null,
+                        "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
+                      },
+                      "data": null,
+                      "docs": "https://docs.polymorfa.com/api/errors#permission-denied"
+                    }
+                  }
+                },
+                "headers": {
+                  "X-RateLimit-Limit": {
+                    "$ref": "#/components/headers/X-RateLimit-Limit"
+                  },
+                  "X-RateLimit-Remaining": {
+                    "$ref": "#/components/headers/X-RateLimit-Remaining"
+                  },
+                  "X-RateLimit-Reset": {
+                    "$ref": "#/components/headers/X-RateLimit-Reset"
+                  }
+                }
+              },
+              "404": {
+                "description": "Resource not found",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PlatformAccessPublicError"
+                    },
+                    "example": {
+                      "error": {
+                        "type": "invalid_request_error",
+                        "code": "resource_not_found",
+                        "message": "The resource is unavailable to this caller.",
+                        "param": null,
+                        "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
+                      },
+                      "data": null,
+                      "docs": "https://docs.polymorfa.com/api/errors#resource-not-found"
+                    }
+                  }
+                },
+                "headers": {
+                  "X-RateLimit-Limit": {
+                    "$ref": "#/components/headers/X-RateLimit-Limit"
+                  },
+                  "X-RateLimit-Remaining": {
+                    "$ref": "#/components/headers/X-RateLimit-Remaining"
+                  },
+                  "X-RateLimit-Reset": {
+                    "$ref": "#/components/headers/X-RateLimit-Reset"
+                  }
+                }
+              },
+              "500": {
+                "description": "Internal server error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PlatformAccessPublicError"
+                    },
+                    "example": {
+                      "error": {
+                        "type": "api_error",
+                        "code": "internal_error",
+                        "message": "An unexpected service failure occurred. Keep the request ID for support.",
+                        "param": null,
+                        "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
+                      },
+                      "data": null,
+                      "docs": "https://docs.polymorfa.com/api/errors#internal-error"
+                    }
+                  }
+                },
+                "headers": {
+                  "X-RateLimit-Limit": {
+                    "$ref": "#/components/headers/X-RateLimit-Limit"
+                  },
+                  "X-RateLimit-Remaining": {
+                    "$ref": "#/components/headers/X-RateLimit-Remaining"
+                  },
+                  "X-RateLimit-Reset": {
+                    "$ref": "#/components/headers/X-RateLimit-Reset"
+                  }
+                }
+              }
+            },
+            "x-audience": "public"
+          }
+        }
+      },
+      "components": {
+        "schemas": {
+          "PlatformAccessGetSipEndpointResponse": {
+            "type": "object",
+            "properties": {
+              "success": { "type": "boolean", "enum": [true] },
+              "data": {
+                "$ref": "#/components/schemas/PlatformAccessSipRegionalEndpoints"
+              }
+            },
+            "required": ["success", "data"]
+          },
+          "PlatformAccessSipRegionalEndpoints": {
+            "type": "object",
+            "properties": {
+              "eu": {
+                "$ref": "#/components/schemas/PlatformAccessSipEndpoint"
+              },
+              "br": { "$ref": "#/components/schemas/PlatformAccessSipEndpoint" }
+            },
+            "required": ["eu", "br"],
+            "description": "SIP endpoints by Connection region. `eu` serves Connections assigned to the EU region and `br` serves Connections assigned to the Brazil region. Each region reports `hosted` or `sip_not_hosted` independently."
+          },
+          "PlatformAccessSipEndpoint": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PlatformAccessSipEndpointHosted"
+              },
+              {
+                "$ref": "#/components/schemas/PlatformAccessSipEndpointNotHosted"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "status",
+              "mapping": {
+                "hosted": "#/components/schemas/PlatformAccessSipEndpointHosted",
+                "sip_not_hosted": "#/components/schemas/PlatformAccessSipEndpointNotHosted"
+              }
+            },
+            "description": "`hosted`: the host, SIP transports and RTP range PBXs use. `sip_not_hosted`: the region has no SIP address; `host` and `rtp` are null and `transports` is empty."
+          },
+          "PlatformAccessSipEndpointHosted": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": ["hosted"],
+                "description": "This region accepts SIP at `host`."
+              },
+              "host": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Host name your PBX sends SIP to. Allow the addresses it resolves to for both SIP and RTP."
+              },
+              "transports": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PlatformAccessSipEndpointTransport"
+                },
+                "minItems": 1,
+                "description": "SIP transports and their ports on `host`."
+              },
+              "rtp": {
+                "$ref": "#/components/schemas/PlatformAccessSipEndpointRtp"
+              }
+            },
+            "required": ["status", "host", "transports", "rtp"]
+          },
+          "PlatformAccessSipEndpointTransport": {
+            "type": "object",
+            "properties": {
+              "transport": {
+                "$ref": "#/components/schemas/PlatformAccessSipTransport"
+              },
+              "port": {
+                "type": "integer",
+                "description": "Port on `host` for this transport."
+              },
+              "srtp": {
+                "type": "string",
+                "enum": ["required", "not_supported"],
+                "description": "`required`: calls on this transport must use SRTP (SDES) media. `not_supported`: calls use plain RTP; offers with SRTP are refused."
+              }
+            },
+            "required": ["transport", "port", "srtp"]
+          },
+          "PlatformAccessSipTransport": {
+            "type": "string",
+            "enum": ["udp", "tcp", "tls"],
+            "description": "Transport your PBX uses for SIP signaling."
+          },
+          "PlatformAccessSipEndpointRtp": {
+            "type": "object",
+            "properties": {
+              "protocol": { "type": "string", "enum": ["udp"] },
+              "portMin": {
+                "type": "integer",
+                "description": "First port of the range."
+              },
+              "portMax": {
+                "type": "integer",
+                "description": "Last port of the range, inclusive."
+              }
+            },
+            "required": ["protocol", "portMin", "portMax"],
+            "description": "UDP port range that call audio (RTP or SRTP) uses on Polymorfa's side. Allow it in both directions."
+          },
+          "PlatformAccessSipEndpointNotHosted": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": ["sip_not_hosted"],
+                "description": "This region has no SIP address."
+              },
+              "host": {
+                "type": "string",
+                "description": "Always null: there is no address.",
+                "enum": [null],
+                "nullable": true
+              },
+              "transports": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PlatformAccessSipEndpointTransport"
+                },
+                "maxItems": 0,
+                "description": "Always empty."
+              },
+              "rtp": {
+                "type": "object",
+                "description": "Always null.",
+                "enum": [null],
+                "nullable": true
+              }
+            },
+            "required": ["status", "host", "transports", "rtp"]
+          },
+          "PlatformAccessPublicError": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "invalid_request_error",
+                      "authentication_error",
+                      "permission_error",
+                      "billing_error",
+                      "conflict_error",
+                      "rate_limit_error",
+                      "api_error",
+                      "upstream_error"
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "enum": [
+                      "zero_knowledge_connection",
+                      "invalid_parameter",
+                      "invalid_credential",
+                      "entitlement_required",
+                      "cloud_template_authority_restricted",
+                      "gate_limit_reached",
+                      "billing_credit_required",
+                      "addon_required",
+                      "safe_mode_not_entitled",
+                      "warmup_plan_not_entitled",
+                      "method_not_allowed",
+                      "permission_denied",
+                      "missing_scope",
+                      "resource_not_found",
+                      "hms_not_enabled",
+                      "media_fetch_failed",
+                      "resource_gone",
+                      "feature_unavailable",
+                      "stream_cursor_invalid",
+                      "stream_cursor_expired",
+                      "stream_connection_limit_reached",
+                      "state_conflict",
+                      "team_deletion_scheduled",
+                      "hybrid_routing_paused",
+                      "hybrid_choice_required",
+                      "hybrid_transition_ineligible",
+                      "hybrid_automation_unavailable",
+                      "hybrid_group_linked_devices_unavailable",
+                      "hybrid_transport_unavailable",
+                      "hybrid_target_reference_unavailable",
+                      "send_outcome_unknown",
+                      "terms_acceptance_required",
+                      "terms_activation_blocked",
+                      "idempotency_conflict",
+                      "idempotency_in_progress",
+                      "idempotency_outcome_unknown",
+                      "idempotency_replay_unavailable",
+                      "call_claimed",
+                      "call_not_ringing",
+                      "connection_limit",
+                      "unsupported_for_connection",
+                      "call_permission_required",
+                      "invalid_sip_trunk",
+                      "calls_disabled",
+                      "call_recipient_opted_out",
+                      "call_destination_blocked",
+                      "call_permission_request_limited",
+                      "call_permission_granted",
+                      "order_status_transition_invalid",
+                      "order_cancellation_failed",
+                      "call_opt_out_limit",
+                      "connection_restricted",
+                      "sip_trunk_in_use",
+                      "sip_trunk_revision_conflict",
+                      "sip_trunk_limit",
+                      "sip_unavailable",
+                      "voice_not_enabled",
+                      "provider_credential_invalid",
+                      "provider_unavailable",
+                      "asset_not_ready",
+                      "voice_asset_in_use",
+                      "voice_asset_revision_conflict",
+                      "voice_unavailable",
+                      "rate_limit_exceeded",
+                      "internal_error",
+                      "operation_not_supported",
+                      "upstream_failure",
+                      "service_unavailable",
+                      "credential_verification_unavailable",
+                      "connection_not_ready",
+                      "command_dispatch_failed",
+                      "result_unknown",
+                      "parent_bsuid_not_supported",
+                      "recipient_not_on_whatsapp",
+                      "conversation_window_closed",
+                      "template_not_approved",
+                      "media_too_large",
+                      "whatsapp_rate_limited",
+                      "new_chat_limit_reached",
+                      "marketing_disabled_on_cloud_api",
+                      "whatsapp_account_restricted",
+                      "whatsapp_authorization_required",
+                      "whatsapp_payment_method_required",
+                      "whatsapp_number_not_registered",
+                      "whatsapp_groups_ineligible",
+                      "whatsapp_group_creation_paused",
+                      "whatsapp_group_limit_reached",
+                      "whatsapp_group_full",
+                      "whatsapp_group_suspended",
+                      "whatsapp_group_has_no_participants",
+                      "bansafe_suspended",
+                      "bansafe_team_suspended",
+                      "bansafe_cold_blocked",
+                      "bansafe_cold_held",
+                      "bansafe_throttled",
+                      "bansafe_daily_allowance_reached",
+                      "bansafe_accounting_unavailable",
+                      "bansafe_send_outcome_unknown",
+                      "campaigns_not_entitled",
+                      "campaign_throughput_capped",
+                      "campaign_approval_required",
+                      "campaign_approval_stale",
+                      "campaign_variables_missing"
+                    ]
+                  },
+                  "message": { "type": "string" },
+                  "param": { "type": "string", "nullable": true },
+                  "request_id": {
+                    "type": "string",
+                    "description": "Matches the X-Request-Id response header. Include it when you contact support."
+                  },
+                  "request_log_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Console page that shows this request. Returned only to team and project credentials whose request was logged."
+                  }
+                },
+                "required": ["type", "code", "message", "param", "request_id"]
+              },
+              "data": {
+                "type": "string",
+                "nullable": true,
+                "enum": [null],
+                "description": "Always null for a failed request."
+              },
+              "docs": { "type": "string", "format": "uri" }
+            },
+            "required": ["error", "data", "docs"]
+          }
+        },
+        "headers": {
+          "X-RateLimit-Limit": {
+            "description": "Team request quota per rolling minute, when the per-team request limiter applies.",
+            "schema": { "type": "integer", "minimum": 1 }
+          },
+          "X-RateLimit-Remaining": {
+            "description": "Requests left in the per-team quota; zero when this limiter rejects the request.",
+            "schema": { "type": "integer", "minimum": 0 }
+          },
+          "X-RateLimit-Reset": {
+            "description": "Unix timestamp in seconds when the oldest counted request leaves the rolling window, when the per-team request limiter applies. Follow Retry-After on a rejected request.",
+            "schema": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

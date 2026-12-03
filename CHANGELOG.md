@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Breaking: the SIP endpoint method returns one SIP address per Connection
+  region. `data` is now `{ eu, br }`: `eu` for Connections in the EU region and
+  `br` for Connections in the Brazil region. Each entry keeps the `hosted` or
+  `sip_not_hosted` shape and reports its status independently. New types:
+  `SipRegionalEndpoints` (TypeScript, Rust, .NET), `SIPRegionalEndpoints` (Go)
+  and `RegionalEndpoints` (Python `polymorfa.sip`, PHP `SipModels`). Go, Rust
+  and .NET reject a response without both regions as `invalid_response`.
+  Requires the matching API change.
 - Client tokens cover a messaging frontend. All six SDKs, the drop-in handler
   and the UI Kit accept the new Connection actions `conversations_read`,
   `conversations_manage`, `labels_read`, `labels_manage`, `contacts_manage`,

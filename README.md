@@ -308,8 +308,8 @@ The team view also exposes these management resources:
 - `securityIncidents`: list and acknowledge leaked-credential incidents
 - `projectTokens`: list token metadata for an explicit project
 - `sipTrunks`: list, create, retrieve, update, delete, and rotate the
-  credentials of a project's SIP trunks, and read the SIP address your PBX
-  points at with `endpoint()` (also on project clients)
+  credentials of a project's SIP trunks, and read the SIP address of each
+  Connection region (`eu`, `br`) with `endpoint()` (also on project clients)
 - `calls`: call statistics, paginated call detail records, and CSV or NDJSON
   export of call records for the team or one project (also on project clients)
 - `voice`: Voice Automation beta audio uploads, synthesis, previews, retention,
@@ -1113,3 +1113,18 @@ The existing documentation snippet catalog must be rebound to the actual combine
 SDK source after these public changes. It retains its baseline recipes. The new
 account-mode operation has no catalog recipe until the consuming API reference
 can bind this separate supplement; it keeps the documented cURL fallback.
+
+## Regional SIP endpoint supplement
+
+All six SDKs return one SIP address per Connection region from the SIP endpoint
+method: `eu` for Connections in the EU region and `br` for Connections in the
+Brazil region. Each entry keeps the existing hosted or `sip_not_hosted` shape.
+This replaces the single endpoint result and has no compatibility alias. See the
+package READMEs for the native calls. `contracts/sip-regional-endpoints.json`
+binds API source `14425b5e17027ded6ab17fb49d65ffb6c6477cea`
+(polymorfa/polymorfa#1226); it does not replace the API baseline or other
+supplements. `contracts/native-sip-regional-endpoints.json` attributes the
+native fixtures. The release gate holds nightly and stable publication until
+the baseline is reconciled with an accepted API source. This source is not a
+package release or proof that the API is deployed. The operation has no
+documentation snippet recipe and keeps the cURL fallback.
