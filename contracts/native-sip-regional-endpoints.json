@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "14425b5e17027ded6ab17fb49d65ffb6c6477cea",
+  "pin": "contracts/sip-regional-endpoints.json",
+  "baselineUnchanged": true,
+  "published": false,
+  "claim": "Source and native fixture attribution for the regional SIP endpoint response. Go, Rust and .NET refuse a response without both regions; TypeScript, Python and PHP type the shape without runtime validation. Executed checks, package qualification, API merge and staging acceptance are separate evidence.",
+  "operations": [
+    {
+      "operationId": "getSipEndpoint",
+      "method": "GET",
+      "path": "/platform/sip/endpoint",
+      "responseSchema": "PlatformAccessSipRegionalEndpoints",
+      "regions": ["eu", "br"],
+      "languages": {
+        "typescript": {
+          "method": "Client.sipTrunks.endpoint",
+          "type": "SipRegionalEndpoints",
+          "source": "src/platform/sip-trunks.ts",
+          "test": "test/sip-trunks.test.ts",
+          "refusesMissingRegion": false
+        },
+        "go": {
+          "method": "TeamClient.SIPTrunks.Endpoint",
+          "type": "SIPRegionalEndpoints",
+          "source": "sip_trunks.go",
+          "test": "sip_trunks_test.go",
+          "refusesMissingRegion": true
+        },
+        "python": {
+          "method": "AsyncClient.sip_trunks.endpoint",
+          "type": "RegionalEndpoints",
+          "source": "src/polymorfa/sip.py",
+          "test": "tests/test_sip.py",
+          "refusesMissingRegion": false
+        },
+        "php": {
+          "method": "Client::sipTrunks.endpoint",
+          "type": "RegionalEndpoints",
+          "source": "src/SipModels.php",
+          "test": "tests/sip.php",
+          "refusesMissingRegion": false
+        },
+        "rust": {
+          "method": "TeamClient.sip_trunks.endpoint",
+          "type": "SipRegionalEndpoints",
+          "source": "src/sip.rs",
+          "test": "tests/sip.rs",
+          "refusesMissingRegion": true
+        },
+        "dotnet": {
+          "method": "TeamClient.SipTrunks.EndpointAsync",
+          "type": "SipRegionalEndpoints",
+          "source": "src/Polymorfa.Sdk/SipTrunks.cs",
+          "test": "tests/Polymorfa.Sdk.Tests/SipTests.cs",
+          "refusesMissingRegion": true
+        }
+      }
+    }
+  ]
+}

@@ -371,6 +371,7 @@ test("preview records held source while nightly and stable feature gates remain 
     );
   for (const name of [
     "calls-simultaneous-calls.json",
+    "sip-regional-endpoints.json",
     "analytics-device-signals.json",
     "abprops-capabilities.json",
     "request-logs.json",

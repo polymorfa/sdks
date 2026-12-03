@@ -52,6 +52,13 @@ ENDPOINT = {
     ],
     "rtp": {"protocol": "udp", "portMin": 10000, "portMax": 20000},
 }
+NOT_HOSTED = {"status": "sip_not_hosted", "host": None, "transports": [], "rtp": None}
+BR_ENDPOINT = {
+    "status": "hosted",
+    "host": "sip-br.example.com",
+    "transports": [{"transport": "tls", "port": 5061, "srtp": "required"}],
+    "rtp": {"protocol": "udp", "portMin": 30000, "portMax": 30999},
+}
 INPUT = {
     "name": "PBX",
     "direction": "both",
@@ -79,13 +86,20 @@ CASES = [
         [TRUNK],
         lambda r: r.list(project_id="project_1"),
     ),
-    ("GET", "/platform/sip/endpoint", None, {}, ENDPOINT, lambda r: r.endpoint()),
     (
         "GET",
         "/platform/sip/endpoint",
         None,
         {},
-        {"status": "sip_not_hosted", "host": None, "transports": [], "rtp": None},
+        {"eu": ENDPOINT, "br": NOT_HOSTED},
+        lambda r: r.endpoint(),
+    ),
+    (
+        "GET",
+        "/platform/sip/endpoint",
+        None,
+        {},
+        {"eu": ENDPOINT, "br": BR_ENDPOINT},
         lambda r: r.endpoint(),
     ),
     (
@@ -155,6 +169,28 @@ async def test_typed_sip_methods(method, path, body, query, data, invoke):
         result = await invoke(client.sip_trunks)
         assert result.data == data and result.metadata.request_id == "req_sip"
         assert result.metadata.status == 200
+
+
+async def test_regional_endpoints_narrow_per_region():
+    def handler(request):
+        assert request.method == "GET" and request.url.path == "/platform/sip/endpoint"
+        return httpx.Response(200, json={"data": {"eu": ENDPOINT, "br": NOT_HOSTED}})
+
+    async with AsyncClient(
+        Credential(
+            "team_api_key",
+            "pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k",
+        ),
+        http_transport=httpx.MockTransport(handler),
+    ) as client:
+        regions = (await client.project("project_1").sip_trunks.endpoint()).data
+    eu = regions["eu"]
+    assert eu["status"] == "hosted"
+    assert eu["host"] == "sip.example.com" and eu["rtp"]["portMax"] == 20000
+    assert [t["port"] for t in eu["transports"]] == [5061, 5060]
+    br = regions["br"]
+    assert br["status"] == "sip_not_hosted"
+    assert br["host"] is None and br["rtp"] is None and br["transports"] == []
 
 
 @pytest.mark.parametrize("action", ["retrieve", "update", "delete", "rotate"])

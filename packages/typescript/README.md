@@ -896,22 +896,32 @@ await project.sipTrunks.update(data.trunk.id, {
 });
 ```
 
-`endpoint()` returns the SIP address to configure in your PBX and allow in
-your firewall. `SipEndpoint` is a union on `status`. `SipEndpointHosted`
-carries the `host`, the `transports` with their ports and SRTP policy, and the
-UDP `rtp` port range for call audio; narrowing on `status === "hosted"` gives
-them without a cast. `SipEndpointNotHosted` carries `status`
-`sip_not_hosted`, a `null` `host` and `rtp`, and no transports, which is a
-successful response, not an error. The address is the same for every project
-and trunk, team and project clients call it without a project, and it needs
-`connections:read`.
+`endpoint()` returns `SipRegionalEndpoints`: the SIP address to configure in
+your PBX and allow in your firewall, for each Connection region. `eu` serves
+Connections in the EU region and `br` Connections in the Brazil region; use the
+entry for the region of the Connection the trunk calls through. Both keys are
+always present. Each is a `SipEndpoint`, a union on `status`.
+`SipEndpointHosted` carries the `host`, the `transports` with their ports and
+SRTP policy, and the UDP `rtp` port range for call audio; narrowing on
+`status === "hosted"` gives them without a cast. `SipEndpointNotHosted` carries
+`status` `sip_not_hosted`, a `null` `host` and `rtp`, and no transports, which
+is a successful response, not an error. Each region reports its status on its
+own. The addresses are the same for every project and trunk, team and project
+clients call it without a project, and it needs `connections:read`.
 
 ```ts
-const { data: address } = await platform.sipTrunks.endpoint();
+const { data: regions } = await platform.sipTrunks.endpoint();
+const address = regions.eu;
 if (address.status === "hosted") {
   console.log(address.host, address.transports, address.rtp);
 }
 ```
+
+This is a breaking change: `endpoint()` previously returned one `SipEndpoint`.
+The regional contract is pinned separately to API source
+`14425b5e17027ded6ab17fb49d65ffb6c6477cea` in
+`contracts/sip-regional-endpoints.json`; the API baseline is unchanged. This
+source does not establish hosted availability or package publication.
 
 `retrieve`, `update`, `delete`, and `rotateCredentials` take a trunk ID. A
 project client built from a team key reads the trunk first and refuses a trunk

@@ -1,4 +1,5 @@
 import { checkBusinessAccountModes } from "./check-business-account-modes.mjs";
+import { checkSipRegionalEndpoints } from "./check-sip-regional-endpoints.mjs";
 import "./check-calls-simultaneous-calls.mjs";
 import { checkOfficialRound2 } from "./check-official-round2.mjs";
 import assert from "node:assert/strict";
@@ -105,6 +106,7 @@ if (!requested) {
   );
 }
 if (!requested) checkBusinessAccountModes();
+if (!requested) checkSipRegionalEndpoints();
 const interactive = checkInteractiveSupplement(root);
 console.log(
   `Interactive supplement: ${interactive.fields} pinned field groups and ${interactive.wireGroups} wire groups attributed in ${interactive.languages} languages; execution and publication remain separate.`,

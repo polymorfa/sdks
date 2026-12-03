@@ -869,3 +869,30 @@ acceptance. PHP and Rust qualification remains pending.
 ## Audience profile list filters
 
 Run node scripts/extract-audience-profiles-contract.mjs --api-repo <API checkout> to bind only the eight public profile operations and their complete component closure from merged API #567. Add --check for drift validation. Global and other supplement pins remain separate. See [source, compatibility and release gates](releases/2026-10-28-audience-profile-filters.md).
+
+## Regional SIP endpoint supplement
+
+`sip-regional-endpoints.json` pins `GET /platform/sip/endpoint`
+(`getSipEndpoint`) and its component closure to API source
+`14425b5e17027ded6ab17fb49d65ffb6c6477cea` on `rajeh/regional-sip-backend`
+(polymorfa/polymorfa#1226, not merged), with the full hash of
+`apps/api/docs/openapi.management.json`. Its `data` is now
+`PlatformAccessSipRegionalEndpoints`: required `eu` and `br` keys, each a
+`PlatformAccessSipEndpoint` that is `hosted` or `sip_not_hosted` on its own.
+The earlier single-endpoint result has no alias.
+
+Regenerate or check the pin with
+`node scripts/sync-sip-regional-endpoints.mjs --api-root <API checkout> --commit <SHA> [--check]`.
+`native-sip-regional-endpoints.json` attributes the method, regional type,
+source and wire test in all six languages, and
+`scripts/check-sip-regional-endpoints.mjs` checks them. Go, Rust and .NET refuse
+a response without both regions with `invalid_response`; TypeScript, Python and
+PHP type the shape without runtime validation.
+
+The global baseline stays at `15db8b1c9d`. Its `getSipEndpoint` row keeps the
+single-endpoint fingerprint and the same covered methods, which now follow this
+supplement. The checker fails once the baseline carries the regional schema, so
+the next baseline repin reconciles both. The release gate holds nightly and
+stable publication until then (`published: false`). This pin does not prove API
+merge, staging acceptance or package publication. No documentation snippet
+recipe covers the operation, so docs keep the cURL fallback.

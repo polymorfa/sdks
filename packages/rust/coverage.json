@@ -5397,6 +5397,12 @@
       "published": false,
       "language": "rust"
     },
+    "sipRegionalEndpoints": {
+      "inventory": "contracts/native-sip-regional-endpoints.json",
+      "baselineUnchanged": true,
+      "published": false,
+      "language": "rust"
+    },
     "interactiveMessages": {
       "inventory": "contracts/native-interactive-messages.json",
       "language": "rust",
