@@ -7,6 +7,8 @@
     <MauiVersion>10.0.20</MauiVersion><CodesignKey>-</CodesignKey><CodesignEntitlements>Platforms/MacCatalyst/Entitlements.plist</CodesignEntitlements>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Override the vulnerable transitive dependency from the MAUI web view. -->
+    <PackageReference Include="Microsoft.Extensions.Validation" Version="10.0.16" />
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="$(MauiVersion)" />
     <ProjectReference Include="../bridge/Polymorfa.Example.Maui.Bridge.csproj" />
