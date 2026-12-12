@@ -1293,9 +1293,7 @@ const MessageItem = memo(function MessageItem({
 
       {custom ??
         (message.contentState && message.contentState !== "available" ? (
-          <span
-            {...slots("contentUnavailable", "pmfa-content-unavailable")}
-          >
+          <span {...slots("contentUnavailable", "pmfa-content-unavailable")}>
             {snippet(configuration, message)}
           </span>
         ) : message.order ? (
@@ -1336,8 +1334,7 @@ const MessageItem = memo(function MessageItem({
               <span className="pmfa-text">
                 {message.reaction ? (
                   <span className="pmfa-reaction">
-                    {message.reaction.label}{" "}
-                    <bdi>{message.reaction.emoji}</bdi>
+                    {message.reaction.label} <bdi>{message.reaction.emoji}</bdi>
                   </span>
                 ) : (
                   message.text
@@ -1465,7 +1462,10 @@ interface ConversationViewProps {
   /** Presentation-only: never reloads history or cancels a send. */
   readonly messageFilter?: (message: ConversationMessage) => boolean;
   /** Decorate the built-in bubble, for example with a host's context menu. */
-  readonly wrapBubble?: (message: ConversationMessage, bubble: ReactElement) => ReactNode;
+  readonly wrapBubble?: (
+    message: ConversationMessage,
+    bubble: ReactElement,
+  ) => ReactNode;
   readonly renderMessage?: (message: ConversationMessage) => ReactNode;
   readonly renderAttachment?: RenderAttachment;
   /** Show a Reply action on each message. */
