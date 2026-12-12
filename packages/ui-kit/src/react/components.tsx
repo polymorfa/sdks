@@ -183,6 +183,7 @@ export function useShell(
         : appearance.layout.direction,
     className: [
       themeClassName(appearance.theme),
+      appearance.layout.density === "compact" ? "pmfa-compact" : "",
       slotProps.className,
       className,
     ]
@@ -1330,11 +1331,19 @@ const MessageItem = memo(function MessageItem({
                 )}
                 {/* An available message with no text and nothing else
                     still needs a line: the time takes no space. */}
-                {(message.text !== "" ||
+                {(message.reaction ||
+                  message.text !== "" ||
                   (message.linkPreview === undefined &&
                     (message.attachments?.length ?? 0) === 0)) && (
                   <span className="pmfa-text">
-                    {message.text}
+                    {message.reaction ? (
+                      <span className="pmfa-reaction">
+                        {message.reaction.label}{" "}
+                        <bdi>{message.reaction.emoji}</bdi>
+                      </span>
+                    ) : (
+                      message.text
+                    )}
                     {/* Reserves the width of the time and receipt on the last line. */}
                     <span className="pmfa-meta-space" aria-hidden="true">
                       {time}

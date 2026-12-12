@@ -331,6 +331,8 @@ textarea.pmfa-input { min-height: 72px; resize: vertical; }
 .pmfa-msg-out .pmfa-bubble { --pmfa-bubble-bg: var(--pmfa-c-out); --pmfa-meta-space: 5.75em; color: var(--pmfa-c-on-out); }
 .pmfa-msg-out .pmfa-bubble a { color: inherit; }
 .pmfa-text { white-space: pre-wrap; }
+.pmfa-reaction { font-size: 0.875em; font-weight: 500; }
+.pmfa-reaction bdi { font-size: 1.5em; line-height: 1.3; vertical-align: middle; }
 .pmfa-meta-space {
   display: inline-flex;
   align-items: center;
@@ -1827,6 +1829,57 @@ button.pmfa-call:disabled:hover { background: transparent; }
 .pmfa-chat-details > dl { display: grid; gap: 16px; margin: 0; }
 .pmfa-chat-details-field dt { color: var(--pmfa-c-muted); font-size: 0.75em; }
 .pmfa-chat-details-field dd { margin: 4px 0 0; overflow-wrap: anywhere; font-size: 0.8125em; }
+
+/* Compact chat surfaces share the same layout in React and shadow roots. */
+.pmfa-compact .pmfa-inbox-head { gap: 6px; padding: 10px 14px 0; border-block-end: 1px solid var(--pmfa-c-border); }
+.pmfa-compact .pmfa-inbox-heading { min-height: 30px; }
+.pmfa-compact .pmfa-inbox-title { font-size: 1.125em; font-weight: 600; }
+.pmfa-compact .pmfa-search .pmfa-input { border-radius: 8px; }
+.pmfa-compact .pmfa-inbox-filters { gap: 8px; margin-inline: -14px; padding-inline: 14px; }
+.pmfa-compact .pmfa-inbox-filters button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  min-height: 36px;
+  padding-inline: 6px;
+  font-size: 0.8125em;
+}
+.pmfa-compact .pmfa-inbox-filters button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--pmfa-c-primary);
+  color: var(--pmfa-c-fg);
+  font-weight: 600;
+}
+.pmfa-compact .pmfa-inbox-filters button:focus-visible { outline-offset: -2px; }
+.pmfa-compact .pmfa-conv { min-height: 56px; column-gap: 10px; padding-block: 7px; border-radius: 7px; }
+.pmfa-compact .pmfa-conv > .pmfa-avatar { width: 38px; height: 38px; font-size: 0.8125em; }
+.pmfa-compact .pmfa-conv-name { font-size: 0.9375em; }
+.pmfa-compact .pmfa-conv-subtitle { font-size: 0.75rem; font-weight: 500; opacity: 1; }
+.pmfa-compact .pmfa-conv[aria-current="true"] { background: color-mix(in srgb, var(--pmfa-c-primary) 10%, var(--pmfa-c-panel)); }
+.pmfa-compact.pmfa-message-toolbar, .pmfa-compact .pmfa-message-toolbar { padding: 3px 8px; gap: 6px; }
+.pmfa-compact .pmfa-message-toolbar-actions .pmfa-btn { padding-inline: 8px; font-size: 0.8125rem; }
+.pmfa-compact .pmfa-message-toolbar-actions .pmfa-icon { width: 16px; height: 16px; }
+@container (min-width: 360px) {
+  .pmfa-compact .pmfa-message-toolbar-label { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; }
+  .pmfa-compact .pmfa-message-toolbar-actions .pmfa-btn:has(.pmfa-message-toolbar-label) { width: auto; }
+}
+.pmfa-compact.pmfa-list, .pmfa-compact .pmfa-list { background-image: none; }
+.pmfa-compact .pmfa-items > .pmfa-date { background: transparent; box-shadow: none; font-weight: 600; }
+.pmfa-compact .pmfa-bubble {
+  --pmfa-c-meta: color-mix(in srgb, var(--pmfa-c-fg) 72%, var(--pmfa-c-in));
+  --pmfa-c-meta-out: color-mix(in srgb, var(--pmfa-c-on-out) 76%, var(--pmfa-c-out));
+  max-width: 100%;
+}
+.pmfa-compact .pmfa-bubble:not(:has(.pmfa-text)):has(.pmfa-att-media) > .pmfa-meta { background: rgb(0 0 0 / 0.65); }
+.pmfa-compact .pmfa-att-media :is(img, video):not(.pmfa-att-thumb) { object-fit: contain; }
+.pmfa-compact .pmfa-att-file { min-width: min(220px, 55vw); border: 1px solid var(--pmfa-c-border); }
+.pmfa-compact.pmfa-chat-window .pmfa-chat-footer { border-top: 1px solid var(--pmfa-c-border); }
+.pmfa-compact.pmfa-chat-window .pmfa-composer .pmfa-input { padding-inline: 12px; border-radius: 10px; border-color: var(--pmfa-c-border); }
+.pmfa-compact.pmfa-chat-window .pmfa-composer .pmfa-input:focus-visible { border-color: var(--pmfa-c-primary); background: var(--pmfa-c-panel); }
+.pmfa-compact.pmfa-chat-window .pmfa-send:disabled { color: var(--pmfa-c-muted); background: var(--pmfa-c-field); opacity: 1; }
+@media (pointer: coarse) {
+  .pmfa-compact .pmfa-inbox-filters button { min-width: 44px; min-height: 44px; }
+  .pmfa-compact .pmfa-input { font-size: max(16px, 1em); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .pmfa *, .pmfa *::before, .pmfa *::after, .pmfa-drawer, .pmfa-popover {

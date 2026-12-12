@@ -601,8 +601,18 @@ class MessageListView {
         message.text === "" &&
         (message.attachments?.length ?? 0) === 0 &&
         bubble.querySelector(".pmfa-link-preview") === null;
-      if (message.text !== "" || empty) {
-        const textNode = span("pmfa-text", message.text);
+      if (message.reaction || message.text !== "" || empty) {
+        const textNode = span(
+          "pmfa-text",
+          message.reaction ? "" : message.text,
+        );
+        if (message.reaction) {
+          const reaction = span("pmfa-reaction", message.reaction.label + " ");
+          const emoji = element("bdi");
+          emoji.textContent = message.reaction.emoji;
+          reaction.append(emoji);
+          textNode.append(reaction);
+        }
         // Reserves the width of the time and receipt on the last line.
         const space = span(
           "pmfa-meta-space",

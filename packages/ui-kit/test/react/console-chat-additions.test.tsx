@@ -40,6 +40,53 @@ function click(target: Element | null) {
   act(() => (target as HTMLElement).click());
 }
 
+it("shows a retained reaction once and suppresses deleted reactions", async () => {
+  const message: ConversationMessage = {
+    id: "reaction",
+    direction: "inbound",
+    status: "sent",
+    createdAt: 1,
+    text: "Reaction 👍",
+    reaction: { label: "Reaction", emoji: "👍" },
+  };
+  const controller = new ConversationController({
+    load: async () => ({
+      messages: [
+        message,
+        { ...message, id: "deleted", contentState: "deleted" as const },
+      ],
+    }),
+    subscribe: () => () => undefined,
+    send: vi.fn(),
+  });
+  await controller.load();
+  cleanups.push(() => controller.dispose());
+  const host = mount(<ChatWindow controller={controller} />);
+  expect(host.querySelector(".pmfa-reaction")?.textContent).toBe("Reaction 👍");
+  expect(host.textContent?.match(/👍/gu)).toHaveLength(1);
+});
+
+it("applies compact density to the thread and toolbar only when requested", () => {
+  const controller = new ConversationController({
+    load: async () => ({ messages: [] }),
+    subscribe: () => () => undefined,
+    send: vi.fn(),
+  });
+  cleanups.push(() => controller.dispose());
+  const host = mount(
+    <PolymorfaProvider appearance={{ layout: { density: "compact" } }}>
+      <ChatWindow controller={controller} search />
+    </PolymorfaProvider>,
+  );
+  expect(host.querySelector(".pmfa-chat-window.pmfa-compact")).toBeTruthy();
+  expect(host.querySelector(".pmfa-message-toolbar.pmfa-compact")).toBeTruthy();
+  expect(
+    mount(<ChatWindow controller={controller} />).querySelector(
+      ".pmfa-compact",
+    ),
+  ).toBeNull();
+});
+
 it("filters the loaded thread by query, type and direction without reloading history or sending", async () => {
   const source = {
     load: vi.fn(async () => ({

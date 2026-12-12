@@ -595,6 +595,52 @@ function chatSnapshot(messages: readonly object[], revision = 0) {
 }
 
 describe("chat element features", () => {
+  it("renders a localized reaction and hides unavailable content", () => {
+    const list = document.createElement(
+      "pmfa-message-list",
+    ) as PolymorfaMessageListElement;
+    const message = {
+      ...chatMessages[0],
+      text: "Reação 👍",
+      reaction: { label: "Reação", emoji: "👍" },
+    };
+    list.controller = fixtureController(
+      chatSnapshot([
+        message,
+        { ...message, id: "hidden", contentState: "unavailable" },
+      ]),
+    ).controller as never;
+    document.body.append(list);
+    try {
+      expect(
+        list.shadowRoot?.querySelector(".pmfa-reaction")?.textContent,
+      ).toBe("Reação 👍");
+      expect(list.shadowRoot?.textContent?.match(/👍/gu)).toHaveLength(1);
+    } finally {
+      list.remove();
+    }
+  });
+
+  it("updates compact density when the host changes its appearance", () => {
+    const list = document.createElement(
+      "pmfa-message-list",
+    ) as PolymorfaMessageListElement;
+    list.controller = fixtureController(chatSnapshot(chatMessages))
+      .controller as never;
+    list.configuration = { appearance: { layout: { density: "compact" } } };
+    document.body.append(list);
+    try {
+      expect(
+        list.shadowRoot?.querySelector(".pmfa-list.pmfa-compact"),
+      ).toBeTruthy();
+      list.configuration = {};
+      expect(
+        list.shadowRoot?.querySelector(".pmfa-list.pmfa-compact"),
+      ).toBeNull();
+    } finally {
+      list.remove();
+    }
+  });
   it("keeps unchanged message nodes and the log across updates", () => {
     const fixture = fixtureController(chatSnapshot(chatMessages));
     const list = document.createElement(
