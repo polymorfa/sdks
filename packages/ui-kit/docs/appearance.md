@@ -23,6 +23,10 @@ The chat and template components in `@polymorfa/ui-kit/react` and
 `@polymorfa/ui-kit/web-components` share one stylesheet, `COMPONENT_STYLES`. You can
 restyle them at five levels, from lightest to fullest control.
 
+Use `layout.density: "compact"` for a split inbox. It reduces row spacing,
+uses tab-style filters and keeps the message field and send button at their
+usual height. React and Web Components default to `"comfortable"`.
+
 ### Variables
 
 `appearance.variables` become CSS custom properties on each component root:

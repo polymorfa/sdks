@@ -388,3 +388,8 @@ conversation state. `messageMatchesFilters`, `conversationMessageKind` and
 media type when bytes were not retained; `contentState` prevents unavailable
 content from appearing in search or default renderers. Received orders use the
 public `MessageOrder` and `OrderItem` types.
+
+A retained reaction can provide `reaction: { label, emoji }` on a conversation
+message. Include the localized label and emoji in `text` for search and previews.
+The default renderers show the reaction once, in its own event. This display
+does not send a reaction or infer which message it targets.

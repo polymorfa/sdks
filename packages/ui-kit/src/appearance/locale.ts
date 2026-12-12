@@ -30,6 +30,8 @@ export const ENGLISH_MESSAGES = {
   "chat.attachment": "Attachment",
   "chat.openAttachment": "Open {name}",
   "chat.messageActions": "Message actions",
+  "chat.searchCompact": "Search",
+  "chat.filterCompact": "Filter",
   "chat.searchMessages": "Search loaded messages",
   "chat.filters": "Filter messages",
   "chat.mediaType": "Media type",

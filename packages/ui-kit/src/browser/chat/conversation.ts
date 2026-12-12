@@ -109,6 +109,8 @@ export interface ConversationMessage {
   readonly messageType?: ConversationMessageKind;
   /** Omission means available. Empty text alone never means missing content. */
   readonly contentState?: MessageContentState;
+  /** A retained reaction event. Keep text as its localized search and preview fallback. */
+  readonly reaction?: { readonly label: string; readonly emoji: string };
   readonly order?: MessageOrder;
   readonly replyTo?: string;
   readonly attachments?: readonly MessageAttachment[];
@@ -121,6 +123,13 @@ export interface ConversationMessage {
     readonly deliveredAt?: number;
     readonly readAt?: number;
     readonly playedAt?: number;
+    /** Individual observations in epoch milliseconds. Never infer a group status from one recipient. */
+    readonly recipients?: readonly {
+      readonly recipientId: string;
+      readonly deliveredAt?: number;
+      readonly readAt?: number;
+      readonly playedAt?: number;
+    }[];
   };
 }
 

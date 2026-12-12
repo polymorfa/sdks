@@ -177,7 +177,9 @@ export abstract class PolymorfaElement<
   }
   /** Root classes for the rendered surface: theme plus the given names. */
   protected rootClass(names: string): string {
-    return `${themeClassName(this.#appearance.theme)} ${names}`;
+    const density =
+      this.#appearance.layout.density === "compact" ? " pmfa-compact" : "";
+    return `${themeClassName(this.#appearance.theme)}${density} ${names}`;
   }
   protected text(
     key: MessageKey,
