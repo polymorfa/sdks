@@ -61,7 +61,14 @@ it("shows a retained reaction once and suppresses deleted reactions", async () =
   });
   await controller.load();
   cleanups.push(() => controller.dispose());
-  const host = mount(<ChatWindow controller={controller} />);
+  const host = mount(
+    <ChatWindow
+      controller={controller}
+      wrapBubble={(item, bubble) => <div data-host-menu={item.id}>{bubble}</div>}
+    />,
+  );
+  expect(host.querySelector('[data-host-menu="reaction"] .pmfa-reaction')).toBeTruthy();
+  expect(host.querySelector('[data-host-menu="deleted"] .pmfa-reaction')).toBeNull();
   expect(host.querySelector(".pmfa-reaction")?.textContent).toBe("Reaction 👍");
   expect(host.textContent?.match(/👍/gu)).toHaveLength(1);
 });

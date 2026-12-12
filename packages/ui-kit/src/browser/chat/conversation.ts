@@ -123,6 +123,13 @@ export interface ConversationMessage {
     readonly deliveredAt?: number;
     readonly readAt?: number;
     readonly playedAt?: number;
+    /** Individual observations in epoch milliseconds. Never infer a group status from one recipient. */
+    readonly recipients?: readonly {
+      readonly recipientId: string;
+      readonly deliveredAt?: number;
+      readonly readAt?: number;
+      readonly playedAt?: number;
+    }[];
   };
 }
 

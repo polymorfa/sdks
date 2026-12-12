@@ -79,6 +79,7 @@ import {
   type CSSProperties,
   type DragEvent,
   type KeyboardEvent,
+  type ReactElement,
   type ReactNode,
 } from "react";
 import { usePolymorfa } from "./context.js";
@@ -1214,6 +1215,7 @@ interface MessageItemProps {
   readonly onReply: (message: ConversationMessage) => void;
   readonly onRetry: (message: ConversationMessage) => void;
   readonly onJump: (id: string) => void;
+  readonly wrapBubble: ConversationViewProps["wrapBubble"];
   readonly renderMessage:
     ((message: ConversationMessage) => ReactNode) | undefined;
   readonly renderAttachment: RenderAttachment | undefined;
@@ -1232,6 +1234,7 @@ const MessageItem = memo(function MessageItem({
   onRetry,
   onJump,
   renderMessage,
+  wrapBubble,
   renderAttachment,
 }: MessageItemProps) {
   const outbound = message.direction === "outbound";
@@ -1255,6 +1258,120 @@ const MessageItem = memo(function MessageItem({
     message.clientId !== undefined;
   const custom = renderMessage?.(message);
   const senderSlot = slots("messageSender", "pmfa-msg-sender");
+  const bubble = (
+    <div {...slots("bubble", "pmfa-bubble")}>
+      {!outbound && groupStart && message.sender !== undefined && (
+        <span
+          {...senderSlot}
+          style={
+            {
+              ...senderSlot.style,
+              "--pmfa-sender-hue": String(senderHue(message.sender.id)),
+            } as CSSProperties
+          }
+        >
+          {senderLabel(message.sender)}
+        </span>
+      )}
+      {quoted !== undefined && (
+        <button
+          type="button"
+          {...slots("replyQuote", "pmfa-quote")}
+          onClick={() => onJump(quoted.id)}
+        >
+          <span className="pmfa-sr">
+            {text(configuration, "chat.jumpToReply")}
+          </span>
+          <span className="pmfa-quote-name">
+            {authorName(configuration, quoted)}
+          </span>
+          <span className="pmfa-quote-text">
+            {snippet(configuration, quoted)}
+          </span>
+        </button>
+      )}
+
+      {custom ??
+        (message.contentState && message.contentState !== "available" ? (
+          <span
+            {...slots("contentUnavailable", "pmfa-content-unavailable")}
+          >
+            {snippet(configuration, message)}
+          </span>
+        ) : message.order ? (
+          <OrderCartContent
+            order={message.order}
+            configuration={configuration}
+            slots={slots}
+            root={slots("orderCart", "pmfa-order")}
+          />
+        ) : (
+          <>
+            {message.linkPreview !== undefined && (
+              <LinkPreviewCard
+                preview={message.linkPreview}
+                configuration={configuration}
+              />
+            )}
+            {(message.attachments?.length ?? 0) > 0 && (
+              <div className="pmfa-atts">
+                {message.attachments?.map((attachment) => (
+                  <AttachmentItem
+                    key={attachment.id}
+                    attachment={attachment}
+                    message={message}
+                    configuration={configuration}
+                    slots={slots}
+                    renderAttachment={renderAttachment}
+                  />
+                ))}
+              </div>
+            )}
+            {/* An available message with no text and nothing else
+                still needs a line: the time takes no space. */}
+            {(message.reaction ||
+              message.text !== "" ||
+              (message.linkPreview === undefined &&
+                (message.attachments?.length ?? 0) === 0)) && (
+              <span className="pmfa-text">
+                {message.reaction ? (
+                  <span className="pmfa-reaction">
+                    {message.reaction.label}{" "}
+                    <bdi>{message.reaction.emoji}</bdi>
+                  </span>
+                ) : (
+                  message.text
+                )}
+                {/* Reserves the width of the time and receipt on the last line. */}
+                <span className="pmfa-meta-space" aria-hidden="true">
+                  {time}
+                  {outbound && <span className="pmfa-meta-space-icon" />}
+                </span>
+              </span>
+            )}
+          </>
+        ))}
+      <span {...slots("messageMeta", "pmfa-meta")}>
+        {time !== undefined && (
+          <time dateTime={new Date(message.createdAt).toISOString()}>
+            {time}
+          </time>
+        )}
+        {outbound && (
+          <Icon
+            name={presentation}
+            className={`pmfa-icon pmfa-status pmfa-status-${presentation}`}
+          />
+        )}
+        {status !== undefined &&
+          (message.status === "failed" ? (
+            <span>{status}</span>
+          ) : (
+            <span className="pmfa-sr">{status}</span>
+          ))}
+      </span>
+    </div>
+  );
   return (
     <li
       {...slots(
@@ -1273,118 +1390,7 @@ const MessageItem = memo(function MessageItem({
       tabIndex={-1}
     >
       <div className="pmfa-row">
-        <div {...slots("bubble", "pmfa-bubble")}>
-          {!outbound && groupStart && message.sender !== undefined && (
-            <span
-              {...senderSlot}
-              style={
-                {
-                  ...senderSlot.style,
-                  "--pmfa-sender-hue": String(senderHue(message.sender.id)),
-                } as CSSProperties
-              }
-            >
-              {senderLabel(message.sender)}
-            </span>
-          )}
-          {quoted !== undefined && (
-            <button
-              type="button"
-              {...slots("replyQuote", "pmfa-quote")}
-              onClick={() => onJump(quoted.id)}
-            >
-              <span className="pmfa-sr">
-                {text(configuration, "chat.jumpToReply")}
-              </span>
-              <span className="pmfa-quote-name">
-                {authorName(configuration, quoted)}
-              </span>
-              <span className="pmfa-quote-text">
-                {snippet(configuration, quoted)}
-              </span>
-            </button>
-          )}
-
-          {custom ??
-            (message.contentState && message.contentState !== "available" ? (
-              <span
-                {...slots("contentUnavailable", "pmfa-content-unavailable")}
-              >
-                {snippet(configuration, message)}
-              </span>
-            ) : message.order ? (
-              <OrderCartContent
-                order={message.order}
-                configuration={configuration}
-                slots={slots}
-                root={slots("orderCart", "pmfa-order")}
-              />
-            ) : (
-              <>
-                {message.linkPreview !== undefined && (
-                  <LinkPreviewCard
-                    preview={message.linkPreview}
-                    configuration={configuration}
-                  />
-                )}
-                {(message.attachments?.length ?? 0) > 0 && (
-                  <div className="pmfa-atts">
-                    {message.attachments?.map((attachment) => (
-                      <AttachmentItem
-                        key={attachment.id}
-                        attachment={attachment}
-                        message={message}
-                        configuration={configuration}
-                        slots={slots}
-                        renderAttachment={renderAttachment}
-                      />
-                    ))}
-                  </div>
-                )}
-                {/* An available message with no text and nothing else
-                    still needs a line: the time takes no space. */}
-                {(message.reaction ||
-                  message.text !== "" ||
-                  (message.linkPreview === undefined &&
-                    (message.attachments?.length ?? 0) === 0)) && (
-                  <span className="pmfa-text">
-                    {message.reaction ? (
-                      <span className="pmfa-reaction">
-                        {message.reaction.label}{" "}
-                        <bdi>{message.reaction.emoji}</bdi>
-                      </span>
-                    ) : (
-                      message.text
-                    )}
-                    {/* Reserves the width of the time and receipt on the last line. */}
-                    <span className="pmfa-meta-space" aria-hidden="true">
-                      {time}
-                      {outbound && <span className="pmfa-meta-space-icon" />}
-                    </span>
-                  </span>
-                )}
-              </>
-            ))}
-          <span {...slots("messageMeta", "pmfa-meta")}>
-            {time !== undefined && (
-              <time dateTime={new Date(message.createdAt).toISOString()}>
-                {time}
-              </time>
-            )}
-            {outbound && (
-              <Icon
-                name={presentation}
-                className={`pmfa-icon pmfa-status pmfa-status-${presentation}`}
-              />
-            )}
-            {status !== undefined &&
-              (message.status === "failed" ? (
-                <span>{status}</span>
-              ) : (
-                <span className="pmfa-sr">{status}</span>
-              ))}
-          </span>
-        </div>
+        {wrapBubble ? wrapBubble(message, bubble) : bubble}
         {(canReply || retry) && (
           <div
             {...slots("messageActions", "pmfa-actions-msg")}
@@ -1458,6 +1464,8 @@ function AttachmentItem({
 interface ConversationViewProps {
   /** Presentation-only: never reloads history or cancels a send. */
   readonly messageFilter?: (message: ConversationMessage) => boolean;
+  /** Decorate the built-in bubble, for example with a host's context menu. */
+  readonly wrapBubble?: (message: ConversationMessage, bubble: ReactElement) => ReactNode;
   readonly renderMessage?: (message: ConversationMessage) => ReactNode;
   readonly renderAttachment?: RenderAttachment;
   /** Show a Reply action on each message. */
@@ -1542,6 +1550,7 @@ function ConversationLog({
   rootProps,
   slots,
   renderMessage,
+  wrapBubble,
   renderAttachment,
   onReply,
   messageFilter,
@@ -1664,6 +1673,7 @@ function ConversationLog({
                 onReply={reply}
                 onRetry={retry}
                 onJump={jump}
+                wrapBubble={wrapBubble}
                 renderMessage={renderMessage}
                 renderAttachment={renderAttachment}
               />
