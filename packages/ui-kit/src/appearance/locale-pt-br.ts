@@ -87,6 +87,8 @@ export const PT_BR_MESSAGES = {
   "inbox.noMatches": "Nenhuma conversa encontrada",
   "inbox.empty": "Nenhuma conversa",
   "inbox.loadMore": "Carregar mais conversas",
+  "chat.searchCompact": "Buscar",
+  "chat.filterCompact": "Filtrar",
   "chat.searchMessages": "Buscar nas mensagens carregadas",
   "chat.filters": "Filtrar mensagens",
   "chat.mediaType": "Tipo de mídia",

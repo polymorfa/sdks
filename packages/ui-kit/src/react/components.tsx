@@ -260,6 +260,7 @@ export function MessageFilterToolbar({
   const state = useController(controller);
   const [searchOpen, setSearchOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const compact = configuration.appearance.layout.density === "compact";
   const searchId = useId(),
     filtersId = useId();
   const searchButton = useRef<HTMLButtonElement>(null);
@@ -274,6 +275,7 @@ export function MessageFilterToolbar({
             className="pmfa-btn pmfa-btn-ghost"
             ref={searchButton}
             title={text(configuration, "chat.searchMessages")}
+            aria-label={text(configuration, "chat.searchMessages")}
             aria-expanded={searchOpen}
             aria-controls={searchId}
             onClick={() => {
@@ -284,7 +286,10 @@ export function MessageFilterToolbar({
           >
             <Icon name="search" />
             <span className="pmfa-message-toolbar-label">
-              {text(configuration, "chat.searchMessages")}
+              {text(
+                configuration,
+                compact ? "chat.searchCompact" : "chat.searchMessages",
+              )}
             </span>
           </button>
         )}
@@ -293,13 +298,17 @@ export function MessageFilterToolbar({
             type="button"
             className="pmfa-btn pmfa-btn-ghost"
             title={text(configuration, "chat.filters")}
+            aria-label={text(configuration, "chat.filters")}
             aria-expanded={filtersOpen}
             aria-controls={filtersId}
             onClick={() => setFiltersOpen((open) => !open)}
           >
             <Icon name="filter" />
             <span className="pmfa-message-toolbar-label">
-              {text(configuration, "chat.filters")}
+              {text(
+                configuration,
+                compact ? "chat.filterCompact" : "chat.filters",
+              )}
             </span>
           </button>
         )}

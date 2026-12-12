@@ -1858,13 +1858,15 @@ button.pmfa-call:disabled:hover { background: transparent; }
 .pmfa-compact.pmfa-message-toolbar, .pmfa-compact .pmfa-message-toolbar { padding: 3px 8px; gap: 6px; }
 .pmfa-compact .pmfa-message-toolbar-actions .pmfa-btn { padding-inline: 8px; font-size: 0.8125rem; }
 .pmfa-compact .pmfa-message-toolbar-actions .pmfa-icon { width: 16px; height: 16px; }
-@container (min-width: 360px) {
+@container (min-width: 265px) {
   .pmfa-compact .pmfa-message-toolbar-label { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; }
   .pmfa-compact .pmfa-message-toolbar-actions .pmfa-btn:has(.pmfa-message-toolbar-label) { width: auto; }
 }
 .pmfa-compact.pmfa-list, .pmfa-compact .pmfa-list { background-image: none; }
 .pmfa-compact .pmfa-items > .pmfa-date { background: transparent; box-shadow: none; font-weight: 600; }
+.pmfa-compact .pmfa-msg-out .pmfa-att-size { color: var(--pmfa-c-meta-out); }
 .pmfa-compact .pmfa-bubble {
+  font-size: var(--pmfa-message-font-size, 1em);
   --pmfa-c-meta: color-mix(in srgb, var(--pmfa-c-fg) 72%, var(--pmfa-c-in));
   --pmfa-c-meta-out: color-mix(in srgb, var(--pmfa-c-on-out) 76%, var(--pmfa-c-out));
   max-width: 100%;
@@ -1878,7 +1880,7 @@ button.pmfa-call:disabled:hover { background: transparent; }
 .pmfa-compact.pmfa-chat-window .pmfa-send:disabled { color: var(--pmfa-c-muted); background: var(--pmfa-c-field); opacity: 1; }
 @media (pointer: coarse) {
   .pmfa-compact .pmfa-inbox-filters button { min-width: 44px; min-height: 44px; }
-  .pmfa-compact .pmfa-input { font-size: max(16px, 1em); }
+  .pmfa-compact.pmfa-chat-window .pmfa-composer .pmfa-input, .pmfa-compact .pmfa-search .pmfa-input { font-size: max(16px, 1em); }
 }
 
 @media (prefers-reduced-motion: reduce) {

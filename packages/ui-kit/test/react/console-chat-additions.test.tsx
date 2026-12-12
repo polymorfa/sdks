@@ -79,6 +79,10 @@ it("applies compact density to the thread and toolbar only when requested", () =
     </PolymorfaProvider>,
   );
   expect(host.querySelector(".pmfa-chat-window.pmfa-compact")).toBeTruthy();
+  expect(
+    host.querySelector('button[aria-label="Search loaded messages"]')
+      ?.textContent,
+  ).toBe("Search");
   expect(host.querySelector(".pmfa-message-toolbar.pmfa-compact")).toBeTruthy();
   expect(
     mount(<ChatWindow controller={controller} />).querySelector(
