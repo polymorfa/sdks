@@ -169,6 +169,19 @@ export interface ConversationListViewProps {
   readonly actions?: (
     conversation: InboxConversation,
   ) => readonly InboxRowAction[];
+  /** Render a host menu with the same authorized actions and pending state as the default menu. */
+  readonly renderRowMenu?: (
+    conversation: InboxConversation,
+    menu: {
+      readonly label: string;
+      readonly pending: boolean;
+      readonly items: readonly {
+        action: InboxRowAction;
+        label: string;
+        run: () => Promise<void>;
+      }[];
+    },
+  ) => ReactNode;
   readonly onNewConversation?: () => void;
   /** Content beside the title, such as the Inbox's Chats and Calls switch. */
   readonly headerActions?: ReactNode;
@@ -232,6 +245,7 @@ export function ConversationListView({
   drafts = {},
   onAction,
   actions,
+  renderRowMenu,
   onNewConversation,
   headerActions,
   status = "ready",
@@ -278,12 +292,14 @@ export function ConversationListView({
   async function perform(
     conversation: InboxConversation,
     action: InboxRowAction,
-    menu: HTMLDetailsElement,
+    menu?: HTMLDetailsElement,
   ) {
     if (!onAction || inFlight.current) return;
     inFlight.current = true;
-    menu.open = false;
-    menu.querySelector<HTMLElement>("summary")?.focus();
+    if (menu) {
+      menu.open = false;
+      menu.querySelector<HTMLElement>("summary")?.focus();
+    }
     setPending(conversation.id);
     setFailure(undefined);
     try {
@@ -526,45 +542,61 @@ export function ConversationListView({
                     </span>
                   )}
                 </button>
-                {offered.length > 0 && (
-                  <details
-                    className="pmfa-conv-menu"
-                    onBlur={(event) => {
-                      if (!event.currentTarget.contains(event.relatedTarget))
-                        event.currentTarget.open = false;
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === "Escape") {
-                        event.currentTarget.open = false;
-                        event.currentTarget
-                          .querySelector<HTMLElement>("summary")
-                          ?.focus();
-                      }
-                    }}
-                  >
-                    <summary
-                      aria-label={text(configuration, "inbox.chatActions", {
-                        name,
-                      })}
+                {renderRowMenu ? (
+                  <div className="pmfa-conv-menu">
+                    {renderRowMenu(conversation, {
+                      label: text(configuration, "inbox.chatActions", { name }),
+                      pending: pending !== undefined,
+                      items: offered.map((action) => ({
+                        action,
+                        label: text(configuration, `inbox.${action}`),
+                        run: () => perform(conversation, action),
+                      })),
+                    })}
+                  </div>
+                ) : (
+                  offered.length > 0 && (
+                    <details
+                      className="pmfa-conv-menu"
+                      onBlur={(event) => {
+                        if (!event.currentTarget.contains(event.relatedTarget))
+                          event.currentTarget.open = false;
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === "Escape") {
+                          event.currentTarget.open = false;
+                          event.currentTarget
+                            .querySelector<HTMLElement>("summary")
+                            ?.focus();
+                        }
+                      }}
                     >
-                      <Icon name="more" />
-                    </summary>
-                    <div className="pmfa-conv-menu-items">
-                      {offered.map((action) => (
-                        <button
-                          key={action}
-                          type="button"
-                          disabled={pending !== undefined}
-                          onClick={(event) => {
-                            const menu = event.currentTarget.closest("details");
-                            if (menu) void perform(conversation, action, menu);
-                          }}
-                        >
-                          {text(configuration, `inbox.${action}`)}
-                        </button>
-                      ))}
-                    </div>
-                  </details>
+                      <summary
+                        aria-label={text(configuration, "inbox.chatActions", {
+                          name,
+                        })}
+                      >
+                        <Icon name="more" />
+                      </summary>
+                      <div className="pmfa-conv-menu-items">
+                        {offered.map((action) => (
+                          <button
+                            key={action}
+                            type="button"
+                            disabled={pending !== undefined}
+                            onClick={(event) => {
+                              const menu =
+                                event.currentTarget.closest("details");
+                              if (menu)
+                                void perform(conversation, action, menu);
+                            }}
+                          >
+                            {text(configuration, `inbox.${action}`)}
+                          </button>
+                        ))}
+                      </div>
+                    </details>
+                  )
                 )}
                 {failure === conversation.id && (
                   <p className="pmfa-conv-error" role="alert">

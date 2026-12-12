@@ -1419,6 +1419,7 @@ video.pmfa-chip-player { max-height: 120px; border-radius: 6px; }
   .pmfa-conv-entry:is(:hover, :focus-within) .pmfa-conv-indicators { visibility: visible; }
 }
 .pmfa-conv-menu[open] { z-index: 4; }
+.pmfa-conv-menu:has([data-state="open"]) { opacity: 1; }
 .pmfa-conv-menu summary { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; color: var(--pmfa-c-muted); cursor: pointer; list-style: none; }
 .pmfa-conv-menu summary:hover { background: var(--pmfa-c-field); color: var(--pmfa-c-fg); }
 .pmfa-conv-menu summary::-webkit-details-marker { display: none; }
@@ -1823,6 +1824,8 @@ button.pmfa-call:disabled:hover { background: transparent; }
 .pmfa-chat-details header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pmfa-chat-details h3, .pmfa-chat-details h4 { margin: 0; font-size: 0.9375em; font-weight: 600; }
 .pmfa-chat-details-name { display: grid; gap: 4px; }
+.pmfa-chat-details-name:has(.pmfa-chat-details-avatar) { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; overflow-wrap: anywhere; }
+.pmfa-chat-details-avatar { grid-row: 1 / 3; }
 .pmfa-chat-details-name > span { font-size: 0.8125em; color: var(--pmfa-c-muted); }
 .pmfa-chat-details-labels { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
 .pmfa-chat-details-labels li { padding: 3px 8px; border-radius: var(--pmfa-r-s); background: var(--pmfa-c-surface); font-size: 0.75em; }

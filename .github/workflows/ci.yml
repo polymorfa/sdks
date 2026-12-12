@@ -27,6 +27,8 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run lint
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
       - run: npm run typecheck
       - run: npm run build:workspaces
       - run: npm test

@@ -456,3 +456,13 @@ still win. Appearance slots include `messageToolbar`, `messageSearch`,
 These additions do not provide private Console transports or imply that regional
 retained-contact CRUD, browser streaming, or replies and uploads from retained
 regional chats are publicly available.
+
+### Host menus and contact avatars
+
+Use `ConversationListView.renderRowMenu(row, menu)` to render a native menu.
+Use `menu.label` for its accessible name and disable mutations while
+`menu.pending` is true. Each entry in `menu.items` has an action, a localized
+label and a `run()` callback. Only eligible actions allowed by the host appear.
+Read-only actions such as opening the contact can appear even when the list
+has no mutation handler. Omit the renderer to keep the built-in menu.
+`ChatDetails.avatar` accepts an optional avatar next to the contact name.

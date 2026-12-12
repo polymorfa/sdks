@@ -327,6 +327,39 @@ describe("<ConversationListView/>", () => {
       ...host.querySelectorAll<HTMLButtonElement>(".pmfa-inbox-filters button"),
     ].find((button) => button.textContent === name);
   }
+  it("limits a host menu to actions allowed by the source and the row", async () => {
+    const onAction = vi.fn(async () => {});
+    act(() =>
+      root.render(
+        <PolymorfaProvider>
+          <ConversationListView
+            conversations={[{ ...conversations[0]!, pinned: true }]}
+            onSelect={vi.fn()}
+            onAction={onAction}
+            actions={() => ["pin", "unpin"]}
+            renderRowMenu={(_, menu) =>
+              menu.items.map((item) => (
+                <button key={item.action} onClick={item.run}>
+                  {item.label}
+                </button>
+              ))
+            }
+          />
+        </PolymorfaProvider>,
+      ),
+    );
+    const buttons = host.querySelectorAll<HTMLButtonElement>(
+      ".pmfa-conv-menu button",
+    );
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0]?.textContent).toBe("Unpin chat");
+    await act(async () => buttons[0]?.click());
+    expect(onAction).toHaveBeenCalledWith(
+      expect.objectContaining({ pinned: true }),
+      "unpin",
+    );
+  });
+
   it("uses observed unread and archive state, actual drafts and pinned ordering", () => {
     const supplied = [
       ...conversations,

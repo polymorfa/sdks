@@ -570,6 +570,7 @@ function OrderCartContent({
 }
 
 export interface ChatDetailsProps {
+  readonly avatar?: ReactNode;
   readonly name: string;
   readonly phoneNumber?: string;
   readonly observedName?: string;
@@ -586,6 +587,7 @@ export interface ChatDetailsProps {
 
 /** Customer details only. Hosts can add developer information through children. */
 export function ChatDetails({
+  avatar,
   name,
   phoneNumber,
   observedName,
@@ -625,6 +627,7 @@ export function ChatDetails({
         )}
       </header>
       <div className="pmfa-chat-details-name">
+        {avatar && <div className="pmfa-chat-details-avatar">{avatar}</div>}
         <h4>{name}</h4>
         {phoneNumber && <span>{phoneNumber}</span>}
       </div>
