@@ -19,7 +19,7 @@ internal static class ReducerCases
         Check(new StorageHistoryNumber("0x20000000000003").ToNumber() == 9007199254740996d, "Wide radix history integer differs from TypeScript Number rounding");
         using (var oracle = Fixture("reducer-batches-connections-v3.json"))
         {
-            Check(oracle.RootElement.GetProperty("source").GetString() == StorageSchema.SourceCommit, "Reducer oracle source differs");
+            Check(oracle.RootElement.GetProperty("source").GetString() == "d80b581c9df122411e9149a7e39a33700a51571c", "Reducer oracle source differs");
             var events = 0; var histories = 0;
             foreach (var test in oracle.RootElement.GetProperty("events").EnumerateArray()) { Compare(StorageReducers.ReduceEvent(test.GetProperty("input").Deserialize<WebhookEnvelope>(Json)!), test.GetProperty("batch"), "Native WASM event reducer differs from exact TypeScript oracle"); events++; }
             foreach (var test in oracle.RootElement.GetProperty("history").EnumerateArray()) { Compare(StorageReducers.ReduceHistoryChunk(test.GetProperty("input").Deserialize<StorageHistoryInput>(Json)!), test.GetProperty("batch"), "Native WASM history reducer differs from exact TypeScript oracle"); histories++; }

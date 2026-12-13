@@ -13,7 +13,6 @@ public sealed record StorageEntityDefinition(StorageEntity Entity, string Name, 
 public static class StorageSchema
 {
     public const int Version = 3;
-    public const string SourceCommit = "d80b581c9df122411e9149a7e39a33700a51571c";
     private static IReadOnlyDictionary<StorageEntity, StorageEntityDefinition> Definitions { get; } = Create();
     public static StorageEntityDefinition Definition(StorageEntity entity) => Definitions.TryGetValue(entity, out var definition) ? definition : throw new StorageValidationException("Unknown storage entity.");
     private static IReadOnlyDictionary<StorageEntity, StorageEntityDefinition> Create()

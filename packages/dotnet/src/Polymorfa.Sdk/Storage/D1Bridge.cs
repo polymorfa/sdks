@@ -13,7 +13,6 @@ public sealed record D1BridgeOptions(Uri BaseUrl, string Authority, string Table
 }
 public sealed class D1BridgeStorageAdapter : IStorageAdapter, IDisposable
 {
-    public const string SourceBridgeCommit = "d80b581c9df122411e9149a7e39a33700a51571c";
     private const int MaximumBody = 8 * 1024 * 1024;
     private const string Contract = "polymorfa-d1-storage-v1";
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, MaxDepth = 64 };
