@@ -1,7 +1,7 @@
 # Package releases from main
 
-SDK PRs target `main`. The monorepo keeps its `dev` and `main` environments.
-The preserved SDK `dev` branch is no longer a publication trigger.
+SDK PRs target `main`. The preserved SDK `dev` branch is no longer a publication
+trigger.
 
 The daily nightly runs at 02:00 UTC and publishes under npm's `dev` tag. It
 skips a source fingerprint already published on that channel. Stable releases
@@ -14,8 +14,8 @@ existing trusted-publisher binding.
 Before packing, the workflow checks `contracts/source.json`, both local spec
 hashes and `NATIVE_API_VERSION` against an API acceptance artifact from
 `polymorfa/polymorfa`'s `api-contract-acceptance.yml` workflow. Nightlies require
-staging acceptance from monorepo `dev`; stable releases require production
-acceptance from monorepo `main`. A merged PR, passing build or healthy container
+staging acceptance; stable releases require production acceptance. Both run from
+monorepo `main`. A merged PR, passing build or healthy container
 cannot substitute for authenticated route acceptance.
 
 The artifact must bind the exact API commit, contract date, hashes, successful
@@ -69,11 +69,34 @@ Nightlies use `<base>-dev.<UTC YYYYMMDDHHmmss>`; stable packages use the request
 `x.y.z`. Install `@polymorfa/sdk@dev` for the latest accepted nightly or pin an
 exact version for reproducible builds. Stable packages use `latest`.
 
+## First publication and readiness
+
+Run `node scripts/registry-readiness.mjs` before any release. It reads public
+registry pages and GitHub environments, and lists every package or environment
+that is still missing. It changes nothing.
+
+Trusted publishing cannot create an npm package. `publish-release.mjs` checks
+that every package exists before the first upload and stops without publishing
+when one is missing. To create a package, publish one prerelease of it from an
+owner account.
+
+Each npm package then needs two trusted publishers, both for repository
+`polymorfa/sdks` and workflow `publish-dev.yml`: one with environment `npm-dev`
+and one with `npm-stable`. Allow `npm publish` on both; new configurations allow
+only staged publishing by default. A new configuration
+expires after two days without a successful publish. Delete an expired one and
+create it again. Add the `npm-stable` publisher shortly before the first stable
+release.
+
+npm can take minutes to serve an accepted upload. The publisher waits up to ten
+minutes per package. If it still times out, re-run the failed job: it resumes at
+the first unconfirmed package and never uploads an existing version again.
+
 ## Operator configuration
 
 - Keep the existing `npm-dev` trusted publishers for `publish-dev.yml`.
-- Configure the same workflow for `npm-stable`, with release approval and
-  branch protection restricted to `main`. An `NPM_TOKEN` fallback is optional.
+- `npm-stable` allows only `main` and requires an owner's approval for each
+  release. Add it to every package's trusted publisher. An `NPM_TOKEN` fallback is optional.
 - The existing SDK coverage GitHub App needs Contents and Actions read access
   to `polymorfa/polymorfa` for private acceptance artifacts. Set its existing
   `SDK_COVERAGE_CLIENT_ID` and `SDK_COVERAGE_APP_PRIVATE_KEY` in the SDK repo.
