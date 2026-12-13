@@ -48,3 +48,22 @@ jobs:
       - run: npm run check:names
       - run: npm pack --dry-run --workspaces --ignore-scripts
       - run: npm audit --omit=dev
+
+  whatsapp-agent:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/nextjs-whatsapp-ai-agent
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: examples/nextjs-whatsapp-ai-agent/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: sudo apt-get update && sudo apt-get install -y redis-server redis-tools
+      - run: npm run test:redis
+      - run: npm run build

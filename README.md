@@ -17,6 +17,14 @@ The API includes an enrolled hosted message history beta.
 credentials. These methods do not make the beta available before enrollment,
 HMS enablement, deployment, and SDK publication.
 
+## WhatsApp integrations
+
+- [Vercel Chat SDK adapter](packages/chat-sdk) handles signed WhatsApp events, group conversations, replies and reactions.
+- [Better-Notify transport](packages/better-notify) sends WhatsApp notifications from a typed catalog.
+- [Next.js AI agent starter](examples/nextjs-whatsapp-ai-agent) connects a signed webhook to an AI SDK tool loop and deduplicates deliveries with Redis.
+
+The integrations are available from source. Their guides cover local packages and deployment.
+
 ## Package architecture
 
 | Package                            | Runtime              | Responsibility                                                                    |

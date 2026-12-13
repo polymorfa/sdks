@@ -14,7 +14,9 @@
     "packages/ui-kit",
     "packages/nextjs",
     "examples/calls-example",
-    "packages/storage"
+    "packages/storage",
+    "packages/chat-sdk",
+    "packages/better-notify"
   ],
   "engines": {
     "node": ">=20"
@@ -75,6 +77,9 @@
     },
     "convex": {
       "ws": "^8.23.1"
+    },
+    "@betternotify/whatsapp": {
+      "zod": "^4.6.6"
     }
   }
 }
