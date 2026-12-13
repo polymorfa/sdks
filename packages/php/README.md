@@ -2,7 +2,7 @@
 
 The PHP client for the Polymorfa API. Use it on your server to send and receive WhatsApp messages, take calls, run campaigns and manage your team.
 
-It needs PHP 8.2 or newer with the `curl`, `json`, `openssl` and `zlib` extensions.
+It needs PHP 8.2 or newer with the `ctype`, `curl`, `json`, `openssl` and `zlib` extensions.
 
 - [API documentation](https://docs.polymorfa.com)
 - [Runnable examples](https://github.com/polymorfa/sdks/tree/main/examples/php)

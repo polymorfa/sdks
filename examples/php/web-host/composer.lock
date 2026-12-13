@@ -2497,12 +2497,14 @@
             "dist": {
                 "type": "path",
                 "url": "../../../packages/php",
-                "reference": "80dda1d189a56d3ceff075d1c3fa618897a86567"
+                "reference": "7d00a2354bc714232b66f75dc0c1d9f74f61a28e"
             },
             "require": {
+                "ext-ctype": "*",
                 "ext-curl": "*",
                 "ext-json": "*",
                 "ext-openssl": "*",
+                "ext-zlib": "*",
                 "guzzlehttp/guzzle": "^7.9",
                 "php": ">=8.2"
             },
@@ -2514,9 +2516,14 @@
                 "symfony/http-foundation": "^7.0"
             },
             "suggest": {
-                "illuminate/http": "Use the Laravel raw-body webhook adapter.",
-                "phrity/websocket": "Use native server Calls WebSocket transport.",
-                "symfony/http-foundation": "Use the Symfony raw-body webhook adapter."
+                "aws/aws-sdk-php": "Store chat data in DynamoDB and media in S3-compatible storage.",
+                "google/cloud-firestore": "Store chat data in Firestore. Requires the gRPC extension.",
+                "illuminate/database": "Query stored chat data with Eloquent models.",
+                "illuminate/http": "Receive webhooks in a Laravel application.",
+                "mongodb/mongodb": "Store chat data in a MongoDB replica set.",
+                "phrity/websocket": "Send and receive call audio over a WebSocket.",
+                "symfony/http-foundation": "Receive webhooks in a Symfony application.",
+                "turso/libsql": "Store chat data in libSQL. Requires PHP 8.3 or later and the FFI extension."
             },
             "type": "library",
             "autoload": {
@@ -2543,7 +2550,7 @@
                     "php tests/run.php"
                 ],
                 "typecheck": [
-                    "phpstan analyse --configuration=phpstan.neon --no-progress"
+                    "phpstan analyse --configuration=phpstan.neon --no-progress --memory-limit=512M"
                 ],
                 "build": [
                     "php tools/build.php"
@@ -5983,5 +5990,5 @@
         "php": ">=8.2"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

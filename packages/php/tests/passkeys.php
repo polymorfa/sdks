@@ -45,5 +45,5 @@ $bad['assertion']['id'] = str_repeat('x', 1365);
 raises(fn () => $c->passkeys->submitAssertion('desk', $bad), \Polymorfa\ValidationException::class);
 $bad = $f['assertion'];
 $bad['assertion']['response']['signatureB64'] = str_repeat('x', 1048576);
-raises(fn () => $c->passkeys->submitAssertion('desk',$bad),\Polymorfa\ValidationException::class);
-check(count($h) === 0,'passkey bounds refuse before transport');
+raises(fn () => $c->passkeys->submitAssertion('desk', $bad), \Polymorfa\ValidationException::class);
+check(count($h) === 0, 'passkey bounds refuse before transport');

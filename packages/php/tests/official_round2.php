@@ -103,4 +103,4 @@ check($c->cloudMarketing->status('w', ['version' => 'v26.0'])->data === $graph, 
 
 $cancel = new \Polymorfa\CancellationToken();
 $cancel->cancel();
-raises(fn () => $c->officialGroups->setPicture('n','g',$jpeg,new RequestOptions(cancellation:$cancel)),\Polymorfa\CancelledException::class);
+raises(fn () => $c->officialGroups->setPicture('n', 'g', $jpeg, new RequestOptions(cancellation:$cancel)), \Polymorfa\CancelledException::class);

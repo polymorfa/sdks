@@ -50,5 +50,5 @@ foreach ($values as [$factory,$token]) {
     $sdk = new Polymorfa\MessagingClient(Polymorfa\Credential::$factory($token), http:$http, maxNetworkRetries:0);
     $error = raises(fn () => $sdk->profile->get('s'), Polymorfa\AuthenticationException::class);
     check($history[0]['request']->getHeaderLine('Authorization') === 'Bearer '.$token, 'Credential changed');
-    check(!str_contains($error->getMessage(),$token),'Error credential leaked');
+    check(!str_contains($error->getMessage(), $token), 'Error credential leaked');
 }
