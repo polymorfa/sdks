@@ -198,6 +198,21 @@ pub struct ProjectTemplate {
     pub created_at: u64,
     pub updated_at: u64,
 }
+wire_enum!(TemplateSubmissionStatus{Pending="PENDING",Approved="APPROVED"});
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TemplateSubmission {
+    pub connection: String,
+    pub status: TemplateSubmissionStatus,
+    pub auto_approved: bool,
+    pub meta_template_id: Option<String>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct SubmittedProjectTemplate {
+    #[serde(flatten)]
+    pub template: ProjectTemplate,
+    pub submission: TemplateSubmission,
+}
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CreateProjectTemplateRequest {
@@ -374,7 +389,7 @@ impl Templates<'_> {
         id: &str,
         body: &SubmitProjectTemplateRequest,
         mut options: RequestOptions,
-    ) -> Result<ApiResponse<SuccessEnvelope<BTreeMap<String, serde_json::Value>>>> {
+    ) -> Result<ApiResponse<SuccessEnvelope<SubmittedProjectTemplate>>> {
         options.max_network_retries = Some(0);
         self.0
             .request(

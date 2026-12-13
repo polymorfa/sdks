@@ -62,6 +62,8 @@ async fn quicklink_configuration_and_status_native_wire() {
         }),
         hms: Some(HmsConfiguration::Disabled),
         testing: Some(QuickLinkTestingConfiguration {
+            method: Some(polymorfa_sdk::testing::TestingMethod::Hybrid),
+            tier: Some(polymorfa_sdk::platform_connections::ConnectionTier::Pro),
             country: Some("US".into()),
             configuration: Some(TestingConfiguration {
                 profile: Some(TestingProfile {
@@ -94,7 +96,7 @@ async fn quicklink_configuration_and_status_native_wire() {
         configuration: Some(overrides.clone()),
         ..CreateQuickLinkRequest::default()
     };
-    let expected = json!({"projectId":"project","configuration":{"observation":{"labelMode":"project"},"hms":{"enabled":false},"testing":{"country":"US","configuration":{"profile":{"name":"Support","status":"Ready"},"accountType":"business_app","primaryPlatform":"ios","replyBehavior":"echo","failureScenario":"none","historyFixtureId":"support"},"editable":["profile.name"]},"connectionPreference":"both","connectionEnforcement":"prefer","methods":["qr","code"],"defaultMethod":null,"prefillPhone":"+15551234567","allowPhoneChange":false,"historySync":{"consent":"optional","mode":"deliver","requestFull":true}}});
+    let expected = json!({"projectId":"project","configuration":{"observation":{"labelMode":"project"},"hms":{"enabled":false},"testing":{"method":"hybrid","tier":"pro","country":"US","configuration":{"profile":{"name":"Support","status":"Ready"},"accountType":"business_app","primaryPlatform":"ios","replyBehavior":"echo","failureScenario":"none","historyFixtureId":"support"},"editable":["profile.name"]},"connectionPreference":"both","connectionEnforcement":"prefer","methods":["qr","code"],"defaultMethod":null,"prefillPhone":"+15551234567","allowPhoneChange":false,"historySync":{"consent":"optional","mode":"deliver","requestFull":true}}});
     wire_messaging!(
         client,
         "POST",

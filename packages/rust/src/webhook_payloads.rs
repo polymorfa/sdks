@@ -377,7 +377,7 @@ payload!(CallMissedPayload {from:ConversationIdentity,call_id:String,reason:Stri
 payload!(CallAcceptedPayload {from:ConversationIdentity,call_id:String} {answered_by:String,exclusive:bool,connection_method:MessagingConnection,capabilities:WebhookCallCapabilities});
 payload!(CallRejectedPayload {from:ConversationIdentity,call_id:String} {});
 payload!(CallEndedPayload {from:Option<ConversationIdentity>,call_id:String,duration_seconds:f64,reason:String,direction:crate::history::MessageDirection,had_video:bool} {connection_method:MessagingConnection});
-payload!(CallTelemetryPayload {call_id:String,setup_ms:f64,ring_ms:f64,duration_seconds:f64,terminate_reason:String,codec:String,jitter_ms:f64,packets_lost:u64,rtt_ms:f64,recv_kbps:f64,send_kbps:f64} {});
+payload!(CallTelemetryPayload {call_id:String,setup_ms:f64,ring_ms:f64,duration_seconds:f64,terminate_reason:String,codec:String,jitter_ms:f64,packets_lost:i64,rtt_ms:f64,recv_kbps:f64,send_kbps:f64} {});
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 #[non_exhaustive]

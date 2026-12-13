@@ -240,3 +240,67 @@ async fn function_writes_do_not_retry_even_with_keyed_override() {
     assert_eq!(error.metadata.as_ref().unwrap().attempts, 1);
     server.await.unwrap();
 }
+
+#[tokio::test]
+async fn invocations_send_a_generated_key_and_reject_an_invalid_one() {
+    use tokio::{
+        io::{AsyncReadExt, AsyncWriteExt},
+        net::TcpListener,
+    };
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let server = tokio::spawn(async move {
+        let (mut socket, _) = listener.accept().await.unwrap();
+        let mut request = Vec::new();
+        let mut chunk = [0; 1024];
+        while !request.windows(4).any(|v| v == b"\r\n\r\n") {
+            let count = socket.read(&mut chunk).await.unwrap();
+            assert_ne!(count, 0);
+            request.extend_from_slice(&chunk[..count]);
+        }
+        socket
+            .write_all(
+                b"HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+            )
+            .await
+            .unwrap();
+        String::from_utf8_lossy(&request).to_lowercase()
+    });
+    let client = support::team(format!("http://{address}"))
+        .project(PROJECT)
+        .unwrap();
+    let body = CreateInvocationRequest {
+        deployment_id: None,
+        trigger: None,
+        request: FunctionRequest {
+            method: FunctionRequestMethod::Get,
+            url: "https://function.polymorfa.invalid/test".into(),
+            headers: Default::default(),
+            body_base64: String::new(),
+        },
+    };
+    let functions = client.functions();
+    let invocations = functions.invocations();
+    let invalid = RequestOptions {
+        idempotency_key: Some("not visible".into()),
+        ..Default::default()
+    };
+    assert_eq!(
+        invocations
+            .create(FUNCTION, &body, invalid)
+            .await
+            .unwrap_err()
+            .kind,
+        ErrorKind::Validation
+    );
+    invocations
+        .create(FUNCTION, &body, RequestOptions::default())
+        .await
+        .unwrap_err();
+    let request = server.await.unwrap();
+    let key = request
+        .lines()
+        .find_map(|line| line.strip_prefix("idempotency-key: "))
+        .unwrap();
+    assert_eq!(key.len(), 36);
+}

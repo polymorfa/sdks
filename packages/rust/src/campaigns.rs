@@ -1145,14 +1145,46 @@ pub struct LaunchPlatformCampaignRequest {
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PlatformCampaignLaunchResult {
+pub struct PlatformCampaignOperation {
     pub id: String,
-    pub status: String,
+    pub status: PlatformCampaignStatus,
     pub operation_id: String,
     #[serde(flatten)]
     pub extensions: BTreeMap<String, serde_json::Value>,
 }
+/// The result of `stop`. `operation_id` is `None` when nothing was sending and the stop took
+/// effect at once.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PlatformCampaignStopResult {
+    pub id: String,
+    pub status: PlatformCampaignStatus,
+    #[serde(deserialize_with = "required_nullable")]
+    pub operation_id: Option<String>,
+    #[serde(flatten)]
+    pub extensions: BTreeMap<String, serde_json::Value>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct PlatformCampaignRemoval {
+    pub removed: bool,
+}
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DuplicatePlatformCampaignRequest {
+    pub project_id: String,
+    /// Name of the copy, 1 to 200 characters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RequeuePlatformCampaignRequest {
+    pub project_id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub include_skipped_error: Option<bool>,
+}
 
+wire_enum!(PlatformCampaignStatus{Draft="draft",Running="running",Paused="paused",Cancelling="cancelling",Cancelled="cancelled",Completed="completed",Failed="failed",Archived="archived"});
 pub type PlatformCampaignPayload = BTreeMap<String, serde_json::Value>;
 pub struct PlatformCampaigns<'a>(pub(crate) &'a HttpTransport);
 fn platform_campaign(id: &str) -> String {
@@ -1274,7 +1306,7 @@ impl PlatformCampaigns<'_> {
         id: &str,
         params: &PlatformCampaignParameters,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignRemoval>>> {
         self.0
             .request::<_, ()>(
                 Method::DELETE,
@@ -1290,7 +1322,7 @@ impl PlatformCampaigns<'_> {
         id: &str,
         body: &LaunchPlatformCampaignRequest,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignLaunchResult>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignOperation>>> {
         if !crate::campaign_existing::uuid(&body.project_id)
             || body.scheduled_at.is_some_and(|n| !n.is_finite())
         {
@@ -1309,31 +1341,31 @@ impl PlatformCampaigns<'_> {
     pub async fn pause(
         &self,
         id: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &PlatformCampaignParameters,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignOperation>>> {
         self.action(id, "pause", body, options.idempotent()).await
     }
     pub async fn resume(
         &self,
         id: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &PlatformCampaignParameters,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignOperation>>> {
         self.action(id, "resume", body, options.idempotent()).await
     }
     pub async fn stop(
         &self,
         id: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &PlatformCampaignParameters,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignStopResult>>> {
         self.action(id, "stop", body, options.idempotent()).await
     }
     pub async fn archive(
         &self,
         id: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &PlatformCampaignParameters,
         options: RequestOptions,
     ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
         self.action(id, "archive", body, options).await
@@ -1341,15 +1373,15 @@ impl PlatformCampaigns<'_> {
     pub async fn duplicate(
         &self,
         id: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &DuplicatePlatformCampaignRequest,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaign>>> {
         self.action(id, "duplicate", body, options).await
     }
     pub async fn requeue(
         &self,
         id: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &RequeuePlatformCampaignRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
         self.action(id, "requeue", body, options).await
@@ -1359,7 +1391,7 @@ impl PlatformCampaigns<'_> {
         id: &str,
         body: &ReschedulePlatformCampaignRequest,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignOperation>>> {
         self.0
             .request(
                 Method::POST,
@@ -1496,19 +1528,19 @@ impl PlatformCampaigns<'_> {
             )
             .await
     }
-    async fn action(
+    async fn action<T: serde::de::DeserializeOwned>(
         &self,
         id: &str,
         action: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &impl Serialize,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<T>>> {
         self.0
             .request(
                 Method::POST,
                 &format!("{}/{action}", platform_campaign(id)),
                 &[],
-                body,
+                Some(body),
                 options,
             )
             .await

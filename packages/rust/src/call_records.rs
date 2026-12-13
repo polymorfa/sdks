@@ -35,7 +35,7 @@ model!(CallEndReason {
 });
 model!(CallParticipant {id:String,state:ParticipantState,first_seen_at:String,updated_at:String,left_reason:Option<String>});
 model!(CallConnection {id:String,participant:String,transport:ConnectionTransport,joined_at:Option<String>,left_at:Option<String>,reason:Option<ConnectionReason>});
-model!(CallTelemetry {status:TelemetryStatus,source:TelemetrySource,setup_ms:Option<f64>,ring_ms:Option<f64>,codec:Option<String>,jitter_ms:Option<f64>,packets_lost:Option<u64>,rtt_ms:Option<f64>,received_kbps:Option<f64>,sent_kbps:Option<f64>});
+model!(CallTelemetry {status:TelemetryStatus,source:TelemetrySource,setup_ms:Option<f64>,ring_ms:Option<f64>,codec:Option<String>,jitter_ms:Option<f64>,packets_lost:Option<i64>,rtt_ms:Option<f64>,received_kbps:Option<f64>,sent_kbps:Option<f64>});
 model!(AppQuality {reported_at:String,rtt_ms:Option<f64>,jitter_ms:Option<f64>,packets_lost:Option<u64>,packets_received:Option<u64>,audio_codec:Option<String>,video_codec:Option<String>,candidate_type:Option<CandidateType>,reconnects:Option<u32>});
 model!(AppError {
     code: String,

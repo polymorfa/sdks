@@ -443,7 +443,8 @@ impl From<MediaSource> for MediaContent {
 #[non_exhaustive]
 pub enum ImageQuality {
     Standard,
-    /// Ask for a WhatsApp HD pair. The response has `hd_message_id` when one was sent.
+    /// Ask for a WhatsApp HD pair. HD pairs are not sent yet: the image is sent once, as
+    /// supplied, and the response has no `hd_message_id`.
     Hd,
     /// A value newer than this SDK.
     #[serde(untagged)]

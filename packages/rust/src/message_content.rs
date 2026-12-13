@@ -8,9 +8,15 @@ pub struct PhoneNumberRequest {}
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum StickerSource {
-    Descriptor { descriptor: MediaSendDescriptor },
-    Url { url: String },
-    Base64 { base64: String },
+    Descriptor {
+        descriptor: Box<MediaSendDescriptor>,
+    },
+    Url {
+        url: String,
+    },
+    Base64 {
+        base64: String,
+    },
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -34,7 +40,10 @@ impl From<StickerSource> for StickerContent {
 }
 impl From<MediaSendDescriptor> for StickerContent {
     fn from(descriptor: MediaSendDescriptor) -> Self {
-        StickerSource::Descriptor { descriptor }.into()
+        StickerSource::Descriptor {
+            descriptor: Box::new(descriptor),
+        }
+        .into()
     }
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]

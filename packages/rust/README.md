@@ -181,8 +181,8 @@ retries only:
 
 It follows `Retry-After` and stops when the API returns a stored result.
 
-Message sends, reactions, outbound calls, campaign test sends, and webhook, event replay,
-delivery retry and Customer writes get a generated key when you do not set one. Set your own
+Message sends, reactions, outbound calls, campaign sends, function invocations, and webhook,
+event replay, delivery retry and Customer writes get a generated key when you do not set one. Set your own
 key when your application can repeat the operation:
 
 ```rust,no_run
@@ -323,13 +323,10 @@ Send media from a public URL or as base64:
 ```rust,no_run
 # async fn run(client: &polymorfa_sdk::MessagingClient) -> polymorfa_sdk::Result<()> {
 use polymorfa_sdk::models::{
-    ConversationReference, ImageQuality, MediaContent, MessageContent, SendMessageRequest,
+    ConversationReference, MediaContent, MessageContent, SendMessageRequest,
 };
 
-let mut image: polymorfa_sdk::models::ImageMediaContent =
-    MediaContent::url("https://example.com/receipt.jpg").into();
-image.quality = Some(ImageQuality::Hd);
-
+let image = MediaContent::url("https://example.com/receipt.jpg").into();
 let mut message =
     SendMessageRequest::text(ConversationReference::phone("+15551234567"), "");
 message.content = MessageContent::Image { image };

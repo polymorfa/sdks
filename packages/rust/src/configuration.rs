@@ -352,6 +352,12 @@ pub struct TestingConfiguration {
 }
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct QuickLinkTestingConfiguration {
+    /// How the test Connection reaches WhatsApp. `Hybrid` needs the `Pro` tier.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub method: Option<crate::testing::TestingMethod>,
+    /// Defaults to `Standard`. Test Connections use no credits.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tier: Option<crate::platform_connections::ConnectionTier>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]

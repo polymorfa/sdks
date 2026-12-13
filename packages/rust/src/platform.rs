@@ -82,12 +82,6 @@ impl TeamClient {
     pub fn members(&self) -> crate::team::Members<'_> {
         crate::team::Members(&self.http)
     }
-    pub fn api_keys(&self) -> crate::team::ApiKeys<'_> {
-        crate::team::ApiKeys(&self.http)
-    }
-    pub fn project_tokens(&self) -> crate::team::ProjectTokens<'_> {
-        crate::team::ProjectTokens(&self.http)
-    }
     pub fn audit_logs(&self) -> crate::team::AuditLogs<'_> {
         crate::team::AuditLogs(&self.http)
     }

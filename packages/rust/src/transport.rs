@@ -871,6 +871,7 @@ pub(crate) fn validate_path(path: &str) -> Result<()> {
     if !path.starts_with('/')
         || path.starts_with("//")
         || path.contains(['\\', '?', '#'])
+        || path.contains(char::is_control)
         || decoded.contains('\\')
         || decoded.split('/').any(|p| p == ".." || p == ".")
         || decoded.starts_with("//")

@@ -156,7 +156,7 @@ async fn regional_sip_endpoints_decode_each_region_native_wire() {
         }
         other => panic!("expected an EU address, got {other:?}"),
     }
-    assert!(matches!(regions.br, SipEndpoint::NotHosted { .. }));
+    assert!(matches!(regions.br, SipEndpoint::NotHosted));
 }
 #[tokio::test]
 async fn regional_sip_endpoints_refuse_a_missing_region_native_wire() {

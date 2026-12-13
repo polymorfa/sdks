@@ -45,6 +45,18 @@ pub struct ConnectionBan {
     pub occurred_at: u64,
     pub status: ConnectionBanStatus,
 }
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct CreateOptOutRequest {
+    /// Phone number in international format.
+    pub phone: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+}
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct CreateOptOutsRequest {
+    /// At most 1,000 phone numbers.
+    pub phones: Vec<String>,
+}
 pub struct OptOuts<'a>(pub(crate) &'a HttpTransport);
 pub struct PlatformMedia<'a>(pub(crate) &'a HttpTransport);
 pub struct ConnectionBans<'a>(pub(crate) &'a HttpTransport);
@@ -57,20 +69,26 @@ impl OptOuts<'_> {
     }
     pub async fn create(
         &self,
-        body: Option<&PlatformPayload>,
+        body: &CreateOptOutRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<DataEnvelope<PlatformPayload>>> {
         self.0
-            .request(Method::POST, "/platform/optouts", &[], body, options)
+            .request(Method::POST, "/platform/optouts", &[], Some(body), options)
             .await
     }
     pub async fn create_batch(
         &self,
-        body: Option<&PlatformPayload>,
+        body: &CreateOptOutsRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<DataEnvelope<PlatformPayload>>> {
         self.0
-            .request(Method::POST, "/platform/optouts/batch", &[], body, options)
+            .request(
+                Method::POST,
+                "/platform/optouts/batch",
+                &[],
+                Some(body),
+                options,
+            )
             .await
     }
     pub async fn delete(

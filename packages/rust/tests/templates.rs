@@ -95,12 +95,14 @@ async fn project_draft_templates_definition_and_operations_native_wire() {
             RequestOptions::default()
         )
     );
+    let mut submitted = project_template();
+    submitted["submission"] = json!({"connection":"support","status":"PENDING","autoApproved":false,"metaTemplateId":null});
     wire_messaging!(
         client,
         "POST",
         "/messaging/projects/project/templates/template/submit",
         Some(json!({"connection":"support"})),
-        json!({"success":true,"data":{"accepted":true,"name":"hello"}}),
+        json!({"success":true,"data":submitted}),
         client.templates().submit(
             "project",
             "template",

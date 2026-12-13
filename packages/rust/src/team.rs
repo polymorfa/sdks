@@ -54,45 +54,6 @@ pub struct TeamMember {
 }
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ApiKey {
-    #[serde(rename = "_id")]
-    pub internal_id: String,
-    #[serde(rename = "_creationTime")]
-    pub creation_time: f64,
-    pub id: String,
-    pub key_id: String,
-    pub start: String,
-    pub last4: String,
-    pub team_id: String,
-    pub label: String,
-    pub scopes: u64,
-    pub source: String,
-    pub expires_at: u64,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub last_used: Option<u64>,
-    pub is_active: bool,
-}
-#[derive(Clone, Debug, Deserialize, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ApiKeyDeactivation {
-    pub ok: bool,
-    pub key_id: String,
-}
-#[derive(Clone, Debug, Deserialize, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ProjectToken {
-    pub id: String,
-    pub start: String,
-    pub last4: String,
-    pub label: Option<String>,
-    pub scopes: u64,
-    pub expires_at: Option<u64>,
-    pub created_at: u64,
-    pub last_used_at: Option<u64>,
-    pub revoked_at: Option<u64>,
-}
-#[derive(Clone, Debug, Deserialize, Serialize)]
-#[serde(rename_all = "camelCase")]
 pub struct AuditLog {
     pub id: String,
     pub actor_email: String,
@@ -138,8 +99,6 @@ pub struct SecurityIncidentAcknowledgement {
 }
 pub struct Teams<'a>(pub(crate) &'a HttpTransport);
 pub struct Members<'a>(pub(crate) &'a HttpTransport);
-pub struct ApiKeys<'a>(pub(crate) &'a HttpTransport);
-pub struct ProjectTokens<'a>(pub(crate) &'a HttpTransport);
 pub struct AuditLogs<'a>(pub(crate) &'a HttpTransport);
 pub struct SecurityIncidents<'a>(pub(crate) &'a HttpTransport);
 impl Teams<'_> {
@@ -156,46 +115,6 @@ impl Members<'_> {
         options: RequestOptions,
     ) -> Result<ApiResponse<DataEnvelope<Vec<TeamMember>>>> {
         self.0.get("/platform/members", options).await
-    }
-}
-impl ApiKeys<'_> {
-    pub async fn list(
-        &self,
-        options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<Vec<ApiKey>>>> {
-        self.0.get("/platform/keys", options).await
-    }
-    pub async fn deactivate(
-        &self,
-        key_id: &str,
-        options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<ApiKeyDeactivation>>> {
-        self.0
-            .request::<_, ()>(
-                Method::DELETE,
-                &format!("/platform/keys/{}", encode(key_id)),
-                &[],
-                None,
-                options,
-            )
-            .await
-    }
-}
-impl ProjectTokens<'_> {
-    pub async fn list(
-        &self,
-        project_id: &str,
-        options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<Vec<ProjectToken>>>> {
-        self.0
-            .request::<_, ()>(
-                Method::GET,
-                "/platform/tokens",
-                &[("projectId", project_id.into())],
-                None,
-                options,
-            )
-            .await
     }
 }
 impl AuditLogs<'_> {
