@@ -1,9 +1,9 @@
 import type { HttpTransport } from "../transport/http.js";
 import type { ApiResponse, RequestOptions } from "../transport/types.js";
+import type { StickerType } from "../media/send-descriptor.js";
 import { unwrapResponse, type DataEnvelope } from "../platform/response.js";
 
 export type StickerCollection = "recent" | "favorite";
-export type StickerType = "static" | "animated" | "lottie";
 
 interface StickerDescriptorBase {
   readonly directPath: string;

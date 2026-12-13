@@ -56,17 +56,25 @@ export const POST = route("admin", async ({ body, request }) => {
         },
       );
     case "pause":
-      return campaigns.pause(id);
+      return campaigns.pause(id, scope);
     case "resume":
-      return campaigns.resume(id);
+      return campaigns.resume(id, scope);
     case "stop":
-      return campaigns.stop(id);
+      return campaigns.stop(id, scope);
     case "archive":
-      return campaigns.archive(id);
+      return campaigns.archive(id, scope);
     case "duplicate":
-      return campaigns.duplicate(id, payload);
+      return campaigns.duplicate(id, {
+        ...scope,
+        ...(payload.name === undefined ? {} : { name: text(payload, "name") }),
+      });
     case "requeue":
-      return campaigns.requeue(id, payload);
+      return campaigns.requeue(id, {
+        ...scope,
+        ...(payload.includeSkippedError === undefined
+          ? {}
+          : { includeSkippedError: flag(payload, "includeSkippedError") }),
+      });
     case "analytics":
       return campaigns.analytics(id, scope);
     case "events":

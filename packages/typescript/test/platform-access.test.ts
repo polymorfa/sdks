@@ -2,20 +2,16 @@ import { TEAM_API_KEY } from "./support/credentials.js";
 import { afterEach, describe, expect, expectTypeOf, it } from "vitest";
 
 import {
-  ApiKeysResource,
   AuditLogsResource,
   MembersResource,
   Client,
-  ProjectTokensResource,
   SecurityIncidentsResource,
   ConnectionBansResource,
   type ApiResponse,
-  type ApiKey,
   type AuditLog,
   type DataEnvelope,
   type ManagementOperation,
   type TeamMember,
-  type ProjectToken,
   type SecurityIncident,
   type ConnectionBan,
 } from "../src/index.js";
@@ -58,7 +54,6 @@ async function platformAccessServer(): Promise<{
 
 describe("Client team access and operations", () => {
   it("exports the complete resource and response contracts", () => {
-    expectTypeOf<Client["apiKeys"]>().toEqualTypeOf<ApiKeysResource>();
     expectTypeOf<Client["members"]>().toEqualTypeOf<MembersResource>();
     expectTypeOf<Client["auditLogs"]>().toEqualTypeOf<AuditLogsResource>();
     expectTypeOf<
@@ -68,39 +63,20 @@ describe("Client team access and operations", () => {
       Client["securityIncidents"]
     >().toEqualTypeOf<SecurityIncidentsResource>();
     expectTypeOf<Client>().toHaveProperty("operations");
-    expectTypeOf<
-      Client["projectTokens"]
-    >().toEqualTypeOf<ProjectTokensResource>();
 
-    expectTypeOf<ApiKey>().toHaveProperty("lastUsed");
     expectTypeOf<TeamMember>().toHaveProperty("joinedAt");
     expectTypeOf<AuditLog>().toHaveProperty("metadata");
     expectTypeOf<ConnectionBan>().toHaveProperty("banExpiresAt");
     expectTypeOf<SecurityIncident>().toHaveProperty("acknowledgedAt");
     expectTypeOf<ManagementOperation>().toHaveProperty("capabilities");
-    expectTypeOf<ProjectToken>().toHaveProperty("revokedAt");
   });
 
-  it("lists and deactivates team keys without exposing key material", async () => {
-    const { client, requests } = await platformAccessServer();
-    const listed = await client.apiKeys.list();
-    const deactivated = await client.apiKeys.deactivate("key/a", {
-      idempotencyKey: "deactivate-key-a",
+  it("does not expose key and token management that needs a Console session", () => {
+    const client = new Client({
+      credential: { type: "teamApiKey", value: TEAM_API_KEY },
     });
-
-    expectTypeOf(listed).toEqualTypeOf<
-      ApiResponse<DataEnvelope<readonly ApiKey[]>>
-    >();
-    expectTypeOf(deactivated.data.data).toEqualTypeOf<{
-      readonly ok: true;
-      readonly keyId: string;
-    }>();
-    expect(requests.map(({ method, path }) => `${method} ${path}`)).toEqual([
-      "GET /platform/keys",
-      "DELETE /platform/keys/key%2Fa",
-    ]);
-    expect(requests[1]?.headers["idempotency-key"]).toBe("deactivate-key-a");
-    expect(listed.metadata.requestId).toBe("req_platform_access");
+    expect(client).not.toHaveProperty("apiKeys");
+    expect(client).not.toHaveProperty("projectTokens");
   });
 
   it("lists members but excludes dashboard-only invitations and mutations", async () => {
@@ -177,19 +153,5 @@ describe("Client team access and operations", () => {
       },
     ]);
     expect(requests[1]?.headers["idempotency-key"]).toBe("ack-incident-a");
-  });
-
-  it("retrieves durable operation state and requires a project for token metadata", async () => {
-    const { client, requests } = await platformAccessServer();
-    const tokens = await client.projectTokens.list("project/a", {
-      timeoutMs: 5_000,
-    });
-
-    expectTypeOf(tokens).toEqualTypeOf<
-      ApiResponse<DataEnvelope<readonly ProjectToken[]>>
-    >();
-    expect(requests.map(({ method, path }) => `${method} ${path}`)).toEqual([
-      "GET /platform/tokens?projectId=project%2Fa",
-    ]);
   });
 });

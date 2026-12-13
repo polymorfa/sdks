@@ -61,7 +61,7 @@ export interface WhatsAppUploadLocation {
 
 /**
  * Moves encrypted bytes to WhatsApp's media hosts. The SDK ships `relay`
- * (through the connection's own connection) and `direct` (from your network).
+ * (through Polymorfa) and `direct` (from your network).
  */
 export interface WhatsAppMediaUploadTransport {
   readonly name: string;
@@ -74,12 +74,14 @@ export interface WhatsAppMediaUploadTransport {
 
 export type WhatsAppMediaEgress = "relay" | "direct";
 
-export interface UploadWhatsAppMediaOptions {
-  readonly mediaType: WhatsAppUploadMediaType;
+export interface UploadWhatsAppMediaOptions<
+  MediaType extends WhatsAppUploadMediaType = WhatsAppUploadMediaType,
+> {
+  readonly mediaType: MediaType;
   readonly mimetype?: string;
   /**
    * `relay` (default) sends ciphertext to Polymorfa, which forwards it to
-   * WhatsApp over the connection's connection. `direct` uploads from this
+   * WhatsApp. `direct` uploads from this
    * process with a short-lived grant. Pass a transport to use your own.
    */
   readonly egress?: WhatsAppMediaEgress | WhatsAppMediaUploadTransport;
@@ -96,8 +98,10 @@ export interface UploadWhatsAppMediaOptions {
  * Upload result: the location plus everything needed to send the media.
  * `mediaKey` is secret; never log it.
  */
-export interface WhatsAppMediaUploadResult
-  extends EncryptedWhatsAppMediaInfo, WhatsAppUploadLocation {
+export interface WhatsAppMediaUploadResult<
+  MediaType extends WhatsAppUploadMediaType = WhatsAppUploadMediaType,
+>
+  extends EncryptedWhatsAppMediaInfo<MediaType>, WhatsAppUploadLocation {
   readonly egress: string;
 }
 
@@ -290,14 +294,16 @@ function verifyPass(
  * is encrypted into memory once.
  * @internal
  */
-export async function prepareWhatsAppUpload(
+export async function prepareWhatsAppUpload<
+  MediaType extends WhatsAppUploadMediaType,
+>(
   source: WhatsAppMediaSource,
   options: Pick<
-    UploadWhatsAppMediaOptions,
+    UploadWhatsAppMediaOptions<MediaType>,
     "mediaType" | "mimetype" | "encryptor" | "maxBytes"
   >,
 ): Promise<{
-  readonly info: EncryptedWhatsAppMediaInfo;
+  readonly info: EncryptedWhatsAppMediaInfo<MediaType>;
   readonly body: WhatsAppEncryptedUploadBody;
 }> {
   const encryptor = options.encryptor ?? webCryptoMediaEncryptor;
@@ -773,11 +779,11 @@ export class WhatsAppMediaResource {
     this.#api = new DirectMediaApi(transport, credentialType);
   }
 
-  async upload(
+  async upload<MediaType extends WhatsAppUploadMediaType>(
     connection: string,
     source: WhatsAppMediaSource,
-    options: UploadWhatsAppMediaOptions,
-  ): Promise<WhatsAppMediaUploadResult> {
+    options: UploadWhatsAppMediaOptions<MediaType>,
+  ): Promise<WhatsAppMediaUploadResult<MediaType>> {
     if (typeof connection !== "string" || connection.length === 0) {
       throw new PolymorfaConfigurationError(
         "connection must be a non-empty string.",

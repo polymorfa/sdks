@@ -9,11 +9,8 @@ instantly and stay current. It accepts the same event envelope as webhooks,
 files each kind of data into its own store, and feeds the
 `@polymorfa/ui-kit` conversation controller.
 
-> Polymorfa plans a client-token event stream that carries the webhook event
-> shapes, limited to what the client token allows. It is not available yet.
-> Until it is, stream events from your own backend with
-> `fromEventSource()` or `fromEventStream()`, or replay a backfill with
-> `fromIterable()`.
+Stream events from your own backend with `fromEventSource()` or
+`fromEventStream()`, or replay stored events with `fromIterable()`.
 
 ## Architecture
 
@@ -22,7 +19,6 @@ flowchart LR
   P[Polymorfa] -- webhooks --> B[Your backend]
   B -- stores --> DB[(Your database)]
   B -- SSE or WebSocket --> S[connectEventSource]
-  P -. planned client-token SSE .-> S
   DB -- history load --> C
   S -- ingest --> R[Reducers]
   R --> I[(IndexedDB stores)]

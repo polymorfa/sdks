@@ -586,41 +586,58 @@ describe("2026-10-14 typed campaign and custody consumers", () => {
       (await c.team.audienceProfiles.retrieve(phone)).data.data,
     ).toMatchObject({ attributes: { "0": 0, null: null }, extra: {} });
   });
-  it.each([
-    "toString",
-    "constructor",
-    "__proto__",
-    { toString: "private" },
-    null,
-    1,
-  ])("rejects unknown remote discriminators safely: %j", async (kind) => {
-    const malformed = {
-      ...savedFlow,
-      definition: {
-        entryNodeId: "x",
-        nodes: [{ id: "x", edges: [], send: { kind } }],
-      },
-    };
-    const server = await startTestServer(() => ({
-      headers: {
-        "content-type": "application/json",
-        "x-request-id": "safe-id",
-      },
-      body: JSON.stringify({ data: malformed }),
-    }));
-    servers.push(server);
-    const error = await clients(server.url)
-      .project.campaigns.getReplyFlow(flowId)
-      .catch((value: unknown) => value);
-    expect(error).toBeInstanceOf(PolymorfaServerError);
-    expect(error).toMatchObject({
-      code: "invalid_response",
-      requestId: "safe-id",
-      metadata: { status: 200 },
-    });
-    expect(error).not.toHaveProperty("details", malformed);
-    expect(String(error)).not.toContain("private");
-  });
+  it.each(["carousel", "toString", "constructor", "__proto__"])(
+    "returns reply flows with message kinds it does not know: %s",
+    async (kind) => {
+      const added = {
+        ...savedFlow,
+        definition: {
+          entryNodeId: "x",
+          nodes: [{ id: "x", edges: [], send: { kind } }],
+        },
+      };
+      const server = await startTestServer(() => ({
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ data: added }),
+      }));
+      servers.push(server);
+      const flow = await clients(server.url).project.campaigns.getReplyFlow(
+        flowId,
+      );
+      expect(flow.data.data).toEqual(added);
+    },
+  );
+  it.each([{ toString: "private" }, null, 1])(
+    "rejects malformed remote discriminators safely: %j",
+    async (kind) => {
+      const malformed = {
+        ...savedFlow,
+        definition: {
+          entryNodeId: "x",
+          nodes: [{ id: "x", edges: [], send: { kind } }],
+        },
+      };
+      const server = await startTestServer(() => ({
+        headers: {
+          "content-type": "application/json",
+          "x-request-id": "safe-id",
+        },
+        body: JSON.stringify({ data: malformed }),
+      }));
+      servers.push(server);
+      const error = await clients(server.url)
+        .project.campaigns.getReplyFlow(flowId)
+        .catch((value: unknown) => value);
+      expect(error).toBeInstanceOf(PolymorfaServerError);
+      expect(error).toMatchObject({
+        code: "invalid_response",
+        requestId: "safe-id",
+        metadata: { status: 200 },
+      });
+      expect(error).not.toHaveProperty("details", malformed);
+      expect(String(error)).not.toContain("private");
+    },
+  );
   it.each([
     [
       "false Messaging success",

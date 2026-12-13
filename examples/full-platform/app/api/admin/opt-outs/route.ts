@@ -1,22 +1,26 @@
 import { team } from "../../../../lib/polymorfa.js";
 import {
   action,
-  object,
   route,
   text,
+  texts,
   unknownAction,
 } from "../../../../lib/route.js";
 
-// The opt-out contract leaves request payloads open, so `payload` is forwarded.
 export const GET = route("admin", () => team().optOuts.list());
 
 export const POST = route("admin", async ({ body }) => {
   const optOuts = team().optOuts;
   switch (action(body)) {
     case "create":
-      return optOuts.create(object(body, "payload"));
+      return optOuts.create({
+        phone: text(body, "phone"),
+        ...(body.note === undefined ? {} : { note: text(body, "note") }),
+      });
     case "createBatch":
-      return optOuts.createBatch(object(body, "payload"));
+      return optOuts.createBatch({
+        phones: texts(body, "phones"),
+      });
     case "delete":
       return optOuts.delete(text(body, "phone"));
     default:

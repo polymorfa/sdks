@@ -26,8 +26,8 @@ const map =
   (shape: Shape): Shape =>
   (v) =>
     record(v) && Object.values(v).every(shape);
-// Response extensions remain available. Request-only closed fields and byte
-// quotas must not reject normalized server responses.
+// Checks structure only. Unknown fields and enum values pass, because the API
+// can add both.
 const object =
   (
     fields: Readonly<Record<string, Shape>>,
@@ -38,8 +38,7 @@ const object =
     Object.entries(fields).every(([key, shape]) =>
       own(v, key) ? shape(v[key]) : optional.includes(key),
     );
-const source = one("api", "csv", "form");
-const provenance = { source, reference: string };
+const provenance = { source: string, reference: string };
 const scalar: Shape = (v) => v === null || string(v) || number(v) || boolean(v);
 const profile = object({
   id: string,
@@ -53,7 +52,7 @@ const profile = object({
 });
 const consent = object({
   ...provenance,
-  purpose: one("campaigns"),
+  purpose: string,
   allowed: boolean,
   assertedAt: integer,
   id: string,
@@ -65,13 +64,12 @@ const branch =
   (v) =>
     record(v) &&
     typeof v.kind === "string" &&
-    own(shapes, v.kind) &&
-    (shapes[v.kind]?.(v) ?? false);
+    (!own(shapes, v.kind) || shapes[v.kind]!(v));
 const send = branch({
-  text: object({ kind: one("text"), text: string }),
+  text: object({ kind: string, text: string }),
   buttons: object(
     {
-      kind: one("buttons"),
+      kind: string,
       body: string,
       footer: string,
       buttons: list(object({ id: string, text: string })),
@@ -80,7 +78,7 @@ const send = branch({
   ),
   list: object(
     {
-      kind: one("list"),
+      kind: string,
       body: string,
       buttonText: string,
       footer: string,
@@ -94,7 +92,7 @@ const send = branch({
   ),
   flow_form: object(
     {
-      kind: one("flow_form"),
+      kind: string,
       flowId: string,
       body: string,
       buttonText: string,
@@ -106,24 +104,21 @@ const send = branch({
 });
 const match = branch({
   choice: object({
-    kind: one("choice"),
-    replyKind: one("button", "list"),
+    kind: string,
+    replyKind: string,
     id: string,
   }),
   keyword: object({
-    kind: one("keyword"),
-    value: (value) =>
-      string(value) &&
-      (value as string).length >= 1 &&
-      (value as string).length <= 64,
+    kind: string,
+    value: string,
   }),
-  flow_submission: object({ kind: one("flow_submission") }),
+  flow_submission: object({ kind: string }),
 });
 
 const models = {
   custody: object({
-    signalModeDefault: nullable(one("standard", "zero_knowledge")),
-    effectiveSignalMode: one("standard", "zero_knowledge"),
+    signalModeDefault: nullable(string),
+    effectiveSignalMode: string,
     revision: integer,
   }),
   replyFlow: object({
@@ -146,7 +141,7 @@ const models = {
   testSend: object({
     id: string,
     campaignId: string,
-    status: one("sent"),
+    status: string,
     from: object({ connectionId: string, phone: string }),
     to: string,
     messageId: nullable(string),
@@ -165,9 +160,9 @@ const models = {
     object({
       id: string,
       campaignId: string,
-      action: one("launch", "resume", "reschedule"),
-      status: one("pending", "approved", "rejected", "superseded", "expired"),
-      reasons: list(one("audience_threshold", "agent_request")),
+      action: string,
+      status: string,
+      reasons: list(string),
       recipientCount: integer,
       scheduledAt: nullable(integer),
       requestedBy: object({ type: string, id: string }),
@@ -191,13 +186,11 @@ const models = {
   }),
   import: object({
     id: string,
-    state: one("queued", "completed", "cancelled"),
+    state: string,
     totalValid: integer,
     invalidCount: integer,
     invalidSamples: list(object({ row: integer, reason: string })),
-    conflictSamples: list(
-      object({ row: integer, reason: one("quota", "revision_conflict") }),
-    ),
+    conflictSamples: list(object({ row: integer, reason: string })),
     processedValid: integer,
     createdCount: integer,
     updatedCount: integer,
@@ -209,7 +202,7 @@ const models = {
   retarget: object({
     id: string,
     name: string,
-    source: one("campaign"),
+    source: string,
     recipientCount: integer,
     fileId: nullable(string),
     columns: nullable(list(string)),
@@ -218,24 +211,16 @@ const models = {
     createdAt: integer,
     updatedAt: integer,
     sourceCampaignId: string,
-    outcome: one(
-      "delivered",
-      "not_delivered",
-      "read",
-      "not_read",
-      "replied",
-      "not_replied",
-      "failed",
-    ),
+    outcome: string,
     matchedCount: integer,
     optedOutCount: integer,
   }),
   stopSettings: object({
     teamId: string,
     enabled: boolean,
-    locale: nullable(one("en", "pt-BR", "es")),
+    locale: nullable(string),
     revision: integer,
-    textRevision: one(1),
+    textRevision: integer,
     acknowledgement: nullable(string),
     updatedAt: nullable(integer),
   }),
@@ -250,22 +235,22 @@ const models = {
     }),
   }),
   groupCapabilities: object({
-    status: one("synced", "unknown"),
+    status: string,
     syncedAt: nullable(string),
     checkedAt: nullable(string),
     capabilities: list(
       object({
         key: string,
-        kind: one("feature"),
-        unit: one(null),
+        kind: string,
+        unit: nullable(string),
         value: nullable(boolean),
-        source: nullable(one("server", "client_default")),
+        source: nullable(string),
       }),
     ),
   }),
 } satisfies Record<string, Shape>;
 
-/** @internal Successful supplement JSON is checked before typed exposure. */
+/** @internal Checks the structure of a successful response. */
 export async function requestContract<T>(
   transport: HttpTransport,
   request: RawRequest,
@@ -308,13 +293,8 @@ export async function requestContract<T>(
 const phoneModels = {
   mode: object({
     connection: string,
-    accountType: one(
-      "whatsapp_app",
-      "business_app",
-      "meta_cloud",
-      "meta_coexistence",
-    ),
-    primaryPlatform: nullable(one("android", "ios")),
+    accountType: string,
+    primaryPlatform: nullable(string),
     changed: boolean,
     unlinkedDevices: list(integer),
   }),
@@ -331,7 +311,7 @@ const phoneModels = {
     unlinked: one(true),
   }),
 };
-/** @internal Testing-phone endpoints return bare JSON, including accepted202. */
+/** @internal Testing-phone endpoints return bare JSON, including 202 responses. */
 export async function requestPhone<T>(
   transport: HttpTransport,
   request: RawRequest,

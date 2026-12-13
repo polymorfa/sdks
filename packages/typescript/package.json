@@ -1,7 +1,7 @@
 {
   "name": "@polymorfa/sdk",
   "version": "0.1.0-dev.0",
-  "description": "Handwritten Polymorfa server SDK for TypeScript, Node.js, and edge runtimes",
+  "description": "Polymorfa SDK for TypeScript and JavaScript on Node.js, Bun, Deno and edge runtimes",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -12,7 +12,7 @@
   "bugs": {
     "url": "https://github.com/polymorfa/sdks/issues"
   },
-  "homepage": "https://github.com/polymorfa/sdks#readme",
+  "homepage": "https://github.com/polymorfa/sdks/tree/main/packages/typescript#readme",
   "keywords": [
     "polymorfa",
     "messaging",

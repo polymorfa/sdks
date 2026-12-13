@@ -167,8 +167,8 @@ export interface WhatsAppRecipientActivity {
   rows: WhatsAppRecipientActivityRow[];
 }
 export interface WhatsAppConversationGroup {
-  recipientCountry?: string;
-  recipientDeviceCount?: RecipientDeviceCount;
+  recipientCountry: string;
+  recipientDeviceCount: RecipientDeviceCount;
   ts: number;
   messageType:
     | "text"

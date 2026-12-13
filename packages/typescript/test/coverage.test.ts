@@ -670,9 +670,7 @@ describe("coverage checker", () => {
     );
 
     expect(mappings).toMatchObject({
-      // polymorfa/polymorfa#887 moved key management to dashboard-identity
-      // Console routes; the SDK's Client.apiKeys methods still target the
-      // retired /platform/keys paths and await a removal decision.
+      // Key management needs a signed-in Console user, so the SDK has none.
       deactivateApiKey: { status: "excluded" },
       listApiKeys: { status: "excluded" },
       listMembers: {

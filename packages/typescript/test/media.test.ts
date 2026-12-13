@@ -52,7 +52,7 @@ describe("MessagingClient media", () => {
       readonly mimeType: string;
       readonly fileLength: number;
       readonly persisted: boolean;
-      readonly s3Url?: string | null;
+      readonly s3Url?: string;
     }>();
     expectTypeOf<
       MessagingClient["media"]

@@ -22403,7 +22403,6 @@
       "operationId": "deactivateApiKey",
       "reason": "No longer in the API specification at contract revision f180dc1ee2 of polymorfa/polymorfa#887 under this path or operation. The SDK methods named below still target it and are pending a removal or update decision.",
       "sdkMethods": {
-        "typescript": "Client.apiKeys.deactivate",
         "go": "TeamClient.APIKeys.Deactivate",
         "python": "AsyncClient.api_keys.deactivate",
         "php": "Client::apiKeys.deactivate",
@@ -22418,7 +22417,6 @@
       "operationId": "listApiKeys",
       "reason": "No longer in the API specification at contract revision f180dc1ee2 of polymorfa/polymorfa#887 under this path or operation. The SDK methods named below still target it and are pending a removal or update decision.",
       "sdkMethods": {
-        "typescript": "Client.apiKeys.list",
         "go": "TeamClient.APIKeys.List",
         "python": "AsyncClient.api_keys.list",
         "php": "Client::apiKeys.list",
@@ -22433,7 +22431,6 @@
       "operationId": "listPolymorfaTokens",
       "reason": "No longer in the API specification at contract revision f180dc1ee2 of polymorfa/polymorfa#887 under this path or operation. The SDK methods named below still target it and are pending a removal or update decision.",
       "sdkMethods": {
-        "typescript": "Client.projectTokens.list",
         "go": "TeamClient.ProjectTokens.List",
         "python": "AsyncClient.project_tokens.list",
         "php": "Client::projectTokens.list",

@@ -1,78 +1,178 @@
 import { PolymorfaConfigurationError } from "../errors.js";
-import type { EncryptedWhatsAppMediaInfo } from "./encrypt.js";
+import type {
+  EncryptedWhatsAppMediaInfo,
+  WhatsAppUploadMediaType,
+} from "./encrypt.js";
 import type { WhatsAppUploadLocation } from "./upload.js";
 import { contractFields } from "../campaign-contract-validation.js";
 
-/**
- * A pre-uploaded attachment for a message send. Binary fields are standard
- * base64. `mediaKey` decrypts the file: standard connections send it to Polymorfa's send API
- * and never log it.
- * @experimental Requires the 2026-10-14 API contract.
- */
-export interface WhatsAppMediaSendDescriptor {
+export type StickerType = "static" | "animated" | "lottie";
+
+interface MediaDescriptorBase {
   readonly directPath: string;
+  /** Base64 key that decrypts the file. Never log it. */
   readonly mediaKey: string;
   readonly fileSha256: string;
   readonly fileEncSha256: string;
   readonly fileLength: number;
-  readonly mimeType: string;
   readonly url: string;
+  /** Unix seconds. */
   readonly mediaKeyTimestamp?: number;
-  readonly isAnimated?: boolean;
-  /** JPEG thumbnail, base64. */
-  readonly thumbnail?: string;
+}
+
+/** Pixels, 1 to 65536. Set both or neither. */
+interface MediaDescriptorSize {
   readonly width?: number;
   readonly height?: number;
-  /** Duration in whole seconds for audio, voice notes and video. */
+}
+
+interface MediaDescriptorThumbnail {
+  /** Base64 JPEG of at most 16 KiB. Linked Devices connections only. */
+  readonly thumbnail?: string;
+}
+
+/**
+ * Media you encrypted and uploaded yourself. Binary fields are standard
+ * base64. Sending a descriptor gives Polymorfa the `mediaKey` that decrypts
+ * the file.
+ */
+export interface ImageMediaDescriptor
+  extends MediaDescriptorBase, MediaDescriptorSize, MediaDescriptorThumbnail {
+  readonly mimeType: string;
+}
+
+export interface VideoMediaDescriptor
+  extends MediaDescriptorBase, MediaDescriptorSize, MediaDescriptorThumbnail {
+  readonly mimeType: string;
+  /** Duration in whole seconds. */
   readonly seconds?: number;
-  /** Voice-note waveform, base64 (64–192 bytes). */
+}
+
+export interface FileMediaDescriptor
+  extends MediaDescriptorBase, MediaDescriptorThumbnail {
+  readonly mimeType: string;
+}
+
+export interface VoiceMediaDescriptor extends MediaDescriptorBase {
+  readonly mimeType: string;
+  /** Duration in whole seconds. */
+  readonly seconds?: number;
+  /** Voice-note waveform, base64 of 64 to 192 bytes. */
   readonly waveform?: string;
 }
+
+export type StickerMediaDescriptor = MediaDescriptorBase &
+  MediaDescriptorSize &
+  (
+    | {
+        readonly mimeType: "image/webp";
+        readonly stickerType?: "static" | "animated";
+      }
+    | { readonly mimeType: "application/was"; readonly stickerType: "lottie" }
+  );
+
+export interface StickerPackMediaDescriptor extends MediaDescriptorBase {
+  readonly mimeType: "application/zip";
+}
+
+export interface StickerPackThumbnailDescriptor
+  extends MediaDescriptorBase, MediaDescriptorSize {
+  readonly mimeType: "image/png";
+}
+
+interface DescriptorByMediaType {
+  readonly image: ImageMediaDescriptor;
+  readonly video: VideoMediaDescriptor;
+  readonly audio: VoiceMediaDescriptor;
+  readonly ptt: VoiceMediaDescriptor;
+  readonly document: FileMediaDescriptor;
+  readonly sticker: StickerMediaDescriptor;
+}
+
+/** The send descriptor for one upload media type. */
+export type WhatsAppMediaSendDescriptor<
+  MediaType extends WhatsAppUploadMediaType = WhatsAppUploadMediaType,
+> = DescriptorByMediaType[MediaType];
 
 export interface WhatsAppMediaSendMetadata {
   /** Overrides the mimetype recorded at encryption time. */
   readonly mimetype?: string;
+  /** JPEG preview for an image, video or document. */
   readonly thumbnail?: Uint8Array;
   readonly width?: number;
   readonly height?: number;
   readonly seconds?: number;
   readonly waveform?: Uint8Array;
   readonly mediaKeyTimestamp?: number;
-  readonly isAnimated?: boolean;
+  /** Stickers only. Required as `lottie` when the MIME type is `application/was`. */
+  readonly stickerType?: StickerType;
 }
 
-/** @internal Hand-authored sticker descriptors use the same checks as builders. */
+const STICKER_SOURCES = ["url", "base64", "descriptor"];
+const STICKER_TYPES: Readonly<Record<string, readonly StickerType[]>> = {
+  "image/webp": ["static", "animated"],
+  "application/was": ["lottie"],
+};
+
+function invalidSticker(field: string): never {
+  throw new PolymorfaConfigurationError(`Invalid ${field}.`, field);
+}
+
+/** @internal Checks a sticker before it is sent. */
 export function validateStickerContent(value: unknown): void {
-  const media = contractFields(
+  const sticker = contractFields(
     value,
-    ["descriptor"],
-    ["descriptor"],
+    [...STICKER_SOURCES, "emojis", "accessibilityLabel"],
+    [],
     "sticker",
   );
+  if (STICKER_SOURCES.filter((key) => sticker[key] !== undefined).length !== 1)
+    throw new PolymorfaConfigurationError(
+      "A sticker needs exactly one of url, base64 or descriptor.",
+      "sticker",
+    );
+  for (const [key, limit] of [
+    ["url", 4096],
+    ["base64", 28_000_000],
+  ] as const) {
+    const source = sticker[key];
+    if (
+      source !== undefined &&
+      (typeof source !== "string" || !source || source.length > limit)
+    )
+      invalidSticker(`sticker.${key}`);
+  }
+  const { emojis, accessibilityLabel } = sticker;
+  if (
+    emojis !== undefined &&
+    (!Array.isArray(emojis) ||
+      emojis.length > 10 ||
+      emojis.some((emoji) => typeof emoji !== "string" || !emoji))
+  )
+    invalidSticker("sticker.emojis");
+  if (
+    accessibilityLabel !== undefined &&
+    typeof accessibilityLabel !== "string"
+  )
+    invalidSticker("sticker.accessibilityLabel");
+  if (sticker.descriptor !== undefined)
+    validateStickerDescriptor(sticker.descriptor);
+}
+
+function validateStickerDescriptor(value: unknown): void {
+  const required = [
+    "directPath",
+    "mediaKey",
+    "fileSha256",
+    "fileEncSha256",
+    "fileLength",
+    "mimeType",
+    "url",
+  ];
   const d = contractFields(
-    media.descriptor,
-    [
-      "directPath",
-      "mediaKey",
-      "fileSha256",
-      "fileEncSha256",
-      "fileLength",
-      "mimeType",
-      "url",
-      "width",
-      "height",
-      "mediaKeyTimestamp",
-      "isAnimated",
-    ],
-    [
-      "directPath",
-      "mediaKey",
-      "fileSha256",
-      "fileEncSha256",
-      "fileLength",
-      "mimeType",
-      "url",
-    ],
+    value,
+    [...required, "width", "height", "mediaKeyTimestamp", "stickerType"],
+    required,
     "sticker.descriptor",
   );
   const bytes = (key: string): Uint8Array => {
@@ -87,10 +187,10 @@ export function validateStickerContent(value: unknown): void {
   for (const key of ["width", "height", "mediaKeyTimestamp"])
     if (Object.hasOwn(d, key) && typeof d[key] !== "number")
       throw new PolymorfaConfigurationError("Invalid sticker metadata.", key);
-  if (Object.hasOwn(d, "isAnimated") && typeof d.isAnimated !== "boolean")
+  if (Object.hasOwn(d, "stickerType") && typeof d.stickerType !== "string")
     throw new PolymorfaConfigurationError(
-      "Invalid sticker animation flag.",
-      "isAnimated",
+      "Invalid sticker type.",
+      "stickerType",
     );
   toWhatsAppMediaSendDescriptor(
     {
@@ -110,12 +210,22 @@ export function validateStickerContent(value: unknown): void {
       ...(Object.hasOwn(d, "mediaKeyTimestamp")
         ? { mediaKeyTimestamp: d.mediaKeyTimestamp as number }
         : {}),
-      ...(Object.hasOwn(d, "isAnimated")
-        ? { isAnimated: d.isAnimated as boolean }
+      ...(Object.hasOwn(d, "stickerType")
+        ? { stickerType: d.stickerType as StickerType }
         : {}),
     },
   );
 }
+
+/** Metadata each media type accepts besides the MIME type and key timestamp. */
+const METADATA: Readonly<Record<WhatsAppUploadMediaType, readonly string[]>> = {
+  image: ["thumbnail", "width", "height"],
+  video: ["thumbnail", "width", "height", "seconds"],
+  document: ["thumbnail"],
+  audio: ["seconds", "waveform"],
+  ptt: ["seconds", "waveform"],
+  sticker: ["width", "height", "stickerType"],
+};
 
 function base64(bytes: Uint8Array): string {
   let binary = "";
@@ -141,10 +251,28 @@ function nonNegativeInteger(
  * Builds the send descriptor from an upload result (or any encryption result
  * plus location) and optional display metadata.
  */
-export function toWhatsAppMediaSendDescriptor(
-  upload: EncryptedWhatsAppMediaInfo & WhatsAppUploadLocation,
+export function toWhatsAppMediaSendDescriptor<
+  MediaType extends WhatsAppUploadMediaType,
+>(
+  upload: EncryptedWhatsAppMediaInfo<MediaType> & WhatsAppUploadLocation,
   metadata: WhatsAppMediaSendMetadata = {},
-): WhatsAppMediaSendDescriptor {
+): WhatsAppMediaSendDescriptor<MediaType> {
+  for (const name of [
+    "thumbnail",
+    "width",
+    "height",
+    "seconds",
+    "waveform",
+    "stickerType",
+  ] as const)
+    if (
+      metadata[name] !== undefined &&
+      !METADATA[upload.mediaType].includes(name)
+    )
+      throw new PolymorfaConfigurationError(
+        `${name} is not valid for ${upload.mediaType} media.`,
+        name,
+      );
   const mimetype = metadata.mimetype ?? upload.mimetype;
   if (
     typeof mimetype !== "string" ||
@@ -238,22 +366,26 @@ export function toWhatsAppMediaSendDescriptor(
       "mediaKeyTimestamp is outside the permitted range.",
       "mediaKeyTimestamp",
     );
-  if (
-    upload.mediaType === "sticker" &&
-    (mimetype !== "image/webp" ||
-      metadata.thumbnail !== undefined ||
-      seconds !== undefined ||
-      metadata.waveform !== undefined)
-  )
-    throw new PolymorfaConfigurationError(
-      "Sticker descriptors require image/webp without thumbnail, seconds or waveform.",
-      "mediaType",
-    );
-  if (upload.mediaType !== "sticker" && metadata.isAnimated !== undefined)
-    throw new PolymorfaConfigurationError(
-      "isAnimated is only valid for stickers.",
-      "isAnimated",
-    );
+  const { stickerType } = metadata;
+  if (upload.mediaType === "sticker") {
+    const types = Object.hasOwn(STICKER_TYPES, mimetype)
+      ? STICKER_TYPES[mimetype]!
+      : undefined;
+    if (types === undefined)
+      throw new PolymorfaConfigurationError(
+        "A sticker must be image/webp or application/was.",
+        "mimetype",
+      );
+    if (
+      stickerType === undefined
+        ? mimetype === "application/was"
+        : !types.includes(stickerType)
+    )
+      throw new PolymorfaConfigurationError(
+        `stickerType must be ${types.join(" or ")} for ${mimetype}.`,
+        "stickerType",
+      );
+  }
   return Object.freeze({
     directPath: upload.directPath,
     mediaKey: base64(upload.mediaKey),
@@ -272,8 +404,6 @@ export function toWhatsAppMediaSendDescriptor(
       ? {}
       : { waveform: base64(metadata.waveform) }),
     ...(mediaKeyTimestamp === undefined ? {} : { mediaKeyTimestamp }),
-    ...(metadata.isAnimated === undefined
-      ? {}
-      : { isAnimated: metadata.isAnimated }),
-  });
+    ...(stickerType === undefined ? {} : { stickerType }),
+  }) as WhatsAppMediaSendDescriptor<MediaType>;
 }

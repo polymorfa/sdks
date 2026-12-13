@@ -26,11 +26,27 @@ export interface PgPoolLike {
   end?(): Promise<void>;
 }
 
-/** Native postgres.js signatures, including its transaction-scoped client. */
-export type PostgresJsLike = Pick<
-  import("postgres").Sql,
-  "unsafe" | "begin" | "end" | "json"
->;
+/** The parts of a postgres.js transaction the adapter uses. */
+export interface PostgresJsTransactionLike {
+  // Query parameters are driver-specific: plain values or `json()` results.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  unsafe(text: string, params?: any[]): PromiseLike<PostgresJsRows>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  json(value: any): unknown;
+}
+
+/** Rows with the affected count, as postgres.js returns them. */
+export type PostgresJsRows = readonly Record<string, unknown>[] & {
+  readonly count?: number | null;
+};
+
+/** The parts of a postgres.js `sql` instance the adapter uses. */
+export interface PostgresJsLike extends PostgresJsTransactionLike {
+  begin(
+    body: (tx: PostgresJsTransactionLike) => Promise<void>,
+  ): Promise<unknown>;
+  end(): Promise<void>;
+}
 
 export interface PostgresAdapterOptions extends SqlAdapterOptions {
   /** Close the pool when the adapter closes. Default `false`. */
@@ -87,9 +103,7 @@ export function postgresJsAdapter(
   sql: PostgresJsLike,
   options: PostgresAdapterOptions = {},
 ): StorageAdapter {
-  const runner = (
-    client: Pick<PostgresJsLike, "unsafe" | "json">,
-  ): SqlRunner => ({
+  const runner = (client: PostgresJsTransactionLike): SqlRunner => ({
     async run(text: string, params: readonly SqlParam[]) {
       const jsonParameters = new Set(
         [...text.matchAll(/\$(\d+)::jsonb/g)].map(
@@ -98,9 +112,7 @@ export function postgresJsAdapter(
       );
       const native = params.map((value, index) =>
         value !== null && jsonParameters.has(index)
-          ? client.json(
-              JSON.parse(String(value)) as import("postgres").JSONValue,
-            )
+          ? client.json(JSON.parse(String(value)))
           : value,
       );
       const rows = await client.unsafe(text, native);
@@ -119,7 +131,7 @@ export function postgresJsAdapter(
     },
     isConflict,
     async close() {
-      if (options.closeClient) await sql.end?.();
+      if (options.closeClient) await sql.end();
     },
   };
   return sqlAdapter("postgres.js", driver, options);

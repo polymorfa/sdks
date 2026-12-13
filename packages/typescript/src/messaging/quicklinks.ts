@@ -17,6 +17,10 @@ import type { MessagingCredential } from "../credentials.js";
 
 export interface QuickLinkConfiguration extends ConnectionConfigurationOverrides {
   readonly testing?: {
+    /** How the test Connection reaches WhatsApp. `hybrid` needs the `pro` tier. */
+    readonly method?: "linked_device" | "cloud_api" | "hybrid";
+    /** Defaults to `standard`. Test Connections use no credits. */
+    readonly tier?: "standard" | "pro";
     readonly country?: string;
     readonly configuration?: import("./testing-configuration.js").TestingConfiguration;
     readonly editable?: readonly import("./testing-configuration.js").TestingConfigurationField[];
