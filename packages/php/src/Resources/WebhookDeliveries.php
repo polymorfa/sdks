@@ -51,7 +51,7 @@ final class WebhookDeliveries extends PlatformResource
     public function retry(string $id, ?RequestOptions $options = null): ApiResponse
     {
         /** @var ApiResponse<DeliveryRetry> $response */
-        $response = $this->unwrapped('POST', $this->prefix.'/webhook-deliveries/'.self::segment($id).'/retry', new \stdClass(), options:$options);
+        $response = $this->unwrapped('POST', $this->prefix.'/webhook-deliveries/'.self::segment($id).'/retry', new \stdClass(), options:self::keyed($options));
         return $response;
     }
 }

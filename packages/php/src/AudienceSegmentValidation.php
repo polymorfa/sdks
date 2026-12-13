@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Polymorfa;
 
-/** @internal Rejects condition shapes and value types the pinned contract does not define.
+/** @internal Rejects condition shapes and value types the API does not define.
  * Counts, sizes, patterns and evaluation remain API authority. */
 final class AudienceSegmentValidation
 {

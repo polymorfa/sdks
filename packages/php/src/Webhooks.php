@@ -11,7 +11,8 @@ final class Webhooks
         'business.quick_reply.update', 'call.accepted', 'call.connection_joined', 'call.connection_left', 'call.ended',
         'call.missed', 'call.participant_joined', 'call.participant_left', 'call.participant_state', 'call.permission_changed',
         'call.received', 'call.rejected', 'call.telemetry', 'campaign.cap_reached', 'campaign.cold_blocked',
-        'campaign.completed', 'campaign.failed', 'campaign.launched', 'campaign.paused', 'campaign.recipient_failed',
+        'campaign.completed', 'campaign.failed', 'campaign.launched', 'campaign.paused', 'campaign.recipient_delivered',
+        'campaign.recipient_failed', 'campaign.recipient_link_opened', 'campaign.recipient_read', 'campaign.recipient_replied',
         'campaign.recipient_sent', 'campaign.recipient_skipped', 'campaign.rescheduled', 'campaign.resumed', 'campaign.stopped',
         'campaign.throttled', 'chat.archive', 'chat.clear', 'chat.delete', 'chat.mute', 'chat.read', 'command.result',
         'contact.opted_in', 'contact.opted_out', 'contact.sync', 'contact.update', 'customer.archived', 'customer.archiving',
@@ -21,7 +22,7 @@ final class Webhooks
         'group.update', 'history.sync', 'labels.update', 'message.ack', 'message.delete', 'message.echo', 'message.edited',
         'message.failed', 'message.reaction', 'message.received', 'message.revoked', 'message.sent', 'message.update', 'message.vote',
         'newsletter.update', 'order.payment_updated', 'presence.update', 'connection.capabilities_updated', 'connection.connected',
-        'connection.logged_out', 'connection.phone_offline', 'connection.restriction_updated', 'connection.status', 'template.status',
+        'connection.logged_out', 'connection.phone_offline', 'connection.restriction_updated', 'connection.status', 'sticker.update', 'template.status',
         'marketing.onboarding_updated', 'contact.marketing_preference_updated', 'usage.recorded', 'voice.asset_failed', 'voice.asset_ready',
     ];
     public static function verifySignature(string $rawBody, string $signature, #[\SensitiveParameter] string $secret): bool

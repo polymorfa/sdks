@@ -39,7 +39,7 @@ $wire = new class () implements CallSocket {
     }
 };
 $socket = new MediaSocket(Credential::clientToken('pmfa_ct_bG9jYWw'), 'call_1', 'connection_1', connector:function ($url, $protocol, $timeout) use ($wire) {
-    check($url === 'wss://api.polymorfa.com/voip/calls/call_1/media' && $protocol === 'pmfa.calls.v2', 'Native transport URI has no credentials');
+    check($url === 'wss://eu.messaging.polymorfa.com/voip/calls/call_1/media' && $protocol === 'pmfa.calls.v2', 'Native transport URI has no credentials');
     return $wire;
 });
 $socket->connect();

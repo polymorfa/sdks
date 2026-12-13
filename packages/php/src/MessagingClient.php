@@ -26,6 +26,7 @@ final readonly class MessagingClient
     public Resources\Catalogs $catalogs;
     public Channels $channels;
     public QuickReplies $quickReplies;
+    public Resources\Stickers $stickers;
     public Users $users;
     public Business $business;
     public ClientTokens $clientTokens;
@@ -47,16 +48,25 @@ final readonly class MessagingClient
     public Resources\HistorySync $historySync;
     public RawClient $raw;
 
+    /**
+     * @param 'eu'|'br' $region Region of the Connections this client works with.
+     * @param ?string $baseUrl Sends every request to one origin, such as a local server or a proxy.
+     * @param ?string $platformBaseUrl Replaces the Platform API origin.
+     * @param ?string $messagingBaseUrl Replaces the Messaging API origin.
+     */
     public function __construct(
         Credential $credential,
-        string $baseUrl = 'https://api.polymorfa.com',
+        string $region = 'eu',
+        ?string $baseUrl = null,
+        ?string $platformBaseUrl = null,
+        ?string $messagingBaseUrl = null,
         string $apiVersion = HttpTransport::API_VERSION,
         float $timeout = 30,
         int $maxNetworkRetries = 2,
         ?string $proxy = null,
         ?ClientInterface $http = null
     ) {
-        $transport = new HttpTransport($credential, $baseUrl, $apiVersion, $timeout, $maxNetworkRetries, $proxy, $http);
+        $transport = new HttpTransport($credential, $region, $baseUrl, $platformBaseUrl, $messagingBaseUrl, $apiVersion, $timeout, $maxNetworkRetries, $proxy, $http);
         $this->passkeys = new Resources\Passkeys($transport);
         $this->banSafe = new BanSafe($transport);
         $this->calls = new Resources\Calls($transport);
@@ -74,6 +84,7 @@ final readonly class MessagingClient
         $this->catalogs = new Resources\Catalogs($transport);
         $this->channels = new Channels($transport);
         $this->quickReplies = new QuickReplies($transport);
+        $this->stickers = new Resources\Stickers($transport);
         $this->users = new Users($transport);
         $this->business = new Business($transport);
         $this->clientTokens = new ClientTokens($transport);

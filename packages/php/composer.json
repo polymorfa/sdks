@@ -1,6 +1,6 @@
 {
   "name": "polymorfa/sdk",
-  "description": "Handwritten Polymorfa server SDK for PHP",
+  "description": "Polymorfa server SDK for PHP",
   "type": "library",
   "license": "MIT",
   "require": {

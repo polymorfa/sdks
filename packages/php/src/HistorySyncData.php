@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Polymorfa;
 
-/** Handwritten core view; protobuf and fields preserve the full pinned proto2
- * message, while decoded contains an optional caller's complete-schema model. */
+/** Core history view. `protobuf` and `fields` hold the full proto2 message.
+ * `decoded` holds the model returned by an optional caller-supplied decoder. */
 final readonly class HistorySyncData implements \JsonSerializable
 {
     /** @param list<HistoryProtobufField> $fields

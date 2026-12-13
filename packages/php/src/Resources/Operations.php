@@ -38,7 +38,7 @@ final class Operations extends PlatformResource
         $response = $this->unwrapped('GET', $this->prefix.'/operations/'.self::segment($id), query:$params, options:$options);
         return $response;
     }
-    /** @param array{afterSequence?:int,cursor?:never,limit?:int}|array{cursor:string,afterSequence?:never,limit?:int} $params
+    /** @param array{afterSequence?:int,cursor?:never,limit?:int,projectId?:string}|array{cursor:string,afterSequence?:never,limit?:int,projectId?:string} $params
  * @return CursorPage<Transition> */
     public function listTransitions(string $id, array $params = [], ?RequestOptions $options = null): CursorPage
     {
@@ -51,7 +51,7 @@ final class Operations extends PlatformResource
     public function cancel(string $id, ?RequestOptions $options = null): ApiResponse
     {
         /** @var ApiResponse<Cancellation> $response */
-        $response = $this->unwrapped('POST', $this->prefix.'/operations/'.self::segment($id).'/cancel', options:($options ?? new RequestOptions())->withIdempotencyKey());
+        $response = $this->unwrapped('POST', $this->prefix.'/operations/'.self::segment($id).'/cancel', options:self::keyed($options));
         return $response;
     }
     /**

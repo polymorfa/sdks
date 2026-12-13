@@ -269,7 +269,7 @@ $expiring = new CallsTokenSource(function (CallsTokenRequest $request) use (&$to
     return new CallsToken(Credential::clientToken($request->refresh ? 'pmfa_ct_replaced' : 'pmfa_ct_aW5pdGlhbA'), $request->refresh ? microtime(true) + 600 : microtime(true) + 0.02);
 }, expirySkew:0);
 $expiryClient = new CallsClient($expiring, new CallsOptions(heartbeat:0, refreshBeforeExpiry:0.01, diagnostics:false), connector:static function (string $url, ?string $protocol, float $timeout) use ($expiryWire): CallsTestSocket {
-    callsCheck($url === 'wss://api.polymorfa.com/voip/ws' && $protocol === null, 'Client lifecycle has no query identity');
+    callsCheck($url === 'wss://eu.messaging.polymorfa.com/voip/ws' && $protocol === null, 'Client lifecycle has no query identity');
     return $expiryWire;
 });
 $expiryClient->connect();

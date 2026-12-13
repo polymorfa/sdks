@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Polymorfa;
 
 /** Beta native Number cache shapes. Graph resources remain separate.
- * @phpstan-type CatalogAttempt array{startedAt:string,finishedAt:?string,outcome:string,metaErrorCode?:int}
+ * @phpstan-type CatalogAttempt array{startedAt:string,finishedAt:?string,outcome:'complete'|'in_progress'|'not_linked'|'provider_error'|'too_large'|'unavailable',metaErrorCode?:int}
  * @phpstan-type CatalogSync array{catalogId:string,syncedAt:?string,stale:bool,productCount:int,lastAttempt:CatalogAttempt}
  * @phpstan-type CatalogProduct array{id:string,retailerId?:string,name?:string,description?:string,price?:string,currency?:string,availability?:string,reviewStatus?:string,visibility?:string,imageUrl?:string,url?:string}
  * @phpstan-type ProductPage array{catalog:CatalogSync,products:list<CatalogProduct>,nextCursor?:string}

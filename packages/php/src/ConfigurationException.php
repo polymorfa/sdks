@@ -6,8 +6,8 @@ namespace Polymorfa;
 
 class ConfigurationException extends PolymorfaException
 {
-    public function __construct(public readonly string $field)
+    public function __construct(public readonly string $field, ?string $message = null)
     {
-        parent::__construct('Invalid configuration field: ' . $field . '.', 'configuration_error');
+        parent::__construct($message ?? 'Invalid configuration field: ' . $field . '.', 'configuration_error');
     }
 }

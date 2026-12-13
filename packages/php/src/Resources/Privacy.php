@@ -35,7 +35,7 @@ final class Privacy extends Resource
         /** @var ApiResponse<array{success:bool,data:PrivacyData}> */
         return $this->request('PUT', $this->path($connection).'/'.self::segment($setting), ['value' => $value], options:$options);
     }
-    /** @param array{durationSeconds:int} $body
+    /** @param array{durationSeconds:0|86400|604800|7776000} $body
      * @return ApiResponse<Success> */
     public function setDefaultDisappearingTimer(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
     {

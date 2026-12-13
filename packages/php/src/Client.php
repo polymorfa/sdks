@@ -45,11 +45,19 @@ final readonly class Client
     public Resources\OptOuts $optOuts;
     public Resources\Teams $teams;
     public Resources\Members $members;
-    public Resources\ApiKeys $apiKeys;
-    public Resources\ProjectTokens $projectTokens;
+    public Resources\FeatureTerms $featureTerms;
+    /**
+     * @param 'eu'|'br' $region Region of the Connections this client works with.
+     * @param ?string $baseUrl Sends every request to one origin, such as a local server or a proxy.
+     * @param ?string $platformBaseUrl Replaces the Platform API origin.
+     * @param ?string $messagingBaseUrl Replaces the Messaging API origin.
+     */
     public function __construct(
         private Credential $credential,
-        string $baseUrl = 'https://api.polymorfa.com',
+        string $region = 'eu',
+        ?string $baseUrl = null,
+        ?string $platformBaseUrl = null,
+        ?string $messagingBaseUrl = null,
         string $apiVersion = HttpTransport::API_VERSION,
         float $timeout = 30,
         int $maxNetworkRetries = 2,
@@ -59,7 +67,7 @@ final readonly class Client
         if ($credential->kind !== 'team_api_key') {
             throw new ConfigurationException('credential');
         }
-        $this->transport = new HttpTransport($credential, $baseUrl, $apiVersion, $timeout, $maxNetworkRetries, $proxy, $http);
+        $this->transport = new HttpTransport($credential, $region, $baseUrl, $platformBaseUrl, $messagingBaseUrl, $apiVersion, $timeout, $maxNetworkRetries, $proxy, $http);
         $this->media = new Resources\PlatformMedia($this->transport);
         $this->banSafe = new Resources\PlatformBanSafe($this->transport);
         $this->voice = new Resources\Voice($this->transport);
@@ -85,8 +93,7 @@ final readonly class Client
         $this->optOuts = new Resources\OptOuts($this->transport);
         $this->teams = new Resources\Teams($this->transport);
         $this->members = new Resources\Members($this->transport);
-        $this->apiKeys = new Resources\ApiKeys($this->transport);
-        $this->projectTokens = new Resources\ProjectTokens($this->transport);
+        $this->featureTerms = new Resources\FeatureTerms($this->transport);
         $this->connections = new PlatformConnections($this->transport);
         $this->projects = new Projects($this->transport);
         $this->events = new Events($this->transport, '/platform');

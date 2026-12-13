@@ -52,12 +52,18 @@ final class ConnectionDeliveryValidation
     /** @param array<string,mixed> $input */
     public static function quickLink(array $input): bool
     {
-        CampaignContractValidation::fields($input, ['purpose','signalMode','connection','addMethod','connectionGoal','projectId','customerId','externalId','billingControls','configuration'], []);
+        CampaignContractValidation::fields($input, ['purpose','signalMode','connection','addMethod','connectionGoal','projectId','region','autoRegionTarget','customerId','externalId','billingControls','configuration'], []);
         if (array_key_exists('signalMode', $input)) {
             CampaignContractValidation::enum($input['signalMode'], ['standard','zero_knowledge'], 'signalMode');
         }
         if (array_key_exists('connectionGoal', $input)) {
             CampaignContractValidation::enum($input['connectionGoal'], ['single','hybrid'], 'connectionGoal');
+        }
+        if (array_key_exists('region', $input)) {
+            CampaignContractValidation::enum($input['region'], ['eu','br','auto'], 'region');
+        }
+        if (array_key_exists('autoRegionTarget', $input)) {
+            CampaignContractValidation::enum($input['autoRegionTarget'], ['connection','customer'], 'autoRegionTarget');
         }
         if (($input['purpose'] ?? null) === 'add_method') {
             CampaignContractValidation::text($input['connection'] ?? null, 'connection');

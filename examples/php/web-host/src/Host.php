@@ -34,7 +34,7 @@ final class Host
         }
         self::directory($this->state.'/sessions');
         $this->webhookSecret = self::setting('POLYMORFA_WEBHOOK_SECRET');
-        $this->client = new MessagingClient(Credential::projectToken(self::setting('POLYMORFA_PROJECT_TOKEN')), getenv('POLYMORFA_API_BASE_URL') ?: 'https://api.polymorfa.com');
+        $this->client = new MessagingClient(Credential::projectToken(self::setting('POLYMORFA_PROJECT_TOKEN')), baseUrl: getenv('POLYMORFA_API_BASE_URL') ?: null);
         $this->conversation = new Conversation($this->state,$this->connection,self::setting('POLYMORFA_RECIPIENT'),$this->client);
     }
 

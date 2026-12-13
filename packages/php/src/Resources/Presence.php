@@ -18,10 +18,10 @@ final class Presence extends Resource
         return $this->request('GET', $this->path($connection), options:$options);
     }
     /** @param array{presence:'available'|'unavailable'} $body
-     * @return ApiResponse<Success|array{success:bool,data:array{status:'OK'}|array{requestId:string}}> */
+     * @return ApiResponse<Success|array{success:bool,data:array{requestId:string}}> */
     public function set(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<Success|array{success:bool,data:array{status:'OK'}|array{requestId:string}}> */
+        /** @var ApiResponse<Success|array{success:bool,data:array{requestId:string}}> */
         return $this->request('POST', $this->path($connection), $body, options:$options);
     }
     /** @return ApiResponse<array{success:bool,data:ChatPresence}> */

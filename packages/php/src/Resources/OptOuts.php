@@ -41,8 +41,7 @@ final class OptOuts extends Resource
     }
 
 
-    /** The merged TS contract leaves this payload open.
-     * @return ApiResponse<array{data:array<string,mixed>}> */
+    /** @return ApiResponse<array{data:array<string,mixed>}> */
     public function list(?RequestOptions $options = null): ApiResponse
     {
         /** @var ApiResponse<array{data:array<string,mixed>}> */

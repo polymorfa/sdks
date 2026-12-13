@@ -55,6 +55,15 @@ final class PlatformConnections extends Resource
         /** @var ApiResponse<array{success:bool,data:Connection}> */
         return \Polymorfa\ExistingContract::request($this->transport, 'PUT', self::path($connection), $body, options:$options, model:'connection', messaging:true);
     }
+    /** Removes Polymorfa Inspector from the Connection and releases its claim. Send `expectedClaimedAt` to act only on the claim you saw.
+     * `released` is false when nothing was claimed.
+     * @param array{expectedClaimedAt?:string} $body
+     * @return ApiResponse<array{data:array{released:bool}}> */
+    public function releaseInspectorClaim(string $connection, array $body = [], ?RequestOptions $options = null): ApiResponse
+    {
+        /** @var ApiResponse<array{data:array{released:bool}}> */
+        return $this->request('POST', self::path($connection).'/inspector/claim/release', (object)$body, options:$options);
+    }
     /** @param ConnectionContext $body
      * @return ApiResponse<array{data:array{starting:true,connectionId:string}}> */
     public function start(string $connection, array $body = [], ?RequestOptions $options = null): ApiResponse

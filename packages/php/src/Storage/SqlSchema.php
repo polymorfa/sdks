@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Polymorfa\Storage;
 
-/** Same schema3 tables, columns and indexes as the owning TypeScript SQL adapters. */
+/** The schema3 tables, columns and indexes every Polymorfa SDK shares. */
 final class SqlSchema
 {
     public const ENTITIES = ['connections','chats','messages','reactions','receipts','poll_votes','contacts','groups','group_participants','media','labels','label_associations','history_chunks','history_progress','checkpoints','events','leases'];

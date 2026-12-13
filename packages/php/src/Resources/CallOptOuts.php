@@ -65,7 +65,7 @@ final class CallOptOuts extends PlatformResource
     public function delete(string $id, ?RequestOptions $options = null): ApiResponse
     {
         if (trim($id) === '') {
-            throw new ConfigurationException('A call opt-out ID is required.');
+            throw new ConfigurationException('id', 'A call opt-out ID is required.');
         }
         /** @var ApiResponse<Deleted> */ return $this->unwrapped('DELETE', $this->prefix.'/'.rawurlencode($id), options:$options);
     }

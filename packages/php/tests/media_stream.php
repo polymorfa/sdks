@@ -58,7 +58,7 @@ try {
 echo "Native media streams, filenames, signed URLs, cancellation and atomic output checks passed.\n";
 $history = [];
 $client = new Polymorfa\MessagingClient($credential, http:mocked([new GuzzleHttp\Psr7\Response(302, ['Location' => '../relative?capability=fixture','X-Request-Id' => 'relative'])], $history));
-check($client->media->downloadUrl('media')->url === 'https://api.polymorfa.com/messaging/relative?capability=fixture', 'Relative redirects resolve against exact native resource path');
+check($client->media->downloadUrl('media')->url === 'https://eu.messaging.polymorfa.com/messaging/relative?capability=fixture', 'Relative redirects resolve against exact native resource path');
 $history = [];
 $broken = GuzzleHttp\Psr7\FnStream::decorate(GuzzleHttp\Psr7\Utils::streamFor('x'), ['read' => fn () => throw new RuntimeException('Synthetic read failure')]);
 $client = new Polymorfa\MessagingClient($credential, http:mocked([new GuzzleHttp\Psr7\Response(200, ['X-Request-Id' => 'first'], $broken),new GuzzleHttp\Psr7\Response(200, ['X-Request-Id' => 'second'], 'complete')], $history));
