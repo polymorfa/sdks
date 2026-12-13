@@ -137,6 +137,7 @@ pub const POLYMORFA_ERROR_CODES: &[&str] = &[
     "gate_limit_reached",
     "method_not_allowed",
     "permission_denied",
+    "dashboard_session_required",
     "missing_scope",
     "resource_not_found",
     "hms_not_enabled",
