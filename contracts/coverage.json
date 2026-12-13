@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "53fec11bd1dd978793c50f4f8cdff3e24220116b",
+  "sourceCommit": "2281ae27351ec86d3f63be13851bee9815bf0296",
   "excludedContracts": [
     {
       "family": "graph",
@@ -8839,6 +8839,41 @@
     {
       "family": "platform",
       "method": "DELETE",
+      "path": "/console/quicklinks/{id}",
+      "operationId": "cancelConsoleQuickLink",
+      "fingerprint": "74db4f0d7ec6d187281b2f7fb14e28f1fa86e9a919e5ece62cceda85c0c77c07",
+      "typescript": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+      },
+      "go": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+      },
+      "python": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "php": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "dotnet": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "rust": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
       "path": "/console/sip-trunks/{trunkId}",
       "operationId": "deleteConsoleSipTrunk",
       "fingerprint": "5f0491a3fff3ce9bb38a0eddaa51fb47e9bcfa7dea4416d23e85af288621ea4c",
@@ -10718,6 +10753,41 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/console/pairing/availability",
+      "operationId": "getConsoleConnectionAvailability",
+      "fingerprint": "5729e0e2de4329f181efdcc086e5221e5eb1ef54af8d0397f3fb5f558dfad8d1",
+      "typescript": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+      },
+      "go": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+      },
+      "python": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "php": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "dotnet": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "rust": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/console/profile",
       "operationId": "getUserProfile",
       "fingerprint": "a3119530a4ae365c205068bf47177b7ca766733e6c6674238c11774af86789bf",
@@ -10963,6 +11033,76 @@
         "status": "excluded",
         "reason": "Console-only project setup uses dashboard identity and is unavailable to SDK credentials.",
         "milestone": "not-server-sdk"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/quicklinks/{id}",
+      "operationId": "getConsoleQuickLink",
+      "fingerprint": "2943bea05fe150b04d0aed7dc3a3f27e96b613bfb636186fa4905d757980d1de",
+      "typescript": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+      },
+      "go": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+      },
+      "python": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "php": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "dotnet": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "rust": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/quicklinks/availability",
+      "operationId": "getConsoleQuickLinkAvailability",
+      "fingerprint": "b7d0d247000dfd50dc156c88fd3b690e605de166422515a91acbcba14220b899",
+      "typescript": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+      },
+      "go": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+      },
+      "python": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "php": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "dotnet": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "rust": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
       }
     },
     {
@@ -17514,6 +17654,41 @@
         "status": "excluded",
         "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
         "milestone": "not-server-sdk"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/console/quicklinks",
+      "operationId": "createConsoleQuickLink",
+      "fingerprint": "7f30d0e83c229fad87db761932573cb721ed83946cd82a65abb99da951e9fd15",
+      "typescript": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+      },
+      "go": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+      },
+      "python": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "php": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "dotnet": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
+      },
+      "rust": {
+        "status": "excluded",
+        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+        "milestone": "excluded-contract"
       }
     },
     {

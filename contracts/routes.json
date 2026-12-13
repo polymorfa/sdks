@@ -1,7 +1,7 @@
 {
-  "sourceCommit": "53fec11bd1dd978793c50f4f8cdff3e24220116b",
+  "sourceCommit": "2281ae27351ec86d3f63be13851bee9815bf0296",
   "sourcePath": "packages/route-ownership/client-targets.gen.ts",
-  "sourceSha256": "ce6cb0aec5ee7e1087140f1ef4fb875756ab7c28948f298e185d11771e75ae6e",
+  "sourceSha256": "a41d144c0c6b48f6a232638fb9a9f094a7ace281af1973184fcda7e68ce52afb",
   "platform": [
     ["GET", "/health"],
     ["POST", "/messaging/customer-pairing/exchange"],
@@ -74,6 +74,8 @@
     ["PUT", "/platform/projects/{}/signal-custody"],
     ["GET", "/platform/projects/{}/warmup-plan"],
     ["PUT", "/platform/projects/{}/warmup-plan"],
+    ["GET", "/platform/quicklink"],
+    ["PUT", "/platform/quicklink"],
     ["POST", "/platform/quicklinks"],
     ["GET", "/platform/quicklinks/availability"],
     ["DELETE", "/platform/quicklinks/{}"],

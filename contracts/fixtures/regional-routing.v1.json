@@ -2061,7 +2061,7 @@
     {
       "method": "GET",
       "path": "/platform/quicklink",
-      "service": "messaging"
+      "service": "platform"
     },
     {
       "method": "GET",
@@ -2781,7 +2781,7 @@
     {
       "method": "PUT",
       "path": "/platform/quicklink",
-      "service": "messaging"
+      "service": "platform"
     },
     {
       "method": "GET",
