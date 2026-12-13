@@ -209,6 +209,11 @@ export async function verify(
       );
       if (entry?.source?.reference === commit) return true;
     }
+    // A package nobody submitted never appears, however long this waits.
+    if (response.status === 404 && attempt >= 5)
+      throw new Error(
+        "The mirror was pushed, but Packagist does not list polymorfa/sdk. Submit the mirror repository on packagist.org, then re-run this job.",
+      );
     await new Promise((done) => setTimeout(done, 10_000));
   }
   throw new Error("Packagist does not reference the published mirror commit");

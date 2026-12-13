@@ -5,6 +5,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { releaseTag, validateReleaseAuthorization } from "./release-policy.mjs";
 import { publicationFingerprint, releaseSource } from "./release-gate.mjs";
+import {
+  missingNpmPackages,
+  npmVersion,
+  waitForNpm,
+} from "./registry-wait.mjs";
 
 const directory = resolve(process.env.RELEASE_OUTPUT);
 const provenance = JSON.parse(
@@ -29,6 +34,11 @@ assert.equal(
 );
 const tag = releaseTag(channel);
 const manifest = JSON.parse(readFileSync(join(directory, "manifest.json")));
+const missing = await missingNpmPackages(manifest.map((pkg) => pkg.name));
+assert.ok(
+  missing.length === 0 || process.env.NODE_AUTH_TOKEN,
+  `Nothing was published. Trusted publishing cannot create ${missing.join(", ")} on npm. Publish each package once from an owner account, then add its trusted publisher.`,
+);
 for (const pkg of manifest) {
   assert.equal(pkg.version, provenance.packageVersion);
   assert.match(pkg.tarball, /^[a-zA-Z0-9._-]+\.tgz$/);
@@ -43,45 +53,27 @@ for (const pkg of manifest) {
     ),
   );
   assert.deepEqual(embedded, provenance);
-  const url = `https://registry.npmjs.org/${encodeURIComponent(pkg.name)}/${encodeURIComponent(pkg.version)}`;
-  let response = await fetch(url, {
-    signal: AbortSignal.timeout(30_000),
-    redirect: "error",
-  });
-  if (response.status === 404) {
+  let published = await npmVersion(pkg.name, pkg.version);
+  if (published === undefined) {
     execFileSync(
       "npm",
       ["publish", archive, "--tag", tag, "--access", "public", "--provenance"],
       { stdio: "inherit" },
     );
-    for (let attempt = 0; attempt < 12; attempt++) {
-      response = await fetch(url, {
-        signal: AbortSignal.timeout(30_000),
-        redirect: "error",
-      });
-      if (response.status !== 404) break;
-      await new Promise((done) => setTimeout(done, 5000));
-    }
+    published = await waitForNpm(pkg.name, pkg.version);
   }
-  assert.equal(
-    response.status,
-    200,
-    `Registry verification failed for ${pkg.name}`,
+  assert.ok(
+    published,
+    `npm accepted ${pkg.name}@${pkg.version} but does not serve it yet. Re-run this job to resume; it will not upload the version twice.`,
   );
   assert.equal(
-    (await response.json()).dist.integrity,
+    published.dist.integrity,
     integrity,
     "Existing npm version has different tarball contents",
   );
   // Repair a missing tag after a partially successful retry, preserving versions.
-  const tagged = await fetch(
-    `https://registry.npmjs.org/${encodeURIComponent(pkg.name)}/${tag}`,
-    { signal: AbortSignal.timeout(30_000), redirect: "error" },
-  );
-  assert.equal(tagged.status, 200);
-  assert.equal(
-    (await tagged.json()).version,
-    pkg.version,
+  assert.ok(
+    await waitForNpm(pkg.name, tag, pkg.version),
     `Published version needs ${tag} dist-tag repair before recording completion`,
   );
 }

@@ -63,7 +63,7 @@ jobs:
           npm run typecheck
           npm run build:workspaces
           npm test
-          node --test scripts/release-policy.test.mjs scripts/php-mirror-publish.test.mjs scripts/release-gate.test.mjs scripts/sync-linear-coverage.test.mjs
+          node --test scripts/release-policy.test.mjs scripts/php-mirror-publish.test.mjs scripts/release-gate.test.mjs scripts/registry-wait.test.mjs scripts/sync-linear-coverage.test.mjs
           npm run check:coverage
           npm run check:functions
           npm run check:names
