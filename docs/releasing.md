@@ -78,8 +78,14 @@ that is still missing. It changes nothing.
 Trusted publishing cannot create an npm package. `publish-release.mjs` checks
 that every package exists before the first upload and stops without publishing
 when one is missing. To create a package, publish one prerelease of it from an
-owner account, then add its trusted publisher: repository `polymorfa/sdks`,
-workflow `publish-dev.yml`, environments `npm-dev` and `npm-stable`.
+owner account.
+
+Each npm package then needs two trusted publishers, both for repository
+`polymorfa/sdks` and workflow `publish-dev.yml`: one with environment `npm-dev`
+and one with `npm-stable`. Allow `npm publish` on both; new configurations allow
+only staged publishing by default. npm deletes the trust if the first publish
+does not happen within two days, so add the `npm-stable` publisher shortly
+before the first stable release.
 
 npm can take minutes to serve an accepted upload. The publisher waits up to ten
 minutes per package. If it still times out, re-run the failed job: it resumes at
