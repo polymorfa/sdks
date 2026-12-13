@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace Polymorfa.Sdk;
 
 /// <summary><c>Method</c> is linked_device, cloud_api or hybrid, and <c>Tier</c> standard or pro. <c>Actions</c> names the Testing calls this Connection accepts.</summary>
@@ -50,7 +52,12 @@ public sealed class Testing : Resource
     private static string Phone(string projectId, string connection) => Path(projectId, connection) + "/phone";
     private static string Cloud(string projectId, string connection) => Path(projectId, connection) + "/cloud";
     private static string Outbound(string projectId, string connection, string messageId) => Cloud(projectId, connection) + "/outbound/" + E(messageId);
-    private Task<ApiResponse<T>> Request<T>(HttpMethod method, string path, object? body, RequestOptions? options, object? query = null) { Http.Credential.RequireServer(); return Http.RequestAsync<T>(method, path, body, options, Query(query)); }
+    private async Task<ApiResponse<T>> Request<T>(HttpMethod method, string path, object? body, RequestOptions? options, object? query = null)
+    {
+        Http.Credential.RequireServer();
+        var response = await Http.RequestAsync<JsonElement>(method, path, body, options, Query(query)).ConfigureAwait(false);
+        return ExistingContractCodec.Decode<T>(response, status: response.Metadata.Status);
+    }
     /// <summary>Reads a Test Connection's method, tier and the calls it accepts.</summary>
     public Task<ApiResponse<TestingConnection>> GetConnectionAsync(string projectId, string connection, RequestOptions? options = null) => Request<TestingConnection>(HttpMethod.Get, Path(projectId, connection), null, options);
     /// <summary>Reads the simulated phone: whether it is online and its companions.</summary>
@@ -83,7 +90,11 @@ public sealed class Testing : Resource
     /// <summary>Holds or fails future messages to one number.</summary>
     public Task<ApiResponse<TestingCloudDeliveryOverride>> CreateCloudDeliveryOverrideAsync(string projectId, string connection, TestingCloudDeliveryOverrideRequest body, RequestOptions? options = null) => Request<TestingCloudDeliveryOverride>(HttpMethod.Post, Cloud(projectId, connection) + "/delivery-overrides", body, options);
     /// <summary>Removes an override. The API returns no body, so only the response metadata is returned.</summary>
-    public async Task<ResponseMetadata> DeleteCloudDeliveryOverrideAsync(string projectId, string connection, string overrideId, RequestOptions? options = null) => (await Request<object?>(HttpMethod.Delete, Cloud(projectId, connection) + "/delivery-overrides/" + E(overrideId), null, options).ConfigureAwait(false)).Metadata;
+    public async Task<ResponseMetadata> DeleteCloudDeliveryOverrideAsync(string projectId, string connection, string overrideId, RequestOptions? options = null)
+    {
+        Http.Credential.RequireServer();
+        return (await Http.RequestAsync<object?>(HttpMethod.Delete, Cloud(projectId, connection) + "/delivery-overrides/" + E(overrideId), null, options).ConfigureAwait(false)).Metadata;
+    }
     /// <summary>Fires a named, signed test event. Set <see cref="RequestOptions.IdempotencyKey"/> to make retries safe.</summary>
     public Task<ApiResponse<TriggerTestEventResponse>> TriggerEventAsync(string projectId, string connection, TriggerTestEventRequest body, RequestOptions? options = null) => Request<TriggerTestEventResponse>(HttpMethod.Post, Path(projectId, connection) + "/events", body, options);
     /// <summary>Lists test-event fixtures and the overrides each accepts.</summary>

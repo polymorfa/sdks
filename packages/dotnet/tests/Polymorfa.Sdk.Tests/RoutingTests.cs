@@ -40,7 +40,7 @@ internal static class RoutingTests
         {
             await Ignore(messaging.QuickLinks.RetrieveAsync("q1")); await Ignore(messaging.Messages.SendAsync("support", new(new(Id: "c"), new TextContent("Hi"))));
             await Ignore(messaging.Connections.AccountAsync("support")); await Ignore(team.Projects.ListAsync()); await Ignore(team.Events.ListAsync(new(Limit: 1)));
-            ResourceTests.Equal(string.Join(" ", typed.Requests.Select(request => request.Url.Host)), "eu.platform.polymorfa.com br.messaging.polymorfa.com eu.platform.polymorfa.com eu.platform.polymorfa.com br.messaging.polymorfa.com");
+            ResourceTests.Equal(string.Join(" ", typed.Requests.Select(request => request.Url.Host)), "eu.platform.polymorfa.com br.messaging.polymorfa.com br.messaging.polymorfa.com eu.platform.polymorfa.com br.messaging.polymorfa.com");
         }
 
         // Overrides. One origin for everything, then one per service.
@@ -71,9 +71,9 @@ internal static class RoutingTests
     private static async Task Origins(ClientOptions options, string platform, string messaging)
     {
         var handler = new CaptureHandler(); using var client = Messaging(options with { TransportHandler = handler });
-        await client.RawAsync<JsonElement>(HttpMethod.Get, "/platform/connections"); await client.RawAsync<JsonElement>(HttpMethod.Get, "/messaging/support/chats");
+        await client.RawAsync<JsonElement>(HttpMethod.Get, "/platform/projects"); await client.RawAsync<JsonElement>(HttpMethod.Get, "/messaging/support/chats");
         // A route this version does not know needs the service.
-        await client.RawAsync<JsonElement>(HttpMethod.Get, "/platform/future-resource", service: ApiService.Platform); await client.RawAsync<JsonElement>(HttpMethod.Get, "/platform/connections", service: ApiService.Messaging);
+        await client.RawAsync<JsonElement>(HttpMethod.Get, "/platform/future-resource", service: ApiService.Platform); await client.RawAsync<JsonElement>(HttpMethod.Get, "/platform/projects", service: ApiService.Messaging);
         ResourceTests.Equal(string.Join(" ", handler.Requests.Select(request => request.Url.GetLeftPart(UriPartial.Authority) + "/")), $"{platform} {messaging} {platform} {messaging}");
     }
     // The captured response is empty, so only the request matters.

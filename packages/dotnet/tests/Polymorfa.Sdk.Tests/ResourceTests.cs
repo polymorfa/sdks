@@ -59,6 +59,6 @@ internal static class ResourceTests
         try { await invoke(client); await serving; }
         catch { await serving; throw; }
     }
-    internal static void Equal<T>(T actual, T expected) { if (!EqualityComparer<T>.Default.Equals(actual, expected)) throw new Exception("Typed response value differs."); }
+    internal static void Equal<T>(T actual, T expected) { if (!EqualityComparer<T>.Default.Equals(actual, expected)) throw new Exception($"Typed response value differs. Expected: {expected}. Actual: {actual}."); }
     internal static void True(bool actual) => Equal(actual, true);
 }
