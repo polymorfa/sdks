@@ -28,7 +28,7 @@ import { Pool } from "pg";
 const adapter = postgresAdapter(
   new Pool({ connectionString: process.env.DATABASE_URL }),
 );
-await adapter.setup();
+await adapter.setup?.();
 
 const storage = createStorage(adapter);
 const store = storageWebhookHandler(storage);
@@ -192,9 +192,9 @@ against your real database:
 ```ts
 import { defineStorageConformance } from "@polymorfa/storage/conformance";
 import { memoryAdapter } from "@polymorfa/storage/memory";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, it } from "vitest";
 
-defineStorageConformance({ describe, expect, it }, "memory", () =>
+defineStorageConformance({ describe, it, beforeAll, afterAll }, "memory", () =>
   memoryAdapter(),
 );
 ```

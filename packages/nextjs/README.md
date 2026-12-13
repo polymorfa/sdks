@@ -97,7 +97,7 @@ events from `events`.
 ```ts
 import { toExpress } from "@polymorfa/nextjs/express";
 import { toHono } from "@polymorfa/nextjs/hono";
-import { handler } from "./polymorfa";
+import { handler } from "./polymorfa.js";
 
 // Express: add this before express.json(), which would change the webhook body.
 expressApp.use("/api/polymorfa", toExpress(handler));
@@ -132,7 +132,7 @@ export const POST = createClientTokenRoute({
     clientTokens: messaging.clientTokens,
     resolve: async (user) => ({
       connection: "support",
-      ephemeralId: user.id,
+      ephemeralId: user.userId,
       ttlSeconds: 600,
     }),
   }),
@@ -167,6 +167,7 @@ export async function POST(request: Request) {
 import { MessagingClient } from "@polymorfa/sdk";
 import { createTemplateBuilderRoute } from "@polymorfa/nextjs";
 import { currentUser } from "@/lib/auth";
+import { connectionFor, projectSlugFor } from "@/lib/projects";
 
 const messaging = new MessagingClient({
   credential: { type: "apiKey", value: process.env.POLYMORFA_API_KEY! },
@@ -175,8 +176,8 @@ const messaging = new MessagingClient({
 export const POST = createTemplateBuilderRoute({
   templates: messaging.templates,
   authorize: (request) => currentUser(request),
-  resolveProjectSlug: (user) => user.projectSlug,
-  resolveSubmissionConnection: (user) => user.officialConnection,
+  resolveProjectSlug: (user) => projectSlugFor(user.userId),
+  resolveSubmissionConnection: (user) => connectionFor(user.userId),
 });
 ```
 

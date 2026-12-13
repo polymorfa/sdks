@@ -114,8 +114,7 @@
     "@google-cloud/firestore": ">=7 <10",
     "@azure/cosmos": ">=4 <5",
     "convex": ">=1 <2",
-    "drizzle-orm": ">=0.40 <1",
-    "postgres": ">=3 <4"
+    "drizzle-orm": ">=0.40 <1"
   },
   "peerDependenciesMeta": {
     "mongodb": {
@@ -137,9 +136,6 @@
       "optional": true
     },
     "drizzle-orm": {
-      "optional": true
-    },
-    "postgres": {
       "optional": true
     }
   },
