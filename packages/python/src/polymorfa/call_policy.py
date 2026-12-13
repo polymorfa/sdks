@@ -41,7 +41,7 @@ class CallRetentions(PlatformResource):
     ) -> ApiResponse[CallRetention]:
         """Deprecated: API keys can no longer change this setting.
 
-        Every update fails with ``dashboard_session_required``. A team owner or
+        The API refuses updates with ``dashboard_session_required``. A team owner or
         admin changes it in the Console.
         """
         return await self._unwrapped("PUT", "/platform/call-retention", body=body, options=options)

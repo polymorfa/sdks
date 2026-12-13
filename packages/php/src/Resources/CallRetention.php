@@ -22,7 +22,7 @@ final class CallRetention extends PlatformResource
     { /** @var ApiResponse<Retention> */ return $this->unwrapped('GET', $this->prefix, options:$options);
     }
     /**
-     * @deprecated API keys can no longer change this setting. Every update fails with
+     * @deprecated API keys can no longer change this setting. The API refuses updates with
      * dashboard_session_required. A team owner or admin changes it in the Console.
      * @param UpdateRetention $body
      * @return ApiResponse<Retention> */

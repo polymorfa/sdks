@@ -349,7 +349,7 @@ impl CallRetentionResource<'_> {
         )
         .await
     }
-    /// Deprecated: API keys can no longer change this setting. Every update fails
+    /// Deprecated: API keys can no longer change this setting. The API refuses updates
     /// with `dashboard_session_required`. A team owner or admin changes it in the
     /// Console.
     pub async fn update(

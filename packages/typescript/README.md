@@ -1119,8 +1119,8 @@ const { data: current } = await platform.callRetention.retrieve();
 // { policy: "extended", retentionDays: 90, appliesTo: [...], revision: 0, updatedAt: null }
 ```
 
-`update` is deprecated. API keys can no longer change this setting, so every
-update throws `PolymorfaAuthorizationError` with `code`
+`update` is deprecated. API keys can no longer change this setting. The API
+refuses the update, and the SDK throws `PolymorfaAuthorizationError` with `code`
 `dashboard_session_required`. A team owner or admin changes it in the Console.
 
 To read the team setting with a project token when you do not have its project
