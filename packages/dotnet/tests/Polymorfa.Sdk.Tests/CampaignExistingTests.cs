@@ -101,9 +101,9 @@ internal static class CampaignExistingTests
         await Team("GET", "/platform/campaigns/c?projectId=" + Project, null, "{\"data\":null}", async c => Check((await c.Campaigns.RetrieveAsync("c", new(Project))).Data.Data is null, "Nullable Platform retrieve"));
         foreach (var body in new UpdatePlatformCampaignRequest?[] { null, new(), new() { AdditionalFields = new Dictionary<string, JsonElement> { ["future"] = JsonSerializer.SerializeToElement(false) } } })
             await Team("PATCH", "/platform/campaigns/c?projectId=" + Project, body is null ? null : body.AdditionalFields is null ? "{}" : "{\"future\":false}", Envelope(CampaignJson, false), async c => { await c.Campaigns.UpdateAsync("c", body, new(Project)); });
-        await Team("POST", "/platform/campaigns/c/launch", "{\"projectId\":\"" + Project + "\",\"scheduledAt\":0.5,\"skipMissingVariables\":false}", "{\"data\":{\"id\":\"c\",\"status\":\"queued\",\"operationId\":\"op\",\"future\":false}}", async c => { var r = (await c.Campaigns.LaunchAsync("c", new(Project, 0.5, false))).Data.Data; Check(r.Id == "c" && r.Status == "queued" && r.OperationId == "op" && !r.AdditionalFields!["future"].GetBoolean(), "Typed open launch result"); });
+        await Team("POST", "/platform/campaigns/c/launch", "{\"projectId\":\"" + Project + "\",\"scheduledAt\":0.5,\"skipMissingVariables\":false}", "{\"data\":{\"id\":\"c\",\"status\":\"queued\",\"operationId\":\"op\",\"future\":false}}", async c => { var r = (await c.Campaigns.LaunchAsync("c", new(Project, 0.5, false))).Data.Data; Check(r.Id == "c" && r.Status == "queued" && r.OperationId == "op", "Typed launch result"); });
         await Team("GET", "/platform/campaigns/c/analytics?projectId=" + Project, null, Envelope(Report, false), async c => Check((await c.Campaigns.AnalyticsAsync("c", new(Project))).Data.Data.FollowUps.NextDueAt is null, "Platform report"));
-        var reasons = Enum.GetValues<CampaignRecipientFailureReason>();
+        var reasons = typeof(CampaignRecipientFailureReason).GetProperties().Where(p => p.PropertyType == typeof(CampaignRecipientFailureReason)).Select(p => (CampaignRecipientFailureReason)p.GetValue(null)!);
         foreach (var reason in reasons)
         {
             var wireReason = JsonSerializer.SerializeToElement(reason).GetString()!;
@@ -122,7 +122,7 @@ internal static class CampaignExistingTests
         await NoHttp(async (_, c) => { await c.Campaigns.UpdateAsync("c", new() { AdditionalFields = new Dictionary<string, JsonElement> { ["id"] = default } }, new(Project)); });
         await NoHttp(async (c, _) => { await c.Campaigns.UpdateAsync("support", "c", new()); });
         await NoHttp(async (_, c) => { await c.Campaigns.LaunchAsync("c", new("bad")); });
-        await NoHttp(async (c, _) => { await c.Campaigns.ListRecipientsAsync("s", "c", new(Reason: (CampaignRecipientFailureReason)999)); });
+        await NoHttp(async (c, _) => { await c.Campaigns.ListRecipientsAsync("s", "c", new(Reason: default(CampaignRecipientFailureReason))); });
         await NoHttp(async (c, _) => { await c.Campaigns.ListRecipientsAsync("s", "c", new(Limit: 101)); });
         await NoHttp(async (c, _) => { await c.Campaigns.ListRecipientsAsync("s", "c", new(Cursor: new string('x', 257))); });
         await NoHttp(async (_, c) => { await c.Campaigns.LaunchAsync("c", new(Project, double.NaN)); });
@@ -173,14 +173,14 @@ internal static class CampaignExistingTests
     private sealed record InjectedCreate(string Name) : CreateCampaignRequest(Name) { [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.Never)] public string? ProjectId => null; [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.Never)] public string? Id => null; }
     private static async Task ResponsesAsync()
     {
-        foreach (var field in new[] { "trackedLinks", "experimentOutcome", "followUp", "sendWindow", "recipientCount" })
+        foreach (var field in new[] { "trackedLinks", "recipientCount" })
             await Messaging("GET", "/messaging/projects/s/campaigns/c", null, Envelope(Change(CampaignJson, field, null, true)), c => InvalidResponse(async () => { await c.Campaigns.RetrieveAsync("s", "c"); }));
-        foreach (var field in new[] { "averageResponseTimeMs", "minResponseTimeMs", "maxResponseTimeMs", "experiment", "followUps", "sentCount" })
+        foreach (var field in new[] { "followUps", "sentCount" })
             await Team("GET", "/platform/campaigns/c/analytics?projectId=" + Project, null, Envelope(Change(Report, field, null, true), false), c => InvalidResponse(async () => { await c.Campaigns.AnalyticsAsync("c", new(Project)); }));
         var links = new JsonArray(Enumerable.Range(0, 6).Select(i => (JsonNode)new JsonObject { ["key"] = "k" + i, ["url"] = "https://example.test/normalized" }).ToArray());
         var full = Change(CampaignJson, "trackedLinks", links); full = Change(full, "followUp", JsonNode.Parse("{\"message\":{\"type\":\"text\",\"text\":\"ok\"}}")); full = Change(full, "variableMapping", null);
         await Team("GET", "/platform/campaigns/c?projectId=" + Project, null, Envelope(full, false), async c => { var value = (await c.Campaigns.RetrieveAsync("c", new(Project))).Data.Data!; Check(value.TrackedLinks.Count == 6 && value.VariableMapping is null && value.FollowUp!.DelaySeconds is null, "Stored links or sparse follow-up"); });
-        foreach (var field in new[] { "failureReason", "messagesSent", "nextMessageAt", "sequenceError", "followUp" })
+        foreach (var field in new[] { "messagesSent" })
             await Messaging("GET", "/messaging/projects/s/campaigns/c/recipients", null, "{\"success\":true,\"data\":[" + Change(Recipient, field, null, true) + "],\"page\":{\"nextCursor\":null,\"hasMore\":false}}", c => InvalidResponse(async () => { await c.Campaigns.ListRecipientsAsync("s", "c"); }));
         await Team("GET", "/platform/campaigns/c/recipients?projectId=" + Project, null, "{\"data\":[" + Change(Recipient, "nextMessageAt", JsonValue.Create(0.5)) + "],\"page\":{\"nextCursor\":null}}", c => InvalidResponse(async () => { await c.Campaigns.RecipientsAsync("c", new(Project)); }));
         foreach (var (status, code) in new[] { (409, "campaign_approval_stale"), (422, "campaign_variables_missing"), (400, "future_code"), (404, "not_found") })

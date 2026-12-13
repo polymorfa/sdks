@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <Authors>Polymorfa</Authors>
+    <Company>Polymorfa</Company>
+    <Copyright>Copyright (c) 2026 Polymorfa (Softium LLC)</Copyright>
+    <PackageProjectUrl>https://docs.polymorfa.com</PackageProjectUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>polymorfa;whatsapp;messaging</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Not every public member needs a comment. -->
+    <NoWarn>$(NoWarn);CS1591;CS1573;CS1712</NoWarn>
+  </PropertyGroup>
+</Project>

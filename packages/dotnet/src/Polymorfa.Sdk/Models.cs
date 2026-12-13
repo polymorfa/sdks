@@ -75,9 +75,7 @@ public sealed record TestingProfile(string? Name = null, string? Status = null);
 public sealed record TestingConfiguration(TestingProfile? Profile = null, TestingAccountType? AccountType = null, string? ReplyBehavior = null, string? FailureScenario = null, string? HistoryFixtureId = null, TestingPrimaryPlatform? PrimaryPlatform = null);
 /// <summary><c>Method</c> is linked_device, cloud_api or hybrid. <c>hybrid</c> needs the <c>pro</c> tier; <c>Tier</c> defaults to <c>standard</c>.</summary>
 public sealed record QuickLinkTesting(string? Country = null, TestingConfiguration? Configuration = null, IReadOnlyList<string>? Editable = null, string? Method = null, string? Tier = null);
-[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record QuickLinkConfiguration(string? ConnectionPreference = null, string? ConnectionEnforcement = null, IReadOnlyList<string>? Methods = null, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<string> DefaultMethod = default, string? PrefillPhone = null, bool? AllowPhoneChange = null, QuickLinkHistorySync? HistorySync = null, ObservationOverride? Observation = null, HmsConfiguration? Hms = null, QuickLinkTesting? Testing = null);
-[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record QuickLinkHistorySync(string? Consent = null, string? Mode = null, bool? RequestFull = null, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<HistorySyncDeliveryOverride?> Delivery = default);
 public sealed record QuickLink(string Purpose, string ConnectionGoal, string? AddMethod, string Id, string Url, string Connection, string? ExpiresAt)
 {

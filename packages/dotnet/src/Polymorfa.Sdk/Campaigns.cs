@@ -48,7 +48,6 @@ public sealed record CampaignExperimentResults(string Criterion, CampaignExperim
 public sealed record CampaignSendWindowRange(string Start, string End);
 public sealed record CampaignSendWindowRequest(IReadOnlyList<string> Days, IReadOnlyList<CampaignSendWindowRange> Hours, string? TimeZone = null, bool? RecipientTimeZone = null, string? TimeZoneVariable = null);
 public sealed record CampaignSendWindow(string TimeZone, IReadOnlyList<string> Days, IReadOnlyList<CampaignSendWindowRange> Hours, bool RecipientTimeZone, string TimeZoneVariable);
-[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record CampaignVariableBinding([property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<string> Source = default, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<string> Fallback = default);
 public sealed class CampaignVariableMapping : Dictionary<string, CampaignVariableBinding>
 {

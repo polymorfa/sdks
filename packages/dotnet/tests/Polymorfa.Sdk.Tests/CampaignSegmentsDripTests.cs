@@ -115,7 +115,7 @@ internal static class CampaignSegmentsDripTests
         await BillingTests.Team("GET", "/platform/audience-segments/s%2F1", null, "{\"data\":" + SegmentJson + "}", async c =>
         {
             var segment = (await c.AudienceSegments.RetrieveAsync("s/1")).Data.Data;
-            if (segment.Rules.Groups[0].Conditions[1] is not AudienceSegmentAttributeCompare { Name: "spend", Operator: AudienceSegmentCompareOperator.GreaterThan, Value: 100m }) throw new Exception("Discriminated condition decode changed.");
+            if (segment.Rules.Groups[0].Conditions[1] is not AudienceSegmentAttributeCompare { Name: "spend", Value: 100m } compare || compare.Operator != AudienceSegmentCompareOperator.GreaterThan) throw new Exception("Discriminated condition decode changed.");
         });
         await BillingTests.Team("POST", "/platform/audience-segments", "{\"name\":\"VIP\",\"rules\":" + RulesJson + "}", "{\"data\":" + SegmentJson + "}", async c => await c.AudienceSegments.CreateAsync(new("VIP", Rules)));
         await BillingTests.Team("PATCH", "/platform/audience-segments/s", "{\"expectedRevision\":1,\"rules\":" + RulesJson + "}", "{\"data\":" + SegmentJson + "}", async c => await c.AudienceSegments.UpdateAsync("s", new(1) { Rules = Rules }));

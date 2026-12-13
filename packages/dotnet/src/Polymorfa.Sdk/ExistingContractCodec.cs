@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace Polymorfa.Sdk;
 
 // Existing endpoints have distinct envelopes and optional fields. Keep their
-// policy separate from the stricter, non-null supplement data contract.
+// policy separate from the stricter campaign codec, which rejects nulls.
 internal static class ExistingContractCodec
 {
     internal static RequestOptions Options(RequestOptions? options, bool intent = false)

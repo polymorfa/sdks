@@ -94,8 +94,8 @@ public sealed class HistorySyncResource
         {
             var data = WhatsAppMediaResource.CanonicalData(response);
             var requestId = data.GetProperty("requestId"); var status = data.GetProperty("status");
-            if (requestId.ValueKind != JsonValueKind.String || string.IsNullOrEmpty(requestId.GetString()) || status.ValueKind != JsonValueKind.String || status.GetString() != "requested") throw new JsonException();
-            return new(requestId.GetString()!, "requested");
+            if (requestId.ValueKind != JsonValueKind.String || string.IsNullOrEmpty(requestId.GetString()) || status.ValueKind != JsonValueKind.String) throw new JsonException();
+            return new(requestId.GetString()!, status.GetString()!);
         }
         catch (Exception error) when (error is JsonException or InvalidOperationException or KeyNotFoundException) { throw WhatsAppMediaResource.InvalidResponse(response.Metadata); }
     }

@@ -26,7 +26,6 @@ public readonly record struct ConfigurationSource(string Value) : IApiString
     public override string ToString() => Value;
 }
 public sealed record HistorySyncPolicy(string Mode, bool RequestFull, HistorySyncDelivery? Delivery = null);
-[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record HistorySyncOverride(string? Mode = null, bool? RequestFull = null, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<HistorySyncDeliveryOverride?> Delivery = default);
 public sealed record HmsConfiguration(bool Enabled, string? Region = null, string? Policy = null, int? RetentionDays = null, string? PolicyVersion = null, bool? LegalHold = null);
 public sealed record ObservationConfiguration(string PresenceMode, string TypingMode, string LabelMode, string QuickReplyMode);

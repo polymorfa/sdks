@@ -98,15 +98,15 @@ internal static class Media41Tests
     private static async Task StickerAsync()
     {
         var media = new WhatsAppMediaSendDescriptor("/sticker.enc", new byte[32], new byte[32], new byte[32], 100, "image/webp", "https://mmg.whatsapp.net/sticker.enc") { Width = 64, Height = 64, MediaKeyTimestamp = 1 };
-        foreach (var animated in new[] { false, true })
+        foreach (var type in new[] { StickerType.Static, StickerType.Animated })
         {
             const string hash = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-            var body = "{\"conversation\":{\"id\":\"c\"},\"content\":{\"sticker\":{\"directPath\":\"/sticker.enc\",\"mediaKey\":\"" + hash + "\",\"fileSha256\":\"" + hash + "\",\"fileEncSha256\":\"" + hash + "\",\"fileLength\":100,\"mimeType\":\"image/webp\",\"url\":\"https://mmg.whatsapp.net/sticker.enc\",\"width\":64,\"height\":64,\"mediaKeyTimestamp\":1,\"isAnimated\":" + animated.ToString().ToLowerInvariant() + "}}}";
+            var body = "{\"conversation\":{\"id\":\"c\"},\"content\":{\"sticker\":{\"descriptor\":{\"directPath\":\"/sticker.enc\",\"mediaKey\":\"" + hash + "\",\"fileSha256\":\"" + hash + "\",\"fileEncSha256\":\"" + hash + "\",\"fileLength\":100,\"mimeType\":\"image/webp\",\"url\":\"https://mmg.whatsapp.net/sticker.enc\",\"width\":64,\"height\":64,\"mediaKeyTimestamp\":1,\"stickerType\":\"" + type.Value + "\"}}}}";
             var response = "{\"success\":true,\"data\":{\"id\":\"9007199254740993123\",\"whatsapp_ids\":{\"linked_devices\":\"wa\"},\"conversation\":{\"id\":\"c\"},\"timestamp\":\"2026-10-14\",\"status\":\"sent\",\"type\":\"sticker\"}}";
-            await Messaging("POST", "/messaging/s/messages/send", body, response, async c => Check((await c.Messages.SendAsync("s", new(new(Id: "c"), new StickerContent(media with { IsAnimated = animated })))).Data.Data.Id == "9007199254740993123", "19-digit message Id"), version: "2026-10-14");
-            await Messaging("POST", "/messaging/s/messages/send", body, response, async c => { await c.Messages.SendAsync("s", new(new(Id: "c"), new StickerContent(media with { IsAnimated = animated })), new() { ApiVersion = "2026-09-22" }); });
+            await Messaging("POST", "/messaging/s/messages/send", body, response, async c => Check((await c.Messages.SendAsync("s", new(new(Id: "c"), new StickerContent(new(Descriptor: media with { StickerType = type }))))).Data.Data.Id == "9007199254740993123", "19-digit message Id"), version: "2026-10-14");
+            await Messaging("POST", "/messaging/s/messages/send", body, response, async c => { await c.Messages.SendAsync("s", new(new(Id: "c"), new StickerContent(new(Descriptor: media with { StickerType = type }))), new() { ApiVersion = "2026-09-22" }); });
         }
-        foreach (var bad in new WhatsAppMediaSendDescriptor?[] { null, media with { Caption = "no" }, media with { MimeType = "image/png" }, media with { Width = 0 }, media with { Height = null }, media with { Seconds = 1 }, media with { Thumbnail = new byte[1] }, media with { Waveform = new byte[64] }, media with { Filename = "x" }, media with { Ptt = false } })
-            await NoHttp(async (c, _) => { await c.Messages.SendAsync("s", new(new(Id: "c"), new StickerContent(bad!))); });
+        foreach (var bad in new WhatsAppMediaSendDescriptor?[] { null, media with { MimeType = "application/was" }, media with { StickerType = StickerType.Lottie }, media with { Width = 0 }, media with { Height = null }, media with { Seconds = 1 }, media with { Thumbnail = new byte[1] }, media with { Waveform = new byte[64] } })
+            await NoHttp(async (c, _) => { await c.Messages.SendAsync("s", new(new(Id: "c"), new StickerContent(new(Descriptor: bad)))); });
     }
 }

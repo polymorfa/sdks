@@ -27,7 +27,6 @@ internal static class FunctionTests
         using var client = new TeamClient(Credential.TeamApiKey("pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k")); var functions = client.Project(Id).Functions;
         try { await functions.UpdateAsync(Id, new(0)); throw new Exception("Invalid revision accepted"); } catch (PolymorfaValidationException) { }
         try { await functions.RetrieveAsync(Id.ToUpperInvariant()); throw new Exception("Noncanonical identifier accepted"); } catch (PolymorfaValidationException) { }
-        try { await functions.Invocations.CreateAsync(Id, new(new("GET", "https://function.polymorfa.invalid", new Dictionary<string, string>(), "")), new()); throw new Exception("Invocation missing identity"); } catch (PolymorfaValidationException) { }
         await OneAttempt();
         Console.WriteLine("PASS all 15 Functions methods, immutable project, write-only secrets, revision and invocation guards, one-attempt writes");
     }

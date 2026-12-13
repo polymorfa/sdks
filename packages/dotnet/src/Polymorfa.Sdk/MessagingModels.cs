@@ -71,10 +71,10 @@ public sealed record HistoryMessage(string Id, [property: JsonPropertyName("what
     public string? Origin { get; init; }
     public IReadOnlyList<string>? Emojis { get; init; }
     public string? AccessibilityLabel { get; init; }
-    public HistoryStickerPack? StickerPack { get; init; }
+    public StickerPackMetadata? StickerPack { get; init; }
 }
-public sealed record HistoryStickerPackItem(string FileName, StickerType StickerType, string MimeType, IReadOnlyList<string>? Emojis = null, string? AccessibilityLabel = null, int? Premium = null);
-public sealed record HistoryStickerPack(string Id, string Name, string Publisher, IReadOnlyList<HistoryStickerPackItem> Items, string? Description = null, string? TrayIconFileName = null);
+public sealed record StickerPackMetadataItem(string FileName, StickerType StickerType, string MimeType, IReadOnlyList<string>? Emojis = null, string? AccessibilityLabel = null, int? Premium = null);
+public sealed record StickerPackMetadata(string Id, string Name, string Publisher, IReadOnlyList<StickerPackMetadataItem> Items, string? Description = null, string? TrayIconFileName = null);
 public sealed record HistoryPage<T>(bool Success, IReadOnlyList<T> Data, bool HasMore, string? NextCursor, string? PreviousCursor);
 /// <summary>The other party: user ID, phone number or username, as the call reported them.</summary>
 public sealed record ConnectionCallPeer(string? Id = null, string? PhoneNumber = null, string? Username = null);

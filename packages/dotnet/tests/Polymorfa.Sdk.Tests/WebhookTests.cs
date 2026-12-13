@@ -47,7 +47,8 @@ internal static class WebhookTests
         try { Webhooks.ConstructEvent(invalid, new string('0', 64), "secret"); throw new Exception("signature accepted"); } catch (WebhookSignatureException) { }
         var signature = Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes("secret"), invalid));
         try { Webhooks.ConstructEvent(invalid, signature, "secret"); throw new Exception("invalid JSON accepted"); } catch (PolymorfaValidationException e) { Check(e.Code == "invalid_webhook_json", "JSON failure"); }
-        Check(Webhooks.KnownEventTypes.Count == 86, "known registry count");
+        Check(Webhooks.KnownEventTypes.Count == 91, "known registry count");
+        NewEvents();
         var flow = Encoding.UTF8.GetBytes("{\"action\":\"INIT\",\"data\":{\"selected\":false}}");
         var time = DateTimeOffset.FromUnixTimeSeconds(1726170122);
         var signedFlow = Encoding.UTF8.GetBytes("1726170122.").Concat(flow).ToArray();
@@ -68,6 +69,24 @@ internal static class WebhookTests
         var emptySecretFixture = Webhooks.CreateFixture(unknown, "");
         Check(emptySecretFixture.Signature == Convert.ToHexString(HMACSHA256.HashData(Array.Empty<byte>(), emptySecretFixture.Body)).ToLowerInvariant() && !Webhooks.VerifySignature(emptySecretFixture.Body, emptySecretFixture.Signature, ""), "fixture empty key contract and verification guard");
         Console.WriteLine("PASS typed webhook families, variants, precision, forward compatibility and signature-first validation");
+    }
+    private static void NewEvents()
+    {
+        const string receipt = "\"campaignId\":\"c1\",\"recipientId\":\"r1\",\"phone\":\"+15550001111\",\"connectionKey\":\"support\",\"externalMessageId\":";
+        Check(Parse<CampaignRecipientDeliveredPayload>("campaign.recipient_delivered", "{" + receipt + "\"m1\",\"deliveredAt\":1764547200}").DeliveredAt == 1764547200, "campaign delivered");
+        Check(Parse<CampaignRecipientReadPayload>("campaign.recipient_read", "{" + receipt + "\"m1\",\"readAt\":1764547201}").ExternalMessageId == "m1", "campaign read");
+        Check(Parse<CampaignRecipientRepliedPayload>("campaign.recipient_replied", "{" + receipt + "null,\"repliedAt\":1764547202,\"responseMs\":2000}") is { ExternalMessageId: null, ResponseMs: 2000 }, "campaign reply");
+        Check(Parse<CampaignRecipientLinkOpenedPayload>("campaign.recipient_link_opened", """{"campaignId":"c1","recipientId":"r1","linkKey":"shop","openedAt":1764547203}""").LinkKey == "shop", "campaign link");
+        var sticker = Parse<StickerUpdatePayload>("sticker.update", """{"kind":"favorite","timestamp":1764547200000,"fileSha256":"hash","favorite":true,"stickerType":"animated","future":1}""");
+        Check(sticker.Favorite == true && sticker.StickerType == StickerType.Animated, "sticker update");
+        const string message = "\"id\":\"m1\",\"whatsapp_ids\":{\"linked_devices\":\"wa\"},\"conversation\":{\"id\":\"peer\"},\"timestamp\":1764547200,\"type\":\"image\"";
+        const string details = """"width":640,"height":480,"seconds":1.5,"waveform":[0,0.5],"quality":"hd","association":{"type":"hd_image","parentMessageId":"m0"},"thumbnail":{"contentType":"image/jpeg","data":"AQID"},"linkPreview":{"url":"https://example.com"},"stickerPack":{"id":"p","name":"Pack","publisher":"Example","items":[{"fileName":"1.webp","stickerType":"static","mimeType":"image/webp"}]}}"""";
+        var sent = Parse<MessageSentPayload>("message.sent", "{" + message + "," + details);
+        Check(sent is { Width: 640, Seconds: 1.5, Quality: "hd", Association.ParentMessageId: "m0", Thumbnail.Data: "AQID", LinkPreview.Url: "https://example.com" } && sent.Waveform![1] == 0.5 && sent.StickerPack!.Items[0].FileName == "1.webp", "sent media details");
+        var received = Parse<LinkedDeviceMessagePayload>("message.received", "{" + message + ",\"fromMe\":false,\"pushName\":\"Ana\",\"isGroup\":false," + details);
+        Check(received is { Height: 480, PushName: "Ana", AdditionalFields: null }, "received media details"); Check(typeof(LinkedDeviceMessagePayload).GetProperty("Order") is null, "order is Official API only");
+        var channel = Parse<NewsletterUpdatePayload>("newsletter.update", """{"id":"ch1","action":"live_update","sourceTimestamp":"2026-12-01T00:00:00Z","messages":[{"position":7,"viewCounts":[{"count":12}],"forwards":1,"reactionCounts":{"x":2}}],"milestone":{"type":"followers","value":1000}}""");
+        Check(channel.Messages![0] is { Position: 7, Forwards: 1, Message: null } && channel.Messages[0].ReactionCounts!["x"] == 2 && channel.Milestone is { Value: 1000, Position: null }, "channel counts");
     }
     private static T Parse<T>(string type, string payload) => Signed(type, payload) is TypedWebhookEvent<T> typed ? typed.Payload : throw new Exception($"Wrong webhook payload for {type}");
     private static WebhookEvent Signed(string type, string payload)

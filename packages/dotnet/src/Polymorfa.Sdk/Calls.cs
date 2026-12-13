@@ -10,7 +10,8 @@ public sealed record RejectIncomingCallRequest(string From);
 public sealed record RejectCallRequest(string? Participant = null);
 public sealed record LeaveCallRequest(string ConnectionId, string? Participant = null);
 public sealed record AddCallParticipantRequest(string To);
-public sealed record CallParticipant(string Id, bool AudioMuted, bool Video, string State, string? PhoneNumber = null, string? Bsuid = null, string? Username = null, bool? HandRaised = null);
+/// <summary>Guest and Name are set only in call events and call sockets.</summary>
+public sealed record CallParticipant(string Id, bool AudioMuted, bool Video, string State, string? PhoneNumber = null, string? Bsuid = null, string? Username = null, bool? HandRaised = null, bool? Guest = null, string? Name = null);
 public sealed record CreateCallLinkRequest(string Connection, bool? Video = null);
 public sealed record PreviewCallLinkRequest(string Connection, string Token, bool? Video = null);
 public sealed record CreatedCallLink(string Connection, string Token, string Url, bool Video);

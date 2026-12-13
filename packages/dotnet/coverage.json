@@ -1268,7 +1268,7 @@
       "path": "/messaging/{connection}/media/uploads",
       "status": "covered",
       "sdkMethod": "MessagingClient.WhatsAppMedia.RelayUploadAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/NineSeams41Tests.cs"
+      "testFile": "tests/Polymorfa.Sdk.Tests/NineBoundary41Tests.cs"
     },
     {
       "family": "messaging",
@@ -2265,7 +2265,7 @@
       "path": "/platform/audience-profile-imports/{jobId}",
       "status": "covered",
       "sdkMethod": "TeamClient.AudienceProfiles.Imports.CancelAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/AudienceProfileTests.cs"
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignContractTests.cs"
     },
     {
       "family": "platform",
@@ -2273,7 +2273,7 @@
       "path": "/platform/audience-profiles/{phone}",
       "status": "covered",
       "sdkMethod": "TeamClient.AudienceProfiles.DeleteAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/AudienceProfileTests.cs"
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignContractTests.cs"
     },
     {
       "family": "platform",
@@ -2807,7 +2807,7 @@
       "path": "/platform/audience-profile-imports/{jobId}",
       "status": "covered",
       "sdkMethod": "TeamClient.AudienceProfiles.Imports.RetrieveAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/AudienceProfileTests.cs"
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignContractTests.cs"
     },
     {
       "family": "platform",
@@ -2815,7 +2815,7 @@
       "path": "/platform/audience-profiles",
       "status": "covered",
       "sdkMethod": "TeamClient.AudienceProfiles.ListAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/AudienceProfileTests.cs"
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignContractTests.cs"
     },
     {
       "family": "platform",
@@ -2823,7 +2823,7 @@
       "path": "/platform/audience-profiles/{phone}",
       "status": "covered",
       "sdkMethod": "TeamClient.AudienceProfiles.RetrieveAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/AudienceProfileTests.cs"
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignContractTests.cs"
     },
     {
       "family": "platform",
@@ -2831,7 +2831,7 @@
       "path": "/platform/audience-profiles/{phone}/consent",
       "status": "covered",
       "sdkMethod": "TeamClient.AudienceProfiles.ListConsentAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/AudienceProfileTests.cs"
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignContractTests.cs"
     },
     {
       "family": "platform",
@@ -4390,7 +4390,7 @@
       "path": "/platform/audience-profile-imports",
       "status": "covered",
       "sdkMethod": "TeamClient.AudienceProfiles.Imports.CreateAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/AudienceProfileTests.cs"
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignContractTests.cs"
     },
     {
       "family": "platform",
@@ -4619,7 +4619,7 @@
       "path": "/platform/connections/{connectionId}/inspector/claim/release",
       "status": "covered",
       "sdkMethod": "TeamClient.Connections.ReleaseInspectorClaimAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/PlatformConnectionTests.cs"
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionContractsTests.cs"
     },
     {
       "family": "platform",
@@ -5195,7 +5195,7 @@
       "path": "/platform/audience-profiles/{phone}",
       "status": "covered",
       "sdkMethod": "TeamClient.AudienceProfiles.PutAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/AudienceProfileTests.cs"
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignContractTests.cs"
     },
     {
       "family": "platform",
