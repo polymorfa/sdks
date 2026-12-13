@@ -171,7 +171,7 @@ export class DirectMediaApi {
     options: RequestOptions = {},
   ): Promise<WhatsAppUploadGrant> {
     this.assertServerCredential();
-    // These source-only routes have no server replay ledger, even with a key.
+    // The API keeps no replay record for these routes, even with a key.
     options = { ...existingOptions(options), maxNetworkRetries: 0 };
     contractString(connection, "connection");
     const response = await this.transport.request<unknown>({
@@ -219,7 +219,7 @@ export class DirectMediaApi {
     },
     options: RequestOptions = {},
   ): Promise<WhatsAppRelayUploadResponse> {
-    // These source-only routes have no server replay ledger, even with a key.
+    // The API keeps no replay record for these routes, even with a key.
     options = { ...existingOptions(options), maxNetworkRetries: 0 };
     const { body } = request;
     const grant = uploadRequest(request.mediaType, request.fileEncSha256);
@@ -297,7 +297,7 @@ export class DirectMediaApi {
         "Invalid regenerate flag.",
         "regenerate",
       );
-    // These source-only routes have no server replay ledger, even with a key.
+    // The API keeps no replay record for these routes, even with a key.
     options = { ...existingOptions(options), maxNetworkRetries: 0 };
     const response = await this.transport.request<unknown>({
       method: "POST",
@@ -347,7 +347,7 @@ export class DirectMediaApi {
           "Invalid history deletion token.",
           "history",
         );
-    // These source-only routes have no server replay ledger, even with a key.
+    // The API keeps no replay record for these routes, even with a key.
     options = { ...existingOptions(options), maxNetworkRetries: 0 };
     const response = await this.transport.request<unknown>({
       method: "POST",

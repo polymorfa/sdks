@@ -111,6 +111,7 @@ type ExpectedLinkedDeviceMessageType =
   | "unknown";
 
 interface ExpectedMessagePayload extends MessageMediaDetails {
+  readonly order?: never;
   readonly id: string;
   readonly whatsapp_ids: WhatsAppMessageIds;
   readonly whatsapp_id?: string;

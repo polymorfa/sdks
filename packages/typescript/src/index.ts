@@ -1435,6 +1435,7 @@ export type {
   CampaignMessage,
   LaunchPlatformCampaignRequest,
   PlatformCampaignOperation,
+  PlatformCampaignStopResult,
   PlatformCampaignStatus,
   PlatformConnectionClaim,
   DuplicatePlatformCampaignRequest,

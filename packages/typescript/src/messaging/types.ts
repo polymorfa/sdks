@@ -1307,7 +1307,9 @@ export interface ContactUserInfo {
   readonly status: string;
   readonly pictureId: string;
   readonly verifiedName: string;
-  readonly devices: readonly ContactDevice[];
+  readonly devices: readonly (ConversationIdentity & {
+    readonly device: number;
+  })[];
   readonly id: string;
   readonly phoneNumber?: string;
   readonly username?: string;
@@ -1401,8 +1403,15 @@ export type GetContactResponse = SuccessEnvelope<Contact>;
 export type GetContactPictureResponse = SuccessEnvelope<ContactProfilePicture>;
 export type GetBlocklistResponse = SuccessEnvelope<ContactBlocklist>;
 export type GetUserInfoResponse = SuccessEnvelope<ContactUserInfo>;
-/** One device of a WhatsApp account. `device` 0 is the primary phone. */
-export type ContactDevice = ConversationIdentity & { readonly device: number };
+/**
+ * One device of a WhatsApp account. `device` 0 is the primary phone. `id` is
+ * absent when WhatsApp did not report it.
+ */
+export interface ContactDevice {
+  readonly id?: string;
+  readonly phoneNumber?: string;
+  readonly device: number;
+}
 export type GetUserDevicesResponse = SuccessEnvelope<readonly ContactDevice[]>;
 export type GetBusinessProfileResponse = SuccessEnvelope<BusinessProfile>;
 

@@ -26,6 +26,8 @@ export type BrowserMessageKind =
   | "file"
   | "voice"
   | "video"
+  | "sticker"
+  | "sticker_pack"
   | "poll"
   | "location"
   | "contact"
@@ -67,10 +69,48 @@ export type BrowserMessageMedia<
   readonly mimeType?: string;
   readonly caption?: string;
 } & (Kind extends "file"
-    ? { readonly filename?: string; readonly ptt?: never }
+    ? {
+        readonly filename?: string;
+        /** Base64 JPEG of at most 16 KiB. Linked Devices connections only. */
+        readonly thumbnail?: string;
+      }
     : Kind extends "voice"
-      ? { readonly ptt?: boolean; readonly filename?: never }
-      : { readonly filename?: never; readonly ptt?: never });
+      ? { readonly ptt?: boolean }
+      : Kind extends "video"
+        ? {
+            /** Base64 JPEG of at most 16 KiB. Linked Devices connections only. */
+            readonly thumbnail?: string;
+          }
+        : { readonly quality?: "standard" | "hd" });
+
+/** A sticker image given as a public URL or base64 data. */
+export type BrowserStickerSource =
+  | { readonly url: string; readonly base64?: never }
+  | { readonly url?: never; readonly base64: string };
+
+export interface BrowserStickerDetails {
+  /** At most 10 emojis that describe the sticker. */
+  readonly emojis?: readonly string[];
+  /** Text a screen reader announces. */
+  readonly accessibilityLabel?: string;
+}
+
+export type BrowserStickerPack =
+  | {
+      readonly id: string;
+      readonly name: string;
+      readonly publisher: string;
+      readonly description?: string;
+      readonly caption?: string;
+      readonly items: readonly (BrowserStickerSource &
+        BrowserStickerDetails & { readonly fileName?: string })[];
+      readonly trayIcon?: BrowserStickerSource;
+    }
+  | {
+      /** The `forwardMedia` value of a received pack. */
+      readonly forwardMedia: string;
+    };
+
 type UnionKeys<T> = T extends T ? keyof T : never;
 type ExclusiveUnion<T, All = T> = T extends T
   ? T & { readonly [K in Exclude<UnionKeys<All>, keyof T>]?: never }
@@ -79,9 +119,11 @@ type ExclusiveUnion<T, All = T> = T extends T
 export type BrowserMessageContent = ExclusiveUnion<
   | { readonly text: string }
   | { readonly image: BrowserMessageMedia }
-  | { readonly video: BrowserMessageMedia }
+  | { readonly video: BrowserMessageMedia<"video"> }
   | { readonly voice: BrowserMessageMedia<"voice"> }
   | { readonly file: BrowserMessageMedia<"file"> }
+  | { readonly sticker: BrowserStickerSource & BrowserStickerDetails }
+  | { readonly stickerPack: BrowserStickerPack }
   | {
       readonly poll: {
         readonly title: string;
@@ -135,8 +177,10 @@ export interface BrowserMessageReceipt {
 
 export interface BrowserMessageResult extends BrowserMessageReceipt {
   readonly type: string;
-  readonly content?: BrowserMessageContent;
+  readonly content: BrowserMessageContent;
   readonly mediaId?: string;
+  /** ID of the high-definition original when an image was sent as an HD pair. */
+  readonly hdMessageId?: string;
 }
 
 export interface BrowserSeenRequest {
@@ -200,10 +244,6 @@ export interface BrowserChatPresenceData {
 export interface BrowserPresenceSubscriptionData {
   readonly status: "SUBSCRIBED";
   readonly expiresAt: string;
-}
-
-export interface BrowserAsyncAcceptedData {
-  readonly requestId: string;
 }
 
 export interface BrowserContact {

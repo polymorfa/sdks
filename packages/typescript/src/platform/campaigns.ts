@@ -58,6 +58,7 @@ import type {
   PlatformPayload,
   LaunchPlatformCampaignRequest,
   PlatformCampaignOperation,
+  PlatformCampaignStopResult,
   DuplicatePlatformCampaignRequest,
   RequeuePlatformCampaignRequest,
   RecordCampaignConversionRequest,
@@ -357,8 +358,13 @@ export class CampaignsResource {
     campaignId: string,
     body: PlatformCampaignParams,
     options: RequestOptions = {},
-  ): CampaignResult<PlatformCampaignOperation> {
-    return this.action(campaignId, "stop", body, options);
+  ): CampaignResult<PlatformCampaignStopResult> {
+    return this.action<PlatformCampaignStopResult>(
+      campaignId,
+      "stop",
+      body,
+      options,
+    );
   }
 
   archive(

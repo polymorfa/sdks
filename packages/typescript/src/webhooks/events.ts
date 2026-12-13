@@ -243,6 +243,8 @@ export interface MessageMediaDetails {
 }
 
 export interface LinkedDeviceMessagePayload extends MessageMediaDetails {
+  /** Orders arrive only on Official API connections. */
+  readonly order?: never;
   readonly id: string;
   readonly whatsapp_ids: WhatsAppMessageIds;
   /** @deprecated Temporary singular reference for older consumers; use `whatsapp_ids`. */

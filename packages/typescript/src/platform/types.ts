@@ -1690,6 +1690,13 @@ export interface PlatformCampaignOperation {
   readonly operationId: string;
   readonly [field: string]: unknown;
 }
+/** `operationId` is null when nothing was sending and the stop took effect at once. */
+export interface PlatformCampaignStopResult {
+  readonly id: string;
+  readonly status: PlatformCampaignStatus;
+  readonly operationId: string | null;
+  readonly [field: string]: unknown;
+}
 
 export type PlatformCampaignStatus =
   | "draft"
