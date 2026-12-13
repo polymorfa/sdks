@@ -12,25 +12,28 @@ type WebhookHeader struct {
 	Value string `json:"value"`
 }
 type MessagingWebhook struct {
-	ID         string             `json:"id"`
-	TenantID   string             `json:"tenantId"`
-	Connection string             `json:"connection,omitempty"`
-	URL        string             `json:"url"`
-	Events     []string           `json:"events"`
-	Retries    WebhookRetryConfig `json:"retries"`
-	Headers    []WebhookHeader    `json:"headers"`
-	Enabled    bool               `json:"enabled"`
-	Format     string             `json:"format,omitempty"`
-	CreatedAt  string             `json:"createdAt"`
+	ID                   string             `json:"id"`
+	TenantID             string             `json:"tenantId"`
+	Connection           string             `json:"connection,omitempty"`
+	URL                  string             `json:"url"`
+	Events               []string           `json:"events"`
+	Retries              WebhookRetryConfig `json:"retries"`
+	Headers              []WebhookHeader    `json:"headers"`
+	Enabled              bool               `json:"enabled"`
+	Format               string             `json:"format,omitempty"`
+	CreatedAt            string             `json:"createdAt"`
+	PhoneOfflineStartDay *int               `json:"phoneOfflineStartDay,omitempty"`
 }
 type CreateMessagingWebhookRequest struct {
-	Connection string              `json:"connection,omitempty"`
-	URL        string              `json:"url"`
-	Events     *[]string           `json:"events,omitempty"`
-	HMACKey    string              `json:"hmacKey,omitempty"`
-	Retries    *WebhookRetryConfig `json:"retries,omitempty"`
-	Headers    *[]WebhookHeader    `json:"headers,omitempty"`
-	Format     string              `json:"format,omitempty"`
+	// PhoneOfflineStartDay is 7 to 13. The default is 10.
+	PhoneOfflineStartDay *int                `json:"phoneOfflineStartDay,omitempty"`
+	Connection           string              `json:"connection,omitempty"`
+	URL                  string              `json:"url"`
+	Events               *[]string           `json:"events,omitempty"`
+	HMACKey              string              `json:"hmacKey,omitempty"`
+	Retries              *WebhookRetryConfig `json:"retries,omitempty"`
+	Headers              *[]WebhookHeader    `json:"headers,omitempty"`
+	Format               string              `json:"format,omitempty"`
 }
 
 func (CreateMessagingWebhookRequest) String() string {
@@ -39,13 +42,15 @@ func (CreateMessagingWebhookRequest) String() string {
 func (b CreateMessagingWebhookRequest) GoString() string { return b.String() }
 
 type UpdateMessagingWebhookRequest struct {
-	URL     *string             `json:"url,omitempty"`
-	Events  *[]string           `json:"events,omitempty"`
-	HMACKey *string             `json:"hmacKey,omitempty"`
-	Retries *WebhookRetryConfig `json:"retries,omitempty"`
-	Headers *[]WebhookHeader    `json:"headers,omitempty"`
-	Enabled *bool               `json:"enabled,omitempty"`
-	Format  string              `json:"format,omitempty"`
+	// PhoneOfflineStartDay is 7 to 13. Nil keeps the saved value.
+	PhoneOfflineStartDay *int                `json:"phoneOfflineStartDay,omitempty"`
+	URL                  *string             `json:"url,omitempty"`
+	Events               *[]string           `json:"events,omitempty"`
+	HMACKey              *string             `json:"hmacKey,omitempty"`
+	Retries              *WebhookRetryConfig `json:"retries,omitempty"`
+	Headers              *[]WebhookHeader    `json:"headers,omitempty"`
+	Enabled              *bool               `json:"enabled,omitempty"`
+	Format               string              `json:"format,omitempty"`
 }
 
 func (UpdateMessagingWebhookRequest) String() string {

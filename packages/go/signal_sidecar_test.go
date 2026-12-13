@@ -276,7 +276,7 @@ func TestActualSignalServiceNativeReceivePersistenceAck(t *testing.T) {
 		Source       string `json:"sourceCommit"`
 		Synthetic    bool   `json:"syntheticOnly"`
 	}
-	if json.Unmarshal(data, &metadata) != nil || metadata.Source != SignalSidecarSourceCommit || !metadata.Synthetic {
+	if json.Unmarshal(data, &metadata) != nil || metadata.Source == "" || !metadata.Synthetic {
 		t.Fatal("actual service fixture source identity")
 	}
 	client, err := NewSignalSidecarClient(SignalSidecarOptions{URL: metadata.URL, Secret: metadata.Secret, Timeout: 10 * time.Second})

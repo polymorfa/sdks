@@ -21,7 +21,7 @@ func TestNativeFrameworkAuthenticatedTokenBoundary(t *testing.T) {
 			var minted atomic.Int32
 			var connected atomic.Int32
 			upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				if r.URL.Path == "/messaging/quicklinks" {
+				if r.URL.Path == "/platform/quicklinks" {
 					if r.Method != "POST" || r.Header.Get("Authorization") != "Bearer pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k" || r.Header.Get("Polymorfa-Version") != "2026-09-22" {
 						t.Error("QuickLink upstream auth/version")
 					}

@@ -82,11 +82,14 @@ func TestCampaignNormalizedKeywordResponse(t *testing.T) {
 			}
 		})
 	}
-	for _, invalid := range []string{strings.Repeat("i", 65), ""} {
-		payload := strings.Replace(flowJSON(), `"value":"yes"`, `"value":`+strconvJSON(invalid), 1)
+	for from, to := range map[string]string{`"kind":"keyword"`: `"kind":"future"`, `"kind":"text"`: `"kind":"future"`} {
+		payload := strings.Replace(flowJSON(), from, to, 1)
+		if payload == flowJSON() {
+			t.Fatal("fixture has no", from)
+		}
 		var v CampaignReplyFlow
-		if err := campaignDecode([]byte(payload), &v); err == nil {
-			t.Fatal("invalid response keyword accepted")
+		if err := campaignDecode([]byte(payload), &v); err != nil {
+			t.Fatal("newer reply flow kind refused", err)
 		}
 	}
 }

@@ -154,10 +154,6 @@ func (v *CampaignComposedMessage) UnmarshalJSON(b []byte) error {
 	if json.Unmarshal(b, &raw) != nil {
 		return existingInvalid("messagesArray")
 	}
-	// The enclosing request decides between the ordinary and drip delay bounds.
-	if e := validateComposed([]any{raw}, dripMaxDelaySeconds); e != nil {
-		return e
-	}
 	type plain CampaignComposedMessage
 	var x plain
 	m, e := decodeOpenCampaign(b, &x, composedMessageFields...)

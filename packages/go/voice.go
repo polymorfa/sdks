@@ -234,8 +234,8 @@ func (r *VoiceAudio) Upload(ctx context.Context, b UploadVoiceAudioRequest, opts
 		return Response[VoiceAudioAsset]{}, err
 	}
 	upload := created.Data.Upload
-	u, err := url.Parse(upload.URL)
-	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil || u.Fragment != "" || upload.Method != "POST" || b.SizeBytes > upload.MaxBytes {
+	u, err := r.t.uploadURL(upload.URL)
+	if err != nil || upload.Method != "POST" || b.SizeBytes > upload.MaxBytes {
 		return Response[VoiceAudioAsset]{}, &Error{Kind: ServerError, Code: "invalid_response", Message: "The API returned an invalid audio upload target.", Metadata: created.Metadata}
 	}
 	o := options(opts)
@@ -261,7 +261,11 @@ func (r *VoiceAudio) Upload(ctx context.Context, b UploadVoiceAudioRequest, opts
 	client.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 	response, err := client.Do(req)
 	if err != nil {
-		return Response[VoiceAudioAsset]{}, contextError(uploadCtx, err)
+		// Network errors can contain the signed URL; never retain their cause.
+		if uploadCtx.Err() != nil {
+			return Response[VoiceAudioAsset]{}, contextError(uploadCtx, nil)
+		}
+		return Response[VoiceAudioAsset]{}, &Error{Kind: ConnectionError, Code: "connection_error", Message: "The upload could not reach the upload URL."}
 	}
 	defer response.Body.Close()
 	if response.StatusCode < 200 || response.StatusCode >= 300 {

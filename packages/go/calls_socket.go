@@ -100,8 +100,9 @@ func (c *CallsClient) End(ctx context.Context, id string, o ...RequestOptions) (
 	return m.VoIP().End(ctx, id, o...)
 }
 func (c *CallsClient) socketURL(path string) string {
-	u := *c.messaging.t.base
-	u.RawPath = strings.TrimRight(c.messaging.t.base.EscapedPath(), "/") + path
+	base := c.messaging.t.hosts.messaging
+	u := *base
+	u.RawPath = strings.TrimRight(base.EscapedPath(), "/") + path
 	u.Path, _ = url.PathUnescape(u.RawPath)
 	u.RawQuery = ""
 	u.Fragment = ""

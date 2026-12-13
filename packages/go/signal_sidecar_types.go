@@ -8,8 +8,6 @@ import (
 	"unicode/utf8"
 )
 
-const SignalSidecarSourceCommit = "61209057729b002a2122b898d744a8813a702fc7"
-
 type SignalConnection struct {
 	ID              string  `json:"id"`
 	LeaseGeneration uint64  `json:"lease_generation"`

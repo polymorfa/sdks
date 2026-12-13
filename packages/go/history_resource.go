@@ -76,9 +76,6 @@ func (resource *HistorySyncResource) RequestChunkRetry(ctx context.Context, conn
 		return zero, configuration("chunkMessageId", "Invalid history chunk message identifier.")
 	}
 	response, err := endpointEnvelope[HistorySyncChunkRetryResult](ctx, resource.t, "POST", "/messaging/"+escaped(connection)+"/history/chunks/retry", nil, singleSubmission{body}, customerOwnedOptions(options(opts)))
-	if err == nil && (response.Data.Data.RequestID == "" || response.Data.Data.Status != "requested") {
-		return zero, uploadResponseError("The API returned an invalid history retry result.")
-	}
 	return response, err
 }
 
@@ -100,8 +97,5 @@ func (resource *HistorySyncResource) DeleteChunk(ctx context.Context, connection
 		wire["companionMetaNonce"] = body.CompanionMetaNonce
 	}
 	response, err := endpointEnvelope[HistorySyncChunkDeleteResult](ctx, resource.t, "POST", "/messaging/"+escaped(connection)+"/history/media/delete", nil, singleSubmission{wire}, customerOwnedOptions(options(opts)))
-	if err == nil && response.Data.Data.Status != "deleted" {
-		return zero, uploadResponseError("The API returned an invalid history deletion result.")
-	}
 	return response, err
 }
