@@ -96,6 +96,8 @@ export function quickLinkIntent(input: unknown): boolean {
       "projectId",
       "customerId",
       "externalId",
+      "region",
+      "autoRegionTarget",
       "billingControls",
       "configuration",
     ],
@@ -107,6 +109,13 @@ export function quickLinkIntent(input: unknown): boolean {
     !["standard", "zero_knowledge"].includes(v.signalMode as string)
   )
     invalid("signalMode");
+  if (own(v, "region") && !["eu", "br", "auto"].includes(v.region as string))
+    invalid("region");
+  if (
+    own(v, "autoRegionTarget") &&
+    !["connection", "customer"].includes(v.autoRegionTarget as string)
+  )
+    invalid("autoRegionTarget");
   if (v.purpose === "add_method") {
     if (
       typeof v.connection !== "string" ||

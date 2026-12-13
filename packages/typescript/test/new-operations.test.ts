@@ -282,3 +282,23 @@ describe("feature terms and Inspector claims", () => {
     ]);
   });
 });
+
+describe("QuickLink regions", () => {
+  it("lets the browser session choose the region", async () => {
+    const t = setup({ success: true, data: { id: "ql" } });
+    const body = { region: "auto", autoRegionTarget: "customer" } as const;
+    await t.messaging.quickLinks.create(body);
+    expect(t.sent()).toEqual([
+      "POST",
+      "https://eu.platform.polymorfa.com/platform/quicklinks",
+      body,
+    ]);
+  });
+
+  it("rejects an unknown region before sending", () => {
+    const t = setup({});
+    expect(() =>
+      t.messaging.quickLinks.create({ region: "us" as unknown as "eu" }),
+    ).toThrow("region");
+  });
+});

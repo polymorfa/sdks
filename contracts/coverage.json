@@ -391,29 +391,24 @@
         "method": "MessagingClient.testing.deleteCloudDeliveryOverride"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.DeleteCloudDeliveryOverride"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.delete_cloud_delivery_override"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->deleteCloudDeliveryOverride"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.DeleteCloudDeliveryOverrideAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.delete_cloud_delivery_override"
       }
     },
     {
@@ -1327,7 +1322,7 @@
       },
       "go": {
         "status": "covered",
-        "method": "MessagingClient.Contacts.Check"
+        "method": "MessagingClient.Contacts.Retrieve"
       },
       "python": {
         "status": "covered",
@@ -1575,7 +1570,7 @@
       },
       "go": {
         "status": "covered",
-        "method": "MessagingClient.Groups.GetJoinInfo"
+        "method": "MessagingClient.Groups.Retrieve"
       },
       "python": {
         "status": "covered",
@@ -1605,29 +1600,24 @@
         "method": "MessagingClient.groups.getCapabilities"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Groups.GetCapabilities"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.groups.get_capabilities"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$groups->getCapabilities"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Groups.GetCapabilitiesAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.groups.get_capabilities"
       }
     },
     {
@@ -2137,29 +2127,24 @@
         "method": "MessagingClient.passkeys.getChallenge"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Passkeys.GetChallenge"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.passkeys.get_challenge"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$passkeys->getChallenge"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Passkeys.GetChallengeAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.passkeys.get_challenge"
       }
     },
     {
@@ -2173,29 +2158,24 @@
         "method": "MessagingClient.passkeys.getConfirmation"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Passkeys.GetConfirmation"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.passkeys.get_confirmation"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$passkeys->getConfirmation"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Passkeys.GetConfirmationAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.passkeys.get_confirmation"
       }
     },
     {
@@ -2395,29 +2375,24 @@
         "method": "MessagingClient.stickers.list"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Stickers.List"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.stickers.list"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$stickers->list"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Stickers.ListAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.stickers.list"
       }
     },
     {
@@ -2834,29 +2809,24 @@
         "method": "MessagingClient.campaigns.getReplyFlow"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Campaigns.GetReplyFlow"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.campaigns.get_reply_flow"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$campaigns->getReplyFlow"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Campaigns.GetReplyFlowAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.campaigns.get_reply_flow"
       }
     },
     {
@@ -2963,29 +2933,24 @@
         "method": "MessagingClient.campaigns.links"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Campaigns.Links"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.campaigns.links"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$campaigns->links"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Campaigns.LinksAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.campaigns.links"
       }
     },
     {
@@ -3030,29 +2995,24 @@
         "method": "MessagingClient.campaigns.exportRecipients"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Campaigns.ExportRecipients"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.campaigns.export_recipients"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$campaigns->exportRecipients"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Campaigns.ExportRecipientsAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.campaigns.export_recipients"
       }
     },
     {
@@ -3190,29 +3150,24 @@
         "method": "MessagingClient.testing.getConnection"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.GetConnection"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.get_connection"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->getConnection"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.GetConnectionAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.get_connection"
       }
     },
     {
@@ -3226,29 +3181,24 @@
         "method": "MessagingClient.testing.getCloud"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.GetCloud"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.get_cloud"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->getCloud"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.GetCloudAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.get_cloud"
       }
     },
     {
@@ -3262,29 +3212,24 @@
         "method": "MessagingClient.testing.listCloudMessages"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.ListCloudMessages"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.list_cloud_messages"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->listCloudMessages"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.ListCloudMessagesAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.list_cloud_messages"
       }
     },
     {
@@ -3298,29 +3243,24 @@
         "method": "MessagingClient.testing.listCloudOutbound"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.ListCloudOutbound"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.list_cloud_outbound"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->listCloudOutbound"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.ListCloudOutboundAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.list_cloud_outbound"
       }
     },
     {
@@ -3334,29 +3274,24 @@
         "method": "MessagingClient.testing.getCloudOutbound"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.GetCloudOutbound"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.get_cloud_outbound"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->getCloudOutbound"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.GetCloudOutboundAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.get_cloud_outbound"
       }
     },
     {
@@ -3370,29 +3305,24 @@
         "method": "MessagingClient.testing.getPhone"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.GetPhone"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.get_phone"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->getPhone"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.GetPhoneAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.get_phone"
       }
     },
     {
@@ -3406,29 +3336,24 @@
         "method": "MessagingClient.testing.listEventFixtures"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.ListEventFixtures"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.list_event_fixtures"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->listEventFixtures"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.ListEventFixturesAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.list_event_fixtures"
       }
     },
     {
@@ -4170,7 +4095,7 @@
       },
       "go": {
         "status": "covered",
-        "method": "MessagingClient.VoIP.Reject"
+        "method": "MessagingClient.ConnectionCalls.Reject"
       },
       "python": {
         "status": "covered",
@@ -4882,29 +4807,24 @@
         "method": "MessagingClient.historySync.requestChunkRetry"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.HistorySync.RequestChunkRetry"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.history_sync.request_chunk_retry"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$historySync->requestChunkRetry"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.HistorySync.RequestChunkRetryAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.history_sync.request_chunk_retry"
       }
     },
     {
@@ -4918,29 +4838,24 @@
         "method": "MessagingClient.historySync.deleteChunk"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.HistorySync.DeleteChunk"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.history_sync.delete_chunk"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$historySync->deleteChunk"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.HistorySync.DeleteChunkAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.history_sync.delete_chunk"
       }
     },
     {
@@ -4985,29 +4900,24 @@
         "method": "MessagingClient.whatsappMedia.upload"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.WhatsAppMedia.CreateUploadGrant"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.whatsapp_media.upload"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$whatsappMedia->createUploadGrant"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.WhatsAppMedia.CreateUploadGrantAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.whatsapp_media.create_upload_grant"
       }
     },
     {
@@ -5021,29 +4931,24 @@
         "method": "MessagingClient.whatsappMedia.upload"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.WhatsAppMedia.RelayUpload"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.whatsapp_media.upload"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$whatsappMedia->upload"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.WhatsAppMedia.RelayUploadAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.whatsapp_media.relay_upload"
       }
     },
     {
@@ -5430,29 +5335,24 @@
         "method": "MessagingClient.passkeys.submitAssertion"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Passkeys.SubmitAssertion"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.passkeys.submit_assertion"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$passkeys->submitAssertion"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Passkeys.SubmitAssertionAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.passkeys.submit_assertion"
       }
     },
     {
@@ -5466,29 +5366,24 @@
         "method": "MessagingClient.passkeys.issueChallenge"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Passkeys.IssueChallenge"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.passkeys.issue_challenge"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$passkeys->issueChallenge"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Passkeys.IssueChallengeAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.passkeys.issue_challenge"
       }
     },
     {
@@ -5502,29 +5397,24 @@
         "method": "MessagingClient.passkeys.confirm"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Passkeys.Confirm"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.passkeys.confirm"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$passkeys->confirm"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Passkeys.ConfirmAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.passkeys.confirm"
       }
     },
     {
@@ -5662,29 +5552,24 @@
         "method": "MessagingClient.stickers.requestRecents"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Stickers.RequestRecents"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.stickers.request_recents"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$stickers->requestRecents"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Stickers.RequestRecentsAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.stickers.request_recents"
       }
     },
     {
@@ -5698,29 +5583,24 @@
         "method": "MessagingClient.stickers.removeRecent"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Stickers.RemoveRecent"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.stickers.remove_recent"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$stickers->removeRecent"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Stickers.RemoveRecentAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.stickers.remove_recent"
       }
     },
     {
@@ -5734,29 +5614,24 @@
         "method": "MessagingClient.stickers.requestReupload"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Stickers.RequestReupload"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.stickers.request_reupload"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$stickers->requestReupload"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Stickers.RequestReuploadAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.stickers.request_reupload"
       }
     },
     {
@@ -5996,29 +5871,24 @@
         "method": "MessagingClient.campaigns.createReplyFlow"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Campaigns.CreateReplyFlow"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.campaigns.create_reply_flow"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$campaigns->createReplyFlow"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Campaigns.CreateReplyFlowAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.campaigns.create_reply_flow"
       }
     },
     {
@@ -6311,29 +6181,24 @@
         "method": "MessagingClient.campaigns.testSend"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Campaigns.TestSend"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.campaigns.test_send"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$campaigns->testSend"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Campaigns.TestSendAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.campaigns.test_send"
       }
     },
     {
@@ -6440,29 +6305,24 @@
         "method": "MessagingClient.testing.createCloudDeliveryOverride"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.CreateCloudDeliveryOverride"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.create_cloud_delivery_override"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->createCloudDeliveryOverride"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.CreateCloudDeliveryOverrideAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.create_cloud_delivery_override"
       }
     },
     {
@@ -6476,29 +6336,24 @@
         "method": "MessagingClient.testing.sendCloudInbound"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.SendCloudInbound"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.send_cloud_inbound"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->sendCloudInbound"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.SendCloudInboundAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.send_cloud_inbound"
       }
     },
     {
@@ -6512,29 +6367,24 @@
         "method": "MessagingClient.testing.setCloudOutboundStatus"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.SetCloudOutboundStatus"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.set_cloud_outbound_status"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->setCloudOutboundStatus"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.SetCloudOutboundStatusAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.set_cloud_outbound_status"
       }
     },
     {
@@ -6548,29 +6398,24 @@
         "method": "MessagingClient.testing.triggerEvent"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.TriggerEvent"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.trigger_event"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->triggerEvent"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.TriggerEventAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.trigger_event"
       }
     },
     {
@@ -6584,29 +6429,24 @@
         "method": "MessagingClient.testing.unlinkPhoneDevice"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.UnlinkPhoneDevice"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.unlink_phone_device"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->unlinkPhoneDevice"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.UnlinkPhoneDeviceAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.unlink_phone_device"
       }
     },
     {
@@ -6620,29 +6460,24 @@
         "method": "MessagingClient.testing.sendPhoneMessage"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.SendPhoneMessage"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.send_phone_message"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->sendPhoneMessage"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.SendPhoneMessageAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.send_phone_message"
       }
     },
     {
@@ -6656,29 +6491,24 @@
         "method": "MessagingClient.testing.createHistoryFixture"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.CreateHistoryFixture"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.create_history_fixture"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->createHistoryFixture"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.CreateHistoryFixtureAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.create_history_fixture"
       }
     },
     {
@@ -7197,29 +7027,24 @@
         "method": "MessagingClient.webhooks.create"
       },
       "go": {
-        "status": "partial",
-        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Webhooks.Create"
       },
       "python": {
-        "status": "partial",
-        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.webhooks.create"
       },
       "php": {
-        "status": "partial",
-        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$webhooks->create"
       },
       "dotnet": {
-        "status": "partial",
-        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Webhooks.CreateAsync"
       },
       "rust": {
-        "status": "partial",
-        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.webhooks.create"
       }
     },
     {
@@ -8397,29 +8222,24 @@
         "method": "MessagingClient.stickers.setFavorite"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Stickers.SetFavorite"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.stickers.set_favorite"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$stickers->setFavorite"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Stickers.SetFavoriteAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.stickers.set_favorite"
       }
     },
     {
@@ -8557,29 +8377,24 @@
         "method": "MessagingClient.campaigns.setReplyFlow"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Campaigns.SetReplyFlow"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.campaigns.set_reply_flow"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$campaigns->setReplyFlow"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Campaigns.SetReplyFlowAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.campaigns.set_reply_flow"
       }
     },
     {
@@ -8624,29 +8439,24 @@
         "method": "MessagingClient.testing.setAccountMode"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.SetAccountMode"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.testing.set_account_mode"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$testing->setAccountMode"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.Testing.SetAccountModeAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.testing.set_account_mode"
       }
     },
     {
@@ -8660,29 +8470,24 @@
         "method": "MessagingClient.webhooks.update"
       },
       "go": {
-        "status": "partial",
-        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Webhooks.Update"
       },
       "python": {
-        "status": "partial",
-        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.webhooks.update"
       },
       "php": {
-        "status": "partial",
-        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$webhooks->update"
       },
       "dotnet": {
-        "status": "partial",
-        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Webhooks.UpdateAsync"
       },
       "rust": {
-        "status": "partial",
-        "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.webhooks.update"
       }
     },
     {
@@ -9212,29 +9017,24 @@
         "method": "Client.audienceProfiles.imports.cancel"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.Imports.Cancel"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.audience_profiles.imports.cancel"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$audienceProfiles->imports->cancel"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.Imports.CancelAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.audience_profiles.imports.cancel"
       }
     },
     {
@@ -9248,29 +9048,24 @@
         "method": "Client.audienceProfiles.delete"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.Delete"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.audience_profiles.delete"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$audienceProfiles->delete"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.DeleteAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.audience_profiles.delete"
       }
     },
     {
@@ -9452,7 +9247,7 @@
       },
       "dotnet": {
         "status": "covered",
-        "method": "TeamClient.ClientTokens.DeleteRulesAsync"
+        "method": "MessagingClient.ClientTokens.DeleteRulesAsync"
       },
       "rust": {
         "status": "covered",
@@ -9749,29 +9544,24 @@
         "method": "MessagingClient.quickLinks.cancel"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.QuickLinks.Cancel"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.quick_links.cancel"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$quickLinks->cancel"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.QuickLinks.CancelAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.quick_links.cancel"
       }
     },
     {
@@ -11656,29 +11446,24 @@
         "method": "Client.audienceProfiles.imports.retrieve"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.Imports.Retrieve"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.audience_profiles.imports.retrieve"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$audienceProfiles->imports->retrieve"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.Imports.RetrieveAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.audience_profiles.imports.retrieve"
       }
     },
     {
@@ -11692,29 +11477,24 @@
         "method": "Client.audienceProfiles.list"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.List"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.audience_profiles.list"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$audienceProfiles->list"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.ListAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.audience_profiles.list"
       }
     },
     {
@@ -11728,29 +11508,24 @@
         "method": "Client.audienceProfiles.retrieve"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.Retrieve"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.audience_profiles.retrieve"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$audienceProfiles->retrieve"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.RetrieveAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.audience_profiles.retrieve"
       }
     },
     {
@@ -11764,29 +11539,24 @@
         "method": "Client.audienceProfiles.listConsent"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.ListConsent"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.audience_profiles.list_consent"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$audienceProfiles->listConsent"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.ListConsentAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.audience_profiles.list_consent"
       }
     },
     {
@@ -12918,29 +12688,24 @@
         "method": "Client.campaigns.getReplyFlow"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.GetReplyFlow"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.campaigns.get_reply_flow"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$campaigns->getReplyFlow"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.GetReplyFlowAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.campaigns.get_reply_flow"
       }
     },
     {
@@ -12954,29 +12719,24 @@
         "method": "Client.campaigns.getSettings"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.GetSettings"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.campaigns.get_settings"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$campaigns->getSettings"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.GetSettingsAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.campaigns.get_settings"
       }
     },
     {
@@ -13114,29 +12874,24 @@
         "method": "Client.campaigns.listLaunchApprovals"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.ListLaunchApprovals"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.campaigns.list_launch_approvals"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$campaigns->listLaunchApprovals"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.ListLaunchApprovalsAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.campaigns.list_launch_approvals"
       }
     },
     {
@@ -13212,29 +12967,24 @@
         "method": "Client.campaigns.links"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.Links"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.campaigns.links"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$campaigns->links"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.LinksAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.campaigns.links"
       }
     },
     {
@@ -13279,29 +13029,24 @@
         "method": "Client.campaigns.exportRecipients"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.ExportRecipients"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.campaigns.export_recipients"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$campaigns->exportRecipients"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.ExportRecipientsAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.campaigns.export_recipients"
       }
     },
     {
@@ -13391,7 +13136,7 @@
       },
       "dotnet": {
         "status": "covered",
-        "method": "TeamClient.Calls.RetrieveCallSettingsAsync"
+        "method": "MessagingClient.Calls.RetrieveCallSettingsAsync"
       },
       "rust": {
         "status": "covered",
@@ -13422,7 +13167,7 @@
       },
       "dotnet": {
         "status": "covered",
-        "method": "TeamClient.ClientTokens.RetrieveRulesAsync"
+        "method": "MessagingClient.ClientTokens.RetrieveRulesAsync"
       },
       "rust": {
         "status": "covered",
@@ -13516,7 +13261,7 @@
       },
       "dotnet": {
         "status": "covered",
-        "method": "TeamClient.Connections.AccountAsync"
+        "method": "MessagingClient.Connections.AccountAsync"
       },
       "rust": {
         "status": "covered",
@@ -13813,29 +13558,24 @@
         "method": "Client.featureTerms.list"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.FeatureTerms.List"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.feature_terms.list"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$featureTerms->list"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.FeatureTerms.ListAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.feature_terms.list"
       }
     },
     {
@@ -14500,29 +14240,24 @@
         "method": "Client.optOuts.getConfirmationSettings"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.OptOuts.GetConfirmationSettings"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.opt_outs.get_confirmation_settings"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$optOuts->getConfirmationSettings"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.OptOuts.GetConfirmationSettingsAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.opt_outs.get_confirmation_settings"
       }
     },
     {
@@ -14536,29 +14271,24 @@
         "method": "Client.optOuts.getConfirmationSummary"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.OptOuts.GetConfirmationSummary"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.opt_outs.get_confirmation_summary"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$optOuts->getConfirmationSummary"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.OptOuts.GetConfirmationSummaryAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.opt_outs.get_confirmation_summary"
       }
     },
     {
@@ -14696,29 +14426,24 @@
         "method": "Client.project(projectId).signalCustody.retrieveCustomer"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Customers.GetSignalCustody"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncProjectClient.signal_custody.retrieve_customer"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient::$signalCustody->retrieveCustomer"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Customers.GetSignalCustodyAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.customers.get_signal_custody"
       }
     },
     {
@@ -14795,7 +14520,7 @@
       },
       "go": {
         "status": "covered",
-        "method": "ProjectClient.Events.Stream"
+        "method": "ProjectClient.Events.Retrieve"
       },
       "python": {
         "status": "covered",
@@ -15042,29 +14767,24 @@
         "method": "Client.requestLogs.list"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.RequestLogs.List"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncProjectClient.request_logs.list"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient::$requestLogs->list"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient.RequestLogs.ListAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient.request_logs.list"
       }
     },
     {
@@ -15109,29 +14829,24 @@
         "method": "Client.project(projectId).signalCustody.retrieve"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Projects.GetSignalCustody"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncProjectClient.signal_custody.retrieve"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient::$signalCustody->retrieve"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Projects.GetSignalCustodyAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.projects.get_signal_custody"
       }
     },
     {
@@ -15393,29 +15108,24 @@
         "method": "MessagingClient.quickLinks.retrieve"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.QuickLinks.Retrieve"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.quick_links.retrieve"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$quickLinks->retrieve"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.QuickLinks.RetrieveAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.quick_links.retrieve"
       }
     },
     {
@@ -15429,29 +15139,24 @@
         "method": "MessagingClient.quickLinks.availability"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.QuickLinks.Availability"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.quick_links.availability"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$quickLinks->availability"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.QuickLinks.AvailabilityAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.quick_links.availability"
       }
     },
     {
@@ -15527,34 +15232,24 @@
         "method": "Client.sipTrunks.endpoint"
       },
       "go": {
-        "status": "partial",
-        "method": "TeamClient.SIPTrunks.Endpoint",
-        "reason": "Shape changed at API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "TeamClient.SIPTrunks.Endpoint"
       },
       "python": {
-        "status": "partial",
-        "method": "AsyncClient.sip_trunks.endpoint",
-        "reason": "Shape changed at API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncClient.sip_trunks.endpoint"
       },
       "php": {
-        "status": "partial",
-        "method": "Client::sipTrunks.endpoint",
-        "reason": "Shape changed at API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "Client::$sipTrunks->endpoint"
       },
       "dotnet": {
-        "status": "partial",
-        "method": "TeamClient.SipTrunks.EndpointAsync",
-        "reason": "Shape changed at API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "TeamClient.SipTrunks.EndpointAsync"
       },
       "rust": {
-        "status": "partial",
-        "method": "TeamClient.sip_trunks.endpoint",
-        "reason": "Shape changed at API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "TeamClient.sip_trunks.endpoint"
       }
     },
     {
@@ -16496,29 +16191,24 @@
         "method": "Client.project(projectId).webhooks.update"
       },
       "go": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient.Webhooks.Update"
       },
       "python": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncProjectClient.webhooks.update"
       },
       "php": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient::$webhooks->update"
       },
       "dotnet": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient.Webhooks.UpdateAsync"
       },
       "rust": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient.webhooks.update"
       }
     },
     {
@@ -16629,29 +16319,24 @@
         "method": "Client.webhooks.update"
       },
       "go": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Webhooks.Update"
       },
       "python": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.webhooks.update"
       },
       "php": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$webhooks->update"
       },
       "dotnet": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Webhooks.UpdateAsync"
       },
       "rust": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.webhooks.update"
       }
     },
     {
@@ -18284,29 +17969,24 @@
         "method": "Client.audienceProfiles.imports.create"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.Imports.Create"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.audience_profiles.imports.create"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$audienceProfiles->imports->create"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.Imports.CreateAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.audience_profiles.imports.create"
       }
     },
     {
@@ -18444,29 +18124,24 @@
         "method": "Client.audiences.createFromCampaign"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Audiences.CreateFromCampaign"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.audiences.create_from_campaign"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$audiences->createFromCampaign"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Audiences.CreateFromCampaignAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.audiences.create_from_campaign"
       }
     },
     {
@@ -18635,29 +18310,24 @@
         "method": "Client.campaigns.createReplyFlow"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.CreateReplyFlow"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.campaigns.create_reply_flow"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$campaigns->createReplyFlow"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.CreateReplyFlowAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.campaigns.create_reply_flow"
       }
     },
     {
@@ -19043,29 +18713,24 @@
         "method": "Client.campaigns.testSend"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.TestSend"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.campaigns.test_send"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$campaigns->testSend"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.TestSendAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.campaigns.test_send"
       }
     },
     {
@@ -19092,7 +18757,7 @@
       },
       "dotnet": {
         "status": "covered",
-        "method": "TeamClient.ClientTokens.MintAsync"
+        "method": "MessagingClient.ClientTokens.MintAsync"
       },
       "rust": {
         "status": "covered",
@@ -19215,29 +18880,24 @@
         "method": "Client.connections.releaseInspectorClaim"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Connections.ReleaseInspectorClaim"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.connections.release_inspector_claim"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$connections->releaseInspectorClaim"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Connections.ReleaseInspectorClaimAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.connections.release_inspector_claim"
       }
     },
     {
@@ -19264,7 +18924,7 @@
       },
       "dotnet": {
         "status": "covered",
-        "method": "TeamClient.Connections.LogoutAsync"
+        "method": "MessagingClient.Connections.LogoutAsync"
       },
       "rust": {
         "status": "covered",
@@ -19295,7 +18955,7 @@
       },
       "dotnet": {
         "status": "covered",
-        "method": "TeamClient.Connections.RestartAsync"
+        "method": "MessagingClient.Connections.RestartAsync"
       },
       "rust": {
         "status": "covered",
@@ -19689,29 +19349,24 @@
         "method": "Client.featureTerms.accept"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.FeatureTerms.Accept"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.feature_terms.accept"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$featureTerms->accept"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.FeatureTerms.AcceptAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.feature_terms.accept"
       }
     },
     {
@@ -19725,29 +19380,24 @@
         "method": "Client.featureTerms.withdraw"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.FeatureTerms.Withdraw"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.feature_terms.withdraw"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$featureTerms->withdraw"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.FeatureTerms.WithdrawAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.feature_terms.withdraw"
       }
     },
     {
@@ -20536,29 +20186,24 @@
         "method": "Client.project(projectId).webhooks.create"
       },
       "go": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient.Webhooks.Create"
       },
       "python": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncProjectClient.webhooks.create"
       },
       "php": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient::$webhooks->create"
       },
       "dotnet": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient.Webhooks.CreateAsync"
       },
       "rust": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient.webhooks.create"
       }
     },
     {
@@ -20634,29 +20279,24 @@
         "method": "MessagingClient.quickLinks.create"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.QuickLinks.Create"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.quick_links.create"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient::$quickLinks->create"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.QuickLinks.CreateAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by API commit 53fec11bd1.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.quick_links.create"
       }
     },
     {
@@ -20953,29 +20593,24 @@
         "method": "Client.webhooks.create"
       },
       "go": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Webhooks.Create"
       },
       "python": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.webhooks.create"
       },
       "php": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$webhooks->create"
       },
       "dotnet": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Webhooks.CreateAsync"
       },
       "rust": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.webhooks.create"
       }
     },
     {
@@ -21598,29 +21233,24 @@
         "method": "Client.audienceProfiles.put"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.Put"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.audience_profiles.put"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$audienceProfiles->put"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.AudienceProfiles.PutAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.audience_profiles.put"
       }
     },
     {
@@ -21851,29 +21481,24 @@
         "method": "Client.campaigns.setReplyFlow"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.SetReplyFlow"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.campaigns.set_reply_flow"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$campaigns->setReplyFlow"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Campaigns.SetReplyFlowAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.campaigns.set_reply_flow"
       }
     },
     {
@@ -21918,29 +21543,24 @@
         "method": "MessagingClient.voip.updateCallSettings"
       },
       "go": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (acceptTerms, termsLocale) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.VoIP.UpdateCallSettings"
       },
       "python": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (acceptTerms, termsLocale) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncMessagingClient.voip.update_call_settings"
       },
       "php": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (acceptTerms, termsLocale) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient::$voip->updateCallSettings"
       },
       "dotnet": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (acceptTerms, termsLocale) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.Calls.UpdateCallSettingsAsync"
       },
       "rust": {
-        "status": "partial",
-        "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (acceptTerms, termsLocale) that this SDK does not yet type.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "MessagingClient.voip.update_call_settings"
       }
     },
     {
@@ -21967,7 +21587,7 @@
       },
       "dotnet": {
         "status": "covered",
-        "method": "TeamClient.ClientTokens.UpdateRulesAsync"
+        "method": "MessagingClient.ClientTokens.UpdateRulesAsync"
       },
       "rust": {
         "status": "covered",
@@ -22110,29 +21730,24 @@
         "method": "Client.optOuts.updateConfirmationSettings"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.OptOuts.UpdateConfirmationSettings"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncClient.opt_outs.update_confirmation_settings"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "Client::$optOuts->updateConfirmationSettings"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.OptOuts.UpdateConfirmationSettingsAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.opt_outs.update_confirmation_settings"
       }
     },
     {
@@ -22177,29 +21792,24 @@
         "method": "Client.project(projectId).signalCustody.updateCustomer"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Customers.UpdateSignalCustody"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncProjectClient.signal_custody.update_customer"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient::$signalCustody->updateCustomer"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Customers.UpdateSignalCustodyAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.customers.update_signal_custody"
       }
     },
     {
@@ -22306,29 +21916,24 @@
         "method": "Client.project(projectId).signalCustody.update"
       },
       "go": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Projects.UpdateSignalCustody"
       },
       "python": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "AsyncProjectClient.signal_custody.update"
       },
       "php": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "ProjectClient::$signalCustody->update"
       },
       "dotnet": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.Projects.UpdateSignalCustodyAsync"
       },
       "rust": {
-        "status": "missing",
-        "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-        "milestone": "contract-f180dc1ee2-sync"
+        "status": "covered",
+        "method": "TeamClient.projects.update_signal_custody"
       }
     },
     {
