@@ -40,7 +40,7 @@ foreach ([['configuration' => ['set' => ['historySync' => ['delivery' => 'archiv
     $ecNoIO(fn () => $ecA->connectionConfiguration->update($bad));
     $ecNoIO(fn () => $ecMessaging->connections->update('s', $bad));
 }
-foreach ([['sticker' => []],['sticker' => ['url' => 'https://example.com']]] as $content) {
+foreach ([['sticker' => []],['sticker' => ['url' => 'https://example.com','base64' => 'YQ==']]] as $content) {
     $ecNoIO(fn () => $ecMessaging->messages->send('s', ['conversation' => ['id' => 'chat'],'content' => $content]));
 }
 foreach ([['syncType' => 'FULL','chunkOrder' => -1],['syncType' => 'FULL','chunkOrder' => 4294967296],['syncType' => 'FULL','chunkOrder' => 0,'chunkMessageId' => null],['syncType' => 'FULL','chunkOrder' => 0,'regenerate' => null],['syncType' => 'UNKNOWN','chunkOrder' => 0],['syncType' => 'FULL','chunkOrder' => 0,'extra' => true]] as $bad) {

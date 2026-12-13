@@ -47,7 +47,7 @@ try {
             usleep(10000);
         }
     }
-    $transport = new Polymorfa\HttpTransport($credential, 'http://'.$address);
+    $transport = new Polymorfa\HttpTransport($credential, baseUrl:'http://'.$address);
     $r = (new Polymorfa\Resources\AnalyticsResource($transport))->metrics(['windowHours' => 24,'segments' => false]);
     check(str_contains($r->data, 'polymorfa_analytics_enabled 0'), 'Native Prometheus text');
     $r = (new Polymorfa\Resources\AnalyticsResource($transport, $p))->metrics(['format' => 'openmetrics']);

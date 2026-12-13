@@ -21,7 +21,7 @@ $cases = [
  ['POST','/platform/voice/provider-credentials/key1/verify',null,['data' => $provider],fn ($c) => $c->providerCredentials->verify('key1'),$provider],
  ['DELETE','/platform/voice/provider-credentials/key1',null,['data' => ['id' => 'key1','deleted' => true]],fn ($c) => $c->providerCredentials->delete('key1'),['id' => 'key1','deleted' => true]],
 ];
-nativeCases($cases, fn ($credential, $url) => new Polymorfa\Resources\Voice(new Polymorfa\HttpTransport($credential, $url), 'p1'));
+nativeCases($cases, fn ($credential, $url) => new Polymorfa\Resources\Voice(new Polymorfa\HttpTransport($credential, baseUrl:$url), 'p1'));
 $history = [];
 $foreign = $asset;
 $foreign['projectId'] = 'p2';
