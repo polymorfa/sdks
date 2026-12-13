@@ -11,6 +11,17 @@ import type {
   CampaignDripStats,
   CampaignSegmentSnapshot,
 } from "./campaign-drip.js";
+import type {
+  FileMediaDescriptor,
+  ImageMediaDescriptor,
+  StickerMediaDescriptor,
+  StickerPackMediaDescriptor,
+  StickerPackThumbnailDescriptor,
+  StickerType,
+  VideoMediaDescriptor,
+  VoiceMediaDescriptor,
+} from "../media/send-descriptor.js";
+
 /** Exact observed provider references; at least one provider is known. */
 export type WhatsAppMessageIds =
   | { readonly linked_devices: string; readonly official_api?: string }
@@ -45,6 +56,8 @@ export interface Connection {
   readonly status: string;
   readonly statusReason?: string;
   readonly configuration?: import("./connection-configuration.js").ConnectionConfigurationView;
+  /** Whether someone has claimed the Connection in Polymorfa Inspector. */
+  readonly inspector?: ConnectionInspectorState;
   /**
    * WhatsApp's per-number new-chat cap. Returned by `connections.retrieve` for
    * linked-device numbers only; `null` until Polymorfa observed the number.
@@ -52,6 +65,15 @@ export interface Connection {
   readonly newChatCapping?: NewChatCapping | null;
   readonly createdAt: string;
   readonly updatedAt: string;
+}
+
+/** Whether a team member has claimed a Connection in Polymorfa Inspector. */
+export interface ConnectionInspectorState {
+  readonly claim: {
+    readonly claimed: boolean;
+    /** ISO 8601 time of the claim, or null when unclaimed. */
+    readonly claimedAt: string | null;
+  };
 }
 
 /** WhatsApp's new-chat cap for a linked-device number, as WhatsApp configured and reported it. */
@@ -85,7 +107,8 @@ export interface ConnectionOperation extends Connection {
 export interface OperationAccepted {
   readonly success: true;
   readonly message: string;
-  readonly operationId: string;
+  /** True when the change took effect before the response. */
+  readonly immediate?: boolean;
 }
 
 /** Where the account's primary WhatsApp client runs. `meta_cloud` means Meta hosts the number. */
@@ -294,14 +317,14 @@ export interface CampaignFollowUpReport {
 
 /** Project-scoped campaign summary returned by the Messaging API. */
 export interface Campaign {
-  readonly drip?: CampaignDrip | null;
-  readonly enrollmentOpen?: boolean | null;
-  readonly pauseReason?: string | null;
+  readonly drip: CampaignDrip | null;
+  readonly enrollmentOpen: boolean | null;
+  readonly pauseReason: string | null;
   readonly segmentId?: string | null;
   readonly segmentSnapshot?: CampaignSegmentSnapshot | null;
   readonly id: string;
   readonly name: string;
-  /** The pinned contract deliberately leaves campaign states forward-compatible. */
+  /** New states can be added; handle an unknown value. */
   readonly status: string;
   readonly templateId: string | null;
   readonly recipientListId: string | null;
@@ -319,13 +342,7 @@ export interface Campaign {
   readonly updatedAt: number;
   /** Local hours the campaign may send in, or null when sending is unrestricted. */
   readonly sendWindow: CampaignSendWindow | null;
-  readonly frequencyCap?: CampaignFrequencyCap | null;
-  /** Additional live repository fields omitted from the pinned OpenAPI schema. */
-  readonly composerBlueprint?: unknown;
-  readonly messages?: unknown;
-  readonly audienceRef?: unknown;
-  readonly senderConfig?: unknown;
-  readonly complianceConfig?: unknown;
+  readonly frequencyCap: CampaignFrequencyCap | null;
   /** A/B variants (beta), or null for a campaign that is not an A/B test. */
   readonly variants?: readonly CampaignVariant[] | null;
   readonly variantStrategy?: CampaignVariantStrategy | null;
@@ -336,8 +353,7 @@ export interface Campaign {
   /** Weighted message alternatives, or null when the campaign sends one message. */
   readonly messageVariations?: readonly CampaignMessageVariation[] | null;
   /**
-   * Receipt-timed follow-up (beta), or null when the campaign has none. The
-   * API stores defaults, but the contract requires only `message`.
+   * Receipt-timed follow-up (beta), or null when the campaign has none.
    */
   readonly followUp: CampaignFollowUp | null;
 }
@@ -387,9 +403,6 @@ export interface CampaignSendWindow {
   readonly timeZoneVariable: string;
 }
 
-// Both names were exported on the integration branches.
-export type CampaignWeekday = CampaignSendWindowDay;
-
 /** Rolling per-contact limits. Null means no additional limit for that window. */
 export interface CampaignFrequencyCap {
   /** 1..50; cannot exceed the weekly limit when both are set. */
@@ -401,8 +414,8 @@ export interface CampaignFrequencyCap {
 export type { CampaignRecipientFailureReason } from "../campaign-contracts.js";
 
 export interface CampaignAnalytics {
-  readonly drip?: CampaignDripStats | null;
-  readonly frequencyCap?: { readonly skippedRecipientCount: number };
+  readonly drip: CampaignDripStats | null;
+  readonly frequencyCap: { readonly skippedRecipientCount: number };
   readonly campaignId: string;
   readonly recipientCount: number;
   readonly sentCount: number;
@@ -695,22 +708,11 @@ export interface ListConnectionCallsResponse {
 }
 
 export interface RejectCallRequest {
-  /** JID of the incoming caller. */
+  /** The caller's ID from the `call.received` event. */
   readonly from: string;
 }
 
-export interface RejectCallResult {
-  readonly status: "REJECTED";
-}
-
-/**
- * OpenAPI declares SuccessResponse, while the live RPC returns a data envelope
- * and also supports Prefer: respond-async for a request ID.
- */
-export type RejectCallResponse =
-  | SuccessResponse
-  | SuccessEnvelope<RejectCallResult>
-  | SuccessEnvelope<AsyncAcceptedData>;
+export type RejectCallResponse = SuccessResponse;
 
 export type ResolveIdentityParams =
   | {
@@ -903,7 +905,7 @@ export interface BusinessCollectionParams {
 
 export type BusinessProductImageSource =
   | {
-      /** HTTPS source fetched through the API's bounded, SSRF-safe downloader. */
+      /** Public HTTPS URL that the API downloads. */
       readonly url: string;
       readonly base64?: never;
       readonly mediaUrl?: never;
@@ -946,7 +948,7 @@ export interface BusinessProductMutationRequest {
   readonly salePrice?: string;
   readonly url?: string;
   readonly retailerId?: string;
-  /** Omitted is interpreted as false by the pinned runner during replacement. */
+  /** Omitted means false, including when you replace a product. */
   readonly hidden?: boolean;
   readonly images: readonly BusinessProductImageSource[];
   /** Existing HTTPS WhatsApp or Meta media URLs. */
@@ -1256,51 +1258,45 @@ export interface BusinessEligibility {
   readonly features: readonly BusinessFeatureEligibility[];
 }
 
-/** Non-GET RPC operations can return this accepted envelope when requested asynchronously. */
-export type BusinessCommandResponse<T> =
-  SuccessEnvelope<T> | SuccessEnvelope<AsyncAcceptedData>;
-
 export type GetOwnBusinessProfileResponse = SuccessEnvelope<BusinessProfile>;
 export type UpdateBusinessProfileResponse =
-  BusinessCommandResponse<BusinessProfileStatus>;
+  SuccessEnvelope<BusinessProfileStatus>;
 export type SetBusinessCoverPhotoResponse =
-  BusinessCommandResponse<BusinessCoverPhotoResult>;
+  SuccessEnvelope<BusinessCoverPhotoResult>;
 export type DeleteBusinessCoverPhotoResponse =
-  BusinessCommandResponse<BusinessProfileStatus>;
+  SuccessEnvelope<BusinessProfileStatus>;
 export type GetBusinessCatalogResponse = SuccessEnvelope<BusinessCatalogPage>;
 export type CreateBusinessCatalogResponse =
-  BusinessCommandResponse<BusinessActionSuccess>;
+  SuccessEnvelope<BusinessActionSuccess>;
 export type SetBusinessCartEnabledResponse =
-  BusinessCommandResponse<BusinessActionSuccess>;
+  SuccessEnvelope<BusinessActionSuccess>;
 export type GetBusinessProductResponse = SuccessEnvelope<BusinessProduct>;
-export type CreateBusinessProductResponse =
-  BusinessCommandResponse<BusinessProduct>;
-export type UpdateBusinessProductResponse =
-  BusinessCommandResponse<BusinessProduct>;
+export type CreateBusinessProductResponse = SuccessEnvelope<BusinessProduct>;
+export type UpdateBusinessProductResponse = SuccessEnvelope<BusinessProduct>;
 export type DeleteBusinessProductResponse =
-  BusinessCommandResponse<BusinessProductDeleteResult>;
+  SuccessEnvelope<BusinessProductDeleteResult>;
 export type SetBusinessProductVisibilityResponse =
-  BusinessCommandResponse<BusinessActionSuccess>;
+  SuccessEnvelope<BusinessActionSuccess>;
 export type AppealBusinessProductResponse =
-  BusinessCommandResponse<BusinessActionSuccess>;
+  SuccessEnvelope<BusinessActionSuccess>;
 export type GetBusinessCollectionsResponse =
   SuccessEnvelope<BusinessCollectionPage>;
 export type GetBusinessCollectionResponse = SuccessEnvelope<BusinessCollection>;
 export type CreateBusinessCollectionResponse =
-  BusinessCommandResponse<BusinessCollectionMutationResult>;
+  SuccessEnvelope<BusinessCollectionMutationResult>;
 export type UpdateBusinessCollectionResponse =
-  BusinessCommandResponse<BusinessCollectionMutationResult>;
+  SuccessEnvelope<BusinessCollectionMutationResult>;
 export type DeleteBusinessCollectionResponse =
-  BusinessCommandResponse<BusinessActionSuccess>;
+  SuccessEnvelope<BusinessActionSuccess>;
 export type ReorderBusinessCollectionsResponse =
-  BusinessCommandResponse<BusinessActionSuccess>;
+  SuccessEnvelope<BusinessActionSuccess>;
 export type AppealBusinessCollectionResponse =
-  BusinessCommandResponse<BusinessActionSuccess>;
-export type GetBusinessOrderResponse = BusinessCommandResponse<BusinessOrder>;
+  SuccessEnvelope<BusinessActionSuccess>;
+export type GetBusinessOrderResponse = SuccessEnvelope<BusinessOrder>;
 export type GetBusinessMerchantComplianceResponse =
   SuccessEnvelope<BusinessMerchantCompliance>;
 export type SetBusinessMerchantComplianceResponse =
-  BusinessCommandResponse<BusinessMerchantCompliance>;
+  SuccessEnvelope<BusinessMerchantCompliance>;
 export type GetBusinessLinkedAccountsResponse =
   SuccessEnvelope<BusinessLinkedAccounts>;
 export type GetBusinessEligibilityResponse =
@@ -1311,9 +1307,7 @@ export interface ContactUserInfo {
   readonly status: string;
   readonly pictureId: string;
   readonly verifiedName: string;
-  readonly devices: readonly (ConversationIdentity & {
-    readonly device: number;
-  })[];
+  readonly devices: readonly ContactDevice[];
   readonly id: string;
   readonly phoneNumber?: string;
   readonly username?: string;
@@ -1339,7 +1333,7 @@ export interface SetProfileStatusRequest {
   readonly status: string;
 }
 
-/** JSON picture source accepted by the public API contract. */
+/** A picture given as a public URL or base64 data. */
 export interface SetProfilePictureRequest {
   readonly url?: string;
   readonly base64?: string;
@@ -1407,7 +1401,9 @@ export type GetContactResponse = SuccessEnvelope<Contact>;
 export type GetContactPictureResponse = SuccessEnvelope<ContactProfilePicture>;
 export type GetBlocklistResponse = SuccessEnvelope<ContactBlocklist>;
 export type GetUserInfoResponse = SuccessEnvelope<ContactUserInfo>;
-export type GetUserDevicesResponse = SuccessEnvelope<readonly string[]>;
+/** One device of a WhatsApp account. `device` 0 is the primary phone. */
+export type ContactDevice = ConversationIdentity & { readonly device: number };
+export type GetUserDevicesResponse = SuccessEnvelope<readonly ContactDevice[]>;
 export type GetBusinessProfileResponse = SuccessEnvelope<BusinessProfile>;
 
 export interface MessagingMediaInfo {
@@ -1417,7 +1413,7 @@ export interface MessagingMediaInfo {
   readonly mimeType: string;
   readonly fileLength: number;
   readonly persisted: boolean;
-  readonly s3Url?: string | null;
+  readonly s3Url?: string;
 }
 
 export type GetMessagingMediaInfoResponse = SuccessEnvelope<MessagingMediaInfo>;
@@ -1451,8 +1447,8 @@ export interface SetPresenceRequest {
 }
 
 /**
- * The runner's remembered intent and last successful send, not authoritative
- * remote account state.
+ * The presence you last requested and the last one sent. WhatsApp does not
+ * confirm the account's presence, so `authoritative` is always false.
  */
 export interface PresenceData {
   readonly desired?: PresenceState;
@@ -1470,7 +1466,7 @@ export interface PresenceChatState {
   readonly stale: boolean;
 }
 
-/** Policy-governed retained observation state; this is not a live query. */
+/** Presence kept under the observation policy. This does not query WhatsApp. */
 export interface ChatPresenceData {
   readonly policy: ObservationMode;
   readonly status: PresenceObservationStatus;
@@ -1491,29 +1487,21 @@ export interface PresenceSubscriptionData {
   readonly expiresAt: string;
 }
 
-export interface PresenceSetResult {
-  readonly status: "OK";
-}
-
-export interface AsyncAcceptedData {
+/**
+ * Body of a `202` answer. The API returns it instead of the documented result
+ * only when you send the `Prefer: respond-async` header.
+ */
+export type AsyncAcceptedResponse = SuccessEnvelope<{
   readonly requestId: string;
-}
+}>;
 
 export type GetPresenceResponse = SuccessEnvelope<PresenceData>;
 export type GetChatPresenceResponse = SuccessEnvelope<ChatPresenceData>;
-/**
- * The pinned OpenAPI declares SuccessResponse; the pinned live RPC handler
- * returns a data envelope. Both are represented until the source converges.
- */
-export type SetPresenceResponse =
-  | SuccessResponse
-  | SuccessEnvelope<PresenceSetResult>
-  | SuccessEnvelope<AsyncAcceptedData>;
+export type SetPresenceResponse = SuccessResponse;
 export type SubscribePresenceResponse =
-  | SuccessEnvelope<PresenceSubscriptionData>
-  | SuccessEnvelope<AsyncAcceptedData>;
+  SuccessEnvelope<PresenceSubscriptionData>;
 
-/** Public channel/newsletter metadata. Fields are optional in the pinned contract. */
+/** A WhatsApp channel. WhatsApp can omit any field. */
 export interface Channel {
   readonly id?: string;
   readonly name?: string;
@@ -1527,7 +1515,6 @@ export interface Channel {
 export interface CreateChannelRequest {
   readonly name: string;
   readonly description?: string;
-  /** Public contract field; the pinned runner does not presently apply it. */
   readonly picture?: string;
 }
 
@@ -1542,6 +1529,7 @@ export interface ChannelMessage {
   readonly type: string;
   readonly timestamp: string;
   readonly views: number;
+  readonly forwards?: number;
   readonly reactionCounts: Readonly<Record<string, number>>;
   readonly text?: string;
 }
@@ -1556,14 +1544,14 @@ export interface ChannelMessagesParams {
 export interface ChannelMessageUpdatesParams {
   /** Number of updates to return. The API accepts 1 through 100 and defaults to 50. */
   readonly count?: number;
-  /** Non-negative Unix timestamp in seconds. Zero is treated as unset by the runner. */
+  /** Non-negative Unix timestamp in seconds. Zero means unset. */
   readonly since?: number;
   /** Positive message server ID used as the update cursor. */
   readonly after?: number;
 }
 
 export interface ChannelReactionRequest {
-  /** Reaction text, limited to 32 characters by the public contract. Empty removes a reaction. */
+  /** Reaction emoji, at most 32 characters. An empty string removes the reaction. */
   readonly reaction: string;
 }
 
@@ -1575,37 +1563,21 @@ export interface DeletedChannel {
   readonly status: "DELETED";
 }
 
-export type ChannelActionStatus =
-  "FOLLOWED" | "UNFOLLOWED" | "MUTED" | "UNMUTED" | "VIEWED" | "UPDATED";
-
-export interface ChannelActionResult<
-  Status extends ChannelActionStatus = ChannelActionStatus,
-> {
-  readonly status: Status;
-}
-
 export type ListChannelsResponse = SuccessEnvelope<readonly Channel[]>;
-export type CreateChannelResponse =
-  SuccessEnvelope<Channel> | SuccessEnvelope<AsyncAcceptedData>;
+export type CreateChannelResponse = SuccessEnvelope<Channel>;
 export type GetChannelResponse = SuccessEnvelope<Channel>;
-export type DeleteChannelResponse =
-  SuccessEnvelope<DeletedChannel> | SuccessEnvelope<AsyncAcceptedData>;
+export type DeleteChannelResponse = SuccessEnvelope<DeletedChannel>;
 export type ListChannelMessagesResponse = SuccessEnvelope<
   readonly ChannelMessage[]
 >;
 export type ListChannelMessageUpdatesResponse = ListChannelMessagesResponse;
-export type ChannelLiveUpdatesResponse =
-  SuccessEnvelope<ChannelLiveUpdates> | SuccessEnvelope<AsyncAcceptedData>;
-export type ChannelActionResponse<Status extends ChannelActionStatus> =
-  | SuccessResponse
-  | SuccessEnvelope<ChannelActionResult<Status>>
-  | SuccessEnvelope<AsyncAcceptedData>;
-export type MarkChannelMessageViewedResponse = ChannelActionResponse<"VIEWED">;
-export type ReactToChannelMessageResponse = ChannelActionResponse<"UPDATED">;
-export type FollowChannelResponse = ChannelActionResponse<"FOLLOWED">;
-export type UnfollowChannelResponse = ChannelActionResponse<"UNFOLLOWED">;
-export type MuteChannelResponse = ChannelActionResponse<"MUTED">;
-export type UnmuteChannelResponse = ChannelActionResponse<"UNMUTED">;
+export type ChannelLiveUpdatesResponse = SuccessEnvelope<ChannelLiveUpdates>;
+export type MarkChannelMessageViewedResponse = SuccessResponse;
+export type ReactToChannelMessageResponse = SuccessResponse;
+export type FollowChannelResponse = SuccessResponse;
+export type UnfollowChannelResponse = SuccessResponse;
+export type MuteChannelResponse = SuccessResponse;
+export type UnmuteChannelResponse = SuccessResponse;
 
 export interface Label {
   readonly id: string;
@@ -1659,21 +1631,21 @@ export interface ProjectObservationPolicy {
   readonly presenceMode: ObservationMode;
   readonly typingMode: ObservationMode;
   readonly labelMode: LabelObservationMode;
-  readonly quickReplyMode?: ObservationMode;
+  readonly quickReplyMode: ObservationMode;
 }
 
 export interface ConnectionObservationPolicyValues {
   readonly presenceMode: ObservationMode;
   readonly typingMode: ObservationMode;
   readonly labelMode: LabelObservationMode;
-  readonly quickReplyMode?: ObservationMode;
+  readonly quickReplyMode: ObservationMode;
 }
 
 export interface ConnectionObservationPolicyOverrides {
   readonly presenceMode: ConnectionObservationMode;
   readonly typingMode: ConnectionObservationMode;
   readonly labelMode: ConnectionLabelObservationMode;
-  readonly quickReplyMode?: ConnectionObservationMode;
+  readonly quickReplyMode: ConnectionObservationMode;
 }
 
 export interface ConnectionObservationPolicy {
@@ -1923,7 +1895,8 @@ export type CustomerClientTokenAction =
   | "channels_read"
   | "channels_manage"
   | "business_read"
-  | "presence_write";
+  | "presence_write"
+  | "stickers_manage";
 
 interface MintClientTokenBase {
   readonly ephemeralId: string;
@@ -1996,6 +1969,7 @@ export type ClientAction =
   | "channels_manage"
   | "business_read"
   | "presence_write"
+  | "stickers_manage"
   | "widget_start"
   | "widget_pair"
   | "widget_status"
@@ -2232,9 +2206,6 @@ export type VoipParticipantState = "invited" | "ringing" | "connected" | "left";
 
 export interface VoipParticipant {
   readonly handRaised?: boolean;
-  /** Provider guest marker; the supplied name is not verified identity. */
-  readonly guest?: boolean;
-  readonly name?: string;
   readonly id: string;
   readonly phoneNumber?: string;
   readonly bsuid?: string;
@@ -2709,47 +2680,133 @@ export interface SendTextMessageRequest extends MessageSendContext {
   readonly content: { readonly text: string };
 }
 
-export type MediaMessageKind = "image" | "file" | "voice" | "video" | "sticker";
-
-export type MessageMediaContent<Kind extends MediaMessageKind = "image"> = (
-  | (Kind extends "sticker"
-      ? never
-      : {
-          readonly url: string;
-          readonly base64?: never;
-          readonly descriptor?: never;
-          readonly mimeType?: string;
-        })
-  | (Kind extends "sticker"
-      ? never
-      : {
-          readonly url?: never;
-          readonly base64: string;
-          readonly descriptor?: never;
-          readonly mimeType?: string;
-        })
+/** One media source: a public URL, base64 data, or media you uploaded. */
+type MediaSource<Descriptor> =
+  | {
+      readonly url: string;
+      readonly base64?: never;
+      readonly descriptor?: never;
+      readonly mimeType?: string;
+    }
+  | {
+      readonly url?: never;
+      readonly base64: string;
+      readonly descriptor?: never;
+      readonly mimeType?: string;
+    }
   | {
       readonly url?: never;
       readonly base64?: never;
-      readonly descriptor: import("../media/send-descriptor.js").WhatsAppMediaSendDescriptor;
+      readonly descriptor: Descriptor;
+      /** Set `descriptor.mimeType` instead. */
       readonly mimeType?: never;
+    };
+
+/** A preview goes in `descriptor.thumbnail` when you send a descriptor. */
+type MediaThumbnail =
+  | {
+      /** Base64 JPEG of at most 16 KiB. Linked Devices connections only. */
+      readonly thumbnail?: string;
+      readonly descriptor?: never;
     }
-) &
-  (Kind extends "sticker"
-    ? { readonly caption?: never }
-    : { readonly caption?: string }) &
-  (Kind extends "file"
-    ? { readonly filename?: string; readonly ptt?: never }
-    : Kind extends "voice"
-      ? { readonly ptt?: boolean; readonly filename?: never }
-      : { readonly filename?: never; readonly ptt?: never });
+  | { readonly thumbnail?: never; readonly descriptor: object };
+
+export type ImageMessageContent = MediaSource<ImageMediaDescriptor> & {
+  readonly caption?: string;
+  /**
+   * `standard` is the default. `hd` asks for a WhatsApp HD pair. HD pairs are
+   * not sent yet: an `hd` request is sent once, as supplied.
+   */
+  readonly quality?: "standard" | "hd";
+};
+
+export type VideoMessageContent = MediaSource<VideoMediaDescriptor> &
+  MediaThumbnail & { readonly caption?: string };
+
+export type FileMessageContent = MediaSource<FileMediaDescriptor> &
+  MediaThumbnail & {
+    readonly caption?: string;
+    readonly filename?: string;
+  };
+
+export type VoiceMessageContent = MediaSource<VoiceMediaDescriptor> & {
+  readonly caption?: string;
+  /** Send as a voice note. */
+  readonly ptt?: boolean;
+};
+
+/** A sticker image given as a public URL or base64 data. */
+export type StickerSource =
+  | { readonly url: string; readonly base64?: never }
+  | { readonly url?: never; readonly base64: string };
+
+export interface StickerDetails {
+  /** At most 10 emojis that describe the sticker. */
+  readonly emojis?: readonly string[];
+  /** Text a screen reader announces. */
+  readonly accessibilityLabel?: string;
+}
+
+export type StickerMessageContent = StickerDetails &
+  (
+    | (StickerSource & { readonly descriptor?: never })
+    | {
+        readonly url?: never;
+        readonly base64?: never;
+        readonly descriptor: StickerMediaDescriptor;
+      }
+  );
+
+interface StickerPackDetails {
+  readonly id: string;
+  readonly name: string;
+  readonly publisher: string;
+  readonly description?: string;
+  readonly caption?: string;
+}
+
+/** A pack the API builds from 1 to 100 images. */
+export interface BuiltStickerPack extends StickerPackDetails {
+  readonly items: readonly (StickerDetails &
+    StickerSource & { readonly fileName?: string })[];
+  readonly trayIcon?: StickerSource;
+  readonly descriptor?: never;
+  readonly forwardMedia?: never;
+}
+
+/** A pack you built, encrypted and uploaded as a ZIP file. */
+export interface UploadedStickerPack extends StickerPackDetails {
+  readonly items: readonly (StickerDetails & {
+    readonly fileName: string;
+    readonly stickerType: StickerType;
+  })[];
+  readonly descriptor: StickerPackMediaDescriptor;
+  readonly trayIconFileName?: string;
+  readonly thumbnailDescriptor?: StickerPackThumbnailDescriptor;
+  readonly trayIcon?: never;
+  readonly forwardMedia?: never;
+}
+
+/** Forwards a received pack. */
+export interface ForwardedStickerPack {
+  /** The `forwardMedia` value of the received pack. */
+  readonly forwardMedia: string;
+  readonly id?: never;
+  readonly items?: never;
+  readonly descriptor?: never;
+}
+
+export type StickerPackMessageContent =
+  BuiltStickerPack | UploadedStickerPack | ForwardedStickerPack;
+
 export type SendMediaMessageRequest = MessageSendContext & {
   readonly content:
-    | { readonly image: MessageMediaContent }
-    | { readonly video: MessageMediaContent }
-    | { readonly file: MessageMediaContent<"file"> }
-    | { readonly voice: MessageMediaContent<"voice"> }
-    | { readonly sticker: MessageMediaContent<"sticker"> };
+    | { readonly image: ImageMessageContent }
+    | { readonly video: VideoMessageContent }
+    | { readonly file: FileMessageContent }
+    | { readonly voice: VoiceMessageContent }
+    | { readonly sticker: StickerMessageContent }
+    | { readonly stickerPack: StickerPackMessageContent };
 };
 
 export interface SendPollMessageRequest extends MessageSendContext {
@@ -3014,13 +3071,16 @@ export interface MessageReceipt extends MessageRoutingMetadata {
 
 export interface MessageResponse extends MessageReceipt {
   readonly type: string;
-  readonly content?: SendMessageRequest["content"];
+  /** The content you sent. */
+  readonly content: SendMessageRequest["content"];
   readonly mediaId?: string;
+  /** ID of the high-definition original when an image was sent as an HD pair. */
+  readonly hdMessageId?: string;
 }
 
 export type SendMessageResponse = SuccessEnvelope<MessageResponse>;
 export type SendReactionResponse = SuccessEnvelope<MessageReceipt>;
-export type StarMessageResponse = SuccessEnvelope<{ readonly status: "OK" }>;
+export type StarMessageResponse = SuccessEnvelope<{ readonly status: string }>;
 
 export interface SeenRequest {
   readonly conversation: ConversationReference;
@@ -3233,11 +3293,25 @@ export interface SubmitProjectTemplateRequest {
   readonly connection: string;
 }
 
+/** The outcome of submitting a template for one Connection. */
+export interface ProjectTemplateSubmission {
+  readonly connection: string;
+  /** `PENDING` waits for Meta's review. `APPROVED` can be sent now. */
+  readonly status: "PENDING" | "APPROVED";
+  /** True when the Connection needs no Meta review, so none was requested. */
+  readonly autoApproved: boolean;
+  /** Meta's template ID, or null when auto-approved. */
+  readonly metaTemplateId: string | null;
+}
+
 export type ListProjectTemplatesResponse = SuccessEnvelope<
   readonly ProjectTemplate[]
 >;
 export type ProjectTemplateResponse = SuccessEnvelope<ProjectTemplate>;
-export type ProjectTemplateOperationResponse = SuccessEnvelope<
+export type SubmitProjectTemplateResponse = SuccessEnvelope<
+  ProjectTemplate & { readonly submission: ProjectTemplateSubmission }
+>;
+export type ProjectTemplatePreviewResponse = SuccessEnvelope<
   Readonly<Record<string, unknown>>
 >;
 

@@ -197,6 +197,29 @@ const customerRequired = [
   "actorKind",
 ] as const;
 const campaign = { campaignId: "cmp_1" } as const;
+const receipt = {
+  ...campaign,
+  recipientId: "rcp_1",
+  phone: "+15551234567",
+  connectionKey: "support",
+} as const;
+const receiptRequired = [
+  "campaignId",
+  "recipientId",
+  "phone",
+  "connectionKey",
+] as const;
+const SHA256 = "B".repeat(42) + "A=";
+const STICKER_DESCRIPTOR: NonNullable<
+  WebhookPayloadMap["sticker.update"]["descriptor"]
+> = {
+  directPath: "/sticker",
+  mediaKey: SHA256,
+  fileSha256: SHA256,
+  fileEncSha256: SHA256,
+  mimeType: "image/webp",
+  stickerType: "static",
+};
 
 type P = WebhookPayloadMap;
 const PAYLOADS: {
@@ -724,6 +747,52 @@ const PAYLOADS: {
       "attempt",
     ],
   ),
+  "campaign.recipient_delivered": shape<P["campaign.recipient_delivered"]>()(
+    { ...receipt, externalMessageId: "msg_1", deliveredAt: 1_790_000_000 },
+    [...receiptRequired, "externalMessageId", "deliveredAt"],
+  ),
+  "campaign.recipient_read": shape<P["campaign.recipient_read"]>()(
+    { ...receipt, externalMessageId: "msg_1", readAt: 1_790_000_001 },
+    [...receiptRequired, "externalMessageId", "readAt"],
+  ),
+  "campaign.recipient_replied": shape<P["campaign.recipient_replied"]>()(
+    {
+      ...receipt,
+      externalMessageId: null,
+      repliedAt: 1_790_000_002,
+      responseMs: 2_000,
+    },
+    [...receiptRequired, "externalMessageId", "repliedAt", "responseMs"],
+  ),
+  "campaign.recipient_link_opened": shape<
+    P["campaign.recipient_link_opened"]
+  >()(
+    {
+      ...campaign,
+      recipientId: "rcp_1",
+      linkKey: "offer",
+      openedAt: 1_790_000_003,
+    },
+    ["campaignId", "recipientId", "linkKey", "openedAt"],
+  ),
+  "sticker.update": shape<P["sticker.update"]>()(
+    {
+      kind: "favorite",
+      timestamp: 1_790_000_000_000,
+      fileSha256: SHA256,
+      favorite: true,
+      lastStickerSentTs: 1_789_000_000_000,
+      fromFullSync: false,
+      requestId: "req_1",
+      status: "ok",
+      media: "available",
+      descriptor: STICKER_DESCRIPTOR,
+      stickerType: "static",
+      emojis: ["\u{1F44B}"],
+      accessibilityLabel: "A waving hand",
+    },
+    ["kind", "timestamp"],
+  ),
   "campaign.recipient_failed": shape<P["campaign.recipient_failed"]>()(
     {
       ...campaign,
@@ -808,6 +877,7 @@ type LegacyEventType = Exclude<
   | "connection.restriction_updated"
   | "template.status"
   | "connection.logged_out"
+  | "sticker.update"
 >;
 
 /** Union payloads whose PAYLOADS fixture covers one named alternative. */
@@ -854,24 +924,8 @@ describe("webhook catalog contract", () => {
       ),
     );
   });
-  it("lists exactly the events the pinned Messaging contract defines", () => {
-    // Contract revision f180dc1ee2 added these events. No SDK types them yet;
-    // remove an entry here when its payload type and fixture land.
-    const pendingEvents = [
-      "campaign.recipient_delivered",
-      "campaign.recipient_link_opened",
-      "campaign.recipient_read",
-      "campaign.recipient_replied",
-      "sticker.update",
-    ];
-    const spec = [...specEvents().keys()];
-    for (const type of pendingEvents) {
-      expect(spec).toContain(type);
-      expect(KNOWN_WEBHOOK_EVENT_TYPES as readonly string[]).not.toContain(
-        type,
-      );
-    }
-    expect(spec.filter((type) => !pendingEvents.includes(type)).sort()).toEqual(
+  it("lists exactly the events the Messaging API description defines", () => {
+    expect([...specEvents().keys()].sort()).toEqual(
       [...KNOWN_WEBHOOK_EVENT_TYPES].sort(),
     );
   });

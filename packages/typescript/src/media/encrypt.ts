@@ -28,8 +28,10 @@ export type WhatsAppMediaPlaintext =
  * Fields WhatsApp needs to describe an encrypted attachment. `mediaKey`
  * decrypts the file: keep it secret and never log it.
  */
-export interface EncryptedWhatsAppMediaInfo {
-  readonly mediaType: WhatsAppUploadMediaType;
+export interface EncryptedWhatsAppMediaInfo<
+  MediaType extends WhatsAppUploadMediaType = WhatsAppUploadMediaType,
+> {
+  readonly mediaType: MediaType;
   /** 32 random bytes. The only secret in this object. */
   readonly mediaKey: Uint8Array;
   /** SHA-256 of the plaintext. */
@@ -43,7 +45,9 @@ export interface EncryptedWhatsAppMediaInfo {
   readonly mimetype?: string;
 }
 
-export interface EncryptedWhatsAppMedia extends EncryptedWhatsAppMediaInfo {
+export interface EncryptedWhatsAppMedia<
+  MediaType extends WhatsAppUploadMediaType = WhatsAppUploadMediaType,
+> extends EncryptedWhatsAppMediaInfo<MediaType> {
   /** `ciphertext || mac10`, the exact bytes to upload. */
   readonly ciphertext: Uint8Array;
 }
@@ -77,8 +81,10 @@ export interface WhatsAppMediaEncryptor {
   };
 }
 
-export interface EncryptWhatsAppMediaOptions {
-  readonly mediaType: WhatsAppUploadMediaType;
+export interface EncryptWhatsAppMediaOptions<
+  MediaType extends WhatsAppUploadMediaType = WhatsAppUploadMediaType,
+> {
+  readonly mediaType: MediaType;
   /** Passed through to the result unchanged. */
   readonly mimetype?: string;
   /**
@@ -91,11 +97,13 @@ export interface EncryptWhatsAppMediaOptions {
   readonly encryptor?: WhatsAppMediaEncryptor;
 }
 
-export interface EncryptedWhatsAppMediaStream {
+export interface EncryptedWhatsAppMediaStream<
+  MediaType extends WhatsAppUploadMediaType = WhatsAppUploadMediaType,
+> {
   /** `ciphertext || mac10`. Read it once. */
   readonly body: ReadableStream<Uint8Array>;
   /** Resolves after `body` has been read to the end. */
-  readonly info: Promise<EncryptedWhatsAppMediaInfo>;
+  readonly info: Promise<EncryptedWhatsAppMediaInfo<MediaType>>;
 }
 
 const BLOCK = 16;
@@ -261,17 +269,19 @@ function resolveMaxBytes(value: number | undefined): number {
   return resolved;
 }
 
-function resolveMediaType(value: unknown): WhatsAppUploadMediaType {
+function resolveMediaType<MediaType extends WhatsAppUploadMediaType>(
+  value: MediaType,
+): MediaType {
   if (
     typeof value !== "string" ||
-    !WHATSAPP_UPLOAD_MEDIA_TYPES.includes(value as WhatsAppUploadMediaType)
+    !WHATSAPP_UPLOAD_MEDIA_TYPES.includes(value)
   ) {
     throw new PolymorfaConfigurationError(
       `mediaType must be one of ${WHATSAPP_UPLOAD_MEDIA_TYPES.join(", ")}.`,
       "mediaType",
     );
   }
-  return value as WhatsAppUploadMediaType;
+  return value;
 }
 
 function resolveMediaKey(value: Uint8Array | undefined): Uint8Array {
@@ -302,10 +312,12 @@ export function plaintextStream(
  * plaintext nor the ciphertext is buffered; `info` resolves once `body` has
  * been read to the end.
  */
-export function encryptWhatsAppMediaStream(
+export function encryptWhatsAppMediaStream<
+  MediaType extends WhatsAppUploadMediaType,
+>(
   input: WhatsAppMediaPlaintext,
-  options: EncryptWhatsAppMediaOptions,
-): EncryptedWhatsAppMediaStream {
+  options: EncryptWhatsAppMediaOptions<MediaType>,
+): EncryptedWhatsAppMediaStream<MediaType> {
   const mediaType = resolveMediaType(options.mediaType);
   const maxBytes = resolveMaxBytes(options.maxBytes);
   const mediaKey = resolveMediaKey(options.mediaKey);
@@ -322,7 +334,7 @@ export function encryptWhatsAppMediaStream(
   });
   const info = ready
     .then(() => digest!)
-    .then((value): EncryptedWhatsAppMediaInfo =>
+    .then((value): EncryptedWhatsAppMediaInfo<MediaType> =>
       Object.freeze({
         mediaType,
         mediaKey,
@@ -357,10 +369,12 @@ export function encryptWhatsAppMediaStream(
  * with the descriptor fields. This buffers the file; use
  * `encryptWhatsAppMediaStream` with `nodeMediaEncryptor` for large files.
  */
-export async function encryptWhatsAppMedia(
+export async function encryptWhatsAppMedia<
+  MediaType extends WhatsAppUploadMediaType,
+>(
   input: WhatsAppMediaPlaintext,
-  options: EncryptWhatsAppMediaOptions,
-): Promise<EncryptedWhatsAppMedia> {
+  options: EncryptWhatsAppMediaOptions<MediaType>,
+): Promise<EncryptedWhatsAppMedia<MediaType>> {
   const { body, info } = encryptWhatsAppMediaStream(input, options);
   const ciphertext = await readAll(body);
   return Object.freeze({ ...(await info), ciphertext });

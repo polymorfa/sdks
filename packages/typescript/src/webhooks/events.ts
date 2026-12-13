@@ -1,4 +1,6 @@
 import type { IncomingOrderCart } from "../messaging/order-cart.js";
+import type { StickerType } from "../media/send-descriptor.js";
+import type { StickerDescriptor } from "../messaging/stickers.js";
 import type {
   CallPermissionSource,
   CallPermissionStatus,
@@ -47,7 +49,11 @@ export const KNOWN_WEBHOOK_EVENT_TYPES = [
   "campaign.failed",
   "campaign.launched",
   "campaign.paused",
+  "campaign.recipient_delivered",
   "campaign.recipient_failed",
+  "campaign.recipient_link_opened",
+  "campaign.recipient_read",
+  "campaign.recipient_replied",
   "campaign.recipient_sent",
   "campaign.recipient_skipped",
   "campaign.rescheduled",
@@ -105,6 +111,7 @@ export const KNOWN_WEBHOOK_EVENT_TYPES = [
   "connection.phone_offline",
   "connection.restriction_updated",
   "connection.status",
+  "sticker.update",
   "template.status",
   "usage.recorded",
   "voice.asset_failed",
@@ -160,13 +167,82 @@ export type LinkedDeviceMessageType =
   | "list_reply"
   | "poll"
   | "sticker"
+  | "sticker_pack"
   | "reaction"
   | "revoke"
   | "edited"
   | "unknown";
 
-export interface LinkedDeviceMessagePayload {
-  readonly order?: IncomingOrderCart;
+/** A sticker pack a message carries. */
+export interface StickerPackMetadata {
+  readonly id: string;
+  readonly name: string;
+  readonly publisher: string;
+  readonly description?: string;
+  readonly trayIconFileName?: string;
+  readonly items: readonly {
+    readonly fileName: string;
+    readonly stickerType: StickerType;
+    readonly mimeType: string;
+    readonly emojis?: readonly string[];
+    readonly accessibilityLabel?: string;
+    readonly premium?: number;
+  }[];
+}
+
+/** The small JPEG preview the sender embedded in the message. */
+export interface MediaThumbnail {
+  readonly contentType: "image/jpeg";
+  /** Base64 JPEG of at most 16 KiB. */
+  readonly data: string;
+  readonly width?: number;
+  readonly height?: number;
+}
+
+/** Preview the sender attached to a text message with a URL. */
+export interface LinkPreview {
+  readonly url: string;
+  readonly title?: string;
+  readonly description?: string;
+  /** WhatsApp's preview kind, such as `none`, `video` or `image`. */
+  readonly previewType?: string;
+  readonly thumbnail?: MediaThumbnail;
+}
+
+/**
+ * Present on the high-definition half of an HD media pair. Show it in place of
+ * the message it names, which can arrive later.
+ */
+export interface MessageAssociation {
+  readonly type: "hd_image" | "hd_video";
+  /** `id` of the standard-quality message. */
+  readonly parentMessageId: string;
+}
+
+/** Details of the media a message carries, as the sender declared them. */
+export interface MessageMediaDetails {
+  readonly stickerType?: StickerType;
+  /** Set when WhatsApp generated the sticker. */
+  readonly origin?: "avatar" | "ai";
+  readonly emojis?: readonly string[];
+  readonly accessibilityLabel?: string;
+  readonly stickerPack?: StickerPackMetadata;
+  /** Pixels. */
+  readonly width?: number;
+  readonly height?: number;
+  /** Audio or video duration. */
+  readonly seconds?: number;
+  /** Voice-note waveform: up to 64 samples from 0 to 1. */
+  readonly waveform?: readonly number[];
+  readonly pageCount?: number;
+  readonly thumbnail?: MediaThumbnail;
+  readonly linkPreview?: LinkPreview;
+  readonly association?: MessageAssociation;
+  /** `hd` on the HD half of a pair; `standard` on the message it replaces. */
+  readonly quality?: "standard" | "hd";
+}
+
+export interface LinkedDeviceMessagePayload extends MessageMediaDetails {
   readonly id: string;
   readonly whatsapp_ids: WhatsAppMessageIds;
   /** @deprecated Temporary singular reference for older consumers; use `whatsapp_ids`. */
@@ -233,7 +309,7 @@ export interface CloudMessagePayload {
 export type MessageReceivedPayload =
   LinkedDeviceMessagePayload | CloudMessagePayload;
 
-export interface MessageSentPayload {
+export interface MessageSentPayload extends MessageMediaDetails {
   readonly id: string;
   readonly whatsapp_ids: WhatsAppMessageIds;
   /** @deprecated Temporary singular reference for older consumers; use `whatsapp_ids`. */
@@ -575,9 +651,9 @@ export interface CallTelemetryPayload {
   readonly jitterMs: number;
   readonly packetsLost: number;
   readonly rttMs: number;
-  /** Cumulative received kilobits, despite the legacy field name. */
+  /** Total received kilobits for the call, not a rate. */
   readonly recvKbps: number;
-  /** Cumulative sent kilobits, despite the legacy field name. */
+  /** Total sent kilobits for the call, not a rate. */
   readonly sendKbps: number;
 }
 
@@ -644,8 +720,39 @@ export interface CallConnectionLeftPayload {
 
 export interface NewsletterUpdatePayload {
   readonly id: string;
+  /** For example `join`, `leave`, `mute`, `unmute`, `live_update` or `milestone`. */
   readonly action: string;
   readonly muted?: boolean;
+  /** ISO 8601 time WhatsApp reported. The event `timestamp` is when it was sent to you. */
+  readonly sourceTimestamp?: string;
+  readonly messages?: readonly NewsletterMessageObservation[];
+  readonly milestone?: NewsletterMilestone;
+}
+
+/** Counts WhatsApp reported for one channel post. */
+export interface NewsletterMessageObservation {
+  /** Position of the post in the channel, not a message ID. */
+  readonly position: number;
+  /** Present only when WhatsApp reported the message ID. */
+  readonly message?: {
+    readonly id: string;
+    readonly whatsapp_ids: WhatsAppMessageIds;
+  };
+  readonly timestamp?: string;
+  readonly viewCounts?: readonly {
+    readonly type?: string;
+    readonly count: number;
+  }[];
+  readonly forwards?: number;
+  readonly reactionCounts?: Readonly<Record<string, number>>;
+}
+
+export interface NewsletterMilestone {
+  /** Absent for channel milestones such as follower counts. */
+  readonly position?: number;
+  readonly type: string;
+  readonly value: number;
+  readonly reactionCode?: string;
 }
 
 export interface BlocklistChange {
@@ -695,7 +802,7 @@ export interface DirectHistorySyncCommon {
   readonly progress?: number;
   readonly fileLength: number;
   readonly oldestMessageAt?: string;
-  readonly peerDataRequestSessionId?: string;
+  readonly peerDataRequestConnectionId?: string;
 }
 export type DirectHistorySyncPayload = DirectHistorySyncCommon &
   (
@@ -752,6 +859,26 @@ export interface LinkedHistorySyncPayload {
     readonly encoding: "gzip-base64-protobuf";
     readonly data: string;
   };
+}
+
+/** A change to the account's stickers. `timestamp` is Unix milliseconds. */
+export interface StickerUpdatePayload {
+  readonly kind: "favorite" | "recent" | "recent_removed" | "reupload";
+  readonly timestamp: number;
+  /** Base64 SHA-256 that identifies the sticker. */
+  readonly fileSha256?: string;
+  readonly favorite?: boolean;
+  /** Unix milliseconds. */
+  readonly lastStickerSentTs?: number;
+  readonly fromFullSync?: boolean;
+  /** The request a `reupload` result answers. */
+  readonly requestId?: string;
+  readonly status?: string;
+  readonly media?: string;
+  readonly descriptor?: StickerDescriptor;
+  readonly stickerType?: StickerType;
+  readonly emojis?: readonly string[];
+  readonly accessibilityLabel?: string;
 }
 
 /** Meta Cloud API contact synchronization batch. */
@@ -1106,15 +1233,6 @@ export interface CampaignResumedPayload {
   readonly resumedAt: number;
 }
 
-export interface CampaignRescheduledPayload {
-  readonly campaignId: string;
-  /** Previous start time in Unix milliseconds, or null. */
-  readonly previousScheduledAt: number | null;
-  /** New start time in Unix milliseconds. */
-  readonly scheduledAt: number;
-  readonly rescheduledAt: number;
-}
-
 export interface CampaignCompletedPayload {
   readonly campaignId: string;
   readonly sentCount: number;
@@ -1151,6 +1269,44 @@ export interface CampaignRecipientSentPayload {
   readonly attempt: number;
   /** Position in the campaign's message sequence from 0; absent means 0. */
   readonly messageIndex?: number;
+}
+
+interface CampaignRecipientReceipt {
+  readonly campaignId: string;
+  readonly recipientId: string;
+  readonly phone: string;
+  readonly connectionKey: string;
+  readonly externalMessageId: string;
+}
+
+export interface CampaignRecipientDeliveredPayload extends CampaignRecipientReceipt {
+  /** Unix seconds of the first delivery receipt. */
+  readonly deliveredAt: number;
+}
+
+export interface CampaignRecipientReadPayload extends CampaignRecipientReceipt {
+  /** Unix seconds of the first read receipt. */
+  readonly readAt: number;
+}
+
+export interface CampaignRecipientRepliedPayload extends Omit<
+  CampaignRecipientReceipt,
+  "externalMessageId"
+> {
+  readonly externalMessageId: string | null;
+  /** Unix seconds of the first reply. */
+  readonly repliedAt: number;
+  /** Milliseconds from the send to the first reply. */
+  readonly responseMs: number;
+}
+
+export interface CampaignRecipientLinkOpenedPayload {
+  readonly campaignId: string;
+  readonly recipientId: string;
+  /** Key of the tracked link. */
+  readonly linkKey: string;
+  /** Unix seconds of this recipient's first open of the link. */
+  readonly openedAt: number;
 }
 
 export interface CampaignRecipientFailedPayload {
@@ -1280,7 +1436,11 @@ export interface WebhookPayloadMap {
   readonly "campaign.failed": CampaignFailedPayload;
   readonly "campaign.launched": CampaignLaunchedPayload;
   readonly "campaign.paused": CampaignPausedPayload;
+  readonly "campaign.recipient_delivered": CampaignRecipientDeliveredPayload;
   readonly "campaign.recipient_failed": CampaignRecipientFailedPayload;
+  readonly "campaign.recipient_link_opened": CampaignRecipientLinkOpenedPayload;
+  readonly "campaign.recipient_read": CampaignRecipientReadPayload;
+  readonly "campaign.recipient_replied": CampaignRecipientRepliedPayload;
   readonly "campaign.recipient_sent": CampaignRecipientSentPayload;
   readonly "campaign.recipient_skipped": CampaignRecipientSkippedPayload;
   readonly "campaign.rescheduled": CampaignRescheduledPayload;
@@ -1337,6 +1497,7 @@ export interface WebhookPayloadMap {
   readonly "connection.phone_offline": ConnectionPhoneOfflinePayload;
   readonly "connection.restriction_updated": ConnectionRestrictionUpdatedPayload;
   readonly "connection.status": ConnectionStatusPayload;
+  readonly "sticker.update": StickerUpdatePayload;
   readonly "template.status": TemplateStatusPayload;
   readonly "usage.recorded": UsageRecordedPayload;
   readonly "voice.asset_failed": VoiceAssetFailedPayload;

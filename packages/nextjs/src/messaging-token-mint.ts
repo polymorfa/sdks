@@ -33,7 +33,8 @@ export type CustomerClientTokenAction =
   | "channels_read"
   | "channels_manage"
   | "business_read"
-  | "presence_write";
+  | "presence_write"
+  | "stickers_manage";
 
 /**
  * What `resolve` returns: a token for one `connection`, or (beta) for the
@@ -182,6 +183,7 @@ const CUSTOMER_ACTIONS: ReadonlySet<string> = new Set([
   "channels_manage",
   "business_read",
   "presence_write",
+  "stickers_manage",
 ]);
 const CONNECTION_ACTIONS: ReadonlySet<string> = new Set([
   ...CUSTOMER_ACTIONS,

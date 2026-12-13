@@ -19,7 +19,7 @@
     "progress": 92,
     "fileLength": 114,
     "oldestMessageAt": "2023-11-14T22:13:20.000Z",
-    "peerDataRequestSessionId": "synthetic-peer",
+    "peerDataRequestConnectionId": "synthetic-peer",
     "inline": {
       "encoding": "zlib-base64-protobuf",
       "data": "eJzjYBaq5ZJOy6woKS1K1S0tTi1yKNYrz0gsKU4sKNDLSy0RiuOK4TLHq0SAQUosL7EksyxVNyOzuCS/qFI3N7W4ODE9VUiaSzK4Mq8kI7UkM1khJTU5PyU1RSE5P68kNa9EouHR+VVsGuwGMQC+TC44"
@@ -39,7 +39,7 @@
     "progress": 92,
     "fileLength": 114,
     "oldestMessageAt": "2023-11-14T22:13:20.000Z",
-    "peerDataRequestSessionId": "synthetic-peer",
+    "peerDataRequestConnectionId": "synthetic-peer",
     "media": {
       "type": "md-msg-hist",
       "directPath": "/synthetic-history",

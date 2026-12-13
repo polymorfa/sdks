@@ -44,7 +44,7 @@ export class MessagesResource {
     });
   }
 
-  /** Validate interactive unions before transport and preserve idempotency and descriptor options. */
+  /** Send one message. The SDK adds an idempotency key when you give none. */
   send(
     connection: string,
     body: SendMessageRequest,

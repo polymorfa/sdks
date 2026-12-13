@@ -57,7 +57,9 @@ import type {
   PlatformCampaignRecipientsEnvelope,
   PlatformPayload,
   LaunchPlatformCampaignRequest,
-  PlatformCampaignLaunchResult,
+  PlatformCampaignOperation,
+  DuplicatePlatformCampaignRequest,
+  RequeuePlatformCampaignRequest,
   RecordCampaignConversionRequest,
   ReschedulePlatformCampaignRequest,
   UpdatePlatformCampaignRequest,
@@ -70,7 +72,7 @@ type CreateCampaignOptions = Omit<
   "idempotencyKey" | "maxNetworkRetries"
 >;
 type CampaignAction =
-  "launch" | "pause" | "resume" | "stop" | "archive" | "duplicate" | "requeue";
+  "pause" | "resume" | "stop" | "archive" | "duplicate" | "requeue";
 type CampaignRead = "analytics" | "events";
 
 export class CampaignsResource {
@@ -299,7 +301,7 @@ export class CampaignsResource {
     campaignId: string,
     params: PlatformCampaignParams,
     options: RequestOptions = {},
-  ): CampaignResponse {
+  ): CampaignResult<{ readonly removed: true }> {
     return this.transport.request({
       method: "DELETE",
       path: campaignPath(campaignId),
@@ -312,7 +314,7 @@ export class CampaignsResource {
     campaignId: string,
     body: LaunchPlatformCampaignRequest,
     options: RequestOptions = {},
-  ): CampaignResult<PlatformCampaignLaunchResult> {
+  ): CampaignResult<PlatformCampaignOperation> {
     validateCampaignLaunch(body, true);
     return this.transport.request({
       ...withIdempotencyKey(existingOptions(options)),
@@ -326,7 +328,7 @@ export class CampaignsResource {
     campaignId: string,
     body: ReschedulePlatformCampaignRequest,
     options: RequestOptions = {},
-  ): CampaignResponse {
+  ): CampaignResult<PlatformCampaignOperation> {
     return this.transport.request({
       method: "POST",
       path: `${campaignPath(campaignId)}/reschedule`,
@@ -337,31 +339,31 @@ export class CampaignsResource {
 
   pause(
     campaignId: string,
-    body?: PlatformPayload,
+    body: PlatformCampaignParams,
     options: RequestOptions = {},
-  ): CampaignResponse {
+  ): CampaignResult<PlatformCampaignOperation> {
     return this.action(campaignId, "pause", body, options);
   }
 
   resume(
     campaignId: string,
-    body?: PlatformPayload,
+    body: PlatformCampaignParams,
     options: RequestOptions = {},
-  ): CampaignResponse {
+  ): CampaignResult<PlatformCampaignOperation> {
     return this.action(campaignId, "resume", body, options);
   }
 
   stop(
     campaignId: string,
-    body?: PlatformPayload,
+    body: PlatformCampaignParams,
     options: RequestOptions = {},
-  ): CampaignResponse {
+  ): CampaignResult<PlatformCampaignOperation> {
     return this.action(campaignId, "stop", body, options);
   }
 
   archive(
     campaignId: string,
-    body?: PlatformPayload,
+    body: PlatformCampaignParams,
     options: RequestOptions = {},
   ): CampaignResponse {
     return this.action(campaignId, "archive", body, options);
@@ -369,15 +371,15 @@ export class CampaignsResource {
 
   duplicate(
     campaignId: string,
-    body?: PlatformPayload,
+    body: DuplicatePlatformCampaignRequest,
     options: RequestOptions = {},
-  ): CampaignResponse {
+  ): CampaignResult<PlatformCampaign> {
     return this.action(campaignId, "duplicate", body, options);
   }
 
   requeue(
     campaignId: string,
-    body?: PlatformPayload,
+    body: RequeuePlatformCampaignRequest,
     options: RequestOptions = {},
   ): CampaignResponse {
     return this.action(campaignId, "requeue", body, options);
@@ -404,12 +406,7 @@ export class CampaignsResource {
     return this.read(campaignId, "events", params, options);
   }
 
-  /**
-   * One cursor page of a campaign's recipients in queue order.
-   *
-   * This replaces the earlier bare array: the response is now
-   * `{ data, page }`, and each recipient carries its own delivery timestamps.
-   */
+  /** One cursor page of a campaign's recipients in queue order. */
   recipients(
     campaignId: string,
     params: ListPlatformCampaignRecipientsParams,
@@ -491,23 +488,21 @@ export class CampaignsResource {
     });
   }
 
-  private action(
+  private action<T>(
     campaignId: string,
     action: CampaignAction,
-    body: PlatformPayload | undefined,
+    body: PlatformCampaignParams,
     options: RequestOptions,
-  ): CampaignResponse {
+  ): CampaignResult<T> {
     const retryable =
-      action === "launch" ||
-      action === "pause" ||
-      action === "resume" ||
-      action === "stop";
-    return this.write(
-      "POST",
-      `${campaignPath(campaignId)}/${action}`,
-      body,
-      retryable ? withIdempotencyKey(existingOptions(options)) : options,
-    );
+      action === "pause" || action === "resume" || action === "stop";
+    options = existingOptions(options);
+    return this.transport.request({
+      method: "POST",
+      path: `${campaignPath(campaignId)}/${action}`,
+      body: campaignContractBody(body),
+      ...(retryable ? withIdempotencyKey(options) : options),
+    });
   }
 
   private read<T = PlatformPayload>(
@@ -520,20 +515,6 @@ export class CampaignsResource {
       method: "GET",
       path: `${campaignPath(campaignId)}/${resource}`,
       query: campaignQuery(params),
-      ...existingOptions(options),
-    });
-  }
-
-  private write(
-    method: "POST" | "PATCH",
-    path: string,
-    body: PlatformPayload | undefined,
-    options: RequestOptions,
-  ): CampaignResponse {
-    return this.transport.request({
-      method,
-      path,
-      ...(body === undefined ? {} : { body }),
       ...existingOptions(options),
     });
   }
