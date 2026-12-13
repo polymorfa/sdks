@@ -13,7 +13,7 @@ go test -race ./...
 go run . -framework gin -port 8080
 ```
 
-Before the last command, set `EXAMPLE_APP_USERNAME`, `EXAMPLE_APP_PASSWORD`, `POLYMORFA_PROJECT_TOKEN`, `POLYMORFA_CONNECTION`, `POLYMORFA_RECIPIENT` and `POLYMORFA_WEBHOOK_SECRET` in the server environment. The recipient is the authorized peer's phone number. Open `http://127.0.0.1:8080`. Use `-framework nethttp` for the standard library host. `POLYMORFA_API_BASE_URL` optionally selects an API origin; authenticated plaintext is restricted to loopback. Asset building bundles the workspace Web Components and downloads HTMX 2.0.4 after checking its SHA-256 digest.
+Before the last command, set `EXAMPLE_APP_USERNAME`, `EXAMPLE_APP_PASSWORD`, `POLYMORFA_PROJECT_TOKEN`, `POLYMORFA_CONNECTION`, `POLYMORFA_RECIPIENT` and `POLYMORFA_WEBHOOK_SECRET` in the server environment. The recipient is the authorized peer's phone number. Open `http://127.0.0.1:8080`. Use `-framework nethttp` for the standard library host. Set `POLYMORFA_REGION` to the Messaging region of the Connection, `eu` (default) or `br`. `POLYMORFA_API_BASE_URL` sends every request to one origin, for local test servers; plain HTTP is accepted on loopback only. Asset building bundles the workspace Web Components and downloads HTMX 2.0.4 after checking its SHA-256 digest.
 
 This loopback example has one configured application account. Sign-in creates a random, server-held session with a 30-minute lifetime and an HttpOnly, SameSite=Strict cookie. Application POST routes enforce the application origin. Browser input cannot select an identity, number or recipient. Sign-out removes the server session and stops browser polling.
 
@@ -35,6 +35,6 @@ To change the template, regenerate the tracked Go view:
 go run github.com/a-h/templ/cmd/templ@v0.3.960 generate
 ```
 
-The SDK itself has no Gin, templ or HTMX dependency. This example uses a separate Go module and a local `replace` directive until an SDK release is available.
+The SDK itself has no Gin, templ or HTMX dependency. This example is a separate Go module that builds against the SDK in this repository through a `replace` directive. Remove the directive to use a published version.
 
 The separate authenticated `/api/polymorfa/token` and `/api/polymorfa/connect` routes remain examples of native client-token minting and supplementary linked-device invitations. They are not used by this native-server inbox. Token minting requires the issuer's complete delegation scopes. The API still checks Number assignment, eligibility, consent and funding; these routes do not establish initial pairing or change custody.

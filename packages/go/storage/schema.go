@@ -13,8 +13,6 @@ import (
 )
 
 const SchemaVersion = 3
-const SourceSDKCommit = "d80b581c9df122411e9149a7e39a33700a51571c"
-const D1BridgeSourceCommit = "d80b581c9df122411e9149a7e39a33700a51571c"
 
 //go:embed schema3.json
 var schemaBytes []byte

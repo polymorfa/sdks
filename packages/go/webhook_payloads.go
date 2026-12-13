@@ -2,11 +2,10 @@ package polymorfa
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
-// KnownWebhookPayload is a closed union of the payload families in the pinned
-// TypeScript contract. Use a type switch after TypedPayload; raw bytes remain
+// KnownWebhookPayload is a closed union of the payload families this SDK
+// version knows. Use a type switch after TypedPayload; raw bytes remain
 // available on WebhookEvent.Payload for forward-compatible fields and events.
 type KnownWebhookPayload interface{ knownWebhookPayload() }
 type webhookPayloadBase struct{}
@@ -69,7 +68,51 @@ type LinkedDeviceMessagePayload struct {
 	NativeFlowResponse *NativeFlowResponse `json:"nativeFlowResponse,omitempty"`
 	ReplyChoice        *ReplyChoice        `json:"replyChoice,omitempty"`
 	ParentMessageID    string              `json:"parentMessageId,omitempty"`
-	Extra              PlatformPayload     `json:"-"`
+	WebhookMediaDetails
+	Extra PlatformPayload `json:"-"`
+}
+
+// WebhookMediaDetails holds what the sender declared about a linked-device
+// message's media, sticker or link. Every field is optional.
+type WebhookMediaDetails struct {
+	Width   *int `json:"width,omitempty"`
+	Height  *int `json:"height,omitempty"`
+	Seconds *int `json:"seconds,omitempty"`
+	// Waveform holds up to 64 voice-note samples from 0 to 1.
+	Waveform  []float64              `json:"waveform,omitempty"`
+	PageCount *int                   `json:"pageCount,omitempty"`
+	Thumbnail *WebhookMediaThumbnail `json:"thumbnail,omitempty"`
+	// Quality is "standard" or "hd" on the halves of an HD media pair.
+	Quality            string               `json:"quality,omitempty"`
+	Association        *MessageAssociation  `json:"association,omitempty"`
+	LinkPreview        *WebhookLinkPreview  `json:"linkPreview,omitempty"`
+	StickerType        string               `json:"stickerType,omitempty"`
+	Origin             string               `json:"origin,omitempty"`
+	Emojis             []string             `json:"emojis,omitempty"`
+	AccessibilityLabel string               `json:"accessibilityLabel,omitempty"`
+	StickerPack        *StickerPackMetadata `json:"stickerPack,omitempty"`
+}
+
+// WebhookMediaThumbnail is a JPEG preview of at most 16 KiB.
+type WebhookMediaThumbnail struct {
+	ContentType string `json:"contentType"`
+	Data        []byte `json:"data"`
+	Width       *int   `json:"width,omitempty"`
+	Height      *int   `json:"height,omitempty"`
+}
+
+// MessageAssociation marks the HD half of an HD media pair. Show it in place of
+// the message ParentMessageID names, which can arrive later.
+type MessageAssociation struct {
+	Type            string `json:"type"`
+	ParentMessageID string `json:"parentMessageId"`
+}
+type WebhookLinkPreview struct {
+	URL         string                 `json:"url"`
+	Title       string                 `json:"title,omitempty"`
+	Description string                 `json:"description,omitempty"`
+	PreviewType string                 `json:"previewType,omitempty"`
+	Thumbnail   *WebhookMediaThumbnail `json:"thumbnail,omitempty"`
 }
 type CloudMessageReferral struct {
 	SourceType string          `json:"source_type,omitempty"`
@@ -165,6 +208,7 @@ type MessageSentPayload struct {
 	Conversation WebhookConversation `json:"conversation"`
 	Type         string              `json:"type"`
 	Timestamp    int64               `json:"timestamp"`
+	WebhookMediaDetails
 }
 type WebhookMessageReference struct {
 	ID          string             `json:"id"`
@@ -448,6 +492,29 @@ type NewsletterUpdatePayload struct {
 	ID     string `json:"id"`
 	Action string `json:"action"`
 	Muted  *bool  `json:"muted,omitempty"`
+	// SourceTimestamp is when WhatsApp reported the change, if it did.
+	SourceTimestamp string                         `json:"sourceTimestamp,omitempty"`
+	Messages        []NewsletterMessageObservation `json:"messages,omitempty"`
+	Milestone       *NewsletterMilestone           `json:"milestone,omitempty"`
+}
+type NewsletterMessageObservation struct {
+	// Position orders posts in the channel. It is not a WhatsApp message ID.
+	Position       int64                    `json:"position"`
+	Message        *WebhookMessageReference `json:"message,omitempty"`
+	Timestamp      string                   `json:"timestamp,omitempty"`
+	ViewCounts     []NewsletterViewCount    `json:"viewCounts,omitempty"`
+	Forwards       *int64                   `json:"forwards,omitempty"`
+	ReactionCounts map[string]int64         `json:"reactionCounts,omitempty"`
+}
+type NewsletterViewCount struct {
+	Type  string `json:"type,omitempty"`
+	Count int64  `json:"count"`
+}
+type NewsletterMilestone struct {
+	Position     *int64 `json:"position,omitempty"`
+	Type         string `json:"type"`
+	Value        int64  `json:"value"`
+	ReactionCode string `json:"reactionCode,omitempty"`
 }
 type WebhookBlocklistChange struct {
 	Action      string `json:"action"`
@@ -810,6 +877,69 @@ type CampaignRecipientSentPayload struct {
 	ExternalMessageID string `json:"externalMessageId"`
 	VariantKey        string `json:"variantKey"`
 	Attempt           int    `json:"attempt"`
+	MessageIndex      *int   `json:"messageIndex,omitempty"` // Sequence position; omitted means 0.
+}
+
+// CampaignRecipientDeliveredPayload reports the first delivery receipt.
+type CampaignRecipientDeliveredPayload struct {
+	webhookPayloadBase
+	CampaignID        string `json:"campaignId"`
+	RecipientID       string `json:"recipientId"`
+	Phone             string `json:"phone"`
+	ConnectionKey     string `json:"connectionKey"`
+	ExternalMessageID string `json:"externalMessageId"`
+	DeliveredAt       int64  `json:"deliveredAt"` // Unix seconds.
+}
+
+// CampaignRecipientReadPayload reports the first read receipt.
+type CampaignRecipientReadPayload struct {
+	webhookPayloadBase
+	CampaignID        string `json:"campaignId"`
+	RecipientID       string `json:"recipientId"`
+	Phone             string `json:"phone"`
+	ConnectionKey     string `json:"connectionKey"`
+	ExternalMessageID string `json:"externalMessageId"`
+	ReadAt            int64  `json:"readAt"` // Unix seconds.
+}
+
+// CampaignRecipientRepliedPayload reports the first reply attributed to a send.
+type CampaignRecipientRepliedPayload struct {
+	webhookPayloadBase
+	CampaignID        string  `json:"campaignId"`
+	RecipientID       string  `json:"recipientId"`
+	Phone             string  `json:"phone"`
+	ConnectionKey     string  `json:"connectionKey"`
+	ExternalMessageID *string `json:"externalMessageId"`
+	RepliedAt         int64   `json:"repliedAt"` // Unix seconds.
+	ResponseMS        int64   `json:"responseMs"`
+}
+
+// CampaignRecipientLinkOpenedPayload reports the first open of a tracked link.
+type CampaignRecipientLinkOpenedPayload struct {
+	webhookPayloadBase
+	CampaignID  string `json:"campaignId"`
+	RecipientID string `json:"recipientId"`
+	LinkKey     string `json:"linkKey"`
+	OpenedAt    int64  `json:"openedAt"` // Unix seconds.
+}
+
+// StickerUpdatePayload reports a change to a stored sticker, or the result of a
+// reupload request.
+type StickerUpdatePayload struct {
+	webhookPayloadBase
+	Kind               string             `json:"kind"`
+	Timestamp          int64              `json:"timestamp"` // Unix milliseconds.
+	FileSHA256         string             `json:"fileSha256,omitempty"`
+	Favorite           *bool              `json:"favorite,omitempty"`
+	LastStickerSentTS  *int64             `json:"lastStickerSentTs,omitempty"` // Unix milliseconds.
+	FromFullSync       *bool              `json:"fromFullSync,omitempty"`
+	RequestID          string             `json:"requestId,omitempty"`
+	Status             string             `json:"status,omitempty"`
+	Media              string             `json:"media,omitempty"`
+	Descriptor         *StickerDescriptor `json:"descriptor,omitempty"`
+	StickerType        string             `json:"stickerType,omitempty"`
+	Emojis             []string           `json:"emojis,omitempty"`
+	AccessibilityLabel string             `json:"accessibilityLabel,omitempty"`
 }
 type CampaignRecipientFailedPayload struct {
 	webhookPayloadBase
@@ -819,6 +949,8 @@ type CampaignRecipientFailedPayload struct {
 	Attempts    int    `json:"attempts"`
 	Error       string `json:"error"`
 	FailedAt    int64  `json:"failedAt"`
+	// MessageIndex is the failed message's place in the sequence; omitted means 0.
+	MessageIndex *int `json:"messageIndex,omitempty"`
 }
 type CampaignRecipientSkippedPayload struct {
 	webhookPayloadBase
@@ -903,7 +1035,8 @@ type ConnectionCapabilitiesUpdatedPayload struct {
 }
 
 // TypedPayload decodes a known payload into its public native type. The second
-// result is false for unknown event names; unknown raw payloads are preserved.
+// result is false for event names and payment update kinds newer than this SDK;
+// read those from Payload.
 func (e WebhookEvent) TypedPayload() (KnownWebhookPayload, bool, error) {
 	var v KnownWebhookPayload
 	switch e.Event {
@@ -1085,7 +1218,7 @@ func (e WebhookEvent) TypedPayload() (KnownWebhookPayload, bool, error) {
 		case "payment_method_selected":
 			v = &OrderPaymentMethodSelectedPayload{}
 		default:
-			return nil, true, fmt.Errorf("unknown payment update kind %q", s.Kind)
+			return nil, false, nil
 		}
 	case "campaign.launched":
 		v = &CampaignLaunchedPayload{}
@@ -1103,6 +1236,16 @@ func (e WebhookEvent) TypedPayload() (KnownWebhookPayload, bool, error) {
 		v = &CampaignStoppedPayload{}
 	case "campaign.recipient_sent":
 		v = &CampaignRecipientSentPayload{}
+	case "campaign.recipient_delivered":
+		v = &CampaignRecipientDeliveredPayload{}
+	case "campaign.recipient_read":
+		v = &CampaignRecipientReadPayload{}
+	case "campaign.recipient_replied":
+		v = &CampaignRecipientRepliedPayload{}
+	case "campaign.recipient_link_opened":
+		v = &CampaignRecipientLinkOpenedPayload{}
+	case "sticker.update":
+		v = &StickerUpdatePayload{}
 	case "campaign.recipient_failed":
 		v = &CampaignRecipientFailedPayload{}
 	case "campaign.recipient_skipped":

@@ -38,7 +38,9 @@ type WhatsAppMediaSendMetadata struct {
 	Seconds           *int64 `json:"-"`
 	Waveform          []byte `json:"-"`
 	MediaKeyTimestamp *int64 `json:"-"`
-	IsAnimated        *bool  `json:"-"`
+	// StickerType is "static", "animated" or "lottie". Lottie stickers use the
+	// MIME type "application/was" and require it.
+	StickerType string `json:"-"`
 }
 
 func ToWhatsAppMediaSendDescriptor(upload WhatsAppMediaUploadResult, metadata ...WhatsAppMediaSendMetadata) (WhatsAppMediaSendDescriptor, error) {
@@ -53,7 +55,7 @@ func ToWhatsAppMediaSendDescriptor(upload WhatsAppMediaUploadResult, metadata ..
 	descriptor := WhatsAppMediaSendDescriptor{MediaType: upload.MediaType, DirectPath: upload.DirectPath, URL: upload.URL, MediaKey: bytes.Clone(upload.MediaKey), FileSHA256: bytes.Clone(upload.FileSHA256), FileEncSHA256: bytes.Clone(upload.FileEncSHA256), FileLength: upload.FileLength, MimeType: mime, WhatsAppMediaSendMetadata: extra}
 	descriptor.Thumbnail = bytes.Clone(extra.Thumbnail)
 	descriptor.Waveform = bytes.Clone(extra.Waveform)
-	if err := descriptor.validate(); err != nil {
+	if err := descriptor.validateSend(); err != nil {
 		return WhatsAppMediaSendDescriptor{}, err
 	}
 	return descriptor, nil
@@ -101,18 +103,40 @@ func (descriptor WhatsAppMediaSendDescriptor) validate() error {
 	if descriptor.MediaKeyTimestamp != nil && (*descriptor.MediaKeyTimestamp < 1 || *descriptor.MediaKeyTimestamp > 1<<40) {
 		return configuration("mediaKeyTimestamp", "mediaKeyTimestamp is outside the permitted range.")
 	}
-	if descriptor.MediaType == UploadSticker && (descriptor.MimeType != "image/webp" || descriptor.Thumbnail != nil || descriptor.Seconds != nil || descriptor.Waveform != nil) {
-		return configuration("mediaType", "Stickers require image/webp without thumbnail, seconds or waveform.")
+	if descriptor.MediaType == UploadSticker && (descriptor.Thumbnail != nil || descriptor.Seconds != nil || descriptor.Waveform != nil) {
+		return configuration("mediaType", "Stickers do not accept a thumbnail, seconds or waveform.")
 	}
-	if descriptor.MediaType != UploadSticker && descriptor.IsAnimated != nil {
-		return configuration("isAnimated", "isAnimated is only supported for stickers.")
+	if descriptor.MediaType != UploadSticker && descriptor.StickerType != "" {
+		return configuration("stickerType", "stickerType is only supported for stickers.")
 	}
 	return nil
 }
 
+// validateSend adds the sticker formats this SDK can send. Responses may name
+// formats added later.
+func (descriptor WhatsAppMediaSendDescriptor) validateSend() error {
+	if err := descriptor.validate(); err != nil {
+		return err
+	}
+	if descriptor.MediaType != UploadSticker {
+		return nil
+	}
+	switch descriptor.StickerType {
+	case "", "static", "animated":
+		if descriptor.MimeType == "image/webp" {
+			return nil
+		}
+	case "lottie":
+		if descriptor.MimeType == "application/was" {
+			return nil
+		}
+	}
+	return configuration("stickerType", "Stickers require image/webp, or application/was with stickerType lottie.")
+}
+
 // Wire explicitly returns secret-bearing send fields. Do not log this map.
 func (descriptor WhatsAppMediaSendDescriptor) Wire() (map[string]any, error) {
-	if err := descriptor.validate(); err != nil {
+	if err := descriptor.validateSend(); err != nil {
 		return nil, err
 	}
 	encode := base64.StdEncoding.EncodeToString
@@ -133,15 +157,98 @@ func (descriptor WhatsAppMediaSendDescriptor) Wire() (map[string]any, error) {
 	if descriptor.MediaKeyTimestamp != nil {
 		fields["mediaKeyTimestamp"] = *descriptor.MediaKeyTimestamp
 	}
-	if descriptor.IsAnimated != nil {
-		fields["isAnimated"] = *descriptor.IsAnimated
+	if descriptor.StickerType != "" {
+		fields["stickerType"] = descriptor.StickerType
 	}
 	return fields, nil
 }
 
+// StickerContent sends one sticker. Set exactly one of URL, Base64 and
+// Descriptor.
 type StickerContent struct {
 	Descriptor *WhatsAppMediaSendDescriptor `json:"-"`
+	URL        string                       `json:"url,omitempty"`
+	Base64     string                       `json:"base64,omitempty"`
+	// Emojis holds at most 10 emojis that describe the sticker.
+	Emojis             []string `json:"emojis,omitempty"`
+	AccessibilityLabel string   `json:"accessibilityLabel,omitempty"`
 }
+
+// StickerPackContent sends a sticker pack made from 1 to 100 images. Items and
+// TrayIcon share 64 MiB of input.
+type StickerPackContent struct {
+	ID          string            `json:"id"`
+	Name        string            `json:"name"`
+	Publisher   string            `json:"publisher"`
+	Description string            `json:"description,omitempty"`
+	Caption     string            `json:"caption,omitempty"`
+	Items       []StickerPackItem `json:"items"`
+	TrayIcon    *StickerPackIcon  `json:"trayIcon,omitempty"`
+}
+
+// StickerPackItem is one image of a pack. Set exactly one of URL and Base64.
+type StickerPackItem struct {
+	URL                string   `json:"url,omitempty"`
+	Base64             string   `json:"base64,omitempty"`
+	FileName           string   `json:"fileName,omitempty"`
+	Emojis             []string `json:"emojis,omitempty"`
+	AccessibilityLabel string   `json:"accessibilityLabel,omitempty"`
+}
+
+// StickerPackIcon is the pack's tray image. Set exactly one of URL and Base64.
+type StickerPackIcon struct {
+	URL    string `json:"url,omitempty"`
+	Base64 string `json:"base64,omitempty"`
+}
+
+// StickerPackMetadata describes a sticker pack in message history.
+type StickerPackMetadata struct {
+	ID               string                    `json:"id"`
+	Name             string                    `json:"name"`
+	Publisher        string                    `json:"publisher"`
+	Description      string                    `json:"description,omitempty"`
+	TrayIconFileName string                    `json:"trayIconFileName,omitempty"`
+	Items            []StickerPackItemMetadata `json:"items"`
+}
+type StickerPackItemMetadata struct {
+	FileName           string   `json:"fileName"`
+	StickerType        string   `json:"stickerType"`
+	MimeType           string   `json:"mimeType"`
+	Emojis             []string `json:"emojis,omitempty"`
+	AccessibilityLabel string   `json:"accessibilityLabel,omitempty"`
+	Premium            *int     `json:"premium,omitempty"`
+}
+
+func (c StickerContent) validate() error {
+	sources := 0
+	for _, set := range []bool{c.URL != "", c.Base64 != "", c.Descriptor != nil} {
+		if set {
+			sources++
+		}
+	}
+	if sources != 1 {
+		return validation("Set exactly one of url, base64 and descriptor for a sticker.")
+	}
+	if len(c.Emojis) > 10 {
+		return validation("A sticker accepts at most 10 emojis.")
+	}
+	return nil
+}
+func (c StickerPackContent) validate() error {
+	if c.ID == "" || c.Name == "" || c.Publisher == "" || len(c.Items) < 1 || len(c.Items) > 100 {
+		return validation("A sticker pack requires id, name, publisher and 1 to 100 items.")
+	}
+	for _, item := range c.Items {
+		if (item.URL != "") == (item.Base64 != "") || len(item.Emojis) > 10 {
+			return validation("Each sticker pack item requires one of url and base64 and at most 10 emojis.")
+		}
+	}
+	if c.TrayIcon != nil && (c.TrayIcon.URL != "") == (c.TrayIcon.Base64 != "") {
+		return validation("The tray icon requires one of url and base64.")
+	}
+	return nil
+}
+
 type messageSendWire struct {
 	Transport     MessageTransport      `json:"transport,omitempty"`
 	Conversation  ConversationReference `json:"conversation"`
@@ -152,6 +259,11 @@ type messageSendWire struct {
 }
 
 func descriptorMessage(body SendMessageRequest) (any, bool, error) {
+	if body.Content.StickerPack != nil {
+		if err := body.Content.StickerPack.validate(); err != nil {
+			return nil, false, err
+		}
+	}
 	if body.Content.Product != nil && body.Content.Product.Image != nil && body.Content.Product.Image.Descriptor != nil {
 		return nil, false, validation("Product images require URL or base64 media.")
 	}
@@ -165,8 +277,8 @@ func descriptorMessage(body SendMessageRequest) (any, bool, error) {
 		if err != nil || expectedKind != kind {
 			return nil, false, validation("The descriptor media kind does not match this message.")
 		}
-		if media.URL != "" || media.Base64 != "" || media.MimeType != "" || (kind != "file" && media.Filename != "") || (kind != "voice" && media.PTT != nil) {
-			return nil, false, validation("A descriptor cannot be combined with URL/base64/MIME or unsupported media fields.")
+		if media.URL != "" || media.Base64 != "" || media.MimeType != "" || media.Thumbnail != nil || media.Quality != "" || (kind != "file" && media.Filename != "") || (kind != "voice" && media.PTT != nil) {
+			return nil, false, validation("A descriptor cannot be combined with URL, base64, MIME type, thumbnail, quality or unsupported media fields.")
 		}
 		wire, err := media.Descriptor.Wire()
 		if err != nil {
@@ -185,17 +297,28 @@ func descriptorMessage(body SendMessageRequest) (any, bool, error) {
 		content = map[string]any{kind: fields}
 	}
 	if body.Content.Sticker != nil {
-		if body.Content.Sticker.Descriptor == nil {
-			return nil, false, validation("Stickers require a send descriptor.")
+		sticker := *body.Content.Sticker
+		if err := sticker.validate(); err != nil {
+			return nil, false, err
 		}
-		if body.Content.Sticker.Descriptor.MediaType != UploadSticker {
+		if sticker.Descriptor == nil {
+			return body, false, nil
+		}
+		if sticker.Descriptor.MediaType != UploadSticker {
 			return nil, false, validation("Stickers require a sticker descriptor.")
 		}
-		wire, err := body.Content.Sticker.Descriptor.Wire()
+		wire, err := sticker.Descriptor.Wire()
 		if err != nil {
 			return nil, false, err
 		}
-		content = map[string]any{"sticker": map[string]any{"descriptor": wire}}
+		fields := map[string]any{"descriptor": wire}
+		if sticker.Emojis != nil {
+			fields["emojis"] = sticker.Emojis
+		}
+		if sticker.AccessibilityLabel != "" {
+			fields["accessibilityLabel"] = sticker.AccessibilityLabel
+		}
+		content = map[string]any{"sticker": fields}
 	}
 	if content == nil {
 		return body, false, nil
@@ -268,7 +391,7 @@ func parseSendDescriptor(data []byte, kind UploadMediaType) (WhatsAppMediaSendDe
 		Height            *int64  `json:"height"`
 		Seconds           *int64  `json:"seconds"`
 		MediaKeyTimestamp *int64  `json:"mediaKeyTimestamp"`
-		IsAnimated        *bool   `json:"isAnimated"`
+		StickerType       string  `json:"stickerType"`
 	}
 	if json.Unmarshal(data, &raw) != nil {
 		return WhatsAppMediaSendDescriptor{}, uploadResponseError("The API returned an invalid media descriptor.")
@@ -295,7 +418,7 @@ func parseSendDescriptor(data []byte, kind UploadMediaType) (WhatsAppMediaSendDe
 	if err != nil {
 		return WhatsAppMediaSendDescriptor{}, err
 	}
-	extra := WhatsAppMediaSendMetadata{Width: raw.Width, Height: raw.Height, Seconds: raw.Seconds, MediaKeyTimestamp: raw.MediaKeyTimestamp, IsAnimated: raw.IsAnimated}
+	extra := WhatsAppMediaSendMetadata{Width: raw.Width, Height: raw.Height, Seconds: raw.Seconds, MediaKeyTimestamp: raw.MediaKeyTimestamp, StickerType: raw.StickerType}
 	if raw.Thumbnail != nil {
 		extra.Thumbnail, err = decode(*raw.Thumbnail)
 		if err != nil {

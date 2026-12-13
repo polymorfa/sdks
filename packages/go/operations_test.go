@@ -59,17 +59,17 @@ var operationFixtures = []operationFixture{
 	{"MessagingClient.Connections.RequestPairingCode", "POST", "/messaging/s/pair/code", "", `{"phone":"+15551234567"}`, `{"success":true,"data":{"code":"12345678"}}`, "data.code", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.Connections().RequestPairingCode(ctx, "s", PairingCodeRequest{Phone: "+15551234567"}))
 	}},
-	{"MessagingClient.QuickLinks.Create", "POST", "/messaging/quicklinks", "", `{"projectId":"p","configuration":{"allowPhoneChange":false,"testing":{"configuration":{"accountType":"business_app","primaryPlatform":"ios"}}}}`, `{"success":true,"data":{"id":"ql","url":"https://connect.polymorfa.com/ql","connection":"s","purpose":"initial","connectionGoal":"single","expiresAt":null}}`, "data.id", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"MessagingClient.QuickLinks.Create", "POST", "/platform/quicklinks", "", `{"projectId":"p","configuration":{"allowPhoneChange":false,"testing":{"configuration":{"accountType":"business_app","primaryPlatform":"ios"}}}}`, `{"success":true,"data":{"id":"ql","url":"https://connect.polymorfa.com/ql","connection":"s","purpose":"initial","connectionGoal":"single","expiresAt":null}}`, "data.id", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		v := false
 		return wireData(m.QuickLinks().Create(ctx, CreateQuickLinkRequest{ProjectID: "p", Configuration: &QuickLinkConfiguration{AllowPhoneChange: &v, Testing: &QuickLinkTesting{Configuration: &TestingConfiguration{AccountType: "business_app", PrimaryPlatform: "ios"}}}}))
 	}},
-	{"MessagingClient.QuickLinks.Availability", "GET", "/messaging/quicklinks/availability", "connection=s&projectId=p", "", `{"success":true,"data":{"allowed":true,"addMethod":"official_api","methods":[],"resumeQuickLinkId":null}}`, "data.allowed", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"MessagingClient.QuickLinks.Availability", "GET", "/platform/quicklinks/availability", "connection=s&projectId=p", "", `{"success":true,"data":{"allowed":true,"addMethod":"official_api","methods":[],"resumeQuickLinkId":null}}`, "data.allowed", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.QuickLinks().Availability(ctx, "p", "s"))
 	}},
-	{"MessagingClient.QuickLinks.Retrieve", "GET", "/messaging/quicklinks/x", "", "", `{"success":true,"data":{"id":"x","status":"connected","connection":"s"}}`, "data.status", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"MessagingClient.QuickLinks.Retrieve", "GET", "/platform/quicklinks/x", "", "", `{"success":true,"data":{"id":"x","status":"connected","connection":"s"}}`, "data.status", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.QuickLinks().Retrieve(ctx, "x"))
 	}},
-	{"MessagingClient.QuickLinks.Cancel", "DELETE", "/messaging/quicklinks/x", "", "", `{"success":true,"message":"Cancelled"}`, "message", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"MessagingClient.QuickLinks.Cancel", "DELETE", "/platform/quicklinks/x", "", "", `{"success":true,"message":"Cancelled"}`, "message", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.QuickLinks().Cancel(ctx, "x"))
 	}},
 	{"MessagingClient.Messages.Send", "POST", "/messaging/s/messages/send", "", `{"conversation":{"id":"42"},"content":{"text":"Hello"}}`, `{"success":true,"data":{"id":"message","whatsapp_ids":{"linked_devices":"provider-id"},"conversation":{"id":"42"},"timestamp":"2026-10-11","status":"sent","type":"text"}}`, "data.whatsapp_ids.linked_devices", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
@@ -106,9 +106,9 @@ var operationFixtures = []operationFixture{
 	{"MessagingClient.ClientTokens.RetrieveRules", "GET", "/platform/connections/s/client-rules", "", "", `{"success":true,"data":{"recipientMode":"conversation","allowedActions":"send_message","rateLimit":0,"maxDaily":0,"allowedOrigins":"https://app.example.com"}}`, "data.recipientMode", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.ClientTokens().RetrieveRules(ctx, "s"))
 	}},
-	{"MessagingClient.ClientTokens.UpdateRules", "PUT", "/platform/connections/s/client-rules", "", `{"rateLimit":0}`, `{"success":true,"message":"Updated"}`, "message", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"MessagingClient.ClientTokens.UpdateRules", "PUT", "/platform/connections/s/client-rules", "", `{"recipientMode":"conversation","enabled":true,"rateLimit":0}`, `{"success":true,"message":"Updated"}`, "message", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		v := 0
-		return wireData(m.ClientTokens().UpdateRules(ctx, "s", SetClientRulesRequest{RateLimit: &v}))
+		return wireData(m.ClientTokens().UpdateRules(ctx, "s", SetClientRulesRequest{RecipientMode: "conversation", Enabled: true, RateLimit: &v}))
 	}},
 	{"MessagingClient.ClientTokens.DeleteRules", "DELETE", "/platform/connections/s/client-rules", "", "", `{"success":true,"message":"Deleted"}`, "message", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.ClientTokens().DeleteRules(ctx, "s"))
@@ -217,7 +217,7 @@ func TestOperationWireFixtures(t *testing.T) {
 }
 func allOperationFixtures() []operationFixture {
 	all := append([]operationFixture{}, operationFixtures...)
-	for _, group := range [][]operationFixture{voipFixtures, developerFixtures, observationFixtures, accountFixtures, groupFixtures, contactFixtures, channelFixtures, platformConnectionFixtures, streamAckFixtures, settingsFixtures, officialGroupFixtures, cloudTemplateFixtures, sipFixtures, functionFixtures, businessFixtures, messagingWebhookFixtures, chatPresencePrivacyFixtures, collectionFixtures, cloudAudienceFixtures, securityOptOutFixtures, billingFixtures, customerFixtures, projectHealthFixtures, flowFixtures, voiceFixtures, templateFixtures, campaignFixtures, banSafeFixtures, callAnalyticsFixtures, supplementFixtures} {
+	for _, group := range [][]operationFixture{voipFixtures, developerFixtures, observationFixtures, accountFixtures, groupFixtures, contactFixtures, channelFixtures, platformConnectionFixtures, streamAckFixtures, settingsFixtures, officialGroupFixtures, cloudTemplateFixtures, sipFixtures, functionFixtures, businessFixtures, messagingWebhookFixtures, chatPresencePrivacyFixtures, collectionFixtures, cloudAudienceFixtures, securityOptOutFixtures, billingFixtures, customerFixtures, projectHealthFixtures, flowFixtures, voiceFixtures, templateFixtures, campaignFixtures, newOperationFixtures, banSafeFixtures, callAnalyticsFixtures, supplementFixtures} {
 		all = append(all, group...)
 	}
 	return all

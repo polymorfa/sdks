@@ -118,7 +118,7 @@ func (r *ConnectionConfigurationResource) Update(ctx context.Context, b UpdateCo
 	return unwrapped[ConnectionConfigurationView](ctx, r.t, "PUT", "/platform/connection-configuration", nil, body, deliveryOptions(options(o), intent))
 }
 
-// PlatformPayload is intentionally open in the pinned TypeScript contract.
+// PlatformPayload is an open JSON object the API does not describe further.
 // Strict resource schemas use their own handwritten request/response structs.
 type PlatformPayload map[string]json.RawMessage
 type PlatformMedia struct{ t *transport }

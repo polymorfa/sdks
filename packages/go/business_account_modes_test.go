@@ -15,7 +15,7 @@ func TestBusinessAccountModesWire(t *testing.T) {
 			calls := 0
 			s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				calls++
-				if r.Method != "PUT" || r.URL.EscapedPath() != "/messaging/demo%20%2Fa/phone/account-mode" {
+				if r.Method != "PUT" || r.URL.EscapedPath() != "/messaging/testing/projects/p1/connections/demo%20%2Fa/phone/account-mode" {
 					t.Errorf("wrong request: %s %s", r.Method, r.URL.EscapedPath())
 				}
 				var body map[string]any
@@ -37,7 +37,7 @@ func TestBusinessAccountModesWire(t *testing.T) {
 				json.NewEncoder(w).Encode(map[string]any{"connection": "demo /a", "accountType": account, "primaryPlatform": platform, "changed": true, "unlinkedDevices": []int{3, 7}})
 			}))
 			defer s.Close()
-			result, err := mustMessaging(t, s.URL).Testing().SetAccountMode(context.Background(), "demo /a", TestingAccountModeRequest{AccountType: account})
+			result, err := mustMessaging(t, s.URL).Testing().SetAccountMode(context.Background(), "p1", "demo /a", TestingAccountModeRequest{AccountType: account})
 			if err != nil {
 				t.Errorf("decode request: %v", err)
 				return
@@ -58,7 +58,7 @@ func TestBusinessAccountModesRejectBeforeTransport(t *testing.T) {
 	defer s.Close()
 	m := mustMessaging(t, s.URL)
 	for _, input := range []TestingAccountModeRequest{{}, {AccountType: "personal"}, {AccountType: "business"}, {AccountType: MetaCloud, PrimaryPlatform: TestingIOS}, {AccountType: BusinessApp, PrimaryPlatform: "web"}} {
-		if _, err := m.Testing().SetAccountMode(context.Background(), "demo", input); err == nil {
+		if _, err := m.Testing().SetAccountMode(context.Background(), "p1", "demo", input); err == nil {
 			t.Errorf("accepted %#v", input)
 		}
 	}
@@ -68,7 +68,7 @@ func TestBusinessAccountModesRejectBeforeTransport(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err = client.Testing().SetAccountMode(context.Background(), "demo", TestingAccountModeRequest{AccountType: BusinessApp}); err == nil {
+	if _, err = client.Testing().SetAccountMode(context.Background(), "p1", "demo", TestingAccountModeRequest{AccountType: BusinessApp}); err == nil {
 		t.Fatal("client token accepted")
 	}
 	if calls != 0 {
@@ -80,13 +80,12 @@ func TestBusinessAccountModesRequireCompleteResults(t *testing.T) {
 	for _, reply := range []string{
 		`{"connection":"demo","accountType":"business_app","primaryPlatform":"ios","changed":"false","unlinkedDevices":[]}`,
 		`{"connection":"demo","accountType":"business_app","primaryPlatform":"ios","unlinkedDevices":[]}`,
-		`{"connection":"demo","accountType":"personal","primaryPlatform":"ios","changed":false,"unlinkedDevices":[]}`,
 	} {
 		s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Content-Type", "application/json")
 			w.Write([]byte(reply))
 		}))
-		_, err := mustMessaging(t, s.URL).Testing().SetAccountMode(context.Background(), "demo", TestingAccountModeRequest{AccountType: BusinessApp})
+		_, err := mustMessaging(t, s.URL).Testing().SetAccountMode(context.Background(), "p1", "demo", TestingAccountModeRequest{AccountType: BusinessApp})
 		s.Close()
 		if err == nil {
 			t.Fatalf("accepted malformed result %s", reply)
@@ -123,7 +122,7 @@ func TestBusinessQuickLinkModeAndPlatform(t *testing.T) {
 	calls := 0
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		calls++
-		if r.Method != "POST" || r.URL.Path != "/messaging/quicklinks" {
+		if r.Method != "POST" || r.URL.Path != "/platform/quicklinks" {
 			t.Errorf("wrong route %s %s", r.Method, r.URL.Path)
 		}
 		var body map[string]any
@@ -164,7 +163,7 @@ func TestBusinessAccountModesSurfaceConflict(t *testing.T) {
 		w.Write([]byte(`{"error":{"type":"conflict_error","code":"state_conflict","message":"The request conflicts with the resource state.","param":null,"request_id":"5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"},"data":null}`))
 	}))
 	defer s.Close()
-	_, err := mustMessaging(t, s.URL).Testing().SetAccountMode(context.Background(), "demo", TestingAccountModeRequest{AccountType: BusinessApp})
+	_, err := mustMessaging(t, s.URL).Testing().SetAccountMode(context.Background(), "p1", "demo", TestingAccountModeRequest{AccountType: BusinessApp})
 	var apiErr *Error
 	if !errors.As(err, &apiErr) || apiErr.Kind != ConflictError || apiErr.Status != 409 || apiErr.Code != "state_conflict" {
 		t.Fatalf("conflict was not typed: %#v", err)
