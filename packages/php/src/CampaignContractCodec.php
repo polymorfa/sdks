@@ -26,7 +26,17 @@ final class CampaignContractCodec
             return $value === null || self::matches($value, $schema['nullable']);
         }
         if (isset($schema['enum'])) {
-            return in_array($value, $schema['enum'], true);
+            // The API can add values, so a string field accepts any string and a revision accepts any integer.
+            foreach ($schema['enum'] as $known) {
+                if ($value === $known || (is_string($known) && is_string($value)) || (is_int($known) && is_int($value))) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        if (isset($schema['tagged'])) {
+            $tag = $value instanceof \stdClass ? ($value->{$schema['tagged']} ?? null) : null;
+            return is_string($tag) && (!isset($schema['parts'][$tag]) || self::matches($value, $schema['parts'][$tag]));
         }
         if (isset($schema['string'])) {
             return is_string($value) && CampaignContractValidation::length($value) >= $schema['string'][0] && CampaignContractValidation::length($value) <= $schema['string'][1];
@@ -91,16 +101,16 @@ final class CampaignContractCodec
         $provenance = ['source' => $source, 'reference' => 'string'];
         $consent = [...$provenance, 'purpose' => $enum(['campaigns']), 'allowed' => 'bool', 'assertedAt' => 'int', 'id' => 'string', 'profileRevision' => 'int', 'createdAt' => 'int'];
         $profile = $object(['id' => 'string', 'phone' => 'string', 'revision' => 'int', 'tags' => $list('string'), 'attributes' => $map($scalar), 'provenance' => $nullable($object($provenance)), 'createdAt' => 'int', 'updatedAt' => 'int']);
-        $replySend = ['union' => [
-            $object(['kind' => $enum(['text']), 'text' => 'string']),
-            $object(['kind' => $enum(['buttons']), 'body' => 'string', 'footer' => 'string', 'buttons' => $list($object(['id' => 'string', 'text' => 'string']))], ['footer']),
-            $object(['kind' => $enum(['list']), 'body' => 'string', 'buttonText' => 'string', 'footer' => 'string', 'rows' => $list($object(['id' => 'string', 'title' => 'string', 'description' => 'string'], ['description']))], ['footer']),
-            $object(['kind' => $enum(['flow_form']), 'flowId' => 'string', 'body' => 'string', 'buttonText' => 'string', 'footer' => 'string', 'screen' => 'string'], ['footer']),
+        $replySend = ['tagged' => 'kind', 'parts' => [
+            'text' => $object(['kind' => 'string', 'text' => 'string']),
+            'buttons' => $object(['kind' => 'string', 'body' => 'string', 'footer' => 'string', 'buttons' => $list($object(['id' => 'string', 'text' => 'string']))], ['footer']),
+            'list' => $object(['kind' => 'string', 'body' => 'string', 'buttonText' => 'string', 'footer' => 'string', 'rows' => $list($object(['id' => 'string', 'title' => 'string', 'description' => 'string'], ['description']))], ['footer']),
+            'flow_form' => $object(['kind' => 'string', 'flowId' => 'string', 'body' => 'string', 'buttonText' => 'string', 'footer' => 'string', 'screen' => 'string'], ['footer']),
         ]];
-        $replyMatch = ['union' => [
-            $object(['kind' => $enum(['choice']), 'replyKind' => $enum(['button', 'list']), 'id' => 'string']),
-            $object(['kind' => $enum(['keyword']), 'value' => ['string' => [1, 64]]]),
-            $object(['kind' => $enum(['flow_submission'])]),
+        $replyMatch = ['tagged' => 'kind', 'parts' => [
+            'choice' => $object(['kind' => 'string', 'replyKind' => $enum(['button', 'list']), 'id' => 'string']),
+            'keyword' => $object(['kind' => 'string', 'value' => ['string' => [1, 64]]]),
+            'flow_submission' => $object(['kind' => 'string']),
         ]];
         return match ($model) {
             'custody' => $object(['signalModeDefault' => $nullable($enum(['standard', 'zero_knowledge'])), 'effectiveSignalMode' => $enum(['standard', 'zero_knowledge']), 'revision' => 'int']),

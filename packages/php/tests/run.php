@@ -65,10 +65,10 @@ $cases = [
     ['GET', '/messaging/support/operations/op_1', null, ['success' => true, 'data' => ['operationId' => 'op_1', 'status' => 'pending']], fn ($c) => $c->messages->operationStatus('support', 'op_1')],
     ['GET', '/messaging/support/pair/qr?format=json', null, ['success' => true, 'data' => ['qr' => 'qr_1']], fn ($c) => $c->connections->qr('support')],
     ['POST', '/messaging/support/pair/code', ['phone' => '+15551234567'], ['success' => true, 'data' => ['code' => '123']], fn ($c) => $c->connections->requestPairingCode('support', ['phone' => '+15551234567'])],
-    ['POST', '/messaging/quicklinks', ['projectId' => 'project_1'], $link, fn ($c) => $c->quickLinks->create(['projectId' => 'project_1'])],
-    ['GET', '/messaging/quicklinks/link_1', null, ['success' => true, 'data' => ['id' => 'link_1', 'status' => 'pending', 'connection' => 'support', 'purpose' => 'initial', 'connectionGoal' => 'single', 'hybridPhase' => null,
-        'expiresAt' => null, 'openedAt' => null, 'connectedAt' => null, 'phone' => null, 'errorCode' => null]], fn ($c) => $c->quickLinks->retrieve('link_1')],
-    ['DELETE', '/messaging/quicklinks/link_1', null, ['success' => true, 'message' => 'Cancelled'], fn ($c) => $c->quickLinks->cancel('link_1')],
+    ['POST', '/platform/quicklinks', ['projectId' => 'project_1'], $link, fn ($c) => $c->quickLinks->create(['projectId' => 'project_1'])],
+    ['GET', '/platform/quicklinks/link_1', null, ['success' => true, 'data' => ['id' => 'link_1', 'status' => 'pending', 'connection' => 'support', 'purpose' => 'initial', 'connectionGoal' => 'single', 'hybridPhase' => null,
+        'expiresAt' => null, 'openedAt' => null, 'connectedAt' => null, 'errorCode' => null]], fn ($c) => $c->quickLinks->retrieve('link_1')],
+    ['DELETE', '/platform/quicklinks/link_1', null, ['success' => true, 'message' => 'Cancelled'], fn ($c) => $c->quickLinks->cancel('link_1')],
     ['POST', '/messaging/webhooks', ['url' => 'https://example.com/hook'], $hook, fn ($c) => $c->webhooks->create(['url' => 'https://example.com/hook'])],
     ['GET', '/messaging/webhooks/hook_1', null, $hook, fn ($c) => $c->webhooks->retrieve('hook_1')],
     ['PUT', '/messaging/webhooks/hook_1', ['enabled' => false], $hook, fn ($c) => $c->webhooks->update('hook_1', ['enabled' => false])],
@@ -129,6 +129,11 @@ require __DIR__ . '/groups.php';
 require __DIR__ . '/connections.php';
 require __DIR__ . '/integrations_calls.php';
 
+require __DIR__.'/regional_hosts.php';
+require __DIR__.'/testing_methods.php';
+require __DIR__.'/stickers_terms.php';
+require __DIR__.'/required_idempotency_keys.php';
+
 require __DIR__."/client_tokens.php";
 
 require __DIR__."/chats.php";
@@ -176,6 +181,7 @@ require __DIR__.'/business_account_modes.php';
 require __DIR__.'/templates.php';
 
 require __DIR__.'/campaigns.php';
+require __DIR__.'/open_responses.php';
 require __DIR__.'/campaign_followups.php';
 require __DIR__.'/campaign_segments_drip.php';
 require __DIR__.'/raw_parity.php';

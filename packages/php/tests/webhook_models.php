@@ -7,9 +7,15 @@ $linked = ['id' => 'message','whatsapp_ids' => $messageIds,'conversation' => $id
 $cloud = ['id' => 'message','whatsapp_ids' => ['official_api' => 'wamid.fixture'],'conversation' => ['id' => 'business-user','bsuid' => 'business-user'],'timestamp' => '1','type' => 'interactive','nativeFlowResponse' => ['name' => 'flow','paramsJson' => '{"answer":false}'],'replyChoice' => ['kind' => 'button','id' => 'choice'],'referral' => ['ctwa_clid' => 'click','source_id' => 'ad']];
 $customer = ['eventId' => 'event','occurredAt' => 'now','teamId' => 'team','projectId' => 'project','customerId' => 'customer','actorKind' => 'team_key'];
 $payment = ['reportedBy' => 'whatsapp','providerEventId' => 'provider','referenceId' => 'order','conversation' => ['phoneNumber' => '+15555555555']];
+$recipientEvent = ['campaignId' => 'campaign','recipientId' => 'recipient','phone' => '+15555555555','connectionKey' => 'support'];
 $cases = [
- ['marketing.onboarding_updated',['kind'=>'terms_signed','wabaId'=>'w','metaEvent'=>'MM_LITE_TERMS_SIGNED']],
- ['contact.marketing_preference_updated',['waId'=>'opaque','preference'=>'stop','category'=>'marketing_messages']],
+ ['campaign.recipient_delivered',$recipientEvent + ['externalMessageId' => 'wamid.fixture','deliveredAt' => 1]],
+ ['campaign.recipient_read',$recipientEvent + ['externalMessageId' => 'wamid.fixture','readAt' => 1]],
+ ['campaign.recipient_replied',$recipientEvent + ['externalMessageId' => null,'repliedAt' => 2,'responseMs' => 1000]],
+ ['campaign.recipient_link_opened',['campaignId' => 'campaign','recipientId' => 'recipient','linkKey' => 'offer','openedAt' => 1]],
+ ['sticker.update',['kind' => 'favorite','timestamp' => 1,'fileSha256' => 'hash','favorite' => true,'stickerType' => 'future_type']],
+ ['marketing.onboarding_updated',['kind' => 'terms_signed','wabaId' => 'w','metaEvent' => 'MM_LITE_TERMS_SIGNED']],
+ ['contact.marketing_preference_updated',['waId' => 'opaque','preference' => 'stop','category' => 'marketing_messages']],
  ['message.received',$linked],['message.received',$cloud],['message.reaction',$linked],
  ['message.ack',['messages' => [['id' => 'message','whatsapp_ids' => ['official_api' => 'wamid.fixture']]],'conversation' => $identity,'type' => 'delivered','timestamp' => 1,'pricing' => ['category' => 'utility','type' => 'free_customer_service']]],
  ['message.vote',['conversation' => $identity,'pollMessageId' => 'message','voter' => $identity,'selectedHashes' => ['hash'],'timestamp' => 1]],
@@ -52,7 +58,10 @@ $source = file_get_contents(__DIR__.'/../src/WebhookModels.php');
 foreach (Polymorfa\Webhooks::KNOWN_TYPES as $name) {
     check(str_contains($source, "'".$name."'"), 'Every known name has a typed union variant: '.$name);
 }
-check(count(Polymorfa\Webhooks::KNOWN_TYPES) === 86, 'Pinned known event catalog');
+check(count(array_unique(Polymorfa\Webhooks::KNOWN_TYPES)) === count(Polymorfa\Webhooks::KNOWN_TYPES), 'Known event names are unique');
+foreach (['campaign.recipient_delivered','campaign.recipient_read','campaign.recipient_replied','campaign.recipient_link_opened','sticker.update'] as $name) {
+    check(in_array($name, Polymorfa\Webhooks::KNOWN_TYPES, true), 'Known event: '.$name);
+}
 $raw = '{"id":"event","connection":"","timestamp":"now","event":"future.event","payload":null}';
 $flow = 't=1000,v1='.strtoupper(hash_hmac('sha256', '1000.'.$raw, 'secret'));
 check(Polymorfa\Webhooks::verifyFlowForwardSignature($raw, $flow, 'secret', nowUnixSeconds:1000.5), 'Flow raw HMAC and uppercase signature');
@@ -64,7 +73,7 @@ $signature = 't=0001000,v1='.hash_hmac('sha256', '1000.'.$raw, $key);
 check(Polymorfa\Webhooks::verifyLocal($raw, $signature, $local, nowUnixSeconds:1000)->event === 'future.event', 'Local signature normalizes numeric timestamp and decodes byte key');
 raises(fn () => Polymorfa\Webhooks::verifyLocal($raw, $signature, $local, nowUnixSeconds:1301), Polymorfa\WebhookSignatureException::class);
 raises(fn () => Polymorfa\Webhooks::verifyLocal($raw, strtoupper($signature), $local, nowUnixSeconds:1000), Polymorfa\WebhookSignatureException::class);
-check(count(Polymorfa\ErrorCodes::KNOWN) === 108 && Polymorfa\ErrorCodes::isKnown('idempotency_replay_unavailable') && Polymorfa\ErrorCodes::isKnown('voice_unavailable') && !Polymorfa\ErrorCodes::isKnown('future_api_code'), 'Known API code catalog');
+check(Polymorfa\ErrorCodes::isKnown('testing_action_unavailable') && Polymorfa\ErrorCodes::isKnown('idempotency_replay_unavailable') && Polymorfa\ErrorCodes::isKnown('voice_unavailable') && !Polymorfa\ErrorCodes::isKnown('future_api_code'), 'Known API code catalog');
 check(Polymorfa\ErrorCodes::isKnown('catalog_cache_full'), 'Known Official API code: catalog_cache_full');
 check(Polymorfa\ErrorCodes::isKnown('catalog_sync_cooldown'), 'Known Official API code: catalog_sync_cooldown');
 check(Polymorfa\ErrorCodes::isKnown('hybrid_group_linked_devices_unavailable'), 'Known Official API code: hybrid_group_linked_devices_unavailable');
@@ -74,4 +83,4 @@ check(Polymorfa\ErrorCodes::isKnown('whatsapp_authorization_required'), 'Known O
 check(Polymorfa\ErrorCodes::isKnown('whatsapp_number_not_registered'), 'Known Official API code: whatsapp_number_not_registered');
 check(Polymorfa\ErrorCodes::isKnown('whatsapp_payment_method_required'), 'Known Official API code: whatsapp_payment_method_required');
 check((new Polymorfa\PolymorfaException('Fixture', 'future_api_code'))->errorCode === 'future_api_code', 'Unknown API codes preserved');
-echo count($cases)." signed typed webhook fixtures, 84 union variants and signature utility checks passed.\n";
+echo count($cases)." signed typed webhook fixtures, every union variant and signature utility checks passed.\n";

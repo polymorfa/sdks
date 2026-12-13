@@ -16,13 +16,14 @@ use Polymorfa\MessageModels;
  * @phpstan-import-type Receipt from MessageModels as MessageReceipt
  * @phpstan-import-type MessageResponse from MessageModels
  * @phpstan-import-type Operation from MessageModels
+ * @phpstan-import-type Accepted from MessageModels
  */
 final class Messages extends Resource
 {
     /**
  * @param MessageRequest $body
  *
- * @return ApiResponse<array{success:true,data:MessageResponse}> */
+ * @return ApiResponse<array{success:true,data:MessageResponse|Accepted}> */
     public function send(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
     {
         [$body, $settings] = self::prepareDescriptors($body, $options ?? new RequestOptions());
@@ -37,15 +38,15 @@ final class Messages extends Resource
             options: $settings->withIdempotencyKey()
         );
         $data = self::decodeDescriptors($response->data);
-        /** @var array{success:true,data:MessageResponse} $data */
+        /** @var array{success:true,data:MessageResponse|Accepted} $data */
         return new ApiResponse($data, $response->metadata);
     }
 
     /** @param array<string,mixed> $body */
     private static function hasDescriptor(array $body): bool
     {
-        foreach ($body['content'] as $media) {
-            if (is_array($media) && array_key_exists('descriptor', $media)) {
+        foreach ($body['content'] as $kind => $media) {
+            if ($kind !== 'stickerPack' && is_array($media) && array_key_exists('descriptor', $media)) {
                 return true;
             }
         }
@@ -92,14 +93,14 @@ final class Messages extends Resource
         }
         $body = $copy;
         foreach ($body['content'] as $kind => $media) {
-            if ($kind === 'sticker' && (!is_array($media) || !array_key_exists('descriptor', $media))) {
-                throw new \Polymorfa\ConfigurationException('descriptor');
+            if ($kind === 'sticker') {
+                self::validateSticker($media);
             }
-            if (!is_array($media) || !array_key_exists('descriptor', $media)) {
+            if ($kind === 'stickerPack' || !is_array($media) || !array_key_exists('descriptor', $media)) {
                 continue;
             }
             $descriptor = $media['descriptor'];
-            if (!in_array($kind, ['image','video','file','voice','sticker'], true) || !$descriptor instanceof \Polymorfa\WhatsAppMediaSendDescriptor || array_key_exists('url', $media) || array_key_exists('base64', $media) || array_key_exists('mimeType', $media) || ($kind !== 'file' && array_key_exists('filename', $media)) || ($kind !== 'voice' && array_key_exists('ptt', $media)) || ($kind === 'sticker' && array_key_exists('caption', $media))) {
+            if (!in_array($kind, ['image','video','file','voice','sticker'], true) || !$descriptor instanceof \Polymorfa\WhatsAppMediaSendDescriptor || array_key_exists('url', $media) || array_key_exists('base64', $media) || array_key_exists('mimeType', $media) || ($kind !== 'file' && array_key_exists('filename', $media)) || ($kind !== 'voice' && array_key_exists('ptt', $media)) || array_key_exists('thumbnail', $media)) {
                 throw new \Polymorfa\ConfigurationException('descriptor');
             }
             $expected = match ($descriptor->mediaType) {
@@ -114,6 +115,28 @@ final class Messages extends Resource
             }
         }
         return [$body, $settings];
+    }
+
+    private static function validateSticker(mixed $sticker): void
+    {
+        if (!is_array($sticker) || array_diff(array_keys($sticker), ['url', 'base64', 'descriptor', 'emojis', 'accessibilityLabel']) !== []) {
+            throw new \Polymorfa\ConfigurationException('sticker');
+        }
+        if (count(array_intersect(['url', 'base64', 'descriptor'], array_keys($sticker))) !== 1) {
+            throw new \Polymorfa\ConfigurationException('sticker', 'A sticker needs exactly one of url, base64 or descriptor.');
+        }
+        foreach (['url' => 4096, 'base64' => 28_000_000] as $source => $limit) {
+            if (array_key_exists($source, $sticker) && (!is_string($sticker[$source]) || $sticker[$source] === '' || strlen($sticker[$source]) > $limit)) {
+                throw new \Polymorfa\ConfigurationException('sticker.' . $source);
+            }
+        }
+        $emojis = $sticker['emojis'] ?? [];
+        if (!is_array($emojis) || !array_is_list($emojis) || count($emojis) > 10 || array_filter($emojis, static fn (mixed $emoji): bool => !is_string($emoji) || $emoji === '') !== []) {
+            throw new \Polymorfa\ConfigurationException('sticker.emojis');
+        }
+        if (array_key_exists('accessibilityLabel', $sticker) && !is_string($sticker['accessibilityLabel'])) {
+            throw new \Polymorfa\ConfigurationException('sticker.accessibilityLabel');
+        }
     }
 
     private static function copyValue(mixed $value): mixed
@@ -131,10 +154,10 @@ final class Messages extends Resource
     /**
  * @param array{conversation:Conversation,id:string,reaction:string,transport?:'auto'|'linked_devices'|'official_api'} $body
  *
- * @return ApiResponse<array{success:true,data:MessageReceipt}> */
+ * @return ApiResponse<array{success:true,data:MessageReceipt|Accepted}> */
     public function react(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<array{success:true,data:MessageReceipt}> */
+        /** @var ApiResponse<array{success:true,data:MessageReceipt|Accepted}> */
         return $this->request(
             'POST',
             '/messaging/' . self::segment($connection) . '/messages/react',
@@ -146,30 +169,30 @@ final class Messages extends Resource
     /**
  * @param array{conversation:Conversation,id:string} $body
  *
- * @return ApiResponse<array{success:bool,data:array{status:string}}> */
+ * @return ApiResponse<array{success:bool,data:array{status:string}|Accepted}> */
     public function markSeen(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<array{success:bool,data:array{status:string}}> */
+        /** @var ApiResponse<array{success:bool,data:array{status:string}|Accepted}> */
         return $this->request('POST', '/messaging/' . self::segment($connection) . '/messages/seen', $body, options: $options);
     }
 
     /**
  * @param array{conversation:Conversation,id?:string,state:'typing'|'recording'|'paused'} $body
  *
- * @return ApiResponse<array{success:bool,data:array{status:string}}> */
+ * @return ApiResponse<array{success:bool,data:array{status:string}|Accepted}> */
     public function setTyping(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<array{success:bool,data:array{status:string}}> */
+        /** @var ApiResponse<array{success:bool,data:array{status:string}|Accepted}> */
         return $this->request('POST', '/messaging/' . self::segment($connection) . '/messages/typing', $body, options: $options);
     }
 
     /**
  * @param array{conversation:Conversation,id:string,star:bool} $body
  *
- * @return ApiResponse<array{success:bool,data:array{status:'OK'}}> */
+ * @return ApiResponse<array{success:bool,data:array{status:string}|Accepted}> */
     public function star(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<array{success:bool,data:array{status:'OK'}}> */
+        /** @var ApiResponse<array{success:bool,data:array{status:string}|Accepted}> */
         return $this->request('POST', '/messaging/' . self::segment($connection) . '/messages/star', $body, options: $options);
     }
 

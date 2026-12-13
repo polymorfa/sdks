@@ -25,10 +25,11 @@ final class FunctionInvocations extends FunctionResource
     }
     /** @param CreateInvocation $input
      * @return ApiResponse<InvocationResult> */
-    public function create(string $functionId, array $input, RequestOptions $options): ApiResponse
+    public function create(string $functionId, array $input, ?RequestOptions $options = null): ApiResponse
     {
-        if ($options->idempotencyKey === null || !preg_match('/^[\x21-\x7e]{1,128}$/D', $options->idempotencyKey)) {
-            self::invalid('A valid invocation idempotency key is required.');
+        $options = self::keyed($options);
+        if (!preg_match('/^[\x21-\x7e]{1,128}$/D', (string) $options->idempotencyKey)) {
+            self::invalid('An invocation idempotency key uses 1 to 128 visible ASCII characters.');
         }
         if (isset($input['deploymentId'])) {
             self::identifier($input['deploymentId']);

@@ -10,7 +10,7 @@ nativeCases([
  ['GET','/platform/calls/c1?projectId=p1',null,['data' => $detail],fn ($c) => $c->retrieve('c1'),$detail],
  ['GET','/platform/calls/stats?projectId=p1&direction=outbound&groupBy=connection&timezone=UTC',null,['data' => $stats],fn ($c) => $c->stats(['direction' => 'outbound','groupBy' => 'connection','timezone' => 'UTC']),$stats],
  ['GET','/platform/calls?projectId=p1&limit=2',null,['data' => [$record],'page' => ['hasMore' => false,'nextCursor' => null]],fn ($c) => $c->list(['limit' => 2])->response],
-], fn ($credential, $url) => new Polymorfa\Resources\CallRecords(new Polymorfa\HttpTransport($credential, $url), 'p1'));
+], fn ($credential, $url) => new Polymorfa\Resources\CallRecords(new Polymorfa\HttpTransport($credential, baseUrl:$url), 'p1'));
 $c = new Polymorfa\Resources\CallRecords(new Polymorfa\HttpTransport($credential), 'p1');
 foreach ([fn () => $c->list(['projectId' => 'other']),fn () => $c->list(['limit' => 101]),fn () => $c->list(['since' => '2026-02-30T00:00:00Z']),fn () => $c->stats(['direction' => 'other']),fn () => $c->retrieve('with space')] as $invoke) {
     raises($invoke, Polymorfa\ConfigurationException::class);
@@ -21,7 +21,7 @@ $mock = new GuzzleHttp\Handler\MockHandler([
  new GuzzleHttp\Psr7\Response(200, ['content-type' => 'application/x-ndjson'], "{\"callId\":\"c1\"}\n"),
  new GuzzleHttp\Psr7\Response(200, ['content-type' => 'text/csv','polymorfa-next-cursor' => 'again'], "callId\r\nc1\r\n"),
 ]);
-$exports = new Polymorfa\Resources\CallRecords(new Polymorfa\HttpTransport($credential, 'https://api.example', http:new GuzzleHttp\Client(['handler' => $mock])), 'p1');
+$exports = new Polymorfa\Resources\CallRecords(new Polymorfa\HttpTransport($credential, baseUrl:'https://api.example', http:new GuzzleHttp\Client(['handler' => $mock])), 'p1');
 check(implode('', iterator_to_array($exports->exportAll())) === "callId\r\nc1\r\nc2\r\n", 'CSV export header occurs once');
 check($exports->export(['format' => 'ndjson'])->data['body'] === "{\"callId\":\"c1\"}\n", 'NDJSON export');
 raises(fn () => iterator_to_array($exports->exportAll(['cursor' => 'again'])), Polymorfa\ServerException::class);
@@ -44,7 +44,7 @@ try {
             usleep(10000);
         }
     }
-    $wireExports = new Polymorfa\Resources\CallRecords(new Polymorfa\HttpTransport($credential, 'http://'.$address), 'p1');
+    $wireExports = new Polymorfa\Resources\CallRecords(new Polymorfa\HttpTransport($credential, baseUrl:'http://'.$address), 'p1');
     check(implode('', iterator_to_array($wireExports->exportAll())) === "callId\r\nc1\r\nc2\r\n", 'Native CSV export pagination');
     $r = $wireExports->export(['format' => 'ndjson']);
     check($r->data['body'] === "{\"callId\":\"c1\"}\n" && $r->metadata->requestId === 'call_export_wire', 'Native NDJSON export and metadata');

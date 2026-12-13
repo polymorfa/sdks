@@ -27,9 +27,13 @@ final readonly class Credential
 
     private static function clientShape(string $value): bool
     {
-        if (!str_starts_with($value, 'pmfa_ct_')) return false;
+        if (!str_starts_with($value, 'pmfa_ct_')) {
+            return false;
+        }
         $body = substr($value, 8);
-        if (!preg_match('/^[A-Za-z0-9_-]+$/D', $body)) return false;
+        if (!preg_match('/^[A-Za-z0-9_-]+$/D', $body)) {
+            return false;
+        }
         $raw = base64_decode(strtr($body, '-_', '+/'), true);
         return $raw !== false && rtrim(strtr(base64_encode($raw), '+/', '-_'), '=') === $body;
     }

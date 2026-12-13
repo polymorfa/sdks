@@ -1,8 +1,11 @@
 <?php
 
 declare(strict_types=1);
+
 namespace Polymorfa\Resources;
+
 use Polymorfa\{ApiResponse,RequestOptions,ValidationException,OfficialRound2Models};
+
 /** @phpstan-import-type CatalogSync from OfficialRound2Models
  * @phpstan-import-type ProductPage from OfficialRound2Models */
 final class Catalogs extends Resource
@@ -41,7 +44,9 @@ final class Catalogs extends Resource
     private function path(string $connection, ?string $catalogId = null): string
     {
         $this->server();
-        if (trim($connection) === '' || $catalogId !== null && !preg_match('/^[0-9]{1,32}$/D', $catalogId)) { throw new ValidationException('Provide a Number ID and catalog ID of 1 to 32 digits.'); }
+        if (trim($connection) === '' || $catalogId !== null && !preg_match('/^[0-9]{1,32}$/D', $catalogId)) {
+            throw new ValidationException('Provide a Number ID and catalog ID of 1 to 32 digits.');
+        }
         return '/messaging/'.self::segment($connection).'/catalogs'.($catalogId === null ? '' : '/'.self::segment($catalogId));
     }
 }

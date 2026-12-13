@@ -54,7 +54,7 @@ final class Customers extends Resource
     }
     /** @return ApiResponse<array{data:Enablement}> */
     public function enable(string $projectId, ?RequestOptions $options = null): ApiResponse
-    {/** @var ApiResponse<array{data:Enablement}> */return $this->request('POST', '/platform/projects/'.self::segment($projectId).'/customers/enable', options:$options);
+    {/** @var ApiResponse<array{data:Enablement}> */return $this->request('POST', '/platform/projects/'.self::segment($projectId).'/customers/enable', options:self::keyed($options));
     }
     /** @param ListParams $params
      * @return ApiResponse<ListEnvelope> */
@@ -64,7 +64,7 @@ final class Customers extends Resource
     /** @param CustomerWrite $body
      * @return ApiResponse<array{data:Customer}> */
     public function create(array $body = [], ?RequestOptions $options = null): ApiResponse
-    {/** @var ApiResponse<array{data:Customer}> */return $this->request('POST', '/platform/customers', (object)$body, options:$options);
+    {/** @var ApiResponse<array{data:Customer}> */return $this->request('POST', '/platform/customers', (object)$body, options:self::keyed($options));
     }
     /** @return ApiResponse<array{data:Customer}> */
     public function retrieve(string $id, string $projectId, ?RequestOptions $options = null): ApiResponse
@@ -78,12 +78,12 @@ final class Customers extends Resource
     /** @param ProjectRequest $body
      * @return ApiResponse<array{data:Customer}> */
     public function archive(string $id, array $body = [], ?RequestOptions $options = null): ApiResponse
-    {/** @var ApiResponse<array{data:Customer}> */return $this->request('POST', self::path($id).'/archive', (object)$body, options:$options);
+    {/** @var ApiResponse<array{data:Customer}> */return $this->request('POST', self::path($id).'/archive', (object)$body, options:self::keyed($options));
     }
     /** @param ProjectRequest $body
      * @return ApiResponse<array{data:Customer}> */
     public function restore(string $id, array $body = [], ?RequestOptions $options = null): ApiResponse
-    {/** @var ApiResponse<array{data:Customer}> */return $this->request('POST', self::path($id).'/restore', (object)$body, options:$options);
+    {/** @var ApiResponse<array{data:Customer}> */return $this->request('POST', self::path($id).'/restore', (object)$body, options:self::keyed($options));
     }
     /** @return ApiResponse<array{data:list<CustomerConnection>}> */
     public function listConnections(string $id, string $projectId, ?RequestOptions $options = null): ApiResponse
@@ -97,7 +97,7 @@ final class Customers extends Resource
     /** @param CreatePairingLink $body
      * @return ApiResponse<array{data:CreatedPairingLink}> */
     public function createPairingLink(string $id, array $body = [], ?RequestOptions $options = null): ApiResponse
-    {/** @var ApiResponse<array{data:CreatedPairingLink}> */return $this->request('POST', self::path($id).'/pairing-links', (object)$body, options:$options);
+    {/** @var ApiResponse<array{data:CreatedPairingLink}> */return $this->request('POST', self::path($id).'/pairing-links', (object)$body, options:self::keyed($options));
     }
     /** @return ApiResponse<array{data:list<PairingLink>}> */
     public function listPairingLinks(string $id, string $projectId, ?RequestOptions $options = null): ApiResponse
@@ -110,7 +110,7 @@ final class Customers extends Resource
     /** @param Transfer $body
      * @return ApiResponse<array{data:CustomerConnection}> */
     public function transferConnection(string $id, string $connection, array $body, ?RequestOptions $options = null): ApiResponse
-    {/** @var ApiResponse<array{data:CustomerConnection}> */return $this->request('POST', self::path($id).'/connections/'.self::segment($connection).'/transfer', $body, options:$options);
+    {/** @var ApiResponse<array{data:CustomerConnection}> */return $this->request('POST', self::path($id).'/connections/'.self::segment($connection).'/transfer', $body, options:self::keyed($options));
     }
     private static function path(string $id): string
     {

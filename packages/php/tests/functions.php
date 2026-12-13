@@ -37,7 +37,6 @@ foreach ([
  fn () => $guard->functions->retrieve('INVALID'),
  fn () => $guard->functions->update($f, ['expectedRevision' => 0]),
  fn () => $guard->functions->create(['name' => 'Handler','projectId' => 'other']),
- fn () => $guard->functions->invocations->create($f, ['request' => $request], new Polymorfa\RequestOptions()),
  fn () => $guard->functions->invocations->create($f, ['request' => $request], new Polymorfa\RequestOptions(idempotencyKey:'with spaces')),
 ] as $invoke) {
     $error = raises($invoke, Polymorfa\ValidationException::class);

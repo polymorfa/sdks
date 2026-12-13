@@ -148,7 +148,7 @@ final class Voip extends Resource
         return $this->request('GET', '/platform/connections/' . self::segment($connection) . '/call-settings', options: $options);
     }
     /**
- * @param array{callsEnabled?:bool,conferenceMode?:bool,inboundRoute?:'clients'|'sip_trunk',sipTrunkId?:?string,sipClaim?:bool,hostCloudApiCalls?:bool,simultaneousCalls?:bool,acknowledgeRisk?:bool,expectedRevision?:int} $body
+ * @param array{callsEnabled?:bool,conferenceMode?:bool,inboundRoute?:'clients'|'sip_trunk',sipTrunkId?:?string,sipClaim?:bool,hostCloudApiCalls?:bool,simultaneousCalls?:bool,acknowledgeRisk?:bool,acceptTerms?:string,termsLocale?:'en'|'pt-BR',expectedRevision?:int} $body
  *
  * @return ApiResponse<array{success:bool,data:CallSettings}> */
     public function updateCallSettings(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
@@ -234,7 +234,9 @@ final class Voip extends Resource
     }
     private static function waitingControl(mixed $control): void
     {
-        if (!is_array($control)) throw new ValidationException('Invalid waiting-room control.');
+        if (!is_array($control)) {
+            throw new ValidationException('Invalid waiting-room control.');
+        }
         self::connection($control['requestId'] ?? null);
         $valid = ($control['type'] ?? null) === 'waiting_room_control';
         if (($control['operation'] ?? null) === 'toggle') {
@@ -243,7 +245,9 @@ final class Voip extends Resource
             $target = $control['participantId'] ?? null;
             $valid = $valid && in_array($control['operation'] ?? null, ['admit', 'deny'], true) && !array_key_exists('enabled', $control) && is_string($target) && preg_match('/^[1-9][0-9]{0,18}$/D', $target) === 1;
         }
-        if (!$valid) throw new ValidationException('Invalid waiting-room control.');
+        if (!$valid) {
+            throw new ValidationException('Invalid waiting-room control.');
+        }
     }
     private static function connection(mixed $value): void
     {
@@ -321,7 +325,7 @@ final class Voip extends Resource
     private static function validateSettings(array $body): void
     {
         // The API accepts only these keys; simultaneousCallsCoverageExcludedUntil is response-only.
-        if (array_diff(array_keys($body), ['callsEnabled','conferenceMode','inboundRoute','sipTrunkId','sipClaim','hostCloudApiCalls','simultaneousCalls','acknowledgeRisk','expectedRevision']) !== []) {
+        if (array_diff(array_keys($body), ['callsEnabled','conferenceMode','inboundRoute','sipTrunkId','sipClaim','hostCloudApiCalls','simultaneousCalls','acknowledgeRisk','acceptTerms','termsLocale','expectedRevision']) !== []) {
             throw new ValidationException('Unknown or read-only call setting.');
         }
         foreach (['callsEnabled','conferenceMode','sipClaim','hostCloudApiCalls','simultaneousCalls','acknowledgeRisk'] as $name) {
@@ -331,6 +335,12 @@ final class Voip extends Resource
         }
         if (array_key_exists('inboundRoute', $body) && !in_array($body['inboundRoute'], ['clients','sip_trunk'], true)) {
             throw new ValidationException('Invalid inbound call route.');
+        }
+        if (array_key_exists('acceptTerms', $body) && (!is_string($body['acceptTerms']) || $body['acceptTerms'] === '' || strlen($body['acceptTerms']) > 100)) {
+            throw new ValidationException('acceptTerms is the 1 to 100 character version of the terms you accept.');
+        }
+        if (array_key_exists('termsLocale', $body) && !in_array($body['termsLocale'], ['en','pt-BR'], true)) {
+            throw new ValidationException('termsLocale must be en or pt-BR.');
         }
         if (array_key_exists('expectedRevision', $body) && (!is_int($body['expectedRevision']) || $body['expectedRevision'] < 0 || $body['expectedRevision'] > 9007199254740991)) {
             throw new ValidationException('Invalid expected call-settings revision.');

@@ -70,7 +70,7 @@ final class CallReporter
         if ($participant !== null) {
             $body['participant'] = $participant;
         }
-        $body['client'] = ['sdk' => 'polymorfa/sdk','version' => '0.1.0','platform' => 'other'];
+        $body['client'] = ['sdk' => 'polymorfa/sdk','version' => HttpTransport::SDK_VERSION,'platform' => 'other'];
         try {
             /** @var Report $body */
             $this->client->api()->report($this->call->id, $body, new RequestOptions(timeout:5, maxNetworkRetries:0));

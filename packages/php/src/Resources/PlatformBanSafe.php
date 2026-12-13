@@ -80,8 +80,8 @@ final class PlatformBanSafe extends Resource
     }
     /** @param array{connection:string,occurredAt?:string,note?:string} $body
      * @return ApiResponse<array{data:array{incidentId:string,created:bool,connectionId:string,connection:string,occurredAt:string}}> */
-    public function createIncident(array $body, RequestOptions $options): ApiResponse
-    { /** @var ApiResponse<array{data:array{incidentId:string,created:bool,connectionId:string,connection:string,occurredAt:string}}> */ return $this->request('POST', '/platform/bansafe/incidents', $body, options:$options);
+    public function createIncident(array $body, ?RequestOptions $options = null): ApiResponse
+    { /** @var ApiResponse<array{data:array{incidentId:string,created:bool,connectionId:string,connection:string,occurredAt:string}}> */ return $this->request('POST', '/platform/bansafe/incidents', $body, options:self::keyed($options));
     }
     /** @return ApiResponse<array{data:Incident}> */
     public function retractIncident(string $id, ?RequestOptions $options = null): ApiResponse

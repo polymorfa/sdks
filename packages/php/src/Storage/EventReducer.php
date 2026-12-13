@@ -6,7 +6,7 @@ namespace Polymorfa\Storage;
 
 use Polymorfa\WebhookEvent;
 
-/** Deterministic handwritten policy for the 24 stored native webhook kinds. */
+/** Turns a webhook event about chat data into storage operations. Other events change nothing. */
 final class EventReducer
 {
     public const TYPES = ['blocklist.update','chat.archive','chat.clear','chat.delete','chat.mute','chat.read','contact.update','group.participant','group.update','history.sync','labels.update','message.ack','message.delete','message.edited','message.reaction','message.received','message.revoked','message.sent','message.update','message.vote','newsletter.update','connection.connected','connection.logged_out','connection.status'];
