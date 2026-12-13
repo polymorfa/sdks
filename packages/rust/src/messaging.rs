@@ -34,8 +34,8 @@ impl MessagingClient {
     pub fn flow_encryption(&self) -> crate::cloud_graph::FlowEncryption<'_> {
         crate::cloud_graph::FlowEncryption(&self.http)
     }
-    pub fn catalogs(&self) -> crate::official_round2::Catalogs<'_> {
-        crate::official_round2::Catalogs(&self.http)
+    pub fn catalogs(&self) -> crate::official_api::Catalogs<'_> {
+        crate::official_api::Catalogs(&self.http)
     }
     pub fn official_groups(&self) -> crate::official_groups::OfficialGroups<'_> {
         crate::official_groups::OfficialGroups(&self.http)
@@ -49,8 +49,8 @@ impl MessagingClient {
     pub fn cloud_onboarding(&self) -> crate::onboarding::CloudOnboarding<'_> {
         crate::onboarding::CloudOnboarding(&self.http)
     }
-    pub fn testing(&self) -> crate::onboarding::Testing<'_> {
-        crate::onboarding::Testing(&self.http)
+    pub fn testing(&self) -> crate::testing::Testing<'_> {
+        crate::testing::Testing(&self.http)
     }
     pub fn observation_policies(&self) -> crate::observation::ObservationPolicies<'_> {
         crate::observation::ObservationPolicies(&self.http)
@@ -72,6 +72,9 @@ impl MessagingClient {
     }
     pub fn messages(&self) -> Messages<'_> {
         Messages(&self.http)
+    }
+    pub fn stickers(&self) -> crate::stickers::Stickers<'_> {
+        crate::stickers::Stickers(&self.http)
     }
     pub fn quick_links(&self) -> QuickLinks<'_> {
         QuickLinks(&self.http)
@@ -142,7 +145,8 @@ impl MessagingClient {
     {
         crate::raw::RawCursorPage::load(self.http.clone(), request, decode, cursor_parameter).await
     }
-    /// Explicit escape hatch for newly released endpoints; never counts as typed coverage.
+    /// Call a route this SDK does not have a method for. For a route newer than
+    /// this SDK, set `RequestOptions::service`.
     pub async fn raw<T: serde::de::DeserializeOwned>(
         &self,
         method: Method,
@@ -521,7 +525,7 @@ impl QuickLinks<'_> {
         self.0
             .request(
                 Method::POST,
-                "/messaging/quicklinks",
+                "/platform/quicklinks",
                 &[],
                 Some(body),
                 options,
@@ -535,7 +539,7 @@ impl QuickLinks<'_> {
     ) -> Result<ApiResponse<SuccessEnvelope<QuickLinkStatus>>> {
         self.0.server()?;
         self.0
-            .get(&format!("/messaging/quicklinks/{}", encode(id)), options)
+            .get(&format!("/platform/quicklinks/{}", encode(id)), options)
             .await
     }
     pub async fn cancel(
@@ -547,7 +551,7 @@ impl QuickLinks<'_> {
         self.0
             .request::<_, ()>(
                 Method::DELETE,
-                &format!("/messaging/quicklinks/{}", encode(id)),
+                &format!("/platform/quicklinks/{}", encode(id)),
                 &[],
                 None,
                 options,
@@ -564,7 +568,7 @@ impl QuickLinks<'_> {
         self.0
             .request::<_, ()>(
                 Method::GET,
-                "/messaging/quicklinks/availability",
+                "/platform/quicklinks/availability",
                 &[
                     ("projectId", project_id.into()),
                     ("connection", connection.into()),

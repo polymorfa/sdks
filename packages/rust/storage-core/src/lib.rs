@@ -1,7 +1,5 @@
 #![forbid(unsafe_code)]
-//! Portable customer-owned storage schema, merge rules and fenced engine.
-//! Contract source: d80b581c9df122411e9149a7e39a33700a51571c.
-pub const SOURCE_STORAGE_COMMIT: &str = "d80b581c9df122411e9149a7e39a33700a51571c";
+#![doc = include_str!("../README.md")]
 mod runtime;
 pub mod schema;
 pub use schema::Entity;
@@ -10,6 +8,7 @@ use serde_json::Value;
 use std::{collections::BTreeMap, future::Future, pin::Pin};
 pub type StorageResult<T> = std::result::Result<T, StorageError>;
 #[derive(Clone, PartialEq)]
+#[non_exhaustive]
 pub enum StorageError {
     Invalid(&'static str),
     Conflict(Vec<String>),

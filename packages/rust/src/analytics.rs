@@ -7,7 +7,7 @@ use crate::{
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 macro_rules! model {($name:ident {$($field:ident:$kind:ty),* $(,)?})=>{#[derive(Clone,Debug,Serialize,Deserialize)] #[serde(rename_all="camelCase")] pub struct $name {$(pub $field:$kind),*}};}
-macro_rules! enumeration {($name:ident {$($variant:ident=>$value:literal),+})=>{#[derive(Clone,Copy,Debug,Serialize,Deserialize)] pub enum $name {$(#[serde(rename=$value)] $variant),+}};}
+macro_rules! enumeration {($name:ident {$($variant:ident=>$value:literal),+})=>{#[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)] #[non_exhaustive] pub enum $name {$(#[serde(rename=$value)] $variant,)+ #[doc="A value newer than this SDK."] #[serde(untagged)] Unrecognized(String)}};}
 enumeration!(EstimatedPlatform {Web=>"web",Android=>"android",Iphone=>"iphone",Ipad=>"ipad",Macos=>"macos",Windows=>"windows",Wearable=>"wearable",ArDevice=>"ar_device",Unknown=>"unknown"});
 enumeration!(ReportedDeviceClass {Phone=>"phone",DesktopApp=>"desktop_app",Browser=>"browser",BusinessApi=>"business_api",Unknown=>"unknown"});
 enumeration!(RecipientDeviceCount {PrimaryOnly=>"primary_only",OneLinked=>"one_linked",TwoPlusLinked=>"two_plus_linked",Unknown=>"unknown"});
@@ -18,7 +18,12 @@ enumeration!(TextBand {None=>"none",Short=>"short",Medium=>"medium",Long=>"long"
 enumeration!(MessageOrigin {Api=>"api",Campaign=>"campaign",Other=>"other"});
 enumeration!(CustomerDevices {Single=>"single",Multiple=>"multiple",Unknown=>"unknown"});
 enumeration!(DeviceDetector {MessageIdPrefixV1=>"message_id_prefix/v1"});
-enumeration!(MetricsFormat {Prometheus=>"prometheus",Openmetrics=>"openmetrics"});
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum MetricsFormat {
+    Prometheus,
+    Openmetrics,
+}
 model!(CallOutcomeMetrics {total:u64,answered:u64,missed:u64,declined:u64,failed:u64,ringing:u64,answer_rate:Option<f64>,talk_seconds:f64,timed_answered:u64,timed_pickup:u64,average_talk_seconds:Option<f64>,median_talk_seconds:Option<f64>,p95_talk_seconds:Option<f64>,average_pickup_ms:Option<f64>,p95_pickup_ms:Option<f64>,short_answered:u64,video:u64});
 model!(CallDirections {
     inbound: CallOutcomeMetrics,

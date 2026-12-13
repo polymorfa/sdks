@@ -1,10 +1,109 @@
-//! Typed interactive, commerce, and payment message content from the merged API contract.
-use crate::models::MediaSource;
+//! Sticker, interactive, commerce and payment message content.
+use crate::{media_descriptor::MediaSendDescriptor, models::MediaSource, stickers::StickerType};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct PhoneNumberRequest {}
+/// The sticker file: uploaded by you, at a public URL, or as base64 bytes.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum StickerSource {
+    Descriptor { descriptor: MediaSendDescriptor },
+    Url { url: String },
+    Base64 { base64: String },
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StickerContent {
+    #[serde(flatten)]
+    pub source: StickerSource,
+    /// Up to 10 emojis.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub emojis: Option<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accessibility_label: Option<String>,
+}
+impl From<StickerSource> for StickerContent {
+    fn from(source: StickerSource) -> Self {
+        Self {
+            source,
+            emojis: None,
+            accessibility_label: None,
+        }
+    }
+}
+impl From<MediaSendDescriptor> for StickerContent {
+    fn from(descriptor: MediaSendDescriptor) -> Self {
+        StickerSource::Descriptor { descriptor }.into()
+    }
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImageStickerPackItem {
+    #[serde(flatten)]
+    pub source: MediaSource,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub file_name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub emojis: Option<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accessibility_label: Option<String>,
+}
+/// A pack Polymorfa builds from 1 to 100 images.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImageStickerPack {
+    pub id: String,
+    pub name: String,
+    pub publisher: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub caption: Option<String>,
+    pub items: Vec<ImageStickerPackItem>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tray_icon: Option<MediaSource>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UploadedStickerPackItem {
+    pub file_name: String,
+    pub sticker_type: StickerType,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub emojis: Option<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accessibility_label: Option<String>,
+}
+/// A pack you encrypted and uploaded as one `application/zip` file.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UploadedStickerPack {
+    pub id: String,
+    pub name: String,
+    pub publisher: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub caption: Option<String>,
+    pub items: Vec<UploadedStickerPackItem>,
+    pub descriptor: MediaSendDescriptor,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tray_icon_file_name: Option<String>,
+    /// An uploaded `image/png` preview.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thumbnail_descriptor: Option<MediaSendDescriptor>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum StickerPackContent {
+    Uploaded(Box<UploadedStickerPack>),
+    Images(ImageStickerPack),
+    /// Forward a received pack with the `media` value from its message.
+    Forward {
+        #[serde(rename = "forwardMedia")]
+        forward_media: String,
+    },
+}
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct MessageTemplateSend {
     pub name: String,
@@ -64,12 +163,16 @@ pub struct ProductListMessageContent {
     pub footer: Option<String>,
     pub sections: Vec<ProductListMessageSection>,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum OrderMessageStatus {
     Inquiry,
     Accepted,
     Declined,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -121,6 +224,7 @@ pub struct ListMessageContent {
     rename_all = "snake_case",
     rename_all_fields = "camelCase"
 )]
+#[non_exhaustive]
 pub enum MessageButton {
     Url {
         text: String,
@@ -144,6 +248,9 @@ pub enum MessageButton {
         #[serde(skip_serializing_if = "Option::is_none")]
         catalog_product_id: Option<String>,
     },
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -288,13 +395,17 @@ impl From<PaymentOrderAmount> for AmountWire {
         }
     }
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum PixKeyType {
     CPF,
     CNPJ,
     EMAIL,
     PHONE,
     EVP,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -370,15 +481,23 @@ pub struct OrderDetailsItemization {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub discount: Option<DiscountPaymentAmount>,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "kebab-case")]
+#[non_exhaustive]
 pub enum PaymentOrderType {
     DigitalGoods,
     PhysicalGoods,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum PaymentCurrency {
     BRL,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -397,8 +516,9 @@ pub struct OrderDetailsMessageContent {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub header_image_url: Option<String>,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum OrderStatus {
     Pending,
     Processing,
@@ -406,13 +526,20 @@ pub enum OrderStatus {
     Shipped,
     Completed,
     Canceled,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum OrderPaymentStatus {
     Pending,
     Captured,
     Failed,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct OrderStatusUpdate {
@@ -446,8 +573,23 @@ impl crate::models::MessageContent {
                 crate::transport::configuration("A button media header cannot have a title."),
             ),
             Self::Carousel { carousel } if !(2..=10).contains(&carousel.cards.len()) => Err(
-                crate::transport::configuration("A carousel requires 2–10 cards."),
+                crate::transport::configuration("A carousel requires 2 to 10 cards."),
             ),
+            Self::Sticker { sticker } => {
+                let valid = match &sticker.source {
+                    StickerSource::Descriptor { .. } => true,
+                    StickerSource::Url { url } => !url.is_empty() && url.len() <= 4096,
+                    StickerSource::Base64 { base64 } => {
+                        !base64.is_empty() && base64.len() <= 28_000_000
+                    }
+                };
+                let emojis = sticker.emojis.as_deref().unwrap_or_default();
+                if valid && emojis.len() <= 10 && emojis.iter().all(|emoji| !emoji.is_empty()) {
+                    Ok(())
+                } else {
+                    Err(crate::transport::configuration("sticker"))
+                }
+            }
             _ => Ok(()),
         }
     }

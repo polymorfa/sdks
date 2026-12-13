@@ -7,7 +7,8 @@ use crate::{
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashSet};
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum UsageMeter {
     #[serde(rename = "call.duration")]
     CallDuration,
@@ -31,9 +32,13 @@ pub enum UsageMeter {
     ChannelsPeak,
     #[serde(rename = "storage.byte_days")]
     StorageByteDays,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum UsageUnit {
     Second,
     Pulse,
@@ -43,24 +48,36 @@ pub enum UsageUnit {
     ProviderUnit,
     Channel,
     ByteDay,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum UsageKeySource {
     None,
     Managed,
     Customer,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum UsagePricingState {
     Unpriced,
     Priced,
     Waived,
     Settled,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum UsageSourceKind {
     Call,
     Attempt,
@@ -68,6 +85,9 @@ pub enum UsageSourceKind {
     Conversation,
     Asset,
     Team,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -136,7 +156,8 @@ pub struct UsageSummary {
     pub connections: Vec<ConnectionUsageTotal>,
     pub connections_truncated: bool,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum UsageGateKey {
     #[serde(rename = "calls.outbound_monthly")]
     CallsOutboundMonthly,
@@ -172,35 +193,50 @@ pub enum UsageGateKey {
     VoiceStorageRecordings,
     #[serde(rename = "voice.storage.transcripts")]
     VoiceStorageTranscripts,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum UsageGateMode {
     Off,
     Record,
     Enforce,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum UsageGateKind {
     Capability,
     Quota,
     Limit,
     Concurrency,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum UsageGateSubject {
     Team,
     Connection,
     Project,
     Campaign,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UsageGateUnit {
-    Usage(UsageUnit),
     Other(UsageGateOtherUnit),
+    Usage(UsageUnit),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

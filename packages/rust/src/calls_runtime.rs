@@ -101,6 +101,7 @@ pub struct CallSnapshot {
 }
 /// Broadcasts are bounded. A lagged subscriber must refresh `Call::snapshot`.
 #[derive(Clone, Debug)]
+#[non_exhaustive]
 pub enum CallsEvent {
     Ready,
     Disconnected,

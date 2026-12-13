@@ -1,4 +1,6 @@
-//! Handwritten request and response models. Unknown fields are ignored by serde.
+//! Request and response models shared by several resources.
+//!
+//! Responses ignore unknown fields. An enum value newer than the SDK becomes `Unrecognized`.
 pub use crate::message_content::*;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -22,24 +24,33 @@ pub struct SuccessResponse {
 pub struct OperationAccepted {
     pub success: bool,
     pub message: String,
-    pub operation_id: String,
+    /// `true` when the work already finished.
+    pub immediate: Option<bool>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct StatusResult {
     pub status: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionType {
     Whatsapp,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionMethod {
     LinkedDevice,
     CloudApi,
     Hybrid,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -64,6 +75,9 @@ pub struct Connection {
     pub status_reason: Option<String>,
     pub configuration: Option<crate::configuration::ConnectionConfigurationView>,
     pub new_chat_capping: Option<NewChatCapping>,
+    /// Polymorfa Inspector state. Returned when you read one Connection.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub inspector: Option<ConnectionInspector>,
     pub created_at: String,
     pub updated_at: String,
 }
@@ -90,16 +104,70 @@ pub struct PlatformConnection {
     pub creation_time: u64,
     pub project_id: String,
     pub connection_id: String,
-    pub name: String,
+    pub name: Option<String>,
     pub phone: Option<String>,
     pub platform: Option<String>,
     pub is_business: bool,
     pub test_mode: bool,
     pub tier_override: Option<String>,
     pub status: String,
+    pub status_reason: Option<String>,
     pub message_count: u64,
     pub last_active_at: Option<u64>,
     pub paid_until: Option<u64>,
+    /// The Customer that owns this Connection.
+    pub customer: Option<ConnectionCustomer>,
+    pub claim: Option<ConnectionClaim>,
+    pub inspector: Option<ConnectionInspector>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ConnectionCustomer {
+    pub id: String,
+    pub name: Option<String>,
+    pub is_default: bool,
+}
+/// Who claimed the Connection in Polymorfa Inspector.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(
+    tag = "kind",
+    rename_all = "kebab-case",
+    rename_all_fields = "camelCase"
+)]
+#[non_exhaustive]
+pub enum ConnectionClaim {
+    Unclaimed,
+    ClaimedElsewhere {
+        display_name: String,
+        avatar_url: Option<String>,
+        avatar_seed: String,
+        claimed_at: f64,
+    },
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ConnectionInspector {
+    pub claim: InspectorClaimState,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct InspectorClaimState {
+    pub claimed: bool,
+    pub claimed_at: Option<String>,
+}
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReleaseInspectorClaimRequest {
+    /// `claimed_at` from your last read. Set it to act only on that claim.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expected_claimed_at: Option<String>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ReleasedInspectorClaim {
+    /// `false` when nothing was claimed.
+    pub released: bool,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -191,12 +259,16 @@ pub struct ConversationIdentity {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum MessageTransport {
     Auto,
     LinkedDevices,
     OfficialApi,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct QuotedMessage {
@@ -235,6 +307,7 @@ impl SendMessageRequest {
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(untagged)]
+#[non_exhaustive]
 pub enum MessageContent {
     DescriptorImage {
         image: crate::media_descriptor::DescriptorMediaContent,
@@ -249,16 +322,20 @@ pub enum MessageContent {
         voice: crate::media_descriptor::DescriptorVoiceContent,
     },
     Sticker {
-        sticker: crate::media_descriptor::MediaSendDescriptor,
+        sticker: StickerContent,
+    },
+    StickerPack {
+        #[serde(rename = "stickerPack")]
+        sticker_pack: StickerPackContent,
     },
     Text {
         text: String,
     },
     Image {
-        image: MediaContent,
+        image: ImageMediaContent,
     },
     Video {
-        video: MediaContent,
+        video: VideoMediaContent,
     },
     File {
         file: FileMediaContent,
@@ -320,6 +397,8 @@ pub enum MessageContent {
     Template {
         template: MessageTemplateSend,
     },
+    /// Content newer than this SDK.
+    Unrecognized(serde_json::Value),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -337,10 +416,77 @@ pub struct MediaContent {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption: Option<String>,
 }
+impl MediaContent {
+    /// Media Polymorfa downloads from a public URL.
+    pub fn url(url: impl Into<String>) -> Self {
+        MediaSource::Url { url: url.into() }.into()
+    }
+    /// Media sent as base64 bytes.
+    pub fn base64(base64: impl Into<String>) -> Self {
+        MediaSource::Base64 {
+            base64: base64.into(),
+        }
+        .into()
+    }
+}
+impl From<MediaSource> for MediaContent {
+    fn from(source: MediaSource) -> Self {
+        Self {
+            source,
+            mime_type: None,
+            caption: None,
+        }
+    }
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+#[non_exhaustive]
+pub enum ImageQuality {
+    Standard,
+    /// Ask for a WhatsApp HD pair. The response has `hd_message_id` when one was sent.
+    Hd,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ImageMediaContent {
+    #[serde(flatten)]
+    pub media: MediaContent,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub quality: Option<ImageQuality>,
+}
+impl From<MediaContent> for ImageMediaContent {
+    fn from(media: MediaContent) -> Self {
+        Self {
+            media,
+            quality: None,
+        }
+    }
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct VideoMediaContent {
+    #[serde(flatten)]
+    pub media: MediaContent,
+    /// Base64 JPEG preview, at most 16 KiB. Linked Devices Connections only.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thumbnail: Option<String>,
+}
+impl From<MediaContent> for VideoMediaContent {
+    fn from(media: MediaContent) -> Self {
+        Self {
+            media,
+            thumbnail: None,
+        }
+    }
+}
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct FileMediaContent {
     #[serde(flatten)]
     pub media: MediaContent,
+    /// Base64 JPEG preview, at most 16 KiB. Linked Devices Connections only.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thumbnail: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub filename: Option<String>,
 }
@@ -398,6 +544,9 @@ pub struct MessageResponse {
     pub content: Option<MessageContent>,
     #[serde(rename = "mediaId")]
     pub media_id: Option<String>,
+    /// The HD half of an image pair. `receipt.id` is the standard-quality message.
+    #[serde(rename = "hdMessageId")]
+    pub hd_message_id: Option<String>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct SeenRequest {
@@ -411,12 +560,16 @@ pub struct TypingRequest {
     pub id: Option<String>,
     pub state: TypingState,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum TypingState {
     Typing,
     Recording,
     Paused,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ReactRequest {
@@ -448,8 +601,14 @@ pub struct MessageOperationReceipt {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, Default)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct CreateQuickLinkRequest {
+    /// Region for the new Connection. Omit it to follow the Customer, project or team default.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub region: Option<QuickLinkRegion>,
+    /// Only with `region: Some(QuickLinkRegion::Auto)`. Defaults to the Connection.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub auto_region_target: Option<QuickLinkAutoRegionTarget>,
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -511,30 +670,69 @@ pub struct CreateQuickLinkRequest {
     )]
     pub billing_controls: Option<BillingControls>,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+/// `Auto` picks the closest eligible region when the phone holder opens the link.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
+pub enum QuickLinkRegion {
+    Eu,
+    Br,
+    Auto,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
+}
+/// What an automatic region choice is saved on.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+#[non_exhaustive]
+pub enum QuickLinkAutoRegionTarget {
+    Connection,
+    Customer,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CreateQuickLinkPurpose {
     Initial,
     AddMethod,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum QuickLinkPurpose {
     Initial,
     AddMethod,
     Reauthorization,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionKind {
     LinkedDevices,
     OfficialApi,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionGoal {
     Single,
     Hybrid,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -543,7 +741,7 @@ pub struct BillingControls {
     pub priority: u32,
 }
 #[derive(Clone, Debug, Serialize, Deserialize, Default)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct QuickLinkConfiguration {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub observation: Option<crate::configuration::ObservationConfigurationPatch>,
@@ -571,7 +769,7 @@ pub struct QuickLinkConfiguration {
     pub history_sync: Option<QuickLinkHistorySync>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize, Default)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct QuickLinkHistorySync {
     #[serde(
         default,
@@ -596,6 +794,10 @@ pub struct QuickLink {
     pub url: String,
     pub connection: String,
     pub expires_at: Option<String>,
+    pub region: Option<QuickLinkRegion>,
+    pub auto_region_target: Option<QuickLinkAutoRegionTarget>,
+    /// Regions an automatic choice can select.
+    pub candidate_regions: Option<Vec<QuickLinkRegion>>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -610,9 +812,7 @@ pub struct QuickLinkStatus {
     pub expires_at: Option<String>,
     pub opened_at: Option<String>,
     pub connected_at: Option<String>,
-    pub phone: Option<String>,
     pub error_code: Option<String>,
-    pub onboarding: Option<crate::configuration::QuickLinkOnboarding>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -653,9 +853,12 @@ pub struct Webhook {
     pub headers: Vec<WebhookHeader>,
     pub enabled: bool,
     pub format: Option<String>,
+    /// First day of `connection.phone_offline` reminders, 7 to 13.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phone_offline_start_day: Option<u8>,
     pub created_at: String,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CreateWebhookRequest {
     pub url: String,
@@ -671,6 +874,9 @@ pub struct CreateWebhookRequest {
     pub headers: Option<Vec<WebhookHeader>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
+    /// First day of `connection.phone_offline` reminders, 7 to 13.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phone_offline_start_day: Option<u8>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
@@ -689,6 +895,9 @@ pub struct UpdateWebhookRequest {
     pub enabled: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
+    /// First day of `connection.phone_offline` reminders, 7 to 13.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phone_offline_start_day: Option<u8>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -711,12 +920,16 @@ pub struct CreateProjectRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub default_tier: Option<ProjectDefaultTier>,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ProjectDefaultTier {
     Free,
     Standard,
     Pro,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

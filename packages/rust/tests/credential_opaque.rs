@@ -102,7 +102,7 @@ async fn native_wire_reflection() {
         let sdk = MessagingClient::new(
             credential,
             ClientOptions {
-                base_url: base,
+                base_url: Some(base),
                 max_network_retries: 0,
                 ..ClientOptions::default()
             },

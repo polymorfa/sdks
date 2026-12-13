@@ -9,7 +9,6 @@ use sha2::Sha256;
 use std::{sync::Arc, time::Duration};
 const CONTRACT: &str = "polymorfa-d1-storage-v1";
 const MAX_BODY: usize = 8 * 1024 * 1024;
-pub const SOURCE_BRIDGE_COMMIT: &str = "d80b581c9df122411e9149a7e39a33700a51571c";
 #[derive(Clone)]
 pub struct D1BridgeOptions {
     pub base_url: String,

@@ -1,4 +1,4 @@
-//! Raw requests with caller-defined pagination. These helpers do not extend typed endpoint coverage.
+//! Raw requests with caller-defined pagination.
 use crate::{
     models::{query_pairs, Query},
     transport::HttpTransport,

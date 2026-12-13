@@ -7,7 +7,7 @@ use crate::{
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-/// An explicitly open JSON object in the pinned TS legacy resource contract.
+/// An open JSON object for team resources without a fixed shape.
 pub type PlatformPayload = BTreeMap<String, serde_json::Value>;
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -24,11 +24,15 @@ pub struct UpdateOptOutSettingsRequest {
     pub opt_out_keywords: Vec<String>,
     pub opt_in_keywords: Vec<String>,
 }
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
+#[non_exhaustive]
 pub enum ConnectionBanStatus {
     Active,
     Lifted,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

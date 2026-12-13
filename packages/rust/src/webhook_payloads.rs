@@ -1,30 +1,41 @@
-//! Handwritten native webhook payloads. Explicit provider-extension fields preserve unknown JSON.
+//! Webhook payloads. `extensions` fields keep provider values this SDK does not model.
 use crate::{
     models::{ConversationIdentity, WhatsAppMessageIds},
     platform_connections::ConnectionCapabilities,
+    stickers::{StickerDescriptor, StickerType},
     usage::UsageRecord,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-// This local macro applies the same sparse-option encoding to handwritten field lists.
 macro_rules! payload {
     ($name:ident { $($field:ident : $kind:ty),* $(,)? } { $($optional:ident : $option_kind:ty),* $(,)? }) => {
         #[derive(Clone,Debug,Serialize,Deserialize)] #[serde(rename_all="camelCase")]
         pub struct $name { $(pub $field:$kind,)* $(#[serde(skip_serializing_if="Option::is_none")]pub $optional:Option<$option_kind>,)* }
     };
 }
+macro_rules! wire_enum {
+    ($name:ident { $($variant:ident = $wire:literal),* $(,)? }) => {
+        #[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)] #[non_exhaustive]
+        pub enum $name { $(#[serde(rename=$wire)]$variant,)+ #[doc="A value newer than this SDK."] #[serde(untagged)] Unrecognized(String) }
+    };
+}
 payload!(EventConversation {id:String} {phone_number:String,bsuid:String,parent_bsuid:String,username:String,sender:ConversationIdentity});
 payload!(NativeFlowResponse {name:String,params_json:String} {version:u32});
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ReplyChoiceKind {
     Button,
     List,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 payload!(ReplyChoice {kind:ReplyChoiceKind,id:String} {});
 payload!(PollOption {name:String,hash:String} {});
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum LinkedDeviceMessageType {
     Text,
     Image,
@@ -39,10 +50,59 @@ pub enum LinkedDeviceMessageType {
     ListReply,
     Poll,
     Sticker,
+    StickerPack,
     Reaction,
     Revoke,
     Edited,
     Unknown,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
+}
+wire_enum!(StickerOrigin{Avatar="avatar",Ai="ai"});
+wire_enum!(MessageMediaQuality{Standard="standard",Hd="hd"});
+wire_enum!(MessageAssociationType{HdImage="hd_image",HdVideo="hd_video"});
+payload!(StickerPackItem {file_name:String,sticker_type:StickerType,mime_type:String} {emojis:Vec<String>,accessibility_label:String,premium:i64});
+payload!(StickerPackMetadata {id:String,name:String,publisher:String,items:Vec<StickerPackItem>} {description:String,tray_icon_file_name:String});
+payload!(MediaThumbnail {content_type:String,data:String} {width:u32,height:u32});
+payload!(LinkPreview {url:String} {title:String,description:String,preview_type:String,thumbnail:MediaThumbnail});
+payload!(MessageAssociation {r#type:MessageAssociationType,parent_message_id:String} {});
+/// Media fields shared by received and sent message events.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MessageMediaDetails {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sticker_type: Option<StickerType>,
+    /// How WhatsApp made the sticker.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub origin: Option<StickerOrigin>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub emojis: Option<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accessibility_label: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sticker_pack: Option<StickerPackMetadata>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub seconds: Option<u32>,
+    /// Up to 64 values from 0 to 1.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub waveform: Option<Vec<f64>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub page_count: Option<u32>,
+    /// A small base64 JPEG preview from the sender.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thumbnail: Option<MediaThumbnail>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub link_preview: Option<LinkPreview>,
+    /// The message this one belongs to, such as an HD pair.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub association: Option<MessageAssociation>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quality: Option<MessageMediaQuality>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -102,6 +162,8 @@ pub struct LinkedDeviceMessagePayload {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parent_message_id: Option<String>,
     #[serde(flatten)]
+    pub media_details: MessageMediaDetails,
+    #[serde(flatten)]
     pub extensions: BTreeMap<String, serde_json::Value>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -121,7 +183,7 @@ pub struct CloudMessageReferral {
 #[serde(rename_all = "camelCase")]
 pub struct CloudMessagePayload {
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub order: Option<crate::official_round2::CloudOrder>,
+    pub order: Option<crate::official_api::CloudOrder>,
     pub id: String,
     #[serde(rename = "whatsapp_ids")]
     pub whatsapp_ids: WhatsAppMessageIds,
@@ -164,6 +226,8 @@ pub struct MessageSentPayload {
     #[serde(rename = "type")]
     pub message_type: String,
     pub timestamp: u64,
+    #[serde(flatten)]
+    pub media_details: MessageMediaDetails,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct WebhookMessageId {
@@ -212,12 +276,16 @@ pub struct MessageDeletePayload {
 }
 payload!(PollVotePayload {conversation:EventConversation,poll_message_id:String,voter:ConversationIdentity,selected_hashes:Vec<String>,timestamp:u64} {});
 payload!(RuntimeConnectionStatusPayload {status:String} {status_reason:String,ban_code:u32,ban_reason:String,ban_expires_at:u64,detail:String});
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CloudAccountNotificationKind {
     AccountAlerts,
     AccountUpdate,
     PhoneNumberNameUpdate,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -232,57 +300,77 @@ pub enum ConnectionStatusPayload {
     OfficialApi(CloudAccountStatusPayload),
 }
 payload!(ConnectionRestrictionUpdatedPayload {r#type:ConnectionRestrictionType,active:bool,enforcement_type:Option<String>,expires_at:Option<String>,observed_at:String} {});
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum PhonePlatform {
     Android,
     Ios,
     MetaCloud,
     Unknown,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum WhatsAppAccountType {
     WhatsappApp,
     BusinessApp,
     MetaCloud,
     MetaCoexistence,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 payload!(ConnectionConnectedPayload {phone_number:String,push_name:String,phone_platform:PhonePlatform,account_type:WhatsAppAccountType} {id:String,business_name:String});
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionLoggedOutReason {
     Banned,
     DeviceRemoved,
     Unknown,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 payload!(ConnectionLoggedOutPayload {reason:ConnectionLoggedOutReason,code:u32} {});
 payload!(ConnectionPhoneOfflinePayload {days_since_last_seen:u32,days_remaining:u32,last_seen:String,action:String} {});
 payload!(OfficialGroupError {code:u32} {title:String});
 payload!(GroupUpdatePayload {id:String} {new_subject:String,new_description:String,action:String,request_id:String,invite_link:String,join_approval_required:bool,picture_changed:bool,failed_changes:Vec<GroupFailedChange>,errors:Vec<OfficialGroupError>});
 payload!(FailedGroupParticipant {participant:ConversationIdentity} {errors:Vec<OfficialGroupError>});
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum JoinRequestState {
     Created,
     Revoked,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 payload!(GroupJoinRequest {join_request_id:String,user:ConversationIdentity,state:JoinRequestState} {});
 payload!(GroupParticipantPayload {id:String} {joined:Vec<ConversationIdentity>,left:Vec<ConversationIdentity>,promoted:Vec<ConversationIdentity>,demoted:Vec<ConversationIdentity>,reason:String,initiated_by:GroupInitiatedBy,request_id:String,failed_participants:Vec<FailedGroupParticipant>,errors:Vec<OfficialGroupError>,join_request:GroupJoinRequest});
 payload!(PresenceUpdatePayload {observed_at:u64} {from:ConversationIdentity,sender:ConversationIdentity,state:String,media:String,unavailable:bool,last_seen:u64});
 payload!(ContactOptPayload {phone:String,source:ContactOptSource,keyword:String,connection:String} {project_id:String});
-payload!(ContactUpdatePayload {id:String} {parent_bsuid:String,identity_change:crate::official_round2::ContactIdentityChange,phone_number:String,bsuid:String,full_name:String,first_name:String,push_name:String,old_push_name:String,business_name:String,old_business_name:String,picture_id:String,picture_removed:bool,username:String});
+payload!(ContactUpdatePayload {id:String} {parent_bsuid:String,identity_change:crate::official_api::ContactIdentityChange,phone_number:String,bsuid:String,full_name:String,first_name:String,push_name:String,old_push_name:String,business_name:String,old_business_name:String,picture_id:String,picture_removed:bool,username:String});
 payload!(ChatArchivePayload {from:ConversationIdentity} {archive:bool,pinned:bool});
 payload!(ChatMutePayload {from:ConversationIdentity,muted:bool} {mute_end_timestamp:u64});
 payload!(ChatReadPayload {from:ConversationIdentity,read:bool} {});
 payload!(ChatClearPayload {from:ConversationIdentity} {});
 payload!(ChatDeletePayload {from:ConversationIdentity} {});
 payload!(WebhookCallCapabilities {video:bool,invite:bool} {});
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum MessagingConnection {
     LinkedDevice,
     CloudApi,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 payload!(CallReceivedPayload {from:ConversationIdentity,call_id:String,has_video:bool} {connection_method:MessagingConnection,capabilities:WebhookCallCapabilities});
 payload!(CallMissedPayload {from:ConversationIdentity,call_id:String,reason:String} {});
@@ -290,28 +378,37 @@ payload!(CallAcceptedPayload {from:ConversationIdentity,call_id:String} {answere
 payload!(CallRejectedPayload {from:ConversationIdentity,call_id:String} {});
 payload!(CallEndedPayload {from:Option<ConversationIdentity>,call_id:String,duration_seconds:f64,reason:String,direction:crate::history::MessageDirection,had_video:bool} {connection_method:MessagingConnection});
 payload!(CallTelemetryPayload {call_id:String,setup_ms:f64,ring_ms:f64,duration_seconds:f64,terminate_reason:String,codec:String,jitter_ms:f64,packets_lost:u64,rtt_ms:f64,recv_kbps:f64,send_kbps:f64} {});
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CallParticipantState {
     Invited,
     Ringing,
     Connected,
     Left,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 payload!(WebhookCallParticipant {id:String,audio_muted:bool,video:bool,state:CallParticipantState} {hand_raised:bool,guest:bool,name:String,phone_number:String,bsuid:String,username:String});
 payload!(CallParticipantPayload {call_id:String,participant:WebhookCallParticipant} {});
 payload!(CallParticipantLeftPayload {call_id:String,participant_id:String} {reason:String});
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CallConnectionTransport {
     Webrtc,
     Socket,
     Sip,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 payload!(CallConnection {id:String,participant:String,transport:CallConnectionTransport} {});
 payload!(CallConnectionJoinedPayload {call_id:String,connection:CallConnection} {});
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CallConnectionLeftReason {
     Left,
     Replaced,
@@ -322,9 +419,17 @@ pub enum CallConnectionLeftReason {
     SipNoAnswer,
     SipUnavailable,
     SipAuthFailed,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 payload!(CallConnectionLeftPayload {call_id:String,connection_id:String,participant:String,reason:CallConnectionLeftReason} {});
-payload!(NewsletterUpdatePayload {id:String,action:String} {muted:bool});
+payload!(NewsletterViewCount {count:u64} {r#type:String});
+payload!(NewsletterMessageObservation {position:u64} {message:WebhookMessageId,timestamp:String,view_counts:Vec<NewsletterViewCount>,forwards:u64,reaction_counts:BTreeMap<String,u64>});
+payload!(NewsletterMilestone {r#type:String,value:u64} {position:u64,reaction_code:String});
+payload!(NewsletterUpdatePayload {id:String,action:String} {muted:bool,source_timestamp:String,messages:Vec<NewsletterMessageObservation>,milestone:NewsletterMilestone});
+wire_enum!(StickerUpdateKind{Favorite="favorite",Recent="recent",RecentRemoved="recent_removed",Reupload="reupload"});
+payload!(StickerUpdatePayload {kind:StickerUpdateKind,timestamp:u64} {file_sha256:String,favorite:bool,last_sticker_sent_ts:u64,from_full_sync:bool,request_id:String,status:String,media:String,descriptor:StickerDescriptor,sticker_type:StickerType,emojis:Vec<String>,accessibility_label:String});
 payload!(BlocklistChange {action:String,id:String} {phone_number:String,bsuid:String,username:String});
 payload!(BlocklistUpdatePayload {action:String,changes:Vec<BlocklistChange>} {});
 payload!(LabelsUpdatePayload {action:String} {label_id:String,from:ConversationIdentity,label:String,name:String,color:u32,order_index:u32,deleted:bool,labeled:bool,observed_at:u64,message_id:String,starred:bool});
@@ -448,10 +553,10 @@ pub struct DirectHistorySyncCommon {
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::campaign_contracts::optional_nonnull"
     )]
-    pub peer_data_request_session_id: Option<String>,
+    pub peer_data_request_connection_id: Option<String>,
 }
 #[derive(Clone, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct DirectHistoryMedia {
     #[serde(rename = "type")]
     pub media_type: DescriptorHistoryMediaType,
@@ -472,7 +577,6 @@ impl std::fmt::Debug for DirectHistoryMedia {
     }
 }
 #[derive(Clone, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct DirectHistoryInline {
     pub encoding: DescriptorHistoryInlineEncoding,
     pub data: String,
@@ -502,23 +606,7 @@ impl<'de> Deserialize<'de> for HistorySyncPayload {
         let bad = || D::Error::custom("Invalid projected history payload");
         if v.get("delivery").is_some() {
             let object = v.as_object().ok_or_else(bad)?;
-            let allowed = [
-                "delivery",
-                "whatsapp_ids",
-                "whatsapp_id",
-                "original_whatsapp_ids",
-                "original_whatsapp_id",
-                "syncType",
-                "fileLength",
-                "chunkOrder",
-                "progress",
-                "oldestMessageAt",
-                "peerDataRequestSessionId",
-                "media",
-                "inline",
-            ];
-            if object.keys().any(|k| !allowed.contains(&k.as_str()))
-                || v["delivery"] != "descriptor"
+            if v["delivery"] != "descriptor"
                 || object.contains_key("media") == object.contains_key("inline")
             {
                 return Err(bad());
@@ -600,14 +688,18 @@ payload!(ContactsSyncPayload {kind:ContactsSyncKind,value:BTreeMap<String,serde_
 payload!(MessageEchoPayload {source:MessageEchoSource,value:BTreeMap<String,serde_json::Value>} {});
 payload!(CommandResultPayload {request_id:String,command:String,success:bool} {data:BTreeMap<String,serde_json::Value>,error:String});
 payload!(BusinessQuickReplyUpdatePayload {id:String,shortcut:String,message:String,keywords:Vec<String>,count:u32,deleted:bool,associated_label_ids:Vec<String>,observed_at:u64,from_full_sync:bool} {});
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CustomerEventActorKind {
     BetterAuth,
     TeamKey,
     ProjectToken,
     CliGrant,
     System,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 payload!(CustomerEventPayload {event_id:String,occurred_at:String,team_id:String,project_id:String,customer_id:String,actor_kind:CustomerEventActorKind} {});
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -617,12 +709,16 @@ pub struct CustomerUpdatedPayload {
     pub customer: CustomerEventPayload,
     pub fields: Vec<CustomerUpdatedField>,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
+#[non_exhaustive]
 pub enum CustomerUpdatedField {
     Name,
     Phone,
     ExternalCustomerId,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -660,13 +756,17 @@ pub struct CustomerPairingLinkFailedPayload {
     pub link: CustomerPairingLinkPayload,
     pub error_code: String,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum PairingLinkRevocationReason {
     CustomerArchived,
     PhoneMismatchLimit,
     ExchangeFailureLimit,
     TerminalFailure,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -717,11 +817,13 @@ payload!(PaymentTransaction {} {id:String,provider_transaction_id:String,provide
     rename_all = "snake_case",
     rename_all_fields = "camelCase"
 )]
+#[non_exhaustive]
 pub enum OrderPaymentUpdatedPayload {
     PaymentStatus {
         #[serde(flatten)]
         base: PaymentUpdateBase,
-        status: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        status: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
         amount: Option<ReportedPaymentAmount>,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -732,8 +834,10 @@ pub enum OrderPaymentUpdatedPayload {
     PaymentMethodSelected {
         #[serde(flatten)]
         base: PaymentUpdateBase,
-        message_id: String,
-        payment_method: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        message_id: Option<String>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        payment_method: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
         last_four_digits: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -741,15 +845,22 @@ pub enum OrderPaymentUpdatedPayload {
         #[serde(skip_serializing_if = "Option::is_none")]
         payment_timestamp: Option<u64>,
     },
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum MessageFailedReason {
     InvalidRecipient,
     ConnectionNotConnected,
     AckTimeout,
     SendFailed,
     BlockedBySafety,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -780,8 +891,12 @@ payload!(CampaignResumedPayload {campaign_id:String,sent_count:u32,remaining_cou
 payload!(CampaignCompletedPayload {campaign_id:String,sent_count:u32,delivered_count:u32,read_count:u32,failed_count:u32,skipped_count:u32,response_count:u32,completed_at:u64,duration_ms:u64} {});
 payload!(CampaignFailedPayload {campaign_id:String,reason:String,failed_at:u64} {});
 payload!(CampaignStoppedPayload {campaign_id:String,sent_count:u32,abandoned_count:u32,stopped_at:u64} {});
-payload!(CampaignRecipientSentPayload {campaign_id:String,recipient_id:String,phone:String,connection_key:String,external_message_id:String,variant_key:String,attempt:u32} {});
-payload!(CampaignRecipientFailedPayload {campaign_id:String,recipient_id:String,phone:String,attempts:u32,error:String,failed_at:u64} {});
+payload!(CampaignRecipientSentPayload {campaign_id:String,recipient_id:String,phone:String,connection_key:String,external_message_id:String,variant_key:String,attempt:u32} {message_index:u64});
+payload!(CampaignRecipientDeliveredPayload {campaign_id:String,recipient_id:String,phone:String,connection_key:String,external_message_id:String,delivered_at:u64} {});
+payload!(CampaignRecipientReadPayload {campaign_id:String,recipient_id:String,phone:String,connection_key:String,external_message_id:String,read_at:u64} {});
+payload!(CampaignRecipientRepliedPayload {campaign_id:String,recipient_id:String,phone:String,connection_key:String,external_message_id:Option<String>,replied_at:u64,response_ms:u64} {});
+payload!(CampaignRecipientLinkOpenedPayload {campaign_id:String,recipient_id:String,link_key:String,opened_at:u64} {});
+payload!(CampaignRecipientFailedPayload {campaign_id:String,recipient_id:String,phone:String,attempts:u32,error:String,failed_at:u64} {message_index:u64});
 // Skipped timestamp is Unix milliseconds; message_index is a nonnegative sequence position.
 payload!(CampaignRecipientSkippedPayload {campaign_id:String,recipient_id:String,phone:String,reason:String,skipped_at:u64} {message_index:u64,follow_up_id:String});
 payload!(CampaignThrottledPayload {campaign_id:String,connection_key:String,reason:String,deferred_count:u32,at:u64} {});
@@ -815,13 +930,12 @@ pub struct ConnectionCapabilitiesUpdatedPayload {
 /// available through `WebhookEvent::Unknown` with their full JSON envelope.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "event", content = "payload")]
+#[non_exhaustive]
 pub enum KnownWebhookPayload {
     #[serde(rename = "marketing.onboarding_updated")]
-    MarketingOnboardingUpdated(Box<crate::official_round2::MarketingOnboardingUpdatedPayload>),
+    MarketingOnboardingUpdated(Box<crate::official_api::MarketingOnboardingUpdatedPayload>),
     #[serde(rename = "contact.marketing_preference_updated")]
-    ContactMarketingPreferenceUpdated(
-        Box<crate::official_round2::ContactMarketingPreferencePayload>,
-    ),
+    ContactMarketingPreferenceUpdated(Box<crate::official_api::ContactMarketingPreferencePayload>),
     #[serde(rename = "bansafe.action")]
     BanSafeAction(Box<BanSafeActionPayload>),
     #[serde(rename = "bansafe.claim")]
@@ -870,6 +984,14 @@ pub enum KnownWebhookPayload {
     CampaignLaunched(Box<CampaignLaunchedPayload>),
     #[serde(rename = "campaign.paused")]
     CampaignPaused(Box<CampaignPausedPayload>),
+    #[serde(rename = "campaign.recipient_delivered")]
+    CampaignRecipientDelivered(Box<CampaignRecipientDeliveredPayload>),
+    #[serde(rename = "campaign.recipient_link_opened")]
+    CampaignRecipientLinkOpened(Box<CampaignRecipientLinkOpenedPayload>),
+    #[serde(rename = "campaign.recipient_read")]
+    CampaignRecipientRead(Box<CampaignRecipientReadPayload>),
+    #[serde(rename = "campaign.recipient_replied")]
+    CampaignRecipientReplied(Box<CampaignRecipientRepliedPayload>),
     #[serde(rename = "campaign.recipient_failed")]
     CampaignRecipientFailed(Box<CampaignRecipientFailedPayload>),
     #[serde(rename = "campaign.recipient_sent")]
@@ -982,6 +1104,8 @@ pub enum KnownWebhookPayload {
     ConnectionRestrictionUpdated(Box<ConnectionRestrictionUpdatedPayload>),
     #[serde(rename = "connection.status")]
     ConnectionStatus(Box<ConnectionStatusPayload>),
+    #[serde(rename = "sticker.update")]
+    StickerUpdate(Box<StickerUpdatePayload>),
     #[serde(rename = "template.status")]
     TemplateStatus(Box<TemplateStatusPayload>),
     #[serde(rename = "usage.recorded")]
@@ -991,28 +1115,44 @@ pub enum KnownWebhookPayload {
     #[serde(rename = "voice.asset_ready")]
     VoiceAssetReady(Box<VoiceAssetReadyPayload>),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionRestrictionType {
     ReachoutTimelock,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum GroupFailedChange {
     Subject,
     Description,
     Picture,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum GroupInitiatedBy {
     Business,
     Participant,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum ContactOptSource {
     #[serde(rename = "stop-keyword")]
     StopKeyword,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -1039,44 +1179,65 @@ pub enum ContactsSyncKind {
 pub enum MessageEchoSource {
     WhatsappBusinessApp,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BanSafeHealthSource {
     RulesV1,
     MlModel,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BanSafeSeverity {
     Info,
     Warning,
     Critical,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BanSafeEventRung {
     None,
     Notify,
     Throttle,
     BlockCold,
     Suspend,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BanSafeActionKind {
     Applied,
     Changed,
     Lifted,
     DailyAllowanceReached,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BanSafeScope {
     Connection,
     Team,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BanSafeActionReason {
     Health,
     Finding,
@@ -1086,18 +1247,26 @@ pub enum BanSafeActionReason {
     Operator,
     HealthModelCutover,
     Warmup,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BanSafeHealthBand {
     Good,
     Fair,
     Poor,
     Failing,
     Unknown,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BanSafeIncidentKind {
     CapWarning,
     CapReached,
@@ -1106,24 +1275,36 @@ pub enum BanSafeIncidentKind {
     PermanentBan,
     ConnectBlocked,
     CustomerReport,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BanSafeIncidentSource {
     Runtime,
     Customer,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BanSafeIncidentResolution {
     Open,
     Corroborated,
     Contradicted,
     PhoneSwitch,
     Final,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BanSafeClaimStatus {
     Filed,
     UnderReview,
@@ -1131,9 +1312,13 @@ pub enum BanSafeClaimStatus {
     Denied,
     Paid,
     Reversed,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BanSafeClaimVerdict {
     SimultaneousCalls,
     LinkedDeviceInteractive,
@@ -1142,31 +1327,50 @@ pub enum BanSafeClaimVerdict {
     SharedNetwork,
     Ours,
     Inconclusive,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CallPermissionStatus {
     None,
     Temporary,
     Permanent,
     Revoked,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CallPermissionSource {
     UserAction,
     Automatic,
     Sync,
     CallRefused,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum PaymentReportedBy {
     Whatsapp,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CloudTemplateNotificationKind {
     MessageTemplateStatusUpdate,
     MessageTemplateQualityUpdate,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }

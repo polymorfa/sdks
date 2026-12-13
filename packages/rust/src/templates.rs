@@ -7,7 +7,7 @@ use crate::{
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-macro_rules! wire_enum{($name:ident{$($variant:ident=$wire:literal),*$(,)?})=>{#[derive(Clone,Copy,Debug,Deserialize,Serialize)]pub enum $name{$(#[serde(rename=$wire)]$variant),*}}}
+macro_rules! wire_enum{($name:ident{$($variant:ident=$wire:literal),*$(,)?})=>{#[derive(Clone,Debug,PartialEq,Eq,Deserialize,Serialize)]#[non_exhaustive] pub enum $name {$(#[serde(rename=$wire)]$variant,)+ #[doc="A value newer than this SDK."] #[serde(untagged)] Unrecognized(String)}}}
 wire_enum!(TemplateSurface{Cloud="cloud",Whatsmeow="whatsmeow",Sandbox="sandbox"});
 wire_enum!(TemplateCategory{Marketing="MARKETING",Utility="UTILITY",Authentication="AUTHENTICATION"});
 wire_enum!(TemplateKind{Standard="standard",Carousel="carousel",Authentication="authentication",LimitedTimeOffer="limited_time_offer"});
@@ -59,6 +59,7 @@ pub enum TemplateHeader {
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "format", rename_all = "lowercase")]
+#[non_exhaustive]
 pub enum TemplateOtherHeader {
     None,
     Text {
@@ -68,9 +69,13 @@ pub enum TemplateOtherHeader {
         #[serde(skip_serializing_if = "Option::is_none")]
         example: Option<TemplateLocation>,
     },
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum TemplateButton {
     QuickReply {
         text: String,
@@ -89,6 +94,9 @@ pub enum TemplateButton {
         #[serde(skip_serializing_if = "Option::is_none")]
         example: Option<String>,
     },
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct TemplateCarouselCard {
@@ -118,24 +126,28 @@ pub struct TemplateLimitedTimeOffer {
     pub text: String,
     pub has_expiration: bool,
 }
-#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize)]
-#[serde(try_from = "u8", into = "u8")]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(from = "u8", into = "u8")]
+#[non_exhaustive]
 pub enum TemplateDefinitionVersion {
     #[default]
     V1,
+    /// A value newer than this SDK.
+    Unrecognized(u8),
 }
 impl From<TemplateDefinitionVersion> for u8 {
-    fn from(_: TemplateDefinitionVersion) -> Self {
-        1
+    fn from(version: TemplateDefinitionVersion) -> Self {
+        match version {
+            TemplateDefinitionVersion::V1 => 1,
+            TemplateDefinitionVersion::Unrecognized(version) => version,
+        }
     }
 }
-impl TryFrom<u8> for TemplateDefinitionVersion {
-    type Error = &'static str;
-    fn try_from(value: u8) -> std::result::Result<Self, Self::Error> {
-        if value == 1 {
-            Ok(Self::V1)
-        } else {
-            Err("unsupported template definition version")
+impl From<u8> for TemplateDefinitionVersion {
+    fn from(version: u8) -> Self {
+        match version {
+            1 => Self::V1,
+            version => Self::Unrecognized(version),
         }
     }
 }

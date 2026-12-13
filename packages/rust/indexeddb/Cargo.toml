@@ -3,11 +3,15 @@ name = "polymorfa-storage-indexeddb"
 version = "0.1.0-dev.0"
 edition = "2021"
 rust-version = "1.85"
-description = "Browser IndexedDB adapter for Polymorfa customer-owned storage"
+description = "IndexedDB storage adapter for keeping Polymorfa data in the browser"
 license = "MIT"
 repository = "https://github.com/polymorfa/sdks"
 readme = "README.md"
-include = ["Cargo.toml", "Cargo.lock", "README.md", "src/**"]
+homepage = "https://polymorfa.com"
+documentation = "https://docs.rs/polymorfa-storage-indexeddb"
+keywords = ["polymorfa", "indexeddb", "wasm", "storage", "whatsapp"]
+categories = ["database", "wasm"]
+include = ["Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "src/**"]
 [dependencies]
 polymorfa-storage-core = { version = "=0.1.0-dev.0", path = "../storage-core" }
 [target.'cfg(target_arch = "wasm32")'.dependencies]

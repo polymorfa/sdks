@@ -597,7 +597,7 @@ pub(crate) async fn download_blob(
     Err(last_error)
 }
 
-/// Typed message input from the merged message webhook contract. The descriptor
+/// The media fields of a message webhook. The descriptor
 /// carries keys and signed CDN URLs and deliberately does not implement Debug.
 #[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub struct WhatsAppMediaMessage {

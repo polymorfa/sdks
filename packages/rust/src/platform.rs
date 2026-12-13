@@ -10,6 +10,9 @@ pub struct TeamClient {
     pub(crate) http: HttpTransport,
 }
 impl TeamClient {
+    pub fn feature_terms(&self) -> crate::feature_terms::FeatureTermsResource<'_> {
+        crate::feature_terms::FeatureTermsResource(&self.http)
+    }
     pub fn request_logs(&self) -> crate::request_logs::RequestLogs {
         crate::request_logs::RequestLogs {
             http: self.http.clone(),
@@ -497,7 +500,7 @@ impl Events<'_> {
                 &format!("{}/events/{}/replays", self.prefix, encode(id)),
                 &[],
                 Some(body),
-                options,
+                options.idempotent(),
             )
             .await?;
         Ok(ApiResponse {

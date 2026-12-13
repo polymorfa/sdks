@@ -1,5 +1,4 @@
 //! Server-only client for the customer-operated Signal service.
-//! Contract: signal-node 61209057729b002a2122b898d744a8813a702fc7.
 //! This client holds an application bearer, never a Signal master/connection key.
 use crate::{Error, ErrorKind, Result};
 use base64::{engine::general_purpose::STANDARD, Engine as _};
@@ -10,7 +9,6 @@ use sha2::Sha256;
 use std::{pin::Pin, sync::Arc, time::Duration};
 use tokio_util::sync::CancellationToken;
 
-pub const SIGNAL_SERVICE_CONTRACT: &str = "61209057729b002a2122b898d744a8813a702fc7";
 const BODY_LIMIT: usize = 4 * 1024 * 1024;
 #[derive(Clone)]
 pub struct SignalClientOptions {

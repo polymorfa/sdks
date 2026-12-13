@@ -10,20 +10,28 @@ where
     Option::<T>::deserialize(deserializer).map(Some)
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ObservationMode {
     Off,
     Events,
     Cache,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum LabelObservationMode {
     Off,
     Events,
     Cache,
     Project,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -45,30 +53,42 @@ pub struct ObservationConfigurationPatch {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub quick_reply_mode: Option<ObservationMode>,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum HistorySyncMode {
     MetadataOnly,
     Deliver,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum HistorySyncDelivery {
     Archive,
     Descriptor,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum HistorySyncDeliveryWrite {
     #[serde(rename = "descriptor")]
     Descriptor,
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum HistorySyncDeliverySource {
     Platform,
     Team,
     Project,
     Connection,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -83,7 +103,7 @@ pub struct HistorySyncPolicy {
     pub request_full: bool,
 }
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct HistorySyncPolicyPatch {
     #[serde(
         default,
@@ -96,14 +116,18 @@ pub struct HistorySyncPolicyPatch {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub request_full: Option<bool>,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum HmsPolicy {
     Short,
     Standard,
     Extended,
     Compliance,
     EnterpriseArchive,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug)]
 pub enum HmsConfiguration {
@@ -185,7 +209,7 @@ impl<'de> Deserialize<'de> for HmsConfiguration {
     }
 }
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct ConnectionConfigurationOverrides {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub observation: Option<ObservationConfigurationPatch>,
@@ -201,14 +225,18 @@ pub struct EffectiveConnectionConfiguration {
     pub history_sync: HistorySyncPolicy,
     pub hms: HmsConfiguration,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConfigurationSource {
     Platform,
     Team,
     Project,
     Connection,
     Consent,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ConfigurationSources {
@@ -257,7 +285,8 @@ pub struct ConnectionConfigurationView {
     pub revisions: ConfigurationRevisions,
     pub application: Option<ConfigurationApplication>,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum ConnectionConfigurationReset {
     #[serde(rename = "historySync.delivery")]
     HistorySyncDelivery,
@@ -279,6 +308,9 @@ pub enum ConnectionConfigurationReset {
     LabelMode,
     #[serde(rename = "observation.quickReplyMode")]
     QuickReplyMode,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct ConnectionConfigurationPatch {
@@ -327,37 +359,6 @@ pub struct QuickLinkTestingConfiguration {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub editable: Option<Vec<String>>,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct CloudContactSyncStatus {
-    pub request: String,
-    pub receipt_recorded: bool,
-}
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct CloudHistorySyncStatus {
-    pub request: String,
-    pub receipt_recorded: bool,
-    pub delivery: String,
-}
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct CloudSyncStatus {
-    pub contacts: CloudContactSyncStatus,
-    pub history: CloudHistorySyncStatus,
-}
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct QuickLinkOnboarding {
-    pub stage: String,
-    pub connection: Option<String>,
-    pub coexistence: Option<bool>,
-    pub contacts_sync: String,
-    pub history_sync: String,
-    pub history_progress: f64,
-    pub sync: CloudSyncStatus,
-    pub error_code: Option<String>,
-}
-
 impl ConnectionConfigurationPatch {
     pub(crate) fn options(&self, mut options: crate::RequestOptions) -> crate::RequestOptions {
         let intent = self

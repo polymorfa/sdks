@@ -1,4 +1,4 @@
-//! Direct media/history contracts at API f97ad78, reconciled with TS c9448b6.
+//! Direct media and history uploads.
 use crate::{
     media_encrypt::UploadMediaType,
     transport::{encode, HttpTransport},
@@ -27,8 +27,9 @@ pub struct UploadLocation {
     pub url: String,
     pub handle: Option<String>,
 }
-#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+#[non_exhaustive]
 pub enum HistorySyncType {
     InitialBootstrap,
     InitialStatusV3,
@@ -37,9 +38,12 @@ pub enum HistorySyncType {
     PushName,
     NonBlockingData,
     OnDemand,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct HistoryChunkRetry {
     pub sync_type: HistorySyncType,
     pub chunk_order: u32,
@@ -62,13 +66,17 @@ pub struct HistoryChunkRetryResult {
     pub request_id: String,
     pub status: HistoryChunkRetryStatus,
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub enum HistoryChunkRetryStatus {
     #[serde(rename = "requested")]
     Requested,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct HistoryChunkDelete {
     pub direct_path: String,
     pub file_enc_sha256: String,
@@ -89,7 +97,7 @@ pub struct WhatsAppMediaResource<'a>(pub(crate) &'a HttpTransport);
 pub struct HistorySyncResource<'a>(pub(crate) &'a HttpTransport);
 pub const CUSTOMER_OWNED_API_VERSION: &str = "2026-10-14";
 fn version(mut options: RequestOptions) -> RequestOptions {
-    // Held API routes have no replay ledger, even with a caller key.
+    // These routes keep no replay record, even with a caller key.
     options.max_network_retries = Some(0);
     if options.api_version.is_none() {
         options.api_version = Some(CUSTOMER_OWNED_API_VERSION.into());

@@ -114,11 +114,15 @@ impl Connections<'_> {
             .await
     }
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum HybridConnectionKind {
     LinkedDevices,
     OfficialApi,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "scope", rename_all = "snake_case")]
@@ -257,9 +261,11 @@ impl HybridLink<'_> {
             .await
     }
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CustomerClientAction {
+    StickersManage,
     SendMessage,
     SendReaction,
     SendTyping,
@@ -288,10 +294,15 @@ pub enum CustomerClientAction {
     ChannelsManage,
     BusinessRead,
     PresenceWrite,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionClientAction {
+    StickersManage,
     SendMessage,
     SendReaction,
     SendTyping,
@@ -321,6 +332,9 @@ pub enum ConnectionClientAction {
     ChannelsManage,
     BusinessRead,
     PresenceWrite,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -365,12 +379,16 @@ pub struct ClientRules {
     pub allowed_number: String,
     pub enabled: bool,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ClientRecipientMode {
     Conversation,
     Any,
     None,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

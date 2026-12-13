@@ -37,7 +37,9 @@ pub struct WebhookSigningSecretMetadata {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PlatformWebhook {
-    pub batching: crate::official_round2::WebhookBatching,
+    pub batching: crate::official_api::WebhookBatching,
+    /// First day of `connection.phone_offline` reminders, 7 to 13.
+    pub phone_offline_start_day: u8,
     pub id: String,
     pub team_id: String,
     pub owner: String,
@@ -52,11 +54,14 @@ pub struct PlatformWebhook {
     pub created_at: String,
     pub updated_at: String,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct CreateWebhookRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub batching: Option<crate::official_round2::WebhookBatchingInput>,
+    pub batching: Option<crate::official_api::WebhookBatchingInput>,
+    /// First day of `connection.phone_offline` reminders, 7 to 13.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phone_offline_start_day: Option<u8>,
     pub url: String,
     pub event_types: Vec<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -72,7 +77,10 @@ pub struct CreateWebhookRequest {
 #[serde(rename_all = "camelCase")]
 pub struct UpdateWebhookRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub batching: Option<crate::official_round2::WebhookBatchingInput>,
+    pub batching: Option<crate::official_api::WebhookBatchingInput>,
+    /// First day of `connection.phone_offline` reminders, 7 to 13.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phone_offline_start_day: Option<u8>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -188,13 +196,13 @@ impl PlatformWebhooks<'_> {
         body: &CreateWebhookRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<WebhookCreationReceipt>> {
-        crate::official_round2::validate_batching(body.batching.as_ref(), body.format.as_deref())?;
+        crate::official_api::validate_batching(body.batching.as_ref(), body.format.as_deref())?;
         request(
             self.http,
             Method::POST,
             &format!("{}/webhooks", self.prefix),
             Some(body),
-            options,
+            options.idempotent(),
         )
         .await
     }
@@ -204,13 +212,13 @@ impl PlatformWebhooks<'_> {
         body: &UpdateWebhookRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<WebhookMutationReceipt>> {
-        crate::official_round2::validate_batching(body.batching.as_ref(), body.format.as_deref())?;
+        crate::official_api::validate_batching(body.batching.as_ref(), body.format.as_deref())?;
         request(
             self.http,
             Method::PATCH,
             &self.path(id),
             Some(body),
-            options,
+            options.idempotent(),
         )
         .await
     }
@@ -219,7 +227,14 @@ impl PlatformWebhooks<'_> {
         id: &str,
         options: RequestOptions,
     ) -> Result<ApiResponse<WebhookDeletionReceipt>> {
-        request::<_, ()>(self.http, Method::DELETE, &self.path(id), None, options).await
+        request::<_, ()>(
+            self.http,
+            Method::DELETE,
+            &self.path(id),
+            None,
+            options.idempotent(),
+        )
+        .await
     }
     pub async fn test(
         &self,
@@ -235,7 +250,7 @@ impl PlatformWebhooks<'_> {
             Method::POST,
             &format!("{}/tests", self.path(id)),
             Some(body),
-            options,
+            options.idempotent(),
         )
         .await
     }
@@ -250,7 +265,7 @@ impl PlatformWebhooks<'_> {
             Method::POST,
             &format!("{}/secret-rotations", self.path(id)),
             Some(body),
-            options,
+            options.idempotent(),
         )
         .await
     }
@@ -411,7 +426,7 @@ impl WebhookDeliveries<'_> {
             Method::POST,
             &format!("{}/retry", self.path(id)),
             Some(&std::collections::BTreeMap::<String, String>::new()),
-            options,
+            options.idempotent(),
         )
         .await
     }

@@ -1,4 +1,7 @@
-use crate::{Error, ErrorKind, Result, NATIVE_API_VERSION, SDK_VERSION};
+use crate::{
+    hosts::{ApiHosts, ApiService, MessagingRegion},
+    Error, ErrorKind, Result, NATIVE_API_VERSION, SDK_VERSION,
+};
 use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine};
 use bytes::Bytes;
 use futures_util::{Stream, StreamExt};
@@ -107,7 +110,15 @@ pub(crate) fn configuration(field: &str) -> Error {
 
 #[derive(Clone)]
 pub struct ClientOptions {
-    pub base_url: String,
+    /// Region of the Connections this client works with. A Connection answers
+    /// only in its own region, so use one client per region.
+    pub region: MessagingRegion,
+    /// Send every request to one origin, such as a local server or a proxy.
+    pub base_url: Option<String>,
+    /// Replace the Platform API origin. Takes precedence over `base_url`.
+    pub platform_base_url: Option<String>,
+    /// Replace the Messaging API origin. Takes precedence over `base_url`.
+    pub messaging_base_url: Option<String>,
     pub api_version: String,
     pub timeout: Duration,
     pub max_network_retries: u32,
@@ -120,7 +131,10 @@ pub struct ClientOptions {
 impl Default for ClientOptions {
     fn default() -> Self {
         Self {
-            base_url: "https://api.polymorfa.com".into(),
+            region: MessagingRegion::default(),
+            base_url: None,
+            platform_base_url: None,
+            messaging_base_url: None,
             api_version: NATIVE_API_VERSION.into(),
             timeout: Duration::from_secs(30),
             max_network_retries: 2,
@@ -131,6 +145,9 @@ impl Default for ClientOptions {
 }
 #[derive(Clone, Default)]
 pub struct RequestOptions {
+    /// Service for a raw request. Set it only for a route newer than this SDK;
+    /// the SDK selects the service for every route it knows.
+    pub service: Option<ApiService>,
     pub api_version: Option<String>,
     pub headers: BTreeMap<String, String>,
     pub idempotency_key: Option<String>,
@@ -221,6 +238,7 @@ pub enum DownloadLocation {
 pub(crate) struct HttpTransport {
     pub(crate) credential: Option<Credential>,
     pub(crate) options: ClientOptions,
+    pub(crate) hosts: ApiHosts,
     client: reqwest::Client,
 }
 impl HttpTransport {
@@ -233,9 +251,7 @@ impl HttpTransport {
         size: u64,
         options: &RequestOptions,
     ) -> Result<()> {
-        let url = Url::parse(&self.options.base_url)
-            .and_then(|base| base.join(&upload.url))
-            .map_err(|_| configuration("upload URL"))?;
+        let url = self.hosts.resolve_media(&upload.url)?;
         validate_download_target(&url).map_err(|_| configuration("upload URL"))?;
         let mut builder = reqwest::Client::builder().redirect(reqwest::redirect::Policy::none());
         if let Some(proxy) = &self.options.proxy {
@@ -307,7 +323,7 @@ impl HttpTransport {
         Self::build(None, options)
     }
     fn build(credential: Option<Credential>, options: ClientOptions) -> Result<Self> {
-        validate_base(&options.base_url)?;
+        let hosts = ApiHosts::resolve(&options)?;
         if options.timeout.is_zero()
             || options.api_version.is_empty()
             || options.api_version.contains(['\r', '\n'])
@@ -330,6 +346,7 @@ impl HttpTransport {
         Ok(Self {
             credential,
             options,
+            hosts,
             client,
         })
     }
@@ -554,7 +571,7 @@ impl HttpTransport {
         if timeout.is_zero() || retries > 10 {
             return Err(configuration("request options"));
         }
-        let mut url = api_url(&self.options.base_url, path)?;
+        let mut url = self.hosts.url(method.as_str(), path, options.service)?;
         if !query.is_empty() {
             let mut pairs = url.query_pairs_mut();
             for (key, value) in query {
@@ -676,8 +693,7 @@ impl HttpTransport {
         options: RequestOptions,
     ) -> Result<DownloadStream> {
         // Redirects are handled manually so no credential or caller header reaches storage.
-        validate_path(path)?;
-        let url = api_url(&self.options.base_url, path)?.to_string();
+        let url = self.hosts.url("GET", path, options.service)?;
         let token = options.cancellation.clone().unwrap_or_default();
         let (mut response, metadata) = self
             .open_internal(
@@ -698,8 +714,7 @@ impl HttpTransport {
                 .get("location")
                 .and_then(|v| v.to_str().ok())
                 .ok_or_else(|| configuration("media redirect"))?;
-            let location = Url::parse(&url)
-                .unwrap()
+            let location = url
                 .join(location)
                 .map_err(|_| configuration("media redirect"))?;
             validate_download_target(&location)?;
@@ -779,7 +794,9 @@ impl HttpTransport {
                 .get("location")
                 .and_then(|v| v.to_str().ok())
                 .ok_or_else(|| configuration("media redirect"))?;
-            let url = api_url(&self.options.base_url, path)?
+            let url = self
+                .hosts
+                .url("GET", path, options.service)?
                 .join(value)
                 .map_err(|_| configuration("media redirect"))?;
             validate_download_target(&url)?;
@@ -894,23 +911,6 @@ pub(crate) fn encode(value: &str) -> String {
         }
     }
     output
-}
-pub(crate) fn api_url(base: &str, path: &str) -> Result<Url> {
-    validate_path(path)?;
-    Url::parse(&format!("{}{path}", base.trim_end_matches('/'))).map_err(|_| configuration("path"))
-}
-pub(crate) fn validate_base(value: &str) -> Result<()> {
-    let url = Url::parse(value).map_err(|_| configuration("base_url"))?;
-    let local = matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"));
-    if !(url.scheme() == "https" || (url.scheme() == "http" && local))
-        || !url.username().is_empty()
-        || url.password().is_some()
-        || url.query().is_some()
-        || url.fragment().is_some()
-    {
-        return Err(configuration("base_url"));
-    }
-    Ok(())
 }
 fn validate_download_target(url: &Url) -> Result<()> {
     let local = matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"));

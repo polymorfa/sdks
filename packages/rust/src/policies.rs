@@ -78,13 +78,17 @@ pub struct ProjectInsuranceEvidence {
 pub struct UpdateProjectInsuranceEvidenceRequest {
     pub enabled: bool,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ProjectHealthConnectionAction {
     None,
     Stop,
     SlowDown,
     LogOut,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -116,8 +120,9 @@ pub struct UpdateProjectHealthPolicyRequest {
     pub email_notification: bool,
     pub webhook_notification: bool,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum HybridMergeIneligibleReason {
     DeletionInProgress,
     NotCoexistence,
@@ -127,6 +132,9 @@ pub enum HybridMergeIneligibleReason {
     TransitionInProgress,
     PairingInProgress,
     HmsEnabled,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

@@ -685,13 +685,12 @@ fn follow_up_contract_models_and_sparse_timing() {
             .keys()
             .collect::<std::collections::BTreeSet<_>>()
     );
-    assert!(serde_json::from_value::<CampaignFollowUp>(
-        json!({"message":{"type":"image","text":"invalid"}})
-    )
-    .is_err());
-    assert!(
-        serde_json::from_value::<CampaignFollowUp>(json!({"message":{"type":"template"}})).is_err()
-    );
+    let later: CampaignFollowUp =
+        serde_json::from_value(json!({"message":{"type":"image","url":"later"}})).unwrap();
+    assert!(matches!(
+        later.message,
+        CampaignFollowUpMessage::Unrecognized(_)
+    ));
 }
 #[tokio::test]
 async fn receipt_timed_follow_up_native_campaign_requests_and_optional_responses() {
