@@ -1,4 +1,4 @@
-"""Validate declared response structure without applying outbound normalization."""
+"""Validate declared response structure. Unknown fields and enum values are accepted."""
 
 from __future__ import annotations
 
@@ -32,7 +32,12 @@ def matches(value: object, model: object, variables: dict[object, object] | None
     if origin in (Union, types.UnionType):
         return any(matches(value, part, variables) for part in args)
     if origin is Literal:
-        return any(type(value) is type(part) and value == part for part in args)
+        # String and number sets can grow on the server, so only their JSON type is
+        # checked. Booleans and null are exact: they carry the response's meaning.
+        return any(
+            type(value) is type(part) and (type(part) in (str, int) or value == part)
+            for part in args
+        )
     if model is type(None):
         return value is None
     if model is object:

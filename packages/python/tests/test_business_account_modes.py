@@ -29,12 +29,14 @@ async def test_business_account_modes_wire(account):
 
     def handler(request):
         assert request.method == "PUT"
-        assert request.url.raw_path == b"/messaging/demo%20%2Fa/phone/account-mode"
+        assert request.url.raw_path == (
+            b"/messaging/testing/projects/p%2F1/connections/demo%20%2Fa/phone/account-mode"
+        )
         assert json.loads(request.content) == {"accountType": account}
         return httpx.Response(200, json=reply, headers={"x-request-id": "mode-request"})
 
     async with AsyncMessagingClient(KEY, http_transport=httpx.MockTransport(handler)) as client:
-        result = await client.testing.set_account_mode("demo /a", {"accountType": account})
+        result = await client.testing.set_account_mode("p/1", "demo /a", {"accountType": account})
         assert result.data == reply
         assert result.metadata.request_id == "mode-request"
 
@@ -59,14 +61,16 @@ async def test_business_account_modes_reject_before_io(body):
 
     async with AsyncMessagingClient(KEY, http_transport=httpx.MockTransport(handler)) as client:
         with pytest.raises(ValidationError):
-            await client.testing.set_account_mode("demo", body)
+            await client.testing.set_account_mode("project_1", "demo", body)
     assert not calls
 
 
 async def test_business_account_mode_rejects_client_tokens():
     async with AsyncMessagingClient(Credential("client_token", "pmfa_ct_bG9jYWw")) as client:
         with pytest.raises(ConfigurationError):
-            await client.testing.set_account_mode("demo", {"accountType": "business_app"})
+            await client.testing.set_account_mode(
+                "project_1", "demo", {"accountType": "business_app"}
+            )
 
 
 async def test_business_account_mode_checks_required_response_shape():
@@ -82,7 +86,7 @@ async def test_business_account_mode_checks_required_response_shape():
     ) as client:
         with pytest.raises(ServerError):
             await client.testing.set_account_mode(
-                "demo", {"accountType": "business_app", "primaryPlatform": "ios"}
+                "project_1", "demo", {"accountType": "business_app", "primaryPlatform": "ios"}
             )
 
 
@@ -116,7 +120,7 @@ async def test_business_quicklink_keeps_mode_and_platform_with_simulation_fields
 
     def handler(request):
         assert request.method == "POST"
-        assert request.url.path == "/messaging/quicklinks"
+        assert request.url.path == "/platform/quicklinks"
         assert json.loads(request.content) == {"configuration": configuration}
         return httpx.Response(
             200,
@@ -169,4 +173,6 @@ async def test_business_account_modes_surface_conflict():
 
     async with AsyncMessagingClient(KEY, http_transport=httpx.MockTransport(handler)) as client:
         with pytest.raises(ConflictError):
-            await client.testing.set_account_mode("demo", {"accountType": "business_app"})
+            await client.testing.set_account_mode(
+                "project_1", "demo", {"accountType": "business_app"}
+            )

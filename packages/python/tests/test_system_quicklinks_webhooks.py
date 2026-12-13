@@ -150,13 +150,6 @@ STATUS = {
         "stage": "setup",
         "connection": "official_api",
         "coexistence": True,
-        "contactsSync": "accepted",
-        "historySync": "pending",
-        "historyProgress": 20,
-        "sync": {
-            "contacts": {"request": "accepted", "receiptRecorded": True},
-            "history": {"request": "requesting", "receiptRecorded": False, "delivery": "partial"},
-        },
         "errorCode": None,
     },
 }
@@ -186,7 +179,7 @@ CASES = [
     (
         "quick_links.create",
         "POST",
-        "/messaging/quicklinks",
+        "/platform/quicklinks",
         QINPUT,
         {},
         {"success": True, "data": QLINK},
@@ -195,7 +188,7 @@ CASES = [
     (
         "quick_links.availability",
         "GET",
-        "/messaging/quicklinks/availability",
+        "/platform/quicklinks/availability",
         None,
         {"projectId": "project_1", "connection": "support"},
         {"success": True, "data": AVAILABILITY},
@@ -204,7 +197,7 @@ CASES = [
     (
         "quick_links.retrieve",
         "GET",
-        "/messaging/quicklinks/link_1",
+        "/platform/quicklinks/link_1",
         None,
         {},
         {"success": True, "data": STATUS},
@@ -213,7 +206,7 @@ CASES = [
     (
         "quick_links.cancel",
         "DELETE",
-        "/messaging/quicklinks/link_1",
+        "/platform/quicklinks/link_1",
         None,
         {},
         {"success": True, "message": "Cancelled"},

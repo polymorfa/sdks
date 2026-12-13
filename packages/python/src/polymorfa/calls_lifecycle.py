@@ -10,7 +10,7 @@ import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from typing import cast
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -18,6 +18,7 @@ from ._json import loads
 from .calls import Socket
 from .calls_tokens import CallsError, CallsToken, CallsTokenSource
 from .errors import ConfigurationError
+from .hosts import MessagingRegion, messaging_origin, validate_origin
 from .transport import JsonObject
 
 
@@ -27,23 +28,11 @@ async def connect_lifecycle_socket(url: str) -> Socket:
     return cast(Socket, await connect(url, ping_interval=None))
 
 
-def socket_base_url(base_url: str) -> str:
-    parsed = urlsplit(base_url)
-    if (
-        parsed.scheme not in ("http", "https", "ws", "wss")
-        or not parsed.hostname
-        or parsed.username
-        or parsed.password
-        or parsed.query
-        or parsed.fragment
-        or parsed.path not in ("", "/")
-        or (
-            parsed.scheme in ("http", "ws")
-            and parsed.hostname not in ("localhost", "127.0.0.1", "::1")
-        )
-    ):
-        raise ConfigurationError("base_url")
-    return base_url.rstrip("/").replace("https://", "wss://", 1).replace("http://", "ws://", 1)
+def socket_base_url(base_url: str | None = None, region: MessagingRegion = "eu") -> str:
+    origin = messaging_origin(region)
+    if base_url is not None:
+        origin = validate_origin(base_url, "base_url", sockets=True)
+    return origin.replace("https://", "wss://", 1).replace("http://", "ws://", 1)
 
 
 def close_code(cause: BaseException) -> int | None:
@@ -116,7 +105,8 @@ class LifecycleSocket:
         *,
         connection: str | None = None,
         participant: str | None = None,
-        base_url: str = "https://api.polymorfa.com",
+        region: MessagingRegion = "eu",
+        base_url: str | None = None,
         heartbeat_interval: float = 15,
         connect_timeout: float = 10,
         min_backoff: float = 1,
@@ -136,7 +126,7 @@ class LifecycleSocket:
             raise ConfigurationError("lifecycle_socket")
         self._tokens, self._base, self._connection, self._participant = (
             tokens,
-            socket_base_url(base_url),
+            socket_base_url(base_url, region),
             connection,
             participant,
         )

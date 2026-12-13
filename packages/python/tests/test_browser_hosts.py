@@ -46,7 +46,7 @@ async def test_native_framework_authenticated_token_host_guards_revocation(frame
     links = []
 
     async def upstream(request):
-        if request.path == "/messaging/quicklinks":
+        if request.path == "/platform/quicklinks":
             assert request.method == "POST"
             assert request.headers["authorization"] == "Bearer " + PROJECT_TOKEN
             assert request.headers["polymorfa-version"] == "2026-09-22"

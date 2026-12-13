@@ -87,7 +87,7 @@ def validate_descriptor(value: object) -> DirectHistorySyncPayload:
             "chunkOrder",
             "progress",
             "oldestMessageAt",
-            "peerDataRequestSessionId",
+            "peerDataRequestConnectionId",
             "media",
             "inline",
         )
@@ -103,7 +103,7 @@ def validate_descriptor(value: object) -> DirectHistorySyncPayload:
     valid = valid and ("progress" not in p or cast(float, p["progress"]) <= 100)
     valid = valid and ("oldestMessageAt" not in p or _datetime(p["oldestMessageAt"]))
     valid = valid and (
-        "peerDataRequestSessionId" not in p or _text(p["peerDataRequestSessionId"], 0)
+        "peerDataRequestConnectionId" not in p or _text(p["peerDataRequestConnectionId"], 0)
     )
     valid = valid and (("media" in p) != ("inline" in p))
     if "media" in p:

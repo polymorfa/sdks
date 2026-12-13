@@ -1,4 +1,4 @@
-import re
+import json
 from pathlib import Path
 from typing import get_args, get_type_hints
 
@@ -6,7 +6,6 @@ import pytest
 from typing_extensions import NotRequired, get_overloads
 
 from polymorfa import construct_webhook_event, create_webhook_fixture, is_event
-from polymorfa import webhook_models as m
 from polymorfa.webhooks import KNOWN_EVENT_TYPES
 
 NOW = "2026-10-11T00:00:00Z"
@@ -345,6 +344,53 @@ CASES = [
             "variantKey": "a",
             "attempt": 1,
         },
+    ),
+    (
+        ("campaign.recipient_delivered",),
+        {
+            "campaignId": "campaign_1",
+            "recipientId": "recipient_1",
+            "phone": "+1555",
+            "connectionKey": "support",
+            "externalMessageId": "message_1",
+            "deliveredAt": 1234,
+        },
+    ),
+    (
+        ("campaign.recipient_read",),
+        {
+            "campaignId": "campaign_1",
+            "recipientId": "recipient_1",
+            "phone": "+1555",
+            "connectionKey": "support",
+            "externalMessageId": "message_1",
+            "readAt": 1234,
+        },
+    ),
+    (
+        ("campaign.recipient_replied",),
+        {
+            "campaignId": "campaign_1",
+            "recipientId": "recipient_1",
+            "phone": "+1555",
+            "connectionKey": "support",
+            "externalMessageId": None,
+            "repliedAt": 1234,
+            "responseMs": 0,
+        },
+    ),
+    (
+        ("campaign.recipient_link_opened",),
+        {
+            "campaignId": "campaign_1",
+            "recipientId": "recipient_1",
+            "linkKey": "offer",
+            "openedAt": 1234,
+        },
+    ),
+    (
+        ("sticker.update",),
+        {"kind": "reupload", "timestamp": 1234, "requestId": "request_1", "status": "done"},
     ),
     (
         ("campaign.recipient_skipped",),
@@ -746,12 +792,20 @@ def test_known_payload_raw_signature_roundtrip_extra_fields_and_typed_guard(even
     )
 
 
-def test_every_known_guard_maps_exact_pinned_model_and_handwritten_fixture_contains_required_fields():
-    source = (
-        Path(__file__).resolve().parents[3] / "packages/typescript/src/webhooks/events.ts"
-    ).read_text()
-    block = source.split("export interface WebhookPayloadMap {", 1)[1].split("\n}", 1)[0]
-    expected = dict(re.findall(r'"([^"]+)": ([A-Za-z]+);', block))
+def test_every_contract_event_has_a_guard_and_a_complete_payload_model():
+    schemas = json.loads(
+        (Path(__file__).resolve().parents[3] / "contracts/openapi.messaging.json").read_text()
+    )["components"]["schemas"]
+    required = {}
+    for name, schema in schemas.items():
+        event = schema.get("properties", {}).get("event", {})
+        if not name.endswith("Event") or "enum" not in event:
+            continue
+        payload = schema["properties"]["payload"]
+        if "$ref" in payload:
+            payload = schemas[payload["$ref"].rsplit("/", 1)[-1]]
+        for event_type in event["enum"]:
+            required[event_type] = set(payload.get("required", []))
     mapped = {}
     for guard in get_overloads(is_event):
         hints = get_type_hints(guard)
@@ -761,9 +815,10 @@ def test_every_known_guard_maps_exact_pinned_model_and_handwritten_fixture_conta
         payload = get_args(get_args(hints["return"])[0])[1]
         for event_type in get_args(literal):
             mapped[event_type] = payload
-    assert set(expected) == set(mapped) == KNOWN_EVENT_TYPES == {case[0] for case in EXPANDED}
-    for event_type, name in expected.items():
-        assert mapped[event_type] == getattr(m, name)
+    assert set(required) == set(mapped) == KNOWN_EVENT_TYPES == {case[0] for case in EXPANDED}
+    for event_type, keys in required.items():
+        for variant in get_args(mapped[event_type]) or (mapped[event_type],):
+            assert keys <= set(get_type_hints(variant, include_extras=True)), event_type
     for event_type, payload in EXPANDED:
         model = mapped[event_type]
         variants = get_args(model) or (model,)

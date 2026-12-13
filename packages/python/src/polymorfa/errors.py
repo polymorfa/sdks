@@ -63,8 +63,10 @@ class PolymorfaError(Exception):
 
 
 class ConfigurationError(PolymorfaError):
-    def __init__(self, field: str) -> None:
-        super().__init__(f"Invalid configuration field: {field}.", code="configuration_error")
+    def __init__(self, field: str, message: str | None = None) -> None:
+        super().__init__(
+            message or f"Invalid configuration field: {field}.", code="configuration_error"
+        )
         self.field = field
 
 

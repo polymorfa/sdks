@@ -102,9 +102,9 @@
       "family": "messaging",
       "method": "DELETE",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/delivery-overrides/{overrideId}",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.delete_cloud_delivery_override",
+      "testFile": "tests/test_testing.py"
     },
     {
       "family": "messaging",
@@ -414,9 +414,9 @@
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/{connection}/groups/{id}/capabilities",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.groups.get_capabilities",
+      "testFile": "tests/test_existing_contract_41.py"
     },
     {
       "family": "messaging",
@@ -550,17 +550,17 @@
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/{connection}/passkey/challenge/{ticketId}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.passkeys.get_challenge",
+      "testFile": "tests/test_passkeys.py"
     },
     {
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/{connection}/passkey/confirmation",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.passkeys.get_confirmation",
+      "testFile": "tests/test_passkeys.py"
     },
     {
       "family": "messaging",
@@ -614,9 +614,9 @@
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/{connection}/stickers",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.stickers.list",
+      "testFile": "tests/test_stickers.py"
     },
     {
       "family": "messaging",
@@ -726,9 +726,9 @@
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/projects/{projectSlug}/campaign-reply-flows/{id}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.campaigns.get_reply_flow",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "messaging",
@@ -758,9 +758,9 @@
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/links",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.campaigns.links",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "messaging",
@@ -774,9 +774,9 @@
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/recipients/export",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.campaigns.export_recipients",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "messaging",
@@ -814,57 +814,57 @@
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.get_connection",
+      "testFile": "tests/test_testing.py"
     },
     {
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.get_cloud",
+      "testFile": "tests/test_testing.py"
     },
     {
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/messages",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.list_cloud_messages",
+      "testFile": "tests/test_testing.py"
     },
     {
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.list_cloud_outbound",
+      "testFile": "tests/test_testing.py"
     },
     {
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound/{messageId}",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.get_cloud_outbound",
+      "testFile": "tests/test_testing.py"
     },
     {
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.get_phone",
+      "testFile": "tests/test_onboarding.py"
     },
     {
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/scenarios/event-fixtures",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.list_event_fixtures",
+      "testFile": "tests/test_onboarding.py"
     },
     {
       "family": "messaging",
@@ -1238,17 +1238,17 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/history/chunks/retry",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.history_sync.request_chunk_retry",
+      "testFile": "tests/test_direct_media.py"
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/history/media/delete",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.history_sync.delete_chunk",
+      "testFile": "tests/test_direct_media.py"
     },
     {
       "family": "messaging",
@@ -1262,17 +1262,17 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/media/upload-grants",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.whatsapp_media.upload",
+      "testFile": "tests/test_direct_media.py"
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/media/uploads",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.whatsapp_media.upload",
+      "testFile": "tests/test_direct_media.py"
     },
     {
       "family": "messaging",
@@ -1374,25 +1374,25 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/passkey/assertion",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.passkeys.submit_assertion",
+      "testFile": "tests/test_passkeys.py"
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/passkey/challenge",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.passkeys.issue_challenge",
+      "testFile": "tests/test_passkeys.py"
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/passkey/confirmation",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.passkeys.confirm",
+      "testFile": "tests/test_passkeys.py"
     },
     {
       "family": "messaging",
@@ -1430,25 +1430,25 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/stickers/recents/bootstrap",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.stickers.request_recents",
+      "testFile": "tests/test_stickers.py"
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/stickers/recents/remove",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.stickers.remove_recent",
+      "testFile": "tests/test_stickers.py"
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/stickers/reuploads",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.stickers.request_reupload",
+      "testFile": "tests/test_stickers.py"
     },
     {
       "family": "messaging",
@@ -1510,9 +1510,9 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaign-reply-flows",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.campaigns.create_reply_flow",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "messaging",
@@ -1590,9 +1590,9 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/test-send",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.campaigns.test_send",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "messaging",
@@ -1622,57 +1622,57 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/delivery-overrides",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.create_cloud_delivery_override",
+      "testFile": "tests/test_testing.py"
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/inbound",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.send_cloud_inbound",
+      "testFile": "tests/test_testing.py"
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound/{messageId}/status",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.set_cloud_outbound_status",
+      "testFile": "tests/test_testing.py"
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/events",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.trigger_event",
+      "testFile": "tests/test_onboarding.py"
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/devices/{deviceId}/unlink",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.unlink_phone_device",
+      "testFile": "tests/test_onboarding.py"
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/messages",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.send_phone_message",
+      "testFile": "tests/test_onboarding.py"
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/scenarios/history-fixtures",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.create_history_fixture",
+      "testFile": "tests/test_onboarding.py"
     },
     {
       "family": "messaging",
@@ -1806,9 +1806,9 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/webhooks",
-      "status": "partial",
-      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.webhooks.create",
+      "testFile": "tests/test_contract_additions.py"
     },
     {
       "family": "messaging",
@@ -2101,9 +2101,9 @@
       "family": "messaging",
       "method": "PUT",
       "path": "/messaging/{connection}/stickers/favorite",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.stickers.set_favorite",
+      "testFile": "tests/test_stickers.py"
     },
     {
       "family": "messaging",
@@ -2141,9 +2141,9 @@
       "family": "messaging",
       "method": "PUT",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/reply-flow",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.campaigns.set_reply_flow",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "messaging",
@@ -2157,17 +2157,17 @@
       "family": "messaging",
       "method": "PUT",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/account-mode",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.testing.set_account_mode",
+      "testFile": "tests/test_business_account_modes.py"
     },
     {
       "family": "messaging",
       "method": "PUT",
       "path": "/messaging/webhooks/{id}",
-      "status": "partial",
-      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.webhooks.update",
+      "testFile": "tests/test_contract_additions.py"
     },
     {
       "family": "platform",
@@ -2293,17 +2293,17 @@
       "family": "platform",
       "method": "DELETE",
       "path": "/platform/audience-profile-imports/{jobId}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.audience_profiles.imports.cancel",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
       "method": "DELETE",
       "path": "/platform/audience-profiles/{phone}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.audience_profiles.delete",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -2429,9 +2429,9 @@
       "family": "platform",
       "method": "DELETE",
       "path": "/platform/quicklinks/{id}",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.quick_links.cancel",
+      "testFile": "tests/test_system_quicklinks_webhooks.py"
     },
     {
       "family": "platform",
@@ -2876,33 +2876,33 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/audience-profile-imports/{jobId}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.audience_profiles.imports.retrieve",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/audience-profiles",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.audience_profiles.list",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/audience-profiles/{phone}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.audience_profiles.retrieve",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/audience-profiles/{phone}/consent",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.audience_profiles.list_consent",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -3196,17 +3196,17 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/campaign-reply-flows/{replyFlowId}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.campaigns.get_reply_flow",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/campaign-settings",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.campaigns.get_settings",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -3244,9 +3244,9 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/campaigns/{campaignId}/approvals",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.campaigns.list_launch_approvals",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -3268,9 +3268,9 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/campaigns/{campaignId}/links",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.campaigns.links",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -3284,9 +3284,9 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/campaigns/{campaignId}/recipients/export",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.campaigns.export_recipients",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -3420,9 +3420,9 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/feature-terms",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.feature_terms.list",
+      "testFile": "tests/test_feature_terms.py"
     },
     {
       "family": "platform",
@@ -3596,17 +3596,17 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/optouts/confirmation-settings",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.opt_outs.get_confirmation_settings",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/optouts/confirmation-summary",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.opt_outs.get_confirmation_summary",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -3644,9 +3644,9 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/projects/{projectId}/customers/{customerId}/signal-custody",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncProjectClient.signal_custody.retrieve_customer",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -3732,9 +3732,9 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/projects/{projectId}/request-logs",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncProjectClient.request_logs.list",
+      "testFile": "tests/test_request_logs.py"
     },
     {
       "family": "platform",
@@ -3748,9 +3748,9 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/projects/{projectId}/signal-custody",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncProjectClient.signal_custody.retrieve",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -3820,17 +3820,17 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/quicklinks/{id}",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.quick_links.retrieve",
+      "testFile": "tests/test_system_quicklinks_webhooks.py"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/quicklinks/availability",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.quick_links.availability",
+      "testFile": "tests/test_system_quicklinks_webhooks.py"
     },
     {
       "family": "platform",
@@ -3852,11 +3852,9 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/sip/endpoint",
-      "status": "partial",
+      "status": "covered",
       "sdkMethod": "AsyncClient.sip_trunks.endpoint",
-      "testFile": "tests/test_sip.py",
-      "reason": "Shape changed at API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "testFile": "tests/test_sip.py"
     },
     {
       "family": "platform",
@@ -4094,9 +4092,9 @@
       "family": "platform",
       "method": "PATCH",
       "path": "/platform/projects/{projectId}/webhooks/{webhookId}",
-      "status": "partial",
-      "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncProjectClient.webhooks.update",
+      "testFile": "tests/test_contract_additions.py"
     },
     {
       "family": "platform",
@@ -4126,9 +4124,9 @@
       "family": "platform",
       "method": "PATCH",
       "path": "/platform/webhooks/{webhookId}",
-      "status": "partial",
-      "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.webhooks.update",
+      "testFile": "tests/test_contract_additions.py"
     },
     {
       "family": "platform",
@@ -4509,9 +4507,9 @@
       "family": "platform",
       "method": "POST",
       "path": "/platform/audience-profile-imports",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.audience_profiles.imports.create",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -4549,9 +4547,9 @@
       "family": "platform",
       "method": "POST",
       "path": "/platform/audiences/from-campaign",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.audiences.create_from_campaign",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -4597,9 +4595,9 @@
       "family": "platform",
       "method": "POST",
       "path": "/platform/campaign-reply-flows",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.campaigns.create_reply_flow",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -4701,9 +4699,9 @@
       "family": "platform",
       "method": "POST",
       "path": "/platform/campaigns/{campaignId}/test-send",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.campaigns.test_send",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -4741,9 +4739,9 @@
       "family": "platform",
       "method": "POST",
       "path": "/platform/connections/{connectionId}/inspector/claim/release",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.connections.release_inspector_claim",
+      "testFile": "tests/test_contract_additions.py"
     },
     {
       "family": "platform",
@@ -4861,17 +4859,17 @@
       "family": "platform",
       "method": "POST",
       "path": "/platform/feature-terms/{key}/accept",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.feature_terms.accept",
+      "testFile": "tests/test_feature_terms.py"
     },
     {
       "family": "platform",
       "method": "POST",
       "path": "/platform/feature-terms/{key}/withdraw",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.feature_terms.withdraw",
+      "testFile": "tests/test_feature_terms.py"
     },
     {
       "family": "platform",
@@ -5077,9 +5075,9 @@
       "family": "platform",
       "method": "POST",
       "path": "/platform/projects/{projectId}/webhooks",
-      "status": "partial",
-      "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncProjectClient.webhooks.create",
+      "testFile": "tests/test_contract_additions.py"
     },
     {
       "family": "platform",
@@ -5101,9 +5099,9 @@
       "family": "platform",
       "method": "POST",
       "path": "/platform/quicklinks",
-      "status": "missing",
-      "reason": "Added by API commit 53fec11bd1.",
-      "milestone": "contract-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.quick_links.create",
+      "testFile": "tests/test_system_quicklinks_webhooks.py"
     },
     {
       "family": "platform",
@@ -5181,9 +5179,9 @@
       "family": "platform",
       "method": "POST",
       "path": "/platform/webhooks",
-      "status": "partial",
-      "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.webhooks.create",
+      "testFile": "tests/test_contract_additions.py"
     },
     {
       "family": "platform",
@@ -5332,9 +5330,9 @@
       "family": "platform",
       "method": "PUT",
       "path": "/platform/audience-profiles/{phone}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.audience_profiles.put",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -5396,9 +5394,9 @@
       "family": "platform",
       "method": "PUT",
       "path": "/platform/campaigns/{campaignId}/reply-flow",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.campaigns.set_reply_flow",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -5412,9 +5410,9 @@
       "family": "platform",
       "method": "PUT",
       "path": "/platform/connections/{connection}/call-settings",
-      "status": "partial",
-      "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (acceptTerms, termsLocale) that this SDK does not yet type.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncMessagingClient.voip.update_call_settings",
+      "testFile": "tests/test_contract_additions.py"
     },
     {
       "family": "platform",
@@ -5460,9 +5458,9 @@
       "family": "platform",
       "method": "PUT",
       "path": "/platform/optouts/confirmation-settings",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncClient.opt_outs.update_confirmation_settings",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -5476,9 +5474,9 @@
       "family": "platform",
       "method": "PUT",
       "path": "/platform/projects/{projectId}/customers/{customerId}/signal-custody",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncProjectClient.signal_custody.update_customer",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
@@ -5508,9 +5506,9 @@
       "family": "platform",
       "method": "PUT",
       "path": "/platform/projects/{projectId}/signal-custody",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "covered",
+      "sdkMethod": "AsyncProjectClient.signal_custody.update",
+      "testFile": "tests/test_campaign_contracts.py"
     },
     {
       "family": "platform",
