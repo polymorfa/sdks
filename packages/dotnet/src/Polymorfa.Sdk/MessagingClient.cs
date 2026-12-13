@@ -75,9 +75,18 @@ public sealed class Messages
     {
         InteractiveMessages.Validate(body.Content);
         if (body.Conversation.Id is null && body.Conversation.PhoneNumber is null && body.Conversation.Bsuid is null && body.Conversation.Username is null) throw new PolymorfaValidationException("A conversation identifier is required.", "invalid_parameter");
-        var descriptor = body.Content switch { DescriptorImageContent c => (c.Image, WhatsAppUploadMediaType.Image), DescriptorVideoContent c => (c.Video, WhatsAppUploadMediaType.Video), DescriptorFileContent c => (c.File, WhatsAppUploadMediaType.Document), DescriptorVoiceContent c => (c.Voice, c.Voice.Ptt == true ? WhatsAppUploadMediaType.Ptt : WhatsAppUploadMediaType.Audio), StickerContent c => (c.Sticker, WhatsAppUploadMediaType.Sticker), _ => ((WhatsAppMediaSendDescriptor?)null, default(WhatsAppUploadMediaType)) };
-        if (body.Content is StickerContent { Sticker: null }) throw new PolymorfaConfigurationException("A sticker descriptor is required.");
-        if (descriptor.Item1 is { } media) { media.Validate(descriptor.Item2); options = WhatsAppMediaResource.Version(options); }
+        var (media, kind) = body.Content switch
+        {
+            ImageContent c => (c.Image?.Descriptor, WhatsAppUploadMediaType.Image),
+            VideoContent c => (c.Video?.Descriptor, WhatsAppUploadMediaType.Video),
+            FileContent c => (c.File?.Descriptor, WhatsAppUploadMediaType.Document),
+            VoiceContent c => (c.Voice?.Descriptor, WhatsAppUploadMediaType.Audio),
+            StickerContent c => (c.Sticker?.Descriptor, WhatsAppUploadMediaType.Sticker),
+            _ => (null, default),
+        };
+        if (body.Content is StickerContent sticker) (sticker.Sticker ?? throw new PolymorfaConfigurationException("A sticker is required.")).Validate();
+        media?.Validate(kind);
+        if (media is not null || body.Content is StickerPackContent { StickerPack.Descriptor: not null }) options = WhatsAppMediaResource.Version(options);
         return http.RequestAsync<SuccessEnvelope<MessageResponse>>(HttpMethod.Post, Path(connection, "send"), body, (options ?? new()).WithIdempotency());
     }
     public Task<ApiResponse<SuccessEnvelope<StatusResult>>> MarkSeenAsync(string connection, SeenRequest body, RequestOptions? options = null) => http.RequestAsync<SuccessEnvelope<StatusResult>>(HttpMethod.Post, Path(connection, "seen"), body, options);

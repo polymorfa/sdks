@@ -9,7 +9,7 @@ public sealed record WhatsAppUploadGrant(IReadOnlyList<string> Hosts, Uri Upload
 {
     public override string ToString() => "WhatsAppUploadGrant(redacted)";
 }
-public sealed record WhatsAppUploadLocation(string DirectPath, string Url, string? Handle = null)
+public sealed record WhatsAppUploadLocation(string DirectPath, string Url, string? Handle = null, string? ObjectId = null)
 {
     public override string ToString() => "WhatsAppUploadLocation(redacted)";
 }

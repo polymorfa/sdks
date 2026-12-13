@@ -29,21 +29,21 @@ public sealed partial class Customers : Resource
     internal Customers(HttpTransport http) : base(http) { }
     private static string Path(string customer) => "/platform/customers/" + E(customer);
     public Task<ApiResponse<DataEnvelope<CustomersStatus>>> StatusAsync(string projectId, RequestOptions? options = null) => Get<DataEnvelope<CustomersStatus>>($"/platform/projects/{E(projectId)}/customers/status", options);
-    public Task<ApiResponse<DataEnvelope<CustomersEnablement>>> EnableAsync(string projectId, RequestOptions? options = null) => Post<DataEnvelope<CustomersEnablement>>($"/platform/projects/{E(projectId)}/customers/enable", null, options);
+    public Task<ApiResponse<DataEnvelope<CustomersEnablement>>> EnableAsync(string projectId, RequestOptions? options = null) => Post<DataEnvelope<CustomersEnablement>>($"/platform/projects/{E(projectId)}/customers/enable", null, (options ?? new()).WithIdempotency());
     public Task<ApiResponse<CustomerListEnvelope>> ListAsync(ListCustomersParameters parameters, RequestOptions? options = null) => Get<CustomerListEnvelope>("/platform/customers", options, parameters);
-    public Task<ApiResponse<DataEnvelope<Customer>>> CreateAsync(CreateCustomerRequest? body = null, RequestOptions? options = null) => Post<DataEnvelope<Customer>>("/platform/customers", body ?? new(), options);
+    public Task<ApiResponse<DataEnvelope<Customer>>> CreateAsync(CreateCustomerRequest? body = null, RequestOptions? options = null) => Post<DataEnvelope<Customer>>("/platform/customers", body ?? new(), (options ?? new()).WithIdempotency());
     public Task<ApiResponse<DataEnvelope<Customer>>> RetrieveAsync(string customerId, string projectId, RequestOptions? options = null) => Get<DataEnvelope<Customer>>(Path(customerId), options, new { projectId });
     public Task<ApiResponse<DataEnvelope<Customer>>> UpdateAsync(string customerId, UpdateCustomerRequest body, RequestOptions? options = null) => Patch<DataEnvelope<Customer>>(Path(customerId), body, options);
-    public Task<ApiResponse<DataEnvelope<Customer>>> ArchiveAsync(string customerId, CustomerProjectRequest? body = null, RequestOptions? options = null) => Post<DataEnvelope<Customer>>(Path(customerId) + "/archive", body ?? new(), options);
-    public Task<ApiResponse<DataEnvelope<Customer>>> RestoreAsync(string customerId, CustomerProjectRequest? body = null, RequestOptions? options = null) => Post<DataEnvelope<Customer>>(Path(customerId) + "/restore", body ?? new(), options);
+    public Task<ApiResponse<DataEnvelope<Customer>>> ArchiveAsync(string customerId, CustomerProjectRequest? body = null, RequestOptions? options = null) => Post<DataEnvelope<Customer>>(Path(customerId) + "/archive", body ?? new(), (options ?? new()).WithIdempotency());
+    public Task<ApiResponse<DataEnvelope<Customer>>> RestoreAsync(string customerId, CustomerProjectRequest? body = null, RequestOptions? options = null) => Post<DataEnvelope<Customer>>(Path(customerId) + "/restore", body ?? new(), (options ?? new()).WithIdempotency());
     public Task<ApiResponse<DataEnvelope<IReadOnlyList<CustomerConnection>>>> ListConnectionsAsync(string customerId, string projectId, RequestOptions? options = null) => Get<DataEnvelope<IReadOnlyList<CustomerConnection>>>(Path(customerId) + "/connections", options, new { projectId });
     public Task<ApiResponse<DataEnvelope<IReadOnlyList<CustomerEvent>>>> ListEventsAsync(string customerId, ListCustomerEventsParameters parameters, RequestOptions? options = null) => Get<DataEnvelope<IReadOnlyList<CustomerEvent>>>(Path(customerId) + "/events", options, parameters);
-    public Task<ApiResponse<DataEnvelope<CreatedCustomerPairingLink>>> CreatePairingLinkAsync(string customerId, CreateCustomerPairingLinkRequest? body = null, RequestOptions? options = null) => Post<DataEnvelope<CreatedCustomerPairingLink>>(Path(customerId) + "/pairing-links", body ?? new(), options);
+    public Task<ApiResponse<DataEnvelope<CreatedCustomerPairingLink>>> CreatePairingLinkAsync(string customerId, CreateCustomerPairingLinkRequest? body = null, RequestOptions? options = null) => Post<DataEnvelope<CreatedCustomerPairingLink>>(Path(customerId) + "/pairing-links", body ?? new(), (options ?? new()).WithIdempotency());
     public Task<ApiResponse<DataEnvelope<IReadOnlyList<CustomerPairingLink>>>> ListPairingLinksAsync(string customerId, string projectId, RequestOptions? options = null) => Get<DataEnvelope<IReadOnlyList<CustomerPairingLink>>>(Path(customerId) + "/pairing-links", options, new { projectId });
     public Task<ApiResponse<DataEnvelope<CustomerPairingLink>>> RevokePairingLinkAsync(string customerId, string linkId, string projectId, RequestOptions? options = null) => Http.RequestAsync<DataEnvelope<CustomerPairingLink>>(HttpMethod.Delete, Path(customerId) + "/pairing-links/" + E(linkId), null, options, Query(new { projectId }));
     public Task<ApiResponse<DataEnvelope<CustomerConnection>>> TransferConnectionAsync(string customerId, string connectionId, TransferCustomerConnectionRequest body, RequestOptions? options = null)
     {
         if (!body.Confirm) throw new PolymorfaValidationException("Connection transfer requires confirm:true.", "invalid_parameter");
-        return Post<DataEnvelope<CustomerConnection>>(Path(customerId) + "/connections/" + E(connectionId) + "/transfer", body, options);
+        return Post<DataEnvelope<CustomerConnection>>(Path(customerId) + "/connections/" + E(connectionId) + "/transfer", body, (options ?? new()).WithIdempotency());
     }
 }

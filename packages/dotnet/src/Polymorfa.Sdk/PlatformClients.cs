@@ -127,7 +127,7 @@ public sealed class Events
     public Task<IndexedEventPage<EventRecord>> ListIndexedAsync(ListIndexedEventsParameters parameters, RequestOptions? options = null) => IndexedEventPage<EventRecord>.LoadAsync(http, prefix + "/events", parameters, options ?? new());
     public async Task<ApiResponse<EventReplayReceipt>> ReplayAsync(string id, ReplayEventRequest body, RequestOptions? options = null)
     {
-        var response = await http.RequestAsync<DataEnvelope<EventReplayReceipt>>(HttpMethod.Post, $"{prefix}/events/{Uri.EscapeDataString(id)}/replays", body, options);
+        var response = await http.RequestAsync<DataEnvelope<EventReplayReceipt>>(HttpMethod.Post, $"{prefix}/events/{Uri.EscapeDataString(id)}/replays", body, (options ?? new()).WithIdempotency());
         return new(response.Data.Data, response.Metadata);
     }
     public EventStream Stream(EventStreamOptions? options = null)

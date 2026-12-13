@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 namespace Polymorfa.Sdk;
 
 public sealed record BanSafeHealthProbabilities(decimal Healthy, decimal Limited, decimal Restricted, decimal Banned);
-public sealed record BanSafeHealthPenalties(decimal Conduct, decimal Delivery, decimal Connection, decimal Restriction, decimal Total);
+public sealed record BanSafeHealthPenalties(decimal Conduct, decimal Delivery, decimal Method, decimal Restriction, decimal Total);
 public sealed record BanSafeHealthFactor(string Group, string Key, decimal Penalty, decimal ObservedValue, long SampleSize);
 public sealed record BanSafeHealthExplanation(BanSafeHealthPenalties Penalties, IReadOnlyList<BanSafeHealthFactor> Factors, IReadOnlyList<string> MeasuredGroups, IReadOnlyList<string> MissingGroups);
 public sealed record BanSafeObservedAccountState(string State, string ObservedAt, string Source);
@@ -114,7 +114,7 @@ public sealed class BanSafe : Resource
     public Task<CursorPage<BanSafeFinding>> ListFindingsAsync(ListBanSafeFindingsParameters? parameters = null, RequestOptions? options = null) => Page<BanSafeFinding>("findings", parameters, options);
     public Task<CursorPage<BanSafeEnforcementSummary>> ListEnforcementAsync(ListBanSafeEnforcementParameters? parameters = null, RequestOptions? options = null) => Page<BanSafeEnforcementSummary>("enforcement", parameters, options);
     public Task<CursorPage<BanSafeIncident>> ListIncidentsAsync(ListBanSafeIncidentsParameters? parameters = null, RequestOptions? options = null) => Page<BanSafeIncident>("incidents", parameters, options);
-    public Task<ApiResponse<DataEnvelope<BanSafeIncidentReceipt>>> CreateIncidentAsync(ReportBanSafeIncidentRequest body, RequestOptions options) => Post<DataEnvelope<BanSafeIncidentReceipt>>("/platform/bansafe/incidents", body, options);
+    public Task<ApiResponse<DataEnvelope<BanSafeIncidentReceipt>>> CreateIncidentAsync(ReportBanSafeIncidentRequest body, RequestOptions? options = null) => Post<DataEnvelope<BanSafeIncidentReceipt>>("/platform/bansafe/incidents", body, (options ?? new()).WithIdempotency());
     public Task<ApiResponse<DataEnvelope<BanSafeIncident>>> RetractIncidentAsync(string id, RequestOptions? options = null) => Post<DataEnvelope<BanSafeIncident>>("/platform/bansafe/incidents/" + E(id) + "/retract", null, options);
     public Task<CursorPage<BanSafeClaim>> ListClaimsAsync(ListBanSafeClaimsParameters? parameters = null, RequestOptions? options = null) => Page<BanSafeClaim>("claims", parameters, options);
     public Task<ApiResponse<DataEnvelope<BanSafeClaim>>> GetClaimAsync(string id, RequestOptions? options = null) => Get<DataEnvelope<BanSafeClaim>>("/platform/bansafe/claims/" + E(id), options);

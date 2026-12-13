@@ -7,15 +7,14 @@ public sealed record PlacedCall(string CallId, string Connection, bool Video);
 public sealed record AcceptCallRequest(bool? Exclusive = null, bool? Video = null, string? Participant = null);
 public sealed record AcceptedCall(bool Answered, string AnsweredBy, bool Exclusive);
 public sealed record RejectIncomingCallRequest(string From);
-public sealed record RejectIncomingCallResponse(bool Success, string? Message, System.Text.Json.JsonElement? Data);
 public sealed record RejectCallRequest(string? Participant = null);
 public sealed record LeaveCallRequest(string ConnectionId, string? Participant = null);
 public sealed record AddCallParticipantRequest(string To);
-public sealed record CallParticipant(string Id, bool AudioMuted, bool Video, string State, string? PhoneNumber = null, string? Bsuid = null, string? Username = null, bool? HandRaised = null, bool? Guest = null, string? Name = null);
+public sealed record CallParticipant(string Id, bool AudioMuted, bool Video, string State, string? PhoneNumber = null, string? Bsuid = null, string? Username = null, bool? HandRaised = null);
 public sealed record CreateCallLinkRequest(string Connection, bool? Video = null);
 public sealed record PreviewCallLinkRequest(string Connection, string Token, bool? Video = null);
 public sealed record CreatedCallLink(string Connection, string Token, string Url, bool Video);
-public sealed record PreviewedCallLink(string Connection, bool Video, ConversationReference CreatorConversationIdentity, bool ApprovalRequired, bool IsAdmin);
+public sealed record PreviewedCallLink(string Connection, bool Video, ConversationReference Creator, bool ApprovalRequired, bool IsAdmin);
 public sealed record WaitingRoomControl(string RequestId, string Operation, bool? Enabled = null, string? ParticipantId = null)
 {
     public string Type => "waiting_room_control";
@@ -36,7 +35,13 @@ public sealed record ConnectionCallSettings(bool CallsEnabled, bool ConferenceMo
     /// <summary>Read-only RFC3339 exclusion end. Null is not a coverage guarantee.</summary>
     public string? SimultaneousCallsCoverageExcludedUntil { get; init; }
 }
-public sealed record UpdateCallSettingsRequest(bool? CallsEnabled = null, bool? ConferenceMode = null, string? InboundRoute = null, [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] PatchValue<string> SipTrunkId = default, bool? SipClaim = null, bool? HostCloudApiCalls = null, long? ExpectedRevision = null, bool? SimultaneousCalls = null, bool? AcknowledgeRisk = null);
+public sealed record UpdateCallSettingsRequest(bool? CallsEnabled = null, bool? ConferenceMode = null, string? InboundRoute = null, [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] PatchValue<string> SipTrunkId = default, bool? SipClaim = null, bool? HostCloudApiCalls = null, long? ExpectedRevision = null, bool? SimultaneousCalls = null, bool? AcknowledgeRisk = null)
+{
+    /// <summary>Published simultaneous-call terms version to accept while turning <c>SimultaneousCalls</c> on. Read it with <c>TeamClient.FeatureTerms.ListAsync</c>.</summary>
+    public string? AcceptTerms { get; init; }
+    /// <summary>Language of the accepted terms: <c>en</c> (default) or <c>pt-BR</c>.</summary>
+    public string? TermsLocale { get; init; }
+}
 public sealed record CallReportClient(string Sdk, string Version, string Platform);
 public sealed record CallQuality(int? RttMs = null, int? JitterMs = null, int? PacketsLost = null, int? PacketsReceived = null, int? Reconnects = null, string? AudioCodec = null, string? VideoCodec = null, string? CandidateType = null);
 public sealed record CallReportError(string Code);
@@ -78,7 +83,7 @@ public sealed class Calls
     public Task<ApiResponse<SuccessEnvelope<AcceptedCall>>> AcceptAsync(string callId, AcceptCallRequest? body = null, RequestOptions? options = null) { body ??= new(); Participant(body.Participant); return http.RequestAsync<SuccessEnvelope<AcceptedCall>>(HttpMethod.Post, Path(callId) + "/accept", body, options); }
     /// <summary>One page of the Connection's calls, newest first, with the other party's identity. Records are served from the number's data region; client tokens need the read_calls action.</summary>
     public Task<ApiResponse<ConnectionCallsPage>> ListAsync(string connection, ListConnectionCallsParameters? parameters = null, RequestOptions? options = null) => http.RequestAsync<ConnectionCallsPage>(HttpMethod.Get, $"/messaging/{Uri.EscapeDataString(connection)}/calls", null, options, Resource.Query(parameters ?? new()));
-    public Task<ApiResponse<RejectIncomingCallResponse>> RejectIncomingAsync(string connection, string callId, RejectIncomingCallRequest body, RequestOptions? options = null) => http.RequestAsync<RejectIncomingCallResponse>(HttpMethod.Post, $"/messaging/{Uri.EscapeDataString(connection)}/calls/{Uri.EscapeDataString(callId)}/reject", body, options);
+    public Task<ApiResponse<SuccessResponse>> RejectIncomingAsync(string connection, string callId, RejectIncomingCallRequest body, RequestOptions? options = null) => http.RequestAsync<SuccessResponse>(HttpMethod.Post, $"/messaging/{Uri.EscapeDataString(connection)}/calls/{Uri.EscapeDataString(callId)}/reject", body, options);
     public Task<ApiResponse<SuccessResponse>> RejectAsync(string callId, RejectCallRequest? body = null, RequestOptions? options = null) { Participant(body?.Participant); return http.RequestAsync<SuccessResponse>(HttpMethod.Post, Path(callId) + "/reject", body?.Participant is null ? null : body, options); }
     public Task<ApiResponse<SuccessResponse>> LeaveAsync(string callId, LeaveCallRequest body, RequestOptions? options = null) { Connection(body.ConnectionId); Participant(body.Participant); return http.RequestAsync<SuccessResponse>(HttpMethod.Post, Path(callId) + "/leave", body, options); }
     public Task<ApiResponse<SuccessResponse>> EndAsync(string callId, RequestOptions? options = null) => http.RequestAsync<SuccessResponse>(HttpMethod.Delete, Path(callId), null, options);
@@ -106,6 +111,7 @@ public sealed class Calls
     {
         http.Credential.RequireServer(); NonEmpty(connection, "connection");
         if (body.CallsEnabled is null && body.ConferenceMode is null && body.InboundRoute is null && !body.SipTrunkId.IsSpecified && body.SipClaim is null && body.HostCloudApiCalls is null && body.SimultaneousCalls is null || body.ExpectedRevision < 0 || body.InboundRoute is not null && body.InboundRoute is not ("clients" or "sip_trunk")) throw new PolymorfaValidationException("Invalid call settings update.", "invalid_parameter");
+        if (body.AcceptTerms is { } terms && (string.IsNullOrWhiteSpace(terms) || terms.Length > 100) || body.TermsLocale is not (null or "en" or "pt-BR")) throw new PolymorfaValidationException("AcceptTerms must be a terms version of 1 to 100 characters and TermsLocale must be en or pt-BR.", "invalid_parameter");
         return http.RequestAsync<SuccessEnvelope<ConnectionCallSettings>>(HttpMethod.Put, $"/platform/connections/{Uri.EscapeDataString(connection)}/call-settings", body, options);
     }
     public Task<ApiResponse<SuccessResponse>> ReportAsync(string callId, CallReportRequest body, RequestOptions? options = null)

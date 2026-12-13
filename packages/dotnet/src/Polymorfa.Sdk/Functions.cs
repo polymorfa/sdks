@@ -71,9 +71,10 @@ public sealed class FunctionInvocations
     internal FunctionInvocations(FunctionTransport api) => this.api = api;
     public Task<ApiResponse<FunctionPage<FunctionInvocation>>> ListAsync(string functionId, ListFunctionsParameters? parameters = null, RequestOptions? options = null) => api.Request<FunctionPage<FunctionInvocation>>(HttpMethod.Get, "/" + FunctionTransport.Id(functionId) + "/invocations", parameters, options);
     public Task<ApiResponse<FunctionInvocation>> RetrieveAsync(string functionId, string invocationId, RequestOptions? options = null) => api.Request<FunctionInvocation>(HttpMethod.Get, "/" + FunctionTransport.Id(functionId) + "/invocations/" + FunctionTransport.Id(invocationId), null, options);
-    public Task<ApiResponse<FunctionInvocationResult>> CreateAsync(string functionId, CreateFunctionInvocationInput input, RequestOptions options)
+    public Task<ApiResponse<FunctionInvocationResult>> CreateAsync(string functionId, CreateFunctionInvocationInput input, RequestOptions? options = null)
     {
-        if (options.IdempotencyKey is null || !Regex.IsMatch(options.IdempotencyKey, "^[\\x21-\\x7e]{1,128}$", RegexOptions.CultureInvariant)) throw FunctionTransport.Invalid("A valid invocation idempotency key is required.");
+        options = (options ?? new()).WithIdempotency();
+        if (!Regex.IsMatch(options.IdempotencyKey!, "^[\\x21-\\x7e]{1,128}$", RegexOptions.CultureInvariant)) throw FunctionTransport.Invalid("A valid invocation idempotency key is required.");
         if (input.DeploymentId is not null) FunctionTransport.Id(input.DeploymentId);
         return api.Request<FunctionInvocationResult>(HttpMethod.Post, "/" + FunctionTransport.Id(functionId) + "/invocations", input, options);
     }
