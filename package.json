@@ -16,7 +16,8 @@
     "examples/calls-example",
     "packages/storage",
     "packages/chat-sdk",
-    "packages/better-notify"
+    "packages/better-notify",
+    "packages/create-polymorfa"
   ],
   "engines": {
     "node": ">=20"

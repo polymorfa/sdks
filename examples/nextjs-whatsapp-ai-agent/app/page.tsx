@@ -1,3 +1,4 @@
+import { title, stack, example } from "../lib/responder";
 import { stat } from "node:fs/promises";
 import { configuration } from "../lib/config";
 import { health } from "../lib/polymorfa";
@@ -73,7 +74,7 @@ export default async function Home() {
       </header>
       <div className="intro">
         <div>
-          <h1>WhatsApp AI agent</h1>
+          <h1>{title}</h1>
           <div className="status">
             <i className={status === "Profile reachable" ? "ok" : ""} />
             {status}
@@ -123,14 +124,11 @@ export default async function Home() {
         <span aria-hidden="true">↳</span>
         <div>
           <h2>Try a direct message</h2>
-          <p>
-            From another number, ask “What time is it in Beirut?” The agent can
-            check the clock before it replies.
-          </p>
+          <p>{example}</p>
         </div>
       </aside>
       <footer>
-        Next.js + Vercel AI SDK <a href="/">Recheck connection ↻</a>
+        {stack} <a href="/">Recheck connection ↻</a>
       </footer>
     </main>
   );

@@ -7,6 +7,10 @@ WhatsApp numbers, send and receive messages, handle calls and run campaigns.
 - [Quickstart](https://docs.polymorfa.com/get-started/quickstart)
 - [Changelog](CHANGELOG.md)
 
+## Start a WhatsApp project
+
+[create-polymorfa](packages/create-polymorfa) asks for a TypeScript stack, reply mode, region and package manager. Choose Next.js, Express or Hono, then try a signed message locally without credentials.
+
 ## WhatsApp integrations
 
 - [Vercel Chat SDK adapter](packages/chat-sdk) handles signed WhatsApp events, group conversations, replies and reactions.

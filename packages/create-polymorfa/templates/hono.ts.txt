@@ -1,0 +1,9 @@
+import { serve } from "@hono/node-server";
+import { Hono } from "hono";
+import { POST } from "./lib/route.js";
+
+const app = new Hono();
+app.get("/", (c) => c.json({ webhook: "/api/webhooks/polymorfa" }));
+app.post("/api/webhooks/polymorfa", (c) => POST(c.req.raw));
+const port = Number(process.env.PORT || 3000);
+serve({ fetch: app.fetch, port }, () => console.log("WhatsApp webhook listening on port", port));

@@ -4,7 +4,7 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./style.css";
 
 export const metadata: Metadata = {
-  title: "WhatsApp agent | Polymorfa",
+  title: "WhatsApp setup | Polymorfa",
   description: "Check your connection and set up signed WhatsApp events.",
   robots: { index: false, follow: false },
 };

@@ -1,0 +1,20 @@
+export const title = "WhatsApp bot";
+export const stack = "Next.js + Polymorfa";
+export const example = "From another number, send /help to see the available commands.";
+
+export async function reply(text: string) {
+  switch (text.trim().toLowerCase()) {
+    case "/help":
+      return "Send /ping to check the connection or /hours for opening hours.";
+    case "/ping":
+      return "Pong!";
+    case "/hours":
+      return "We’re open Monday to Friday, 9 AM to 5 PM UTC.";
+    default:
+      return "Hi! Send /help for a list of commands.";
+  }
+}
+
+export function responder(_env: Record<string, string | undefined>) {
+  return { checks: {}, generate: reply };
+}

@@ -1,3 +1,4 @@
+import { responder } from "./responder";
 const hosts = {
   eu: "https://eu.messaging.polymorfa.com",
   br: "https://br.messaging.polymorfa.com",
@@ -9,7 +10,7 @@ export function configuration(env: Env) {
   const connection = env.POLYMORFA_CONNECTION_ID?.trim();
   const key = env.POLYMORFA_API_KEY?.trim();
   const secret = env.POLYMORFA_WEBHOOK_SECRET?.trim();
-  const openai = env.OPENAI_API_KEY?.trim();
+  const bot = responder(env);
   const url = env.UPSTASH_REDIS_REST_URL?.trim();
   const token = env.UPSTASH_REDIS_REST_TOKEN?.trim();
   const local = env.NODE_ENV === "development" && !env.VERCEL;
@@ -35,7 +36,7 @@ export function configuration(env: Env) {
     POLYMORFA_CONNECTION_ID: validConnection,
     POLYMORFA_API_KEY: !!key && !/[\r\n]/.test(key),
     POLYMORFA_WEBHOOK_SECRET: !!secret,
-    OPENAI_API_KEY: !!openai,
+    ...bot.checks,
     UPSTASH_REDIS_REST_URL: !!url && URL.parse(url)?.protocol === "https:",
     UPSTASH_REDIS_REST_TOKEN: !!token,
   };
@@ -44,8 +45,7 @@ export function configuration(env: Env) {
     local,
     messaging,
     secret,
-    openai,
-    model: env.OPENAI_MODEL?.trim() || "gpt-4.1-mini",
+    generate: bot.generate,
     redis,
     memory,
     host,
