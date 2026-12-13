@@ -12,7 +12,6 @@ use Psr\Http\Message\{ResponseInterface,StreamInterface};
 /** Customer application HTTP boundary; never imports or owns Signal core keys. */
 final class SignalSidecarClient implements \JsonSerializable
 {
-    public const SOURCE_COMMIT = '61209057729b002a2122b898d744a8813a702fc7';
     private readonly string $baseUrl;
     private readonly ClientInterface $http;
     public function __construct(string $url, #[\SensitiveParameter] private readonly string $secret, ?ClientInterface $http = null, private readonly float $timeout = 30)

@@ -27,7 +27,7 @@ Some features need another package. Install only what you use:
 ```php
 use Polymorfa\{Credential, MessagingClient};
 
-$messaging = new MessagingClient(Credential::teamApiKey(getenv('POLYMORFA_API_KEY')));
+$messaging = new MessagingClient(Credential::teamApiKey((string) getenv('POLYMORFA_API_KEY')));
 
 $sent = $messaging->messages->send('support', [
     'conversation' => ['phoneNumber' => '+15551234567'],
@@ -54,7 +54,7 @@ echo $sent->data['data']['id'] ?? '', ' ', $sent->metadata->requestId;
 ```php
 use Polymorfa\{Client, Credential};
 
-$client = new Client(Credential::teamApiKey(getenv('POLYMORFA_API_KEY')));
+$client = new Client(Credential::teamApiKey((string) getenv('POLYMORFA_API_KEY')));
 $project = $client->project('00000000-0000-4000-8000-000000000001');
 
 foreach ($project->events->list(['limit' => 25]) as $event) {
@@ -346,12 +346,12 @@ Verify the original request body before you parse it. With Laravel:
 
 ```php
 use Illuminate\Http\Request;
-use Polymorfa\{WebhookRequest, WebhookSignatureException};
+use Polymorfa\{ValidationException, WebhookRequest, WebhookSignatureException};
 
 Route::post('/webhooks/polymorfa', function (Request $request) {
     try {
         $event = WebhookRequest::fromLaravel($request, config('services.polymorfa.webhook_secret'));
-    } catch (WebhookSignatureException) {
+    } catch (WebhookSignatureException | ValidationException) {
         abort(400);
     }
     $known = $event->knownEvent();
@@ -375,7 +375,7 @@ Read events over a connection instead of a webhook. Your team needs access to th
 
 ```php
 foreach ($project->events->stream(types: ['message.received']) as $item) {
-    echo $item->cursor, "\n";
+    echo $item['cursor'], "\n";
 }
 ```
 
@@ -429,11 +429,11 @@ $customer = $client->customers->create([
     'name' => 'Acme',
     'externalCustomerId' => 'acme-42',
 ]);
-$link = $client->customers->createPairingLink($customer->data['id'], [
+$link = $client->customers->createPairingLink($customer->data['data']['id'], [
     'projectId' => $projectId,
     'methods' => ['qr', 'phone'],
 ]);
-echo $link->data['url'];
+echo $link->data['data']['url'];
 ```
 
 The pairing link URL appears only in the first response.

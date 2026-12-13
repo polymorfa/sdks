@@ -2552,7 +2552,7 @@
             "license": [
                 "MIT"
             ],
-            "description": "Handwritten Polymorfa server SDK for PHP",
+            "description": "Polymorfa server SDK for PHP",
             "transport-options": {
                 "symlink": true,
                 "relative": true

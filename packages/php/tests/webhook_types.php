@@ -27,12 +27,20 @@ function typedWebhookConsumer(Polymorfa\WebhookEvent $event): void
             }
             break;
         case 'campaign.paused':
-            if (isset($known['payload']['reason'])) { typedWebhookString($known['payload']['reason']); }
-            if (isset($known['payload']['code'])) { typedWebhookString($known['payload']['code']); }
+            if (isset($known['payload']['reason'])) {
+                typedWebhookString($known['payload']['reason']);
+            }
+            if (isset($known['payload']['code'])) {
+                typedWebhookString($known['payload']['code']);
+            }
             break;
         case 'campaign.recipient_skipped':
-            if (isset($known['payload']['messageIndex'])) { typedWebhookNumber($known['payload']['messageIndex']); }
-            if (isset($known['payload']['followUpId'])) { typedWebhookString($known['payload']['followUpId']); }
+            if (isset($known['payload']['messageIndex'])) {
+                typedWebhookNumber($known['payload']['messageIndex']);
+            }
+            if (isset($known['payload']['followUpId'])) {
+                typedWebhookString($known['payload']['followUpId']);
+            }
             break;
         case 'campaign.rescheduled':
             typedWebhookNumber($known['payload']['rescheduledAt']);

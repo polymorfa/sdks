@@ -234,7 +234,9 @@ final class Voip extends Resource
     }
     private static function waitingControl(mixed $control): void
     {
-        if (!is_array($control)) throw new ValidationException('Invalid waiting-room control.');
+        if (!is_array($control)) {
+            throw new ValidationException('Invalid waiting-room control.');
+        }
         self::connection($control['requestId'] ?? null);
         $valid = ($control['type'] ?? null) === 'waiting_room_control';
         if (($control['operation'] ?? null) === 'toggle') {
@@ -243,7 +245,9 @@ final class Voip extends Resource
             $target = $control['participantId'] ?? null;
             $valid = $valid && in_array($control['operation'] ?? null, ['admit', 'deny'], true) && !array_key_exists('enabled', $control) && is_string($target) && preg_match('/^[1-9][0-9]{0,18}$/D', $target) === 1;
         }
-        if (!$valid) throw new ValidationException('Invalid waiting-room control.');
+        if (!$valid) {
+            throw new ValidationException('Invalid waiting-room control.');
+        }
     }
     private static function connection(mixed $value): void
     {

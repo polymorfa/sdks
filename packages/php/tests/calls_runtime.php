@@ -10,13 +10,13 @@ function callsCheck(bool $condition, string $message): void
         throw new RuntimeException($message);
     }
 }
-$guest = Polymorfa\CallParticipant::fromArray(['id'=>'123','audioMuted'=>false,'video'=>false,'state'=>'connected','guest'=>true,'name'=>'<Ada Guest>']);
+$guest = Polymorfa\CallParticipant::fromArray(['id' => '123','audioMuted' => false,'video' => false,'state' => 'connected','guest' => true,'name' => '<Ada Guest>']);
 callsCheck($guest?->guest === true && $guest->label() === '<Ada Guest>' && $guest->phoneNumber === null, 'Guest metadata without a phone');
-foreach ([[['name'=>'','phoneNumber'=>'+15550001'], '+15550001'], [['name'=>''], '123'], [['name'=>'','phoneNumber'=>'','username'=>'nickname'], 'nickname'], [['name'=>'0'], '0']] as [$metadata,$label]) {
-    $participant=Polymorfa\CallParticipant::fromArray(array_merge(['id'=>'123','audioMuted'=>false,'video'=>false,'state'=>'connected','guest'=>true],$metadata));
-    callsCheck($participant?->label()===$label, 'Empty guest name uses a visible fallback while nonempty names are preserved');
+foreach ([[['name' => '','phoneNumber' => '+15550001'], '+15550001'], [['name' => ''], '123'], [['name' => '','phoneNumber' => '','username' => 'nickname'], 'nickname'], [['name' => '0'], '0']] as [$metadata,$label]) {
+    $participant = Polymorfa\CallParticipant::fromArray(array_merge(['id' => '123','audioMuted' => false,'video' => false,'state' => 'connected','guest' => true], $metadata));
+    callsCheck($participant?->label() === $label, 'Empty guest name uses a visible fallback while nonempty names are preserved');
 }
-callsCheck(Polymorfa\CallParticipant::fromArray(['id'=>'123','audioMuted'=>false,'video'=>false,'state'=>'connected','guest'=>'true']) === null, 'Malformed guest marker');
+callsCheck(Polymorfa\CallParticipant::fromArray(['id' => '123','audioMuted' => false,'video' => false,'state' => 'connected','guest' => 'true']) === null, 'Malformed guest marker');
 $old = Credential::projectToken('pmfa_pt_AAECAwQFBgcICQoLDA0ODxAREhM73f-k');
 $fresh = Credential::projectToken('pmfa_pt_YmJiYmJiYmJiYmJiYmJiYmJiYmKK0GQs');
 $now = 100.;
@@ -251,7 +251,9 @@ final class CallsTestSocket implements Polymorfa\PollingCallSocket
             return null;
         }
         $frame = array_shift($this->frames);
-        if ($frame instanceof Closure) { $frame = $frame($this); }
+        if ($frame instanceof Closure) {
+            $frame = $frame($this);
+        }
         if ($frame instanceof Throwable) {
             throw $frame;
         }
@@ -384,50 +386,50 @@ try {
 }
 callsCheck(count($secondMedia->sent) === $beforeModeration, 'No moderation write before fresh authority');
 callsCheck($mediaAttempt === 2 && count($secondMedia->sent) === 1 && json_decode($firstMedia->sent[0]['data'], true)['connectionId'] === json_decode($secondMedia->sent[0]['data'], true)['connectionId'], 'Unknown media command is not replayed on stable-ID reattach');
-$secondMedia->frames[] = ['type'=>'waiting_room','state'=>['enabled'=>true,'isAdmin'=>true,'inWaitingRoom'=>false,'users'=>[]]];
+$secondMedia->frames[] = ['type' => 'waiting_room','state' => ['enabled' => true,'isAdmin' => true,'inWaitingRoom' => false,'users' => []]];
 $effects->poll();
 $secondMedia->frames[] = static function (CallsTestSocket $socket): array {
-    $sent=json_decode($socket->sent[array_key_last($socket->sent)]['data'],true);
-    return ['type'=>'waiting_room_result','requestId'=>$sent['requestId'],'ok'=>false,'code'=>'waiting_room_target_unavailable'];
+    $sent = json_decode($socket->sent[array_key_last($socket->sent)]['data'], true);
+    return ['type' => 'waiting_room_result','requestId' => $sent['requestId'],'ok' => false,'code' => 'waiting_room_target_unavailable'];
 };
 try {
     $effectCall->denyParticipant('123');
     throw new RuntimeException('Expected provider refusal.');
 } catch (Polymorfa\ConflictException $error) {
-    callsCheck($error->errorCode==='waiting_room_target_unavailable' && $effectCall->waitingRoom?->isAdmin===true, 'Ordinary moderation refusal retains current authority');
+    callsCheck($error->errorCode === 'waiting_room_target_unavailable' && $effectCall->waitingRoom?->isAdmin === true, 'Ordinary moderation refusal retains current authority');
 }
-$secondMedia->frames[] = ['type'=>'error','code'=>'authentication_failed'];
+$secondMedia->frames[] = ['type' => 'error','code' => 'authentication_failed'];
 try {
     $effectCall->admitParticipant('123');
     throw new RuntimeException('Expected media authentication error frame.');
 } catch (Polymorfa\AuthenticationException $error) {
-    callsCheck($error->errorCode==='authentication_failed' && $effectCall->waitingRoom===null, 'Media error frame clears moderation authority before throwing');
+    callsCheck($error->errorCode === 'authentication_failed' && $effectCall->waitingRoom === null, 'Media error frame clears moderation authority before throwing');
 }
-$beforeErrorRetry=count($secondMedia->sent);
+$beforeErrorRetry = count($secondMedia->sent);
 try {
     $effectCall->denyParticipant('123');
     throw new RuntimeException('Expected fresh authority after media error frame.');
 } catch (Polymorfa\ConflictException $error) {
-    callsCheck($error->errorCode==='waiting_room_admin_required', 'Media error frame blocks subsequent moderation');
+    callsCheck($error->errorCode === 'waiting_room_admin_required', 'Media error frame blocks subsequent moderation');
 }
-callsCheck(count($secondMedia->sent)===$beforeErrorRetry, 'No moderation write after media error frame');
-$secondMedia->frames[] = ['type'=>'waiting_room','state'=>['enabled'=>true,'isAdmin'=>true,'inWaitingRoom'=>false,'users'=>[]]];
+callsCheck(count($secondMedia->sent) === $beforeErrorRetry, 'No moderation write after media error frame');
+$secondMedia->frames[] = ['type' => 'waiting_room','state' => ['enabled' => true,'isAdmin' => true,'inWaitingRoom' => false,'users' => []]];
 $effects->poll();
-$secondMedia->frames[] = new Polymorfa\ConnectionException('lost during moderation','connection_error');
+$secondMedia->frames[] = new Polymorfa\ConnectionException('lost during moderation', 'connection_error');
 try {
     $effectCall->admitParticipant('123');
     throw new RuntimeException('Expected moderation socket failure.');
 } catch (Polymorfa\ConnectionException) {
-    callsCheck($effectCall->waitingRoom===null, 'Pending moderation socket failure clears authority immediately');
+    callsCheck($effectCall->waitingRoom === null, 'Pending moderation socket failure clears authority immediately');
 }
-$beforeModeration=count($secondMedia->sent);
+$beforeModeration = count($secondMedia->sent);
 try {
     $effectCall->denyParticipant('123');
     throw new RuntimeException('Expected fresh authority after socket failure.');
 } catch (Polymorfa\ConflictException $error) {
-    callsCheck($error->errorCode==='waiting_room_admin_required', 'Lost socket authority cannot authorize another command');
+    callsCheck($error->errorCode === 'waiting_room_admin_required', 'Lost socket authority cannot authorize another command');
 }
-callsCheck(count($secondMedia->sent)===$beforeModeration, 'Lost authority blocks moderation writes');
+callsCheck(count($secondMedia->sent) === $beforeModeration, 'Lost authority blocks moderation writes');
 $before = count($secondMedia->sent);
 $cancelled = new CancellationToken();
 $cancelled->cancel();

@@ -381,10 +381,14 @@ final class HttpTransport
     /** @param mixed $value @return mixed */
     private static function redactError(mixed $value): mixed
     {
-        if (is_string($value)) return preg_replace('/pmfa_[A-Za-z0-9_-]+/', '[REDACTED]', $value);
-        if (is_array($value)) foreach ($value as $key => $child) {
-            $normalized = strtolower((string) preg_replace('/[^a-z0-9]/i', '', (string) $key));
-            $value[$key] = in_array($normalized, ['authorization','apikey','projecttoken','clienttoken','credential','token','secret'], true) ? '[REDACTED]' : self::redactError($child);
+        if (is_string($value)) {
+            return preg_replace('/pmfa_[A-Za-z0-9_-]+/', '[REDACTED]', $value);
+        }
+        if (is_array($value)) {
+            foreach ($value as $key => $child) {
+                $normalized = strtolower((string) preg_replace('/[^a-z0-9]/i', '', (string) $key));
+                $value[$key] = in_array($normalized, ['authorization','apikey','projecttoken','clienttoken','credential','token','secret'], true) ? '[REDACTED]' : self::redactError($child);
+            }
         }
         return $value;
     }

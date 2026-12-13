@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+
 namespace Polymorfa;
 
 /** Beta native Number cache shapes. Graph resources remain separate.
@@ -16,5 +17,7 @@ final class OfficialRound2Models
 {
     // Informational values of the open nullable QuickLink errorCode, never PublicError.
     public const READINESS_CODES = ['meta_credentials_invalid','meta_phone_not_registered','meta_webhook_not_subscribed','meta_payment_method_missing','meta_quality_flagged','meta_readiness_unknown'];
-    private function __construct() {}
+    private function __construct()
+    {
+    }
 }

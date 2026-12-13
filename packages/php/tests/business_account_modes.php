@@ -23,7 +23,9 @@ foreach ([[], ['connection' => 'demo', 'accountType' => 1, 'primaryPlatform' => 
 $encryptionCases = [];
 foreach (['end_to_end', 'hybrid', 'not_end_to_end', null] as $encryption) {
     $profile = ['id' => '123', 'address' => '', 'email' => '', 'description' => '', 'websites' => [], 'coverPhotoId' => '', 'categories' => [], 'options' => (object) [], 'hoursTimeZone' => '', 'hours' => []];
-    if ($encryption !== null) { $profile['encryption'] = $encryption; }
+    if ($encryption !== null) {
+        $profile['encryption'] = $encryption;
+    }
     $body = ['success' => true, 'data' => $profile];
     // The PHP public model returns JSON objects as associative maps.
     $expected = json_decode(json_encode($body, JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);

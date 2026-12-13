@@ -7,7 +7,6 @@ namespace Polymorfa\Storage;
 final class Schema
 {
     public const VERSION = 3;
-    public const SOURCE_SDK_COMMIT = 'd80b581c9df122411e9149a7e39a33700a51571c';
     /** @return array{name:string,key:list<string>,fields:array<string,string>,indexes:list<array{name:string,equals:list<string>,sort:string}>} */
     public static function definition(string $entity): array
     {
