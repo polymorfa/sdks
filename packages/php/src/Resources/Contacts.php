@@ -9,7 +9,6 @@ use Polymorfa\{ApiResponse, Models, RequestOptions};
 /**
  * @phpstan-import-type Contact from Models
  * @phpstan-import-type ContactCheck from Models
- * @phpstan-import-type Identity from Models
  * @phpstan-import-type UserInfo from Models
  * @phpstan-import-type BusinessProfile from Models
  * @phpstan-import-type Success from Models
@@ -31,10 +30,10 @@ final class Contacts extends Resource
         return $this->request('GET', $this->path($connection).'/check', query: ['phone' => is_string($phone) ? $phone : implode(',', $phone)], options:$options);
     }
     /**
- * @return ApiResponse<array{success:bool,data:array{hash:string,contacts:list<Identity>}}> */
+ * @return ApiResponse<array{success:bool,data:array{hash:string,contacts:list<array{id:string,phoneNumber?:string,bsuid?:string,username?:string}>}}> */
     public function blocklist(string $connection, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<array{success:bool,data:array{hash:string,contacts:list<Identity>}}> */
+        /** @var ApiResponse<array{success:bool,data:array{hash:string,contacts:list<array{id:string,phoneNumber?:string,bsuid?:string,username?:string}>}}> */
         return $this->request('GET', $this->path($connection).'/blocked', options:$options);
     }
     /**
@@ -59,10 +58,10 @@ final class Contacts extends Resource
         return $this->request('GET', $this->path($connection, $contactId).'/info', options:$options);
     }
     /**
- * @return ApiResponse<array{success:bool,data:list<string>}> */
+ * @return ApiResponse<array{success:bool,data:list<array{id?:string,phoneNumber?:string,device:int}>}> */
     public function devices(string $connection, string $contactId, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<array{success:bool,data:list<string>}> */
+        /** @var ApiResponse<array{success:bool,data:list<array{id?:string,phoneNumber?:string,device:int}>}> */
         return $this->request('GET', $this->path($connection, $contactId).'/devices', options:$options);
     }
     /**

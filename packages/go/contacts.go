@@ -26,13 +26,16 @@ type ContactPicture struct {
 }
 type ContactUserInfo struct {
 	ConversationReference
-	Status       string `json:"status"`
-	PictureID    string `json:"pictureId"`
-	VerifiedName string `json:"verifiedName"`
-	Devices      []struct {
-		ConversationReference
-		Device int `json:"device"`
-	} `json:"devices"`
+	Status       string          `json:"status"`
+	PictureID    string          `json:"pictureId"`
+	VerifiedName string          `json:"verifiedName"`
+	Devices      []ContactDevice `json:"devices"`
+}
+
+// ContactDevice is one WhatsApp device of a contact. Device 0 is the phone.
+type ContactDevice struct {
+	ConversationReference
+	Device int `json:"device"`
 }
 type BusinessProfileCategory struct {
 	ID   string `json:"id"`
@@ -80,8 +83,8 @@ func (r *Contacts) Picture(ctx context.Context, s, id string, o ...RequestOption
 func (r *Contacts) Info(ctx context.Context, s, id string, o ...RequestOptions) (Response[Envelope[ContactUserInfo]], error) {
 	return request[Envelope[ContactUserInfo]](ctx, r.t, "GET", contactPath(s, id)+"/info", nil, nil, options(o))
 }
-func (r *Contacts) Devices(ctx context.Context, s, id string, o ...RequestOptions) (Response[Envelope[[]string]], error) {
-	return request[Envelope[[]string]](ctx, r.t, "GET", contactPath(s, id)+"/devices", nil, nil, options(o))
+func (r *Contacts) Devices(ctx context.Context, s, id string, o ...RequestOptions) (Response[Envelope[[]ContactDevice]], error) {
+	return request[Envelope[[]ContactDevice]](ctx, r.t, "GET", contactPath(s, id)+"/devices", nil, nil, options(o))
 }
 func (r *Contacts) BusinessProfile(ctx context.Context, s, id string, o ...RequestOptions) (Response[Envelope[BusinessProfile]], error) {
 	return request[Envelope[BusinessProfile]](ctx, r.t, "GET", contactPath(s, id)+"/business-profile", nil, nil, options(o))

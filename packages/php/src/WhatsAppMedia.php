@@ -62,7 +62,7 @@ final class WhatsAppMedia
             if ($name === null) {
                 continue;
             }
-            // Known bytes fields encoded with another wire type are ignored like the pinned TS reader.
+            // Known bytes fields encoded with another wire type are ignored.
             if ($name === 'fileLength') {
                 if ($wire !== 0) {
                     continue;

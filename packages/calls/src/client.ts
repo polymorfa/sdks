@@ -1,3 +1,4 @@
+import type { MessagingRegion } from "./region.js";
 import { CALLS_SDK_VERSION, reportPlatform } from "./diagnostics.js";
 import { HttpCallsApi, type CallsApi, type FetchLike } from "./api.js";
 import {
@@ -42,7 +43,9 @@ export interface CallsClientOptions {
    * tokens and server credentials.
    */
   readonly clientTokenConnection?: string;
-  /** Defaults to `https://api.polymorfa.com`. */
+  /** Region of the Connection. Defaults to `eu`. */
+  readonly region?: MessagingRegion;
+  /** Replaces the Messaging API origin for `region`. */
   readonly baseUrl?: string;
   /** Media reattach attempts after an unexpected drop. Default 3. */
   readonly reconnectAttempts?: number;
@@ -162,6 +165,7 @@ export class CallsClient extends Emitter<ClientEvents> {
           ? {}
           : { clientTokenConnection: options.clientTokenConnection }),
         token: credential!,
+        ...(options.region === undefined ? {} : { region: options.region }),
         ...(options.baseUrl === undefined ? {} : { baseUrl: options.baseUrl }),
         ...(options.fetch === undefined ? {} : { fetch: options.fetch }),
         ...(options.now === undefined ? {} : { now: options.now }),

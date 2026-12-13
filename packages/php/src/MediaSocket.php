@@ -14,26 +14,24 @@ final class MediaSocket
     public bool $connected = false;
     public int $sampleRate = 16000;
     public bool $video = false;
-    /** @param callable(string,?string,float):CallSocket|null $connector */
+    /** @param 'eu'|'br' $region
+     * @param callable(string,?string,float):CallSocket|null $connector */
     public function __construct(
         private readonly Credential $credential,
         string $callId,
         public readonly string $connectionId,
         private readonly ?string $participant = null,
-        string $baseUrl = 'https://api.polymorfa.com',
+        string $region = 'eu',
+        ?string $baseUrl = null,
         private readonly float $readyTimeout = 10,
         ?callable $connector = null
     ) {
-        $parsed = parse_url($baseUrl);
-        if ($parsed === false || !isset($parsed['host'],$parsed['scheme']) || !in_array($parsed['scheme'], ['http','https'], true)
-            || isset($parsed['user']) || isset($parsed['pass']) || isset($parsed['query']) || isset($parsed['fragment'])
-            || !in_array($parsed['path'] ?? '', ['','/'], true)
-            || ($parsed['scheme'] === 'http' && !in_array($parsed['host'], ['localhost','127.0.0.1','[::1]'], true))
-            || $callId === '' || !preg_match('/^[A-Za-z0-9_-]{8,64}$/D', $connectionId) || $readyTimeout <= 0 || !is_finite($readyTimeout)
+        $origin = ApiHosts::resolve($region, $baseUrl)->messaging;
+        if ($callId === '' || !preg_match('/^[A-Za-z0-9_-]{8,64}$/D', $connectionId) || $readyTimeout <= 0 || !is_finite($readyTimeout)
             || ($participant !== null && ($credential->kind === 'client_token' || !preg_match('/^[A-Za-z0-9._:@-]{1,128}$/D', $participant)))) {
             throw new ConfigurationException('mediaSocket');
         }
-        $this->url = preg_replace('/^http/', 'ws', rtrim($baseUrl, '/')).'/voip/calls/'.rawurlencode($callId).'/media';
+        $this->url = preg_replace('/^http/', 'ws', $origin).'/voip/calls/'.rawurlencode($callId).'/media';
         $this->connector = \Closure::fromCallable($connector ?? static fn (string $url, ?string $protocol, float $timeout): CallSocket => new NativeCallSocket($url, $protocol, $timeout));
     }
     public function connect(?CancellationToken $cancellation = null): void

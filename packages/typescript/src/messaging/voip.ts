@@ -41,6 +41,8 @@ const CALL_SETTING_KEYS: ReadonlySet<string> = new Set([
   "hostCloudApiCalls",
   "simultaneousCalls",
   "acknowledgeRisk",
+  "acceptTerms",
+  "termsLocale",
   "expectedRevision",
 ]);
 const REPORT_SDK_PATTERN = /^[a-z0-9@/._-]{1,32}$/;
@@ -508,6 +510,21 @@ export class VoipResource {
       if (value !== undefined && typeof value !== "boolean") {
         throw new PolymorfaValidationError(`${name} must be a boolean.`);
       }
+    }
+    if (
+      body.acceptTerms !== undefined &&
+      (!nonEmpty(body.acceptTerms) || body.acceptTerms.length > 100)
+    ) {
+      throw new PolymorfaValidationError(
+        "acceptTerms must be a terms version of 1 to 100 characters.",
+      );
+    }
+    if (
+      body.termsLocale !== undefined &&
+      body.termsLocale !== "en" &&
+      body.termsLocale !== "pt-BR"
+    ) {
+      throw new PolymorfaValidationError("termsLocale must be en or pt-BR.");
     }
     if (
       inboundRoute !== undefined &&

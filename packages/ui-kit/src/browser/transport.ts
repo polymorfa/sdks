@@ -10,6 +10,7 @@ import {
   BrowserTimeoutError,
   BrowserValidationError,
 } from "./errors.js";
+import { messagingOrigin, type MessagingRegion } from "./region.js";
 import { ClientTokenManager, type ClientTokenProvider } from "./token.js";
 
 export type BrowserHttpMethod =
@@ -44,6 +45,9 @@ export interface BrowserResponse<T> {
 
 export interface BrowserTransportOptions {
   readonly getClientToken: ClientTokenProvider;
+  /** Region of the Connection. Defaults to `eu`. */
+  readonly region?: MessagingRegion;
+  /** Replaces the Messaging API origin for `region`. */
   readonly baseUrl?: string;
   readonly timeoutMs?: number;
   readonly maxNetworkRetries?: number;
@@ -81,10 +85,9 @@ export class BrowserTransport {
   }
 
   constructor(options: BrowserTransportOptions) {
-    this.#baseUrl = (options.baseUrl ?? "https://api.polymorfa.com").replace(
-      /\/+$/,
-      "",
-    );
+    this.#baseUrl = (
+      options.baseUrl ?? messagingOrigin(options.region)
+    ).replace(/\/+$/, "");
     this.#tokens = new ClientTokenManager(options.getClientToken);
     this.#timeoutMs = positiveInteger(
       options.timeoutMs ?? 15_000,

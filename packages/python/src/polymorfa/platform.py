@@ -30,6 +30,7 @@ from .campaign_contract_resources import custody_request
 from .campaign_contract_response import checked
 from .errors import ConfigurationError, ServerError, TimeoutError, ValidationError
 from .events import EventStream, StreamGap
+from .hosts import ApiService
 from .indexed_events import IndexedEventPage, validate_after_offset
 from .messaging import O, Resource, segment
 from .models import (
@@ -40,6 +41,7 @@ from .models import (
     ConnectionUpdate,
     DataEnvelope,
     Envelope,
+    InspectorClaimReleased,
     PlatformConnection,
 )
 from .platform_core import (
@@ -84,7 +86,9 @@ class Raw:
         query: Mapping[str, QueryValue] | None = None,
         body: object = None,
         options: RequestOptions = O,
+        service: ApiService | None = None,
     ) -> ApiResponse[Json]:
+        """Call a route directly. Set service only for a route newer than this SDK."""
         if self._project_id is not None:
             decoded = unquote(path)
             if (
@@ -97,7 +101,7 @@ class Raw:
                 raise ValidationError("Raw path must be relative to the bound project.")
             path = f"/platform/projects/{segment(self._project_id)}" + path
         return await self._transport.request_json(
-            method, path, query=query, body=body, options=options
+            method, path, query=query, body=body, options=options, service=service
         )
 
     async def paginate(
@@ -110,6 +114,7 @@ class Raw:
         body: object = None,
         options: RequestOptions = O,
         cursor_parameter: str = "cursor",
+        service: ApiService | None = None,
     ) -> RawCursorPage[T]:
         """Decode arbitrary JSON pages while preserving the original request."""
         if (
@@ -123,7 +128,9 @@ class Raw:
         seen = frozenset({cursor}) if isinstance(cursor, str) else frozenset[str]()
 
         async def load(params: dict[str, QueryValue], cursors: frozenset[str]) -> RawCursorPage[T]:
-            response = await self.request(method, path, query=params, body=body, options=options)
+            response = await self.request(
+                method, path, query=params, body=body, options=options, service=service
+            )
             decoded = decode(response.data, response.metadata)
             if not isinstance(decoded, PageResult) or (
                 decoded.next_cursor is not None
@@ -328,6 +335,25 @@ class PlatformConnections(Resource):
             options=SD.options(options, SD.configuration_intent(body)),
         )
 
+    async def release_inspector_claim(
+        self,
+        connection_id: str,
+        *,
+        expected_claimed_at: str | None = None,
+        options: RequestOptions = O,
+    ) -> ApiResponse[DataEnvelope[InspectorClaimReleased]]:
+        """Remove Polymorfa Inspector from the Connection and release its claim.
+
+        ``released`` is false when nothing was claimed. Send ``expected_claimed_at``
+        to act only on the claim you saw.
+        """
+        return await self._request(
+            "POST",
+            f"/platform/connections/{segment(connection_id)}/inspector/claim/release",
+            body={} if expected_claimed_at is None else {"expectedClaimedAt": expected_claimed_at},
+            options=options,
+        )
+
     async def start(
         self, connection_id: str, *, project_id: str | None = None, options: RequestOptions = O
     ) -> ApiResponse[DataEnvelope[ConnectionStarting]]:
@@ -484,7 +510,7 @@ class Events(PlatformResource):
             "POST",
             self._prefix + "/events/" + segment(event_id) + "/replays",
             body=body,
-            options=options,
+            options=options.with_idempotency_key(),
         )
 
     def stream(
@@ -560,7 +586,9 @@ class PlatformWebhooks(PlatformResource):
         self, body: D.CreateWebhook, *, options: RequestOptions = O
     ) -> ApiResponse[D.WebhookCreated]:
         validate_webhook_batching(body)
-        return await self._unwrapped("POST", self._prefix + "/webhooks", body=body, options=options)
+        return await self._unwrapped(
+            "POST", self._prefix + "/webhooks", body=body, options=options.with_idempotency_key()
+        )
 
     async def retrieve(
         self, webhook_id: str, *, options: RequestOptions = O
@@ -574,14 +602,19 @@ class PlatformWebhooks(PlatformResource):
     ) -> ApiResponse[D.WebhookUpdated]:
         validate_webhook_batching(body)
         return await self._unwrapped(
-            "PATCH", self._prefix + "/webhooks/" + segment(webhook_id), body=body, options=options
+            "PATCH",
+            self._prefix + "/webhooks/" + segment(webhook_id),
+            body=body,
+            options=options.with_idempotency_key(),
         )
 
     async def delete(
         self, webhook_id: str, *, options: RequestOptions = O
     ) -> ApiResponse[D.WebhookDeleted]:
         return await self._unwrapped(
-            "DELETE", self._prefix + "/webhooks/" + segment(webhook_id), options=options
+            "DELETE",
+            self._prefix + "/webhooks/" + segment(webhook_id),
+            options=options.with_idempotency_key(),
         )
 
     async def test(
@@ -597,7 +630,7 @@ class PlatformWebhooks(PlatformResource):
             "POST",
             self._prefix + "/webhooks/" + segment(webhook_id) + "/tests",
             body=body or {},
-            options=options,
+            options=options.with_idempotency_key(),
         )
 
     async def rotate_secret(
@@ -607,7 +640,7 @@ class PlatformWebhooks(PlatformResource):
             "POST",
             self._prefix + "/webhooks/" + segment(webhook_id) + "/secret-rotations",
             body=body or {},
-            options=options,
+            options=options.with_idempotency_key(),
         )
 
 
@@ -661,7 +694,7 @@ class WebhookDeliveries(PlatformResource):
             "POST",
             self._prefix + "/webhook-deliveries/" + segment(delivery_id) + "/retry",
             body=body or {},
-            options=options,
+            options=options.with_idempotency_key(),
         )
 
 

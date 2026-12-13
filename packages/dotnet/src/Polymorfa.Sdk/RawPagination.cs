@@ -2,7 +2,10 @@ using System.Text.Json;
 
 namespace Polymorfa.Sdk;
 
-public sealed record RawRequest(HttpMethod Method, string Path, JsonElement? Body = null, RequestOptions? Options = null, IReadOnlyList<KeyValuePair<string, string>>? Query = null);
+public sealed record RawRequest(HttpMethod Method, string Path, JsonElement? Body = null, RequestOptions? Options = null, IReadOnlyList<KeyValuePair<string, string>>? Query = null, ApiService? Service = null)
+{
+    internal static RequestOptions? With(RequestOptions? options, ApiService? service) => service is null ? options : (options ?? new()) with { Service = service };
+}
 public sealed record DecodedRawPage<T>(IReadOnlyList<T> Items, string? NextCursor = null);
 public delegate DecodedRawPage<T> RawPageDecoder<T>(JsonElement body, ResponseMetadata metadata);
 
@@ -30,7 +33,7 @@ public sealed class RawCursorPage<T> : IAsyncEnumerable<T>
         ArgumentNullException.ThrowIfNull(decode);
         request = request with { Body = request.Body?.Clone(), Query = request.Query?.ToArray() };
         if (string.IsNullOrEmpty(cursorParameter)) throw new PolymorfaConfigurationException("A cursor parameter is required.");
-        var response = await http.RequestAsync<JsonElement>(request.Method, request.Path, request.Body, requestCancellation is null ? request.Options : (request.Options ?? new()) with { CancellationToken = requestCancellation.Value }, request.Query).ConfigureAwait(false);
+        var response = await http.RequestAsync<JsonElement>(request.Method, request.Path, request.Body, RawRequest.With(requestCancellation is null ? request.Options : (request.Options ?? new()) with { CancellationToken = requestCancellation.Value }, request.Service), request.Query).ConfigureAwait(false);
         return new(http, request, decode, cursorParameter, response, seenCursors);
     }
     public async Task<RawCursorPage<T>?> NextPageAsync(CancellationToken cancellationToken = default)

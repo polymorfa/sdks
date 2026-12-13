@@ -20,6 +20,17 @@ import type {
 
 type OptOutResponse = Promise<ApiResponse<DataEnvelope<PlatformPayload>>>;
 
+export interface CreateOptOutRequest {
+  /** Phone number in international format. */
+  readonly phone: string;
+  readonly note?: string;
+}
+
+export interface CreateOptOutsRequest {
+  /** At most 1,000 phone numbers. */
+  readonly phones: readonly string[];
+}
+
 const SETTINGS_PATH = "/platform/optouts/settings";
 
 export class OptOutsResource {
@@ -78,12 +89,15 @@ export class OptOutsResource {
     });
   }
 
-  create(body?: PlatformPayload, options: RequestOptions = {}): OptOutResponse {
+  create(
+    body: CreateOptOutRequest,
+    options: RequestOptions = {},
+  ): OptOutResponse {
     return this.write("/platform/optouts", body, options);
   }
 
   createBatch(
-    body?: PlatformPayload,
+    body: CreateOptOutsRequest,
     options: RequestOptions = {},
   ): OptOutResponse {
     return this.write("/platform/optouts/batch", body, options);
@@ -123,13 +137,13 @@ export class OptOutsResource {
 
   private write(
     path: string,
-    body: PlatformPayload | undefined,
+    body: CreateOptOutRequest | CreateOptOutsRequest,
     options: RequestOptions,
   ): OptOutResponse {
     return this.transport.request({
       method: "POST",
       path,
-      ...(body === undefined ? {} : { body }),
+      body,
       ...options,
     });
   }

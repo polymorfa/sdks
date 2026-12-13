@@ -328,7 +328,9 @@ async def test_descriptor_send_selects_revision_and_sticker_is_distinct():
         "/media/a",
         "https://mmg.whatsapp.net/media/a",
     )
-    descriptor = to_whatsapp_media_send_descriptor(upload, width=512, height=512, is_animated=True)
+    descriptor = to_whatsapp_media_send_descriptor(
+        upload, width=512, height=512, sticker_type="animated"
+    )
 
     def handler(request):
         assert request.headers["polymorfa-version"] == "2026-10-14"
@@ -349,7 +351,17 @@ async def test_descriptor_send_selects_revision_and_sticker_is_distinct():
         with pytest.raises(ConfigurationError):
             to_whatsapp_media_send_descriptor(upload, **fields)
     with pytest.raises(ConfigurationError):
-        to_whatsapp_media_send_descriptor(replace(upload, media_type="image"), is_animated=True)
+        to_whatsapp_media_send_descriptor(
+            replace(upload, media_type="image"), sticker_type="animated"
+        )
+    with pytest.raises(ConfigurationError):
+        to_whatsapp_media_send_descriptor(upload, sticker_type="lottie")
+    lottie = replace(upload, mimetype="application/was")
+    assert to_whatsapp_media_send_descriptor(lottie, sticker_type="lottie")["stickerType"] == (
+        "lottie"
+    )
+    with pytest.raises(ConfigurationError):
+        to_whatsapp_media_send_descriptor(lottie)
 
 
 async def test_history_recovery_commands_wire_and_client_token_refusal():

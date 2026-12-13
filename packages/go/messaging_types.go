@@ -26,6 +26,8 @@ type QuotedMessage struct {
 	Text string `json:"text,omitempty"`
 }
 type MediaContent struct {
+	// Descriptor sends a file you encrypted and uploaded yourself. Set exactly
+	// one of Descriptor, URL and Base64.
 	Descriptor *WhatsAppMediaSendDescriptor `json:"-"`
 	URL        string                       `json:"url,omitempty"`
 	Base64     string                       `json:"base64,omitempty"`
@@ -33,6 +35,11 @@ type MediaContent struct {
 	Caption    string                       `json:"caption,omitempty"`
 	Filename   string                       `json:"filename,omitempty"`
 	PTT        *bool                        `json:"ptt,omitempty"`
+	// Thumbnail is a JPEG preview of at most 16 KiB for a video or file sent by
+	// URL or Base64. With Descriptor, set Descriptor.Thumbnail.
+	Thumbnail []byte `json:"thumbnail,omitempty"`
+	// Quality is "standard" or "hd", for images only.
+	Quality string `json:"quality,omitempty"`
 }
 type PollContent struct {
 	Title       string   `json:"title"`
@@ -218,6 +225,7 @@ type OrderStatusContent struct {
 // invariant before transport while leaving API business validation authoritative.
 type MessageContent struct {
 	Sticker               *StickerContent               `json:"sticker,omitempty"`
+	StickerPack           *StickerPackContent           `json:"stickerPack,omitempty"`
 	Text                  *string                       `json:"text,omitempty"`
 	Image                 *MediaContent                 `json:"image,omitempty"`
 	Video                 *MediaContent                 `json:"video,omitempty"`
@@ -264,6 +272,8 @@ type MessageResult struct {
 	Type    string          `json:"type"`
 	Content *MessageContent `json:"content,omitempty"`
 	MediaID string          `json:"mediaId,omitempty"`
+	// HDMessageID identifies the second message of an HD image pair.
+	HDMessageID string `json:"hdMessageId,omitempty"`
 }
 type MessageOperation struct {
 	OperationID   string           `json:"operationId"`
@@ -327,6 +337,20 @@ type Connection struct {
 	CreatedAt      string                       `json:"createdAt"`
 	UpdatedAt      string                       `json:"updatedAt"`
 	OperationID    string                       `json:"operationId,omitempty"`
+	Inspector      *ConnectionInspector         `json:"inspector,omitempty"`
+}
+
+// ConnectionInspector reports whether a team member holds the Connection in
+// Polymorfa Inspector.
+type ConnectionInspector struct {
+	Claim InspectorClaim `json:"claim"`
+}
+
+// InspectorClaim is the claim that ReleaseInspectorClaim releases. Pass
+// ClaimedAt as ExpectedClaimedAt.
+type InspectorClaim struct {
+	Claimed   bool    `json:"claimed"`
+	ClaimedAt *string `json:"claimedAt"`
 }
 type NewChatCapping struct {
 	Enabled       *bool   `json:"enabled"`
@@ -355,6 +379,7 @@ type OperationAccepted struct {
 	Success     bool   `json:"success"`
 	Message     string `json:"message"`
 	OperationID string `json:"operationId"`
+	Immediate   bool   `json:"immediate,omitempty"`
 }
 type HistorySyncPolicy struct {
 	Delivery    *HistorySyncDelivery `json:"delivery,omitempty"`

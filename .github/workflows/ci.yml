@@ -32,8 +32,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run build:workspaces
       - run: npm test
-      - run: node --test scripts/release-policy.test.mjs scripts/php-mirror-publish.test.mjs scripts/release-gate.test.mjs scripts/native-release.test.mjs scripts/native-publish.test.mjs scripts/sync-linear-coverage.test.mjs scripts/passkeys-candidate.test.mjs
-      - run: node --test scripts/sdk-fixture-server.test.mjs scripts/multi-language-coverage.test.mjs examples/calls-example/server-credential.test.mjs scripts/audience-profiles-contract.test.mjs scripts/production-dependencies.test.mjs
+      - run: node --test scripts/release-policy.test.mjs scripts/php-mirror-publish.test.mjs scripts/release-gate.test.mjs scripts/registry-wait.test.mjs scripts/native-release.test.mjs scripts/native-publish.test.mjs scripts/sync-linear-coverage.test.mjs scripts/passkeys-candidate.test.mjs
+      - run: node --test scripts/sdk-fixture-server.test.mjs scripts/multi-language-coverage.test.mjs scripts/sync-contract.test.mjs examples/calls-example/server-credential.test.mjs scripts/audience-profiles-contract.test.mjs scripts/production-dependencies.test.mjs
       - run: python3 scripts/inspect-native-artifacts.test.py
       - run: python3 scripts/prepare-php-mirror.test.py
       - run: npm run build
@@ -42,7 +42,7 @@ jobs:
       - run: npm run verify:doc-snippets -- typescript --negative-test
       - run: npm run check:machine-credentials
       - run: npm run check:coverage
-      - run: node --test scripts/sync-business-account-modes.test.mjs scripts/check-business-account-modes.test.mjs
+      - run: node scripts/sync-contract.mjs --check
       - run: node scripts/check-native-coverage.mjs
       - run: npm run check:functions
       - run: npm run check:names

@@ -8,6 +8,7 @@ import {
 } from "react";
 import {
   PolymorfaClient,
+  type MessagingRegion,
   warnMissingPermission,
   type PolymorfaClientSnapshot,
   type PolymorfaPermission,
@@ -39,6 +40,8 @@ export interface PolymorfaProviderProps {
    * shares it with every component inside.
    */
   readonly tokenEndpoint?: string;
+  /** Region of the Connections your token route serves. Defaults to `eu`. */
+  readonly region?: MessagingRegion;
   /** A client you created yourself; takes precedence over `tokenEndpoint`. */
   readonly client?: PolymorfaClient;
   readonly children?: ReactNode;
@@ -48,6 +51,7 @@ export function PolymorfaProvider({
   appearance,
   locale,
   tokenEndpoint,
+  region,
   client,
   children,
 }: PolymorfaProviderProps) {
@@ -60,6 +64,7 @@ export function PolymorfaProvider({
   );
   const owned = useOwnedClient(
     client === undefined ? tokenEndpoint : undefined,
+    region,
   );
   const resolved = client ?? owned;
   useEffect(() => {
@@ -77,12 +82,17 @@ export function PolymorfaProvider({
 /** One owned client per endpoint, safe under StrictMode. */
 function useOwnedClient(
   tokenEndpoint: string | undefined,
+  region: MessagingRegion | undefined,
 ): PolymorfaClient | undefined {
   return useOwnedController(
     undefined,
     tokenEndpoint === undefined
       ? undefined
-      : () => new PolymorfaClient({ tokenEndpoint }),
+      : () =>
+          new PolymorfaClient({
+            tokenEndpoint,
+            ...(region === undefined ? {} : { region }),
+          }),
   );
 }
 

@@ -7,7 +7,7 @@ use crate::{
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 macro_rules! model{($name:ident{$($field:ident:$ty:ty),*;$($opt:ident:$opt_ty:ty),*$(,)?})=>{#[derive(Clone,Debug,Serialize,Deserialize)]#[serde(rename_all="camelCase")]pub struct $name{$(pub $field:$ty,)*$(#[serde(skip_serializing_if="Option::is_none")]pub $opt:Option<$opt_ty>,)*}}}
-macro_rules! wire_enum{($name:ident{$($variant:ident=$wire:literal),*$(,)?})=>{#[derive(Clone,Copy,Debug,Serialize,Deserialize)]pub enum $name{$(#[serde(rename=$wire)]$variant),*}}}
+macro_rules! wire_enum{($name:ident{$($variant:ident=$wire:literal),*$(,)?})=>{#[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)]#[non_exhaustive] pub enum $name {$(#[serde(rename=$wire)]$variant,)+ #[doc="A value newer than this SDK."] #[serde(untagged)] Unrecognized(String)}}}
 wire_enum!(CustomerStatus{Active="active",Archiving="archiving",Archived="archived"});
 wire_enum!(CustomerListStatus{Active="active",Archiving="archiving",Archived="archived",All="all"});
 wire_enum!(CustomerPairingMethod{Qr="qr",Phone="phone"});
@@ -120,7 +120,7 @@ impl Customers<'_> {
                 &format!("/platform/projects/{}/customers/enable", encode(project)),
                 &[],
                 None,
-                options,
+                options.idempotent(),
             )
             .await
     }
@@ -138,7 +138,7 @@ impl Customers<'_> {
         if let Some(v) = params.limit {
             query.push(("limit", v.to_string()));
         }
-        if let Some(v) = params.status {
+        if let Some(v) = &params.status {
             query.push((
                 "status",
                 serde_json::to_value(v).unwrap().as_str().unwrap().into(),
@@ -168,7 +168,7 @@ impl Customers<'_> {
                 "/platform/customers",
                 &[],
                 Some(body),
-                options,
+                options.idempotent(),
             )
             .await
     }
@@ -210,7 +210,7 @@ impl Customers<'_> {
                 &format!("{}/archive", customer(id)),
                 &[],
                 Some(body),
-                options,
+                options.idempotent(),
             )
             .await
     }
@@ -226,7 +226,7 @@ impl Customers<'_> {
                 &format!("{}/restore", customer(id)),
                 &[],
                 Some(body),
-                options,
+                options.idempotent(),
             )
             .await
     }
@@ -278,7 +278,7 @@ impl Customers<'_> {
                 &format!("{}/pairing-links", customer(id)),
                 &[],
                 Some(body),
-                options,
+                options.idempotent(),
             )
             .await
     }
@@ -339,7 +339,7 @@ impl Customers<'_> {
                 ),
                 &[],
                 Some(body),
-                options,
+                options.idempotent(),
             )
             .await
     }

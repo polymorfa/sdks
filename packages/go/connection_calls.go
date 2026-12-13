@@ -57,11 +57,22 @@ func (p ListConnectionCallsParams) query() url.Values {
 	return q
 }
 
-// ConnectionCalls reads a Connection's call history with the other party's identity.
-// Client tokens need the read_calls action.
+// ConnectionCalls reads a Connection's call history and rejects incoming calls.
 type ConnectionCalls struct{ t *transport }
 
-// List returns one page of the Connection's calls, newest first.
+// List returns one page of the Connection's calls, newest first, with the other
+// party's identity. Client tokens need the read_calls action.
 func (r *ConnectionCalls) List(ctx context.Context, s string, p ListConnectionCallsParams, o ...RequestOptions) (Response[ConnectionCallsPage], error) {
 	return request[ConnectionCallsPage](ctx, r.t, "GET", "/messaging/"+escaped(s)+"/calls", p.query(), nil, options(o))
+}
+
+// RejectConnectionCallRequest names the caller of the call to reject.
+type RejectConnectionCallRequest struct {
+	// From is the caller ID from the call.received event, digits only.
+	From string `json:"from"`
+}
+
+// Reject declines an incoming call on the Connection.
+func (r *ConnectionCalls) Reject(ctx context.Context, s, callID string, b RejectConnectionCallRequest, o ...RequestOptions) (Response[Success], error) {
+	return request[Success](ctx, r.t, "POST", "/messaging/"+escaped(s)+"/calls/"+escaped(callID)+"/reject", nil, b, options(o))
 }

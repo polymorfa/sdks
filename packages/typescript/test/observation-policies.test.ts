@@ -37,16 +37,19 @@ const connectionPolicy: ConnectionObservationPolicy = {
     presenceMode: "events",
     typingMode: "cache",
     labelMode: "project",
+    quickReplyMode: "off",
   },
   override: {
     presenceMode: "inherit",
     typingMode: "off",
     labelMode: "cache",
+    quickReplyMode: "off",
   },
   effective: {
     presenceMode: "events",
     typingMode: "off",
     labelMode: "cache",
+    quickReplyMode: "off",
   },
 };
 
@@ -88,13 +91,13 @@ describe("MessagingClient observation policies", () => {
       readonly presenceMode: "off" | "events" | "cache";
       readonly typingMode: "off" | "events" | "cache";
       readonly labelMode: "off" | "events" | "cache" | "project";
-      readonly quickReplyMode?: "off" | "events" | "cache";
+      readonly quickReplyMode: "off" | "events" | "cache";
     }>();
     expectTypeOf<ConnectionObservationPolicy["override"]>().toEqualTypeOf<{
       readonly presenceMode: "inherit" | "off" | "events" | "cache";
       readonly typingMode: "inherit" | "off" | "events" | "cache";
       readonly labelMode: "inherit" | "off" | "events" | "cache" | "project";
-      readonly quickReplyMode?: "inherit" | "off" | "events" | "cache";
+      readonly quickReplyMode: "inherit" | "off" | "events" | "cache";
     }>();
     expectTypeOf<UpdateProjectObservationPolicyRequest>().toEqualTypeOf<{
       readonly presenceMode: "off" | "events" | "cache";

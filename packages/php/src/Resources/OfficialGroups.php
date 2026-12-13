@@ -22,7 +22,9 @@ final class OfficialGroups extends Resource
     public function setPicture(string $connection, string $group, #[\SensitiveParameter] string $jpeg, ?RequestOptions $options = null): ApiResponse
     {
         $this->server();
-        if (!str_starts_with($jpeg, "\xff\xd8\xff") || strlen($jpeg) > 5 * 1024 * 1024) { throw new \Polymorfa\ValidationException('Provide JPEG bytes up to 5 MiB.'); }
+        if (!str_starts_with($jpeg, "\xff\xd8\xff") || strlen($jpeg) > 5 * 1024 * 1024) {
+            throw new \Polymorfa\ValidationException('Provide JPEG bytes up to 5 MiB.');
+        }
         $boundary = 'polymorfa-'.bin2hex(random_bytes(24));
         $bytes = '--'.$boundary."\r\nContent-Disposition: form-data; name=\"file\"; filename=\"picture.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n".$jpeg."\r\n--".$boundary."--\r\n";
         $body = new \Polymorfa\BinaryRequestBody(static fn (?\Polymorfa\CancellationToken $cancel) => \GuzzleHttp\Psr7\Utils::streamFor($bytes), strlen($bytes), 'multipart/form-data; boundary='.$boundary);

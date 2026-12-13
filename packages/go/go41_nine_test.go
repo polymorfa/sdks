@@ -14,7 +14,7 @@ import (
 	sdk "github.com/polymorfa/sdks/packages/go"
 )
 
-// Independent fixtures follow API f97ad78 / TS 52f10de; none echo requests.
+// These fixtures are independent: none echo the request.
 const go41Group = `{"success":true,"data":{"status":"unknown","syncedAt":null,"checkedAt":null,"capabilities":[{"key":"future.flag","kind":"feature","unit":null,"value":null,"source":null},{"key":"enabled","kind":"feature","unit":null,"value":false,"source":"client_default"}]}}`
 const go41Phone = `{"connection":"connection /x","phone":"+15550000001","online":false,"devices":[{"deviceId":1},{"deviceId":99}]}`
 const go41PhoneSend = `{"connection":"connection /x","to":"+15550000002","messageId":null}`
@@ -38,14 +38,14 @@ func go41Routes() []go41Route {
 		{"getGroupCapabilities", "GET", "/messaging/connection%20%2Fx/groups/group%20%2Fx/capabilities", "", go41Group, 200, false, func(c context.Context, m *sdk.MessagingClient, o *sdk.TeamClient, p sdk.RequestOptions) (any, error) {
 			return m.Groups().GetCapabilities(c, "connection /x", "group /x", p)
 		}},
-		{"getTestingPhone", "GET", "/messaging/connection%20%2Fx/phone", "", go41Phone, 200, true, func(c context.Context, m *sdk.MessagingClient, o *sdk.TeamClient, p sdk.RequestOptions) (any, error) {
-			return m.Testing().GetPhone(c, "connection /x", p)
+		{"getTestingPhone", "GET", "/messaging/testing/projects/p1/connections/connection%20%2Fx/phone", "", go41Phone, 200, true, func(c context.Context, m *sdk.MessagingClient, o *sdk.TeamClient, p sdk.RequestOptions) (any, error) {
+			return m.Testing().GetPhone(c, "p1", "connection /x", p)
 		}},
-		{"sendTestingPhoneMessage", "POST", "/messaging/connection%20%2Fx/phone/messages", `{"to":"+15550000002","text":"hello"}`, go41PhoneSend, 202, true, func(c context.Context, m *sdk.MessagingClient, o *sdk.TeamClient, p sdk.RequestOptions) (any, error) {
-			return m.Testing().SendPhoneMessage(c, "connection /x", sdk.SendTestingPhoneMessageRequest{To: "+15550000002", Text: "hello"}, p)
+		{"sendTestingPhoneMessage", "POST", "/messaging/testing/projects/p1/connections/connection%20%2Fx/phone/messages", `{"to":"+15550000002","text":"hello"}`, go41PhoneSend, 202, true, func(c context.Context, m *sdk.MessagingClient, o *sdk.TeamClient, p sdk.RequestOptions) (any, error) {
+			return m.Testing().SendPhoneMessage(c, "p1", "connection /x", sdk.SendTestingPhoneMessageRequest{To: "+15550000002", Text: "hello"}, p)
 		}},
-		{"unlinkTestingPhoneDevice", "POST", "/messaging/connection%20%2Fx/phone/devices/99/unlink", "", go41Unlink, 200, true, func(c context.Context, m *sdk.MessagingClient, o *sdk.TeamClient, p sdk.RequestOptions) (any, error) {
-			return m.Testing().UnlinkPhoneDevice(c, "connection /x", 99, p)
+		{"unlinkTestingPhoneDevice", "POST", "/messaging/testing/projects/p1/connections/connection%20%2Fx/phone/devices/99/unlink", "", go41Unlink, 200, true, func(c context.Context, m *sdk.MessagingClient, o *sdk.TeamClient, p sdk.RequestOptions) (any, error) {
+			return m.Testing().UnlinkPhoneDevice(c, "p1", "connection /x", 99, p)
 		}},
 		{"listProjectRequestLogs", "GET", "/platform/projects/project%20%2Fx/request-logs", "", go41Logs, 200, true, func(c context.Context, m *sdk.MessagingClient, o *sdk.TeamClient, p sdk.RequestOptions) (any, error) {
 			return o.RequestLogs().List(c, sdk.ListRequestLogsParams{ProjectID: "project /x"}, p)

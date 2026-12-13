@@ -11,7 +11,6 @@ import type { RequestOptions } from "../transport/types.js";
 /**
  * Connection commands for direct history. Download and decode chunks with
  * `downloadHistoryChunk` from `@polymorfa/sdk/history`.
- * @experimental Pending backend alignment.
  */
 export class HistorySyncResource {
   readonly #api: DirectMediaApi;

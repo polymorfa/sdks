@@ -8,6 +8,7 @@ namespace Polymorfa;
  * Polymorfa; zero-knowledge sends use the application's Signal sidecar. */
 final readonly class WhatsAppMediaSendDescriptor implements \JsonSerializable
 {
+    private const STICKER_TYPES = ['image/webp' => ['static', 'animated'], 'application/was' => ['lottie']];
     public function __construct(public string $mediaType, #[\SensitiveParameter] public string $directPath, #[\SensitiveParameter] public string $url, #[\SensitiveParameter] public string $mediaKey, public string $fileSha256, public string $fileEncSha256, public int $fileLength, public string $mimeType, public WhatsAppMediaSendMetadata $metadata = new WhatsAppMediaSendMetadata())
     {
         $this->validate();
@@ -32,7 +33,7 @@ final readonly class WhatsAppMediaSendDescriptor implements \JsonSerializable
                     throw new ConfigurationException('descriptor');
                 }
             }
-            if (isset($wire['isAnimated']) && !is_bool($wire['isAnimated'])) {
+            if (isset($wire['stickerType']) && !in_array($wire['stickerType'], ['static','animated','lottie'], true)) {
                 throw new ConfigurationException('descriptor');
             }
             $decode = static function (mixed $value): string {
@@ -45,8 +46,8 @@ final readonly class WhatsAppMediaSendDescriptor implements \JsonSerializable
                 }
                 return $binary;
             };
-            /** @var array{directPath:string,url:string,mediaKey:string,fileSha256:string,fileEncSha256:string,fileLength:int,mimeType:string,thumbnail?:mixed,waveform?:mixed,width?:int,height?:int,seconds?:int,mediaKeyTimestamp?:int,isAnimated?:bool} $wire */
-            $metadata = new WhatsAppMediaSendMetadata(thumbnail: array_key_exists('thumbnail', $wire) ? $decode($wire['thumbnail']) : null, width:$wire['width'] ?? null, height:$wire['height'] ?? null, seconds:$wire['seconds'] ?? null, waveform:array_key_exists('waveform', $wire) ? $decode($wire['waveform']) : null, mediaKeyTimestamp:$wire['mediaKeyTimestamp'] ?? null, isAnimated:$wire['isAnimated'] ?? null);
+            /** @var array{directPath:string,url:string,mediaKey:string,fileSha256:string,fileEncSha256:string,fileLength:int,mimeType:string,thumbnail?:mixed,waveform?:mixed,width?:int,height?:int,seconds?:int,mediaKeyTimestamp?:int,stickerType?:'static'|'animated'|'lottie'} $wire */
+            $metadata = new WhatsAppMediaSendMetadata(thumbnail: array_key_exists('thumbnail', $wire) ? $decode($wire['thumbnail']) : null, width:$wire['width'] ?? null, height:$wire['height'] ?? null, seconds:$wire['seconds'] ?? null, waveform:array_key_exists('waveform', $wire) ? $decode($wire['waveform']) : null, mediaKeyTimestamp:$wire['mediaKeyTimestamp'] ?? null, stickerType:$wire['stickerType'] ?? null);
             return new self($mediaType, $wire['directPath'], $wire['url'], $decode($wire['mediaKey']), $decode($wire['fileSha256']), $decode($wire['fileEncSha256']), $wire['fileLength'], $wire['mimeType'], $metadata);
         } catch (ConfigurationException $error) {
             throw new ServerException('The API returned an invalid media descriptor.', 'invalid_response');
@@ -89,15 +90,18 @@ final readonly class WhatsAppMediaSendDescriptor implements \JsonSerializable
         if ($extra->mediaKeyTimestamp !== null && ($extra->mediaKeyTimestamp < 1 || $extra->mediaKeyTimestamp > 1099511627776)) {
             throw new ConfigurationException('mediaKeyTimestamp');
         }
-        if ($this->mediaType === 'sticker' && ($this->mimeType !== 'image/webp' || $extra->thumbnail !== null || $extra->seconds !== null || $extra->waveform !== null)) {
+        if ($this->mediaType === 'sticker' && (!isset(self::STICKER_TYPES[$this->mimeType]) || $extra->thumbnail !== null || $extra->seconds !== null || $extra->waveform !== null)) {
             throw new ConfigurationException('mediaType');
         }
-        if ($this->mediaType !== 'sticker' && $extra->isAnimated !== null) {
-            throw new ConfigurationException('isAnimated');
+        if ($extra->stickerType !== null && ($this->mediaType !== 'sticker' || !in_array($extra->stickerType, self::STICKER_TYPES[$this->mimeType], true))) {
+            throw new ConfigurationException('stickerType');
+        }
+        if ($this->mediaType === 'sticker' && $this->mimeType === 'application/was' && $extra->stickerType === null) {
+            throw new ConfigurationException('stickerType', 'An application/was sticker needs stickerType lottie.');
         }
     }
     /** Explicit secret-bearing wire fields; do not log the returned array.
-     * @return array{directPath:string,url:string,mediaKey:string,fileSha256:string,fileEncSha256:string,fileLength:int,mimeType:string,thumbnail?:string,waveform?:string,width?:int,height?:int,seconds?:int,mediaKeyTimestamp?:int,isAnimated?:bool} */
+     * @return array{directPath:string,url:string,mediaKey:string,fileSha256:string,fileEncSha256:string,fileLength:int,mimeType:string,thumbnail?:string,waveform?:string,width?:int,height?:int,seconds?:int,mediaKeyTimestamp?:int,stickerType?:string} */
     public function toWire(): array
     {
         $this->validate();
@@ -119,8 +123,8 @@ final readonly class WhatsAppMediaSendDescriptor implements \JsonSerializable
         if ($extra->mediaKeyTimestamp !== null) {
             $wire['mediaKeyTimestamp'] = $extra->mediaKeyTimestamp;
         }
-        if ($extra->isAnimated !== null) {
-            $wire['isAnimated'] = $extra->isAnimated;
+        if ($extra->stickerType !== null) {
+            $wire['stickerType'] = $extra->stickerType;
         }
         return $wire;
     }

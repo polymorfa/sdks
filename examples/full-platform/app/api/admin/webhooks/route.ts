@@ -118,7 +118,7 @@ export const POST = route("admin", async ({ body, request, url }) => {
         text(body, "attemptId"),
       );
     case "retryDelivery":
-      return webhookDeliveries.retry(text(body, "deliveryId"), {}, key);
+      return webhookDeliveries.retry(text(body, "deliveryId"), key);
     default:
       return unknownAction(action(body));
   }

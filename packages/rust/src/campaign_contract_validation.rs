@@ -147,6 +147,7 @@ fn scalar_text(v: &CampaignTestVariable) -> String {
 }
 fn reply_send(v: &CampaignReplyFlowSend) -> Result<()> {
     match v {
+        CampaignReplyFlowSend::Unrecognized(_) => Ok(()),
         CampaignReplyFlowSend::Text { text } => message(text, 4096, true),
         CampaignReplyFlowSend::Buttons {
             body,
@@ -237,7 +238,8 @@ pub(crate) fn definition(v: &CampaignReplyFlowDefinition, inbound: bool) -> Resu
                         message(value, 64, false)?
                     }
                 }
-                CampaignReplyFlowMatch::FlowSubmission => {}
+                CampaignReplyFlowMatch::FlowSubmission
+                | CampaignReplyFlowMatch::Unrecognized(_) => {}
             }
         }
     }
@@ -279,13 +281,13 @@ pub(crate) fn export_query(
     v: &CampaignRecipientExportParameters,
 ) -> Result<Vec<(&'static str, String)>> {
     let mut q = Vec::new();
-    if let Some(s) = v.status {
+    if let Some(s) = &v.status {
         q.push((
             "status",
             serde_json::to_value(s).unwrap().as_str().unwrap().into(),
         ));
     }
-    if let Some(s) = v.reason {
+    if let Some(s) = &v.reason {
         q.push((
             "reason",
             serde_json::to_value(s).unwrap().as_str().unwrap().into(),

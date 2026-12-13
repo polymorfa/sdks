@@ -10,7 +10,7 @@ from polymorfa import (
     RequestOptions,
     ValidationError,
 )
-from polymorfa.onboarding import TEST_EVENT_FIXTURES
+from polymorfa.testing import TEST_EVENT_FIXTURES
 
 SIGNUP = {
     "quicklinkId": "link_1",
@@ -44,14 +44,14 @@ CASES = [
     ),
     (
         "POST",
-        "/messaging/projects/project_1/test-history-fixtures",
+        "/messaging/testing/projects/project_1/scenarios/history-fixtures",
         HISTORY,
         {"fixtureId": "fixture_1"},
         lambda c: c.testing.create_history_fixture("project_1", HISTORY),
     ),
     (
         "POST",
-        "/messaging/support/test-events",
+        "/messaging/testing/projects/project_1/connections/support/events",
         {
             "event": "message.received",
             "overrides": {
@@ -70,6 +70,7 @@ CASES = [
             "source": "test",
         },
         lambda c: c.testing.trigger_event(
+            "project_1",
             "support",
             {
                 "event": "message.received",
@@ -85,7 +86,7 @@ CASES = [
     ),
     (
         "POST",
-        "/messaging/support/test-events",
+        "/messaging/testing/projects/project_1/connections/support/events",
         {"event": "message.received", "fromConnection": "sales"},
         {
             "event": "message.received",
@@ -95,12 +96,12 @@ CASES = [
             "source": "runtime",
         },
         lambda c: c.testing.trigger_event(
-            "support", {"event": "message.received", "fromConnection": "sales"}
+            "project_1", "support", {"event": "message.received", "fromConnection": "sales"}
         ),
     ),
     (
         "GET",
-        "/messaging/test-events/fixtures",
+        "/messaging/testing/projects/project_1/scenarios/event-fixtures",
         None,
         {
             "fixtures": [
@@ -112,11 +113,11 @@ CASES = [
                 for name in TEST_EVENT_FIXTURES
             ]
         },
-        lambda c: c.testing.list_event_fixtures(),
+        lambda c: c.testing.list_event_fixtures("project_1"),
     ),
     (
         "GET",
-        "/messaging/support/phone",
+        "/messaging/testing/projects/project_1/connections/support/phone",
         None,
         {
             "connection": "support",
@@ -124,21 +125,23 @@ CASES = [
             "online": True,
             "devices": [{"deviceId": 1}, {"deviceId": 2}],
         },
-        lambda c: c.testing.get_phone("support"),
+        lambda c: c.testing.get_phone("project_1", "support"),
     ),
     (
         "POST",
-        "/messaging/support/phone/messages",
+        "/messaging/testing/projects/project_1/connections/support/phone/messages",
         {"to": "+15551234568", "text": "Hello"},
         {"connection": "support", "to": "+15551234568", "messageId": None},
-        lambda c: c.testing.send_phone_message("support", {"to": "+15551234568", "text": "Hello"}),
+        lambda c: c.testing.send_phone_message(
+            "project_1", "support", {"to": "+15551234568", "text": "Hello"}
+        ),
     ),
     (
         "POST",
-        "/messaging/support/phone/devices/2/unlink",
+        "/messaging/testing/projects/project_1/connections/support/phone/devices/2/unlink",
         None,
         {"connection": "support", "deviceId": 2, "unlinked": True},
-        lambda c: c.testing.unlink_phone_device("support", 2),
+        lambda c: c.testing.unlink_phone_device("project_1", "support", 2),
     ),
 ]
 
@@ -151,7 +154,7 @@ TESTING_LINK = {
 CASES.append(
     (
         "POST",
-        "/messaging/quicklinks",
+        "/platform/quicklinks",
         TESTING_LINK,
         {
             "success": True,
@@ -205,7 +208,7 @@ async def test_unlink_companion_bounds_and_keyed_fixture_retry():
     ) as client:
         for device_id in [0, 100, True, 1.5]:
             with pytest.raises(ValidationError):
-                await client.testing.unlink_phone_device("support", device_id)
+                await client.testing.unlink_phone_device("project_1", "support", device_id)
     requests = []
 
     def handler(request):
@@ -236,6 +239,7 @@ async def test_unlink_companion_bounds_and_keyed_fixture_retry():
         http_transport=httpx.MockTransport(handler),
     ) as client:
         result = await client.testing.trigger_event(
+            "project_1",
             "support",
             {"event": "call.missed"},
             options=RequestOptions(idempotency_key="event-retry", max_network_retries=1),

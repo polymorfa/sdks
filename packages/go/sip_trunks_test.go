@@ -37,9 +37,60 @@ var sipFixtures = []operationFixture{
 	{"TeamClient.SIPTrunks.RotateCredentials", "POST", "/platform/sip-trunks/t/credentials", "", "", `{"data":{"username":"user","password":"fixture-password","realm":"realm"}}`, "password", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.SIPTrunks().RotateCredentials(ctx, "t"))
 	}},
-	{"TeamClient.SIPTrunks.Endpoint", "GET", "/platform/sip/endpoint", "", "", `{"data":{"status":"hosted","host":"sip.example","transports":[{"transport":"tls","port":5061,"srtp":"required"}],"rtp":{"protocol":"udp","portMin":10000,"portMax":20000}}}`, "transports.0.srtp", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.SIPTrunks.Endpoint", "GET", "/platform/sip/endpoint", "", "", `{"data":{"eu":{"status":"hosted","host":"sip.example","transports":[{"transport":"tls","port":5061,"srtp":"required"}],"rtp":{"protocol":"udp","portMin":10000,"portMax":20000}},"br":{"status":"sip_not_hosted","host":null,"transports":[],"rtp":null}}}`, "eu.transports.0.srtp", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.SIPTrunks().Endpoint(ctx))
 	}},
+	{"TeamClient.SIPTrunks.Endpoint", "GET", "/platform/sip/endpoint", "", "", `{"data":{"eu":{"status":"hosted","host":"sip.example","transports":[{"transport":"tls","port":5061,"srtp":"required"}],"rtp":{"protocol":"udp","portMin":10000,"portMax":20000}},"br":{"status":"sip_not_hosted","host":null,"transports":[],"rtp":null}}}`, "br.status", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(o.SIPTrunks().Endpoint(ctx))
+	}},
+	{"ProjectClient.SIPTrunks.Endpoint", "GET", "/platform/sip/endpoint", "", "", `{"data":{"eu":{"status":"hosted","host":"sip.example","transports":[{"transport":"udp","port":5060,"srtp":"not_supported"}],"rtp":{"protocol":"udp","portMin":10000,"portMax":20000}},"br":{"status":"hosted","host":"sip-br.example","transports":[{"transport":"tls","port":5061,"srtp":"required"}],"rtp":{"protocol":"udp","portMin":30000,"portMax":30999}}}}`, "br.host", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(p.SIPTrunks().Endpoint(ctx))
+	}},
+}
+
+func TestSIPRegionalEndpoints(t *testing.T) {
+	serve := func(body string) (*TeamClient, func()) {
+		s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.Method != "GET" || r.URL.Path != "/platform/sip/endpoint" || r.URL.RawQuery != "" {
+				t.Error("request", r.Method, r.URL)
+			}
+			w.Header().Set("Content-Type", "application/json")
+			io.WriteString(w, body)
+		}))
+		team, err := NewTeamClient(teamConfig(s.URL))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return team, s.Close
+	}
+	team, done := serve(`{"data":{"eu":{"status":"hosted","host":"sip.example","transports":[{"transport":"tls","port":5061,"srtp":"required"}],"rtp":{"protocol":"udp","portMin":10000,"portMax":20000}},"br":{"status":"sip_not_hosted","host":null,"transports":[],"rtp":null}}}`)
+	got, err := team.SIPTrunks().Endpoint(context.Background())
+	done()
+	if err != nil {
+		t.Fatal(err)
+	}
+	eu, br := got.Data.EU, got.Data.BR
+	if eu.Status != "hosted" || eu.Host == nil || *eu.Host != "sip.example" || eu.RTP == nil || eu.RTP.PortMax != 20000 || len(eu.Transports) != 1 || eu.Transports[0].SRTP != "required" {
+		t.Fatalf("eu %#v", eu)
+	}
+	if br.Status != "sip_not_hosted" || br.Host != nil || br.RTP != nil || len(br.Transports) != 0 {
+		t.Fatalf("br %#v", br)
+	}
+	for name, body := range map[string]string{
+		"missing br":      `{"data":{"eu":{"status":"sip_not_hosted","host":null,"transports":[],"rtp":null}}}`,
+		"null eu":         `{"data":{"eu":null,"br":{"status":"sip_not_hosted","host":null,"transports":[],"rtp":null}}}`,
+		"single endpoint": `{"data":{"status":"sip_not_hosted","host":null,"transports":[],"rtp":null}}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			team, done := serve(body)
+			defer done()
+			_, err := team.SIPTrunks().Endpoint(context.Background())
+			e, ok := err.(*Error)
+			if !ok || e.Kind != ServerError || e.Code != "invalid_response" {
+				t.Fatalf("%#v", err)
+			}
+		})
+	}
 }
 
 func TestSIPProjectConfinement(t *testing.T) {

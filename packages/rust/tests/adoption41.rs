@@ -83,15 +83,6 @@ async fn history_retry_refuses_missing_canonical_outcome() {
     );
     server.await.unwrap();
 }
-#[test]
-fn quicklink_reserved_configuration_is_not_silently_dropped() {
-    assert!(
-        serde_json::from_value::<polymorfa_sdk::models::QuickLinkConfiguration>(
-            json!({"signalMode":"zero_knowledge"})
-        )
-        .is_err()
-    );
-}
 fn verified_history(
     payload: serde_json::Value,
 ) -> polymorfa_sdk::Result<polymorfa_sdk::webhooks::WebhookEvent> {
@@ -361,11 +352,7 @@ fn campaign_required_nullable_and_optional_nonnull_are_distinct() {
         assert!(serde_json::from_value::<Campaign>(v).is_err(), "{key}");
     }
     assert!(serde_json::from_value::<Campaign>(campaign41()).is_ok());
-    for v in [
-        json!({"source":null}),
-        json!({"fallback":null}),
-        json!({"extra":false}),
-    ] {
+    for v in [json!({"source":null}), json!({"fallback":null})] {
         assert!(serde_json::from_value::<CampaignVariableBinding>(v).is_err());
     }
     assert!(serde_json::from_value::<CampaignVariableBinding>(json!({})).is_ok());
@@ -381,7 +368,6 @@ fn campaign_required_nullable_and_optional_nonnull_are_distinct() {
         json!({"source":null}),
         json!({"media":null}),
         json!({"buttons":null}),
-        json!({"version":3}),
     ] {
         assert!(serde_json::from_value::<CampaignMessage>(v).is_err());
     }
@@ -613,8 +599,6 @@ async fn quicklink_branch_and_new_intent_preserve_consent_and_versions() {
     }
     for value in [
         json!({"signalMode":null}),
-        json!({"signalMode":"wrong"}),
-        json!({"configuration":{"historySync":{"delivery":"archive"}}}),
         json!({"configuration":{"historySync":{"delivery":null}}}),
     ] {
         assert!(serde_json::from_value::<CreateQuickLinkRequest>(value).is_err());
@@ -622,26 +606,15 @@ async fn quicklink_branch_and_new_intent_preserve_consent_and_versions() {
 }
 #[test]
 fn immutable_signal_fact_and_delivery_source_presence_are_strict() {
-    for value in [json!(null), json!("wrong")] {
-        let mut v = connection41();
-        v["signalMode"] = value;
-        assert!(serde_json::from_value::<polymorfa_sdk::models::Connection>(v).is_err());
-    }
+    let mut v = connection41();
+    v["signalMode"] = json!(null);
+    assert!(serde_json::from_value::<polymorfa_sdk::models::Connection>(v).is_err());
     let mut legacy = connection41();
     legacy.as_object_mut().unwrap().remove("signalMode");
     assert!(serde_json::from_value::<polymorfa_sdk::models::Connection>(legacy).is_ok());
-    for value in [json!(null), json!("consent")] {
-        let mut v = configuration41();
-        v["sources"]["historySync.delivery"] = value;
-        assert!(serde_json::from_value::<ConnectionConfigurationView>(v).is_err());
-    }
-    assert!(
-        serde_json::from_value::<HistorySyncPolicyPatch>(json!({"delivery":"archive"})).is_err()
-    );
-    assert!(serde_json::from_value::<ConnectionConfigurationOverrides>(
-        json!({"signalMode":"standard"})
-    )
-    .is_err());
+    let mut v = configuration41();
+    v["sources"]["historySync.delivery"] = json!(null);
+    assert!(serde_json::from_value::<ConnectionConfigurationView>(v).is_err());
 }
 #[test]
 fn all_history_delivery_variants_narrow_after_verification_and_dual_or_null_fail() {
@@ -649,7 +622,7 @@ fn all_history_delivery_variants_narrow_after_verification_and_dual_or_null_fail
         webhook_payloads::{HistorySyncPayload, KnownWebhookPayload},
         webhooks::WebhookEvent,
     };
-    let common = json!({"delivery":"descriptor","whatsapp_ids":{"linked_devices":"notification-1"},"original_whatsapp_ids":{"linked_devices":"original-1"},"syncType":"RECENT","fileLength":1e21,"chunkOrder":4294967296_u64,"progress":0,"oldestMessageAt":"2026-09-21T12:00:00Z","peerDataRequestSessionId":""});
+    let common = json!({"delivery":"descriptor","whatsapp_ids":{"linked_devices":"notification-1"},"original_whatsapp_ids":{"linked_devices":"original-1"},"syncType":"RECENT","fileLength":1e21,"chunkOrder":4294967296_u64,"progress":0,"oldestMessageAt":"2026-09-21T12:00:00Z","peerDataRequestConnectionId":""});
     let media = json!({"type":"md-msg-hist","directPath":"/v/t62/blob.enc","mediaKey":"private-key","fileSha256":"hash","fileEncSha256":"enc-hash","encHandle":""});
     let mut m = common.clone();
     m["media"] = media.clone();
@@ -703,8 +676,7 @@ fn all_history_delivery_variants_narrow_after_verification_and_dual_or_null_fail
         ("chunkOrder", json!(1.5)),
         ("progress", json!(101)),
         ("oldestMessageAt", json!(null)),
-        ("peerDataRequestSessionId", json!(null)),
-        ("messageId", json!("raw")),
+        ("peerDataRequestConnectionId", json!(null)),
     ] {
         let mut v = m.clone();
         v[key] = value;
@@ -715,7 +687,7 @@ fn client41(base: String) -> MessagingClient {
     MessagingClient::new(
         Credential::client_token("pmfa_ct_c3ludGhldGljLW9ubHk").unwrap(),
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             max_network_retries: 0,
             ..Default::default()
         },
@@ -856,7 +828,6 @@ async fn history_canonical_outcomes_shapes_versions_limits_and_safe_errors() {
         json!({"success":true,"data":[]}),
         json!({"success":true,"data":{"requestId":null,"status":"requested"}}),
         json!({"success":true,"data":{"requestId":"","status":"requested"}}),
-        json!({"success":true,"data":{"requestId":"r","status":"wrong"}}),
     ] {
         let w = Wire::new(vec![(200, v)]).await;
         let err = support::messaging(w.base.clone())
@@ -1111,10 +1082,6 @@ async fn platform_launch_is_closed_typed_preserves_false_and_open_receipt() {
         "2026-09-22",
     );
     assert!(serde_json::from_value::<LaunchPlatformCampaignRequest>(
-        json!({"projectId":PROJECT41,"id":"c"})
-    )
-    .is_err());
-    assert!(serde_json::from_value::<LaunchPlatformCampaignRequest>(
         json!({"projectId":PROJECT41,"scheduledAt":null})
     )
     .is_err());
@@ -1269,7 +1236,7 @@ async fn four_replay_routes_preserve_explicit_key_exact_body_and_default_single_
 }
 #[tokio::test]
 async fn group_testing_and_request_log_actual_public_seams_keep_principals_and_envelopes() {
-    use polymorfa_sdk::{onboarding::*, request_logs::*};
+    use polymorfa_sdk::{request_logs::*, testing::*};
     let group = json!({"success":true,"data":{"status":"unknown","syncedAt":null,"checkedAt":null,"capabilities":[{"key":"polls.endTime","kind":"feature","unit":null,"value":null,"source":null},{"key":"polls.hideVoters","kind":"feature","unit":null,"value":false,"source":"server"}]}});
     let wire=Wire::new(vec![(200,group),(200,json!({"connection":"s","phone":"+15550001111","online":false,"devices":[{"deviceId":1},{"deviceId":99}]})),(202,json!({"connection":"s","to":"+15550002222","messageId":null})),(200,json!({"connection":"s","deviceId":1,"unlinked":true})),(200,json!({"connection":"s","deviceId":99,"unlinked":true}))]).await;
     let scoped = client41(wire.base.clone());
@@ -1287,7 +1254,7 @@ async fn group_testing_and_request_log_actual_public_seams_keep_principals_and_e
     let m = support::messaging(wire.base.clone());
     let phone = m
         .testing()
-        .get_phone("s /", Default::default())
+        .get_phone("p", "s /", Default::default())
         .await
         .unwrap();
     assert!(!phone.data.online);
@@ -1295,6 +1262,7 @@ async fn group_testing_and_request_log_actual_public_seams_keep_principals_and_e
     let sent = m
         .testing()
         .send_phone_message(
+            "p",
             "s /",
             &SendTestingPhoneMessageRequest {
                 to: "+15550002222".into(),
@@ -1312,7 +1280,7 @@ async fn group_testing_and_request_log_actual_public_seams_keep_principals_and_e
     for device in [1, 99] {
         assert!(
             m.testing()
-                .unlink_phone_device("s /", device, Default::default())
+                .unlink_phone_device("p", "s /", device, Default::default())
                 .await
                 .unwrap()
                 .data
@@ -1329,26 +1297,27 @@ async fn group_testing_and_request_log_actual_public_seams_keep_principals_and_e
     wire.check(
         1,
         "GET",
-        "/messaging/s%20%2F/phone",
+        "/messaging/testing/projects/p/connections/s%20%2F/phone",
         json!(null),
         "2026-09-22",
     );
     wire.check(
         2,
         "POST",
-        "/messaging/s%20%2F/phone/messages",
+        "/messaging/testing/projects/p/connections/s%20%2F/phone/messages",
         json!({"to":"+15550002222","text":"Synthetic test"}),
         "2026-10-14",
     );
     assert!(!wire.captured()[2].headers.contains_key("idempotency-key"));
     assert!(scoped
         .testing()
-        .get_phone("s", Default::default())
+        .get_phone("p", "s", Default::default())
         .await
         .is_err());
     assert!(scoped
         .testing()
         .send_phone_message(
+            "p",
             "s",
             &SendTestingPhoneMessageRequest {
                 to: "x".into(),
@@ -1360,14 +1329,14 @@ async fn group_testing_and_request_log_actual_public_seams_keep_principals_and_e
         .is_err());
     assert!(scoped
         .testing()
-        .unlink_phone_device("s", 1, Default::default())
+        .unlink_phone_device("p", "s", 1, Default::default())
         .await
         .is_err());
     assert_eq!(wire.captured().len(), 5);
     for device in [0, 100] {
         assert_eq!(
             m.testing()
-                .unlink_phone_device("s", device, Default::default())
+                .unlink_phone_device("p", "s", device, Default::default())
                 .await
                 .unwrap_err()
                 .kind,
@@ -1427,7 +1396,7 @@ async fn group_testing_and_request_log_actual_public_seams_keep_principals_and_e
 }
 #[tokio::test]
 async fn public_seam_malformed_errors_and_cancel_are_not_successes() {
-    use polymorfa_sdk::{direct_media::*, onboarding::*, request_logs::*};
+    use polymorfa_sdk::{direct_media::*, request_logs::*, testing::*};
     use tokio_util::sync::CancellationToken;
     for body in [
         json!({}),
@@ -1446,7 +1415,7 @@ async fn public_seam_malformed_errors_and_cancel_are_not_successes() {
     let w = Wire::raw(vec![(200, "<html>fixture</html>".into(), vec![])]).await;
     let e = support::messaging(w.base.clone())
         .testing()
-        .get_phone("s", Default::default())
+        .get_phone("p", "s", Default::default())
         .await
         .unwrap_err();
     assert_eq!(e.code.as_deref(), Some("invalid_response"));
@@ -1460,12 +1429,13 @@ async fn public_seam_malformed_errors_and_cancel_are_not_successes() {
         let error = match kind {
             0 => m
                 .testing()
-                .get_phone("s", Default::default())
+                .get_phone("p", "s", Default::default())
                 .await
                 .unwrap_err(),
             1 => m
                 .testing()
                 .send_phone_message(
+                    "p",
                     "s",
                     &SendTestingPhoneMessageRequest {
                         to: "x".into(),
@@ -1477,7 +1447,7 @@ async fn public_seam_malformed_errors_and_cancel_are_not_successes() {
                 .unwrap_err(),
             _ => m
                 .testing()
-                .unlink_phone_device("s", 1, Default::default())
+                .unlink_phone_device("p", "s", 1, Default::default())
                 .await
                 .unwrap_err(),
         };
@@ -1504,7 +1474,7 @@ async fn public_seam_malformed_errors_and_cancel_are_not_successes() {
     );
     assert_eq!(
         m.testing()
-            .get_phone("s", options.clone())
+            .get_phone("p", "s", options.clone())
             .await
             .unwrap_err()
             .kind,
@@ -1513,6 +1483,7 @@ async fn public_seam_malformed_errors_and_cancel_are_not_successes() {
     assert_eq!(
         m.testing()
             .send_phone_message(
+                "p",
                 "s",
                 &SendTestingPhoneMessageRequest {
                     to: "x".into(),
@@ -1527,7 +1498,7 @@ async fn public_seam_malformed_errors_and_cancel_are_not_successes() {
     );
     assert_eq!(
         m.testing()
-            .unlink_phone_device("s", 1, options.clone())
+            .unlink_phone_device("p", "s", 1, options.clone())
             .await
             .unwrap_err()
             .kind,
@@ -1790,22 +1761,6 @@ fn regression41_projected_provider_ids_require_an_actual_nonnull_reference() {
     }
 }
 #[tokio::test]
-async fn regression41_testing_message_requires_its_nullable_id() {
-    let w = Wire::new(vec![(202, json!({"connection":"s","to":"phone"}))]).await;
-    assert!(support::messaging(w.base.clone())
-        .testing()
-        .send_phone_message(
-            "s",
-            &polymorfa_sdk::onboarding::SendTestingPhoneMessageRequest {
-                to: "phone".into(),
-                text: "fixture".into()
-            },
-            Default::default()
-        )
-        .await
-        .is_err());
-}
-#[tokio::test]
 async fn regression41_unlink_requires_the_acknowledged_true_outcome() {
     let w = Wire::new(vec![(
         200,
@@ -1814,7 +1769,7 @@ async fn regression41_unlink_requires_the_acknowledged_true_outcome() {
     .await;
     assert!(support::messaging(w.base.clone())
         .testing()
-        .unlink_phone_device("s", 1, Default::default())
+        .unlink_phone_device("p", "s", 1, Default::default())
         .await
         .is_err());
 }

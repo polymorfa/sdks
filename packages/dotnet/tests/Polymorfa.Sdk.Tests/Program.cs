@@ -3,63 +3,73 @@ using System.Text;
 using System.Text.Json;
 using Polymorfa.Sdk;
 
-if (args.Contains("--business-account-modes-only")) { await BusinessAccountModeTests.RunAsync(); return; }
-if (args.Contains("--connection-call-history-only")) { await ProjectPairingTests.ConnectionCallHistoryAsync(); return; }
+if (args.Contains("--business-account-modes-only")) { await BusinessAccountModeTests.RunAsync(); return 0; }
+if (args.Contains("--connection-call-history-only")) { await ProjectPairingTests.ConnectionCallHistoryAsync(); return 0; }
 
-if (args.Contains("--cloud-order-quantity-only")) { await CloudOrderQuantityTests.RunAsync(); return; }
+if (args.Contains("--cloud-order-quantity-only")) { await CloudOrderQuantityTests.RunAsync(); return 0; }
 
-if (args.Contains("--simultaneous-calls-only")) { await CallsTests.RunAsync(); return; }
+if (args.Contains("--simultaneous-calls-only")) { await CallsTests.RunAsync(); return 0; }
 
-if (args.Contains("--bansafe-only")) { await BanSafeTests.RunAsync(); Console.WriteLine("PASS BanSafe routes and Ban Credit waiver claims"); return; }
+if (args.Contains("--bansafe-only")) { await BanSafeTests.RunAsync(); Console.WriteLine("PASS BanSafe routes and Ban Credit waiver claims"); return 0; }
 
-if (args.Contains("--official-round2-only")) { await OfficialRound2Tests.RunAsync(); return; }
+if (args.Contains("--official-round2-only")) { await OfficialRound2Tests.RunAsync(); return 0; }
 
 await ConnectionContractsTests.RunAsync();
-if (args.Contains("--connection-contracts-only")) return;
-if (args.Contains("--connection-wire-only")) { await UsageTests.RunAsync(); await OnboardingTests.RunAsync(); await ConnectionTests.RunAsync(); return; }
+if (args.Contains("--connection-contracts-only")) return 0;
+if (args.Contains("--connection-wire-only")) { await UsageTests.RunAsync(); await OnboardingTests.RunAsync(); await ConnectionTests.RunAsync(); return 0; }
 
 OpaqueCredentialTests.Run();
 await OpaqueCredentialTests.WireAsync();
-if (args.Contains("--credential-opaque-only")) { Console.WriteLine("PASS opaque credential shapes"); return; }
+if (args.Contains("--credential-opaque-only")) { Console.WriteLine("PASS opaque credential shapes"); return 0; }
 
-if (args.Contains("--unledgered-retry-only")) { await UnledgeredRetryTests.RunAsync(); return; }
-if (args.Contains("--stream-repairs-only")) { await StreamRepairTests.RunAsync(); return; }
-if (args.Contains("--consumer-media-only")) { await ConsumerRepairTests.MediaAsync(); return; }
-if (args.Contains("--consumer-calls-only")) { await ConsumerRepairTests.CallsAsync(); return; }
-if (args.Contains("--consumer-cursor-only")) { await ConsumerRepairTests.CursorAsync(); return; }
-if (args.Contains("--consumer-usage-only")) { await ConsumerRepairTests.UsageAsync(); return; }
-if (args.Contains("--consumer-signal-connection-only")) { await ConsumerRepairTests.SignalConnectionAsync(); return; }
-if (args.Contains("--consumer-signal-truncation-only")) { await ConsumerRepairTests.SignalTruncationAsync(); return; }
-if (args.Contains("--consumer-signal-ack-only")) { await ConsumerRepairTests.SignalAckAsync(); return; }
-if (args.Contains("--consumer-signal-deadline-only")) { await ConsumerRepairTests.SignalDeadlineAsync(); return; }
-if (args.Contains("--signal-webhook-keys-only")) { SignalTests.WebhookKeys(); return; }
-if (args.Contains("--signal-client-secrets-only")) { SignalTests.ClientSecrets(); return; }
-if (args.Contains("--d1-secret-only")) { await StorageD1Tests.SecretBoundaryAsync(); return; }
+if (args.Contains("--unledgered-retry-only")) { await UnledgeredRetryTests.RunAsync(); return 0; }
+if (args.Contains("--stream-repairs-only")) { await StreamRepairTests.RunAsync(); return 0; }
+if (args.Contains("--consumer-media-only")) { await ConsumerRepairTests.MediaAsync(); return 0; }
+if (args.Contains("--consumer-calls-only")) { await ConsumerRepairTests.CallsAsync(); return 0; }
+if (args.Contains("--consumer-cursor-only")) { await ConsumerRepairTests.CursorAsync(); return 0; }
+if (args.Contains("--consumer-usage-only")) { await ConsumerRepairTests.UsageAsync(); return 0; }
+if (args.Contains("--consumer-signal-connection-only")) { await ConsumerRepairTests.SignalConnectionAsync(); return 0; }
+if (args.Contains("--consumer-signal-truncation-only")) { await ConsumerRepairTests.SignalTruncationAsync(); return 0; }
+if (args.Contains("--consumer-signal-ack-only")) { await ConsumerRepairTests.SignalAckAsync(); return 0; }
+if (args.Contains("--consumer-signal-deadline-only")) { await ConsumerRepairTests.SignalDeadlineAsync(); return 0; }
+if (args.Contains("--signal-webhook-keys-only")) { SignalTests.WebhookKeys(); return 0; }
+if (args.Contains("--signal-client-secrets-only")) { SignalTests.ClientSecrets(); return 0; }
+if (args.Contains("--d1-secret-only")) { await StorageD1Tests.SecretBoundaryAsync(); return 0; }
 
-if (args.Contains("--descriptor-storage-only")) { await DescriptorStorageTests.RunAsync(); return; }
+if (args.Contains("--descriptor-storage-only")) { await DescriptorStorageTests.RunAsync(); return 0; }
 
-if (args.Contains("--strict-history-only")) { await StrictHistoryTests.RunAsync(); return; }
+if (args.Contains("--strict-history-only")) { await StrictHistoryTests.RunAsync(); return 0; }
 
-if (args.Contains("--history41-only")) { DirectHistory41Tests.Run(); return; }
+if (args.Contains("--history41-only")) { DirectHistory41Tests.Run(); return 0; }
 
-if (args.Contains("--url41-only")) { await TrackedUrl41Tests.RunAsync(); return; }
+if (args.Contains("--url41-only")) { await TrackedUrl41Tests.RunAsync(); return 0; }
 
-if (args.Contains("--adoption41-only")) { await CampaignExistingTests.RunAsync(); await TrackedUrl41Tests.RunAsync(); await Configuration41Tests.RunAsync(); await Analytics41Tests.RunAsync(); await NineSeams41Tests.RunAsync(); await NineBoundary41Tests.RunAsync(); DirectHistory41Tests.Run(); await Media41Tests.RunAsync(); Console.WriteLine($"PASS adoption41 total {CampaignExistingTests.Checks} assertions"); return; }
+if (args.Contains("--adoption41-only")) { await CampaignExistingTests.RunAsync(); await TrackedUrl41Tests.RunAsync(); await Configuration41Tests.RunAsync(); await Analytics41Tests.RunAsync(); await NineSeams41Tests.RunAsync(); await NineBoundary41Tests.RunAsync(); DirectHistory41Tests.Run(); await Media41Tests.RunAsync(); Console.WriteLine($"PASS adoption41 total {CampaignExistingTests.Checks} assertions"); return 0; }
 
-if (args.Contains("--campaign-existing-only")) { await CampaignExistingTests.RunAsync(); return; }
-if (args.Contains("--segments-drip-only")) { await CampaignSegmentsDripTests.RunAsync(); return; }
+if (args.Contains("--campaign-existing-only")) { await CampaignExistingTests.RunAsync(); return 0; }
+if (args.Contains("--segments-drip-only")) { await CampaignSegmentsDripTests.RunAsync(); return 0; }
 
-if (args.Contains("--campaign-types-only")) { await CampaignContractTypeTests.RunAsync(); return; }
-if (args.Contains("--campaign-import-only")) { await CampaignContractTests.LargeImportAsync(); return; }
-if (args.Contains("--campaign-contract-only")) { await CampaignContractTests.RunAsync(); return; }
+if (args.Contains("--campaign-types-only")) { await CampaignContractTypeTests.RunAsync(); return 0; }
+if (args.Contains("--campaign-import-only")) { await CampaignContractTests.LargeImportAsync(); return 0; }
+if (args.Contains("--campaign-contract-only")) { await CampaignContractTests.RunAsync(); return 0; }
 
-if (args.Contains("--idempotency-only")) { await IdempotencyHeaderTests.RunAsync(); return; }
+if (args.Contains("--idempotency-only")) { await IdempotencyHeaderTests.RunAsync(); return 0; }
 
 var directory = new DirectoryInfo(AppContext.BaseDirectory);
 while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "contracts/fixtures/connections/behavior.json"))) directory = directory.Parent;
 var root = directory?.FullName ?? throw new Exception("SDK repository root not found.");
-if (args.Contains("--aspnet-example-only")) { await AspNetExampleTests.RunAsync(root); return; }
+if (args.Contains("--aspnet-example-only")) { await AspNetExampleTests.RunAsync(root); return 0; }
 using var fixtures = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "contracts/fixtures/connections/behavior.json")));
+// Run every group before failing, so one run reports every broken group.
+// "--group Name" runs only the named groups.
+var failures = new List<string>();
+var only = args.Select((value, index) => (value, index)).Where(x => x.index > 0 && args[x.index - 1] == "--group").Select(x => x.value).ToHashSet();
+async Task Group(string name, Func<Task> run)
+{
+    if (only.Count > 0 && !only.Contains(name)) return;
+    try { await run(); }
+    catch (Exception error) { failures.Add(name); Console.Error.WriteLine($"FAIL {name}: {error}"); }
+}
 var start = new ProcessStartInfo(Environment.GetEnvironmentVariable("SDK_NODE") ?? "node") { WorkingDirectory = root, RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false };
 start.ArgumentList.Add("scripts/sdk-fixture-server.mjs"); start.ArgumentList.Add("--port"); start.ArgumentList.Add("0");
 using var server = Process.Start(start) ?? throw new Exception("Cannot start fixture server.");
@@ -153,73 +163,79 @@ try
     ResourceTests.True(PolymorfaErrorCodes.IsKnown("voice_unavailable"));
     ResourceTests.True(PolymorfaErrorCodes.IsKnown("idempotency_replay_unavailable"));
     ResourceTests.True(!PolymorfaErrorCodes.IsKnown("future_error"));
-    WebhookTests.Run();
-    await SystemTests.RunAsync();
-    await MediaTests.RunAsync(root);
-    await MediaFileTests.RunAsync(root);
-    await MediaStreamTests.RunAsync(root);
-    await ResourceTests.RunAsync();
-    await AccountTests.RunAsync();
-    await UsageTests.RunAsync();
-    await BanSafeTests.RunAsync();
-    await RawPaginationTests.RunAsync();
-    await ConsumerRepairTests.RunAsync();
-    await ConstrainedTypeTests.RunAsync();
-    await VoiceStreamingTests.RunAsync();
-    await VoiceTests.RunAsync();
-    await FunctionTests.RunAsync();
-    await MessageContentTests.RunAsync();
-    await OfficialGroupTests.RunAsync();
-    await TemplateTests.RunAsync();
-    await OnboardingTests.RunAsync();
-    await BusinessAccountModeTests.RunAsync();
-    await AudienceSettingsTests.RunAsync();
-    await CampaignTests.RunAsync();
-    await CampaignExistingTests.RunAsync();
-    await CampaignSegmentsDripTests.RunAsync();
-    await TrackedUrl41Tests.RunAsync();
-    await Configuration41Tests.RunAsync();
-    await Analytics41Tests.RunAsync();
-    await NineSeams41Tests.RunAsync();
-    await NineBoundary41Tests.RunAsync();
-    DirectHistory41Tests.Run();
-    await Media41Tests.RunAsync();
+    await Group("WebhookTests", () => { WebhookTests.Run(); return Task.CompletedTask; });
+    await Group("RoutingTests", () => RoutingTests.RunAsync(root));
+    await Group("TestingTests", () => TestingTests.RunAsync());
+    await Group("StickerTests", () => StickerTests.RunAsync());
+    await Group("QuickLinkTests", () => QuickLinkTests.RunAsync());
+    await Group("FeatureTermsTests", () => FeatureTermsTests.RunAsync());
+    await Group("RequiredIdempotencyTests", () => RequiredIdempotencyTests.RunAsync(root));
+    await Group("SystemTests", () => SystemTests.RunAsync());
+    await Group("MediaTests", () => MediaTests.RunAsync(root));
+    await Group("MediaFileTests", () => MediaFileTests.RunAsync(root));
+    await Group("MediaStreamTests", () => MediaStreamTests.RunAsync(root));
+    await Group("ResourceTests", () => ResourceTests.RunAsync());
+    await Group("AccountTests", () => AccountTests.RunAsync());
+    await Group("UsageTests", () => UsageTests.RunAsync());
+    await Group("BanSafeTests", () => BanSafeTests.RunAsync());
+    await Group("RawPaginationTests", () => RawPaginationTests.RunAsync());
+    await Group("ConsumerRepairTests", () => ConsumerRepairTests.RunAsync());
+    await Group("ConstrainedTypeTests", () => ConstrainedTypeTests.RunAsync());
+    await Group("VoiceStreamingTests", () => VoiceStreamingTests.RunAsync());
+    await Group("VoiceTests", () => VoiceTests.RunAsync());
+    await Group("FunctionTests", () => FunctionTests.RunAsync());
+    await Group("MessageContentTests", () => MessageContentTests.RunAsync());
+    await Group("OfficialGroupTests", () => OfficialGroupTests.RunAsync());
+    await Group("TemplateTests", () => TemplateTests.RunAsync());
+    await Group("OnboardingTests", () => OnboardingTests.RunAsync());
+    await Group("BusinessAccountModeTests", () => BusinessAccountModeTests.RunAsync());
+    await Group("AudienceSettingsTests", () => AudienceSettingsTests.RunAsync());
+    await Group("CampaignTests", () => CampaignTests.RunAsync());
+    await Group("CampaignExistingTests", () => CampaignExistingTests.RunAsync());
+    await Group("CampaignSegmentsDripTests", () => CampaignSegmentsDripTests.RunAsync());
+    await Group("TrackedUrl41Tests", () => TrackedUrl41Tests.RunAsync());
+    await Group("Configuration41Tests", () => Configuration41Tests.RunAsync());
+    await Group("Analytics41Tests", () => Analytics41Tests.RunAsync());
+    await Group("NineSeams41Tests", () => NineSeams41Tests.RunAsync());
+    await Group("NineBoundary41Tests", () => NineBoundary41Tests.RunAsync());
+    await Group("DirectHistory41Tests", () => { DirectHistory41Tests.Run(); return Task.CompletedTask; });
+    await Group("Media41Tests", () => Media41Tests.RunAsync());
     Console.WriteLine($"PASS adoption41 total {CampaignExistingTests.Checks} assertions");
-    await IdempotencyHeaderTests.RunAsync();
-    await CampaignContractTests.RunAsync();
-    await CampaignContractTypeTests.RunAsync();
-    await ProjectPairingTests.RunAsync();
-    await CallAnalyticsTests.RunAsync();
-    await GraphTests.RunAsync();
-    await CallsSocketTests.RunAsync();
-    await CallsProxyTests.RunAsync();
-    await RequestLogTests.RunAsync();
-    await AspNetExampleTests.RunAsync(root);
-    await CallsClientTests.RunAsync();
-    await MessagingUtilityTests.RunAsync();
-    await MediaApiTests.RunAsync();
-    await BusinessTests.RunAsync();
-    await ChannelCloudTests.RunAsync();
-    await CallsTests.RunAsync();
-    await BillingTests.RunAsync();
-    await CustomerTests.RunAsync();
-    await PlatformWebhookTests.RunAsync();
-    await CallConsentTests.RunAsync();
-    await ConnectionTests.RunAsync();
-    await ProjectSettingsTests.RunAsync();
-    await FlowTests.RunAsync();
-    await SipTests.RunAsync();
-    await EventsTests.RunAsync();
-    await StreamRepairTests.RunAsync();
-    await OperationsTests.RunAsync();
-    await ReviewRegressionTests.RunAsync();
-    await SignalTests.RunAsync();
-    await MediaEncryptionTests.RunAsync(root);
-    await CustomerDataTests.RunAsync(root);
-    await StrictHistoryTests.RunAsync();
-    await DescriptorStorageTests.RunAsync();
-    await StorageCoreTests.RunAsync();
-    await CustomUploadTransportTests.RunAsync();
+    await Group("IdempotencyHeaderTests", () => IdempotencyHeaderTests.RunAsync());
+    await Group("CampaignContractTests", () => CampaignContractTests.RunAsync());
+    await Group("CampaignContractTypeTests", () => CampaignContractTypeTests.RunAsync());
+    await Group("ProjectPairingTests", () => ProjectPairingTests.RunAsync());
+    await Group("CallAnalyticsTests", () => CallAnalyticsTests.RunAsync());
+    await Group("GraphTests", () => GraphTests.RunAsync());
+    await Group("CallsSocketTests", () => CallsSocketTests.RunAsync());
+    await Group("CallsProxyTests", () => CallsProxyTests.RunAsync());
+    await Group("RequestLogTests", () => RequestLogTests.RunAsync());
+    await Group("AspNetExampleTests", () => AspNetExampleTests.RunAsync(root));
+    await Group("CallsClientTests", () => CallsClientTests.RunAsync());
+    await Group("MessagingUtilityTests", () => MessagingUtilityTests.RunAsync());
+    await Group("MediaApiTests", () => MediaApiTests.RunAsync());
+    await Group("BusinessTests", () => BusinessTests.RunAsync());
+    await Group("ChannelCloudTests", () => ChannelCloudTests.RunAsync());
+    await Group("CallsTests", () => CallsTests.RunAsync());
+    await Group("BillingTests", () => BillingTests.RunAsync());
+    await Group("CustomerTests", () => CustomerTests.RunAsync());
+    await Group("PlatformWebhookTests", () => PlatformWebhookTests.RunAsync());
+    await Group("CallConsentTests", () => CallConsentTests.RunAsync());
+    await Group("ConnectionTests", () => ConnectionTests.RunAsync());
+    await Group("ProjectSettingsTests", () => ProjectSettingsTests.RunAsync());
+    await Group("FlowTests", () => FlowTests.RunAsync());
+    await Group("SipTests", () => SipTests.RunAsync());
+    await Group("EventsTests", () => EventsTests.RunAsync());
+    await Group("StreamRepairTests", () => StreamRepairTests.RunAsync());
+    await Group("OperationsTests", () => OperationsTests.RunAsync());
+    await Group("ReviewRegressionTests", () => ReviewRegressionTests.RunAsync());
+    await Group("SignalTests", () => SignalTests.RunAsync());
+    await Group("MediaEncryptionTests", () => MediaEncryptionTests.RunAsync(root));
+    await Group("CustomerDataTests", () => CustomerDataTests.RunAsync(root));
+    await Group("StrictHistoryTests", () => StrictHistoryTests.RunAsync());
+    await Group("DescriptorStorageTests", () => DescriptorStorageTests.RunAsync());
+    await Group("StorageCoreTests", () => StorageCoreTests.RunAsync());
+    await Group("CustomUploadTransportTests", () => CustomUploadTransportTests.RunAsync());
     Console.WriteLine($"Passed {count} shared behavior cases and media integrity tests.");
 }
 finally { if (!server.HasExited) server.Kill(entireProcessTree: true); await server.WaitForExitAsync(); }
@@ -240,14 +256,17 @@ static string Kind(PolymorfaException error) => error switch
     _ => throw new Exception($"Unmapped error {error.GetType().Name}")
 };
 
-await StorageD1Tests.RunAsync();
+await Group("StorageD1Tests", () => StorageD1Tests.RunAsync());
 
-await UnledgeredRetryTests.RunAsync();
+await Group("UnledgeredRetryTests", () => UnledgeredRetryTests.RunAsync());
 
-await OfficialRound2Tests.RunAsync();
+await Group("OfficialRound2Tests", () => OfficialRound2Tests.RunAsync());
 
-await CloudOrderQuantityTests.RunAsync();
+await Group("CloudOrderQuantityTests", () => CloudOrderQuantityTests.RunAsync());
 
-CampaignWebhookMetadataTests.Run();
+await Group("CampaignWebhookMetadataTests", () => { CampaignWebhookMetadataTests.Run(); return Task.CompletedTask; });
 
-await PasskeyTests.RunAsync();
+await Group("PasskeyTests", () => PasskeyTests.RunAsync());
+
+if (failures.Count > 0) { Console.Error.WriteLine($"FAILED {failures.Count} groups: {string.Join(", ", failures)}"); return 1; }
+return 0;

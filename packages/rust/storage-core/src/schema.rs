@@ -1,4 +1,4 @@
-//! Schema 3 from storage producer d80b581c9df122411e9149a7e39a33700a51571c.
+//! Schema 3, shared by every Polymorfa storage adapter.
 use super::{StorageError, StorageResult};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -43,7 +43,6 @@ pub struct EntityDefinition {
     pub indexes: &'static [IndexDefinition],
 }
 pub const SCHEMA_VERSION: u32 = 3;
-pub const SOURCE_STORAGE_COMMIT: &str = "d80b581c9df122411e9149a7e39a33700a51571c";
 pub const ALL_ENTITIES: [Entity; 17] = [
     Entity::Connections,
     Entity::Chats,

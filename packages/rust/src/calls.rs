@@ -104,7 +104,7 @@ impl<'a> Calls<'a> {
         {
             return Err(configuration("idempotency_key"));
         }
-        // TS chooses one destination form, so omit `to` when group/participants is used.
+        // Send one destination form: omit `to` when group/participants is used.
         let mut value = serde_json::to_value(body).map_err(|_| configuration("call"))?;
         if self.http.is_client_token() {
             value.as_object_mut().unwrap().remove("connection");
@@ -305,9 +305,10 @@ impl<'a> Calls<'a> {
         }) {
             return Err(configuration("participant"));
         }
-        let mut url = crate::transport::api_url(
-            &self.http.options.base_url,
+        let mut url = self.http.hosts.url(
+            "GET",
             &format!("/voip/calls/{}/media", encode(call_id)),
+            Some(crate::ApiService::Messaging),
         )?;
         url.set_query(None);
         let scheme = if url.scheme() == "https" { "wss" } else { "ws" };
@@ -392,7 +393,10 @@ impl<'a> Calls<'a> {
         if connection.trim().is_empty() || participant.is_some_and(|p| !is_participant_name(p)) {
             return Err(configuration("connection or participant"));
         }
-        let mut url = crate::transport::api_url(&self.http.options.base_url, "/voip/ws")?;
+        let mut url = self
+            .http
+            .hosts
+            .url("GET", "/voip/ws", Some(crate::ApiService::Messaging))?;
         url.set_query(None);
         url.set_scheme(if url.scheme() == "https" { "wss" } else { "ws" })
             .map_err(|_| configuration("socket URL"))?;

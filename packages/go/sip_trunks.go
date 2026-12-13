@@ -2,6 +2,8 @@ package polymorfa
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"net/url"
 	"strings"
 )
@@ -61,12 +63,41 @@ type SIPEndpointRTP struct {
 	PortMin  int    `json:"portMin"`
 	PortMax  int    `json:"portMax"`
 }
+
+// SIPEndpoint is one region's SIP address. Status is "hosted" with Host,
+// Transports and RTP set, or "sip_not_hosted" with a nil Host and RTP and no
+// transports.
 type SIPEndpoint struct {
 	Status     string                 `json:"status"`
 	Host       *string                `json:"host"`
 	Transports []SIPEndpointTransport `json:"transports"`
 	RTP        *SIPEndpointRTP        `json:"rtp"`
 }
+
+// SIPRegionalEndpoints holds the SIP address of each Connection region. Use
+// EU for Connections in the EU region and BR for Connections in the Brazil
+// region. Both are always present and report their status independently.
+type SIPRegionalEndpoints struct {
+	EU SIPEndpoint `json:"eu"`
+	BR SIPEndpoint `json:"br"`
+}
+
+// UnmarshalJSON refuses a response that omits a region or sends it as null.
+func (e *SIPRegionalEndpoints) UnmarshalJSON(data []byte) error {
+	var wire struct {
+		EU *SIPEndpoint `json:"eu"`
+		BR *SIPEndpoint `json:"br"`
+	}
+	if err := json.Unmarshal(data, &wire); err != nil {
+		return err
+	}
+	if wire.EU == nil || wire.BR == nil {
+		return errors.New("polymorfa: SIP endpoints need both the eu and br regions")
+	}
+	e.EU, e.BR = *wire.EU, *wire.BR
+	return nil
+}
+
 type SIPOutboundInput struct {
 	TargetURI    string            `json:"targetUri"`
 	Transport    string            `json:"transport,omitempty"`
@@ -181,8 +212,12 @@ func (r *SIPTrunks) create(ctx context.Context, id string, b CreateSIPTrunkReque
 	}{b, id}
 	return unwrapped[SIPTrunkCreated](ctx, r.t, "POST", "/platform/sip-trunks", nil, body, o)
 }
-func (r *SIPTrunks) Endpoint(ctx context.Context, o ...RequestOptions) (Response[SIPEndpoint], error) {
-	return unwrapped[SIPEndpoint](ctx, r.t, "GET", "/platform/sip/endpoint", nil, nil, options(o))
+
+// Endpoint returns the SIP address of each Connection region. Pick the entry
+// for the region of the Connection the trunk calls through. A region without a
+// SIP address reports "sip_not_hosted" as data, not an error.
+func (r *SIPTrunks) Endpoint(ctx context.Context, o ...RequestOptions) (Response[SIPRegionalEndpoints], error) {
+	return unwrapped[SIPRegionalEndpoints](ctx, r.t, "GET", "/platform/sip/endpoint", nil, nil, options(o))
 }
 func (r *SIPTrunks) assertProject(v SIPTrunk) error {
 	if r.projectID != "" && !strings.EqualFold(v.ProjectID, r.projectID) {

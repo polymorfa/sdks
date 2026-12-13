@@ -10,7 +10,6 @@ namespace Polymorfa;
  * @implements \IteratorAggregate<int,array{event:StreamedEvent,webhook:?WebhookEvent,cursor:string,streamId:string,sequence:int}> */
 final class EventStream implements \IteratorAggregate
 {
-
     private bool $closed = false;
     private ?\Psr\Http\Message\StreamInterface $activeBody = null;
     public ?ResponseMetadata $metadata = null;

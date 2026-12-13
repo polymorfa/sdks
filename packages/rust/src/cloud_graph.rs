@@ -143,9 +143,7 @@ impl CloudMarketing<'_> {
         connection: &str,
         options: RequestOptions,
     ) -> Result<
-        ApiResponse<
-            crate::models::SuccessEnvelope<crate::official_round2::MarketingMessagesStatus>,
-        >,
+        ApiResponse<crate::models::SuccessEnvelope<crate::official_api::MarketingMessagesStatus>>,
     > {
         self.0.server()?;
         if connection.trim().is_empty() || connection.len() > 128 {
@@ -225,11 +223,12 @@ pub fn graph_transport_headers(
     transport: crate::models::MessageTransport,
 ) -> std::collections::BTreeMap<String, String> {
     let value = match transport {
-        crate::models::MessageTransport::Auto => "auto",
-        crate::models::MessageTransport::LinkedDevices => "linked_devices",
-        crate::models::MessageTransport::OfficialApi => "official_api",
+        crate::models::MessageTransport::Auto => "auto".into(),
+        crate::models::MessageTransport::LinkedDevices => "linked_devices".into(),
+        crate::models::MessageTransport::OfficialApi => "official_api".into(),
+        crate::models::MessageTransport::Unrecognized(value) => value,
     };
-    [("X-Polymorfa-Transport".into(), value.into())].into()
+    [("X-Polymorfa-Transport".into(), value)].into()
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

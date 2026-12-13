@@ -96,8 +96,8 @@ foreach ([$ecTeam,$ecMessaging] as $client) {
 $ecLink = ['purpose' => 'initial','connectionGoal' => 'single','id' => 'link','url' => 'https://link.polymorfa.com/link','connection' => 's','expiresAt' => null];
 foreach ([[],['signalMode' => 'standard'],['signalMode' => 'zero_knowledge'],['configuration' => ['historySync' => ['delivery' => 'descriptor','consent' => 'force_off','requestFull' => false],'hms' => ['enabled' => false],'observation' => ['typingMode' => 'off'],'methods' => ['qr'],'defaultMethod' => null,'prefillPhone' => '+15555555555','allowPhoneChange' => false]],['purpose' => 'add_method','connection' => 's','addMethod' => 'linked_devices','connectionGoal' => 'hybrid','configuration' => ['testing' => ['country' => 'US'],'historySync' => ['consent' => 'ask']]]] as $input) {
     $new = isset($input['signalMode']) || isset($input['configuration']['historySync']['delivery']);
-    $ecRun('POST', '/messaging/quicklinks', $input === [] ? (object)[] : $input, $ecEnvelope($ecLink), fn () => $ecMessaging->quickLinks->create($input), ['version' => $new ? '2026-10-14' : '2026-09-22']);
-    $ecRun('POST', '/messaging/quicklinks', $input === [] ? (object)[] : $input, $ecEnvelope($ecLink), fn () => $ecMessaging->quickLinks->create($input, new Polymorfa\RequestOptions(apiVersion:'2026-09-22')));
+    $ecRun('POST', '/platform/quicklinks', $input === [] ? (object)[] : $input, $ecEnvelope($ecLink), fn () => $ecMessaging->quickLinks->create($input), ['version' => $new ? '2026-10-14' : '2026-09-22']);
+    $ecRun('POST', '/platform/quicklinks', $input === [] ? (object)[] : $input, $ecEnvelope($ecLink), fn () => $ecMessaging->quickLinks->create($input, new Polymorfa\RequestOptions(apiVersion:'2026-09-22')));
 }
 
 // Exact JavaScript whitespace semantics retain NEL and non-ASCII case characters as literal text.

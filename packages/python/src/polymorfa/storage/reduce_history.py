@@ -1,4 +1,4 @@
-"""Pinned history reduction with scoped native IDs and optional Polymorfa identity mapping."""
+"""History reduction with scoped native IDs and optional Polymorfa identity mapping."""
 
 from __future__ import annotations
 

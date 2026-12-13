@@ -11,7 +11,8 @@ final class Webhooks
         'business.quick_reply.update', 'call.accepted', 'call.connection_joined', 'call.connection_left', 'call.ended',
         'call.missed', 'call.participant_joined', 'call.participant_left', 'call.participant_state', 'call.permission_changed',
         'call.received', 'call.rejected', 'call.telemetry', 'campaign.cap_reached', 'campaign.cold_blocked',
-        'campaign.completed', 'campaign.failed', 'campaign.launched', 'campaign.paused', 'campaign.recipient_failed',
+        'campaign.completed', 'campaign.failed', 'campaign.launched', 'campaign.paused', 'campaign.recipient_delivered',
+        'campaign.recipient_failed', 'campaign.recipient_link_opened', 'campaign.recipient_read', 'campaign.recipient_replied',
         'campaign.recipient_sent', 'campaign.recipient_skipped', 'campaign.rescheduled', 'campaign.resumed', 'campaign.stopped',
         'campaign.throttled', 'chat.archive', 'chat.clear', 'chat.delete', 'chat.mute', 'chat.read', 'command.result',
         'contact.opted_in', 'contact.opted_out', 'contact.sync', 'contact.update', 'customer.archived', 'customer.archiving',
@@ -21,7 +22,7 @@ final class Webhooks
         'group.update', 'history.sync', 'labels.update', 'message.ack', 'message.delete', 'message.echo', 'message.edited',
         'message.failed', 'message.reaction', 'message.received', 'message.revoked', 'message.sent', 'message.update', 'message.vote',
         'newsletter.update', 'order.payment_updated', 'presence.update', 'connection.capabilities_updated', 'connection.connected',
-        'connection.logged_out', 'connection.phone_offline', 'connection.restriction_updated', 'connection.status', 'template.status',
+        'connection.logged_out', 'connection.phone_offline', 'connection.restriction_updated', 'connection.status', 'sticker.update', 'template.status',
         'marketing.onboarding_updated', 'contact.marketing_preference_updated', 'usage.recorded', 'voice.asset_failed', 'voice.asset_ready',
     ];
     public static function verifySignature(string $rawBody, string $signature, #[\SensitiveParameter] string $secret): bool
@@ -34,20 +35,33 @@ final class Webhooks
     }
     public static function constructDelivery(string $rawBody, string $signature, #[\SensitiveParameter] string $secret): WebhookEvent|WebhookEventBatch
     {
-        if (!self::verifySignature($rawBody, $signature, $secret)) { throw new WebhookSignatureException('Webhook signature verification failed.', 'invalid_webhook_signature'); }
+        if (!self::verifySignature($rawBody, $signature, $secret)) {
+            throw new WebhookSignatureException('Webhook signature verification failed.', 'invalid_webhook_signature');
+        }
         return self::parseVerifiedDelivery($rawBody);
     }
     public static function parseVerifiedDelivery(string $rawBody): WebhookEvent|WebhookEventBatch
     {
-        try { $value = json_decode($rawBody, true, 512, JSON_THROW_ON_ERROR); }
-        catch (\JsonException) { throw new ValidationException('Invalid webhook JSON.', 'invalid_webhook_json'); }
-        if (!is_array($value) || ($value['object'] ?? null) !== 'event_batch') { return self::parseVerifiedEvent($rawBody); }
+        try {
+            $value = json_decode($rawBody, true, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException) {
+            throw new ValidationException('Invalid webhook JSON.', 'invalid_webhook_json');
+        }
+        if (!is_array($value) || ($value['object'] ?? null) !== 'event_batch') {
+            return self::parseVerifiedEvent($rawBody);
+        }
         $tree = json_decode($rawBody, false, 512, JSON_THROW_ON_ERROR);
-        if (!$tree instanceof \stdClass || !is_array($tree->events ?? null)) { throw new ValidationException('Invalid event batch array.', 'invalid_webhook_batch'); }
-        if (count($value) !== 4 || ($value['version'] ?? null) !== 1 || !is_string($value['id'] ?? null) || !preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/iD', $value['id']) || !is_array($value['events'] ?? null) || !array_is_list($value['events']) || count($value['events']) < 1 || count($value['events']) > 100) { throw new ValidationException('Invalid version 1 event batch.', 'invalid_webhook_batch'); }
+        if (!$tree instanceof \stdClass || !is_array($tree->events ?? null)) {
+            throw new ValidationException('Invalid event batch array.', 'invalid_webhook_batch');
+        }
+        if (count($value) !== 4 || ($value['version'] ?? null) !== 1 || !is_string($value['id'] ?? null) || !preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/iD', $value['id']) || !is_array($value['events'] ?? null) || !array_is_list($value['events']) || count($value['events']) < 1 || count($value['events']) > 100) {
+            throw new ValidationException('Invalid version 1 event batch.', 'invalid_webhook_batch');
+        }
         $events = [];
         foreach ($value['events'] as $member) {
-            if (!is_array($member) || array_key_exists('object', $member)) { throw new ValidationException('Nested or invalid event batch.', 'invalid_webhook_batch'); }
+            if (!is_array($member) || array_key_exists('object', $member)) {
+                throw new ValidationException('Nested or invalid event batch.', 'invalid_webhook_batch');
+            }
             $events[] = self::parseVerifiedEvent(json_encode($member, JSON_THROW_ON_ERROR));
         }
         return new WebhookEventBatch($value['id'], $events);

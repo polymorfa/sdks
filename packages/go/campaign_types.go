@@ -90,6 +90,14 @@ type CampaignFollowUpTemplateMessage struct {
 	TemplateID string `json:"templateId"`
 }
 
+// CampaignFollowUpUnknownMessage keeps a response message type newer than this
+// SDK. Requests refuse it.
+type CampaignFollowUpUnknownMessage struct {
+	Type string
+	Raw  json.RawMessage
+}
+
+func (CampaignFollowUpUnknownMessage) campaignFollowUpMessage()  {}
 func (CampaignFollowUpTextMessage) campaignFollowUpMessage()     {}
 func (CampaignFollowUpTemplateMessage) campaignFollowUpMessage() {}
 func (v CampaignFollowUpTextMessage) MarshalJSON() ([]byte, error) {
@@ -172,7 +180,11 @@ func (v *CampaignFollowUp) UnmarshalJSON(data []byte) error {
 		}
 		message = CampaignFollowUpTemplateMessage{TemplateID: *id}
 	default:
-		return validation("A follow-up must use text or template.")
+		raw, err := json.Marshal(wire.Message)
+		if err != nil {
+			return err
+		}
+		message = CampaignFollowUpUnknownMessage{Type: kind, Raw: raw}
 	}
 	*v = CampaignFollowUp{DelaySeconds: wire.DelaySeconds, ExpirySeconds: wire.ExpirySeconds, Message: message}
 	return nil

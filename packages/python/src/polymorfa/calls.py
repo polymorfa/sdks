@@ -1,4 +1,4 @@
-"""Programmatic server call media over the pinned pmfa.calls.v2 protocol."""
+"""Programmatic server call media over the pmfa.calls.v2 protocol."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import struct
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 from typing import Protocol, cast
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote
 
 from typing_extensions import Self
 
@@ -23,6 +23,7 @@ from .errors import (
     TimeoutError,
     ValidationError,
 )
+from .hosts import MessagingRegion, resolve_hosts
 from .transport import Credential, JsonObject
 
 
@@ -100,25 +101,13 @@ class MediaSocket:
         connection_id: str,
         *,
         participant: str | None = None,
-        base_url: str = "https://api.polymorfa.com",
+        region: MessagingRegion = "eu",
+        base_url: str | None = None,
         ready_timeout: float = 10,
         heartbeat_interval: float = 5,
         connector: Callable[[str, str], Awaitable[Socket]] = _connect,
     ) -> None:
-        parsed = urlsplit(base_url)
-        if (
-            parsed.scheme not in ("https", "http")
-            or not parsed.hostname
-            or parsed.username
-            or parsed.password
-            or parsed.query
-            or parsed.fragment
-            or parsed.path not in ("", "/")
-            or (
-                parsed.scheme == "http" and parsed.hostname not in ("127.0.0.1", "localhost", "::1")
-            )
-        ):
-            raise ConfigurationError("base_url")
+        origin = resolve_hosts(region, base_url).messaging
         if (
             not call_id
             or not re.fullmatch(r"[A-Za-z0-9_-]{8,64}", connection_id)
@@ -136,7 +125,7 @@ class MediaSocket:
         self._credential, self._participant = credential, participant
         self.connection_id, self._call_id = connection_id, call_id
         self._url = (
-            base_url.rstrip("/").replace("https://", "wss://", 1).replace("http://", "ws://", 1)
+            origin.replace("https://", "wss://", 1).replace("http://", "ws://", 1)
             + "/voip/calls/"
             + quote(call_id, safe="")
             + "/media"

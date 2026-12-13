@@ -6,7 +6,7 @@ namespace Polymorfa\Resources;
 
 use Polymorfa\{ApiResponse,RequestOptions};
 
-/** These payloads are open records in the merged TS contract. */
+/** Team media library. */
 final class PlatformMedia extends Resource
 {
     /** @return ApiResponse<array{data:array<string,mixed>}> */

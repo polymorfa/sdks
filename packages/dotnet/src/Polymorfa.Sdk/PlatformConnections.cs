@@ -9,6 +9,10 @@ public sealed record ConnectionBatchRequest(IReadOnlyList<string> ConnectionIds,
 public sealed record ConnectionBatchStopResult(int Stopping);
 public sealed record ConnectionBatchRemoveResult(int Removed);
 public sealed record ConfirmConnectionTierRequest(string QuoteId, string? ProjectId = null);
+/// <summary>Send <c>ExpectedClaimedAt</c> to act only on the claim you saw.</summary>
+public sealed record ReleaseInspectorClaimRequest(string? ExpectedClaimedAt = null);
+/// <summary><c>Released</c> is false when nothing was claimed.</summary>
+public sealed record ReleaseInspectorClaimResult(bool Released);
 public sealed record HybridMerge(string AbsorbConnectionId);
 public sealed record HybridResolution(string Action, string? Transport = null, string? ExistingConnectionTransport = null, string? NewConnectionName = null);
 public sealed record ConnectionTierQuoteRequest([property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? TierOverride, string? ProjectId = null, HybridResolution? HybridResolution = null, HybridMerge? HybridMerge = null);
@@ -75,6 +79,8 @@ public sealed class PlatformConnections : Resource
         if (string.IsNullOrWhiteSpace(body.QuoteId)) throw new PolymorfaValidationException("Review a tier quote and supply its quoteId.", "invalid_parameter");
         return Patch<DataEnvelope<ConnectionTierChange>>(Path(id), body, options);
     }
+    /// <summary>Releases the Polymorfa Inspector's claim on a Connection.</summary>
+    public Task<ApiResponse<DataEnvelope<ReleaseInspectorClaimResult>>> ReleaseInspectorClaimAsync(string id, ReleaseInspectorClaimRequest? body = null, RequestOptions? options = null) => Post<DataEnvelope<ReleaseInspectorClaimResult>>(Path(id) + "/inspector/claim/release", body ?? new(), options);
     public Task<ApiResponse<DataEnvelope<ConnectionCapabilities>>> GetCapabilitiesAsync(string id, RequestOptions? options = null) => Get<DataEnvelope<ConnectionCapabilities>>(Path(id) + "/capabilities", options);
     public Task<ApiResponse<DataEnvelope<ConnectionSafeMode>>> GetSafeModeAsync(string id, RequestOptions? options = null) => Get<DataEnvelope<ConnectionSafeMode>>(Path(id) + "/safe-mode", options);
     public Task<ApiResponse<DataEnvelope<ConnectionSafeMode>>> UpdateSafeModeAsync(string id, UpdateConnectionSafeModeRequest body, RequestOptions? options = null) => Put<DataEnvelope<ConnectionSafeMode>>(Path(id) + "/safe-mode", body, options);

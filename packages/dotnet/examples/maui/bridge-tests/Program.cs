@@ -48,7 +48,7 @@ var server = Task.Run(async () =>
                 if (status == 204) extra = "Set-Cookie: app-session=opaque-fixture; HttpOnly; SameSite=Strict; Path=/\r\n";
                 content = "";
             }
-            else if (first[1] == "/example/config") content = "{\"apiBaseUrl\":\"https://api.polymorfa.com\"}";
+            else if (first[1] == "/example/config") content = "{\"apiBaseUrl\":\"https://eu.messaging.polymorfa.com\"}";
             else
             {
                 Check(headers.GetValueOrDefault("Cookie") == "app-session=opaque-fixture", "Application cookie must remain native and attached only to trusted host");

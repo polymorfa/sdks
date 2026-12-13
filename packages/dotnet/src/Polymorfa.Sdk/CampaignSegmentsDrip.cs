@@ -11,10 +11,21 @@ public sealed record CampaignFrequencyCapSettings(string TeamId, [property: Json
 public sealed record UpdateCampaignFrequencyCapRequest([property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] int? MaxPer24Hours, [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] int? MaxPer7Days, long Revision);
 public sealed record CampaignFrequencyCapAnalytics(long SkippedRecipientCount);
 
-[JsonConverter(typeof(CampaignDripEnrollmentConverter))] public enum CampaignDripEnrollment { Audience, Continuous }
-public sealed class CampaignDripEnrollmentConverter() : CampaignStringEnumConverter<CampaignDripEnrollment>((CampaignDripEnrollment.Audience, "audience"), (CampaignDripEnrollment.Continuous, "continuous"));
-[JsonConverter(typeof(CampaignDelayUnitConverter))] public enum CampaignDelayUnit { Minutes, Hours, Days }
-public sealed class CampaignDelayUnitConverter() : CampaignStringEnumConverter<CampaignDelayUnit>((CampaignDelayUnit.Minutes, "minutes"), (CampaignDelayUnit.Hours, "hours"), (CampaignDelayUnit.Days, "days"));
+[JsonConverter(typeof(ApiStringConverter<CampaignDripEnrollment>))]
+public readonly record struct CampaignDripEnrollment(string Value) : IApiString
+{
+    public static CampaignDripEnrollment Audience => new("audience");
+    public static CampaignDripEnrollment Continuous => new("continuous");
+    public override string ToString() => Value;
+}
+[JsonConverter(typeof(ApiStringConverter<CampaignDelayUnit>))]
+public readonly record struct CampaignDelayUnit(string Value) : IApiString
+{
+    public static CampaignDelayUnit Minutes => new("minutes");
+    public static CampaignDelayUnit Hours => new("hours");
+    public static CampaignDelayUnit Days => new("days");
+    public override string ToString() => Value;
+}
 /// <summary>Stored drip settings. A GET of a tracked link counts as a click, including link previews and scanners.</summary>
 public sealed record CampaignDrip(CampaignDripEnrollment Enrollment, bool ExitOnReply, bool ExitOnLinkClick);
 /// <summary>Create settings; the API applies audience, true and false to omitted fields.</summary>
@@ -58,12 +69,28 @@ internal static class SegmentOptions
     internal static RequestOptions Once(RequestOptions? options) => (options ?? new()) with { MaxNetworkRetries = 0 };
 }
 
-[JsonConverter(typeof(AudienceSegmentMatchConverter))] public enum AudienceSegmentMatch { All, Any }
-public sealed class AudienceSegmentMatchConverter() : CampaignStringEnumConverter<AudienceSegmentMatch>((AudienceSegmentMatch.All, "all"), (AudienceSegmentMatch.Any, "any"));
-[JsonConverter(typeof(AudienceSegmentTextOperatorConverter))] public enum AudienceSegmentTextOperator { Contains, Before, After }
-public sealed class AudienceSegmentTextOperatorConverter() : CampaignStringEnumConverter<AudienceSegmentTextOperator>((AudienceSegmentTextOperator.Contains, "contains"), (AudienceSegmentTextOperator.Before, "before"), (AudienceSegmentTextOperator.After, "after"));
-[JsonConverter(typeof(AudienceSegmentCompareOperatorConverter))] public enum AudienceSegmentCompareOperator { GreaterThan, LessThan }
-public sealed class AudienceSegmentCompareOperatorConverter() : CampaignStringEnumConverter<AudienceSegmentCompareOperator>((AudienceSegmentCompareOperator.GreaterThan, "greater_than"), (AudienceSegmentCompareOperator.LessThan, "less_than"));
+[JsonConverter(typeof(ApiStringConverter<AudienceSegmentMatch>))]
+public readonly record struct AudienceSegmentMatch(string Value) : IApiString
+{
+    public static AudienceSegmentMatch All => new("all");
+    public static AudienceSegmentMatch Any => new("any");
+    public override string ToString() => Value;
+}
+[JsonConverter(typeof(ApiStringConverter<AudienceSegmentTextOperator>))]
+public readonly record struct AudienceSegmentTextOperator(string Value) : IApiString
+{
+    public static AudienceSegmentTextOperator Contains => new("contains");
+    public static AudienceSegmentTextOperator Before => new("before");
+    public static AudienceSegmentTextOperator After => new("after");
+    public override string ToString() => Value;
+}
+[JsonConverter(typeof(ApiStringConverter<AudienceSegmentCompareOperator>))]
+public readonly record struct AudienceSegmentCompareOperator(string Value) : IApiString
+{
+    public static AudienceSegmentCompareOperator GreaterThan => new("greater_than");
+    public static AudienceSegmentCompareOperator LessThan => new("less_than");
+    public override string ToString() => Value;
+}
 /// <summary>A string, number or boolean condition value, kept as its exact JSON spelling.</summary>
 public sealed record AudienceSegmentValue
 {
@@ -160,7 +187,7 @@ public sealed record UpdateAudienceSegmentRequest(long ExpectedRevision)
 public sealed record ListAudienceSegmentsParameters(int? Limit = null, string? Cursor = null);
 public sealed record AudienceSegmentDeletion(bool Deleted, string Id);
 
-/// <summary>Team-owned saved audience segments (contracts/campaign-segments-drip.json). Team keys only: campaigns:read for reads, campaigns:manage for writes and unsaved previews. Revision conflicts and bounded evaluation timeouts return 409 state_conflict; re-read, reconcile or simplify the rules. Writes and previews are sent once.</summary>
+/// <summary>Team-owned saved audience segments. Team keys only: campaigns:read for reads, campaigns:manage for writes and unsaved previews. Revision conflicts and bounded evaluation timeouts return 409 state_conflict; re-read, reconcile or simplify the rules. Writes and previews are sent once.</summary>
 public sealed class AudienceSegments : Resource
 {
     internal AudienceSegments(HttpTransport http) : base(http) { }

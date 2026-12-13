@@ -1,6 +1,6 @@
 """Team-owned saved audience segments and count previews.
 
-Pinned to contracts/campaign-segments-drip.json. Team keys only:
+Team keys only:
 campaigns:read for reads, campaigns:manage for writes and unsaved previews.
 Revision conflicts and bounded evaluation timeouts return 409 state_conflict;
 re-read, reconcile or simplify the rules before trying again. Writes and

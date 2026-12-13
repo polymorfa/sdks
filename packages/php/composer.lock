@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b8a11ce148322f9913daabaf5def7abb",
+    "content-hash": "b75f886f26a9ef084838e66a91555331",
     "packages": [
         {
             "name": "guzzlehttp/guzzle",
@@ -2346,7 +2346,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-08T21:09:11+00:00"
+            "time": "2026-10-08T21:09:11+00:00",
+            "published-time": "2026-10-08T21:09:23+00:00"
         },
         {
             "name": "phrity/comparison",
@@ -6041,11 +6042,12 @@
     "prefer-lowest": false,
     "platform": {
         "php": ">=8.2",
+        "ext-ctype": "*",
         "ext-json": "*",
         "ext-openssl": "*",
         "ext-curl": "*",
         "ext-zlib": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

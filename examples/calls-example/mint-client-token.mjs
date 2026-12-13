@@ -21,7 +21,10 @@ if (!key || !connection || !ephemeralId) {
   try {
     const messaging = new MessagingClient({
       credential: { type: credentialType, value: key },
-      baseUrl: "https://api.polymorfastaging.com",
+      region: process.env.POLYMORFA_REGION === "br" ? "br" : "eu",
+      ...(process.env.POLYMORFA_API_BASE_URL
+        ? { baseUrl: process.env.POLYMORFA_API_BASE_URL }
+        : {}),
     });
     const token = await mintCallsExampleToken(
       messaging,
@@ -35,7 +38,7 @@ if (!key || !connection || !ephemeralId) {
         ? cause.message
         : "Token mint failed.";
     process.stderr.write(
-      `${detail}\nCheck the staging API, key scopes, connection and client rules.\n`,
+      `${detail}\nCheck the region, key scopes, connection and client rules.\n`,
     );
     process.exitCode = 1;
   }

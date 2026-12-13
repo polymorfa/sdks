@@ -37,6 +37,7 @@ from .errors import (
     TimeoutError,
     ValidationError,
 )
+from .hosts import ApiService, MessagingRegion, api_service_for, resolve_hosts
 
 if TYPE_CHECKING:
     from .downloads import DownloadStream, DownloadUrl
@@ -210,7 +211,10 @@ def retry_delay(headers: Mapping[str, str], attempt: int) -> float:
 
 
 class ClientOptions(TypedDict, total=False):
-    base_url: str
+    region: MessagingRegion
+    base_url: str | None
+    platform_base_url: str | None
+    messaging_base_url: str | None
     api_version: str
     timeout: float
     max_network_retries: int
@@ -223,26 +227,17 @@ class Transport:
         self,
         credential: Credential | None,
         *,
-        base_url: str = "https://api.polymorfa.com",
+        region: MessagingRegion = "eu",
+        base_url: str | None = None,
+        platform_base_url: str | None = None,
+        messaging_base_url: str | None = None,
         api_version: str = API_VERSION,
         timeout: float = 30,
         max_network_retries: int = 2,
         proxy: str | None = None,
         http_transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
-        url = urlsplit(base_url)
-        if (
-            url.scheme not in ("https", "http")
-            or not url.hostname
-            or url.username
-            or url.password
-            or url.query
-            or url.fragment
-            or url.path not in ("", "/")
-            or (url.scheme == "http" and url.hostname not in ("localhost", "127.0.0.1", "::1"))
-        ):
-            raise ConfigurationError("base_url")
-        self._base_url = base_url.rstrip("/")
+        self._hosts = resolve_hosts(region, base_url, platform_base_url, messaging_base_url)
         self._credential = credential
         self._defaults = RequestOptions(
             timeout=timeout, api_version=api_version, max_network_retries=max_network_retries
@@ -296,14 +291,18 @@ class Transport:
         body: object,
         options: RequestOptions,
         accept: str,
+        service: ApiService | None = None,
     ) -> httpx.Request:
+        if service not in (None, "platform", "messaging"):
+            raise ConfigurationError("service")
+        # The service follows the path that is sent, so dot segments are refused.
         if (
             not path.startswith("/")
             or path.startswith("//")
             or "\\" in path
             or "#" in path
             or "?" in path
-            or ".." in unquote(path).split("/")
+            or any(part in (".", "..") for part in unquote(path).split("/"))
             or "\\" in unquote(path)
         ):
             raise ConfigurationError("path")
@@ -335,7 +334,9 @@ class Transport:
         if body is not None:
             headers["Content-Type"] = "application/json"
         suffix = _query(query)
-        url = self._base_url + path + ("?" + suffix if suffix else "")
+        service = service or api_service_for(method, path)
+        origin = self._hosts.platform if service == "platform" else self._hosts.messaging
+        url = origin + path + ("?" + suffix if suffix else "")
         return self._http.build_request(
             method,
             url,
@@ -357,13 +358,14 @@ class Transport:
         binary_body: bytes | AsyncIterable[bytes] | None = None,
         binary_length: int | None = None,
         binary_content_type: str = "application/octet-stream",
+        service: ApiService | None = None,
     ) -> tuple[httpx.Response, ResponseMetadata]:
         safe = method in ("GET", "HEAD", "OPTIONS") or bool(options.idempotency_key)
         retries = options.max_network_retries
         if retries is None:
             retries = self._defaults.max_network_retries or 0
         for attempt in range(1, retries + 2):
-            request = self._request(method, path, query or {}, body, options, accept)
+            request = self._request(method, path, query or {}, body, options, accept, service)
             if binary_body is not None:
                 if binary_length is None or binary_length < 0:
                     raise ConfigurationError("binary_length")
@@ -506,6 +508,7 @@ class Transport:
         binary_body: bytes | AsyncIterable[bytes] | None = None,
         binary_length: int | None = None,
         binary_content_type: str = "application/octet-stream",
+        service: ApiService | None = None,
     ) -> ApiResponse[Json]:
         response, meta = await self.open_stream(
             method,
@@ -516,6 +519,7 @@ class Transport:
             binary_body=binary_body,
             binary_length=binary_length,
             binary_content_type=binary_content_type,
+            service=service,
         )
         try:
             await self._read_body(response, meta)
@@ -547,9 +551,16 @@ class Transport:
         query: Mapping[str, QueryValue] | None = None,
         body: object = None,
         options: RequestOptions = DEFAULT_OPTIONS,
+        service: ApiService | None = None,
     ) -> ApiResponse[Json]:
         return await self._request_json(
-            method, path, query=query, body=body, options=options, require_object=False
+            method,
+            path,
+            query=query,
+            body=body,
+            options=options,
+            require_object=False,
+            service=service,
         )
 
     async def request_binary_json(
@@ -618,7 +629,7 @@ class Transport:
         options: RequestOptions = DEFAULT_OPTIONS,
     ) -> None:
         try:
-            destination = urljoin(self._base_url + "/", url)
+            destination = urljoin(self._hosts.messaging + "/", url)
             parsed = urlsplit(destination)
             if (
                 not parsed.hostname
@@ -671,7 +682,7 @@ class Transport:
             "GET", path, options=options, accept="application/octet-stream"
         )
         if response.is_redirect:
-            location = urljoin(self._base_url + path, response.headers.get("location", ""))
+            location = urljoin(str(response.request.url), response.headers.get("location", ""))
             await response.aclose()
             target = urlsplit(location)
             if (

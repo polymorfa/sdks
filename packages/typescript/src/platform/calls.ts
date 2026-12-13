@@ -153,7 +153,7 @@ export interface CallRecordAppConnection {
 export interface CallRecordAppReports {
   /** `none` when no report was received for the call. */
   status: "reported" | "none";
-  connections: CallRecordAppConnection[];
+  connections?: CallRecordAppConnection[];
   /** True when the call reached the stored report limit or older errors are not shown. */
   truncated: boolean;
 }
@@ -185,7 +185,7 @@ export interface CallRecordSummary {
 export interface CallRecordDetail {
   call: CallRecordSummary;
   participants: CallRecordParticipant[];
-  connections: CallRecordConnection[];
+  connections?: CallRecordConnection[];
   telemetry: CallRecordTelemetry;
   appReports: CallRecordAppReports;
   history: {

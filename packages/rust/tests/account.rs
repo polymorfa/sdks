@@ -69,7 +69,7 @@ async fn contact_resource_wire_contracts() {
         "GET",
         "/messaging/s/contacts/user/devices",
         None,
-        json!({"success":true,"data":["device"]}),
+        json!({"success":true,"data":[{"id":"user","phoneNumber":"+15551234567","device":1}]}),
         client
             .contacts()
             .devices("s", "user", RequestOptions::default())

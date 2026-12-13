@@ -166,7 +166,7 @@ func TestDescriptorStoragePublicMatrix(t *testing.T) {
 			})
 		}
 	}
-	for _, patch := range []string{`{"delivery":null}`, `{"delivery":"bad"}`, `{"media":{}}`, `{"inline":null}`, `{"whatsapp_ids":{}}`, `{"fileLength":null}`, `{"fileLength":-1}`, `{"progress":101}`, `{"syncType":""}`, `{"oldestMessageAt":"2026-02-30T00:00:00Z"}`, `{"peerDataRequestSessionId":null}`, `{"whatsapp_id":""}`} {
+	for _, patch := range []string{`{"delivery":null}`, `{"delivery":"bad"}`, `{"media":{}}`, `{"inline":null}`, `{"whatsapp_ids":{}}`, `{"fileLength":null}`, `{"fileLength":-1}`, `{"progress":101}`, `{"syncType":""}`, `{"oldestMessageAt":"2026-02-30T00:00:00Z"}`, `{"peerDataRequestConnectionId":null}`, `{"whatsapp_id":""}`} {
 		var p, change map[string]any
 		json.Unmarshal(f["inline"], &p)
 		json.Unmarshal([]byte(patch), &change)

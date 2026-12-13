@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Polymorfa;
 
-/** Structural checks for the separately pinned interactive supplement. */
+/** Structural checks for interactive messages. */
 final class InteractiveMessageValidation
 {
     /** @param array<array-key,mixed> $content */

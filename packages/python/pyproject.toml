@@ -5,11 +5,26 @@ build-backend = "hatchling.build"
 [project]
 name = "polymorfa-sdk"
 version = "0.1.0.dev0"
-description = "Handwritten asynchronous Polymorfa server SDK"
+description = "Async Python SDK for the Polymorfa API"
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = ["httpx>=0.27,<1", "cryptography>=43", "typing-extensions>=4.12"]
 readme = "README.md"
+keywords = ["polymorfa", "whatsapp", "messaging", "voip", "webhooks"]
+classifiers = [
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Documentation = "https://docs.polymorfa.com"
+Source = "https://github.com/polymorfa/sdks"
 
 [project.optional-dependencies]
 test = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.11", "mypy>=1.15", "build>=1.2", "websockets>=14,<16", "fastapi>=0.115", "Django>=4.2", "aiohttp>=3.9,<4", "jinja2>=3.1", "uvicorn>=0.30", "protobuf>=7.35.1,<8", "types-protobuf>=7.35.1"]
@@ -29,6 +44,9 @@ convex = ["convex>=0.8,<1"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/polymorfa"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/polymorfa", "README.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

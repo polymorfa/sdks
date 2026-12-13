@@ -195,8 +195,7 @@ func TestGo41StickerIndependentWireAndRetrySnapshot(t *testing.T) {
 	key := bytes.Repeat([]byte{9}, 32)
 	hash := bytes.Repeat([]byte{8}, 32)
 	width, height := int64(512), int64(512)
-	animated := false
-	d := sdk.WhatsAppMediaSendDescriptor{MediaType: sdk.UploadSticker, DirectPath: "/mms/sticker/path", URL: "https://mmg.whatsapp.net/mms/sticker/path", MediaKey: key, FileSHA256: hash, FileEncSHA256: hash, FileLength: 19, MimeType: "image/webp", WhatsAppMediaSendMetadata: sdk.WhatsAppMediaSendMetadata{Width: &width, Height: &height, IsAnimated: &animated}}
+	d := sdk.WhatsAppMediaSendDescriptor{MediaType: sdk.UploadSticker, DirectPath: "/mms/sticker/path", URL: "https://mmg.whatsapp.net/mms/sticker/path", MediaKey: key, FileSHA256: hash, FileEncSHA256: hash, FileLength: 19, MimeType: "image/webp", WhatsAppMediaSendMetadata: sdk.WhatsAppMediaSendMetadata{Width: &width, Height: &height, StickerType: "static"}}
 	var bodies [][]byte
 	m, _ := go41Client(t, func(w http.ResponseWriter, r *http.Request) {
 		b, _ := io.ReadAll(r.Body)
@@ -207,20 +206,20 @@ func TestGo41StickerIndependentWireAndRetrySnapshot(t *testing.T) {
 		var body map[string]any
 		json.Unmarshal(b, &body)
 		s := body["content"].(map[string]any)["sticker"].(map[string]any)["descriptor"].(map[string]any)
-		if s["isAnimated"] != false || s["width"] != float64(512) || s["fileLength"] != float64(19) {
+		if s["stickerType"] != "static" || s["width"] != float64(512) || s["fileLength"] != float64(19) {
 			t.Error("sticker metadata")
 		}
 		w.Header().Set("Content-Type", "application/json")
 		if len(bodies) == 1 {
 			width = 1
-			animated = true
+			d.StickerType = "animated"
 			key[0] = 0
 			w.Header().Set("Retry-After", "0")
 			w.WriteHeader(503)
 			io.WriteString(w, `{"error":{"code":"future","message":"retry"}}`)
 			return
 		}
-		io.WriteString(w, `{"success":true,"data":{"id":"18446744073709551615","type":"sticker","whatsapp_ids":{"linked_devices":"message-19"},"conversation":{"id":"chat"},"timestamp":"2026-10-16T00:00:00Z","status":"sent","content":{"sticker":{"descriptor":{"directPath":"/mms/sticker/path","url":"https://mmg.whatsapp.net/mms/sticker/path","mediaKey":"CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk=","fileSha256":"CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg=","fileEncSha256":"CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg=","fileLength":19,"mimeType":"image/webp","width":512,"height":512,"isAnimated":false}}}}}`)
+		io.WriteString(w, `{"success":true,"data":{"id":"18446744073709551615","type":"sticker","whatsapp_ids":{"linked_devices":"message-19"},"conversation":{"id":"chat"},"timestamp":"2026-10-16T00:00:00Z","status":"sent","content":{"sticker":{"descriptor":{"directPath":"/mms/sticker/path","url":"https://mmg.whatsapp.net/mms/sticker/path","mediaKey":"CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk=","fileSha256":"CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg=","fileEncSha256":"CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg=","fileLength":19,"mimeType":"image/webp","width":512,"height":512,"stickerType":"static"}}}}}`)
 	})
 	one := 1
 	r, e := m.Messages().Send(context.Background(), "connection /x", sdk.SendMessageRequest{Conversation: sdk.ConversationReference{ID: "chat"}, Content: sdk.MessageContent{Sticker: &sdk.StickerContent{Descriptor: &d}}}, sdk.RequestOptions{IdempotencyKey: "sticker-key", MaxNetworkRetries: &one})

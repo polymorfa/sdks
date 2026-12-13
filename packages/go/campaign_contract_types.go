@@ -2,7 +2,9 @@ package polymorfa
 
 import "encoding/json"
 
-// CampaignReplyFlowSend is a closed set of supported public message variants.
+// CampaignReplyFlowSend is one of CampaignReplyText, CampaignReplyButtons,
+// CampaignReplyList or CampaignReplyFlowForm. A response can also hold
+// CampaignReplyUnknownSend.
 type CampaignReplyFlowSend interface{ campaignReplyFlowSend() }
 type CampaignReplyText struct {
 	Text string `json:"text"`
@@ -68,6 +70,18 @@ func (v CampaignReplyFlowForm) MarshalJSON() ([]byte, error) {
 	}{"flow_form", value(v)})
 }
 
+// CampaignReplyUnknownSend keeps a response message kind newer than this SDK.
+// Requests refuse it.
+type CampaignReplyUnknownSend struct {
+	Kind string
+	Raw  json.RawMessage
+}
+
+func (CampaignReplyUnknownSend) campaignReplyFlowSend()         {}
+func (v CampaignReplyUnknownSend) MarshalJSON() ([]byte, error) { return json.Marshal(v.Raw) }
+
+// CampaignReplyFlowMatch is one of CampaignReplyChoice, CampaignReplyKeyword or
+// CampaignReplySubmission. A response can also hold CampaignReplyUnknownMatch.
 type CampaignReplyFlowMatch interface{ campaignReplyFlowMatch() }
 type CampaignReplyChoice struct {
 	ReplyKind string `json:"replyKind"`
@@ -77,6 +91,16 @@ type CampaignReplyKeyword struct {
 	Value string `json:"value"`
 }
 type CampaignReplySubmission struct{}
+
+// CampaignReplyUnknownMatch keeps a response match kind newer than this SDK.
+// Requests refuse it.
+type CampaignReplyUnknownMatch struct {
+	Kind string
+	Raw  json.RawMessage
+}
+
+func (CampaignReplyUnknownMatch) campaignReplyFlowMatch()        {}
+func (v CampaignReplyUnknownMatch) MarshalJSON() ([]byte, error) { return json.Marshal(v.Raw) }
 
 func (CampaignReplyChoice) campaignReplyFlowMatch()     {}
 func (CampaignReplyKeyword) campaignReplyFlowMatch()    {}

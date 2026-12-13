@@ -12,8 +12,11 @@
   "bugs": {
     "url": "https://github.com/polymorfa/sdks/issues"
   },
-  "homepage": "https://github.com/polymorfa/sdks#readme",
+  "homepage": "https://github.com/polymorfa/sdks/tree/main/packages/nextjs#readme",
   "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

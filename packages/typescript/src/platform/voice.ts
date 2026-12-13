@@ -18,7 +18,7 @@ import {
 } from "./response.js";
 
 // Response enums preserve values returned by the API. Request fields use
-// the closed known-value unions accepted by the pinned API.
+// the closed known-value unions the API accepts.
 
 export const VOICE_AUDIO_STATUSES = [
   "pending_upload",
@@ -314,10 +314,9 @@ type CredentialListArguments<O extends ClientOwner> = O extends "project"
   : [params?: ListVoiceProviderCredentialsParams, options?: RequestOptions];
 
 /**
- * Follows the merged Voice Automation API contract. Writes require the
- * `calls.voice-automation` beta; other teams get `voice_not_enabled`.
- * Reads, previews and deletes keep working after withdrawal. An installed
- * resource does not grant access or establish an enabled audience.
+ * Writes require the `calls.voice-automation` beta; other teams get `voice_not_enabled`.
+ * Reads, previews and deletes keep working after a team leaves
+ * the beta.
  */
 export class VoiceResource<O extends ClientOwner> {
   readonly audio: VoiceAudioResource<O>;

@@ -6,7 +6,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <PackageId>Polymorfa.Sdk</PackageId>
     <Version>0.1.0-dev.0</Version>
-    <Description>Handwritten server clients for the Polymorfa Messaging and Platform APIs.</Description>
+    <Description>Send and receive WhatsApp messages, link Connections, run campaigns and handle calls with the Polymorfa API.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/polymorfa/sdks</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>

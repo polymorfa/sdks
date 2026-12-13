@@ -2,8 +2,6 @@ import { HttpTransport } from "../transport/http.js";
 import { withIdempotencyKey } from "../transport/idempotency.js";
 import type { ApiResponse, RequestOptions } from "../transport/types.js";
 import type {
-  ChannelActionResponse,
-  ChannelActionStatus,
   ChannelLiveUpdatesResponse,
   ChannelMessageUpdatesParams,
   ChannelMessagesParams,
@@ -21,6 +19,7 @@ import type {
   ReactToChannelMessageResponse,
   UnfollowChannelResponse,
   UnmuteChannelResponse,
+  SuccessResponse,
 } from "./types.js";
 
 export class ChannelsResource {
@@ -183,12 +182,12 @@ export class ChannelsResource {
     return this.channelAction(connection, channelId, "unmute", options);
   }
 
-  private channelAction<Status extends ChannelActionStatus>(
+  private channelAction(
     connection: string,
     channelId: string,
     action: "follow" | "unfollow" | "mute" | "unmute",
     options: RequestOptions,
-  ): Promise<ApiResponse<ChannelActionResponse<Status>>> {
+  ): Promise<ApiResponse<SuccessResponse>> {
     return this.transport.request({
       method: "POST",
       path: `${channelPath(connection, channelId)}/${action}`,
@@ -196,14 +195,14 @@ export class ChannelsResource {
     });
   }
 
-  private messageAction<Status extends ChannelActionStatus>(
+  private messageAction(
     connection: string,
     channelId: string,
     messageId: string,
     action: "viewed" | "reaction",
     body: ChannelReactionRequest | undefined,
     options: RequestOptions,
-  ): Promise<ApiResponse<ChannelActionResponse<Status>>> {
+  ): Promise<ApiResponse<SuccessResponse>> {
     return this.transport.request({
       method: "POST",
       path: `${channelPath(connection, channelId)}/messages/${encodeURIComponent(messageId)}/${action}`,

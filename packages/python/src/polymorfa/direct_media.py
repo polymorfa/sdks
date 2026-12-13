@@ -1,4 +1,4 @@
-"""Pending 2026-10-14 upload/history API and credential-free WhatsApp egress."""
+"""Direct WhatsApp media uploads and history chunk requests."""
 
 from __future__ import annotations
 
@@ -60,6 +60,10 @@ def segment(value: str) -> str:
     return quote(value, safe="")
 
 
+StickerType = Literal["static", "animated", "lottie"]
+STICKER_TYPES = {"image/webp": ("static", "animated"), "application/was": ("lottie",)}
+
+
 class HistoryChunkRetry(TypedDict):
     syncType: HistorySyncType
     chunkOrder: int
@@ -88,7 +92,7 @@ class MediaSendDescriptor(TypedDict):
     mimeType: str
     url: str
     mediaKeyTimestamp: NotRequired[int]
-    isAnimated: NotRequired[bool]
+    stickerType: NotRequired[StickerType]
     thumbnail: NotRequired[str]
     width: NotRequired[int]
     height: NotRequired[int]
@@ -741,7 +745,7 @@ def to_whatsapp_media_send_descriptor(
     seconds: int | None = None,
     waveform: bytes | None = None,
     media_key_timestamp: int | None = None,
-    is_animated: bool | None = None,
+    sticker_type: StickerType | None = None,
 ) -> MediaSendDescriptor:
     mime = mimetype or upload.mimetype
     if not isinstance(mime, str) or re.fullmatch(r"[ -~]{1,255}", mime) is None:
@@ -777,14 +781,20 @@ def to_whatsapp_media_send_descriptor(
         raise ConfigurationError("thumbnail")
     if waveform is not None and (not isinstance(waveform, bytes) or not 64 <= len(waveform) <= 192):
         raise ConfigurationError("waveform")
-    if is_animated is not None and (
-        not isinstance(is_animated, bool) or upload.media_type != "sticker"
-    ):
-        raise ConfigurationError("is_animated")
-    if upload.media_type == "sticker" and (
-        mime != "image/webp" or thumbnail is not None or seconds is not None or waveform is not None
-    ):
-        raise ConfigurationError("media_type")
+    if upload.media_type == "sticker":
+        if (
+            mime not in STICKER_TYPES
+            or thumbnail is not None
+            or seconds is not None
+            or waveform is not None
+        ):
+            raise ConfigurationError("media_type")
+        if sticker_type is None and mime == "application/was":
+            raise ConfigurationError("sticker_type")
+        if sticker_type is not None and sticker_type not in STICKER_TYPES[mime]:
+            raise ConfigurationError("sticker_type")
+    elif sticker_type is not None:
+        raise ConfigurationError("sticker_type")
     result: MediaSendDescriptor = {
         "directPath": upload.direct_path,
         "url": upload.url,
@@ -800,8 +810,8 @@ def to_whatsapp_media_send_descriptor(
         result["seconds"] = seconds
     if media_key_timestamp is not None:
         result["mediaKeyTimestamp"] = media_key_timestamp
-    if is_animated is not None:
-        result["isAnimated"] = is_animated
+    if sticker_type is not None:
+        result["stickerType"] = sticker_type
     if thumbnail is not None:
         result["thumbnail"] = base64.b64encode(thumbnail).decode()
     if waveform is not None:
@@ -810,8 +820,28 @@ def to_whatsapp_media_send_descriptor(
 
 
 def validate_sticker_content(value: object) -> None:
-    """Apply descriptor-builder checks to hand-authored sticker mappings."""
-    v = V.fields(value, ["descriptor"], ["descriptor"], "sticker")
+    """Check a sticker before sending: one source, plus the builder's descriptor rules."""
+    sources = ["url", "base64", "descriptor"]
+    v = V.fields(value, [*sources, "emojis", "accessibilityLabel"], [], "sticker")
+    if sum(key in v for key in sources) != 1:
+        raise ConfigurationError(
+            "sticker", "sticker needs exactly one of url, base64 or descriptor."
+        )
+    for key, limit in (("url", 4096), ("base64", 28_000_000)):
+        if key in v and not 1 <= len(V.text(v[key], f"sticker.{key}")) <= limit:
+            raise ConfigurationError(f"sticker.{key}")
+    if "emojis" in v:
+        emojis = v["emojis"]
+        if (
+            not isinstance(emojis, list)
+            or len(emojis) > 10
+            or any(not isinstance(item, str) or not item for item in emojis)
+        ):
+            raise ConfigurationError("sticker.emojis")
+    if "accessibilityLabel" in v and not isinstance(v["accessibilityLabel"], str):
+        raise ConfigurationError("sticker.accessibilityLabel")
+    if "descriptor" not in v:
+        return
     required = [
         "directPath",
         "mediaKey",
@@ -823,7 +853,7 @@ def validate_sticker_content(value: object) -> None:
     ]
     d = V.fields(
         v["descriptor"],
-        required + ["width", "height", "mediaKeyTimestamp", "isAnimated"],
+        required + ["width", "height", "mediaKeyTimestamp", "stickerType"],
         required,
         "sticker.descriptor",
     )
@@ -842,8 +872,8 @@ def validate_sticker_content(value: object) -> None:
     ):
         if key in d:
             V.integer(d[key], key, low, high)
-    if "isAnimated" in d and type(d["isAnimated"]) is not bool:
-        raise ConfigurationError("isAnimated")
+    if "stickerType" in d and not isinstance(d["stickerType"], str):
+        raise ConfigurationError("stickerType")
     to_whatsapp_media_send_descriptor(
         MediaUploadResult(
             "sticker",
@@ -859,5 +889,5 @@ def validate_sticker_content(value: object) -> None:
         width=cast(int | None, d.get("width")),
         height=cast(int | None, d.get("height")),
         media_key_timestamp=cast(int | None, d.get("mediaKeyTimestamp")),
-        is_animated=cast(bool | None, d.get("isAnimated")),
+        sticker_type=cast(StickerType | None, d.get("stickerType")),
     )

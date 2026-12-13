@@ -103,7 +103,7 @@ final class CallRecords extends PlatformResource
     {
         $query = [];
         if ($this->projectId !== null && isset($params['projectId']) && $params['projectId'] !== $this->projectId) {
-            throw new ConfigurationException('A project client reads only its own calls.');
+            throw new ConfigurationException('projectId', 'A project client reads only its own calls.');
         }
         $project = $this->projectId ?? ($params['projectId'] ?? null);
         if ($project !== null) {
@@ -124,16 +124,16 @@ final class CallRecords extends PlatformResource
                     $value = $value->format('Y-m-d\TH:i:s.vP');
                 }
                 if (!is_string($value) || preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/D', $value) !== 1) {
-                    throw new ConfigurationException('Call timestamps require an ISO date-time with a time zone.');
+                    throw new ConfigurationException($key, 'Call timestamps require an ISO date-time with a time zone.');
                 }
                 try {
                     new \DateTimeImmutable($value);
                 } catch (\Exception) {
-                    throw new ConfigurationException('Invalid call timestamp.');
+                    throw new ConfigurationException($key, 'Invalid call timestamp.');
                 }
                 $warnings = \DateTimeImmutable::getLastErrors();
                 if ($warnings !== false && ($warnings['warning_count'] > 0 || $warnings['error_count'] > 0)) {
-                    throw new ConfigurationException('Invalid call timestamp.');
+                    throw new ConfigurationException($key, 'Invalid call timestamp.');
                 } $query[$key] = $value;
             }
         } return $query;
@@ -141,14 +141,14 @@ final class CallRecords extends PlatformResource
     private function text(mixed $value, int $max): string
     {
         if (!is_string($value) || trim($value) === '' || strlen($value) > $max) {
-            throw new ConfigurationException('Invalid call filter.');
+            throw new ConfigurationException('callFilter', 'Invalid call filter.');
         } return $value;
     }
     /** @param list<string> $values */
     private function choice(mixed $value, array $values): string
     {
         if (!is_string($value) || !in_array($value, $values, true)) {
-            throw new ConfigurationException('Invalid call filter.');
+            throw new ConfigurationException('callFilter', 'Invalid call filter.');
         } return $value;
     }
     /** @param array<string,mixed> $query
@@ -158,7 +158,7 @@ final class CallRecords extends PlatformResource
     {
         if (isset($params['limit'])) {
             if (!is_int($params['limit']) || $params['limit'] < 1 || $params['limit'] > $max) {
-                throw new ConfigurationException('Invalid call page limit.');
+                throw new ConfigurationException('limit', 'Invalid call page limit.');
             } $query['limit'] = $params['limit'];
         } if (isset($params['cursor'])) {
             $query['cursor'] = $this->text($params['cursor'], 256);

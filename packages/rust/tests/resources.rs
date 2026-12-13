@@ -54,7 +54,7 @@ async fn connection_resource_wire_contracts() {
         "POST",
         "/platform/connections/s/restart",
         None,
-        json!({"success":true,"message":"Restarting","operationId":"operation"}),
+        json!({"success":true,"message":"Restarting","immediate":true}),
         client.connections().restart("s", RequestOptions::default())
     );
     wire_messaging!(
@@ -62,7 +62,7 @@ async fn connection_resource_wire_contracts() {
         "POST",
         "/platform/connections/s/logout",
         None,
-        json!({"success":true,"message":"Logging out","operationId":"operation"}),
+        json!({"success":true,"message":"Logging out"}),
         client.connections().logout("s", RequestOptions::default())
     );
     wire_messaging!(
@@ -195,12 +195,14 @@ async fn quicklink_resource_wire_contracts() {
     wire_messaging!(
         client,
         "POST",
-        "/messaging/quicklinks",
-        Some(json!({"projectId":"project"})),
-        json!({"success":true,"data":{"id":"link","url":"https://link.polymorfa.com/link","connection":"s","purpose":"initial","connectionGoal":"single","expiresAt":null}}),
+        "/platform/quicklinks",
+        Some(json!({"projectId":"project","region":"auto","autoRegionTarget":"customer"})),
+        json!({"success":true,"data":{"id":"link","url":"https://link.polymorfa.com/link","connection":"s","purpose":"initial","connectionGoal":"single","expiresAt":null,"region":"auto","autoRegionTarget":"customer","candidateRegions":["eu","br"]}}),
         client.quick_links().create(
             &CreateQuickLinkRequest {
                 project_id: Some("project".into()),
+                region: Some(QuickLinkRegion::Auto),
+                auto_region_target: Some(QuickLinkAutoRegionTarget::Customer),
                 ..CreateQuickLinkRequest::default()
             },
             RequestOptions::default()
@@ -209,7 +211,7 @@ async fn quicklink_resource_wire_contracts() {
     wire_messaging!(
         client,
         "GET",
-        "/messaging/quicklinks/link%2Fone",
+        "/platform/quicklinks/link%2Fone",
         None,
         json!({"success":true,"data":{"id":"link","connection":"s","purpose":"initial","connectionGoal":"single","status":"pending"}}),
         client
@@ -219,7 +221,7 @@ async fn quicklink_resource_wire_contracts() {
     wire_messaging!(
         client,
         "DELETE",
-        "/messaging/quicklinks/link",
+        "/platform/quicklinks/link",
         None,
         json!({"success":true,"message":"Cancelled"}),
         client
@@ -229,7 +231,7 @@ async fn quicklink_resource_wire_contracts() {
     wire_messaging!(
         client,
         "GET",
-        "/messaging/quicklinks/availability?projectId=project&connection=s",
+        "/platform/quicklinks/availability?projectId=project&connection=s",
         None,
         json!({"success":true,"data":{"allowed":true,"addMethod":"official_api","methods":[{"kind":"linked_devices","status":"connected","enabled":true}],"resumeQuickLinkId":null}}),
         client
@@ -256,12 +258,15 @@ async fn webhook_resource_wire_contracts() {
         retries: None,
         headers: None,
         format: None,
+        phone_offline_start_day: Some(7),
     };
     wire_messaging!(
         client,
         "POST",
         "/messaging/webhooks",
-        Some(json!({"url":"https://example.test/webhook","events":["message.received"]})),
+        Some(
+            json!({"url":"https://example.test/webhook","events":["message.received"],"phoneOfflineStartDay":7})
+        ),
         json!({"success":true,"data":webhook}),
         client.webhooks().create(&body, RequestOptions::default())
     );
@@ -279,12 +284,13 @@ async fn webhook_resource_wire_contracts() {
         client,
         "PUT",
         "/messaging/webhooks/hook",
-        Some(json!({"enabled":false})),
+        Some(json!({"enabled":false,"phoneOfflineStartDay":13})),
         json!({"success":true,"data":webhook}),
         client.webhooks().update(
             "hook",
             &UpdateWebhookRequest {
                 enabled: Some(false),
+                phone_offline_start_day: Some(13),
                 ..UpdateWebhookRequest::default()
             },
             RequestOptions::default()

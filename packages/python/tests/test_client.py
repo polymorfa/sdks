@@ -152,21 +152,21 @@ async def test_typed_resource_routes() -> None:
         ),
         (
             "POST",
-            "/messaging/quicklinks",
+            "/platform/quicklinks",
             {"projectId": "project_1"},
             LINK,
             lambda c: c.quick_links.create({"projectId": "project_1"}),
         ),
         (
             "GET",
-            "/messaging/quicklinks/link_1",
+            "/platform/quicklinks/link_1",
             None,
             LINK_STATUS,
             lambda c: c.quick_links.retrieve("link_1"),
         ),
         (
             "DELETE",
-            "/messaging/quicklinks/link_1",
+            "/platform/quicklinks/link_1",
             None,
             {"success": True, "message": "Cancelled"},
             lambda c: c.quick_links.cancel("link_1"),
@@ -457,7 +457,7 @@ async def test_media_redirect_credential_isolation() -> None:
 
     def handler(request: httpx.Request) -> httpx.Response:
         seen.append(request)
-        if request.url.host == "api.polymorfa.com":
+        if request.url.host == "eu.messaging.polymorfa.com":
             return httpx.Response(
                 302,
                 headers={
@@ -556,6 +556,6 @@ async def test_json_api_redirects_fail_before_body_read_without_following_or_ret
     assert error.code == "invalid_redirect" and error.status == status
     assert error.request_id == "redirect-request"
     assert error.metadata.operation_id == "redirect-operation"
-    assert len(requests) == 1 and requests[0].url.host == "api.polymorfa.com"
+    assert len(requests) == 1 and requests[0].url.host == "eu.platform.polymorfa.com"
     assert stream.closed and error.__cause__ is None
     assert "foreign.invalid" not in str(error) and "secret=" not in str(error)

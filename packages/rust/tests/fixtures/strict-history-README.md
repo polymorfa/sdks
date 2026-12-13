@@ -1,8 +1,7 @@
 # Independent Rust history fixtures
 
 `strict-history.json` and `generate-strict-history.py` are exact copies of the
-TypeScript strict-history fixtures at SDK commit
-`8fcddb30aed420b9f88a3fa0cfe3579ca315323b`. The generator uses Python standard
+TypeScript strict-history fixtures. The generator uses Python standard
 `zlib`, `gzip` and `binascii`, with manually encoded provider protobuf fields.
 No flate2 or SDK encoder produces the expected compressed streams or plaintext.
 Rust tests load their own shipped files. They do not read TypeScript source.
@@ -23,16 +22,12 @@ headers and one incomplete header. Filename and comment boundaries cover
 65,535 and 65,536 non-NUL bytes, separately and together, with and without FHCRC.
 Python's decoder independently accepts all 15 complete streams.
 
-The exact `huge-name-comment` and `unterminated-name` bytes are retained from
-`portable-history-decoder-investigation/independent-vectors.json`, part of the
-original 1,334-vector diagnostic corpus. The complete original corpus remains
-in the task evidence packet; this Rust crate exercises these two exact vectors
-through its public methods. The valid 2 MiB filename/comment vector is
-unsupported by pinned flate2 1.1.10 because each field exceeds 65,535 bytes.
+The exact `huge-name-comment` and `unterminated-name` bytes are kept as
+regression vectors and run through the public methods. The valid 2 MiB filename/comment vector is
+unsupported by flate2 1.1.10 because each field exceeds 65,535 bytes.
 It is counted as a valid-but-unsupported safe refusal, never malformed data.
 The unterminated filename is incomplete compression. Repeated segments avoid
-storing a second multi-megabyte base64 copy; their expanded hashes match the
-original vectors.
+storing a multi-megabyte base64 copy.
 
 `strict-history-server.mjs` encrypts independent corpus streams with Node crypto
 HKDF-SHA256, AES-256-CBC and HMAC-SHA256/MAC10. It serves an isolated synthetic

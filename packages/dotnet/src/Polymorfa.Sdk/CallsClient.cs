@@ -28,7 +28,7 @@ public sealed class CallsClient : IAsyncDisposable
 {
     internal CallsTokenSource Tokens { get; }
     internal CallsClientOptions Options { get; }
-    internal CallsSocketOptions SocketOptions => (Options.Socket ?? new() { BaseUrl = Options.Http.BaseUrl }) with { Connection = Options.Connection, Participant = Options.Participant, Proxy = Options.Socket?.Proxy ?? Options.Http.Proxy };
+    internal CallsSocketOptions SocketOptions => (Options.Socket ?? new()) with { BaseUrl = Options.Socket?.BaseUrl ?? (Options.Socket?.Region is null ? ApiHosts.Resolve(Options.Http).Messaging : null), Connection = Options.Connection, Participant = Options.Participant, Proxy = Options.Socket?.Proxy ?? Options.Http.Proxy };
     private readonly object gate = new();
     private readonly Dictionary<string, Call> calls = [];
     private readonly Dictionary<string, List<CallLifecycleEvent>> early = [];
@@ -47,7 +47,7 @@ public sealed class CallsClient : IAsyncDisposable
     public CallsClient(CallsTokenSource tokens, CallsClientOptions options)
     {
         if (string.IsNullOrWhiteSpace(options.Connection) || options.Connection.Length > 128 || !CallsProtocol.Participant(options.Participant) || options.ReconnectAttempts < 0 || options.MinBackoff <= TimeSpan.Zero || options.MaxBackoff < options.MinBackoff) throw new PolymorfaConfigurationException("Invalid Calls client configuration.");
-        Tokens = tokens; Options = options; HttpTransport.ValidateUrl(options.Http.BaseUrl);
+        Tokens = tokens; Options = options; _ = SocketOptions.Origin; _ = ApiHosts.Resolve(options.Http);
     }
     public IAsyncEnumerable<CallsClientEvent> EventsAsync(CancellationToken cancellationToken = default) => events.Reader.ReadAllAsync(cancellationToken);
     public async Task ConnectAsync(CancellationToken cancellationToken = default)

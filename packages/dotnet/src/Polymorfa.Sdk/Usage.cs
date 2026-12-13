@@ -46,12 +46,15 @@ public sealed class Usage : Resource
 }
 public sealed record OptOutSettings(bool Enabled, IReadOnlyList<string> OptOutKeywords, IReadOnlyList<string> OptInKeywords, long? UpdatedAt);
 public sealed record UpdateOptOutSettingsRequest(bool Enabled, IReadOnlyList<string> OptOutKeywords, IReadOnlyList<string> OptInKeywords);
+public sealed record CreateOptOutRequest(string Phone, string? Note = null);
+/// <summary>Accepts up to 1,000 phone numbers in international format.</summary>
+public sealed record CreateOptOutsRequest(IReadOnlyList<string> Phones);
 public sealed partial class OptOuts : Resource
 {
     internal OptOuts(HttpTransport http) : base(http) { }
     public Task<ApiResponse<DataEnvelope<JsonElement>>> ListAsync(RequestOptions? options = null) => Get<DataEnvelope<JsonElement>>("/platform/optouts", options);
-    public Task<ApiResponse<DataEnvelope<JsonElement>>> CreateAsync(JsonElement? body = null, RequestOptions? options = null) => Post<DataEnvelope<JsonElement>>("/platform/optouts", body, options);
-    public Task<ApiResponse<DataEnvelope<JsonElement>>> CreateBatchAsync(JsonElement? body = null, RequestOptions? options = null) => Post<DataEnvelope<JsonElement>>("/platform/optouts/batch", body, options);
+    public Task<ApiResponse<DataEnvelope<JsonElement>>> CreateAsync(CreateOptOutRequest body, RequestOptions? options = null) => Post<DataEnvelope<JsonElement>>("/platform/optouts", body, options);
+    public Task<ApiResponse<DataEnvelope<JsonElement>>> CreateBatchAsync(CreateOptOutsRequest body, RequestOptions? options = null) => Post<DataEnvelope<JsonElement>>("/platform/optouts/batch", body, options);
     public Task<ApiResponse<DataEnvelope<JsonElement>>> DeleteAsync(string phone, RequestOptions? options = null) => Delete<DataEnvelope<JsonElement>>("/platform/optouts/" + E(phone), options);
     public Task<ApiResponse<DataEnvelope<OptOutSettings>>> GetSettingsAsync(RequestOptions? options = null) => Get<DataEnvelope<OptOutSettings>>("/platform/optouts/settings", options);
     public Task<ApiResponse<DataEnvelope<OptOutSettings>>> UpdateSettingsAsync(UpdateOptOutSettingsRequest body, RequestOptions? options = null) => Put<DataEnvelope<OptOutSettings>>("/platform/optouts/settings", body, options);

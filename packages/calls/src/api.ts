@@ -1,3 +1,4 @@
+import { messagingOrigin, type MessagingRegion } from "./region.js";
 import {
   CallClaimedError,
   CallsApiError,
@@ -141,7 +142,9 @@ export interface HttpCallsApiOptions {
   readonly token?: string | CallsTokenProvider;
   /** Server credential string; same as passing it as `token`. */
   readonly apiKey?: string;
-  /** Defaults to `https://api.polymorfa.com`. */
+  /** Region of the Connection. Defaults to `eu`. */
+  readonly region?: MessagingRegion;
+  /** Replaces the Messaging API origin for `region`. */
   readonly baseUrl?: string;
   readonly fetch?: FetchLike;
   /** Socket host; defaults to `ws(s)://` on the API host. */
@@ -221,10 +224,9 @@ export class HttpCallsApi implements CallsApi {
     this.#tokens = new CallsTokenSource(credential, {
       ...(options.now === undefined ? {} : { now: options.now }),
     });
-    this.#baseUrl = (options.baseUrl ?? "https://api.polymorfa.com").replace(
-      /\/+$/,
-      "",
-    );
+    this.#baseUrl = (
+      options.baseUrl ?? messagingOrigin(options.region)
+    ).replace(/\/+$/, "");
     this.#fetch =
       options.fetch ?? ((input, init) => globalThis.fetch(input, init));
     this.#socketBaseUrl = (options.socketBaseUrl ?? this.#baseUrl)

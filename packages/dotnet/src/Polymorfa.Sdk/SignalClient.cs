@@ -88,7 +88,6 @@ public sealed record SignalEvent
 }
 public sealed class SignalClient : IDisposable
 {
-    public const string ServiceContract = "61209057729b002a2122b898d744a8813a702fc7";
     private const int BodyLimit = 4 * 1024 * 1024;
     internal static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
     private readonly HttpClient http;

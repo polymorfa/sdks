@@ -15,6 +15,7 @@ internal sealed class HttpTransport : IDisposable
     private readonly Credential? credential;
     internal Credential Credential => credential ?? throw new PolymorfaConfigurationException("This transport has no credential.");
     internal ClientOptions Options { get; }
+    internal ApiHosts Hosts { get; }
     private readonly HttpClient http;
     private readonly bool ownsHttp;
     internal static readonly JsonSerializerOptions Json = new()
@@ -27,7 +28,7 @@ internal sealed class HttpTransport : IDisposable
     internal HttpTransport(Credential? credential, ClientOptions options)
     {
         this.credential = credential; Options = options with { };
-        ValidateUrl(options.BaseUrl);
+        Hosts = ApiHosts.Resolve(options);
         ValidateLimits(options.Timeout, options.MaxNetworkRetries);
         if (string.IsNullOrWhiteSpace(options.ApiVersion) || options.ApiVersion.Contains('\r') || options.ApiVersion.Contains('\n')) throw new PolymorfaConfigurationException("Invalid apiVersion.");
         ownsHttp = true;
@@ -35,10 +36,16 @@ internal sealed class HttpTransport : IDisposable
         ValidateHandler(handler);
         http = new HttpClient(handler, disposeHandler: options.TransportHandler is null) { Timeout = Timeout.InfiniteTimeSpan };
     }
+    private static byte[] Encode(object body)
+    {
+        try { return JsonSerializer.SerializeToUtf8Bytes(body, body.GetType(), Json); }
+        // For example, an open enum value that was never assigned.
+        catch (JsonException error) { throw new PolymorfaConfigurationException("Invalid request body. " + error.Message); }
+    }
     internal async Task<ApiResponse<T>> RequestAsync<T>(HttpMethod method, string path, object? body, RequestOptions? requestOptions, IReadOnlyList<KeyValuePair<string, string>>? query = null)
     {
         var options = IdempotencyHeaders.Prepare(requestOptions ?? new RequestOptions());
-        var bytes = body is CampaignCapturedBody captured ? captured.Bytes : body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, body.GetType(), Json);
+        var bytes = body is CampaignCapturedBody captured ? captured.Bytes : body is null ? null : Encode(body);
         var previousAttempts = 0;
         var maximumRetries = options.MaxNetworkRetries ?? Options.MaxNetworkRetries;
         var safe = method == HttpMethod.Get || method == HttpMethod.Head || method == HttpMethod.Options || !string.IsNullOrEmpty(options.IdempotencyKey);
@@ -98,7 +105,7 @@ internal sealed class HttpTransport : IDisposable
         var timeout = options.Timeout ?? Options.Timeout;
         var retries = options.MaxNetworkRetries ?? Options.MaxNetworkRetries;
         ValidateLimits(timeout, retries);
-        var url = ApiUrl(path);
+        var url = ApiUrl(method, path, options.Service);
         if (query is { Count: > 0 }) url = new UriBuilder(url) { Query = string.Join("&", query.Select(p => $"{Uri.EscapeDataString(p.Key)}={Uri.EscapeDataString(p.Value)}")) }.Uri;
         var safe = binaryContent is null && (method == HttpMethod.Get || method == HttpMethod.Head || method == HttpMethod.Options || !string.IsNullOrEmpty(options.IdempotencyKey));
         for (var attempt = 1; ; attempt++)
@@ -198,15 +205,11 @@ internal sealed class HttpTransport : IDisposable
         var headers = SafeHeaders.Select(name => (name, value: Header(response, name))).Where(p => p.value is not null).ToDictionary(p => p.name, p => p.value!);
         return new((int)response.StatusCode, headers.GetValueOrDefault("x-request-id") ?? headers.GetValueOrDefault("request-id"), headers.GetValueOrDefault("polymorfa-version"), attempts, new ReadOnlyDictionary<string, string>(headers), headers.GetValueOrDefault("x-polymorfa-transport"), headers.GetValueOrDefault("x-polymorfa-routing-reason"), headers.GetValueOrDefault("x-polymorfa-operation-id"));
     }
-    internal Uri ApiUrl(string path) { ValidatePath(path); return new Uri(Options.BaseUrl.AbsoluteUri.TrimEnd('/') + path); }
+    internal Uri ApiUrl(HttpMethod method, string path, ApiService? service = null) { ValidatePath(path); return new Uri(Hosts.For(service ?? ApiHosts.ServiceFor(method, path)).AbsoluteUri.TrimEnd('/') + path); }
     internal static void ValidatePath(string path)
     {
         var decoded = Uri.UnescapeDataString(path);
         if (!path.StartsWith('/') || path.StartsWith("//", StringComparison.Ordinal) || path.Contains('\\') || path.Contains('?') || path.Contains('#') || decoded.Contains('\\') || decoded.StartsWith("//", StringComparison.Ordinal) || decoded.Split('/').Any(p => p is "." or "..")) throw new PolymorfaValidationException("Invalid API path.", "invalid_request_path");
-    }
-    internal static void ValidateUrl(Uri url)
-    {
-        if (!url.IsAbsoluteUri || !(url.Scheme == "https" || url.Scheme == "http" && url.IsLoopback) || url.UserInfo.Length != 0 || url.Query.Length != 0 || url.Fragment.Length != 0) throw new PolymorfaConfigurationException("Invalid baseUrl.");
     }
     private static void ValidateLimits(TimeSpan timeout, int retries)
     {

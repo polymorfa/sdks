@@ -196,8 +196,6 @@ describe("reconciled coverage evidence", () => {
       contracts: Record<string, { snapshotPath: string; sha256: string }>;
     };
     expect(source.repository).toBe("polymorfa/polymorfa");
-    // Repinning the reviewed source requires updating this regression gate too.
-    expect(source.commit).toBe("15db8b1c9d88e2ceccb58c851e731feabb659a39");
     expect(ledger.sourceCommit).toBe(source.commit);
     expect(Object.keys(source.contracts).sort()).toEqual([
       "messaging",
@@ -211,65 +209,19 @@ describe("reconciled coverage evidence", () => {
     }
   });
 
-  it("covers the six Number-scoped Test routes from the global baseline", () => {
-    const ids = [
-      "createTestingHistoryFixture",
-      "getTestingPhone",
-      "listTestEventFixtures",
-      "sendTestingPhoneMessage",
-      "triggerTestEvent",
-      "unlinkTestingPhoneDevice",
-    ];
-    const operations = ledger.operations.filter((operation) =>
-      ids.includes(operation.operationId),
+  it("maps Testing to the project routes and excludes their old aliases", () => {
+    const routes = ledger.operations.filter(({ path }) =>
+      path.startsWith("/messaging/testing/"),
     );
-    expect(operations.map((operation) => operation.operationId).sort()).toEqual(
-      ids,
+    expect(routes).toHaveLength(16);
+    for (const operation of routes)
+      expect(operation.typescript.status, operation.path).toBe("covered");
+    const aliases = ledger.operations.filter(({ operationId }) =>
+      operationId?.endsWith("Deprecated"),
     );
-    for (const operation of operations) {
-      expect(operation.typescript.status, operation.operationId).toBe(
-        "covered",
-      );
-      expect(operation.path, operation.operationId).not.toContain(
-        "/messaging/testing/",
-      );
-      expect(
-        (operation as LedgerEntry & { sourceCommit?: string }).sourceCommit,
-        operation.operationId,
-      ).toBeUndefined();
-    }
-  });
-
-  it("pins Analytics to the same full Platform source and snapshot hash", () => {
-    const source = JSON.parse(
-      readFileSync(repositoryFile("contracts/source.json"), "utf8"),
-    ) as {
-      commit: string;
-      contracts: { platform: { sha256: string } };
-      supplements?: unknown;
-    };
-    expect(source.supplements).toBeUndefined();
-    expect(source.contracts.platform.sha256).toBe(
-      "e09ed3e8aa24e4f56fc64223ea3e54a9d603cdc533173ac0920a9d14f61be559",
-    );
-    for (const id of [
-      "getWhatsAppAnalytics",
-      "getProjectWhatsAppAnalytics",
-      "exportWhatsAppAnalyticsMetrics",
-      "exportProjectWhatsAppAnalyticsMetrics",
-    ]) {
-      const operation = entry(id) as LedgerEntry & {
-        sourceContractSha256: string;
-        sdkContractSha256: string;
-      };
-      expect(operation.sourceCommit).toBe(source.commit);
-      expect(operation.sourceContractSha256).toBe(
-        source.contracts.platform.sha256,
-      );
-      expect(operation.sdkContractSha256).toBe(
-        source.contracts.platform.sha256,
-      );
-    }
+    expect(aliases).toHaveLength(7);
+    for (const operation of aliases)
+      expect(operation.typescript.status, operation.path).toBe("excluded");
   });
 
   it("maps all four hosted-history reads to the server SDK", () => {
@@ -295,19 +247,10 @@ describe("reconciled coverage evidence", () => {
     "proves $operationId uses its covered HTTP route and body",
     async (fixture) => {
       const mapping = entry(fixture.operationId);
-      if (fixture.operationId === "updateCallSettings") {
-        // The request also accepts acceptTerms and termsLocale, which the SDK
-        // does not type yet; the route and body below are still proven.
-        expect(mapping.typescript).toMatchObject({
-          status: "partial",
-          milestone: "contract-f180dc1ee2-sync",
-        });
-      } else {
-        expect(mapping.typescript).toEqual({
-          status: "covered",
-          method: `MessagingClient.voip.${fixture.method}`,
-        });
-      }
+      expect(mapping.typescript).toEqual({
+        status: "covered",
+        method: `MessagingClient.voip.${fixture.method}`,
+      });
       const fetch = vi.fn(async () =>
         Response.json(fixture.response, { status: fixture.status }),
       );

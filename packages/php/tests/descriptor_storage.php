@@ -88,7 +88,7 @@ foreach (['inline','media'] as $branch) {
         }$descriptorOutcomes++;
     }
 }
-foreach ([['delivery' => null],['delivery' => 'bad'],['media' => []],['inline' => null],['whatsapp_ids' => []],['whatsapp_ids' => ['linked_devices' => null]],['fileLength' => null],['fileLength' => -1],['fileLength' => 1.5],['progress' => 101],['progress' => true],['syncType' => ''],['oldestMessageAt' => '2026-02-30T00:00:00Z'],['peerDataRequestSessionId' => null],['whatsapp_id' => '']] as $patch) {
+foreach ([['delivery' => null],['delivery' => 'bad'],['media' => []],['inline' => null],['whatsapp_ids' => []],['whatsapp_ids' => ['linked_devices' => null]],['fileLength' => null],['fileLength' => -1],['fileLength' => 1.5],['progress' => 101],['progress' => true],['syncType' => ''],['oldestMessageAt' => '2026-02-30T00:00:00Z'],['peerDataRequestConnectionId' => null],['whatsapp_id' => '']] as $patch) {
     $a = new StorageEngineMemory();
     $s = new Engine($a);
     $failed = false;
@@ -222,7 +222,7 @@ foreach (['top','inline','media'] as $branch) {
     }
     $schemaCases[] = ['unprojected-'.$branch,$p,false];
 }
-foreach ([['whatsapp_ids' => (object)[]],['original_whatsapp_ids' => (object)[]],['whatsapp_id' => ''],['original_whatsapp_id' => ''],['syncType' => ''],['fileLength' => 1.5],['progress' => null],['peerDataRequestSessionId' => null]] as $index => $patch) {
+foreach ([['whatsapp_ids' => (object)[]],['original_whatsapp_ids' => (object)[]],['whatsapp_id' => ''],['original_whatsapp_id' => ''],['syncType' => ''],['fileLength' => 1.5],['progress' => null],['peerDataRequestConnectionId' => null]] as $index => $patch) {
     $schemaCases[] = ['optional-'.$index,array_replace($descriptorFixture['inline'], $patch),false];
 }
 $schemaCases[] = ['whole-floats',array_replace($descriptorFixture['inline'], ['fileLength' => 1.0,'chunkOrder' => 7.0,'progress' => 92.0]),true];

@@ -73,16 +73,6 @@ func profilePage[T any](ctx context.Context, t *transport, path string, p ListAu
 	if raw.Metadata.Status != 200 || campaignDecode(raw.Data, &result.Data) != nil {
 		return result, campaignResponseError(raw.Metadata)
 	}
-	for _, item := range result.Data.Data {
-		if validateCampaignResponse(item) != nil {
-			return result, campaignResponseError(raw.Metadata)
-		}
-	}
-	if result.Data.Page.NextCursor != nil {
-		if contractUUID(*result.Data.Page.NextCursor, "cursor") != nil {
-			return result, campaignResponseError(raw.Metadata)
-		}
-	}
 	if result.Data.Page.HasMore != (result.Data.Page.NextCursor != nil && *result.Data.Page.NextCursor != "") {
 		return result, campaignResponseError(raw.Metadata)
 	}

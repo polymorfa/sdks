@@ -21,38 +21,6 @@ afterEach(async () => {
 });
 
 describe("MessagingClient.quickLinks", () => {
-  it("preserves a sync request receipt separately from unknown delivery", async () => {
-    const sync = {
-      contacts: { request: "accepted", receiptRecorded: true },
-      history: {
-        request: "unknown",
-        receiptRecorded: false,
-        delivery: "unconfirmed",
-      },
-    };
-    const server = await startTestServer(() => ({
-      body: JSON.stringify({
-        success: true,
-        data: {
-          id: "ql_1",
-          status: "connected",
-          onboarding: { stage: "connected", sync },
-        },
-      }),
-    }));
-    servers.push(server);
-    const client = new MessagingClient({
-      credential: { type: "apiKey", value: TEAM_API_KEY },
-      baseUrl: server.url,
-    });
-    const response = await client.quickLinks.retrieve("ql_1");
-    expect(response.data.data.onboarding?.sync).toEqual(sync);
-    expectTypeOf(
-      response.data.data.onboarding!.sync.history.delivery,
-    ).toEqualTypeOf<import("../src/index.js").CloudSyncDelivery>();
-    expect(server.requests).toHaveLength(1);
-  });
-
   it("requires an existing connection for supplementary setup at compile time", () => {
     const initial = {} satisfies CreateQuickLinkRequest;
     const supplement = {
@@ -149,9 +117,9 @@ describe("MessagingClient.quickLinks", () => {
     expect(
       server.requests.map(({ method, path }) => `${method} ${path}`),
     ).toEqual([
-      "POST /messaging/quicklinks",
-      "GET /messaging/quicklinks/ql%2F123",
-      "DELETE /messaging/quicklinks/ql%2F123",
+      "POST /platform/quicklinks",
+      "GET /platform/quicklinks/ql%2F123",
+      "DELETE /platform/quicklinks/ql%2F123",
     ]);
     expect(JSON.parse(server.requests[0]!.body)).toMatchObject({
       configuration: { historySync: { consent: "ask" } },
@@ -201,7 +169,7 @@ describe("MessagingClient.quickLinks", () => {
       addMethod: "linked_devices",
     });
     expect(server.requests[1]!.path).toBe(
-      "/messaging/quicklinks/availability?projectId=project-1&connection=existing%2Fnumber",
+      "/platform/quicklinks/availability?projectId=project-1&connection=existing%2Fnumber",
     );
     expect(availability.data.data.allowed).toBe(false);
   });

@@ -10,7 +10,7 @@ use axum::{
 };
 use polymorfa_sdk::{
     connections::{ClientTokenTarget, MintClientTokenRequest},
-    ClientOptions, Credential, MessagingClient,
+    ClientOptions, Credential, MessagingClient, MessagingRegion,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -255,8 +255,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .unwrap_or_else(|_| "3000".into())
         .parse()?;
     let client_options = ClientOptions {
-        base_url: std::env::var("POLYMORFA_API_BASE_URL")
-            .unwrap_or_else(|_| ClientOptions::default().base_url),
+        region: match std::env::var("POLYMORFA_REGION").as_deref() {
+            Ok("br") => MessagingRegion::Br,
+            Ok("eu") | Err(_) => MessagingRegion::Eu,
+            Ok(_) => return Err("Set POLYMORFA_REGION to eu or br".into()),
+        },
+        base_url: std::env::var("POLYMORFA_API_BASE_URL").ok(),
         ..Default::default()
     };
     let app = Arc::new(App {

@@ -1,4 +1,4 @@
-"""Handwritten payload shapes from the pinned native webhook contract.
+"""Payload shapes of Polymorfa webhook events.
 
 Verification checks the envelope and preserves extra payload fields. These types
 describe known payloads without dropping future server fields.
@@ -12,8 +12,9 @@ from typing import Generic, Literal, TypeVar
 from typing_extensions import Never, NotRequired, TypedDict
 
 from .cloud_order import CloudOrder
-from .models import WhatsAppMessageIds
+from .models import StickerPackMetadata, WhatsAppMessageIds
 from .platform_core import ConnectionCapabilities
+from .stickers import StickerDescriptor
 from .transport import Json, JsonObject
 
 
@@ -59,6 +60,7 @@ LinkedDeviceMessageType = Literal[
     "list_reply",
     "poll",
     "sticker",
+    "sticker_pack",
     "reaction",
     "revoke",
     "edited",
@@ -66,7 +68,50 @@ LinkedDeviceMessageType = Literal[
 ]
 
 
-class LinkedDeviceMessagePayload(TypedDict):
+class MediaThumbnail(TypedDict):
+    """Small JPEG preview embedded by the sender. ``data`` is base64."""
+
+    contentType: Literal["image/jpeg"]
+    data: str
+    width: NotRequired[int]
+    height: NotRequired[int]
+
+
+class LinkPreview(TypedDict):
+    url: str
+    title: NotRequired[str]
+    description: NotRequired[str]
+    previewType: NotRequired[str]
+    thumbnail: NotRequired[MediaThumbnail]
+
+
+class MessageAssociation(TypedDict):
+    """Links the HD half of a media pair to its standard-quality message."""
+
+    type: Literal["hd_image", "hd_video"]
+    parentMessageId: str
+
+
+class MessageMediaDetails(TypedDict):
+    """Optional media facts, as declared by the sender."""
+
+    stickerType: NotRequired[Literal["static", "animated", "lottie"]]
+    origin: NotRequired[Literal["avatar", "ai"]]
+    emojis: NotRequired[list[str]]
+    accessibilityLabel: NotRequired[str]
+    stickerPack: NotRequired[StickerPackMetadata]
+    width: NotRequired[int]
+    height: NotRequired[int]
+    seconds: NotRequired[int]
+    waveform: NotRequired[list[float]]
+    pageCount: NotRequired[int]
+    thumbnail: NotRequired[MediaThumbnail]
+    linkPreview: NotRequired[LinkPreview]
+    association: NotRequired[MessageAssociation]
+    quality: NotRequired[Literal["standard", "hd"]]
+
+
+class LinkedDeviceMessagePayload(MessageMediaDetails):
     id: str
     whatsapp_ids: WhatsAppMessageIds
     whatsapp_id: NotRequired[str]
@@ -128,7 +173,7 @@ class CloudMessagePayload(TypedDict):
 MessageReceivedPayload = LinkedDeviceMessagePayload | CloudMessagePayload
 
 
-class MessageSentPayload(TypedDict):
+class MessageSentPayload(MessageMediaDetails):
     id: str
     whatsapp_ids: WhatsAppMessageIds
     whatsapp_id: NotRequired[str]
@@ -457,10 +502,55 @@ class CallConnectionLeftPayload(TypedDict):
     ]
 
 
+class NewsletterMessageReference(TypedDict):
+    id: str
+    whatsapp_ids: WhatsAppMessageIds
+
+
+class NewsletterViewCount(TypedDict):
+    type: NotRequired[str]
+    count: int
+
+
+class NewsletterMessageObservation(TypedDict):
+    position: int
+    message: NotRequired[NewsletterMessageReference]
+    timestamp: NotRequired[str]
+    viewCounts: NotRequired[list[NewsletterViewCount]]
+    forwards: NotRequired[int]
+    reactionCounts: NotRequired[dict[str, int]]
+
+
+class NewsletterMilestone(TypedDict):
+    position: NotRequired[int]
+    type: str
+    value: int
+    reactionCode: NotRequired[str]
+
+
 class NewsletterUpdatePayload(TypedDict):
     id: str
     action: str
     muted: NotRequired[bool]
+    sourceTimestamp: NotRequired[str]
+    messages: NotRequired[list[NewsletterMessageObservation]]
+    milestone: NotRequired[NewsletterMilestone]
+
+
+class StickerUpdatePayload(TypedDict):
+    kind: Literal["favorite", "recent", "recent_removed", "reupload"]
+    timestamp: int
+    fileSha256: NotRequired[str]
+    favorite: NotRequired[bool]
+    lastStickerSentTs: NotRequired[int]
+    fromFullSync: NotRequired[bool]
+    requestId: NotRequired[str]
+    status: NotRequired[str]
+    media: NotRequired[str]
+    descriptor: NotRequired[StickerDescriptor]
+    stickerType: NotRequired[Literal["static", "animated", "lottie"]]
+    emojis: NotRequired[list[str]]
+    accessibilityLabel: NotRequired[str]
 
 
 class BlocklistChange(TypedDict):
@@ -537,7 +627,7 @@ class DirectHistoryCommon(TypedDict):
     progress: NotRequired[int]
     fileLength: int
     oldestMessageAt: NotRequired[str]
-    peerDataRequestSessionId: NotRequired[str]
+    peerDataRequestConnectionId: NotRequired[str]
 
 
 class DirectHistoryMedia(TypedDict):
@@ -925,6 +1015,37 @@ class CampaignRecipientSentPayload(TypedDict):
     externalMessageId: str
     variantKey: str
     attempt: float
+    messageIndex: NotRequired[int]
+
+
+class CampaignRecipientReceipt(TypedDict):
+    campaignId: str
+    recipientId: str
+    phone: str
+    connectionKey: str
+
+
+class CampaignRecipientDeliveredPayload(CampaignRecipientReceipt):
+    externalMessageId: str
+    deliveredAt: int
+
+
+class CampaignRecipientReadPayload(CampaignRecipientReceipt):
+    externalMessageId: str
+    readAt: int
+
+
+class CampaignRecipientRepliedPayload(CampaignRecipientReceipt):
+    externalMessageId: str | None
+    repliedAt: int
+    responseMs: int
+
+
+class CampaignRecipientLinkOpenedPayload(TypedDict):
+    campaignId: str
+    recipientId: str
+    linkKey: str
+    openedAt: int
 
 
 class CampaignRecipientFailedPayload(TypedDict):
@@ -934,6 +1055,7 @@ class CampaignRecipientFailedPayload(TypedDict):
     attempts: float
     error: str
     failedAt: float
+    messageIndex: NotRequired[int]
 
 
 class CampaignRecipientSkippedPayload(TypedDict):

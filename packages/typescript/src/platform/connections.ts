@@ -70,6 +70,24 @@ export class PlatformConnectionsResource {
     });
   }
 
+  /**
+   * Removes Polymorfa Inspector from the Connection and releases its claim.
+   * `released` is false when nothing was claimed. Send `expectedClaimedAt` to
+   * act only on the claim you saw.
+   */
+  releaseInspectorClaim(
+    connectionId: string,
+    body: { readonly expectedClaimedAt?: string } = {},
+    options: RequestOptions = {},
+  ): Promise<ApiResponse<DataEnvelope<{ readonly released: boolean }>>> {
+    return this.transport.request({
+      method: "POST",
+      path: `${connectionPath(connectionId)}/inspector/claim/release`,
+      body,
+      ...existingOptions(options),
+    });
+  }
+
   start(
     connectionId: string,
     body: ConnectionProjectContext = {},

@@ -171,10 +171,7 @@ The package entry point exports `CallsClient`, `Call`, `AudioTrack`,
 media types. Everything else is internal to the Polymorfa packages and has no
 stability guarantee.
 
-## Group controls in this source revision
-
-This revision adds ad-hoc and existing-group placement plus participant re-ring. Release is
-pending the matching API and SDK publication recorded in `contracts/source.json`.
+## Group calls
 
 ```ts
 const call = await client.place(["+15550100", "+15550101"]);
@@ -207,8 +204,7 @@ await call.setMediaState({ videoEnabled: true });
 await call.setMediaState({ videoEnabled: false });
 ```
 
-These methods require the matching media-control server revision. The response
-confirms local media preferences; it does not prove the peer accepted a video
+The response confirms local media preferences; it does not prove the peer accepted a video
 upgrade. Another active video publisher causes `video_publisher_busy`. Stopping
 your video keeps inbound video active and cannot stop another connection's
 publisher. An unconfirmed request times out after five seconds and is not
@@ -238,15 +234,14 @@ replay reactions. The SDK does not retry an uncertain send.
 Connection shares its hand state across all application connections; remote hands
 are reported in `participant.handRaised` and disappear with the participant.
 These controls require an attached connection and runtime support. Cloud API
-calls refuse them. This source addition still needs a published package and
-matching API deployment before use.
+calls refuse them.
 
 Browser microphone updates affect microphone state only. A failed microphone
 control reports an error without stopping an already publishing camera or
 display. A refused or unconfirmed full video-publishing state stops display
 capture and leaves the saved camera off; the screen-sharing state is cleared.
 
-## Guest participants and waiting rooms (unreleased)
+## Guest participants and waiting rooms
 
 `Participant.guest` and `Participant.name` are optional provider metadata. A
 guest can have an opaque public ID without `phoneNumber`. Names are self-reported;
@@ -270,6 +265,3 @@ Messaging API so every command rechecks its credential and Connection/project
 authority. The credential-less data channel refuses moderation effects.
 Programmatic processes keep the authenticated media WebSocket and its credential
 rechecks. Both paths use the same public identities and provider acknowledgements.
-
-These additions require the matching unreleased backend and SDK. They do not
-provide anonymous Polymorfa accounts or enable guest messaging.

@@ -462,6 +462,7 @@ test("NuGet adapter pushes the exact package and treats a re-signed copy as iden
       ["published"],
     );
     assert.equal(stored.headers["x-nuget-apikey"], "synthetic-key");
+    assert.equal(stored.headers["x-nuget-protocol-version"], "4.1.0");
     assert.ok(stored.body.includes(execFileSync("cat", [file])));
     assert.ok(
       registry.requests.some(

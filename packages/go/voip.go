@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"regexp"
 	"strings"
+	"unicode/utf8"
 )
 
 // WaitingRoomControl is a correlated action on the provider's pending roster.
@@ -159,6 +160,12 @@ type UpdateCallSettingsRequest struct {
 	SIPClaim          *bool           `json:"sipClaim,omitempty"`
 	HostCloudAPICalls *bool           `json:"hostCloudApiCalls,omitempty"`
 	ExpectedRevision  *int64          `json:"expectedRevision,omitempty"`
+	// AcceptTerms is the published simultaneous-call terms version to accept
+	// while turning SimultaneousCalls on. Read it with TeamClient.FeatureTerms.
+	AcceptTerms string `json:"acceptTerms,omitempty"`
+	// TermsLocale is the language of the accepted terms: "en" (the default) or
+	// "pt-BR".
+	TermsLocale string `json:"termsLocale,omitempty"`
 }
 type CallPermissionLimit struct {
 	Period     string  `json:"period"`
@@ -348,6 +355,12 @@ func (r *VoIP) UpdateCallSettings(ctx context.Context, s string, b UpdateCallSet
 	}
 	if b.InboundRoute != "" && b.InboundRoute != "clients" && b.InboundRoute != "sip_trunk" || b.ExpectedRevision != nil && *b.ExpectedRevision < 0 {
 		return Response[Envelope[ConnectionCallSettings]]{}, validation("Invalid inboundRoute or expectedRevision.")
+	}
+	if utf8.RuneCountInString(b.AcceptTerms) > 100 {
+		return Response[Envelope[ConnectionCallSettings]]{}, validation("acceptTerms must be a terms version of 1 to 100 characters.")
+	}
+	if b.TermsLocale != "" && b.TermsLocale != "en" && b.TermsLocale != "pt-BR" {
+		return Response[Envelope[ConnectionCallSettings]]{}, validation("termsLocale must be en or pt-BR.")
 	}
 	return request[Envelope[ConnectionCallSettings]](ctx, r.t, "PUT", connectionPath(s)+"/call-settings", nil, b, options(o))
 }

@@ -9,7 +9,11 @@ namespace Polymorfa.Sdk;
 public sealed class CallsSocketException(string message, string code, int? closeCode = null) : PolymorfaException(message, code) { public int? CloseCode { get; } = closeCode; }
 public sealed record CallsSocketOptions
 {
-    public Uri BaseUrl { get; init; } = new("https://api.polymorfa.com");
+    /// <summary>Region of the Connection: <c>eu</c> or <c>br</c>. Defaults to <c>eu</c>.</summary>
+    public string? Region { get; init; }
+    /// <summary>Replaces the Messaging API origin.</summary>
+    public Uri? BaseUrl { get; init; }
+    internal Uri Origin => ApiHosts.ResolveMessaging(Region ?? MessagingRegions.Eu, BaseUrl);
     public IWebProxy? Proxy { get; init; }
     public string? Connection { get; init; }
     public string? Participant { get; init; }
@@ -46,7 +50,7 @@ public sealed class CallsSocket : IAsyncDisposable
     private CallsSocket(CallsTokenSource tokens, CallsSocketOptions options, bool media, string? connectionId)
     {
         this.tokens = tokens; this.options = options; this.media = media; this.connectionId = connectionId;
-        HttpTransport.ValidateUrl(options.BaseUrl); if (options.ReadyTimeout <= TimeSpan.Zero || options.Heartbeat < TimeSpan.Zero || options.MaxFrameBytes < 1024) throw new PolymorfaConfigurationException("Invalid Calls socket limits.");
+        _ = options.Origin; if (options.ReadyTimeout <= TimeSpan.Zero || options.Heartbeat < TimeSpan.Zero || options.MaxFrameBytes < 1024) throw new PolymorfaConfigurationException("Invalid Calls socket limits.");
         if (options.Participant is not null && !CallsProtocol.Participant(options.Participant)) throw new PolymorfaConfigurationException("Invalid participant.");
         if (media && !CallsProtocol.Connection(connectionId)) throw new PolymorfaConfigurationException("Invalid connectionId.");
     }
@@ -62,7 +66,8 @@ public sealed class CallsSocket : IAsyncDisposable
             var clientToken = result.token.Value.StartsWith("pmfa_ct_", StringComparison.Ordinal);
             if (!clientToken) { if (OperatingSystem.IsBrowser()) throw new PolymorfaConfigurationException("Server Calls credentials cannot be used in a browser."); if (callId is null && (string.IsNullOrWhiteSpace(options.Connection) || options.Connection.Length > 128)) throw new PolymorfaConfigurationException("Server lifecycle sockets require a connection."); }
             var path = callId is null ? "/voip/ws" : "/voip/calls/" + Uri.EscapeDataString(callId) + "/media";
-            var uri = new UriBuilder(new Uri(options.BaseUrl.AbsoluteUri.TrimEnd('/') + path)) { Scheme = options.BaseUrl.Scheme == "https" ? "wss" : "ws" };
+            var origin = options.Origin;
+            var uri = new UriBuilder(new Uri(origin.AbsoluteUri.TrimEnd('/') + path)) { Scheme = origin.Scheme == "https" ? "wss" : "ws" };
             if (callId is null && !clientToken) uri.Query = "connection=" + Uri.EscapeDataString(options.Connection!) + (options.Participant is null ? "" : "&participant=" + Uri.EscapeDataString(options.Participant));
             if (callId is not null) result.socket.Options.AddSubProtocol(CallsProtocol.MediaSubprotocol);
             result.socket.Options.KeepAliveInterval = TimeSpan.Zero;

@@ -169,16 +169,12 @@ describe("coverage checker", () => {
       changed: 1,
     });
   });
-  it("reports the reviewed repository ledger totals", () => {
+  it("reports no TypeScript gap or drift in the repository ledger", () => {
     const result = runRepositoryChecker();
     expect(result.status, result.stderr).toBe(0);
     expect(result.report).toMatchObject({
-      sourceCommit: "15db8b1c9d88e2ceccb58c851e731feabb659a39",
-      total: 672,
-      covered: 460,
-      partial: 1,
-      missing: 51,
-      excluded: 160,
+      partial: 0,
+      missing: 0,
       changed: 0,
     });
     const resolutions = (result.report?.resolutions ?? []) as Array<{
@@ -209,8 +205,10 @@ describe("coverage checker", () => {
       enableCustomers: "Client.customers.enable",
       getCustomer: "Client.customers.retrieve",
       getCustomersStatus: "Client.customers.status",
-      getCustomerSignalCustody: undefined,
-      updateCustomerSignalCustody: undefined,
+      getCustomerSignalCustody:
+        "Client.project(projectId).signalCustody.retrieveCustomer",
+      updateCustomerSignalCustody:
+        "Client.project(projectId).signalCustody.updateCustomer",
       listCustomerEvents: "Client.customers.listEvents",
       listCustomerConnections: "Client.customers.listConnections",
       listCustomerPairingLinks: "Client.customers.listPairingLinks",
@@ -672,9 +670,7 @@ describe("coverage checker", () => {
     );
 
     expect(mappings).toMatchObject({
-      // polymorfa/polymorfa#887 moved key management to dashboard-identity
-      // Console routes; the SDK's Client.apiKeys methods still target the
-      // retired /platform/keys paths and await a removal decision.
+      // Key management needs a signed-in Console user, so the SDK has none.
       deactivateApiKey: { status: "excluded" },
       listApiKeys: { status: "excluded" },
       listMembers: {

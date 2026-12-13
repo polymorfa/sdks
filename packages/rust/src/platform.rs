@@ -10,6 +10,9 @@ pub struct TeamClient {
     pub(crate) http: HttpTransport,
 }
 impl TeamClient {
+    pub fn feature_terms(&self) -> crate::feature_terms::FeatureTermsResource<'_> {
+        crate::feature_terms::FeatureTermsResource(&self.http)
+    }
     pub fn request_logs(&self) -> crate::request_logs::RequestLogs {
         crate::request_logs::RequestLogs {
             http: self.http.clone(),
@@ -78,12 +81,6 @@ impl TeamClient {
     }
     pub fn members(&self) -> crate::team::Members<'_> {
         crate::team::Members(&self.http)
-    }
-    pub fn api_keys(&self) -> crate::team::ApiKeys<'_> {
-        crate::team::ApiKeys(&self.http)
-    }
-    pub fn project_tokens(&self) -> crate::team::ProjectTokens<'_> {
-        crate::team::ProjectTokens(&self.http)
     }
     pub fn audit_logs(&self) -> crate::team::AuditLogs<'_> {
         crate::team::AuditLogs(&self.http)
@@ -497,7 +494,7 @@ impl Events<'_> {
                 &format!("{}/events/{}/replays", self.prefix, encode(id)),
                 &[],
                 Some(body),
-                options,
+                options.idempotent(),
             )
             .await?;
         Ok(ApiResponse {

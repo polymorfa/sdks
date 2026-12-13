@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Polymorfa;
 
-/** @internal Handwritten wire validation for the pinned local application API. */
+/** @internal Wire validation for the local Signal sidecar API. */
 final class SignalCodec
 {
     public const MAX_BYTES = 8388608;

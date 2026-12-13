@@ -22,7 +22,7 @@ async fn credential_free_system_probes_native_request_response_contracts() {
         let (base, server) =
             support::wire_authorization("GET", path, None, expected.clone(), None).await;
         let client = SystemClient::new(ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             ..Default::default()
         })
         .unwrap();
@@ -64,7 +64,7 @@ async fn project_token_bridge_route_discovery_native_wire_and_principal_guards()
     let client = BridgeClient::new(
         Credential::project_token(token).unwrap(),
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             ..Default::default()
         },
     )
