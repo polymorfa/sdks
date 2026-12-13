@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "3ee744ebcebc2b872a60aa3eac490dd8ccb2c025",
-  "sourceFilesSha256": "67e56ca4444e41fb8da7da4c80b990a1a494523eb707ae88c1685355d590a181",
+  "sourceCommit": "ab14b4e22238c6f6d0f067f534888104e3c6e322",
+  "sourceFilesSha256": "c409488fe438fb654dacacc24448d542eb8ba4a539b0dcb10cee9d4091fa07e9",
   "apiVersion": "2026-09-22",
-  "apiSourceCommit": "15db8b1c9d88e2ceccb58c851e731feabb659a39",
+  "apiSourceCommit": "53fec11bd1dd978793c50f4f8cdff3e24220116b",
   "specs": {
-    "messaging": "e84c7ff814c6b59ca7f32c3fda1aedbed3f672e728910adb883f0aa8c6cf3ab7",
-    "platform": "e09ed3e8aa24e4f56fc64223ea3e54a9d603cdc533173ac0920a9d14f61be559"
+    "messaging": "ba1017277b8d20d3ff9db325ccb39a0d4af5a1c8994fd42c8b67d5d7c471d9cf",
+    "platform": "fa7d60c5a09c832b915f5f8fff68eeae4eaebb09753fec5dc2347d4db13c9621"
   },
   "releaseStatus": "source-only",
   "packages": {
