@@ -1,91 +1,118 @@
-# `@polymorfa/nextjs`
+# Polymorfa for Next.js
 
-Server-only helpers for Next.js App Router handlers. The package uses the Web
-`Request` and `Response` APIs, so it does not add Next.js as a runtime dependency.
+Server routes that connect the [Polymorfa UI Kit](https://www.npmjs.com/package/@polymorfa/ui-kit)
+to your app: client tokens, webhooks, message history, live events, media and
+templates. They use standard `Request` and `Response` objects, so they also run
+on Express and Hono.
 
-## Drop-in handler
+Your API key stays on your server. The browser gets a short-lived client token
+with the permissions you choose.
 
-`createPolymorfaHandler` serves every drop-in route from one catch-all
-route, `app/api/polymorfa/[...route]/route.ts`:
+## Install
+
+```bash
+npm install @polymorfa/nextjs @polymorfa/sdk @polymorfa/ui-kit
+```
+
+Node.js 20 or newer is required.
+
+## Add every route at once
+
+Create `app/api/polymorfa/[...route]/route.ts`:
 
 ```ts
 import { MessagingClient, constructWebhookEvent } from "@polymorfa/sdk";
-import { createPolymorfaHandler } from "@polymorfa/nextjs";
+import {
+  createDevelopmentInboxStore,
+  createPolymorfaHandler,
+} from "@polymorfa/nextjs";
+import { currentUser } from "@/lib/auth";
+
+const store = createDevelopmentInboxStore();
 
 export const { GET, POST } = createPolymorfaHandler({
   polymorfa: new MessagingClient({
     credential: { type: "apiKey", value: process.env.POLYMORFA_API_KEY! },
   }),
-  authenticate: (request) => currentUser(request), // your auth; null → 401
+  authenticate: (request) => currentUser(request),
   mint: (user) => ({
     connection: "support",
-    conversations: user.assignedConversationIds, // or "all"
+    conversations: user.conversationIds,
     allow: ["read_messages", "subscribe_events", "send_message"],
     ttlSeconds: 600,
   }),
   webhooks: {
     secret: process.env.POLYMORFA_WEBHOOK_SECRET!,
     constructEvent: constructWebhookEvent,
-    onEvent: saveEvent,
+    onEvent: store.record,
   },
-  history: { conversations: listConversations, messages: listMessages },
-  events: streamEvents,
+  history: store.history,
+  events: store.events,
 });
 ```
 
-`mint` is required and is the only place permissions are chosen. It returns
-`null` to refuse (`403`). There is no default that grants everything: `allow`
-and `conversations` must be explicit. The handler calls `authenticate` and
-`mint` on every request, so revoked access takes effect on the next call. The
-browser never sends permissions, and the API key never leaves the server.
+- `authenticate` returns your signed-in user. Return `null` to answer `401`.
+- `mint` decides what that user can do. Return `null` to answer `403`. Set
+  `conversations` to a list of conversation IDs, or to `"all"`.
 
-| Route                                | Method | Needs                               | Purpose                                                      |
-| ------------------------------------ | ------ | ----------------------------------- | ------------------------------------------------------------ |
-| `token`                              | POST   | signed-in user                      | Mints a client token and returns it with the grant           |
-| `webhooks`                           | POST   | signature                           | Verifies the raw body, then calls `onEvent`                  |
-| `media/:id`                          | GET    | `read_messages` + `media.authorize` | Reuses `createMediaDownloadRoute` modes                      |
-| `history/conversations`              | GET    | `read_messages`                     | Your list, filtered to the grant                             |
-| `history/conversations/:id/messages` | GET    | `read_messages`                     | `404` outside the grant                                      |
-| `history/conversations/:id/contact`  | GET    | `read_contact`                      | Contact panel data                                           |
-| `events`                             | GET    | `subscribe_events`                  | Server-sent events, filtered by connection and conversations |
-| `connect`                            | POST   | `connect_whatsapp`                  | Creates a QuickLink; the browser gets only the hosted URL    |
-| `templates`                          | POST   | `manage_templates`                  | The template builder route plus `list`                       |
+Both run on every request, so a change to a user's access applies to their next
+request.
 
-Enforcement: the Polymorfa API enforces the client-token actions (`send_*`,
-`read_presence`, `subscribe_presence`, `read_contact`, `voip_*`). Connection
-tokens carry the connection's client rules; `allow` narrows them in the API only
-for Customer tokens (`customer`, beta), where the handler forwards the API
-actions in `allow`. The handler enforces `read_messages`,
-`subscribe_events`, `connect_whatsapp`, `manage_templates` and
-`conversations` on its own routes. A Customer grant with no API action is
-refused rather than minted with the connection rules. For Customer grants your
-`events` source must return only that Customer's events.
+`createDevelopmentInboxStore` keeps events in memory, so the inbox works before
+you build storage. It loses everything on restart. Before production, replace
+`onEvent`, `history` and `events` with functions that use your database.
 
-`createDevelopmentInboxStore()` keeps webhook events in memory and serves
-them as `history` and `events`, so `<Inbox/>` works before you build
-storage. It is lost on restart and not shared between instances; replace it
-with your database before production.
+### Routes
 
-### Express and Hono
+| Route                                | Method | Needs                                 | Purpose                                                |
+| ------------------------------------ | ------ | ------------------------------------- | ------------------------------------------------------ |
+| `token`                              | POST   | A signed-in user                      | Creates a client token                                 |
+| `webhooks`                           | POST   | A valid signature                     | Verifies a webhook and calls `onEvent`                 |
+| `media/:id`                          | GET    | `read_messages` and `media.authorize` | Serves a message's file                                |
+| `history/conversations`              | GET    | `read_messages`                       | Lists the conversations the user can see               |
+| `history/conversations/:id/messages` | GET    | `read_messages`                       | Lists messages. Answers `404` for other conversations. |
+| `history/conversations/:id/contact`  | GET    | `read_contact`                        | Contact details                                        |
+| `events`                             | GET    | `subscribe_events`                    | Live events the user can see                           |
+| `connect`                            | POST   | `connect_whatsapp`                    | Creates a QuickLink and returns its URL                |
+| `templates`                          | POST   | `manage_templates`                    | Lists, edits and submits templates                     |
 
-The handler uses Fetch `Request` and `Response`, so other servers need only an
-adapter:
+### What each permission limits
+
+Your routes enforce `conversations`, `read_messages`, `subscribe_events`,
+`connect_whatsapp` and `manage_templates`.
+
+The Polymorfa API enforces sending, presence, contacts and calls through the
+client rules of the Connection. Set those rules with
+`messaging.clientTokens.updateRules`. `allow` does not narrow them for a
+Connection token.
+
+Return `customer` in place of `connection` to cover every number of one
+Customer. There, the API also applies `allow`. Customer tokens are in beta: your
+team must be enrolled and the key needs `customers:read`. Take the Customer ID
+from your own records, not from the request, and return only that Customer's
+events from `events`.
+
+## Express and Hono
 
 ```ts
 import { toExpress } from "@polymorfa/nextjs/express";
-app.use("/api/polymorfa", toExpress(handler)); // before express.json()
-
 import { toHono } from "@polymorfa/nextjs/hono";
-app.all("/api/polymorfa/*", toHono(handler));
+import { handler } from "./polymorfa";
+
+// Express: add this before express.json(), which would change the webhook body.
+expressApp.use("/api/polymorfa", toExpress(handler));
+
+// Hono
+honoApp.all("/api/polymorfa/*", toHono(handler));
 ```
 
-Mount `toExpress` before `express.json()`: webhook signatures are checked
-against the raw body.
+`handler` is the result of `createPolymorfaHandler`.
 
-`createClientTokenRoute` requires an application-owned authorization callback.
-`createMessagingClientTokenMint` adapts the real server SDK response to the
-browser claim shape. Never send a server API key or messaging credential to the
-browser.
+## Single routes
+
+Use these when you need only one part.
+
+### Client tokens
 
 ```ts
 import { MessagingClient } from "@polymorfa/sdk";
@@ -93,122 +120,33 @@ import {
   createClientTokenRoute,
   createMessagingClientTokenMint,
 } from "@polymorfa/nextjs";
+import { currentUser } from "@/lib/auth";
 
 const messaging = new MessagingClient({
   credential: { type: "apiKey", value: process.env.POLYMORFA_API_KEY! },
 });
 
 export const POST = createClientTokenRoute({
-  authorize: async (request) => authorizeApplicationUser(request),
+  authorize: (request) => currentUser(request),
   mint: createMessagingClientTokenMint({
     clientTokens: messaging.clientTokens,
-    resolve: async (subject) => ({
+    resolve: async (user) => ({
       connection: "support",
-      ephemeralId: subject.userId,
+      ephemeralId: user.id,
       ttlSeconds: 600,
     }),
   }),
 });
 ```
 
-Browser calls use this same route. `POST /platform/client-tokens` is the only
-way to mint a client token, so `@polymorfa/sdk/calls` and `@polymorfa/ui-kit`
-receive the token from `messaging.clientTokens.mint`. The path the browser
-posts to is your own route; `createClientTokenProvider` defaults to
-`/api/polymorfa/token`. Grant the connection's client rules the Calls actions
-the browser needs: `voip_place` to place calls and add participants,
-`voip_answer` to accept or decline, and `voip_signal` for signaling, ending a
-call, and the call lifecycle socket.
+The UI Kit posts to `/api/polymorfa/token` unless you set another path. The API
+key needs `connections:manage`, `messages:write`, `contacts:read`,
+`presence:read`, `presence:observe` and `mcp`.
 
-The server key that mints tokens needs all client delegation scopes:
-`connections:manage`, `messages:write`, `contacts:read`, `presence:read`,
-`presence:observe`, and `mcp`.
+For browser calls, add `voip_place`, `voip_answer` and `voip_signal` to the
+Connection's client rules.
 
-To mint one token for the numbers a Customer owns (beta), return `customer`
-instead of `connection` from `resolve`. The server key also needs
-`customers:read`. Resolve the Customer ID on your server from the signed-in
-user; never take it from the request body.
-
-```ts
-resolve: async (subject) => ({
-  customer: await customerIdForUser(subject.userId),
-  ephemeralId: subject.userId,
-  allow: ["send_message", "read_presence"],
-}),
-```
-
-The adapter throws before minting when both or neither of `connection` and
-`customer` are set, or when `allow` is set without `customer`; the route then
-answers `500 token_mint_failed`.
-
-`createTemplateBuilderRoute` pairs the browser template transport with
-`MessagingClient.templates`. The application authorizes every request and
-resolves both project scope and the Cloud API submission connection on the server.
-
-```ts
-import { MessagingClient } from "@polymorfa/sdk";
-import { createTemplateBuilderRoute } from "@polymorfa/nextjs";
-
-const messaging = new MessagingClient({
-  credential: { type: "apiKey", value: process.env.POLYMORFA_API_KEY! },
-});
-
-export const POST = createTemplateBuilderRoute({
-  templates: messaging.templates,
-  authorize: async (request) => authorizeApplicationUser(request),
-  resolveProjectSlug: async (subject) => projectSlugFor(subject.projectId),
-  resolveSubmissionSession: async (subject) =>
-    cloudConnectionFor(subject.projectId),
-});
-```
-
-Browser request bodies cannot override either resolver. Responses are private,
-non-cacheable, and server failures are returned without credential or internal
-error details.
-
-`createMediaDownloadRoute` serves Messaging media to signed-in users. Its
-`authorize` callback is required, and the route denies with `403` when the
-callback returns `null`, throws, or returns an invalid grant. Look up the
-media in your own records inside `authorize` instead of trusting an ID from
-the URL.
-
-```ts
-import { MessagingClient } from "@polymorfa/sdk";
-import { createMediaDownloadRoute } from "@polymorfa/nextjs";
-
-const messaging = new MessagingClient({
-  credential: { type: "apiKey", value: process.env.POLYMORFA_API_KEY! },
-});
-
-export const GET = createMediaDownloadRoute({
-  client: messaging,
-  mode: "proxy", // or "redirect" | "whatsapp"
-  authorize: async (request) => {
-    const attachment = await attachmentForUser(request);
-    return attachment ? { mediaId: attachment.polymorfaMediaId } : null;
-  },
-});
-```
-
-| Mode       | Behavior                                                                                                                                                          |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `redirect` | Answers `302` with the short-lived signed storage URL. If the API streams that file instead, the route proxies it.                                                |
-| `proxy`    | Streams the bytes through your route.                                                                                                                             |
-| `whatsapp` | Downloads and decrypts the file from the WhatsApp CDN on the server. `authorize` returns `{ message: { type, media } }`, loaded from your stored webhook payload. |
-
-The route accepts only `GET`. Every response carries `Cache-Control: private,
-no-store`, `X-Content-Type-Options: nosniff` and `Referrer-Policy:
-no-referrer`. Proxied responses also carry `Content-Security-Policy: sandbox`.
-Common image, audio and video types (`INLINE_MEDIA_TYPES`, which excludes SVG)
-are served `inline` with their normalized MIME type. All other types are served
-as `application/octet-stream` with `Content-Disposition: attachment`. Filenames
-are sanitized and sent with an RFC 6266 `filename*` parameter. The route
-returns `404` when the media is missing and `502` for any other upstream
-failure, with no upstream details. Redirect mode hands the signed URL to the
-browser, so use it only when the user may hold that link until it expires.
-
-`readVerifiedWebhook` preserves the raw request body and delegates verification
-to `constructWebhookEvent` from `@polymorfa/sdk`.
+### Webhooks
 
 ```ts
 import { constructWebhookEvent } from "@polymorfa/sdk";
@@ -222,3 +160,63 @@ export async function POST(request: Request) {
   return Response.json({ received: event.id });
 }
 ```
+
+### Templates
+
+```ts
+import { MessagingClient } from "@polymorfa/sdk";
+import { createTemplateBuilderRoute } from "@polymorfa/nextjs";
+import { currentUser } from "@/lib/auth";
+
+const messaging = new MessagingClient({
+  credential: { type: "apiKey", value: process.env.POLYMORFA_API_KEY! },
+});
+
+export const POST = createTemplateBuilderRoute({
+  templates: messaging.templates,
+  authorize: (request) => currentUser(request),
+  resolveProjectSlug: (user) => user.projectSlug,
+  resolveSubmissionConnection: (user) => user.officialConnection,
+});
+```
+
+The project and the Connection come from your server. The browser cannot change
+them.
+
+### Media
+
+```ts
+import { MessagingClient } from "@polymorfa/sdk";
+import { createMediaDownloadRoute } from "@polymorfa/nextjs";
+import { attachmentForUser } from "@/lib/attachments";
+
+const messaging = new MessagingClient({
+  credential: { type: "apiKey", value: process.env.POLYMORFA_API_KEY! },
+});
+
+export const GET = createMediaDownloadRoute({
+  client: messaging,
+  mode: "proxy",
+  authorize: async (request) => {
+    const attachment = await attachmentForUser(request);
+    return attachment ? { mediaId: attachment.mediaId } : null;
+  },
+});
+```
+
+Look the file up in your own records inside `authorize`. Do not trust an ID from
+the URL. Return `null` to answer `403`.
+
+| Mode       | What it does                                                                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `proxy`    | Streams the file through your route.                                                                                                          |
+| `redirect` | Redirects to a short-lived storage URL. Anyone with that URL can open the file until it expires.                                              |
+| `whatsapp` | Downloads the file from WhatsApp and decrypts it on your server. `authorize` returns `{ message: { type, media } }` from your stored webhook. |
+
+Common image, audio and video types open in the browser. Every other type,
+including SVG, downloads as an attachment. Responses are never cached by shared
+caches.
+
+## License
+
+MIT

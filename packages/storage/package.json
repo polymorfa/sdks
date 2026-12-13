@@ -1,7 +1,7 @@
 {
   "name": "@polymorfa/storage",
   "version": "0.1.0-dev.0",
-  "description": "Customer-owned event and history storage with one shared merge contract",
+  "description": "Store Polymorfa webhook events and WhatsApp history in your own database",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -9,6 +9,10 @@
     "url": "git+https://github.com/polymorfa/sdks.git",
     "directory": "packages/storage"
   },
+  "bugs": {
+    "url": "https://github.com/polymorfa/sdks/issues"
+  },
+  "homepage": "https://github.com/polymorfa/sdks/tree/main/packages/storage#readme",
   "sideEffects": false,
   "engines": {
     "node": ">=20"

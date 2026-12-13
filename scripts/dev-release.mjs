@@ -4,16 +4,17 @@
 //   node scripts/dev-release.mjs version                 # print the next dev version
 //   node scripts/dev-release.mjs pack --version V --out DIR
 //
-// `pack` rewrites every public package version to V, pins internal
-// dependency and peer ranges to exactly V, packs each package into DIR in
-// dependency order, verifies the tarball manifests, and writes
-// DIR/manifest.json listing the tarballs in publish order. The built dist/
-// files embed the repository version (for example SDK_VERSION and the
-// browser client header), so pack also rewrites that literal inside each
-// package's dist/ and fails if a packed tarball still contains it. It edits
-// the package.json and dist/ files in place; run it on a disposable checkout (CI) or
-// restore them afterwards with `git checkout -- packages/*/package.json`
-// followed by `npm run build:workspaces` to rebuild dist/.
+// `pack` rewrites every public package version to V, sets internal dependency
+// and peer ranges to exactly V for a prerelease or to ^V for a stable release,
+// packs each package into DIR in dependency order, verifies the tarball
+// manifests, and writes DIR/manifest.json listing the tarballs in publish
+// order. The built dist/ files embed the repository version (for example
+// SDK_VERSION and the browser client header), so pack also rewrites that
+// literal inside each package's dist/ and fails if a packed tarball still
+// contains it. It edits the package.json and dist/ files in place; run it on a
+// disposable checkout (CI) or restore them afterwards with
+// `git checkout -- packages/*/package.json` followed by
+// `npm run build:workspaces` to rebuild dist/.
 import { execFileSync } from "node:child_process";
 import {
   existsSync,
@@ -81,6 +82,12 @@ function rewriteDistVersion(pkgDir, from, to) {
     changed += 1;
   }
   return changed;
+}
+
+// Prereleases are only tested together, so they pin each other exactly. Stable
+// packages accept compatible releases, so one can be updated without the rest.
+function internalRange(version) {
+  return version.includes("-") ? version : `^${version}`;
 }
 
 function fail(message) {
@@ -180,7 +187,7 @@ function pack(version, out) {
     p.json.version = version;
     for (const field of depFields) {
       for (const dep of Object.keys(p.json[field] ?? {})) {
-        if (pubNames.has(dep)) p.json[field][dep] = version;
+        if (pubNames.has(dep)) p.json[field][dep] = internalRange(version);
       }
     }
     writeFileSync(p.file, `${JSON.stringify(p.json, null, 2)}\n`);
@@ -214,9 +221,10 @@ function pack(version, out) {
       fail(`${p.json.name} packed version ${packed.version}`);
     for (const field of depFields) {
       for (const [dep, range] of Object.entries(packed[field] ?? {})) {
-        if (dep.startsWith("@polymorfa/") && range !== version) {
+        const expected = internalRange(version);
+        if (dep.startsWith("@polymorfa/") && range !== expected) {
           fail(
-            `${p.json.name} ${field}.${dep} is ${range}, expected ${version}`,
+            `${p.json.name} ${field}.${dep} is ${range}, expected ${expected}`,
           );
         }
       }

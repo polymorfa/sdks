@@ -111,9 +111,8 @@ A Customer-scoped token covers several numbers. Pass the one a call uses as
 
 ## Call permission requests
 
-The next SDK release types call permission request content for Cloud API
-numbers. Use the existing message send method with a client token whose
-`send_message` grant covers the destination:
+Ask a person for permission to call them from a Cloud API number. The client
+token needs `send_message` for that person:
 
 ```ts
 await messaging.messages.send({
@@ -131,9 +130,6 @@ with `call_permission_granted` (409), and an exhausted request limit with
 `metadata.headers["retry-after"]` when supplied. Sending a request does not
 grant call permission. Read permission status and manage team policy or opt-outs
 through your server.
-
-This content follows the pinned Messaging contract. Hosted availability and
-package publication are separate.
 
 ## Voice notes
 
@@ -357,14 +353,14 @@ replace another connection's camera. Display and camera are not sent together.
 
 ## Inline chat workspace
 
-See [chat components](../../../docs/chat-components.md) for the inline `ChatWindow` /
-`pmfa-chat-window`, observed receipts, media, presentation filters and failure-preserving
-composer actions. History and sends remain owned by your authorized data source.
+`ChatWindow` and `<pmfa-chat-window>` show one conversation inside your page,
+with delivery receipts, media and filters. A failed send stays in the composer.
+Your data source reads the history and sends the messages.
 
 `InboxConversation` accepts observed pin/archive/marked-unread state, a scope
 subtitle and optional last-message receipts. Rendering this state never performs
 a WhatsApp mutation. Hosts supply authorized adapters to the controlled React
-list. [See the list contract](../../../docs/chat-components.md#controlled-conversation-list).
+list.
 
 ### Conversation sessions and loaded-message filters
 

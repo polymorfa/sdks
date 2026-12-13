@@ -18,8 +18,7 @@ native backend; browser rendering does not require a TypeScript server.
 The native framework integrations are example applications, not separate
 component libraries. They render the shared Web Components and keep API calls
 in the native server SDK. Their guides describe authentication, application-owned
-storage, tested platforms and runtime limits. They are source examples; a
-successful local build does not establish registry or deployed API availability.
+storage, tested platforms and runtime limits.
 
 The default components include their own styles. Use appearance variables,
 slots or an explicit unstyled configuration to customize them. A host can add

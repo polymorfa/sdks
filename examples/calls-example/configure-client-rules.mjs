@@ -20,7 +20,10 @@ if (!key || !connection || !testCallee) {
   try {
     const messaging = new MessagingClient({
       credential: { type: credentialType, value: key },
-      baseUrl: "https://api.polymorfastaging.com",
+      region: process.env.POLYMORFA_REGION === "br" ? "br" : "eu",
+      ...(process.env.POLYMORFA_API_BASE_URL
+        ? { baseUrl: process.env.POLYMORFA_API_BASE_URL }
+        : {}),
     });
     await configureCallsExampleRules(messaging, connection, testCallee);
     process.stdout.write(
@@ -28,7 +31,7 @@ if (!key || !connection || !testCallee) {
     );
   } catch (cause) {
     process.stderr.write(
-      `${cause instanceof CallsExampleSetupError ? cause.message : "Could not configure Calls client rules. Check the Number, project, key scopes and staging API."}\n`,
+      `${cause instanceof CallsExampleSetupError ? cause.message : "Could not configure Calls client rules. Check the Number, project, key scopes and region."}\n`,
     );
     process.exitCode = 1;
   }
