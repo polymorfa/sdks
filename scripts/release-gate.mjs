@@ -252,7 +252,8 @@ function github(path, binary = false) {
   }
 }
 export async function acceptedContract(expected, output) {
-  const branch = expected.environment === "staging" ? "dev" : "main";
+  // The monorepo releases both environments from main.
+  const branch = "main";
   for (let page = 1; page <= 10; page++) {
     const { workflow_runs: runs } = JSON.parse(
       github(

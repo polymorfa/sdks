@@ -299,6 +299,6 @@ describe("QuickLink regions", () => {
     const t = setup({});
     expect(() =>
       t.messaging.quickLinks.create({ region: "us" as unknown as "eu" }),
-    ).toThrow("region");
+    ).toThrow(PolymorfaConfigurationError);
   });
 });

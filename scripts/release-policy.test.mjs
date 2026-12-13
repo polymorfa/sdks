@@ -76,7 +76,9 @@ test("preview cannot claim acceptance or promote its receipt to nightly or stabl
       r.preview.apiSource.contracts.messaging.sha256 = "invalid";
     },
     (r) => {
-      r.preview.coverage.languages.go.incomplete = [];
+      // A gap in the counts must be named in the incomplete list.
+      r.preview.coverage.languages.go.counts.covered -= 1;
+      r.preview.coverage.languages.go.counts.missing += 1;
     },
     (r) => {
       r.channel = "nightly";
