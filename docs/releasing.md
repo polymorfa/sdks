@@ -83,9 +83,10 @@ owner account.
 Each npm package then needs two trusted publishers, both for repository
 `polymorfa/sdks` and workflow `publish-dev.yml`: one with environment `npm-dev`
 and one with `npm-stable`. Allow `npm publish` on both; new configurations allow
-only staged publishing by default. npm deletes the trust if the first publish
-does not happen within two days, so add the `npm-stable` publisher shortly
-before the first stable release.
+only staged publishing by default. A new configuration
+expires after two days without a successful publish. Delete an expired one and
+create it again. Add the `npm-stable` publisher shortly before the first stable
+release.
 
 npm can take minutes to serve an accepted upload. The publisher waits up to ten
 minutes per package. If it still times out, re-run the failed job: it resumes at

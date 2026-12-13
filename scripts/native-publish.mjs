@@ -423,7 +423,11 @@ export function nugetAdapter(
       );
       const response = await http(push, {
         method: "PUT",
-        headers: { "X-NuGet-ApiKey": env("NUGET_API_KEY") },
+        headers: {
+          "X-NuGet-ApiKey": env("NUGET_API_KEY"),
+          // nuget.org refuses a push without a client protocol version (400).
+          "X-NuGet-Protocol-Version": "4.1.0",
+        },
         body: form,
       });
       if (![200, 201, 202].includes(response.status))

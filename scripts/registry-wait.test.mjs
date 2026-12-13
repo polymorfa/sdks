@@ -70,3 +70,12 @@ test("missing packages are found before any upload", async () => {
     ["@polymorfa/ui-kit"],
   );
 });
+
+test("a prerelease-only package without a latest tag is not missing", async () => {
+  const fetch = async (url) =>
+    url.endsWith("/latest") ? reply(404) : reply(200, { "dist-tags": {} });
+  assert.deepEqual(
+    await missingNpmPackages(["@polymorfa/ui-kit"], { fetch, ...clock() }),
+    [],
+  );
+});

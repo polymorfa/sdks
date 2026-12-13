@@ -34,9 +34,14 @@ async function npmRead(path, request) {
 }
 
 /** Resolves to the published manifest, undefined when absent; throws when npm cannot answer. */
-export async function npmVersion(name, version, options = {}) {
+export function npmVersion(name, version, options = {}) {
+  return npmAnswer(
+    `${encodeURIComponent(name)}/${encodeURIComponent(version)}`,
+    options,
+  );
+}
+async function npmAnswer(path, options) {
   const request = options.fetch ?? fetch;
-  const path = `${encodeURIComponent(name)}/${encodeURIComponent(version)}`;
   const answer = await waitFor(
     async () => {
       const value = await npmRead(path, request);
@@ -44,7 +49,8 @@ export async function npmVersion(name, version, options = {}) {
     },
     { timeoutMs: 60_000, intervalMs: 5_000, ...options },
   );
-  if (!answer) throw new Error(`npm could not answer for ${name}@${version}`);
+  if (!answer)
+    throw new Error(`npm could not answer for ${decodeURIComponent(path)}`);
   return answer.value;
 }
 
@@ -62,12 +68,13 @@ export function waitForNpm(name, reference, expected, options = {}) {
 
 /**
  * Trusted publishing cannot create an npm package. Find missing packages before
- * the first upload so one release never publishes only part of its set.
+ * the first upload so one release never publishes only part of its set. This
+ * asks for the package itself: a prerelease-only package may have no `latest`.
  */
 export async function missingNpmPackages(names, options = {}) {
   const missing = [];
   for (const name of names)
-    if ((await npmVersion(name, "latest", options)) === undefined)
+    if ((await npmAnswer(encodeURIComponent(name), options)) === undefined)
       missing.push(name);
   return missing;
 }
