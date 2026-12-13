@@ -101,10 +101,10 @@
     {
       "family": "messaging",
       "method": "DELETE",
-      "path": "/messaging/quicklinks/{id}",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.QuickLinks.Cancel",
-      "testFile": "operations_test.go"
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/delivery-overrides/{overrideId}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "messaging",
@@ -566,9 +566,9 @@
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/{connection}/phone",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Testing.GetPhone",
-      "testFile": "supplements_test.go"
+      "status": "excluded",
+      "testFile": "supplements_test.go",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
     },
     {
       "family": "messaging",
@@ -797,22 +797,6 @@
     {
       "family": "messaging",
       "method": "GET",
-      "path": "/messaging/quicklinks/{id}",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.QuickLinks.Retrieve",
-      "testFile": "operations_test.go"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/quicklinks/availability",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.QuickLinks.Availability",
-      "testFile": "operations_test.go"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
       "path": "/messaging/routing/hybrid",
       "status": "covered",
       "sdkMethod": "MessagingClient.HybridLink.GetPolicy",
@@ -822,9 +806,65 @@
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/test-events/fixtures",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Testing.ListEventFixtures",
-      "testFile": "cloud_audiences_test.go"
+      "status": "excluded",
+      "testFile": "cloud_audiences_test.go",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/messages",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound/{messageId}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/scenarios/event-fixtures",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "messaging",
@@ -1354,17 +1394,17 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/phone/devices/{deviceId}/unlink",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Testing.UnlinkPhoneDevice",
-      "testFile": "supplements_test.go"
+      "status": "excluded",
+      "testFile": "supplements_test.go",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/phone/messages",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Testing.SendPhoneMessage",
-      "testFile": "supplements_test.go"
+      "status": "excluded",
+      "testFile": "supplements_test.go",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
     },
     {
       "family": "messaging",
@@ -1418,9 +1458,9 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/test-events",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Testing.TriggerEvent",
-      "testFile": "cloud_audiences_test.go"
+      "status": "excluded",
+      "testFile": "cloud_audiences_test.go",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
     },
     {
       "family": "messaging",
@@ -1457,9 +1497,9 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/projects/{projectId}/test-history-fixtures",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Testing.CreateHistoryFixture",
-      "testFile": "cloud_audiences_test.go"
+      "status": "excluded",
+      "testFile": "cloud_audiences_test.go",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
     },
     {
       "family": "messaging",
@@ -1576,10 +1616,58 @@
     {
       "family": "messaging",
       "method": "POST",
-      "path": "/messaging/quicklinks",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.QuickLinks.Create",
-      "testFile": "operations_test.go"
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/delivery-overrides",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/inbound",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound/{messageId}/status",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/events",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/devices/{deviceId}/unlink",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/messages",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/scenarios/history-fixtures",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "messaging",
@@ -1691,12 +1779,12 @@
       "testFile": "voip_test.go"
     },
     {
-      "testFile": "voip_test.go",
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/waiting-room",
       "status": "covered",
-      "sdkMethod": "MessagingClient.VoIP.ModerateWaitingRoom"
+      "sdkMethod": "MessagingClient.VoIP.ModerateWaitingRoom",
+      "testFile": "voip_test.go"
     },
     {
       "family": "messaging",
@@ -1711,7 +1799,7 @@
       "method": "POST",
       "path": "/messaging/webhooks",
       "status": "partial",
-      "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
       "milestone": "contract-f180dc1ee2-sync"
     },
     {
@@ -1941,9 +2029,8 @@
       "family": "messaging",
       "method": "PUT",
       "path": "/messaging/{connection}/phone/account-mode",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "excluded",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
     },
     {
       "family": "messaging",
@@ -2052,9 +2139,17 @@
     {
       "family": "messaging",
       "method": "PUT",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/account-mode",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "PUT",
       "path": "/messaging/webhooks/{id}",
       "status": "partial",
-      "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
       "milestone": "contract-f180dc1ee2-sync"
     },
     {
@@ -2062,7 +2157,7 @@
       "method": "DELETE",
       "path": "/api/account/meta-app",
       "status": "excluded",
-      "reason": "Dashboard identity and account controls require a live browser account connection; not part of the machine SDK."
+      "reason": "Dashboard identity and account controls require a live browser account session; not part of the machine SDK."
     },
     {
       "family": "platform",
@@ -2303,6 +2398,14 @@
     {
       "family": "platform",
       "method": "DELETE",
+      "path": "/platform/quicklinks/{id}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
       "path": "/platform/sip-trunks/{trunkId}",
       "status": "covered",
       "sdkMethod": "TeamClient.SIPTrunks.Delete",
@@ -2374,7 +2477,14 @@
       "method": "GET",
       "path": "/api/account/meta-app",
       "status": "excluded",
-      "reason": "Dashboard identity and account controls require a live browser account connection; not part of the machine SDK."
+      "reason": "Dashboard identity and account controls require a live browser account session; not part of the machine SDK."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/api/account/release-routing",
+      "status": "excluded",
+      "reason": "Requires a Console session, which SDK credentials do not provide."
     },
     {
       "family": "platform",
@@ -3638,6 +3748,22 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/platform/quicklinks/{id}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/quicklinks/availability",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/platform/sip-trunks",
       "status": "covered",
       "sdkMethod": "TeamClient.SIPTrunks.List",
@@ -3655,9 +3781,11 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/sip/endpoint",
-      "status": "covered",
+      "status": "partial",
       "sdkMethod": "TeamClient.SIPTrunks.Endpoint",
-      "testFile": "sip_trunks_test.go"
+      "testFile": "sip_trunks_test.go",
+      "reason": "Shape changed at API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "platform",
@@ -3942,21 +4070,28 @@
       "method": "POST",
       "path": "/api/account/features/enrollment",
       "status": "excluded",
-      "reason": "Dashboard identity and account controls require a live browser account connection; not part of the machine SDK."
+      "reason": "Dashboard identity and account controls require a live browser account session; not part of the machine SDK."
     },
     {
       "family": "platform",
       "method": "POST",
       "path": "/api/account/features/evaluate",
       "status": "excluded",
-      "reason": "Dashboard identity and account controls require a live browser account connection; not part of the machine SDK."
+      "reason": "Dashboard identity and account controls require a live browser account session; not part of the machine SDK."
     },
     {
       "family": "platform",
       "method": "POST",
       "path": "/api/account/features/exposure",
       "status": "excluded",
-      "reason": "Dashboard identity and account controls require a live browser account connection; not part of the machine SDK."
+      "reason": "Dashboard identity and account controls require a live browser account session; not part of the machine SDK."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/api/account/feedback",
+      "status": "excluded",
+      "reason": "Requires a Console session, which SDK credentials do not provide."
     },
     {
       "family": "platform",
@@ -4842,6 +4977,14 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/platform/quicklinks",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/platform/sip-trunks",
       "status": "covered",
       "sdkMethod": "TeamClient.SIPTrunks.Create",
@@ -4939,7 +5082,14 @@
       "method": "PUT",
       "path": "/api/account/meta-app",
       "status": "excluded",
-      "reason": "Dashboard identity and account controls require a live browser account connection; not part of the machine SDK."
+      "reason": "Dashboard identity and account controls require a live browser account session; not part of the machine SDK."
+    },
+    {
+      "family": "platform",
+      "method": "PUT",
+      "path": "/api/account/release-routing",
+      "status": "excluded",
+      "reason": "Requires a Console session, which SDK credentials do not provide."
     },
     {
       "family": "platform",
@@ -5241,30 +5391,5 @@
       "sdkMethod": "TeamClient.QuickLinkSettings.Update",
       "testFile": "settings_test.go"
     }
-  ],
-  "supplements": {
-    "officialApiRound2": {
-      "inventory": "contracts/native-official-round2.json",
-      "language": "go",
-      "claim": "Source and native wire-fixture attribution, separate from baseline operations and runtime qualification."
-    },
-    "simultaneousCalls": {
-      "inventory": "contracts/native-calls-simultaneous-calls.json",
-      "baselineUnchanged": true,
-      "published": false,
-      "language": "go"
-    },
-    "businessAccountModes": {
-      "inventory": "contracts/native-business-account-modes.json",
-      "baselineUnchanged": true,
-      "published": false,
-      "language": "go"
-    },
-    "interactiveMessages": {
-      "inventory": "contracts/native-interactive-messages.json",
-      "language": "go",
-      "baselineUnchanged": true,
-      "published": false
-    }
-  }
+  ]
 }

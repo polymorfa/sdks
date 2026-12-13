@@ -23,14 +23,19 @@ it("uses all six current Testing routes and preserves an opaque account selector
   const cases = [
     [
       "POST",
-      "/messaging/projects/project/test-history-fixtures",
+      "/messaging/testing/projects/project/scenarios/history-fixtures",
       history,
       { fixtureId: "fixture" },
     ],
-    ["GET", "/messaging/test-events/fixtures", undefined, { fixtures: [] }],
+    [
+      "GET",
+      "/messaging/testing/projects/project-a/scenarios/event-fixtures",
+      undefined,
+      { fixtures: [] },
+    ],
     [
       "POST",
-      `/messaging/${encoded}/test-events`,
+      `/messaging/testing/projects/project-a/connections/${encoded}/events`,
       {
         event: "message.received",
         overrides: { text: "Fixture" },
@@ -46,7 +51,7 @@ it("uses all six current Testing routes and preserves an opaque account selector
     ],
     [
       "GET",
-      `/messaging/${encoded}/phone`,
+      `/messaging/testing/projects/project-a/connections/${encoded}/phone`,
       undefined,
       {
         connection: selector,
@@ -57,13 +62,13 @@ it("uses all six current Testing routes and preserves an opaque account selector
     ],
     [
       "POST",
-      `/messaging/${encoded}/phone/messages`,
+      `/messaging/testing/projects/project-a/connections/${encoded}/phone/messages`,
       { to: "+15551234568", text: "Fixture" },
       { connection: selector, to: "+15551234568", messageId: null },
     ],
     [
       "POST",
-      `/messaging/${encoded}/phone/devices/1/unlink`,
+      `/messaging/testing/projects/project-a/connections/${encoded}/phone/devices/1/unlink`,
       undefined,
       { connection: selector, deviceId: 1, unlinked: true },
     ],
@@ -82,18 +87,18 @@ it("uses all six current Testing routes and preserves an opaque account selector
     maxNetworkRetries: 0,
   });
   await client.testing.createHistoryFixture("project", history);
-  await client.testing.listEventFixtures();
-  await client.testing.triggerEvent(selector, {
+  await client.testing.listEventFixtures("project-a");
+  await client.testing.triggerEvent("project-a", selector, {
     event: "message.received",
     overrides: { text: "Fixture" },
     fromConnection: "sender",
   });
-  await client.testing.getPhone(selector);
-  await client.testing.sendPhoneMessage(selector, {
+  await client.testing.getPhone("project-a", selector);
+  await client.testing.sendPhoneMessage("project-a", selector, {
     to: "+15551234568",
     text: "Fixture",
   });
-  await client.testing.unlinkPhoneDevice(selector, 1);
+  await client.testing.unlinkPhoneDevice("project-a", selector, 1);
   expect(server.requests).toHaveLength(cases.length);
   for (const [index, request] of server.requests.entries()) {
     const [method, path, body] = cases[index]!;

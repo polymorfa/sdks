@@ -47,28 +47,29 @@ it.each([
       unlinkedDevices: [3, 7],
     };
     const f = fixture(body);
-    const result = await f.client.testing.setAccountMode("test /a", {
-      accountType,
-    });
+    const result = await f.client.testing.setAccountMode(
+      "project-a",
+      "test /a",
+      {
+        accountType,
+      },
+    );
     expect(result.data).toEqual(body);
     const [url, init] = f.fetch.mock.calls[0]!;
     expect(String(url)).toBe(
-      "https://api.example/messaging/test%20%2Fa/phone/account-mode",
+      "https://api.example/messaging/testing/projects/project-a/connections/test%20%2Fa/phone/account-mode",
     );
     expect(init?.method).toBe("PUT");
     expect(JSON.parse(String(init?.body))).toEqual({ accountType });
     const contract = JSON.parse(
       readFileSync(
-        new URL(
-          "../../../contracts/business-account-modes.json",
-          import.meta.url,
-        ),
+        new URL("../../../contracts/openapi.messaging.json", import.meta.url),
         "utf8",
       ),
     );
     expect(
-      contract.sources.messaging.paths[
-        "/messaging/{connection}/phone/account-mode"
+      contract.paths[
+        "/messaging/testing/projects/{projectId}/connections/{connection}/phone/account-mode"
       ].put.operationId,
     ).toBe("setTestingAccountMode");
   },
@@ -85,7 +86,7 @@ it("preserves an explicit phone platform and a completed no-op", async () => {
   const f = fixture(body);
   expect(
     (
-      await f.client.testing.setAccountMode("demo", {
+      await f.client.testing.setAccountMode("project-a", "demo", {
         accountType: "business_app",
         primaryPlatform: "ios",
       })
@@ -109,7 +110,11 @@ it.each([
 ])("rejects invalid mode %j before transport", (input) => {
   const f = fixture({});
   expect(() =>
-    f.client.testing.setAccountMode("demo", input as TestingAccountModeRequest),
+    f.client.testing.setAccountMode(
+      "project-a",
+      "demo",
+      input as TestingAccountModeRequest,
+    ),
   ).toThrow(PolymorfaValidationError);
   expect(f.fetch).not.toHaveBeenCalled();
 });
@@ -117,7 +122,9 @@ it.each([
 it("refuses a client token without sending a request", () => {
   const f = fixture({}, "clientToken");
   expect(() =>
-    f.client.testing.setAccountMode("demo", { accountType: "business_app" }),
+    f.client.testing.setAccountMode("project-a", "demo", {
+      accountType: "business_app",
+    }),
   ).toThrow(PolymorfaConfigurationError);
   expect(f.fetch).not.toHaveBeenCalled();
 });
@@ -131,7 +138,9 @@ it("rejects malformed result types", async () => {
     unlinkedDevices: [],
   });
   await expect(
-    f.client.testing.setAccountMode("demo", { accountType: "business_app" }),
+    f.client.testing.setAccountMode("project-a", "demo", {
+      accountType: "business_app",
+    }),
   ).rejects.toMatchObject({ code: "invalid_response" });
 });
 
@@ -199,7 +208,7 @@ it.each(["", "x".repeat(257)])(
   (connection) => {
     const f = fixture({});
     expect(() =>
-      f.client.testing.setAccountMode(connection, {
+      f.client.testing.setAccountMode("project-a", connection, {
         accountType: "business_app",
       }),
     ).toThrow();
@@ -230,6 +239,8 @@ it("surfaces a 409 account-mode conflict as a typed conflict error", async () =>
     credential: { type: "apiKey", value: TEAM_API_KEY },
   });
   await expect(
-    client.testing.setAccountMode("demo", { accountType: "business_app" }),
+    client.testing.setAccountMode("project-a", "demo", {
+      accountType: "business_app",
+    }),
   ).rejects.toBeInstanceOf(PolymorfaConflictError);
 });

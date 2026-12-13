@@ -941,11 +941,9 @@ See [the scoped source contract and compatibility notes](../../docs/campaign-web
 Package publication and matching API environment acceptance remain separate gates.
 
 
-### Interactive-message candidate (unreleased)
+### Interactive messages
 
-This source targets the separately pinned interactive backend candidate in
-`contracts/interactive-messages.json`. It does not establish hosted availability
-or registry publication. Native button messages support image, video and document
+Native button messages support image, video and document
 headers with exactly one URL or base64 source; a title cannot accompany media.
 Carousels contain 2–10 image/video cards. Only the outer carousel has a footer;
 video previews remain inside the video object. Each complete carousel is one
@@ -1139,11 +1137,6 @@ active webhook verification and parsing keep the current envelope contract.
 
 ## Test Connection account modes
 
-The Business supplement is pinned separately to API source
-`15db8b1c9d88e2ceccb58c851e731feabb659a39` in
-`contracts/business-account-modes.json`. The existing API baseline remains unchanged.
-This source support does not establish hosted availability or package publication.
-
 Use a trusted-server Messaging client to change a Test Connection's account mode:
 
 ```no_run
@@ -1220,3 +1213,36 @@ let page = client.audience_profiles().list(&ListAudienceProfilesParameters {
 # Ok(())
 # }
 ```
+
+## Regional SIP endpoints (unreleased source)
+
+`TeamClient::sip_trunks().endpoint` returns `SipRegionalEndpoints`. `eu` is
+the SIP address for Connections in the EU region and `br` for Connections in
+the Brazil region. Each is a `SipEndpoint`: `Hosted` with the host, transports
+and RTP range, or `NotHosted`. A response without both regions fails with
+`ErrorKind::Server` and code `invalid_response`. This is a breaking change:
+`endpoint` previously returned one `SipEndpoint`.
+
+```no_run
+use polymorfa_sdk::sip::SipEndpoint;
+use polymorfa_sdk::{Credential, TeamClient};
+
+#[tokio::main(flavor = "current_thread")]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let team = TeamClient::new(
+        Credential::team_api_key(std::env::var("POLYMORFA_API_KEY")?)?,
+        Default::default(),
+    )?;
+    let regions = team.sip_trunks().endpoint(Default::default()).await?.data;
+    if let SipEndpoint::Hosted { host, rtp, .. } = regions.br {
+        println!("{host} {}-{}", rtp.port_min, rtp.port_max);
+    }
+    Ok(())
+}
+```
+
+The regional SIP supplement is pinned separately to API source
+`14425b5e17027ded6ab17fb49d65ffb6c6477cea` (polymorfa/polymorfa#1226) in
+`contracts/sip-regional-endpoints.json`. The existing API baseline remains
+unchanged. This source does not establish hosted availability or package
+publication.

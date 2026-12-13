@@ -119,6 +119,28 @@ import { CallsClient } from "@polymorfa/sdk/calls";
 `@polymorfa/sdk/calls` needs Node.js 22 or newer for its built-in `WebSocket`.
 On older runtimes, pass a `WebSocket` implementation to `CallsClient`.
 
+## Regions
+
+Platform requests (projects, Customers, billing, webhooks, campaigns) go to
+`https://eu.platform.polymorfa.com`. Messaging requests go to the region that
+stores the Connection: `https://eu.messaging.polymorfa.com` or
+`https://br.messaging.polymorfa.com`. The SDK picks the service for each request.
+You set the region:
+
+```ts
+const messaging = new MessagingClient({
+  credential: { type: "apiKey", value: process.env.POLYMORFA_API_KEY! },
+  region: "br", // "eu" is the default
+});
+```
+
+A Connection answers only in its own region, so create one client per region.
+Browser components take the same option: `<PolymorfaProvider region="br">`,
+`defineUiKit({ region: "br" })` and `new CallsClient({ region: "br", … })`.
+
+For a local server or a proxy, set `baseUrl` to send every request to one origin,
+or `platformBaseUrl` and `messagingBaseUrl` to replace one service.
+
 ## Messaging client
 
 ```ts
@@ -308,8 +330,8 @@ The team view also exposes these management resources:
 - `securityIncidents`: list and acknowledge leaked-credential incidents
 - `projectTokens`: list token metadata for an explicit project
 - `sipTrunks`: list, create, retrieve, update, delete, and rotate the
-  credentials of a project's SIP trunks, and read the SIP address your PBX
-  points at with `endpoint()` (also on project clients)
+  credentials of a project's SIP trunks, and read the SIP address of each
+  Connection region (`eu`, `br`) with `endpoint()` (also on project clients)
 - `calls`: call statistics, paginated call detail records, and CSV or NDJSON
   export of call records for the team or one project (also on project clients)
 - `voice`: Voice Automation beta audio uploads, synthesis, previews, retention,
@@ -990,18 +1012,10 @@ subpath exports an inert mount function.
 
 ## Coverage status
 
-`contracts/coverage.json` records every Messaging and Platform operation in its
-pinned contracts. Covered mappings include methods in the server, browser, and
-Calls packages. A mapping records an HTTP operation, not package publication or
-live-call readiness. The durable management resources and QuickLink settings
-map to typed `Client` resources; dashboard, staff, and CLI-listener routes keep
-explicit credential-boundary exclusions.
-
-`npm run check:coverage` requires every contract operation to have a ledger
-row. It permits explicit missing and excluded entries; passing that check does
-not establish API parity. Raw requests never count as typed coverage. See the
-[contract notes](contracts/README.md) for source hashes and reconciliation
-rules.
+`contracts/coverage.json` maps every Messaging and Platform operation in the
+[pinned API contract](contracts/README.md) to a method in each language.
+Excluded rows state why, such as a route that needs a Console session.
+Coverage does not show that a feature is enabled for your team.
 
 ## Development
 
@@ -1018,26 +1032,13 @@ npm run typecheck
 npm run build
 npm run build:workspaces
 npm run check:coverage
+node scripts/sync-contract.mjs --check
+node scripts/check-native-coverage.mjs
 npm run check:names
 ```
 
 Package publication, tags, and GitHub releases require a separate explicit
 release instruction.
-
-## Contract update notes
-
-The typed webhook catalog includes `connection.restriction_updated` with
-`type`, `active`, `enforcementType`, `expiresAt`, and `observedAt`.
-`connection.logged_out` requires a numeric `code` and a `reason` of `banned`,
-`device_removed`, or `unknown`. Test event requests support the restriction
-fixture with `restrictionActive` and the call-end reason `call_restricted`.
-
-`Client.callRetention` covers the team call-retention settings. `Client.calls`
-covers the three public call analytics and export operations. `Client.voice`
-covers the Voice audio and credential operations. `Client.callPolicy` and
-`Client.callOptOuts` cover consent controls. The contract snapshot is pinned
-to API source commit `2dd0c1563b1fc4e6525f708afc12e0685110cfe0`, now
-merged into API `dev` by PR #260.
 
 ## Native message provider references
 
@@ -1045,8 +1046,7 @@ Message receipts and webhook message references expose `whatsapp_ids`, with
 `linked_devices`, `official_api`, or both observed provider references. Unknown
 keys are omitted. A temporary optional `whatsapp_id` alias remains for older consumers. Use the separate Polymorfa `id`
 for replies and actions. The server SDK exports `WhatsAppMessageIds`; the browser
-SDK exports `BrowserWhatsAppMessageIds`. See the pinned component revision in
-[contract notes](contracts/README.md#message-provider-references).
+SDK exports `BrowserWhatsAppMessageIds`.
 
 ## Hybrid Link contract additions
 
@@ -1097,19 +1097,3 @@ Event-stream items expose a decoded Connection view. A retained native body's
 old account selector becomes `connection` in that view. The event's encoded
 payload keeps the original bytes. Mixed selector generations are refused;
 active webhook verification and parsing keep the current envelope contract.
-
-## Business account-mode supplement
-
-All six SDKs expose the Test Connection account-mode operation, the corresponding
-QuickLink testing fields and optional business contact encryption values. See
-the package READMEs for the native calls. The separately produced
-`contracts/business-account-modes.json` binds API source
-`15db8b1c9d88e2ceccb58c851e731feabb659a39`; it does not replace the API baseline
-or other supplements. `contracts/native-business-account-modes.json` attributes
-the native fixtures. Check receipts and package consumers remain separate gates.
-This source is not a package release or proof that the API is deployed.
-
-The existing documentation snippet catalog must be rebound to the actual combined
-SDK source after these public changes. It retains its baseline recipes. The new
-account-mode operation has no catalog recipe until the consuming API reference
-can bind this separate supplement; it keeps the documented cURL fallback.

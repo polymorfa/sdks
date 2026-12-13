@@ -246,8 +246,8 @@ Saved connection and QuickLink defaults bind to the team or project client.
 Official API groups expose typed join decisions and force every provider change
 to one attempt. Onboarding continuation and Testing methods require a server
 credential; Testing phone methods expose simulated device and message results.
-SIP trunks provide typed credentials and endpoint variants, with ownership checks
-before a team key acts through a project client.
+SIP trunks provide typed credentials and regional endpoint variants, with
+ownership checks before a team key acts through a project client.
 
 Retained events, webhook signing generations and delivery attempts expose typed
 metadata and payload-availability states. Indexed event pages preserve offsets
@@ -862,11 +862,9 @@ See [the scoped source contract and compatibility notes](../../docs/campaign-web
 Package publication and matching API environment acceptance remain separate gates.
 
 
-### Interactive-message candidate (unreleased)
+### Interactive messages
 
-This source targets the separately pinned interactive backend candidate in
-`contracts/interactive-messages.json`. It does not establish hosted availability
-or registry publication. Native button messages support image, video and document
+Native button messages support image, video and document
 headers with exactly one URL or base64 source; a title cannot accompany media.
 Carousels contain 2–10 image/video cards. Only the outer carousel has a footer;
 video previews remain inside the video object. Each complete carousel is one
@@ -1014,11 +1012,6 @@ active webhook verification and parsing keep the current envelope contract.
 
 ## Test Connection account modes
 
-The Business supplement is pinned separately to API source
-`15db8b1c9d88e2ceccb58c851e731feabb659a39` in
-`contracts/business-account-modes.json`. The existing API baseline remains unchanged.
-This source support does not establish hosted availability or package publication.
-
 Use a trusted-server Messaging client to change a Test Connection's account mode:
 
 ```python
@@ -1068,3 +1061,25 @@ Source-only usage fragment with an already constructed team client:
 ```python
 page = await client.audience_profiles.list({"tag": "vip", "phonePrefix": "+44"})
 ```
+
+## Regional SIP endpoints (unreleased source)
+
+`client.sip_trunks.endpoint()` returns `RegionalEndpoints` from
+`polymorfa.sip`. `eu` is the SIP address for Connections in the EU region and
+`br` for Connections in the Brazil region. Each entry is a `HostedEndpoint` or
+`NotHostedEndpoint`; narrow on `status`. A region without a SIP address has a
+`None` `host` and `rtp` and no transports. This is a breaking change:
+`endpoint()` previously returned one endpoint.
+
+```python
+regions = (await client.sip_trunks.endpoint()).data
+eu = regions["eu"]
+if eu["status"] == "hosted":
+    print(eu["host"], eu["transports"], eu["rtp"])
+```
+
+The regional SIP supplement is pinned separately to API source
+`14425b5e17027ded6ab17fb49d65ffb6c6477cea` (polymorfa/polymorfa#1226) in
+`contracts/sip-regional-endpoints.json`. The existing API baseline remains
+unchanged. This source does not establish hosted availability or package
+publication.

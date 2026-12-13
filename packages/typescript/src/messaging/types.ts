@@ -2339,6 +2339,13 @@ export interface UpdateConnectionCallSettingsRequest {
    */
   readonly acknowledgeRisk?: boolean;
   /**
+   * Published simultaneous-call terms version to accept while turning
+   * `simultaneousCalls` on. Read it with `Client.featureTerms.list`.
+   */
+  readonly acceptTerms?: string;
+  /** Language of the accepted terms. Defaults to `en`. */
+  readonly termsLocale?: "en" | "pt-BR";
+  /**
    * Apply the update only if the settings still have this `revision`;
    * otherwise it fails with `PolymorfaConflictError` (`state_conflict`).
    */

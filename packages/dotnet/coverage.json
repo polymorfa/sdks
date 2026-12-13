@@ -101,10 +101,10 @@
     {
       "family": "messaging",
       "method": "DELETE",
-      "path": "/messaging/quicklinks/{id}",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.QuickLinks.CancelAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/MessagingUtilityTests.cs"
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/delivery-overrides/{overrideId}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "messaging",
@@ -209,6 +209,38 @@
       "status": "covered",
       "sdkMethod": "MessagingClient.Calls.RetrieveCallPermissionAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CallsTests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/{connection}/calls",
+      "status": "covered",
+      "sdkMethod": "MessagingClient.Calls.ListAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectPairingTests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/{connection}/catalogs",
+      "status": "covered",
+      "sdkMethod": "MessagingClient.Catalogs.ListAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/OfficialRound2Tests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/{connection}/catalogs/{catalogId}",
+      "status": "covered",
+      "sdkMethod": "MessagingClient.Catalogs.RetrieveAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/OfficialRound2Tests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/{connection}/catalogs/{catalogId}/products",
+      "status": "covered",
+      "sdkMethod": "MessagingClient.Catalogs.ListProductsAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/OfficialRound2Tests.cs"
     },
     {
       "family": "messaging",
@@ -381,6 +413,14 @@
     {
       "family": "messaging",
       "method": "GET",
+      "path": "/messaging/{connection}/groups/{id}/capabilities",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
       "path": "/messaging/{connection}/groups/{id}/invite-code",
       "status": "covered",
       "sdkMethod": "MessagingClient.Groups.GetInviteCodeAsync",
@@ -433,6 +473,14 @@
       "status": "covered",
       "sdkMethod": "MessagingClient.Labels.ListForChatAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/MessagingUtilityTests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/{connection}/marketing-messages/status",
+      "status": "covered",
+      "sdkMethod": "MessagingClient.CloudGraph.GetMarketingMessagesStatusAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/OfficialRound2Tests.cs"
     },
     {
       "family": "messaging",
@@ -501,6 +549,30 @@
     {
       "family": "messaging",
       "method": "GET",
+      "path": "/messaging/{connection}/passkey/challenge/{ticketId}",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/{connection}/passkey/confirmation",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/{connection}/phone",
+      "status": "excluded",
+      "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
       "path": "/messaging/{connection}/presence",
       "status": "covered",
       "sdkMethod": "MessagingClient.Presence.GetAsync",
@@ -537,6 +609,14 @@
       "status": "covered",
       "sdkMethod": "MessagingClient.BanSafe.GetConnectionSafeModeAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/ProjectSettingsTests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/{connection}/stickers",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
     },
     {
       "family": "messaging",
@@ -645,6 +725,14 @@
     {
       "family": "messaging",
       "method": "GET",
+      "path": "/messaging/projects/{projectSlug}/campaign-reply-flows/{id}",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
       "path": "/messaging/projects/{projectSlug}/campaigns",
       "status": "covered",
       "sdkMethod": "MessagingClient.Campaigns.ListAsync",
@@ -669,10 +757,26 @@
     {
       "family": "messaging",
       "method": "GET",
+      "path": "/messaging/projects/{projectSlug}/campaigns/{id}/links",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/recipients",
       "status": "covered",
       "sdkMethod": "MessagingClient.Campaigns.ListRecipientsAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CampaignTests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/projects/{projectSlug}/campaigns/{id}/recipients/export",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
     },
     {
       "family": "messaging",
@@ -693,26 +797,74 @@
     {
       "family": "messaging",
       "method": "GET",
-      "path": "/messaging/quicklinks/{id}",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.QuickLinks.RetrieveAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/MessagingUtilityTests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/quicklinks/availability",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.QuickLinks.AvailabilityAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/MessagingUtilityTests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
       "path": "/messaging/routing/hybrid",
       "status": "covered",
       "sdkMethod": "MessagingClient.HybridLink.GetPolicyAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/test-events/fixtures",
+      "status": "excluded",
+      "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/messages",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound/{messageId}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/scenarios/event-fixtures",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "messaging",
@@ -905,6 +1057,14 @@
     {
       "family": "messaging",
       "method": "POST",
+      "path": "/messaging/{connection}/catalogs/{catalogId}/sync",
+      "status": "covered",
+      "sdkMethod": "MessagingClient.Catalogs.SyncAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/OfficialRound2Tests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
       "path": "/messaging/{connection}/channels",
       "status": "covered",
       "sdkMethod": "MessagingClient.Channels.CreateAsync",
@@ -1073,10 +1233,42 @@
     {
       "family": "messaging",
       "method": "POST",
+      "path": "/messaging/{connection}/history/chunks/retry",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/{connection}/history/media/delete",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
       "path": "/messaging/{connection}/labels",
       "status": "covered",
       "sdkMethod": "MessagingClient.Labels.CreateAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/MessagingUtilityTests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/{connection}/media/upload-grants",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/{connection}/media/uploads",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
     },
     {
       "family": "messaging",
@@ -1177,6 +1369,46 @@
     {
       "family": "messaging",
       "method": "POST",
+      "path": "/messaging/{connection}/passkey/assertion",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/{connection}/passkey/challenge",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/{connection}/passkey/confirmation",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/{connection}/phone/devices/{deviceId}/unlink",
+      "status": "excluded",
+      "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/{connection}/phone/messages",
+      "status": "excluded",
+      "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
       "path": "/messaging/{connection}/presence",
       "status": "covered",
       "sdkMethod": "MessagingClient.Presence.SetAsync",
@@ -1193,6 +1425,30 @@
     {
       "family": "messaging",
       "method": "POST",
+      "path": "/messaging/{connection}/stickers/recents/bootstrap",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/{connection}/stickers/recents/remove",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/{connection}/stickers/reuploads",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
       "path": "/messaging/{connection}/templates",
       "status": "covered",
       "sdkMethod": "MessagingClient.CloudTemplates.CreateAsync",
@@ -1201,10 +1457,26 @@
     {
       "family": "messaging",
       "method": "POST",
+      "path": "/messaging/{connection}/test-events",
+      "status": "excluded",
+      "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
       "path": "/messaging/cloud-api/embedded-signup",
       "status": "covered",
       "sdkMethod": "MessagingClient.CloudOnboarding.AdvanceAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/customer-pairing/exchange",
+      "status": "excluded",
+      "reason": "Credential-free public route used by hosted pairing pages, browser extensions or customer invitations, not by server SDK callers.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "messaging",
@@ -1224,10 +1496,34 @@
     {
       "family": "messaging",
       "method": "POST",
+      "path": "/messaging/projects/{projectId}/test-history-fixtures",
+      "status": "excluded",
+      "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/projects/{projectSlug}/campaign-reply-flows",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaigns",
       "status": "covered",
       "sdkMethod": "MessagingClient.Campaigns.CreateAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CampaignTests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/projects/{projectSlug}/campaigns/{id}/enrollments",
+      "status": "covered",
+      "sdkMethod": "MessagingClient.Campaigns.EnrollAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
     },
     {
       "family": "messaging",
@@ -1288,6 +1584,14 @@
     {
       "family": "messaging",
       "method": "POST",
+      "path": "/messaging/projects/{projectSlug}/campaigns/{id}/test-send",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
       "path": "/messaging/projects/{projectSlug}/templates",
       "status": "covered",
       "sdkMethod": "MessagingClient.Templates.CreateAsync",
@@ -1312,10 +1616,58 @@
     {
       "family": "messaging",
       "method": "POST",
-      "path": "/messaging/quicklinks",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.QuickLinks.CreateAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionContractsTests.cs"
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/delivery-overrides",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/inbound",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound/{messageId}/status",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/events",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/devices/{deviceId}/unlink",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/messages",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/scenarios/history-fixtures",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "messaging",
@@ -1429,6 +1781,14 @@
     {
       "family": "messaging",
       "method": "POST",
+      "path": "/messaging/voip/calls/{id}/waiting-room",
+      "status": "covered",
+      "sdkMethod": "MessagingClient.Calls.ModerateWaitingRoomAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CallsTests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
       "path": "/messaging/voip/calls/check",
       "status": "covered",
       "sdkMethod": "MessagingClient.Calls.CheckAsync",
@@ -1439,8 +1799,16 @@
       "method": "POST",
       "path": "/messaging/webhooks",
       "status": "partial",
-      "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
       "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/passkey/verify",
+      "status": "excluded",
+      "reason": "Credential-free public route used by hosted pairing pages, browser extensions or customer invitations, not by server SDK callers.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "messaging",
@@ -1473,6 +1841,13 @@
     {
       "family": "messaging",
       "method": "POST",
+      "path": "/quicklink/{token}/history",
+      "status": "excluded",
+      "reason": "Hosted QuickLink recipient and authenticated Console-only operations are outside the trusted-server SDK surface."
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
       "path": "/quicklink/{token}/method",
       "status": "excluded",
       "reason": "Public onboarding capability route is owned by the hosted QuickLink flow, not a machine credential resource."
@@ -1480,9 +1855,18 @@
     {
       "family": "messaging",
       "method": "POST",
-      "path": "/quicklink/{token}/history",
+      "path": "/quicklink/{token}/passkey",
       "status": "excluded",
-      "reason": "Hosted QuickLink recipient and authenticated Console-only operations are outside the trusted-server SDK surface."
+      "reason": "Credential-free public route used by hosted pairing pages, browser extensions or customer invitations, not by server SDK callers.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/quicklink/{token}/passkey/confirmation",
+      "status": "excluded",
+      "reason": "Credential-free public route used by hosted pairing pages, browser extensions or customer invitations, not by server SDK callers.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "messaging",
@@ -1636,6 +2020,21 @@
     {
       "family": "messaging",
       "method": "PUT",
+      "path": "/messaging/{connection}/official-groups/{group}/picture",
+      "status": "covered",
+      "sdkMethod": "MessagingClient.OfficialGroups.SetPictureAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/OfficialRound2Tests.cs"
+    },
+    {
+      "family": "messaging",
+      "method": "PUT",
+      "path": "/messaging/{connection}/phone/account-mode",
+      "status": "excluded",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
+    },
+    {
+      "family": "messaging",
+      "method": "PUT",
       "path": "/messaging/{connection}/privacy/{setting}",
       "status": "covered",
       "sdkMethod": "MessagingClient.Privacy.SetAsync",
@@ -1684,6 +2083,14 @@
     {
       "family": "messaging",
       "method": "PUT",
+      "path": "/messaging/{connection}/stickers/favorite",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "PUT",
       "path": "/messaging/projects/{projectId}/health-policy",
       "status": "covered",
       "sdkMethod": "MessagingClient.BanSafe.UpdateProjectHealthPolicyAsync",
@@ -1716,6 +2123,14 @@
     {
       "family": "messaging",
       "method": "PUT",
+      "path": "/messaging/projects/{projectSlug}/campaigns/{id}/reply-flow",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "PUT",
       "path": "/messaging/routing/hybrid",
       "status": "covered",
       "sdkMethod": "MessagingClient.HybridLink.SetPolicyAsync",
@@ -1724,9 +2139,17 @@
     {
       "family": "messaging",
       "method": "PUT",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/account-mode",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "PUT",
       "path": "/messaging/webhooks/{id}",
       "status": "partial",
-      "reason": "Contract revision f180dc1ee2 of polymorfa/polymorfa#887 adds request or enum fields (phoneOfflineStartDay) that this SDK does not yet type.",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
       "milestone": "contract-f180dc1ee2-sync"
     },
     {
@@ -1767,14 +2190,15 @@
     {
       "family": "platform",
       "method": "DELETE",
-      "path": "/console/members/{memberId}",
+      "path": "/console/keys/{keyId}",
       "status": "excluded",
-      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+      "reason": "Moved from DELETE /platform/keys/{keyId} to a dashboard-identity Console route by polymorfa/polymorfa#887; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "DELETE",
-      "path": "/console/team/avatar",
+      "path": "/console/members/{memberId}",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
     },
@@ -1788,6 +2212,14 @@
     {
       "family": "platform",
       "method": "DELETE",
+      "path": "/console/projects/{projectId}/regional-data/access/{accessId}",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
       "path": "/console/quicklink/logo",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -1796,6 +2228,13 @@
       "family": "platform",
       "method": "DELETE",
       "path": "/console/sip-trunks/{trunkId}",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
+      "path": "/console/team/avatar",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
     },
@@ -1819,6 +2258,30 @@
       "path": "/console/webhooks/{webhookId}",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
+      "path": "/platform/audience-profile-imports/{jobId}",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
+      "path": "/platform/audience-profiles/{phone}",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
+      "path": "/platform/audience-segments/{segmentId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.AudienceSegments.DeleteAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
     },
     {
       "family": "platform",
@@ -1851,6 +2314,22 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Campaigns.DeleteAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CampaignTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
+      "path": "/platform/connections/{connection}/client-rules",
+      "status": "covered",
+      "sdkMethod": "TeamClient.ClientTokens.DeleteRulesAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/AccountTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
+      "path": "/platform/connections/{connectionId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.DeleteAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
     },
     {
       "family": "platform",
@@ -1919,18 +2398,10 @@
     {
       "family": "platform",
       "method": "DELETE",
-      "path": "/platform/connections/{connection}/client-rules",
-      "status": "covered",
-      "sdkMethod": "TeamClient.ClientTokens.DeleteRulesAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/AccountTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "DELETE",
-      "path": "/platform/connections/{connectionId}",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.DeleteAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+      "path": "/platform/quicklinks/{id}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "platform",
@@ -1988,9 +2459,32 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/api/account/feature-terms",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/api/account/legal",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/api/account/meta-app",
       "status": "excluded",
       "reason": "Dashboard identity and account controls require a live browser account session; not part of the machine SDK."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/api/account/release-routing",
+      "status": "excluded",
+      "reason": "Requires a Console session, which SDK credentials do not provide."
     },
     {
       "family": "platform",
@@ -2058,6 +2552,13 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/console/connection-configuration/{connectionId}",
+      "status": "excluded",
+      "reason": "Hosted QuickLink recipient and authenticated Console-only operations are outside the trusted-server SDK surface."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/console/deployments",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -2068,6 +2569,13 @@
       "path": "/console/insights/analytics",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/insights/connection-options",
+      "status": "excluded",
+      "reason": "Private Console selector requires dashboard identity; team API keys and project tokens are not accepted."
     },
     {
       "family": "platform",
@@ -2086,13 +2594,6 @@
     {
       "family": "platform",
       "method": "GET",
-      "path": "/console/insights/connection-options",
-      "status": "excluded",
-      "reason": "Private Console selector requires dashboard identity; team API keys and project tokens are not accepted."
-    },
-    {
-      "family": "platform",
-      "method": "GET",
       "path": "/console/insights/preferences",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -2103,6 +2604,21 @@
       "path": "/console/insights/usage",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/insights/vitals",
+      "status": "excluded",
+      "reason": "Dashboard-only operational error vitals require a live Console identity; server API keys do not grant this authority."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/keys",
+      "status": "excluded",
+      "reason": "Moved from GET /platform/keys to a dashboard-identity Console route by polymorfa/polymorfa#887; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
@@ -2135,13 +2651,6 @@
     {
       "family": "platform",
       "method": "GET",
-      "path": "/console/teams/{slug}",
-      "status": "excluded",
-      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
-    },
-    {
-      "family": "platform",
-      "method": "GET",
       "path": "/console/profile",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -2149,9 +2658,41 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/console/projects/{projectId}/connections/{connection}/catalogs",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/projects/{projectId}/connections/{connection}/catalogs/{catalogId}",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/projects/{projectId}/connections/{connection}/catalogs/{catalogId}/products",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/console/projects/{projectId}/logging",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; team API keys and project tokens are not accepted."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/projects/{projectId}/regional-data/settings",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
@@ -2166,13 +2707,6 @@
       "path": "/console/sandbox/pool",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/console/connection-configuration/{connectionId}",
-      "status": "excluded",
-      "reason": "Hosted QuickLink recipient and authenticated Console-only operations are outside the trusted-server SDK surface."
     },
     {
       "family": "platform",
@@ -2199,6 +2733,13 @@
       "family": "platform",
       "method": "GET",
       "path": "/console/teams",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/teams/{slug}",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
     },
@@ -2243,6 +2784,78 @@
       "path": "/console/webhooks",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/analytics",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Analytics.GetAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CallAnalyticsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/analytics/metrics",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Analytics.MetricsAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CallAnalyticsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/audience-profile-imports/{jobId}",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/audience-profiles",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/audience-profiles/{phone}",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/audience-profiles/{phone}/consent",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/audience-segments",
+      "status": "covered",
+      "sdkMethod": "TeamClient.AudienceSegments.ListAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/audience-segments/{segmentId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.AudienceSegments.RetrieveAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/audience-segments/{segmentId}/preview",
+      "status": "covered",
+      "sdkMethod": "TeamClient.AudienceSegments.PreviewAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
     },
     {
       "family": "platform",
@@ -2511,6 +3124,30 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/platform/campaign-reply-flows/{replyFlowId}",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/campaign-settings",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/campaign-settings/frequency-cap",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Campaigns.GetFrequencyCapAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/platform/campaigns",
       "status": "covered",
       "sdkMethod": "TeamClient.Campaigns.ListAsync",
@@ -2535,6 +3172,14 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/platform/campaigns/{campaignId}/approvals",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/platform/campaigns/{campaignId}/conversions",
       "status": "covered",
       "sdkMethod": "TeamClient.Campaigns.ConversionsAsync",
@@ -2551,10 +3196,98 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/platform/campaigns/{campaignId}/links",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/platform/campaigns/{campaignId}/recipients",
       "status": "covered",
       "sdkMethod": "TeamClient.Campaigns.RecipientsAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CampaignTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/campaigns/{campaignId}/recipients/export",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/connection-configuration",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Configuration.RetrieveAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/connections",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.ListAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/connections/{connection}/call-settings",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Calls.RetrieveCallSettingsAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CallsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/connections/{connection}/client-rules",
+      "status": "covered",
+      "sdkMethod": "TeamClient.ClientTokens.RetrieveRulesAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/AccountTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/connections/{connectionId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.RetrieveAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/connections/{connectionId}/capabilities",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.GetCapabilitiesAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/connections/{connectionId}/me",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.AccountAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectPairingTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/connections/{connectionId}/safe-mode",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.GetSafeModeAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/connections/{connectionId}/tier-quotes/{quoteId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.RetrieveTierChangeAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
     },
     {
       "family": "platform",
@@ -2575,17 +3308,17 @@
     {
       "family": "platform",
       "method": "GET",
-      "path": "/platform/customers/{customerId}/events",
+      "path": "/platform/customers/{customerId}/connections",
       "status": "covered",
-      "sdkMethod": "TeamClient.Customers.ListEventsAsync",
+      "sdkMethod": "TeamClient.Customers.ListConnectionsAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CustomerTests.cs"
     },
     {
       "family": "platform",
       "method": "GET",
-      "path": "/platform/customers/{customerId}/connections",
+      "path": "/platform/customers/{customerId}/events",
       "status": "covered",
-      "sdkMethod": "TeamClient.Customers.ListConnectionsAsync",
+      "sdkMethod": "TeamClient.Customers.ListEventsAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CustomerTests.cs"
     },
     {
@@ -2611,6 +3344,14 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Events.RetrieveAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/EventsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/feature-terms",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
     },
     {
       "family": "platform",
@@ -2783,6 +3524,22 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/platform/optouts/confirmation-settings",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/optouts/confirmation-summary",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/platform/optouts/settings",
       "status": "covered",
       "sdkMethod": "TeamClient.OptOuts.GetSettingsAsync",
@@ -2795,6 +3552,30 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Projects.ListAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/ProjectPairingTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/projects/{projectId}/analytics",
+      "status": "covered",
+      "sdkMethod": "ProjectClient.Analytics.GetAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CallAnalyticsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/projects/{projectId}/analytics/metrics",
+      "status": "covered",
+      "sdkMethod": "ProjectClient.Analytics.MetricsAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CallAnalyticsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/projects/{projectId}/customers/{customerId}/signal-custody",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
     },
     {
       "family": "platform",
@@ -2879,10 +3660,26 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/platform/projects/{projectId}/request-logs",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/platform/projects/{projectId}/safe-mode",
       "status": "covered",
       "sdkMethod": "TeamClient.Projects.GetSafeModeAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/ProjectSettingsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/projects/{projectId}/signal-custody",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
     },
     {
       "family": "platform",
@@ -2951,74 +3748,18 @@
     {
       "family": "platform",
       "method": "GET",
-      "path": "/platform/connection-configuration",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Configuration.RetrieveAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+      "path": "/platform/quicklinks/{id}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "platform",
       "method": "GET",
-      "path": "/platform/connections",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.ListAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/connections/{connection}/call-settings",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Calls.RetrieveCallSettingsAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CallsTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/connections/{connection}/client-rules",
-      "status": "covered",
-      "sdkMethod": "TeamClient.ClientTokens.RetrieveRulesAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/AccountTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/connections/{connectionId}",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.RetrieveAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/connections/{connectionId}/capabilities",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.GetCapabilitiesAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/connections/{connectionId}/me",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.AccountAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectPairingTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/connections/{connectionId}/safe-mode",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.GetSafeModeAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/connections/{connectionId}/tier-quotes/{quoteId}",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.RetrieveTierChangeAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+      "path": "/platform/quicklinks/availability",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "platform",
@@ -3040,9 +3781,11 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/sip/endpoint",
-      "status": "covered",
+      "status": "partial",
       "sdkMethod": "TeamClient.SipTrunks.EndpointAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/SipTests.cs"
+      "testFile": "tests/Polymorfa.Sdk.Tests/SipTests.cs",
+      "reason": "Shape changed at API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "platform",
@@ -3180,13 +3923,6 @@
     {
       "family": "platform",
       "method": "PATCH",
-      "path": "/console/team",
-      "status": "excluded",
-      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
-    },
-    {
-      "family": "platform",
-      "method": "PATCH",
       "path": "/console/profile",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -3208,6 +3944,13 @@
     {
       "family": "platform",
       "method": "PATCH",
+      "path": "/console/team",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "PATCH",
       "path": "/console/voice/audio/{assetId}",
       "status": "excluded",
       "reason": "Console-only voice routes require dashboard membership; server SDK uses Platform voice routes."
@@ -3222,10 +3965,26 @@
     {
       "family": "platform",
       "method": "PATCH",
+      "path": "/platform/audience-segments/{segmentId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.AudienceSegments.UpdateAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "PATCH",
       "path": "/platform/campaigns/{campaignId}",
       "status": "covered",
       "sdkMethod": "TeamClient.Campaigns.UpdateAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CampaignTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "PATCH",
+      "path": "/platform/connections/{connectionId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.SetTierOverrideAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
     },
     {
       "family": "platform",
@@ -3262,14 +4021,6 @@
     {
       "family": "platform",
       "method": "PATCH",
-      "path": "/platform/connections/{connectionId}",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.SetTierOverrideAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "PATCH",
       "path": "/platform/sip-trunks/{trunkId}",
       "status": "covered",
       "sdkMethod": "TeamClient.SipTrunks.UpdateAsync",
@@ -3301,6 +4052,22 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/api/account/feature-terms/{key}/accept",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/api/account/feature-terms/{key}/withdraw",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/api/account/features/enrollment",
       "status": "excluded",
       "reason": "Dashboard identity and account controls require a live browser account session; not part of the machine SDK."
@@ -3318,6 +4085,21 @@
       "path": "/api/account/features/exposure",
       "status": "excluded",
       "reason": "Dashboard identity and account controls require a live browser account session; not part of the machine SDK."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/api/account/feedback",
+      "status": "excluded",
+      "reason": "Requires a Console session, which SDK credentials do not provide."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/api/account/legal/accept",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
@@ -3378,6 +4160,22 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/console/campaigns/{campaignId}/approvals/{approvalId}/approve",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/console/campaigns/{campaignId}/approvals/{approvalId}/reject",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/console/keys",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -3427,27 +4225,6 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/console/team-invitations/{invitationId}/accept",
-      "status": "excluded",
-      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/console/team/avatar/uploads",
-      "status": "excluded",
-      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/console/teams/ensure",
-      "status": "excluded",
-      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
-    },
-    {
-      "family": "platform",
-      "method": "POST",
       "path": "/console/profile/avatar/uploads",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -3462,9 +4239,33 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/console/projects/{projectId}/connections/{connection}/catalogs/{catalogId}/sync",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/console/projects/{projectId}/icon",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/console/projects/{projectId}/regional-data/access",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/console/projects/{projectId}/regional-data/client-tokens",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
@@ -3476,14 +4277,14 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/console/quicklink/logo/team",
+      "path": "/console/quicklink/logo/project",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
     },
     {
       "family": "platform",
       "method": "POST",
-      "path": "/console/quicklink/logo/project",
+      "path": "/console/quicklink/logo/team",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
     },
@@ -3511,7 +4312,28 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/console/team-invitations/{invitationId}/accept",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/console/team/avatar/uploads",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/console/teams/{teamId}/delete",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/console/teams/ensure",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
     },
@@ -3567,6 +4389,30 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/platform/audience-profile-imports",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/audience-segments",
+      "status": "covered",
+      "sdkMethod": "TeamClient.AudienceSegments.CreateAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/audience-segments/preview",
+      "status": "covered",
+      "sdkMethod": "TeamClient.AudienceSegments.PreviewRulesAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/platform/audiences",
       "status": "covered",
       "sdkMethod": "TeamClient.Audiences.CreateAsync",
@@ -3579,6 +4425,14 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Audiences.AddMembersAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/AudienceSettingsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/audiences/from-campaign",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
     },
     {
       "family": "platform",
@@ -3623,6 +4477,14 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/platform/campaign-reply-flows",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/platform/campaigns",
       "status": "covered",
       "sdkMethod": "TeamClient.Campaigns.CreateAsync",
@@ -3651,6 +4513,14 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Campaigns.DuplicateAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CampaignTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/campaigns/{campaignId}/enrollments",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Campaigns.EnrollAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
     },
     {
       "family": "platform",
@@ -3711,10 +4581,110 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/platform/campaigns/{campaignId}/test-send",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/platform/client-tokens",
       "status": "covered",
       "sdkMethod": "TeamClient.ClientTokens.MintAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/AccountTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/connections/{connectionId}/handoff-ack",
+      "status": "excluded",
+      "reason": "Encrypted connection handoff remains outside the public SDK until its dedicated security and atomicity contract is complete."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/connections/{connectionId}/handoff-import",
+      "status": "excluded",
+      "reason": "Encrypted connection handoff remains outside the public SDK until its dedicated security and atomicity contract is complete."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/connections/{connectionId}/handoff-keys",
+      "status": "excluded",
+      "reason": "Encrypted connection handoff remains outside the public SDK until its dedicated security and atomicity contract is complete."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/connections/{connectionId}/inspector/claim/release",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/connections/{connectionId}/logout",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.LogoutAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectPairingTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/connections/{connectionId}/restart",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.RestartAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectPairingTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/connections/{connectionId}/start",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.StartAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/connections/{connectionId}/stop",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.StopAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/connections/{connectionId}/tier-quotes",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.QuoteTierChangeAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/connections/{connectionId}/upload-appstate-keys",
+      "status": "excluded",
+      "reason": "Encrypted connection handoff remains outside the public SDK until its dedicated security and atomicity contract is complete."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/connections/delete",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.DeleteManyAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/connections/stop",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Connections.StopManyAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
     },
     {
       "family": "platform",
@@ -3763,6 +4733,22 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Events.ReplayAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/EventsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/feature-terms/{key}/accept",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/feature-terms/{key}/withdraw",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
     },
     {
       "family": "platform",
@@ -3991,86 +4977,10 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/platform/connections/{connectionId}/handoff-ack",
-      "status": "excluded",
-      "reason": "Encrypted session handoff remains outside the public SDK until its dedicated security and atomicity contract is complete."
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/connections/{connectionId}/handoff-import",
-      "status": "excluded",
-      "reason": "Encrypted session handoff remains outside the public SDK until its dedicated security and atomicity contract is complete."
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/connections/{connectionId}/handoff-keys",
-      "status": "excluded",
-      "reason": "Encrypted session handoff remains outside the public SDK until its dedicated security and atomicity contract is complete."
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/connections/{connectionId}/logout",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.LogoutAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectPairingTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/connections/{connectionId}/restart",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.RestartAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectPairingTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/connections/{connectionId}/start",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.StartAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/connections/{connectionId}/stop",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.StopAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/connections/{connectionId}/tier-quotes",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.QuoteTierChangeAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/connections/{connectionId}/upload-appstate-keys",
-      "status": "excluded",
-      "reason": "Encrypted session handoff remains outside the public SDK until its dedicated security and atomicity contract is complete."
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/connections/delete",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.DeleteManyAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/connections/stop",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Connections.StopManyAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
+      "path": "/platform/quicklinks",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "platform",
@@ -4177,6 +5087,13 @@
     {
       "family": "platform",
       "method": "PUT",
+      "path": "/api/account/release-routing",
+      "status": "excluded",
+      "reason": "Requires a Console session, which SDK credentials do not provide."
+    },
+    {
+      "family": "platform",
+      "method": "PUT",
       "path": "/console/call-policy",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -4198,6 +5115,21 @@
     {
       "family": "platform",
       "method": "PUT",
+      "path": "/console/campaign-settings",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "PUT",
+      "path": "/console/connection-configuration/{connectionId}",
+      "status": "excluded",
+      "reason": "Hosted QuickLink recipient and authenticated Console-only operations are outside the trusted-server SDK surface."
+    },
+    {
+      "family": "platform",
+      "method": "PUT",
       "path": "/console/insights/preferences",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -4206,13 +5138,6 @@
       "family": "platform",
       "method": "PUT",
       "path": "/console/notifications/preferences",
-      "status": "excluded",
-      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
-    },
-    {
-      "family": "platform",
-      "method": "PUT",
-      "path": "/console/team/avatar",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
     },
@@ -4240,6 +5165,14 @@
     {
       "family": "platform",
       "method": "PUT",
+      "path": "/console/projects/{projectId}/regional-data/settings",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "PUT",
       "path": "/console/projects/{projectId}/setup",
       "status": "excluded",
       "reason": "Console-only project setup uses dashboard identity and is unavailable to SDK credentials."
@@ -4254,9 +5187,17 @@
     {
       "family": "platform",
       "method": "PUT",
-      "path": "/console/connection-configuration/{connectionId}",
+      "path": "/console/team/avatar",
       "status": "excluded",
-      "reason": "Hosted QuickLink recipient and authenticated Console-only operations are outside the trusted-server SDK surface."
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "PUT",
+      "path": "/platform/audience-profiles/{phone}",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
     },
     {
       "family": "platform",
@@ -4309,66 +5250,18 @@
     {
       "family": "platform",
       "method": "PUT",
-      "path": "/platform/flows/{flowId}/endpoint",
+      "path": "/platform/campaign-settings/frequency-cap",
       "status": "covered",
-      "sdkMethod": "ProjectClient.Flows.SetEndpointAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/FlowTests.cs"
+      "sdkMethod": "TeamClient.Campaigns.UpdateFrequencyCapAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
     },
     {
       "family": "platform",
       "method": "PUT",
-      "path": "/platform/functions/{functionId}/promotion",
-      "status": "covered",
-      "sdkMethod": "ProjectClient.Functions.Deployments.PromoteAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/FunctionTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "PUT",
-      "path": "/platform/optouts/settings",
-      "status": "covered",
-      "sdkMethod": "TeamClient.OptOuts.UpdateSettingsAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/UsageTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "PUT",
-      "path": "/platform/projects/{projectId}/health-policy",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Projects.UpdateHealthPolicyAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectSettingsTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "PUT",
-      "path": "/platform/projects/{projectId}/insurance-evidence",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Projects.UpdateInsuranceEvidenceAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectSettingsTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "PUT",
-      "path": "/platform/projects/{projectId}/safe-mode",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Projects.UpdateSafeModeAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectSettingsTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "PUT",
-      "path": "/platform/projects/{projectId}/warmup-plan",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Projects.UpdateWarmupPlanAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectSettingsTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "PUT",
-      "path": "/platform/quicklink",
-      "status": "covered",
-      "sdkMethod": "ProjectClient.QuickLinkSettings.UpdateAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/AudienceSettingsTests.cs"
+      "path": "/platform/campaigns/{campaignId}/reply-flow",
+      "status": "missing",
+      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
+      "milestone": "contract-f180dc1ee2-sync"
     },
     {
       "family": "platform",
@@ -4412,802 +5305,19 @@
     },
     {
       "family": "platform",
-      "method": "GET",
-      "path": "/platform/analytics",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Analytics.GetAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CallAnalyticsTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/projects/{projectId}/analytics",
-      "status": "covered",
-      "sdkMethod": "ProjectClient.Analytics.GetAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CallAnalyticsTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/analytics/metrics",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Analytics.MetricsAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CallAnalyticsTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/projects/{projectId}/analytics/metrics",
-      "status": "covered",
-      "sdkMethod": "ProjectClient.Analytics.MetricsAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CallAnalyticsTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/console/insights/vitals",
-      "status": "excluded",
-      "reason": "Dashboard-only operational error vitals require a live Console identity; server API keys do not grant this authority."
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/{connection}/calls",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Calls.ListAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectPairingTests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/{connection}/catalogs",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Catalogs.ListAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/OfficialRound2Tests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/{connection}/catalogs/{catalogId}",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Catalogs.RetrieveAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/OfficialRound2Tests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/{connection}/catalogs/{catalogId}/products",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Catalogs.ListProductsAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/OfficialRound2Tests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/{connection}/groups/{id}/capabilities",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/{connection}/marketing-messages/status",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.CloudGraph.GetMarketingMessagesStatusAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/OfficialRound2Tests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/{connection}/passkey/challenge/{ticketId}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/{connection}/passkey/confirmation",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/{connection}/phone",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Testing.GetPhoneAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/{connection}/stickers",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/projects/{projectSlug}/campaign-reply-flows/{id}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/projects/{projectSlug}/campaigns/{id}/links",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/projects/{projectSlug}/campaigns/{id}/recipients/export",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/test-events/fixtures",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Testing.ListEventFixturesAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/catalogs/{catalogId}/sync",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Catalogs.SyncAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/OfficialRound2Tests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/history/chunks/retry",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/history/media/delete",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/media/upload-grants",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/media/uploads",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/passkey/assertion",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/passkey/challenge",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/passkey/confirmation",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/phone/devices/{deviceId}/unlink",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Testing.UnlinkPhoneDeviceAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/phone/messages",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Testing.SendPhoneMessageAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/stickers/recents/bootstrap",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/stickers/recents/remove",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/stickers/reuploads",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/{connection}/test-events",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Testing.TriggerEventAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/customer-pairing/exchange",
-      "status": "excluded",
-      "reason": "Credential-free public route used by hosted pairing pages, browser extensions or customer invitations, not by server SDK callers.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/projects/{projectId}/test-history-fixtures",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Testing.CreateHistoryFixtureAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/OnboardingTests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/projects/{projectSlug}/campaign-reply-flows",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/projects/{projectSlug}/campaigns/{id}/enrollments",
-      "status": "covered",
-      "sdkMethod": "MessagingClient.Campaigns.EnrollAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/projects/{projectSlug}/campaigns/{id}/test-send",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/passkey/verify",
-      "status": "excluded",
-      "reason": "Credential-free public route used by hosted pairing pages, browser extensions or customer invitations, not by server SDK callers.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/quicklink/{token}/passkey",
-      "status": "excluded",
-      "reason": "Credential-free public route used by hosted pairing pages, browser extensions or customer invitations, not by server SDK callers.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/quicklink/{token}/passkey/confirmation",
-      "status": "excluded",
-      "reason": "Credential-free public route used by hosted pairing pages, browser extensions or customer invitations, not by server SDK callers.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "messaging",
       "method": "PUT",
-      "path": "/messaging/{connection}/official-groups/{group}/picture",
+      "path": "/platform/flows/{flowId}/endpoint",
       "status": "covered",
-      "sdkMethod": "MessagingClient.OfficialGroups.SetPictureAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/OfficialRound2Tests.cs"
-    },
-    {
-      "family": "messaging",
-      "method": "PUT",
-      "path": "/messaging/{connection}/phone/account-mode",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "PUT",
-      "path": "/messaging/{connection}/stickers/favorite",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "messaging",
-      "method": "PUT",
-      "path": "/messaging/projects/{projectSlug}/campaigns/{id}/reply-flow",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "DELETE",
-      "path": "/console/keys/{keyId}",
-      "status": "excluded",
-      "reason": "Moved from DELETE /platform/keys/{keyId} to a dashboard-identity Console route by polymorfa/polymorfa#887; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "DELETE",
-      "path": "/console/projects/{projectId}/regional-data/access/{accessId}",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "DELETE",
-      "path": "/platform/audience-profile-imports/{jobId}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "DELETE",
-      "path": "/platform/audience-profiles/{phone}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "DELETE",
-      "path": "/platform/audience-segments/{segmentId}",
-      "status": "covered",
-      "sdkMethod": "TeamClient.AudienceSegments.DeleteAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/api/account/feature-terms",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/api/account/legal",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/console/keys",
-      "status": "excluded",
-      "reason": "Moved from GET /platform/keys to a dashboard-identity Console route by polymorfa/polymorfa#887; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/console/projects/{projectId}/connections/{connection}/catalogs",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/console/projects/{projectId}/connections/{connection}/catalogs/{catalogId}",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/console/projects/{projectId}/connections/{connection}/catalogs/{catalogId}/products",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/console/projects/{projectId}/regional-data/settings",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/audience-profile-imports/{jobId}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/audience-profiles",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/audience-profiles/{phone}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/audience-profiles/{phone}/consent",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/audience-segments",
-      "status": "covered",
-      "sdkMethod": "TeamClient.AudienceSegments.ListAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/audience-segments/{segmentId}",
-      "status": "covered",
-      "sdkMethod": "TeamClient.AudienceSegments.RetrieveAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/audience-segments/{segmentId}/preview",
-      "status": "covered",
-      "sdkMethod": "TeamClient.AudienceSegments.PreviewAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/campaign-reply-flows/{replyFlowId}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/campaign-settings",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/campaign-settings/frequency-cap",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Campaigns.GetFrequencyCapAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/campaigns/{campaignId}/approvals",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/campaigns/{campaignId}/links",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/campaigns/{campaignId}/recipients/export",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/feature-terms",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/optouts/confirmation-settings",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/optouts/confirmation-summary",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/projects/{projectId}/customers/{customerId}/signal-custody",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/projects/{projectId}/request-logs",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/projects/{projectId}/signal-custody",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "PATCH",
-      "path": "/platform/audience-segments/{segmentId}",
-      "status": "covered",
-      "sdkMethod": "TeamClient.AudienceSegments.UpdateAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/api/account/feature-terms/{key}/accept",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/api/account/feature-terms/{key}/withdraw",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/api/account/legal/accept",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/console/campaigns/{campaignId}/approvals/{approvalId}/approve",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/console/campaigns/{campaignId}/approvals/{approvalId}/reject",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/console/projects/{projectId}/connections/{connection}/catalogs/{catalogId}/sync",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/console/projects/{projectId}/regional-data/access",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/console/projects/{projectId}/regional-data/client-tokens",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/audience-profile-imports",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/audience-segments",
-      "status": "covered",
-      "sdkMethod": "TeamClient.AudienceSegments.CreateAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/audience-segments/preview",
-      "status": "covered",
-      "sdkMethod": "TeamClient.AudienceSegments.PreviewRulesAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/audiences/from-campaign",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/campaign-reply-flows",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/campaigns/{campaignId}/enrollments",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Campaigns.EnrollAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/campaigns/{campaignId}/test-send",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/feature-terms/{key}/accept",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/feature-terms/{key}/withdraw",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/connections/{connectionId}/inspector/claim/release",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "sdkMethod": "ProjectClient.Flows.SetEndpointAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/FlowTests.cs"
     },
     {
       "family": "platform",
       "method": "PUT",
-      "path": "/console/campaign-settings",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "PUT",
-      "path": "/console/projects/{projectId}/regional-data/settings",
-      "status": "excluded",
-      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "PUT",
-      "path": "/platform/audience-profiles/{phone}",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
-    },
-    {
-      "family": "platform",
-      "method": "PUT",
-      "path": "/platform/campaign-settings/frequency-cap",
+      "path": "/platform/functions/{functionId}/promotion",
       "status": "covered",
-      "sdkMethod": "TeamClient.Campaigns.UpdateFrequencyCapAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CampaignSegmentsDripTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "PUT",
-      "path": "/platform/campaigns/{campaignId}/reply-flow",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "sdkMethod": "ProjectClient.Functions.Deployments.PromoteAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/FunctionTests.cs"
     },
     {
       "family": "platform",
@@ -5220,10 +5330,42 @@
     {
       "family": "platform",
       "method": "PUT",
+      "path": "/platform/optouts/settings",
+      "status": "covered",
+      "sdkMethod": "TeamClient.OptOuts.UpdateSettingsAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/UsageTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "PUT",
       "path": "/platform/projects/{projectId}/customers/{customerId}/signal-custody",
       "status": "missing",
       "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
       "milestone": "contract-f180dc1ee2-sync"
+    },
+    {
+      "family": "platform",
+      "method": "PUT",
+      "path": "/platform/projects/{projectId}/health-policy",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Projects.UpdateHealthPolicyAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectSettingsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "PUT",
+      "path": "/platform/projects/{projectId}/insurance-evidence",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Projects.UpdateInsuranceEvidenceAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectSettingsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "PUT",
+      "path": "/platform/projects/{projectId}/safe-mode",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Projects.UpdateSafeModeAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectSettingsTests.cs"
     },
     {
       "family": "platform",
@@ -5234,37 +5376,20 @@
       "milestone": "contract-f180dc1ee2-sync"
     },
     {
-      "family": "messaging",
-      "method": "POST",
-      "path": "/messaging/voip/calls/{id}/waiting-room",
+      "family": "platform",
+      "method": "PUT",
+      "path": "/platform/projects/{projectId}/warmup-plan",
       "status": "covered",
-      "sdkMethod": "MessagingClient.Calls.ModerateWaitingRoomAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/CallsTests.cs"
+      "sdkMethod": "TeamClient.Projects.UpdateWarmupPlanAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectSettingsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "PUT",
+      "path": "/platform/quicklink",
+      "status": "covered",
+      "sdkMethod": "ProjectClient.QuickLinkSettings.UpdateAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/AudienceSettingsTests.cs"
     }
-  ],
-  "supplements": {
-    "officialApiRound2": {
-      "inventory": "contracts/native-official-round2.json",
-      "language": "dotnet",
-      "claim": "Source and native wire-fixture attribution, separate from baseline operations and runtime qualification."
-    },
-    "simultaneousCalls": {
-      "inventory": "contracts/native-calls-simultaneous-calls.json",
-      "baselineUnchanged": true,
-      "published": false,
-      "language": "dotnet"
-    },
-    "businessAccountModes": {
-      "inventory": "contracts/native-business-account-modes.json",
-      "baselineUnchanged": true,
-      "published": false,
-      "language": "dotnet"
-    },
-    "interactiveMessages": {
-      "inventory": "contracts/native-interactive-messages.json",
-      "language": "dotnet",
-      "baselineUnchanged": true,
-      "published": false
-    }
-  }
+  ]
 }

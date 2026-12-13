@@ -16,6 +16,7 @@ import {
 } from "../errors.js";
 import { NATIVE_API_VERSION, SDK_VERSION } from "../version.js";
 import { decodeResponseBody, encodeRequestBody } from "./body.js";
+import { apiServiceFor, resolveApiHosts, type ApiHosts } from "./hosts.js";
 import { parseContentDispositionFilename } from "./content-disposition.js";
 import {
   canRetryRequest,
@@ -34,7 +35,7 @@ import type {
 } from "./types.js";
 
 export class HttpTransport {
-  readonly #baseUrl: string;
+  readonly #hosts: ApiHosts;
   readonly #authorization: string | undefined;
   readonly #apiVersion: string | undefined;
   readonly #timeoutMs: number;
@@ -47,7 +48,7 @@ export class HttpTransport {
   readonly #random: () => number;
 
   constructor(options: TransportOptions) {
-    this.#baseUrl = validateBaseUrl(options.baseUrl, options.authorization);
+    this.#hosts = resolveApiHosts(options, options.authorization);
     this.#authorization = options.authorization;
     this.#apiVersion = options.apiVersion;
     this.#timeoutMs = assertNonNegativeInteger(
@@ -92,7 +93,7 @@ export class HttpTransport {
   async sendToUploadUrl(
     request: UploadUrlRequest,
   ): Promise<ApiResponse<unknown>> {
-    const url = uploadUrl(this.#baseUrl, request.url);
+    const url = uploadUrl(this.#hosts.messaging, request.url);
     const headers = new Headers();
     for (const [name, value] of Object.entries(request.headers)) {
       if (name.toLowerCase() === "authorization") continue;
@@ -207,7 +208,7 @@ export class HttpTransport {
       true,
     );
     const eligible = canRetryRequest(request.method, request.idempotencyKey);
-    const apiUrl = requestUrl(this.#baseUrl, request.path, request.query);
+    const apiUrl = this.#requestUrl(request);
     let attempt = 0;
 
     while (true) {
@@ -327,6 +328,16 @@ export class HttpTransport {
     }
   }
 
+  #requestUrl(request: RawRequest): URL {
+    // Classify the normalized path, which is the one that is sent.
+    const url = requestUrl(this.#hosts.messaging, request.path, request.query);
+    const service =
+      request.service ?? apiServiceFor(request.method, url.pathname);
+    return service === "messaging"
+      ? url
+      : requestUrl(this.#hosts[service], request.path, request.query);
+  }
+
   #requestApiVersion(request: RawRequest): string | undefined {
     const explicitVersion =
       request.apiVersion ??
@@ -334,7 +345,8 @@ export class HttpTransport {
       new Headers(request.headers).get("polymorfa-version") ??
       undefined;
     if (explicitVersion !== undefined) return explicitVersion;
-    const pathname = new URL(request.path, `${this.#baseUrl}/`).pathname;
+    const pathname = new URL(request.path, `${this.#hosts.messaging}/`)
+      .pathname;
     return /^\/(?:messaging|platform)(?:\/|$)/.test(pathname)
       ? NATIVE_API_VERSION
       : undefined;
@@ -597,7 +609,7 @@ export class HttpTransport {
     readonly metadata: ResponseMetadata;
   }> {
     validatePath(request.path);
-    const url = requestUrl(this.#baseUrl, request.path, request.query);
+    const url = this.#requestUrl(request);
     const { headers, encoded } = this.#requestHeaders(request, request.accept);
     const timeoutMs = assertNonNegativeInteger(
       request.timeoutMs ?? this.#timeoutMs,
@@ -659,7 +671,7 @@ export class HttpTransport {
     accept: string,
     onResponse: (response: Response) => void,
   ): Promise<{ readonly response: Response; readonly data: unknown }> {
-    const url = requestUrl(this.#baseUrl, request.path, request.query);
+    const url = this.#requestUrl(request);
     const { headers, encoded } = this.#requestHeaders(request, accept);
 
     const timeoutMs = assertNonNegativeInteger(
@@ -837,51 +849,8 @@ function guardedBody(
   );
 }
 
-function validateBaseUrl(
-  value: string,
-  authorization: string | undefined,
-): string {
-  let url: URL;
-  try {
-    url = new URL(value);
-  } catch {
-    throw new PolymorfaConfigurationError(
-      "baseUrl must be an absolute HTTP or HTTPS URL.",
-      "baseUrl",
-    );
-  }
-  if (url.username !== "" || url.password !== "") {
-    throw new PolymorfaConfigurationError(
-      "baseUrl must not contain credentials.",
-      "baseUrl",
-    );
-  }
-  const isLoopbackHttp =
-    url.protocol === "http:" &&
-    (url.hostname === "localhost" ||
-      url.hostname === "127.0.0.1" ||
-      url.hostname === "[::1]");
-  if (
-    authorization !== undefined &&
-    url.protocol !== "https:" &&
-    !isLoopbackHttp
-  ) {
-    throw new PolymorfaConfigurationError(
-      "Credentialed clients require HTTPS, except for loopback development servers.",
-      "baseUrl",
-    );
-  }
-  if (url.protocol !== "http:" && url.protocol !== "https:") {
-    throw new PolymorfaConfigurationError(
-      "baseUrl must use HTTP or HTTPS.",
-      "baseUrl",
-    );
-  }
-  return value.replace(/\/+$/, "");
-}
-
 export interface UploadUrlRequest {
-  /** Absolute URL, or a path relative to the client's base URL. */
+  /** Absolute URL, or a path on the Messaging API. */
   readonly url: string;
   readonly method: "POST" | "PUT";
   readonly headers: Readonly<Record<string, string>>;

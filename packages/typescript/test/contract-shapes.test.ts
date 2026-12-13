@@ -226,9 +226,11 @@ describe("SDK types match the pinned contract snapshots", () => {
         projectId: true,
         customerId: true,
         externalId: true,
+        region: true,
+        autoRegionTarget: true,
         configuration: true,
       }),
-    ).toEqual(properties(messaging, "CreateQuickLinkRequest"));
+    ).toEqual(properties(platform, "PlatformAccessCreateQuickLinkRequest"));
     expect(
       keys<EmbeddedSignupRequest>({
         quicklinkId: true,
@@ -257,25 +259,26 @@ describe("SDK types match the pinned contract snapshots", () => {
         url: true,
         connection: true,
         expiresAt: true,
+        region: true,
+        autoRegionTarget: true,
+        candidateRegions: true,
       }),
-    ).toEqual(properties(messaging, "QuickLink"));
+    ).toEqual(properties(platform, "PlatformAccessQuickLink"));
     expect(
       keys<QuickLinkStatus>({
         purpose: true,
         connectionGoal: true,
         addMethod: true,
         hybridPhase: true,
-        onboarding: true,
         id: true,
         status: true,
         connection: true,
         expiresAt: true,
         openedAt: true,
         connectedAt: true,
-        phone: true,
         errorCode: true,
       }),
-    ).toEqual(properties(messaging, "QuickLinkStatus"));
+    ).toEqual(properties(platform, "PlatformAccessPlatformQuickLinkStatus"));
     expect(
       keys<HybridRoutingPolicy>({
         scope: true,
@@ -318,7 +321,8 @@ describe("SDK types match the pinned contract snapshots", () => {
       properties(
         {
           Availability:
-            messaging.HybridQuickLinkAvailabilityResponse!.properties!.data!,
+            platform.PlatformAccessPlatformQuickLinkAvailabilityResponse!
+              .properties!.data!,
         },
         "Availability",
       ),

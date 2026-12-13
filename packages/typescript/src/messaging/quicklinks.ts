@@ -10,6 +10,7 @@ import type {
   QuickLinkHistorySync,
   QuickLinkMethod,
 } from "../platform/quicklink-settings.js";
+import type { MessagingRegion } from "../transport/hosts.js";
 import { HttpTransport } from "../transport/http.js";
 import type { ApiResponse, RequestOptions } from "../transport/types.js";
 import type { MessagingCredential } from "../credentials.js";
@@ -40,8 +41,20 @@ export type QuickLinkConnectionMethodKind = "linked_devices" | "official_api";
 export type QuickLinkHybridPhase =
   "cloud_setup" | "linked_pairing" | "repair_linked" | "ready";
 
+/** `auto` picks the closest eligible region when the phone holder opens the link. */
+export type QuickLinkRegion = MessagingRegion | "auto";
+/** What an automatic region choice is saved on. */
+export type QuickLinkAutoRegionTarget = "connection" | "customer";
+
 interface CreateQuickLinkBase {
   readonly projectId?: string;
+  /**
+   * Region for the new Connection. Omitted, it follows the Customer, project
+   * or team default.
+   */
+  readonly region?: QuickLinkRegion;
+  /** Only with `region: "auto"`. Defaults to `connection`. */
+  readonly autoRegionTarget?: QuickLinkAutoRegionTarget;
   readonly configuration?: QuickLinkConfiguration;
 }
 export type CreateQuickLinkRequest = CreateQuickLinkBase &
@@ -79,63 +92,26 @@ export interface QuickLink {
   readonly url: string;
   readonly connection: string;
   readonly expiresAt: string | null;
+  readonly region?: QuickLinkRegion;
+  readonly autoRegionTarget?: QuickLinkAutoRegionTarget;
+  /** Regions an automatic choice can select. */
+  readonly candidateRegions?: readonly MessagingRegion[];
 }
 
 export type QuickLinkStatusValue =
   "pending" | "opened" | "linked" | "connected" | "failed" | "cancelled";
-
-export type CloudSyncRequest =
-  | "not_applicable"
-  | "not_requested"
-  | "pending"
-  | "requesting"
-  | "accepted"
-  | "declined"
-  | "unknown";
-export type CloudSyncDelivery =
-  | "not_applicable"
-  | "not_requested"
-  | "unconfirmed"
-  | "partial"
-  | "complete"
-  | "declined";
-
-export interface CloudSyncStatus {
-  readonly contacts: {
-    /** An accepted request receipt does not prove all contacts were delivered. */
-    readonly request: CloudSyncRequest;
-    readonly receiptRecorded: boolean;
-  };
-  readonly history: {
-    readonly request: CloudSyncRequest;
-    readonly receiptRecorded: boolean;
-    /** Meta-reported delivery progress, independent of connection readiness. */
-    readonly delivery: CloudSyncDelivery;
-  };
-}
 
 export interface QuickLinkStatus {
   readonly purpose: QuickLinkPurpose;
   readonly connectionGoal: QuickLinkConnectionGoal;
   readonly addMethod?: QuickLinkConnectionMethodKind;
   readonly hybridPhase: QuickLinkHybridPhase | null;
-  readonly onboarding?: {
-    readonly stage: string;
-    readonly connection: string | null;
-    readonly coexistence: boolean | null;
-    readonly contactsSync: string;
-    readonly historySync: string;
-    readonly historyProgress: number;
-    readonly sync: CloudSyncStatus;
-    readonly errorCode: string | null;
-  } | null;
   readonly id: string;
   readonly status: QuickLinkStatusValue;
   readonly connection: string;
   readonly expiresAt: string | null;
   readonly openedAt: string | null;
   readonly connectedAt: string | null;
-  readonly phone: string | null;
   readonly errorCode: string | null;
 }
 
@@ -201,7 +177,7 @@ export class QuickLinksResource {
     }
     return this.transport.request({
       method: "POST",
-      path: "/messaging/quicklinks",
+      path: "/platform/quicklinks",
       body: campaignContractBody(input),
       ...existingOptions(options),
     });
@@ -214,7 +190,7 @@ export class QuickLinksResource {
     this.assertServerCredential();
     return this.transport.request({
       method: "GET",
-      path: "/messaging/quicklinks/availability",
+      path: "/platform/quicklinks/availability",
       query: { projectId: input.projectId, connection: input.connection },
       ...existingOptions(options),
     });
@@ -256,5 +232,5 @@ export class QuickLinksResource {
 }
 
 function quickLinkPath(id: string): string {
-  return `/messaging/quicklinks/${encodeURIComponent(id)}`;
+  return `/platform/quicklinks/${encodeURIComponent(id)}`;
 }

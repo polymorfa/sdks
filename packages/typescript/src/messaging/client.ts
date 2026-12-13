@@ -8,6 +8,7 @@ import {
 } from "../credentials.js";
 import { RawClient } from "../raw.js";
 import { HttpTransport } from "../transport/http.js";
+import { apiHostOptions } from "../transport/hosts.js";
 import { ChatsResource } from "./chats.js";
 import { MessagingBanSafeResource } from "./bansafe.js";
 import { BusinessResource } from "./business.js";
@@ -30,6 +31,7 @@ import { PresenceResource } from "./presence.js";
 import { QuickRepliesResource } from "./quick-replies.js";
 import { QuickLinksResource } from "./quicklinks.js";
 import { ConnectionsResource } from "./connections.js";
+import { StickersResource } from "./stickers.js";
 import { TemplatesResource } from "./templates.js";
 import { CloudTemplatesResource } from "./cloud-templates.js";
 import { OfficialGroupsResource } from "./official-groups.js";
@@ -70,6 +72,8 @@ export class MessagingClient {
   readonly cloudOnboarding: CloudOnboardingResource;
   readonly testing: TestingResource;
   readonly quickLinks: QuickLinksResource;
+  /** Recent and favorite stickers. */
+  readonly stickers: StickersResource;
   readonly templates: TemplatesResource;
   readonly cloudTemplates: CloudTemplatesResource;
   /** Beta: WhatsApp groups on an Official API connection (Groups API). */
@@ -87,7 +91,7 @@ export class MessagingClient {
     const credential = validateMessagingCredential(options.credential);
     if (credential.type !== "clientToken") assertServerRuntime();
     const transport = new HttpTransport({
-      baseUrl: options.baseUrl ?? "https://api.polymorfa.com",
+      ...apiHostOptions(options),
       authorization: `Bearer ${credential.value}`,
       timeoutMs: options.timeoutMs ?? 30_000,
       maxNetworkRetries: options.maxNetworkRetries ?? 2,
@@ -124,6 +128,7 @@ export class MessagingClient {
     );
     this.testing = new TestingResource(transport, credential.type);
     this.quickLinks = new QuickLinksResource(transport, credential.type);
+    this.stickers = new StickersResource(transport);
     this.templates = new TemplatesResource(transport);
     this.cloudTemplates = new CloudTemplatesResource(
       transport,

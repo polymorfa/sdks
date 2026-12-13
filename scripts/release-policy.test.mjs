@@ -126,9 +126,8 @@ test("release source refuses a dirty, mismatched or unmerged revision", async ()
     "release-gate.mjs",
     "release-policy.mjs",
     "check-coverage.mjs",
-    "interactive-supplement.mjs",
-    "audience-profile-filter-coverage.mjs",
-    "native-supplements.mjs",
+    "route-tables.mjs",
+    "sync-contract.mjs",
   ])
     copyFileSync(
       new URL(`./${name}`, import.meta.url),
@@ -215,9 +214,8 @@ test("pack rejects foreign source and fingerprints before changing package input
     "release-gate.mjs",
     "release-policy.mjs",
     "check-coverage.mjs",
-    "interactive-supplement.mjs",
-    "audience-profile-filter-coverage.mjs",
-    "native-supplements.mjs",
+    "route-tables.mjs",
+    "sync-contract.mjs",
   ])
     copyFileSync(
       new URL(`./${name}`, import.meta.url),

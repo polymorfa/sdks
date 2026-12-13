@@ -73,6 +73,8 @@ pub struct SipEndpointRtp {
     pub port_min: u16,
     pub port_max: u16,
 }
+/// One region's SIP address. `Hosted` carries the host, transports and RTP
+/// range; `NotHosted` means the region has no SIP address.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "status")]
 pub enum SipEndpoint {
@@ -88,6 +90,14 @@ pub enum SipEndpoint {
         transports: [SipEndpointTransport; 0],
         rtp: (),
     },
+}
+/// The SIP address of each Connection region. Use `eu` for Connections in the
+/// EU region and `br` for Connections in the Brazil region. Both are always
+/// present and report their status independently.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct SipRegionalEndpoints {
+    pub eu: SipEndpoint,
+    pub br: SipEndpoint,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct SipTrunkDeleted {
@@ -334,7 +344,12 @@ impl SipTrunks<'_> {
                 .await?,
         ))
     }
-    pub async fn endpoint(&self, options: RequestOptions) -> Result<ApiResponse<SipEndpoint>> {
+    /// Returns the SIP address of each Connection region. A region without a
+    /// SIP address reports `SipEndpoint::NotHosted` as data, not an error.
+    pub async fn endpoint(
+        &self,
+        options: RequestOptions,
+    ) -> Result<ApiResponse<SipRegionalEndpoints>> {
         Ok(unwrapped(
             self.http.get("/platform/sip/endpoint", options).await?,
         ))

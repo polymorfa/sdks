@@ -96,7 +96,7 @@ Copy `.env.example` to `.env.local` and fill it in:
 | `POLYMORFA_WEBHOOK_SECRET`           | Signing secret of the management webhook at `/api/polymorfa/webhooks`               |
 | `POLYMORFA_MESSAGING_WEBHOOK_SECRET` | Secret you choose for the Messaging webhook at `/api/polymorfa/messaging-webhooks`  |
 | `APP_ORIGIN`                         | Public origin of this app, for webhook URLs, client rules and CSRF checks           |
-| `POLYMORFA_API_BASE_URL`             | Optional API origin; defaults to `https://api.polymorfa.com`                        |
+| `POLYMORFA_API_BASE_URL`             | Optional origin for a local API; otherwise `eu` regional hosts                      |
 
 These values are server-only. Never prefix them with `NEXT_PUBLIC_`.
 

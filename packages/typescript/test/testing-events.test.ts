@@ -31,12 +31,14 @@ const json = (body: unknown, status = 200) =>
 
 const apiContract = JSON.parse(
   readFileSync(
-    new URL("../../../contracts/testing-events.json", import.meta.url),
+    new URL("../../../contracts/openapi.messaging.json", import.meta.url),
     "utf8",
   ),
 ) as {
-  schemas: {
-    TriggerTestEventRequest: { properties: { event: { enum: string[] } } };
+  components: {
+    schemas: {
+      TriggerTestEventRequest: { properties: { event: { enum: string[] } } };
+    };
   };
 };
 
@@ -53,10 +55,16 @@ it("triggers a typed test event with overrides", async () => {
     event: "message.received",
     overrides: { text: "hi", from: "+15550100001" },
   };
-  const result = await messaging.testing.triggerEvent("test-a", input);
+  const result = await messaging.testing.triggerEvent(
+    "project-a",
+    "test-a",
+    input,
+  );
   expect(result.data).toEqual(accepted);
   const [url, init] = fetcher.mock.calls[0]!;
-  expect(String(url)).toBe("https://api.example/messaging/test-a/test-events");
+  expect(String(url)).toBe(
+    "https://api.example/messaging/testing/projects/project-a/connections/test-a/events",
+  );
   expect(init?.method).toBe("POST");
   expect(JSON.parse(String(init?.body))).toEqual(input);
 });
@@ -68,19 +76,20 @@ it("lists fixtures", async () => {
     overrides: [],
   }));
   const { client: messaging, fetcher } = client(json({ fixtures }));
-  const result = await messaging.testing.listEventFixtures();
+  const result = await messaging.testing.listEventFixtures("project-a");
   expect(result.data.fixtures.map((f) => f.name)).toEqual([
     ...TEST_EVENT_FIXTURES,
   ]);
   expect(String(fetcher.mock.calls[0]![0])).toBe(
-    "https://api.example/messaging/test-events/fixtures",
+    "https://api.example/messaging/testing/projects/project-a/scenarios/event-fixtures",
   );
   expect(fetcher.mock.calls[0]![1]?.method).toBe("GET");
 });
 
 it("matches the pinned public fixture catalog", () => {
   expect(TEST_EVENT_FIXTURES).toEqual(
-    apiContract.schemas.TriggerTestEventRequest.properties.event.enum,
+    apiContract.components.schemas.TriggerTestEventRequest.properties.event
+      .enum,
   );
 });
 
@@ -122,7 +131,7 @@ it.each([true, false])(
       overrides: { restrictionActive },
     };
     expect(
-      (await messaging.testing.triggerEvent("test-a", input)).data,
+      (await messaging.testing.triggerEvent("project-a", "test-a", input)).data,
     ).toEqual(accepted);
     expect(JSON.parse(String(fetcher.mock.calls[0]![1]?.body))).toEqual(input);
   },
@@ -136,7 +145,7 @@ it("sends a call restriction outcome supported by the API fixture", async () => 
     event: "call.ended",
     overrides: { callEndReason: "call_restricted" },
   };
-  await messaging.testing.triggerEvent("test-a", input);
+  await messaging.testing.triggerEvent("project-a", "test-a", input);
   expect(JSON.parse(String(fetcher.mock.calls[0]![1]?.body))).toEqual(input);
 });
 
@@ -156,7 +165,7 @@ it("surfaces a real-connection refusal as an invalid request", async () => {
     ),
   );
   await expect(
-    messaging.testing.triggerEvent("real", {
+    messaging.testing.triggerEvent("project-a", "real", {
       event: "call.received",
     }),
   ).rejects.toBeInstanceOf(PolymorfaNotFoundError);
@@ -170,11 +179,11 @@ it("rejects client tokens before transport", () => {
     fetch: fetcher,
   });
   expect(() =>
-    messaging.testing.triggerEvent("test-a", {
+    messaging.testing.triggerEvent("project-a", "test-a", {
       event: "connection.status",
     }),
   ).toThrow("requires a team key or project token");
-  expect(() => messaging.testing.listEventFixtures()).toThrow(
+  expect(() => messaging.testing.listEventFixtures("project-a")).toThrow(
     "requires a team key or project token",
   );
   expect(fetcher).not.toHaveBeenCalled();
@@ -195,6 +204,7 @@ it("surfaces the per-project rate limit", async () => {
   );
   await expect(
     messaging.testing.triggerEvent(
+      "project-a",
       "test-a",
       { event: "call.missed" },
       { maxNetworkRetries: 0 },
@@ -223,6 +233,7 @@ it("sends an optional Idempotency-Key and retries safely with it", async () => {
     fetch: fetcher,
   });
   const result = await messaging.testing.triggerEvent(
+    "project-a",
     "test-a",
     { event: "message.received" },
     { idempotencyKey: "trigger-1", maxNetworkRetries: 1 },
@@ -247,7 +258,7 @@ it("omits Idempotency-Key when none is given", async () => {
       202,
     ),
   );
-  await messaging.testing.triggerEvent("test-a", {
+  await messaging.testing.triggerEvent("project-a", "test-a", {
     event: "connection.status",
   });
   const init = fetcher.mock.calls[0]![1];
@@ -277,7 +288,7 @@ it("serializes restriction fixtures and restricted call endings", async () => {
         202,
       ),
     );
-    await messaging.testing.triggerEvent("test-a", input);
+    await messaging.testing.triggerEvent("project-a", "test-a", input);
     expect(JSON.parse(String(fetcher.mock.calls[0]![1]?.body))).toEqual(input);
   }
 });

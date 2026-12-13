@@ -56,7 +56,7 @@ describe("RawClient", () => {
     let calls = 0;
     const raw = new RawClient(
       new HttpTransport({
-        baseUrl: "https://api.polymorfa.com",
+        baseUrl: "https://eu.platform.polymorfa.com",
         authorization: "Bearer pmfa_example",
         timeoutMs: 500,
         maxNetworkRetries: 0,

@@ -320,9 +320,6 @@ export {
   type QuickLink,
   type QuickLinkStatus,
   type QuickLinkStatusValue,
-  type CloudSyncStatus,
-  type CloudSyncRequest,
-  type CloudSyncDelivery,
   type QuickLinkPurpose,
   type QuickLinkConnectionGoal,
   type QuickLinkConnectionMethodKind,
@@ -873,8 +870,10 @@ export type {
   SipEndpoint,
   SipEndpointHosted,
   SipEndpointNotHosted,
+  SipEndpointRegion,
   SipEndpointRtp,
   SipEndpointTransport,
+  SipRegionalEndpoints,
   SipTransport,
   SipTrunk,
   SipTrunkCreated,
@@ -1432,3 +1431,15 @@ export type { IncomingOrderCart } from "./messaging/order-cart.js";
 export type { CloudReadinessFailureCode } from "./messaging/cloud-readiness.js";
 
 export * from "./messaging/passkeys.js";
+export {
+  MESSAGING_REGIONS,
+  type ApiHostOptions,
+  type ApiService,
+  type MessagingRegion,
+} from "./transport/hosts.js";
+export type {
+  QuickLinkAutoRegionTarget,
+  QuickLinkRegion,
+} from "./messaging/quicklinks.js";
+export * from "./messaging/stickers.js";
+export * from "./platform/feature-terms.js";

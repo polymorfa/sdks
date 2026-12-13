@@ -101,10 +101,10 @@
     {
       "family": "messaging",
       "method": "DELETE",
-      "path": "/messaging/quicklinks/{id}",
-      "status": "covered",
-      "sdkMethod": "AsyncMessagingClient.quick_links.cancel",
-      "testFile": "tests/test_system_quicklinks_webhooks.py"
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/delivery-overrides/{overrideId}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "messaging",
@@ -566,9 +566,9 @@
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/{connection}/phone",
-      "status": "covered",
-      "sdkMethod": "AsyncMessagingClient.testing.get_phone",
-      "testFile": "tests/test_onboarding.py"
+      "status": "excluded",
+      "testFile": "tests/test_onboarding.py",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
     },
     {
       "family": "messaging",
@@ -797,22 +797,6 @@
     {
       "family": "messaging",
       "method": "GET",
-      "path": "/messaging/quicklinks/{id}",
-      "status": "covered",
-      "sdkMethod": "AsyncMessagingClient.quick_links.retrieve",
-      "testFile": "tests/test_system_quicklinks_webhooks.py"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
-      "path": "/messaging/quicklinks/availability",
-      "status": "covered",
-      "sdkMethod": "AsyncMessagingClient.quick_links.availability",
-      "testFile": "tests/test_system_quicklinks_webhooks.py"
-    },
-    {
-      "family": "messaging",
-      "method": "GET",
       "path": "/messaging/routing/hybrid",
       "status": "covered",
       "sdkMethod": "AsyncMessagingClient.hybrid_link.get_policy",
@@ -822,9 +806,65 @@
       "family": "messaging",
       "method": "GET",
       "path": "/messaging/test-events/fixtures",
-      "status": "covered",
-      "sdkMethod": "AsyncMessagingClient.testing.list_event_fixtures",
-      "testFile": "tests/test_onboarding.py"
+      "status": "excluded",
+      "testFile": "tests/test_onboarding.py",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/messages",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound/{messageId}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "GET",
+      "path": "/messaging/testing/projects/{projectId}/scenarios/event-fixtures",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "messaging",
@@ -1358,17 +1398,17 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/phone/devices/{deviceId}/unlink",
-      "status": "covered",
-      "sdkMethod": "AsyncMessagingClient.testing.unlink_phone_device",
-      "testFile": "tests/test_onboarding.py"
+      "status": "excluded",
+      "testFile": "tests/test_onboarding.py",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
     },
     {
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/phone/messages",
-      "status": "covered",
-      "sdkMethod": "AsyncMessagingClient.testing.send_phone_message",
-      "testFile": "tests/test_onboarding.py"
+      "status": "excluded",
+      "testFile": "tests/test_onboarding.py",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
     },
     {
       "family": "messaging",
@@ -1422,9 +1462,9 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/{connection}/test-events",
-      "status": "covered",
-      "sdkMethod": "AsyncMessagingClient.testing.trigger_event",
-      "testFile": "tests/test_onboarding.py"
+      "status": "excluded",
+      "testFile": "tests/test_onboarding.py",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
     },
     {
       "family": "messaging",
@@ -1462,9 +1502,9 @@
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/projects/{projectId}/test-history-fixtures",
-      "status": "covered",
-      "sdkMethod": "AsyncMessagingClient.testing.create_history_fixture",
-      "testFile": "tests/test_onboarding.py"
+      "status": "excluded",
+      "testFile": "tests/test_onboarding.py",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
     },
     {
       "family": "messaging",
@@ -1581,10 +1621,58 @@
     {
       "family": "messaging",
       "method": "POST",
-      "path": "/messaging/quicklinks",
-      "status": "covered",
-      "sdkMethod": "AsyncMessagingClient.quick_links.create",
-      "testFile": "tests/test_onboarding.py"
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/delivery-overrides",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/inbound",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound/{messageId}/status",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/events",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/devices/{deviceId}/unlink",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/messages",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "messaging",
+      "method": "POST",
+      "path": "/messaging/testing/projects/{projectId}/scenarios/history-fixtures",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "messaging",
@@ -1699,12 +1787,12 @@
       "testFile": "tests/test_voip.py"
     },
     {
-      "testFile": "tests/test_voip.py",
       "family": "messaging",
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/waiting-room",
       "status": "covered",
-      "sdkMethod": "AsyncMessagingClient.voip.moderate_waiting_room"
+      "sdkMethod": "AsyncMessagingClient.voip.moderate_waiting_room",
+      "testFile": "tests/test_voip.py"
     },
     {
       "family": "messaging",
@@ -1958,9 +2046,8 @@
       "family": "messaging",
       "method": "PUT",
       "path": "/messaging/{connection}/phone/account-mode",
-      "status": "missing",
-      "reason": "Added by contract revision f180dc1ee2 of polymorfa/polymorfa#887 and not yet attributed to a native SDK method in this ledger.",
-      "milestone": "contract-f180dc1ee2-sync"
+      "status": "excluded",
+      "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
     },
     {
       "family": "messaging",
@@ -2065,6 +2152,14 @@
       "status": "covered",
       "sdkMethod": "AsyncMessagingClient.hybrid_link.set_policy",
       "testFile": "tests/test_policies.py"
+    },
+    {
+      "family": "messaging",
+      "method": "PUT",
+      "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/account-mode",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "messaging",
@@ -2333,6 +2428,14 @@
     {
       "family": "platform",
       "method": "DELETE",
+      "path": "/platform/quicklinks/{id}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
       "path": "/platform/sip-trunks/{trunkId}",
       "status": "covered",
       "sdkMethod": "AsyncClient.sip_trunks.delete",
@@ -2409,6 +2512,13 @@
       "status": "excluded",
       "reason": "Dashboard identity and account controls require a live browser account session; not part of the machine SDK.",
       "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/api/account/release-routing",
+      "status": "excluded",
+      "reason": "Requires a Console session, which SDK credentials do not provide."
     },
     {
       "family": "platform",
@@ -3709,6 +3819,22 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/platform/quicklinks/{id}",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/quicklinks/availability",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/platform/sip-trunks",
       "status": "covered",
       "sdkMethod": "AsyncClient.sip_trunks.list",
@@ -3726,9 +3852,11 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/sip/endpoint",
-      "status": "covered",
+      "status": "partial",
       "sdkMethod": "AsyncClient.sip_trunks.endpoint",
-      "testFile": "tests/test_sip.py"
+      "testFile": "tests/test_sip.py",
+      "reason": "Shape changed at API commit 53fec11bd1.",
+      "milestone": "contract-sync"
     },
     {
       "family": "platform",
@@ -4041,6 +4169,13 @@
       "status": "excluded",
       "reason": "Dashboard identity and account controls require a live browser account session; not part of the machine SDK.",
       "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/api/account/feedback",
+      "status": "excluded",
+      "reason": "Requires a Console session, which SDK credentials do not provide."
     },
     {
       "family": "platform",
@@ -4695,7 +4830,7 @@
       "method": "POST",
       "path": "/platform/customers/{customerId}/connections/{connectionId}/transfer",
       "status": "covered",
-      "sdkMethod": "AsyncClient.customers.transfer_number",
+      "sdkMethod": "AsyncClient.customers.transfer_connection",
       "testFile": "tests/test_customers.py"
     },
     {
@@ -4965,6 +5100,14 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/platform/quicklinks",
+      "status": "missing",
+      "reason": "Added by API commit 53fec11bd1.",
+      "milestone": "contract-sync"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/platform/sip-trunks",
       "status": "covered",
       "sdkMethod": "AsyncClient.sip_trunks.create",
@@ -5065,6 +5208,13 @@
       "status": "excluded",
       "reason": "Dashboard identity and account controls require a live browser account session; not part of the machine SDK.",
       "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "PUT",
+      "path": "/api/account/release-routing",
+      "status": "excluded",
+      "reason": "Requires a Console session, which SDK credentials do not provide."
     },
     {
       "family": "platform",
@@ -5378,30 +5528,5 @@
       "sdkMethod": "AsyncClient.quick_link_settings.update",
       "testFile": "tests/test_settings.py"
     }
-  ],
-  "supplements": {
-    "officialApiRound2": {
-      "inventory": "contracts/native-official-round2.json",
-      "language": "python",
-      "claim": "Source and native wire-fixture attribution, separate from baseline operations and runtime qualification."
-    },
-    "simultaneousCalls": {
-      "inventory": "contracts/native-calls-simultaneous-calls.json",
-      "baselineUnchanged": true,
-      "published": false,
-      "language": "python"
-    },
-    "businessAccountModes": {
-      "inventory": "contracts/native-business-account-modes.json",
-      "baselineUnchanged": true,
-      "published": false,
-      "language": "python"
-    },
-    "interactiveMessages": {
-      "inventory": "contracts/native-interactive-messages.json",
-      "language": "python",
-      "baselineUnchanged": true,
-      "published": false
-    }
-  }
+  ]
 }

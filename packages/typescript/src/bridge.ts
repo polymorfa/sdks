@@ -5,6 +5,7 @@ import {
 } from "./credentials.js";
 import { PolymorfaConfigurationError } from "./errors.js";
 import { HttpTransport } from "./transport/http.js";
+import { apiHostOptions } from "./transport/hosts.js";
 import type { ApiResponse, RequestOptions } from "./transport/types.js";
 
 export interface BridgeClientOptions extends SharedClientOptions {
@@ -53,7 +54,7 @@ export class BridgeClient {
     }
     assertServerRuntime();
     const transport = new HttpTransport({
-      baseUrl: options.baseUrl ?? "https://api.polymorfa.com",
+      ...apiHostOptions(options),
       authorization: `Bearer ${credential.value}`,
       timeoutMs: options.timeoutMs ?? 30_000,
       maxNetworkRetries: options.maxNetworkRetries ?? 2,

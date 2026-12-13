@@ -41,6 +41,7 @@ export {
   type BrowserResponseMetadata,
   type BrowserTransportOptions,
 } from "./transport.js";
+export type { MessagingRegion } from "./region.js";
 export * from "./dropin/index.js";
 export * from "./contacts/index.js";
 export * from "./call-log/index.js";

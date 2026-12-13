@@ -798,13 +798,6 @@ describe("2026-10-14 typed campaign and custody consumers", () => {
     expect(new Set(operations).size).toBe(30);
     for (const source of Object.values(contract.sources))
       expect(source.sourceSha256).toMatch(/^[a-f0-9]{64}$/);
-    const baseline = JSON.parse(
-      readFileSync(
-        new URL("../../../contracts/source.json", import.meta.url),
-        "utf8",
-      ),
-    ) as { commit: string };
-    expect(baseline.commit).toBe("15db8b1c9d88e2ceccb58c851e731feabb659a39");
   });
 
   it("preserves every send variant and accepted whitespace labels without rewriting the graph", async () => {

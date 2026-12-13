@@ -7,8 +7,10 @@ import {
   type SipEndpoint,
   type SipEndpointHosted,
   type SipEndpointNotHosted,
+  type SipEndpointRegion,
   type SipEndpointRtp,
   type SipEndpointTransport,
+  type SipRegionalEndpoints,
   type SipTrunk,
 } from "../src/index.js";
 import { TEAM_API_KEY, PROJECT_TOKEN } from "./support/credentials.js";
@@ -269,35 +271,65 @@ describe("SIP address", () => {
     expect(unnarrowed).toBe("sip.example.test");
   });
 
-  it("reads the hosted address without a project", async () => {
+  it("keys one address per Connection region", () => {
+    expectTypeOf<SipRegionalEndpoints>().toEqualTypeOf<{
+      readonly eu: SipEndpoint;
+      readonly br: SipEndpoint;
+    }>();
+    expectTypeOf<SipEndpointRegion>().toEqualTypeOf<
+      keyof SipRegionalEndpoints
+    >();
+    expectTypeOf<
+      SipRegionalEndpoints[SipEndpointRegion]
+    >().toEqualTypeOf<SipEndpoint>();
+    // @ts-expect-error both regions are required
+    const missing: SipRegionalEndpoints = { eu: hosted };
+    expect(missing.eu).toBe(hosted);
+  });
+
+  it("reads EU hosted and Brazil not hosted without a project", async () => {
+    const regions: SipRegionalEndpoints = { eu: hosted, br: notHosted };
     const fetch = vi.fn<typeof globalThis.fetch>(async () =>
-      Response.json({ success: true, data: hosted }),
+      Response.json({ success: true, data: regions }),
     );
     const response = await teamClient(fetch).sipTrunks.endpoint();
-    expect(response.data).toEqual(hosted);
+    expect(response.data).toEqual(regions);
     expect(fetch).toHaveBeenCalledTimes(1);
     const sent = request(fetch, 0);
     expect(sent.method).toBe("GET");
     expect(sent.url.pathname).toBe("/platform/sip/endpoint");
     expect([...sent.url.searchParams.keys()]).toEqual([]);
     expect(sent.body).toBeUndefined();
+    expectTypeOf(response.data).toEqualTypeOf<SipRegionalEndpoints>();
 
-    const address = response.data;
-    if (address.status !== "hosted") throw new Error("expected a SIP address");
+    const eu = response.data.eu;
+    if (eu.status !== "hosted") throw new Error("expected an EU address");
     // Narrowing alone, with no cast, gives a host and an RTP range.
-    expectTypeOf(address).toEqualTypeOf<SipEndpointHosted>();
-    expectTypeOf(address.host).toEqualTypeOf<string>();
-    expectTypeOf(address.rtp).toEqualTypeOf<SipEndpointRtp>();
-    expect(address.host.endsWith("example.test")).toBe(true);
-    expect(address.rtp.portMax - address.rtp.portMin).toBe(999);
-    expect(address.transports.map(({ port }) => port)).toEqual([
-      5060, 5060, 5061,
-    ]);
+    expectTypeOf(eu).toEqualTypeOf<SipEndpointHosted>();
+    expectTypeOf(eu.host).toEqualTypeOf<string>();
+    expectTypeOf(eu.rtp).toEqualTypeOf<SipEndpointRtp>();
+    expect(eu.host.endsWith("example.test")).toBe(true);
+    expect(eu.rtp.portMax - eu.rtp.portMin).toBe(999);
+    expect(eu.transports.map(({ port }) => port)).toEqual([5060, 5060, 5061]);
+
+    const br = response.data.br;
+    if (br.status !== "sip_not_hosted") throw new Error("expected none");
+    expectTypeOf(br).toEqualTypeOf<SipEndpointNotHosted>();
+    expectTypeOf(br.host).toEqualTypeOf<null>();
+    expect(br.host).toBeNull();
+    expect(br.rtp).toBeNull();
+    expect(br.transports).toEqual([]);
   });
 
-  it("returns sip_not_hosted as data on project clients", async () => {
+  it("reads both regions hosted on project clients", async () => {
+    const brazil: SipEndpointHosted = {
+      ...hosted,
+      host: "sip-br.example.test",
+      transports: [{ transport: "tls", port: 5061, srtp: "required" }],
+      rtp: { protocol: "udp", portMin: 30000, portMax: 30999 },
+    };
     const fetch = vi.fn<typeof globalThis.fetch>(async () =>
-      Response.json({ success: true, data: notHosted }),
+      Response.json({ success: true, data: { eu: hosted, br: brazil } }),
     );
     const client = new Client({
       credential: { type: "projectToken", value: PROJECT_TOKEN },
@@ -306,28 +338,29 @@ describe("SIP address", () => {
       maxNetworkRetries: 0,
     });
     const response = await client.sipTrunks.endpoint();
-    expect(response.data).toEqual(notHosted);
+    expect(response.data).toEqual({ eu: hosted, br: brazil });
     const sent = request(fetch, 0);
     expect(sent.method).toBe("GET");
     expect(sent.url.pathname).toBe("/platform/sip/endpoint");
     expect([...sent.url.searchParams.keys()]).toEqual([]);
 
-    const address = response.data;
-    if (address.status !== "sip_not_hosted") throw new Error("expected none");
-    expectTypeOf(address).toEqualTypeOf<SipEndpointNotHosted>();
-    expectTypeOf(address.host).toEqualTypeOf<null>();
-    expect(address.host).toBeNull();
-    expect(address.rtp).toBeNull();
-    expect(address.transports).toEqual([]);
+    const pick = (region: SipEndpointRegion) => response.data[region];
+    const hosts = (["eu", "br"] as const).map((region) => {
+      const address = pick(region);
+      return address.status === "hosted" ? address.host : null;
+    });
+    expect(hosts).toEqual(["sip.example.test", "sip-br.example.test"]);
   });
 
   it("is the same call on a project view of a team client", async () => {
     const fetch = vi.fn<typeof globalThis.fetch>(async () =>
-      Response.json({ success: true, data: hosted }),
+      Response.json({ success: true, data: { eu: notHosted, br: hosted } }),
     );
     const project = teamClient(fetch).project("project-a");
-    await project.sipTrunks.endpoint();
+    const response = await project.sipTrunks.endpoint();
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(request(fetch, 0).url.pathname).toBe("/platform/sip/endpoint");
+    expect(response.data.eu.status).toBe("sip_not_hosted");
+    expect(response.data.br.status).toBe("hosted");
   });
 });

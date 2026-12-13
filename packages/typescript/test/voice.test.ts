@@ -28,7 +28,7 @@ const OTHER_PROJECT = "018f0000-0000-7000-8000-00000000000b";
 const ASSET_ID = "4b1f3c52-8d0e-4f6a-9b7e-2f5d1a0c9e11";
 const CREDENTIAL_ID = "9a0e5c2d-3b4f-4e6a-8c1d-7f2b0a9e8d33";
 const UPLOAD_URL =
-  "https://api.polymorfa.com/platform/voice/uploads/cap_abc?signature=xyz";
+  "https://eu.platform.polymorfa.com/platform/voice/uploads/cap_abc?signature=xyz";
 const PROVIDER_KEY = "sk-provider-secret-value-0123456789";
 
 function asset(overrides: Partial<VoiceAudioAsset> = {}): VoiceAudioAsset {

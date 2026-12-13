@@ -896,22 +896,32 @@ await project.sipTrunks.update(data.trunk.id, {
 });
 ```
 
-`endpoint()` returns the SIP address to configure in your PBX and allow in
-your firewall. `SipEndpoint` is a union on `status`. `SipEndpointHosted`
-carries the `host`, the `transports` with their ports and SRTP policy, and the
-UDP `rtp` port range for call audio; narrowing on `status === "hosted"` gives
-them without a cast. `SipEndpointNotHosted` carries `status`
-`sip_not_hosted`, a `null` `host` and `rtp`, and no transports, which is a
-successful response, not an error. The address is the same for every project
-and trunk, team and project clients call it without a project, and it needs
-`connections:read`.
+`endpoint()` returns `SipRegionalEndpoints`: the SIP address to configure in
+your PBX and allow in your firewall, for each Connection region. `eu` serves
+Connections in the EU region and `br` Connections in the Brazil region; use the
+entry for the region of the Connection the trunk calls through. Both keys are
+always present. Each is a `SipEndpoint`, a union on `status`.
+`SipEndpointHosted` carries the `host`, the `transports` with their ports and
+SRTP policy, and the UDP `rtp` port range for call audio; narrowing on
+`status === "hosted"` gives them without a cast. `SipEndpointNotHosted` carries
+`status` `sip_not_hosted`, a `null` `host` and `rtp`, and no transports, which
+is a successful response, not an error. Each region reports its status on its
+own. The addresses are the same for every project and trunk, team and project
+clients call it without a project, and it needs `connections:read`.
 
 ```ts
-const { data: address } = await platform.sipTrunks.endpoint();
+const { data: regions } = await platform.sipTrunks.endpoint();
+const address = regions.eu;
 if (address.status === "hosted") {
   console.log(address.host, address.transports, address.rtp);
 }
 ```
+
+This is a breaking change: `endpoint()` previously returned one `SipEndpoint`.
+The regional contract is pinned separately to API source
+`14425b5e17027ded6ab17fb49d65ffb6c6477cea` in
+`contracts/sip-regional-endpoints.json`; the API baseline is unchanged. This
+source does not establish hosted availability or package publication.
 
 `retrieve`, `update`, `delete`, and `rotateCredentials` take a trunk ID. A
 project client built from a team key reads the trunk first and refuses a trunk
@@ -2909,7 +2919,7 @@ const projectSettings = await platform
 
 These methods manage saved settings only. Hosted lifecycle methods stay on
 `MessagingClient.quickLinks`, not `Client` or `client.project(...)`, because
-the `/messaging/quicklinks/{id}` routes do not carry an immutable project path for an
+the `/platform/quicklinks/{id}` routes do not carry an immutable project path for an
 team-key project view. Console-only logo routes are outside the SDK.
 
 `successCallbackUrl` and `failureCallbackUrl` are project-only HTTPS
@@ -3065,19 +3075,23 @@ project can trigger 30 test events per minute (`PolymorfaRateLimitError`).
 ```ts
 import { TEST_EVENT_FIXTURES } from "@polymorfa/sdk";
 
-const result = await messaging.testing.triggerEvent("my-test-number", {
-  event: "message.received", // one of TEST_EVENT_FIXTURES
-  overrides: { text: "hi", from: "+15550100001" },
-});
+const result = await messaging.testing.triggerEvent(
+  projectId,
+  "my-test-number",
+  {
+    event: "message.received", // one of TEST_EVENT_FIXTURES
+    overrides: { text: "hi", from: "+15550100001" },
+  },
+);
 console.log(result.data.eventId);
 
 // Rare events: failed delivery, ban warning, incoming call, template rejection.
-await messaging.testing.triggerEvent("my-test-number", {
+await messaging.testing.triggerEvent(projectId, "my-test-number", {
   event: "template.status",
   overrides: { templateStatus: "REJECTED", reason: "INVALID_FORMAT" },
 });
 
-const { data } = await messaging.testing.listEventFixtures();
+const { data } = await messaging.testing.listEventFixtures(projectId);
 ```
 
 Set `fromConnection` on a `message.received` request to send a simulated text
@@ -3103,17 +3117,20 @@ to see which companions are linked, to send a message as the phone, or to
 unlink a companion as a person would from Linked devices.
 
 ```ts
-const { data: phone } = await messaging.testing.getPhone("my-test-number");
+const { data: phone } = await messaging.testing.getPhone(
+  projectId,
+  "my-test-number",
+);
 console.log(phone.online, phone.devices); // [{ deviceId: 33 }, ...]
 
 // Sent over the simulated network to another connected Test Connection in the
 // same project. The sender's companions receive the sent copy.
-await messaging.testing.sendPhoneMessage("my-test-number", {
+await messaging.testing.sendPhoneMessage(projectId, "my-test-number", {
   to: "+15550100002",
   text: "hello from the phone",
 });
 
-await messaging.testing.unlinkPhoneDevice("my-test-number", 74);
+await messaging.testing.unlinkPhoneDevice(projectId, "my-test-number", 74);
 ```
 
 `getPhone` needs `sandbox:read`; `sendPhoneMessage` and `unlinkPhoneDevice`
@@ -3606,15 +3623,10 @@ active webhook verification and parsing keep the current envelope contract.
 
 ## Test Connection account modes
 
-The Business supplement is pinned separately to API source
-`15db8b1c9d88e2ceccb58c851e731feabb659a39` in
-`contracts/business-account-modes.json`. The existing API baseline remains unchanged.
-This source support does not establish hosted availability or package publication.
-
 Use a trusted-server Messaging client to change a Test Connection's account mode:
 
 ```ts
-await client.testing.setAccountMode("demo", {
+await client.testing.setAccountMode(projectId, "demo", {
   accountType: "business_app",
   primaryPlatform: "ios",
 });

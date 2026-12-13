@@ -1,3 +1,4 @@
+import type { ApiHostOptions, ApiService } from "./hosts.js";
 import type { MessageRoutingMetadata } from "../messaging/types.js";
 export type HttpMethod =
   "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD" | "OPTIONS";
@@ -20,6 +21,11 @@ export interface RawRequest extends RequestOptions {
   readonly path: string;
   readonly query?: Readonly<Record<string, QueryValue>>;
   readonly body?: unknown;
+  /**
+   * Service to send the request to. The SDK already knows every documented
+   * route; set this only for a Platform route newer than this SDK version.
+   */
+  readonly service?: ApiService;
 }
 
 export interface ResponseMetadata extends MessageRoutingMetadata {
@@ -56,8 +62,7 @@ export interface StreamRedirect {
   readonly metadata: ResponseMetadata;
 }
 
-export interface TransportOptions {
-  readonly baseUrl: string;
+export interface TransportOptions extends ApiHostOptions {
   readonly authorization?: string;
   readonly apiVersion?: string;
   readonly timeoutMs: number;

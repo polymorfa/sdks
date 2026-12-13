@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { compareCoverage, extractOperations } from "./check-coverage.mjs";
+import { assertReconciled, supplementFiles } from "./sync-contract.mjs";
 import {
   releaseChannels,
   releaseTag,
@@ -17,111 +18,23 @@ export { validateAcceptance } from "./release-policy.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const hash = (value) => createHash("sha256").update(value).digest("hex");
-export function validateFeatureContractPins(source, pins) {
-  for (const pin of pins) {
-    assert.equal(
-      pin.repository,
-      source.repository,
-      "Feature contract repository mismatch",
-    );
-    assert.equal(
-      pin.sourceCommit,
-      source.commit,
-      "Feature contract source has not been reconciled with the release contract",
-    );
-    assert.ok(
-      ["messaging", "platform"].includes(pin.family),
-      "Feature contract family is required",
-    );
-    assert.notEqual(
-      pin.published,
-      false,
-      "Feature contract is held from publication",
-    );
-    assert.equal(
-      pin.sourcePath,
-      source.contracts[pin.family]?.sourcePath,
-      "Feature contract source path mismatch",
-    );
-    assert.equal(
-      pin.sourceSha256,
-      source.contracts[pin.family]?.sha256,
-      "Feature contract hash mismatch",
-    );
-  }
-}
-export function validateGuestCallPublication(source, candidate, apiVersion) {
-  assert.equal(candidate.schemaVersion, 1);
-  for (const scope of [candidate, candidate.httpControl]) {
-    assert.equal(
-      scope?.sourceAccepted,
-      true,
-      "Guest calls are held from publication until API source acceptance",
-    );
-    assert.equal(
-      scope.published,
-      true,
-      "Guest calls are held from publication",
-    );
-  }
-  assert.equal(
-    candidate.apiVersion,
-    apiVersion,
-    "Guest-call API version mismatch",
-  );
-  assert.ok(
-    Array.isArray(candidate.candidateSource?.files),
-    "Guest-call source files are required",
-  );
-  const files = candidate.candidateSource.files.filter(
-    (file) => file.path === source.contracts.messaging.sourcePath,
+/** A stable SDK covers its whole contract. Gaps are allowed only before that. */
+export function assertCompleteCoverage(ledger) {
+  const gaps = ledger.operations.flatMap((operation) =>
+    ledger.languages
+      .filter((language) =>
+        ["missing", "partial"].includes(operation[language].status),
+      )
+      .map((language) => `${operation.operationId} (${language})`),
   );
   assert.equal(
-    files.length,
-    1,
-    "Guest calls require one Messaging contract source",
+    gaps.length,
+    0,
+    `Stable releases require complete coverage. Incomplete: ${gaps.join(", ")}`,
   );
-  assert.match(files[0].sha256, /^[a-f0-9]{64}$/);
-  validateFeatureContractPins(source, [
-    {
-      repository: candidate.candidateSource.repository,
-      sourceCommit: candidate.candidateSource.commit,
-      family: "messaging",
-      published: candidate.published,
-      sourcePath: files[0].path,
-      sourceSha256: files[0].sha256,
-    },
-  ]);
-}
-
-// Expands a supplement that pins both audiences into one pin per family.
-export function multiSourcePins(supplement) {
-  return Object.entries(supplement.sources).map(([family, spec]) => ({
-    repository: supplement.repository,
-    sourceCommit: supplement.commit,
-    family,
-    published: supplement.published,
-    sourcePath: spec.sourcePath,
-    sourceSha256: spec.sourceSha256,
-  }));
-}
-export function campaignSupplementPins(supplement) {
-  assert.deepEqual(Object.keys(supplement.sources).sort(), [
-    "messaging",
-    "platform",
-  ]);
-  return Object.entries(supplement.sources).map(([family, snapshot]) => ({
-    repository: supplement.repository,
-    sourceCommit: supplement.commit,
-    published: supplement.published,
-    family,
-    sourcePath: snapshot.sourcePath,
-    sourceSha256: snapshot.sourceSha256,
-  }));
 }
 export function expectedContract(channel = "stable") {
   assert.ok(releaseChannels.includes(channel));
-  // Campaign supplements carry separate Messaging and Platform source hashes.
   const source = JSON.parse(readFileSync(join(root, "contracts/source.json")));
   assert.equal(source.repository, "polymorfa/polymorfa");
   assert.match(source.commit, /^[a-f0-9]{40}$/);
@@ -129,52 +42,23 @@ export function expectedContract(channel = "stable") {
     readFileSync(join(root, "packages/typescript/src/version.ts"), "utf8"),
   )?.[1];
   assert.ok(apiVersion);
-  // Preview publication records the held source without claiming acceptance.
-  // Nightly and stable publication retain every existing feature gate.
+  // Preview publication records its source without claiming acceptance.
   if (channel !== "preview") {
-    validateGuestCallPublication(
-      source,
-      JSON.parse(
-        readFileSync(join(root, "contracts/calls-guests.candidate.json")),
-      ),
-      apiVersion,
+    assert.equal(
+      source.branch,
+      "main",
+      "Nightly and stable releases require a contract from the API main branch",
     );
-    validateFeatureContractPins(source, [
-      ...multiSourcePins(
-        JSON.parse(
-          readFileSync(join(root, "contracts/calls-simultaneous-calls.json")),
-        ),
-      ),
-      JSON.parse(
-        readFileSync(join(root, "contracts/analytics-device-signals.json")),
-      ),
-      JSON.parse(
-        readFileSync(join(root, "contracts/abprops-capabilities.json")),
-      ),
-      JSON.parse(readFileSync(join(root, "contracts/request-logs.json"))),
-      JSON.parse(
-        readFileSync(join(root, "contracts/client-token-ceilings.json")),
-      ),
-      ...[
-        "campaign-ab-tests.json",
-        "campaign-message-variations.json",
-        "campaign-follow-ups.json",
-        "campaign-custody-20261014.json",
-        // Integrated main supplements: released only after their source is
-        // reconciled with the accepted release contract.
-        "campaign-frequency-cap.json",
-        "campaign-segments-drip.json",
-      ].flatMap((name) =>
-        campaignSupplementPins(
-          JSON.parse(readFileSync(join(root, "contracts", name))),
-        ),
-      ),
-    ]);
-    validateFeatureContractPins(source, [
-      JSON.parse(
-        readFileSync(join(root, "contracts/official-api-round2.json")),
-      ),
-    ]);
+    assertReconciled(
+      source,
+      JSON.parse(readFileSync(join(root, "contracts/reconciliation.json"))),
+      supplementFiles(join(root, "contracts")),
+    );
+    const ledger = JSON.parse(
+      readFileSync(join(root, "contracts/coverage.json")),
+    );
+    assert.equal(ledger.sourceCommit, source.commit);
+    if (channel === "stable") assertCompleteCoverage(ledger);
   }
   const contracts = Object.fromEntries(
     Object.entries(source.contracts).map(([name, spec]) => {
@@ -217,7 +101,12 @@ export function previewProvenance(env = process.env) {
         file.endsWith(".json") &&
         !file.startsWith("openapi.") &&
         !file.startsWith("doc-snippets") &&
-        !["source.json", "coverage.json"].includes(file),
+        ![
+          "source.json",
+          "coverage.json",
+          "reconciliation.json",
+          "routes.json",
+        ].includes(file),
     )
     .sort()
     .flatMap((name) => {

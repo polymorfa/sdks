@@ -118,8 +118,9 @@ A usage record or configured gate does not establish a customer charge.
 rotation. For team clients, `list($projectId)` and
 `create($input, $projectId)` select a project. Project views use their own project.
 When a project view uses a team key, writes first verify the trunk's
-project using a read without the write's idempotency key. An environment without
-SIP hosting returns the `sip_not_hosted` endpoint variant.
+project using a read without the write's idempotency key. `endpoint()` returns
+one SIP address per Connection region; a region without SIP hosting reports the
+`sip_not_hosted` endpoint variant.
 
 `quickLinkSettings` reads nullable saved branding settings and preserves explicit
 null and false updates. `connectionConfiguration` reads and updates saved defaults
@@ -995,11 +996,9 @@ See [the scoped source contract and compatibility notes](../../docs/campaign-web
 Package publication and matching API environment acceptance remain separate gates.
 
 
-### Interactive-message candidate (unreleased)
+### Interactive messages
 
-This source targets the separately pinned interactive backend candidate in
-`contracts/interactive-messages.json`. It does not establish hosted availability
-or registry publication. Native button messages support image, video and document
+Native button messages support image, video and document
 headers with exactly one URL or base64 source; a title cannot accompany media.
 Carousels contain 2–10 image/video cards. Only the outer carousel has a footer;
 video previews remain inside the video object. Each complete carousel is one
@@ -1143,11 +1142,6 @@ active webhook verification and parsing keep the current envelope contract.
 
 ## Test Connection account modes
 
-The Business supplement is pinned separately to API source
-`15db8b1c9d88e2ceccb58c851e731feabb659a39` in
-`contracts/business-account-modes.json`. The existing API baseline remains unchanged.
-This source support does not establish hosted availability or package publication.
-
 Use a trusted-server Messaging client to change a Test Connection's account mode:
 
 ```php
@@ -1198,3 +1192,25 @@ Source-only usage fragment with an already constructed team client:
 ```php
 $page = $client->audienceProfiles->list(["tag" => "vip", "phonePrefix" => "+44"]);
 ```
+
+## Regional SIP endpoints (unreleased source)
+
+`$platform->sipTrunks->endpoint()` returns the `RegionalEndpoints` shape from
+`SipModels`: `eu` is the SIP address for Connections in the EU region and `br`
+for Connections in the Brazil region. Each entry has `status` `hosted` or
+`sip_not_hosted`. A region without a SIP address has a null `host` and `rtp`
+and no transports. This is a breaking change: `endpoint()` previously returned
+one endpoint.
+
+```php
+$regions = $platform->sipTrunks->endpoint()->data;
+if ($regions['br']['status'] === 'hosted') {
+    echo $regions['br']['host'];
+}
+```
+
+The regional SIP supplement is pinned separately to API source
+`14425b5e17027ded6ab17fb49d65ffb6c6477cea` (polymorfa/polymorfa#1226) in
+`contracts/sip-regional-endpoints.json`. The existing API baseline remains
+unchanged. This source does not establish hosted availability or package
+publication.

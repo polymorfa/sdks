@@ -1,3 +1,4 @@
+import { messagingOrigin, type MessagingRegion } from "../region.js";
 import {
   ObservableController,
   type ControllerSnapshot,
@@ -39,7 +40,9 @@ export interface PolymorfaClientOptions {
    * `/api/polymorfa/token`. The other drop-in routes live next to it.
    */
   readonly tokenEndpoint?: string;
-  /** Polymorfa API origin for direct client-token calls. */
+  /** Region of the Connections your token route serves. Defaults to `eu`. */
+  readonly region?: MessagingRegion;
+  /** Replaces the Messaging API origin for `region`. */
   readonly baseUrl?: string;
   /** Refresh this long before expiry. Default 60 s. */
   readonly refreshBeforeMs?: number;
@@ -65,7 +68,8 @@ export class PolymorfaClient extends ObservableController<PolymorfaClientSnapsho
   readonly tokenEndpoint: string;
   /** The handler path the other routes share, for example `/api/polymorfa`. */
   readonly handlerPath: string;
-  readonly baseUrl: string | undefined;
+  /** The Messaging API origin for direct client-token calls. */
+  readonly baseUrl: string;
   readonly #fetch: typeof globalThis.fetch;
   readonly #now: () => number;
   readonly #random: () => number;
@@ -86,7 +90,7 @@ export class PolymorfaClient extends ObservableController<PolymorfaClientSnapsho
     assertSameOriginPath(endpoint);
     this.tokenEndpoint = endpoint;
     this.handlerPath = endpoint.replace(/\/token\/?$/, "");
-    this.baseUrl = options.baseUrl;
+    this.baseUrl = options.baseUrl ?? messagingOrigin(options.region);
     const fetch = options.fetch ?? globalThis.fetch?.bind(globalThis);
     if (typeof fetch !== "function")
       throw new BrowserConfigurationError(
@@ -197,7 +201,7 @@ export class PolymorfaClient extends ObservableController<PolymorfaClientSnapsho
         connection: resolved,
         getClientToken: this.getClientToken,
         fetch: this.#fetch,
-        ...(this.baseUrl === undefined ? {} : { baseUrl: this.baseUrl }),
+        baseUrl: this.baseUrl,
       });
       this.#messaging.set(resolved, client);
     }

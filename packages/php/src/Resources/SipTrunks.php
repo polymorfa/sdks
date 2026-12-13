@@ -10,7 +10,7 @@ use Polymorfa\{ApiResponse,ConfigurationException,HttpTransport,NotFoundExceptio
  * @phpstan-import-type Trunk from SipModels
  * @phpstan-import-type Credentials from SipModels
  * @phpstan-import-type Created from SipModels
- * @phpstan-import-type Endpoint from SipModels
+ * @phpstan-import-type RegionalEndpoints from SipModels
  * @phpstan-import-type CreateInput from SipModels
  * @phpstan-import-type UpdateInput from SipModels
  */
@@ -25,9 +25,10 @@ final class SipTrunks extends PlatformResource
     public function list(?string $projectId = null, ?RequestOptions $options = null): ApiResponse
     {/** @var ApiResponse<list<Trunk>> */return $this->unwrapped('GET', '/platform/sip-trunks', query:['projectId' => $this->project($projectId)], options:$options);
     }
-    /** @return ApiResponse<Endpoint> */
+    /** SIP address of each Connection region: `eu` for the EU region, `br` for Brazil.
+     * @return ApiResponse<RegionalEndpoints> */
     public function endpoint(?RequestOptions $options = null): ApiResponse
-    {/** @var ApiResponse<Endpoint> */return $this->unwrapped('GET', '/platform/sip/endpoint', options:$options);
+    {/** @var ApiResponse<RegionalEndpoints> */return $this->unwrapped('GET', '/platform/sip/endpoint', options:$options);
     }
     /** @param CreateInput $input
      * @return ApiResponse<Created> */

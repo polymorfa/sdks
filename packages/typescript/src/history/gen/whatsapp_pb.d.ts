@@ -2,7 +2,11 @@
 // @generated from file whatsapp.proto (package whatsapp, syntax proto2)
 /* eslint-disable */
 
-import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
+import type {
+  GenEnum,
+  GenFile,
+  GenMessage,
+} from "@bufbuild/protobuf/codegenv2";
 import type { Message as Message$1 } from "@bufbuild/protobuf";
 
 /**
@@ -13,22 +17,23 @@ export declare const file_whatsapp: GenFile;
 /**
  * @generated from message whatsapp.AIMediaCollectionMessage
  */
-export declare type AIMediaCollectionMessage = Message$1<"whatsapp.AIMediaCollectionMessage"> & {
-  /**
-   * @generated from field: optional string collectionId = 1;
-   */
-  collectionId: string;
+export declare type AIMediaCollectionMessage =
+  Message$1<"whatsapp.AIMediaCollectionMessage"> & {
+    /**
+     * @generated from field: optional string collectionId = 1;
+     */
+    collectionId: string;
 
-  /**
-   * @generated from field: optional uint32 expectedMediaCount = 2;
-   */
-  expectedMediaCount: number;
+    /**
+     * @generated from field: optional uint32 expectedMediaCount = 2;
+     */
+    expectedMediaCount: number;
 
-  /**
-   * @generated from field: optional bool hasGlobalCaption = 3;
-   */
-  hasGlobalCaption: boolean;
-};
+    /**
+     * @generated from field: optional bool hasGlobalCaption = 3;
+     */
+    hasGlobalCaption: boolean;
+  };
 
 /**
  * Describes the message whatsapp.AIMediaCollectionMessage.
@@ -39,17 +44,18 @@ export declare const AIMediaCollectionMessageSchema: GenMessage<AIMediaCollectio
 /**
  * @generated from message whatsapp.AIMediaCollectionMetadata
  */
-export declare type AIMediaCollectionMetadata = Message$1<"whatsapp.AIMediaCollectionMetadata"> & {
-  /**
-   * @generated from field: optional string collectionId = 1;
-   */
-  collectionId: string;
+export declare type AIMediaCollectionMetadata =
+  Message$1<"whatsapp.AIMediaCollectionMetadata"> & {
+    /**
+     * @generated from field: optional string collectionId = 1;
+     */
+    collectionId: string;
 
-  /**
-   * @generated from field: optional uint32 uploadOrderIndex = 2;
-   */
-  uploadOrderIndex: number;
-};
+    /**
+     * @generated from field: optional uint32 uploadOrderIndex = 2;
+     */
+    uploadOrderIndex: number;
+  };
 
 /**
  * Describes the message whatsapp.AIMediaCollectionMetadata.
@@ -60,12 +66,13 @@ export declare const AIMediaCollectionMetadataSchema: GenMessage<AIMediaCollecti
 /**
  * @generated from message whatsapp.AIMetadataOperation
  */
-export declare type AIMetadataOperation = Message$1<"whatsapp.AIMetadataOperation"> & {
-  /**
-   * @generated from field: optional whatsapp.HatchMetadataSync hatchMetadataSync = 1;
-   */
-  hatchMetadataSync?: HatchMetadataSync | undefined;
-};
+export declare type AIMetadataOperation =
+  Message$1<"whatsapp.AIMetadataOperation"> & {
+    /**
+     * @generated from field: optional whatsapp.HatchMetadataSync hatchMetadataSync = 1;
+     */
+    hatchMetadataSync?: HatchMetadataSync | undefined;
+  };
 
 /**
  * Describes the message whatsapp.AIMetadataOperation.
@@ -97,17 +104,18 @@ export declare const AIProvenanceSchema: GenMessage<AIProvenance>;
 /**
  * @generated from message whatsapp.AIProvenance.Metadata
  */
-export declare type AIProvenance_Metadata = Message$1<"whatsapp.AIProvenance.Metadata"> & {
-  /**
-   * @generated from field: optional bool createdWithGenAi = 1;
-   */
-  createdWithGenAi: boolean;
+export declare type AIProvenance_Metadata =
+  Message$1<"whatsapp.AIProvenance.Metadata"> & {
+    /**
+     * @generated from field: optional bool createdWithGenAi = 1;
+     */
+    createdWithGenAi: boolean;
 
-  /**
-   * @generated from field: optional bool editedWithGenAi = 2;
-   */
-  editedWithGenAi: boolean;
-};
+    /**
+     * @generated from field: optional bool editedWithGenAi = 2;
+     */
+    editedWithGenAi: boolean;
+  };
 
 /**
  * Describes the message whatsapp.AIProvenance.Metadata.
@@ -144,17 +152,18 @@ export declare const AIQueryFanoutSchema: GenMessage<AIQueryFanout>;
 /**
  * @generated from message whatsapp.AIRegenerateMetadata
  */
-export declare type AIRegenerateMetadata = Message$1<"whatsapp.AIRegenerateMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey messageKey = 1;
-   */
-  messageKey?: MessageKey | undefined;
+export declare type AIRegenerateMetadata =
+  Message$1<"whatsapp.AIRegenerateMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey messageKey = 1;
+     */
+    messageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional int64 responseTimestampMs = 2;
-   */
-  responseTimestampMs: bigint;
-};
+    /**
+     * @generated from field: optional int64 responseTimestampMs = 2;
+     */
+    responseTimestampMs: bigint;
+  };
 
 /**
  * Describes the message whatsapp.AIRegenerateMetadata.
@@ -165,17 +174,18 @@ export declare const AIRegenerateMetadataSchema: GenMessage<AIRegenerateMetadata
 /**
  * @generated from message whatsapp.AIRichResponseCodeMetadata
  */
-export declare type AIRichResponseCodeMetadata = Message$1<"whatsapp.AIRichResponseCodeMetadata"> & {
-  /**
-   * @generated from field: optional string codeLanguage = 1;
-   */
-  codeLanguage: string;
+export declare type AIRichResponseCodeMetadata =
+  Message$1<"whatsapp.AIRichResponseCodeMetadata"> & {
+    /**
+     * @generated from field: optional string codeLanguage = 1;
+     */
+    codeLanguage: string;
 
-  /**
-   * @generated from field: repeated whatsapp.AIRichResponseCodeMetadata.AIRichResponseCodeBlock codeBlocks = 2;
-   */
-  codeBlocks: AIRichResponseCodeMetadata_AIRichResponseCodeBlock[];
-};
+    /**
+     * @generated from field: repeated whatsapp.AIRichResponseCodeMetadata.AIRichResponseCodeBlock codeBlocks = 2;
+     */
+    codeBlocks: AIRichResponseCodeMetadata_AIRichResponseCodeBlock[];
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseCodeMetadata.
@@ -186,17 +196,18 @@ export declare const AIRichResponseCodeMetadataSchema: GenMessage<AIRichResponse
 /**
  * @generated from message whatsapp.AIRichResponseCodeMetadata.AIRichResponseCodeBlock
  */
-export declare type AIRichResponseCodeMetadata_AIRichResponseCodeBlock = Message$1<"whatsapp.AIRichResponseCodeMetadata.AIRichResponseCodeBlock"> & {
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseCodeMetadata.AIRichResponseCodeHighlightType highlightType = 1;
-   */
-  highlightType: AIRichResponseCodeMetadata_AIRichResponseCodeHighlightType;
+export declare type AIRichResponseCodeMetadata_AIRichResponseCodeBlock =
+  Message$1<"whatsapp.AIRichResponseCodeMetadata.AIRichResponseCodeBlock"> & {
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseCodeMetadata.AIRichResponseCodeHighlightType highlightType = 1;
+     */
+    highlightType: AIRichResponseCodeMetadata_AIRichResponseCodeHighlightType;
 
-  /**
-   * @generated from field: optional string codeContent = 2;
-   */
-  codeContent: string;
-};
+    /**
+     * @generated from field: optional string codeContent = 2;
+     */
+    codeContent: string;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseCodeMetadata.AIRichResponseCodeBlock.
@@ -247,17 +258,18 @@ export declare const AIRichResponseCodeMetadata_AIRichResponseCodeHighlightTypeS
 /**
  * @generated from message whatsapp.AIRichResponseContentItemsMetadata
  */
-export declare type AIRichResponseContentItemsMetadata = Message$1<"whatsapp.AIRichResponseContentItemsMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseContentItemMetadata itemsMetadata = 1;
-   */
-  itemsMetadata: AIRichResponseContentItemsMetadata_AIRichResponseContentItemMetadata[];
+export declare type AIRichResponseContentItemsMetadata =
+  Message$1<"whatsapp.AIRichResponseContentItemsMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseContentItemMetadata itemsMetadata = 1;
+     */
+    itemsMetadata: AIRichResponseContentItemsMetadata_AIRichResponseContentItemMetadata[];
 
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseContentItemsMetadata.ContentType contentType = 2;
-   */
-  contentType: AIRichResponseContentItemsMetadata_ContentType;
-};
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseContentItemsMetadata.ContentType contentType = 2;
+     */
+    contentType: AIRichResponseContentItemsMetadata_ContentType;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseContentItemsMetadata.
@@ -268,18 +280,21 @@ export declare const AIRichResponseContentItemsMetadataSchema: GenMessage<AIRich
 /**
  * @generated from message whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseContentItemMetadata
  */
-export declare type AIRichResponseContentItemsMetadata_AIRichResponseContentItemMetadata = Message$1<"whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseContentItemMetadata"> & {
-  /**
-   * @generated from oneof whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseContentItemMetadata.aiRichResponseContentItem
-   */
-  aiRichResponseContentItem: {
+export declare type AIRichResponseContentItemsMetadata_AIRichResponseContentItemMetadata =
+  Message$1<"whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseContentItemMetadata"> & {
     /**
-     * @generated from field: whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseReelItem reelItem = 1;
+     * @generated from oneof whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseContentItemMetadata.aiRichResponseContentItem
      */
-    value: AIRichResponseContentItemsMetadata_AIRichResponseReelItem;
-    case: "reelItem";
-  } | { case: undefined; value?: undefined };
-};
+    aiRichResponseContentItem:
+      | {
+          /**
+           * @generated from field: whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseReelItem reelItem = 1;
+           */
+          value: AIRichResponseContentItemsMetadata_AIRichResponseReelItem;
+          case: "reelItem";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseContentItemMetadata.
@@ -290,27 +305,28 @@ export declare const AIRichResponseContentItemsMetadata_AIRichResponseContentIte
 /**
  * @generated from message whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseReelItem
  */
-export declare type AIRichResponseContentItemsMetadata_AIRichResponseReelItem = Message$1<"whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseReelItem"> & {
-  /**
-   * @generated from field: optional string title = 1;
-   */
-  title: string;
+export declare type AIRichResponseContentItemsMetadata_AIRichResponseReelItem =
+  Message$1<"whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseReelItem"> & {
+    /**
+     * @generated from field: optional string title = 1;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional string profileIconUrl = 2;
-   */
-  profileIconUrl: string;
+    /**
+     * @generated from field: optional string profileIconUrl = 2;
+     */
+    profileIconUrl: string;
 
-  /**
-   * @generated from field: optional string thumbnailUrl = 3;
-   */
-  thumbnailUrl: string;
+    /**
+     * @generated from field: optional string thumbnailUrl = 3;
+     */
+    thumbnailUrl: string;
 
-  /**
-   * @generated from field: optional string videoUrl = 4;
-   */
-  videoUrl: string;
-};
+    /**
+     * @generated from field: optional string videoUrl = 4;
+     */
+    videoUrl: string;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseContentItemsMetadata.AIRichResponseReelItem.
@@ -341,27 +357,28 @@ export declare const AIRichResponseContentItemsMetadata_ContentTypeSchema: GenEn
 /**
  * @generated from message whatsapp.AIRichResponseDynamicMetadata
  */
-export declare type AIRichResponseDynamicMetadata = Message$1<"whatsapp.AIRichResponseDynamicMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseDynamicMetadata.AIRichResponseDynamicMetadataType type = 1;
-   */
-  type: AIRichResponseDynamicMetadata_AIRichResponseDynamicMetadataType;
+export declare type AIRichResponseDynamicMetadata =
+  Message$1<"whatsapp.AIRichResponseDynamicMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseDynamicMetadata.AIRichResponseDynamicMetadataType type = 1;
+     */
+    type: AIRichResponseDynamicMetadata_AIRichResponseDynamicMetadataType;
 
-  /**
-   * @generated from field: optional uint64 version = 2;
-   */
-  version: bigint;
+    /**
+     * @generated from field: optional uint64 version = 2;
+     */
+    version: bigint;
 
-  /**
-   * @generated from field: optional string url = 3;
-   */
-  url: string;
+    /**
+     * @generated from field: optional string url = 3;
+     */
+    url: string;
 
-  /**
-   * @generated from field: optional uint32 loopCount = 4;
-   */
-  loopCount: number;
-};
+    /**
+     * @generated from field: optional uint32 loopCount = 4;
+     */
+    loopCount: number;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseDynamicMetadata.
@@ -397,17 +414,18 @@ export declare const AIRichResponseDynamicMetadata_AIRichResponseDynamicMetadata
 /**
  * @generated from message whatsapp.AIRichResponseGridImageMetadata
  */
-export declare type AIRichResponseGridImageMetadata = Message$1<"whatsapp.AIRichResponseGridImageMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseImageURL gridImageUrl = 1;
-   */
-  gridImageUrl?: AIRichResponseImageURL | undefined;
+export declare type AIRichResponseGridImageMetadata =
+  Message$1<"whatsapp.AIRichResponseGridImageMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseImageURL gridImageUrl = 1;
+     */
+    gridImageUrl?: AIRichResponseImageURL | undefined;
 
-  /**
-   * @generated from field: repeated whatsapp.AIRichResponseImageURL imageUrls = 2;
-   */
-  imageUrls: AIRichResponseImageURL[];
-};
+    /**
+     * @generated from field: repeated whatsapp.AIRichResponseImageURL imageUrls = 2;
+     */
+    imageUrls: AIRichResponseImageURL[];
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseGridImageMetadata.
@@ -418,22 +436,23 @@ export declare const AIRichResponseGridImageMetadataSchema: GenMessage<AIRichRes
 /**
  * @generated from message whatsapp.AIRichResponseImageURL
  */
-export declare type AIRichResponseImageURL = Message$1<"whatsapp.AIRichResponseImageURL"> & {
-  /**
-   * @generated from field: optional string imagePreviewUrl = 1;
-   */
-  imagePreviewUrl: string;
+export declare type AIRichResponseImageURL =
+  Message$1<"whatsapp.AIRichResponseImageURL"> & {
+    /**
+     * @generated from field: optional string imagePreviewUrl = 1;
+     */
+    imagePreviewUrl: string;
 
-  /**
-   * @generated from field: optional string imageHighResUrl = 2;
-   */
-  imageHighResUrl: string;
+    /**
+     * @generated from field: optional string imageHighResUrl = 2;
+     */
+    imageHighResUrl: string;
 
-  /**
-   * @generated from field: optional string sourceUrl = 3;
-   */
-  sourceUrl: string;
-};
+    /**
+     * @generated from field: optional string sourceUrl = 3;
+     */
+    sourceUrl: string;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseImageURL.
@@ -444,27 +463,28 @@ export declare const AIRichResponseImageURLSchema: GenMessage<AIRichResponseImag
 /**
  * @generated from message whatsapp.AIRichResponseInlineImageMetadata
  */
-export declare type AIRichResponseInlineImageMetadata = Message$1<"whatsapp.AIRichResponseInlineImageMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseImageURL imageUrl = 1;
-   */
-  imageUrl?: AIRichResponseImageURL | undefined;
+export declare type AIRichResponseInlineImageMetadata =
+  Message$1<"whatsapp.AIRichResponseInlineImageMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseImageURL imageUrl = 1;
+     */
+    imageUrl?: AIRichResponseImageURL | undefined;
 
-  /**
-   * @generated from field: optional string imageText = 2;
-   */
-  imageText: string;
+    /**
+     * @generated from field: optional string imageText = 2;
+     */
+    imageText: string;
 
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseInlineImageMetadata.AIRichResponseImageAlignment alignment = 3;
-   */
-  alignment: AIRichResponseInlineImageMetadata_AIRichResponseImageAlignment;
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseInlineImageMetadata.AIRichResponseImageAlignment alignment = 3;
+     */
+    alignment: AIRichResponseInlineImageMetadata_AIRichResponseImageAlignment;
 
-  /**
-   * @generated from field: optional string tapLinkUrl = 4;
-   */
-  tapLinkUrl: string;
-};
+    /**
+     * @generated from field: optional string tapLinkUrl = 4;
+     */
+    tapLinkUrl: string;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseInlineImageMetadata.
@@ -500,17 +520,18 @@ export declare const AIRichResponseInlineImageMetadata_AIRichResponseImageAlignm
 /**
  * @generated from message whatsapp.AIRichResponseLatexMetadata
  */
-export declare type AIRichResponseLatexMetadata = Message$1<"whatsapp.AIRichResponseLatexMetadata"> & {
-  /**
-   * @generated from field: optional string text = 1;
-   */
-  text: string;
+export declare type AIRichResponseLatexMetadata =
+  Message$1<"whatsapp.AIRichResponseLatexMetadata"> & {
+    /**
+     * @generated from field: optional string text = 1;
+     */
+    text: string;
 
-  /**
-   * @generated from field: repeated whatsapp.AIRichResponseLatexMetadata.AIRichResponseLatexExpression expressions = 2;
-   */
-  expressions: AIRichResponseLatexMetadata_AIRichResponseLatexExpression[];
-};
+    /**
+     * @generated from field: repeated whatsapp.AIRichResponseLatexMetadata.AIRichResponseLatexExpression expressions = 2;
+     */
+    expressions: AIRichResponseLatexMetadata_AIRichResponseLatexExpression[];
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseLatexMetadata.
@@ -521,52 +542,53 @@ export declare const AIRichResponseLatexMetadataSchema: GenMessage<AIRichRespons
 /**
  * @generated from message whatsapp.AIRichResponseLatexMetadata.AIRichResponseLatexExpression
  */
-export declare type AIRichResponseLatexMetadata_AIRichResponseLatexExpression = Message$1<"whatsapp.AIRichResponseLatexMetadata.AIRichResponseLatexExpression"> & {
-  /**
-   * @generated from field: optional string latexExpression = 1;
-   */
-  latexExpression: string;
+export declare type AIRichResponseLatexMetadata_AIRichResponseLatexExpression =
+  Message$1<"whatsapp.AIRichResponseLatexMetadata.AIRichResponseLatexExpression"> & {
+    /**
+     * @generated from field: optional string latexExpression = 1;
+     */
+    latexExpression: string;
 
-  /**
-   * @generated from field: optional string url = 2;
-   */
-  url: string;
+    /**
+     * @generated from field: optional string url = 2;
+     */
+    url: string;
 
-  /**
-   * @generated from field: optional double width = 3;
-   */
-  width: number;
+    /**
+     * @generated from field: optional double width = 3;
+     */
+    width: number;
 
-  /**
-   * @generated from field: optional double height = 4;
-   */
-  height: number;
+    /**
+     * @generated from field: optional double height = 4;
+     */
+    height: number;
 
-  /**
-   * @generated from field: optional double fontHeight = 5;
-   */
-  fontHeight: number;
+    /**
+     * @generated from field: optional double fontHeight = 5;
+     */
+    fontHeight: number;
 
-  /**
-   * @generated from field: optional double imageTopPadding = 6;
-   */
-  imageTopPadding: number;
+    /**
+     * @generated from field: optional double imageTopPadding = 6;
+     */
+    imageTopPadding: number;
 
-  /**
-   * @generated from field: optional double imageLeadingPadding = 7;
-   */
-  imageLeadingPadding: number;
+    /**
+     * @generated from field: optional double imageLeadingPadding = 7;
+     */
+    imageLeadingPadding: number;
 
-  /**
-   * @generated from field: optional double imageBottomPadding = 8;
-   */
-  imageBottomPadding: number;
+    /**
+     * @generated from field: optional double imageBottomPadding = 8;
+     */
+    imageBottomPadding: number;
 
-  /**
-   * @generated from field: optional double imageTrailingPadding = 9;
-   */
-  imageTrailingPadding: number;
-};
+    /**
+     * @generated from field: optional double imageTrailingPadding = 9;
+     */
+    imageTrailingPadding: number;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseLatexMetadata.AIRichResponseLatexExpression.
@@ -577,37 +599,38 @@ export declare const AIRichResponseLatexMetadata_AIRichResponseLatexExpressionSc
 /**
  * @generated from message whatsapp.AIRichResponseMapMetadata
  */
-export declare type AIRichResponseMapMetadata = Message$1<"whatsapp.AIRichResponseMapMetadata"> & {
-  /**
-   * @generated from field: optional double centerLatitude = 1;
-   */
-  centerLatitude: number;
+export declare type AIRichResponseMapMetadata =
+  Message$1<"whatsapp.AIRichResponseMapMetadata"> & {
+    /**
+     * @generated from field: optional double centerLatitude = 1;
+     */
+    centerLatitude: number;
 
-  /**
-   * @generated from field: optional double centerLongitude = 2;
-   */
-  centerLongitude: number;
+    /**
+     * @generated from field: optional double centerLongitude = 2;
+     */
+    centerLongitude: number;
 
-  /**
-   * @generated from field: optional double latitudeDelta = 3;
-   */
-  latitudeDelta: number;
+    /**
+     * @generated from field: optional double latitudeDelta = 3;
+     */
+    latitudeDelta: number;
 
-  /**
-   * @generated from field: optional double longitudeDelta = 4;
-   */
-  longitudeDelta: number;
+    /**
+     * @generated from field: optional double longitudeDelta = 4;
+     */
+    longitudeDelta: number;
 
-  /**
-   * @generated from field: repeated whatsapp.AIRichResponseMapMetadata.AIRichResponseMapAnnotation annotations = 5;
-   */
-  annotations: AIRichResponseMapMetadata_AIRichResponseMapAnnotation[];
+    /**
+     * @generated from field: repeated whatsapp.AIRichResponseMapMetadata.AIRichResponseMapAnnotation annotations = 5;
+     */
+    annotations: AIRichResponseMapMetadata_AIRichResponseMapAnnotation[];
 
-  /**
-   * @generated from field: optional bool showInfoList = 6;
-   */
-  showInfoList: boolean;
-};
+    /**
+     * @generated from field: optional bool showInfoList = 6;
+     */
+    showInfoList: boolean;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseMapMetadata.
@@ -618,32 +641,33 @@ export declare const AIRichResponseMapMetadataSchema: GenMessage<AIRichResponseM
 /**
  * @generated from message whatsapp.AIRichResponseMapMetadata.AIRichResponseMapAnnotation
  */
-export declare type AIRichResponseMapMetadata_AIRichResponseMapAnnotation = Message$1<"whatsapp.AIRichResponseMapMetadata.AIRichResponseMapAnnotation"> & {
-  /**
-   * @generated from field: optional uint32 annotationNumber = 1;
-   */
-  annotationNumber: number;
+export declare type AIRichResponseMapMetadata_AIRichResponseMapAnnotation =
+  Message$1<"whatsapp.AIRichResponseMapMetadata.AIRichResponseMapAnnotation"> & {
+    /**
+     * @generated from field: optional uint32 annotationNumber = 1;
+     */
+    annotationNumber: number;
 
-  /**
-   * @generated from field: optional double latitude = 2;
-   */
-  latitude: number;
+    /**
+     * @generated from field: optional double latitude = 2;
+     */
+    latitude: number;
 
-  /**
-   * @generated from field: optional double longitude = 3;
-   */
-  longitude: number;
+    /**
+     * @generated from field: optional double longitude = 3;
+     */
+    longitude: number;
 
-  /**
-   * @generated from field: optional string title = 4;
-   */
-  title: string;
+    /**
+     * @generated from field: optional string title = 4;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional string body = 5;
-   */
-  body: string;
-};
+    /**
+     * @generated from field: optional string body = 5;
+     */
+    body: string;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseMapMetadata.AIRichResponseMapAnnotation.
@@ -654,27 +678,28 @@ export declare const AIRichResponseMapMetadata_AIRichResponseMapAnnotationSchema
 /**
  * @generated from message whatsapp.AIRichResponseMessage
  */
-export declare type AIRichResponseMessage = Message$1<"whatsapp.AIRichResponseMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseMessageType messageType = 1;
-   */
-  messageType: AIRichResponseMessageType;
+export declare type AIRichResponseMessage =
+  Message$1<"whatsapp.AIRichResponseMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseMessageType messageType = 1;
+     */
+    messageType: AIRichResponseMessageType;
 
-  /**
-   * @generated from field: repeated whatsapp.AIRichResponseSubMessage submessages = 2;
-   */
-  submessages: AIRichResponseSubMessage[];
+    /**
+     * @generated from field: repeated whatsapp.AIRichResponseSubMessage submessages = 2;
+     */
+    submessages: AIRichResponseSubMessage[];
 
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseUnifiedResponse unifiedResponse = 3;
-   */
-  unifiedResponse?: AIRichResponseUnifiedResponse | undefined;
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseUnifiedResponse unifiedResponse = 3;
+     */
+    unifiedResponse?: AIRichResponseUnifiedResponse | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 4;
-   */
-  contextInfo?: ContextInfo | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 4;
+     */
+    contextInfo?: ContextInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseMessage.
@@ -685,57 +710,58 @@ export declare const AIRichResponseMessageSchema: GenMessage<AIRichResponseMessa
 /**
  * @generated from message whatsapp.AIRichResponseSubMessage
  */
-export declare type AIRichResponseSubMessage = Message$1<"whatsapp.AIRichResponseSubMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseSubMessageType messageType = 1;
-   */
-  messageType: AIRichResponseSubMessageType;
+export declare type AIRichResponseSubMessage =
+  Message$1<"whatsapp.AIRichResponseSubMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseSubMessageType messageType = 1;
+     */
+    messageType: AIRichResponseSubMessageType;
 
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseGridImageMetadata gridImageMetadata = 2;
-   */
-  gridImageMetadata?: AIRichResponseGridImageMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseGridImageMetadata gridImageMetadata = 2;
+     */
+    gridImageMetadata?: AIRichResponseGridImageMetadata | undefined;
 
-  /**
-   * @generated from field: optional string messageText = 3;
-   */
-  messageText: string;
+    /**
+     * @generated from field: optional string messageText = 3;
+     */
+    messageText: string;
 
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseInlineImageMetadata imageMetadata = 4;
-   */
-  imageMetadata?: AIRichResponseInlineImageMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseInlineImageMetadata imageMetadata = 4;
+     */
+    imageMetadata?: AIRichResponseInlineImageMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseCodeMetadata codeMetadata = 5;
-   */
-  codeMetadata?: AIRichResponseCodeMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseCodeMetadata codeMetadata = 5;
+     */
+    codeMetadata?: AIRichResponseCodeMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseTableMetadata tableMetadata = 6;
-   */
-  tableMetadata?: AIRichResponseTableMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseTableMetadata tableMetadata = 6;
+     */
+    tableMetadata?: AIRichResponseTableMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseDynamicMetadata dynamicMetadata = 7;
-   */
-  dynamicMetadata?: AIRichResponseDynamicMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseDynamicMetadata dynamicMetadata = 7;
+     */
+    dynamicMetadata?: AIRichResponseDynamicMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseLatexMetadata latexMetadata = 8;
-   */
-  latexMetadata?: AIRichResponseLatexMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseLatexMetadata latexMetadata = 8;
+     */
+    latexMetadata?: AIRichResponseLatexMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseMapMetadata mapMetadata = 9;
-   */
-  mapMetadata?: AIRichResponseMapMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseMapMetadata mapMetadata = 9;
+     */
+    mapMetadata?: AIRichResponseMapMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.AIRichResponseContentItemsMetadata contentItemsMetadata = 10;
-   */
-  contentItemsMetadata?: AIRichResponseContentItemsMetadata | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.AIRichResponseContentItemsMetadata contentItemsMetadata = 10;
+     */
+    contentItemsMetadata?: AIRichResponseContentItemsMetadata | undefined;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseSubMessage.
@@ -746,17 +772,18 @@ export declare const AIRichResponseSubMessageSchema: GenMessage<AIRichResponseSu
 /**
  * @generated from message whatsapp.AIRichResponseTableMetadata
  */
-export declare type AIRichResponseTableMetadata = Message$1<"whatsapp.AIRichResponseTableMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.AIRichResponseTableMetadata.AIRichResponseTableRow rows = 1;
-   */
-  rows: AIRichResponseTableMetadata_AIRichResponseTableRow[];
+export declare type AIRichResponseTableMetadata =
+  Message$1<"whatsapp.AIRichResponseTableMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.AIRichResponseTableMetadata.AIRichResponseTableRow rows = 1;
+     */
+    rows: AIRichResponseTableMetadata_AIRichResponseTableRow[];
 
-  /**
-   * @generated from field: optional string title = 2;
-   */
-  title: string;
-};
+    /**
+     * @generated from field: optional string title = 2;
+     */
+    title: string;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseTableMetadata.
@@ -767,17 +794,18 @@ export declare const AIRichResponseTableMetadataSchema: GenMessage<AIRichRespons
 /**
  * @generated from message whatsapp.AIRichResponseTableMetadata.AIRichResponseTableRow
  */
-export declare type AIRichResponseTableMetadata_AIRichResponseTableRow = Message$1<"whatsapp.AIRichResponseTableMetadata.AIRichResponseTableRow"> & {
-  /**
-   * @generated from field: repeated string items = 1;
-   */
-  items: string[];
+export declare type AIRichResponseTableMetadata_AIRichResponseTableRow =
+  Message$1<"whatsapp.AIRichResponseTableMetadata.AIRichResponseTableRow"> & {
+    /**
+     * @generated from field: repeated string items = 1;
+     */
+    items: string[];
 
-  /**
-   * @generated from field: optional bool isHeading = 2;
-   */
-  isHeading: boolean;
-};
+    /**
+     * @generated from field: optional bool isHeading = 2;
+     */
+    isHeading: boolean;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseTableMetadata.AIRichResponseTableRow.
@@ -788,12 +816,13 @@ export declare const AIRichResponseTableMetadata_AIRichResponseTableRowSchema: G
 /**
  * @generated from message whatsapp.AIRichResponseUnifiedResponse
  */
-export declare type AIRichResponseUnifiedResponse = Message$1<"whatsapp.AIRichResponseUnifiedResponse"> & {
-  /**
-   * @generated from field: optional bytes data = 1;
-   */
-  data: Uint8Array;
-};
+export declare type AIRichResponseUnifiedResponse =
+  Message$1<"whatsapp.AIRichResponseUnifiedResponse"> & {
+    /**
+     * @generated from field: optional bytes data = 1;
+     */
+    data: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.AIRichResponseUnifiedResponse.
@@ -804,12 +833,13 @@ export declare const AIRichResponseUnifiedResponseSchema: GenMessage<AIRichRespo
 /**
  * @generated from message whatsapp.AISubscriptionUpsellMetadata
  */
-export declare type AISubscriptionUpsellMetadata = Message$1<"whatsapp.AISubscriptionUpsellMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.AISubscriptionRequestType requestType = 1;
-   */
-  requestType: AISubscriptionRequestType;
-};
+export declare type AISubscriptionUpsellMetadata =
+  Message$1<"whatsapp.AISubscriptionUpsellMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.AISubscriptionRequestType requestType = 1;
+     */
+    requestType: AISubscriptionRequestType;
+  };
 
 /**
  * Describes the message whatsapp.AISubscriptionUpsellMetadata.
@@ -841,17 +871,18 @@ export declare const AIThreadInfoSchema: GenMessage<AIThreadInfo>;
 /**
  * @generated from message whatsapp.AIThreadInfo.AIThreadClientInfo
  */
-export declare type AIThreadInfo_AIThreadClientInfo = Message$1<"whatsapp.AIThreadInfo.AIThreadClientInfo"> & {
-  /**
-   * @generated from field: optional whatsapp.AIThreadInfo.AIThreadClientInfo.AIThreadType type = 1;
-   */
-  type: AIThreadInfo_AIThreadClientInfo_AIThreadType;
+export declare type AIThreadInfo_AIThreadClientInfo =
+  Message$1<"whatsapp.AIThreadInfo.AIThreadClientInfo"> & {
+    /**
+     * @generated from field: optional whatsapp.AIThreadInfo.AIThreadClientInfo.AIThreadType type = 1;
+     */
+    type: AIThreadInfo_AIThreadClientInfo_AIThreadType;
 
-  /**
-   * @generated from field: optional string sourceChatJid = 2;
-   */
-  sourceChatJid: string;
-};
+    /**
+     * @generated from field: optional string sourceChatJid = 2;
+     */
+    sourceChatJid: string;
+  };
 
 /**
  * Describes the message whatsapp.AIThreadInfo.AIThreadClientInfo.
@@ -892,12 +923,13 @@ export declare const AIThreadInfo_AIThreadClientInfo_AIThreadTypeSchema: GenEnum
 /**
  * @generated from message whatsapp.AIThreadInfo.AIThreadServerInfo
  */
-export declare type AIThreadInfo_AIThreadServerInfo = Message$1<"whatsapp.AIThreadInfo.AIThreadServerInfo"> & {
-  /**
-   * @generated from field: optional string title = 1;
-   */
-  title: string;
-};
+export declare type AIThreadInfo_AIThreadServerInfo =
+  Message$1<"whatsapp.AIThreadInfo.AIThreadServerInfo"> & {
+    /**
+     * @generated from field: optional string title = 1;
+     */
+    title: string;
+  };
 
 /**
  * Describes the message whatsapp.AIThreadInfo.AIThreadServerInfo.
@@ -960,27 +992,28 @@ export declare const ActionLinkSchema: GenMessage<ActionLink>;
 /**
  * @generated from message whatsapp.AutoDownloadSettings
  */
-export declare type AutoDownloadSettings = Message$1<"whatsapp.AutoDownloadSettings"> & {
-  /**
-   * @generated from field: optional bool downloadImages = 1;
-   */
-  downloadImages: boolean;
+export declare type AutoDownloadSettings =
+  Message$1<"whatsapp.AutoDownloadSettings"> & {
+    /**
+     * @generated from field: optional bool downloadImages = 1;
+     */
+    downloadImages: boolean;
 
-  /**
-   * @generated from field: optional bool downloadAudio = 2;
-   */
-  downloadAudio: boolean;
+    /**
+     * @generated from field: optional bool downloadAudio = 2;
+     */
+    downloadAudio: boolean;
 
-  /**
-   * @generated from field: optional bool downloadVideo = 3;
-   */
-  downloadVideo: boolean;
+    /**
+     * @generated from field: optional bool downloadVideo = 3;
+     */
+    downloadVideo: boolean;
 
-  /**
-   * @generated from field: optional bool downloadDocuments = 4;
-   */
-  downloadDocuments: boolean;
-};
+    /**
+     * @generated from field: optional bool downloadDocuments = 4;
+     */
+    downloadDocuments: boolean;
+  };
 
 /**
  * Describes the message whatsapp.AutoDownloadSettings.
@@ -991,17 +1024,18 @@ export declare const AutoDownloadSettingsSchema: GenMessage<AutoDownloadSettings
 /**
  * @generated from message whatsapp.AvatarUserSettings
  */
-export declare type AvatarUserSettings = Message$1<"whatsapp.AvatarUserSettings"> & {
-  /**
-   * @generated from field: optional string fbid = 1;
-   */
-  fbid: string;
+export declare type AvatarUserSettings =
+  Message$1<"whatsapp.AvatarUserSettings"> & {
+    /**
+     * @generated from field: optional string fbid = 1;
+     */
+    fbid: string;
 
-  /**
-   * @generated from field: optional string password = 2;
-   */
-  password: string;
-};
+    /**
+     * @generated from field: optional string password = 2;
+     */
+    password: string;
+  };
 
 /**
  * Describes the message whatsapp.AvatarUserSettings.
@@ -1012,22 +1046,23 @@ export declare const AvatarUserSettingsSchema: GenMessage<AvatarUserSettings>;
 /**
  * @generated from message whatsapp.BotAgeCollectionMetadata
  */
-export declare type BotAgeCollectionMetadata = Message$1<"whatsapp.BotAgeCollectionMetadata"> & {
-  /**
-   * @generated from field: optional bool ageCollectionEligible = 1;
-   */
-  ageCollectionEligible: boolean;
+export declare type BotAgeCollectionMetadata =
+  Message$1<"whatsapp.BotAgeCollectionMetadata"> & {
+    /**
+     * @generated from field: optional bool ageCollectionEligible = 1;
+     */
+    ageCollectionEligible: boolean;
 
-  /**
-   * @generated from field: optional bool shouldTriggerAgeCollectionOnClient = 2;
-   */
-  shouldTriggerAgeCollectionOnClient: boolean;
+    /**
+     * @generated from field: optional bool shouldTriggerAgeCollectionOnClient = 2;
+     */
+    shouldTriggerAgeCollectionOnClient: boolean;
 
-  /**
-   * @generated from field: optional whatsapp.BotAgeCollectionMetadata.AgeCollectionType ageCollectionType = 3;
-   */
-  ageCollectionType: BotAgeCollectionMetadata_AgeCollectionType;
-};
+    /**
+     * @generated from field: optional whatsapp.BotAgeCollectionMetadata.AgeCollectionType ageCollectionType = 3;
+     */
+    ageCollectionType: BotAgeCollectionMetadata_AgeCollectionType;
+  };
 
 /**
  * Describes the message whatsapp.BotAgeCollectionMetadata.
@@ -1058,17 +1093,18 @@ export declare const BotAgeCollectionMetadata_AgeCollectionTypeSchema: GenEnum<B
 /**
  * @generated from message whatsapp.BotAgentDeepLinkMetadata
  */
-export declare type BotAgentDeepLinkMetadata = Message$1<"whatsapp.BotAgentDeepLinkMetadata"> & {
-  /**
-   * @generated from field: optional string token = 1;
-   */
-  token: string;
+export declare type BotAgentDeepLinkMetadata =
+  Message$1<"whatsapp.BotAgentDeepLinkMetadata"> & {
+    /**
+     * @generated from field: optional string token = 1;
+     */
+    token: string;
 
-  /**
-   * @generated from field: optional bytes clientPublicKey = 2;
-   */
-  clientPublicKey: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes clientPublicKey = 2;
+     */
+    clientPublicKey: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.BotAgentDeepLinkMetadata.
@@ -1079,12 +1115,13 @@ export declare const BotAgentDeepLinkMetadataSchema: GenMessage<BotAgentDeepLink
 /**
  * @generated from message whatsapp.BotAgentMetadata
  */
-export declare type BotAgentMetadata = Message$1<"whatsapp.BotAgentMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.BotAgentDeepLinkMetadata deepLinkMetadata = 1;
-   */
-  deepLinkMetadata?: BotAgentDeepLinkMetadata | undefined;
-};
+export declare type BotAgentMetadata =
+  Message$1<"whatsapp.BotAgentMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.BotAgentDeepLinkMetadata deepLinkMetadata = 1;
+     */
+    deepLinkMetadata?: BotAgentDeepLinkMetadata | undefined;
+  };
 
 /**
  * Describes the message whatsapp.BotAgentMetadata.
@@ -1095,12 +1132,13 @@ export declare const BotAgentMetadataSchema: GenMessage<BotAgentMetadata>;
 /**
  * @generated from message whatsapp.BotCapabilityMetadata
  */
-export declare type BotCapabilityMetadata = Message$1<"whatsapp.BotCapabilityMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.BotCapabilityMetadata.BotCapabilityType capabilities = 1;
-   */
-  capabilities: BotCapabilityMetadata_BotCapabilityType[];
-};
+export declare type BotCapabilityMetadata =
+  Message$1<"whatsapp.BotCapabilityMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.BotCapabilityMetadata.BotCapabilityType capabilities = 1;
+     */
+    capabilities: BotCapabilityMetadata_BotCapabilityType[];
+  };
 
 /**
  * Describes the message whatsapp.BotCapabilityMetadata.
@@ -1471,22 +1509,23 @@ export declare const BotCapabilityMetadata_BotCapabilityTypeSchema: GenEnum<BotC
 /**
  * @generated from message whatsapp.BotCommandMetadata
  */
-export declare type BotCommandMetadata = Message$1<"whatsapp.BotCommandMetadata"> & {
-  /**
-   * @generated from field: optional string commandName = 1;
-   */
-  commandName: string;
+export declare type BotCommandMetadata =
+  Message$1<"whatsapp.BotCommandMetadata"> & {
+    /**
+     * @generated from field: optional string commandName = 1;
+     */
+    commandName: string;
 
-  /**
-   * @generated from field: optional string commandDescription = 2;
-   */
-  commandDescription: string;
+    /**
+     * @generated from field: optional string commandDescription = 2;
+     */
+    commandDescription: string;
 
-  /**
-   * @generated from field: optional string commandPrompt = 3;
-   */
-  commandPrompt: string;
-};
+    /**
+     * @generated from field: optional string commandPrompt = 3;
+     */
+    commandPrompt: string;
+  };
 
 /**
  * Describes the message whatsapp.BotCommandMetadata.
@@ -1497,12 +1536,13 @@ export declare const BotCommandMetadataSchema: GenMessage<BotCommandMetadata>;
 /**
  * @generated from message whatsapp.BotDocumentMessageMetadata
  */
-export declare type BotDocumentMessageMetadata = Message$1<"whatsapp.BotDocumentMessageMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.BotDocumentMessageMetadata.DocumentPluginType pluginType = 1;
-   */
-  pluginType: BotDocumentMessageMetadata_DocumentPluginType;
-};
+export declare type BotDocumentMessageMetadata =
+  Message$1<"whatsapp.BotDocumentMessageMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.BotDocumentMessageMetadata.DocumentPluginType pluginType = 1;
+     */
+    pluginType: BotDocumentMessageMetadata_DocumentPluginType;
+  };
 
 /**
  * Describes the message whatsapp.BotDocumentMessageMetadata.
@@ -1533,42 +1573,44 @@ export declare const BotDocumentMessageMetadata_DocumentPluginTypeSchema: GenEnu
 /**
  * @generated from message whatsapp.BotFeedbackMessage
  */
-export declare type BotFeedbackMessage = Message$1<"whatsapp.BotFeedbackMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey messageKey = 1;
-   */
-  messageKey?: MessageKey | undefined;
+export declare type BotFeedbackMessage =
+  Message$1<"whatsapp.BotFeedbackMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey messageKey = 1;
+     */
+    messageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.BotFeedbackMessage.BotFeedbackKind kind = 2;
-   */
-  kind: BotFeedbackMessage_BotFeedbackKind;
+    /**
+     * @generated from field: optional whatsapp.BotFeedbackMessage.BotFeedbackKind kind = 2;
+     */
+    kind: BotFeedbackMessage_BotFeedbackKind;
 
-  /**
-   * @generated from field: optional string text = 3;
-   */
-  text: string;
+    /**
+     * @generated from field: optional string text = 3;
+     */
+    text: string;
 
-  /**
-   * @generated from field: optional uint64 kindNegative = 4;
-   */
-  kindNegative: bigint;
+    /**
+     * @generated from field: optional uint64 kindNegative = 4;
+     */
+    kindNegative: bigint;
 
-  /**
-   * @generated from field: optional uint64 kindPositive = 5;
-   */
-  kindPositive: bigint;
+    /**
+     * @generated from field: optional uint64 kindPositive = 5;
+     */
+    kindPositive: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.BotFeedbackMessage.ReportKind kindReport = 6;
-   */
-  kindReport: BotFeedbackMessage_ReportKind;
+    /**
+     * @generated from field: optional whatsapp.BotFeedbackMessage.ReportKind kindReport = 6;
+     */
+    kindReport: BotFeedbackMessage_ReportKind;
 
-  /**
-   * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata sideBySideSurveyMetadata = 7;
-   */
-  sideBySideSurveyMetadata?: BotFeedbackMessage_SideBySideSurveyMetadata | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata sideBySideSurveyMetadata = 7;
+     */
+    sideBySideSurveyMetadata?:
+      BotFeedbackMessage_SideBySideSurveyMetadata | undefined;
+  };
 
 /**
  * Describes the message whatsapp.BotFeedbackMessage.
@@ -1579,52 +1621,57 @@ export declare const BotFeedbackMessageSchema: GenMessage<BotFeedbackMessage>;
 /**
  * @generated from message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata
  */
-export declare type BotFeedbackMessage_SideBySideSurveyMetadata = Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata"> & {
-  /**
-   * @generated from field: optional string selectedRequestId = 1;
-   */
-  selectedRequestId: string;
+export declare type BotFeedbackMessage_SideBySideSurveyMetadata =
+  Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata"> & {
+    /**
+     * @generated from field: optional string selectedRequestId = 1;
+     */
+    selectedRequestId: string;
 
-  /**
-   * @generated from field: optional uint32 surveyId = 2;
-   */
-  surveyId: number;
+    /**
+     * @generated from field: optional uint32 surveyId = 2;
+     */
+    surveyId: number;
 
-  /**
-   * @generated from field: optional string simonSessionFbid = 3;
-   */
-  simonSessionFbid: string;
+    /**
+     * @generated from field: optional string simonSessionFbid = 3;
+     */
+    simonSessionFbid: string;
 
-  /**
-   * @generated from field: optional string responseOtid = 4;
-   */
-  responseOtid: string;
+    /**
+     * @generated from field: optional string responseOtid = 4;
+     */
+    responseOtid: string;
 
-  /**
-   * @generated from field: optional string responseTimestampMsString = 5;
-   */
-  responseTimestampMsString: string;
+    /**
+     * @generated from field: optional string responseTimestampMsString = 5;
+     */
+    responseTimestampMsString: string;
 
-  /**
-   * @generated from field: optional bool isSelectedResponsePrimary = 6;
-   */
-  isSelectedResponsePrimary: boolean;
+    /**
+     * @generated from field: optional bool isSelectedResponsePrimary = 6;
+     */
+    isSelectedResponsePrimary: boolean;
 
-  /**
-   * @generated from field: optional string messageIdToEdit = 7;
-   */
-  messageIdToEdit: string;
+    /**
+     * @generated from field: optional string messageIdToEdit = 7;
+     */
+    messageIdToEdit: string;
 
-  /**
-   * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SideBySideSurveyAnalyticsData analyticsData = 8;
-   */
-  analyticsData?: BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData | undefined;
+    /**
+     * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SideBySideSurveyAnalyticsData analyticsData = 8;
+     */
+    analyticsData?:
+      | BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData metaAiAnalyticsData = 9;
-   */
-  metaAiAnalyticsData?: BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData metaAiAnalyticsData = 9;
+     */
+    metaAiAnalyticsData?:
+      | BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData
+      | undefined;
+  };
 
 /**
  * Describes the message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.
@@ -1635,22 +1682,23 @@ export declare const BotFeedbackMessage_SideBySideSurveyMetadataSchema: GenMessa
 /**
  * @generated from message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SideBySideSurveyAnalyticsData
  */
-export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData = Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SideBySideSurveyAnalyticsData"> & {
-  /**
-   * @generated from field: optional string tessaEvent = 1;
-   */
-  tessaEvent: string;
+export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData =
+  Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SideBySideSurveyAnalyticsData"> & {
+    /**
+     * @generated from field: optional string tessaEvent = 1;
+     */
+    tessaEvent: string;
 
-  /**
-   * @generated from field: optional string tessaSessionFbid = 2;
-   */
-  tessaSessionFbid: string;
+    /**
+     * @generated from field: optional string tessaSessionFbid = 2;
+     */
+    tessaSessionFbid: string;
 
-  /**
-   * @generated from field: optional string simonSessionFbid = 3;
-   */
-  simonSessionFbid: string;
-};
+    /**
+     * @generated from field: optional string simonSessionFbid = 3;
+     */
+    simonSessionFbid: string;
+  };
 
 /**
  * Describes the message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SideBySideSurveyAnalyticsData.
@@ -1661,52 +1709,63 @@ export declare const BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurve
 /**
  * @generated from message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData
  */
-export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData = Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData"> & {
-  /**
-   * @generated from field: optional uint32 surveyId = 1;
-   */
-  surveyId: number;
+export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData =
+  Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData"> & {
+    /**
+     * @generated from field: optional uint32 surveyId = 1;
+     */
+    surveyId: number;
 
-  /**
-   * @generated from field: optional string primaryResponseId = 2;
-   */
-  primaryResponseId: string;
+    /**
+     * @generated from field: optional string primaryResponseId = 2;
+     */
+    primaryResponseId: string;
 
-  /**
-   * @generated from field: optional string testArmName = 3;
-   */
-  testArmName: string;
+    /**
+     * @generated from field: optional string testArmName = 3;
+     */
+    testArmName: string;
 
-  /**
-   * @generated from field: optional string timestampMsString = 4;
-   */
-  timestampMsString: string;
+    /**
+     * @generated from field: optional string timestampMsString = 4;
+     */
+    timestampMsString: string;
 
-  /**
-   * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAImpressionEventData ctaImpressionEvent = 5;
-   */
-  ctaImpressionEvent?: BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAImpressionEventData | undefined;
+    /**
+     * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAImpressionEventData ctaImpressionEvent = 5;
+     */
+    ctaImpressionEvent?:
+      | BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAImpressionEventData
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAClickEventData ctaClickEvent = 6;
-   */
-  ctaClickEvent?: BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData | undefined;
+    /**
+     * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAClickEventData ctaClickEvent = 6;
+     */
+    ctaClickEvent?:
+      | BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCardImpressionEventData cardImpressionEvent = 7;
-   */
-  cardImpressionEvent?: BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCardImpressionEventData | undefined;
+    /**
+     * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCardImpressionEventData cardImpressionEvent = 7;
+     */
+    cardImpressionEvent?:
+      | BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCardImpressionEventData
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyResponseEventData responseEvent = 8;
-   */
-  responseEvent?: BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyResponseEventData | undefined;
+    /**
+     * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyResponseEventData responseEvent = 8;
+     */
+    responseEvent?:
+      | BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyResponseEventData
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyAbandonEventData abandonEvent = 9;
-   */
-  abandonEvent?: BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyAbandonEventData | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyAbandonEventData abandonEvent = 9;
+     */
+    abandonEvent?:
+      | BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyAbandonEventData
+      | undefined;
+  };
 
 /**
  * Describes the message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.
@@ -1717,12 +1776,13 @@ export declare const BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurve
 /**
  * @generated from message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyAbandonEventData
  */
-export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyAbandonEventData = Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyAbandonEventData"> & {
-  /**
-   * @generated from field: optional string abandonDwellTimeMsString = 1;
-   */
-  abandonDwellTimeMsString: string;
-};
+export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyAbandonEventData =
+  Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyAbandonEventData"> & {
+    /**
+     * @generated from field: optional string abandonDwellTimeMsString = 1;
+     */
+    abandonDwellTimeMsString: string;
+  };
 
 /**
  * Describes the message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyAbandonEventData.
@@ -1733,17 +1793,18 @@ export declare const BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurve
 /**
  * @generated from message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAClickEventData
  */
-export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData = Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAClickEventData"> & {
-  /**
-   * @generated from field: optional bool isSurveyExpired = 1;
-   */
-  isSurveyExpired: boolean;
+export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData =
+  Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAClickEventData"> & {
+    /**
+     * @generated from field: optional bool isSurveyExpired = 1;
+     */
+    isSurveyExpired: boolean;
 
-  /**
-   * @generated from field: optional string clickDwellTimeMsString = 2;
-   */
-  clickDwellTimeMsString: string;
-};
+    /**
+     * @generated from field: optional string clickDwellTimeMsString = 2;
+     */
+    clickDwellTimeMsString: string;
+  };
 
 /**
  * Describes the message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAClickEventData.
@@ -1754,12 +1815,13 @@ export declare const BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurve
 /**
  * @generated from message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAImpressionEventData
  */
-export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAImpressionEventData = Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAImpressionEventData"> & {
-  /**
-   * @generated from field: optional bool isSurveyExpired = 1;
-   */
-  isSurveyExpired: boolean;
-};
+export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAImpressionEventData =
+  Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAImpressionEventData"> & {
+    /**
+     * @generated from field: optional bool isSurveyExpired = 1;
+     */
+    isSurveyExpired: boolean;
+  };
 
 /**
  * Describes the message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAImpressionEventData.
@@ -1770,8 +1832,8 @@ export declare const BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurve
 /**
  * @generated from message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCardImpressionEventData
  */
-export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCardImpressionEventData = Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCardImpressionEventData"> & {
-};
+export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCardImpressionEventData =
+  Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCardImpressionEventData"> & {};
 
 /**
  * Describes the message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCardImpressionEventData.
@@ -1782,17 +1844,18 @@ export declare const BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurve
 /**
  * @generated from message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyResponseEventData
  */
-export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyResponseEventData = Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyResponseEventData"> & {
-  /**
-   * @generated from field: optional string responseDwellTimeMsString = 1;
-   */
-  responseDwellTimeMsString: string;
+export declare type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyResponseEventData =
+  Message$1<"whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyResponseEventData"> & {
+    /**
+     * @generated from field: optional string responseDwellTimeMsString = 1;
+     */
+    responseDwellTimeMsString: string;
 
-  /**
-   * @generated from field: optional string selectedResponseId = 2;
-   */
-  selectedResponseId: string;
-};
+    /**
+     * @generated from field: optional string selectedResponseId = 2;
+     */
+    selectedResponseId: string;
+  };
 
 /**
  * Describes the message whatsapp.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyResponseEventData.
@@ -1908,12 +1971,13 @@ export declare const BotFeedbackMessage_ReportKindSchema: GenEnum<BotFeedbackMes
 /**
  * @generated from message whatsapp.BotGroupMetadata
  */
-export declare type BotGroupMetadata = Message$1<"whatsapp.BotGroupMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.BotGroupParticipantMetadata participantsMetadata = 1;
-   */
-  participantsMetadata: BotGroupParticipantMetadata[];
-};
+export declare type BotGroupMetadata =
+  Message$1<"whatsapp.BotGroupMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.BotGroupParticipantMetadata participantsMetadata = 1;
+     */
+    participantsMetadata: BotGroupParticipantMetadata[];
+  };
 
 /**
  * Describes the message whatsapp.BotGroupMetadata.
@@ -1924,12 +1988,13 @@ export declare const BotGroupMetadataSchema: GenMessage<BotGroupMetadata>;
 /**
  * @generated from message whatsapp.BotGroupParticipantMetadata
  */
-export declare type BotGroupParticipantMetadata = Message$1<"whatsapp.BotGroupParticipantMetadata"> & {
-  /**
-   * @generated from field: optional string botFbid = 1;
-   */
-  botFbid: string;
-};
+export declare type BotGroupParticipantMetadata =
+  Message$1<"whatsapp.BotGroupParticipantMetadata"> & {
+    /**
+     * @generated from field: optional string botFbid = 1;
+     */
+    botFbid: string;
+  };
 
 /**
  * Describes the message whatsapp.BotGroupParticipantMetadata.
@@ -1940,12 +2005,13 @@ export declare const BotGroupParticipantMetadataSchema: GenMessage<BotGroupParti
 /**
  * @generated from message whatsapp.BotHistoryShareMetadata
  */
-export declare type BotHistoryShareMetadata = Message$1<"whatsapp.BotHistoryShareMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.BotGroupParticipantMetadata participantsMetadata = 1;
-   */
-  participantsMetadata: BotGroupParticipantMetadata[];
-};
+export declare type BotHistoryShareMetadata =
+  Message$1<"whatsapp.BotHistoryShareMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.BotGroupParticipantMetadata participantsMetadata = 1;
+     */
+    participantsMetadata: BotGroupParticipantMetadata[];
+  };
 
 /**
  * Describes the message whatsapp.BotHistoryShareMetadata.
@@ -1956,17 +2022,18 @@ export declare const BotHistoryShareMetadataSchema: GenMessage<BotHistoryShareMe
 /**
  * @generated from message whatsapp.BotImagineMetadata
  */
-export declare type BotImagineMetadata = Message$1<"whatsapp.BotImagineMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.BotImagineMetadata.ImagineType imagineType = 1;
-   */
-  imagineType: BotImagineMetadata_ImagineType;
+export declare type BotImagineMetadata =
+  Message$1<"whatsapp.BotImagineMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.BotImagineMetadata.ImagineType imagineType = 1;
+     */
+    imagineType: BotImagineMetadata_ImagineType;
 
-  /**
-   * @generated from field: optional string shortPrompt = 2;
-   */
-  shortPrompt: string;
-};
+    /**
+     * @generated from field: optional string shortPrompt = 2;
+     */
+    shortPrompt: string;
+  };
 
 /**
  * Describes the message whatsapp.BotImagineMetadata.
@@ -2012,22 +2079,23 @@ export declare const BotImagineMetadata_ImagineTypeSchema: GenEnum<BotImagineMet
 /**
  * @generated from message whatsapp.BotInfrastructureDiagnostics
  */
-export declare type BotInfrastructureDiagnostics = Message$1<"whatsapp.BotInfrastructureDiagnostics"> & {
-  /**
-   * @generated from field: optional whatsapp.BotInfrastructureDiagnostics.BotBackend botBackend = 1;
-   */
-  botBackend: BotInfrastructureDiagnostics_BotBackend;
+export declare type BotInfrastructureDiagnostics =
+  Message$1<"whatsapp.BotInfrastructureDiagnostics"> & {
+    /**
+     * @generated from field: optional whatsapp.BotInfrastructureDiagnostics.BotBackend botBackend = 1;
+     */
+    botBackend: BotInfrastructureDiagnostics_BotBackend;
 
-  /**
-   * @generated from field: repeated string toolsUsed = 2;
-   */
-  toolsUsed: string[];
+    /**
+     * @generated from field: repeated string toolsUsed = 2;
+     */
+    toolsUsed: string[];
 
-  /**
-   * @generated from field: optional bool isThinking = 3;
-   */
-  isThinking: boolean;
-};
+    /**
+     * @generated from field: optional bool isThinking = 3;
+     */
+    isThinking: boolean;
+  };
 
 /**
  * Describes the message whatsapp.BotInfrastructureDiagnostics.
@@ -2058,12 +2126,13 @@ export declare const BotInfrastructureDiagnostics_BotBackendSchema: GenEnum<BotI
 /**
  * @generated from message whatsapp.BotLinkedAccount
  */
-export declare type BotLinkedAccount = Message$1<"whatsapp.BotLinkedAccount"> & {
-  /**
-   * @generated from field: optional whatsapp.BotLinkedAccount.BotLinkedAccountType type = 1;
-   */
-  type: BotLinkedAccount_BotLinkedAccountType;
-};
+export declare type BotLinkedAccount =
+  Message$1<"whatsapp.BotLinkedAccount"> & {
+    /**
+     * @generated from field: optional whatsapp.BotLinkedAccount.BotLinkedAccountType type = 1;
+     */
+    type: BotLinkedAccount_BotLinkedAccountType;
+  };
 
 /**
  * Describes the message whatsapp.BotLinkedAccount.
@@ -2089,22 +2158,23 @@ export declare const BotLinkedAccount_BotLinkedAccountTypeSchema: GenEnum<BotLin
 /**
  * @generated from message whatsapp.BotLinkedAccountsMetadata
  */
-export declare type BotLinkedAccountsMetadata = Message$1<"whatsapp.BotLinkedAccountsMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.BotLinkedAccount accounts = 1;
-   */
-  accounts: BotLinkedAccount[];
+export declare type BotLinkedAccountsMetadata =
+  Message$1<"whatsapp.BotLinkedAccountsMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.BotLinkedAccount accounts = 1;
+     */
+    accounts: BotLinkedAccount[];
 
-  /**
-   * @generated from field: optional bytes acAuthTokens = 2;
-   */
-  acAuthTokens: Uint8Array;
+    /**
+     * @generated from field: optional bytes acAuthTokens = 2;
+     */
+    acAuthTokens: Uint8Array;
 
-  /**
-   * @generated from field: optional int32 acErrorCode = 3;
-   */
-  acErrorCode: number;
-};
+    /**
+     * @generated from field: optional int32 acErrorCode = 3;
+     */
+    acErrorCode: number;
+  };
 
 /**
  * Describes the message whatsapp.BotLinkedAccountsMetadata.
@@ -2115,42 +2185,43 @@ export declare const BotLinkedAccountsMetadataSchema: GenMessage<BotLinkedAccoun
 /**
  * @generated from message whatsapp.BotMediaMetadata
  */
-export declare type BotMediaMetadata = Message$1<"whatsapp.BotMediaMetadata"> & {
-  /**
-   * @generated from field: optional string fileSha256 = 1;
-   */
-  fileSha256: string;
+export declare type BotMediaMetadata =
+  Message$1<"whatsapp.BotMediaMetadata"> & {
+    /**
+     * @generated from field: optional string fileSha256 = 1;
+     */
+    fileSha256: string;
 
-  /**
-   * @generated from field: optional string mediaKey = 2;
-   */
-  mediaKey: string;
+    /**
+     * @generated from field: optional string mediaKey = 2;
+     */
+    mediaKey: string;
 
-  /**
-   * @generated from field: optional string fileEncSha256 = 3;
-   */
-  fileEncSha256: string;
+    /**
+     * @generated from field: optional string fileEncSha256 = 3;
+     */
+    fileEncSha256: string;
 
-  /**
-   * @generated from field: optional string directPath = 4;
-   */
-  directPath: string;
+    /**
+     * @generated from field: optional string directPath = 4;
+     */
+    directPath: string;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestamp = 5;
-   */
-  mediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestamp = 5;
+     */
+    mediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional string mimetype = 6;
-   */
-  mimetype: string;
+    /**
+     * @generated from field: optional string mimetype = 6;
+     */
+    mimetype: string;
 
-  /**
-   * @generated from field: optional whatsapp.BotMediaMetadata.OrientationType orientationType = 7;
-   */
-  orientationType: BotMediaMetadata_OrientationType;
-};
+    /**
+     * @generated from field: optional whatsapp.BotMediaMetadata.OrientationType orientationType = 7;
+     */
+    orientationType: BotMediaMetadata_OrientationType;
+  };
 
 /**
  * Describes the message whatsapp.BotMediaMetadata.
@@ -2207,22 +2278,23 @@ export declare const BotMemoryFactSchema: GenMessage<BotMemoryFact>;
 /**
  * @generated from message whatsapp.BotMemoryMetadata
  */
-export declare type BotMemoryMetadata = Message$1<"whatsapp.BotMemoryMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.BotMemoryFact addedFacts = 1;
-   */
-  addedFacts: BotMemoryFact[];
+export declare type BotMemoryMetadata =
+  Message$1<"whatsapp.BotMemoryMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.BotMemoryFact addedFacts = 1;
+     */
+    addedFacts: BotMemoryFact[];
 
-  /**
-   * @generated from field: repeated whatsapp.BotMemoryFact removedFacts = 2;
-   */
-  removedFacts: BotMemoryFact[];
+    /**
+     * @generated from field: repeated whatsapp.BotMemoryFact removedFacts = 2;
+     */
+    removedFacts: BotMemoryFact[];
 
-  /**
-   * @generated from field: optional string disclaimer = 3;
-   */
-  disclaimer: string;
-};
+    /**
+     * @generated from field: optional string disclaimer = 3;
+     */
+    disclaimer: string;
+  };
 
 /**
  * Describes the message whatsapp.BotMemoryMetadata.
@@ -2249,12 +2321,13 @@ export declare const BotMemuMetadataSchema: GenMessage<BotMemuMetadata>;
 /**
  * @generated from message whatsapp.BotMessageOrigin
  */
-export declare type BotMessageOrigin = Message$1<"whatsapp.BotMessageOrigin"> & {
-  /**
-   * @generated from field: optional whatsapp.BotMessageOrigin.BotMessageOriginType type = 1;
-   */
-  type: BotMessageOrigin_BotMessageOriginType;
-};
+export declare type BotMessageOrigin =
+  Message$1<"whatsapp.BotMessageOrigin"> & {
+    /**
+     * @generated from field: optional whatsapp.BotMessageOrigin.BotMessageOriginType type = 1;
+     */
+    type: BotMessageOrigin_BotMessageOriginType;
+  };
 
 /**
  * Describes the message whatsapp.BotMessageOrigin.
@@ -2280,12 +2353,13 @@ export declare const BotMessageOrigin_BotMessageOriginTypeSchema: GenEnum<BotMes
 /**
  * @generated from message whatsapp.BotMessageOriginMetadata
  */
-export declare type BotMessageOriginMetadata = Message$1<"whatsapp.BotMessageOriginMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.BotMessageOrigin origins = 1;
-   */
-  origins: BotMessageOrigin[];
-};
+export declare type BotMessageOriginMetadata =
+  Message$1<"whatsapp.BotMessageOriginMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.BotMessageOrigin origins = 1;
+     */
+    origins: BotMessageOrigin[];
+  };
 
 /**
  * Describes the message whatsapp.BotMessageOriginMetadata.
@@ -2296,17 +2370,18 @@ export declare const BotMessageOriginMetadataSchema: GenMessage<BotMessageOrigin
 /**
  * @generated from message whatsapp.BotMessageSharingInfo
  */
-export declare type BotMessageSharingInfo = Message$1<"whatsapp.BotMessageSharingInfo"> & {
-  /**
-   * @generated from field: optional whatsapp.BotMetricsEntryPoint botEntryPointOrigin = 1;
-   */
-  botEntryPointOrigin: BotMetricsEntryPoint;
+export declare type BotMessageSharingInfo =
+  Message$1<"whatsapp.BotMessageSharingInfo"> & {
+    /**
+     * @generated from field: optional whatsapp.BotMetricsEntryPoint botEntryPointOrigin = 1;
+     */
+    botEntryPointOrigin: BotMetricsEntryPoint;
 
-  /**
-   * @generated from field: optional uint32 forwardScore = 2;
-   */
-  forwardScore: number;
-};
+    /**
+     * @generated from field: optional uint32 forwardScore = 2;
+     */
+    forwardScore: number;
+  };
 
 /**
  * Describes the message whatsapp.BotMessageSharingInfo.
@@ -2543,22 +2618,23 @@ export declare const BotMetadataSchema: GenMessage<BotMetadata>;
 /**
  * @generated from message whatsapp.BotMetricsMetadata
  */
-export declare type BotMetricsMetadata = Message$1<"whatsapp.BotMetricsMetadata"> & {
-  /**
-   * @generated from field: optional string destinationId = 1;
-   */
-  destinationId: string;
+export declare type BotMetricsMetadata =
+  Message$1<"whatsapp.BotMetricsMetadata"> & {
+    /**
+     * @generated from field: optional string destinationId = 1;
+     */
+    destinationId: string;
 
-  /**
-   * @generated from field: optional whatsapp.BotMetricsEntryPoint destinationEntryPoint = 2;
-   */
-  destinationEntryPoint: BotMetricsEntryPoint;
+    /**
+     * @generated from field: optional whatsapp.BotMetricsEntryPoint destinationEntryPoint = 2;
+     */
+    destinationEntryPoint: BotMetricsEntryPoint;
 
-  /**
-   * @generated from field: optional whatsapp.BotMetricsThreadEntryPoint threadOrigin = 3;
-   */
-  threadOrigin: BotMetricsThreadEntryPoint;
-};
+    /**
+     * @generated from field: optional whatsapp.BotMetricsThreadEntryPoint threadOrigin = 3;
+     */
+    threadOrigin: BotMetricsThreadEntryPoint;
+  };
 
 /**
  * Describes the message whatsapp.BotMetricsMetadata.
@@ -2569,17 +2645,18 @@ export declare const BotMetricsMetadataSchema: GenMessage<BotMetricsMetadata>;
 /**
  * @generated from message whatsapp.BotModeSelectionMetadata
  */
-export declare type BotModeSelectionMetadata = Message$1<"whatsapp.BotModeSelectionMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.BotModeSelectionMetadata.BotUserSelectionMode mode = 1;
-   */
-  mode: BotModeSelectionMetadata_BotUserSelectionMode[];
+export declare type BotModeSelectionMetadata =
+  Message$1<"whatsapp.BotModeSelectionMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.BotModeSelectionMetadata.BotUserSelectionMode mode = 1;
+     */
+    mode: BotModeSelectionMetadata_BotUserSelectionMode[];
 
-  /**
-   * @generated from field: repeated uint32 overrideMode = 2;
-   */
-  overrideMode: number[];
-};
+    /**
+     * @generated from field: repeated uint32 overrideMode = 2;
+     */
+    overrideMode: number[];
+  };
 
 /**
  * Describes the message whatsapp.BotModeSelectionMetadata.
@@ -2610,22 +2687,23 @@ export declare const BotModeSelectionMetadata_BotUserSelectionModeSchema: GenEnu
 /**
  * @generated from message whatsapp.BotModelMetadata
  */
-export declare type BotModelMetadata = Message$1<"whatsapp.BotModelMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.BotModelMetadata.ModelType modelType = 1;
-   */
-  modelType: BotModelMetadata_ModelType;
+export declare type BotModelMetadata =
+  Message$1<"whatsapp.BotModelMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.BotModelMetadata.ModelType modelType = 1;
+     */
+    modelType: BotModelMetadata_ModelType;
 
-  /**
-   * @generated from field: optional whatsapp.BotModelMetadata.PremiumModelStatus premiumModelStatus = 2;
-   */
-  premiumModelStatus: BotModelMetadata_PremiumModelStatus;
+    /**
+     * @generated from field: optional whatsapp.BotModelMetadata.PremiumModelStatus premiumModelStatus = 2;
+     */
+    premiumModelStatus: BotModelMetadata_PremiumModelStatus;
 
-  /**
-   * @generated from field: optional string modelNameOverride = 3;
-   */
-  modelNameOverride: string;
-};
+    /**
+     * @generated from field: optional string modelNameOverride = 3;
+     */
+    modelNameOverride: string;
+  };
 
 /**
  * Describes the message whatsapp.BotModelMetadata.
@@ -2686,67 +2764,68 @@ export declare const BotModelMetadata_PremiumModelStatusSchema: GenEnum<BotModel
 /**
  * @generated from message whatsapp.BotPluginMetadata
  */
-export declare type BotPluginMetadata = Message$1<"whatsapp.BotPluginMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.BotPluginMetadata.SearchProvider provider = 1;
-   */
-  provider: BotPluginMetadata_SearchProvider;
+export declare type BotPluginMetadata =
+  Message$1<"whatsapp.BotPluginMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.BotPluginMetadata.SearchProvider provider = 1;
+     */
+    provider: BotPluginMetadata_SearchProvider;
 
-  /**
-   * @generated from field: optional whatsapp.BotPluginMetadata.PluginType pluginType = 2;
-   */
-  pluginType: BotPluginMetadata_PluginType;
+    /**
+     * @generated from field: optional whatsapp.BotPluginMetadata.PluginType pluginType = 2;
+     */
+    pluginType: BotPluginMetadata_PluginType;
 
-  /**
-   * @generated from field: optional string thumbnailCdnUrl = 3;
-   */
-  thumbnailCdnUrl: string;
+    /**
+     * @generated from field: optional string thumbnailCdnUrl = 3;
+     */
+    thumbnailCdnUrl: string;
 
-  /**
-   * @generated from field: optional string profilePhotoCdnUrl = 4;
-   */
-  profilePhotoCdnUrl: string;
+    /**
+     * @generated from field: optional string profilePhotoCdnUrl = 4;
+     */
+    profilePhotoCdnUrl: string;
 
-  /**
-   * @generated from field: optional string searchProviderUrl = 5;
-   */
-  searchProviderUrl: string;
+    /**
+     * @generated from field: optional string searchProviderUrl = 5;
+     */
+    searchProviderUrl: string;
 
-  /**
-   * @generated from field: optional uint32 referenceIndex = 6;
-   */
-  referenceIndex: number;
+    /**
+     * @generated from field: optional uint32 referenceIndex = 6;
+     */
+    referenceIndex: number;
 
-  /**
-   * @generated from field: optional uint32 expectedLinksCount = 7;
-   */
-  expectedLinksCount: number;
+    /**
+     * @generated from field: optional uint32 expectedLinksCount = 7;
+     */
+    expectedLinksCount: number;
 
-  /**
-   * @generated from field: optional string searchQuery = 9;
-   */
-  searchQuery: string;
+    /**
+     * @generated from field: optional string searchQuery = 9;
+     */
+    searchQuery: string;
 
-  /**
-   * @generated from field: optional whatsapp.MessageKey parentPluginMessageKey = 10;
-   */
-  parentPluginMessageKey?: MessageKey | undefined;
+    /**
+     * @generated from field: optional whatsapp.MessageKey parentPluginMessageKey = 10;
+     */
+    parentPluginMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.BotPluginMetadata.PluginType deprecatedField = 11;
-   */
-  deprecatedField: BotPluginMetadata_PluginType;
+    /**
+     * @generated from field: optional whatsapp.BotPluginMetadata.PluginType deprecatedField = 11;
+     */
+    deprecatedField: BotPluginMetadata_PluginType;
 
-  /**
-   * @generated from field: optional whatsapp.BotPluginMetadata.PluginType parentPluginType = 12;
-   */
-  parentPluginType: BotPluginMetadata_PluginType;
+    /**
+     * @generated from field: optional whatsapp.BotPluginMetadata.PluginType parentPluginType = 12;
+     */
+    parentPluginType: BotPluginMetadata_PluginType;
 
-  /**
-   * @generated from field: optional string faviconCdnUrl = 13;
-   */
-  faviconCdnUrl: string;
-};
+    /**
+     * @generated from field: optional string faviconCdnUrl = 13;
+     */
+    faviconCdnUrl: string;
+  };
 
 /**
  * Describes the message whatsapp.BotPluginMetadata.
@@ -2812,22 +2891,23 @@ export declare const BotPluginMetadata_SearchProviderSchema: GenEnum<BotPluginMe
 /**
  * @generated from message whatsapp.BotProgressIndicatorMetadata
  */
-export declare type BotProgressIndicatorMetadata = Message$1<"whatsapp.BotProgressIndicatorMetadata"> & {
-  /**
-   * @generated from field: optional string progressDescription = 1;
-   */
-  progressDescription: string;
+export declare type BotProgressIndicatorMetadata =
+  Message$1<"whatsapp.BotProgressIndicatorMetadata"> & {
+    /**
+     * @generated from field: optional string progressDescription = 1;
+     */
+    progressDescription: string;
 
-  /**
-   * @generated from field: repeated whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata stepsMetadata = 2;
-   */
-  stepsMetadata: BotProgressIndicatorMetadata_BotPlanningStepMetadata[];
+    /**
+     * @generated from field: repeated whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata stepsMetadata = 2;
+     */
+    stepsMetadata: BotProgressIndicatorMetadata_BotPlanningStepMetadata[];
 
-  /**
-   * @generated from field: optional int64 estimatedCompletionTime = 3;
-   */
-  estimatedCompletionTime: bigint;
-};
+    /**
+     * @generated from field: optional int64 estimatedCompletionTime = 3;
+     */
+    estimatedCompletionTime: bigint;
+  };
 
 /**
  * Describes the message whatsapp.BotProgressIndicatorMetadata.
@@ -2838,42 +2918,43 @@ export declare const BotProgressIndicatorMetadataSchema: GenMessage<BotProgressI
 /**
  * @generated from message whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata
  */
-export declare type BotProgressIndicatorMetadata_BotPlanningStepMetadata = Message$1<"whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata"> & {
-  /**
-   * @generated from field: optional string statusTitle = 1;
-   */
-  statusTitle: string;
+export declare type BotProgressIndicatorMetadata_BotPlanningStepMetadata =
+  Message$1<"whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata"> & {
+    /**
+     * @generated from field: optional string statusTitle = 1;
+     */
+    statusTitle: string;
 
-  /**
-   * @generated from field: optional string statusBody = 2;
-   */
-  statusBody: string;
+    /**
+     * @generated from field: optional string statusBody = 2;
+     */
+    statusBody: string;
 
-  /**
-   * @generated from field: repeated whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata sourcesMetadata = 3;
-   */
-  sourcesMetadata: BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourcesMetadata[];
+    /**
+     * @generated from field: repeated whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata sourcesMetadata = 3;
+     */
+    sourcesMetadata: BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourcesMetadata[];
 
-  /**
-   * @generated from field: optional whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.PlanningStepStatus status = 4;
-   */
-  status: BotProgressIndicatorMetadata_BotPlanningStepMetadata_PlanningStepStatus;
+    /**
+     * @generated from field: optional whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.PlanningStepStatus status = 4;
+     */
+    status: BotProgressIndicatorMetadata_BotPlanningStepMetadata_PlanningStepStatus;
 
-  /**
-   * @generated from field: optional bool isReasoning = 5;
-   */
-  isReasoning: boolean;
+    /**
+     * @generated from field: optional bool isReasoning = 5;
+     */
+    isReasoning: boolean;
 
-  /**
-   * @generated from field: optional bool isEnhancedSearch = 6;
-   */
-  isEnhancedSearch: boolean;
+    /**
+     * @generated from field: optional bool isEnhancedSearch = 6;
+     */
+    isEnhancedSearch: boolean;
 
-  /**
-   * @generated from field: repeated whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningStepSectionMetadata sections = 7;
-   */
-  sections: BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningStepSectionMetadata[];
-};
+    /**
+     * @generated from field: repeated whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningStepSectionMetadata sections = 7;
+     */
+    sections: BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningStepSectionMetadata[];
+  };
 
 /**
  * Describes the message whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.
@@ -2884,27 +2965,28 @@ export declare const BotProgressIndicatorMetadata_BotPlanningStepMetadataSchema:
 /**
  * @generated from message whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourceMetadata
  */
-export declare type BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourceMetadata = Message$1<"whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourceMetadata"> & {
-  /**
-   * @generated from field: optional string title = 1;
-   */
-  title: string;
+export declare type BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourceMetadata =
+  Message$1<"whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourceMetadata"> & {
+    /**
+     * @generated from field: optional string title = 1;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotSearchSourceProvider provider = 2;
-   */
-  provider: BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotSearchSourceProvider;
+    /**
+     * @generated from field: optional whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotSearchSourceProvider provider = 2;
+     */
+    provider: BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotSearchSourceProvider;
 
-  /**
-   * @generated from field: optional string sourceUrl = 3;
-   */
-  sourceUrl: string;
+    /**
+     * @generated from field: optional string sourceUrl = 3;
+     */
+    sourceUrl: string;
 
-  /**
-   * @generated from field: optional string favIconUrl = 4;
-   */
-  favIconUrl: string;
-};
+    /**
+     * @generated from field: optional string favIconUrl = 4;
+     */
+    favIconUrl: string;
+  };
 
 /**
  * Describes the message whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourceMetadata.
@@ -2915,22 +2997,23 @@ export declare const BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPla
 /**
  * @generated from message whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata
  */
-export declare type BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourcesMetadata = Message$1<"whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata"> & {
-  /**
-   * @generated from field: optional string sourceTitle = 1;
-   */
-  sourceTitle: string;
+export declare type BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourcesMetadata =
+  Message$1<"whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata"> & {
+    /**
+     * @generated from field: optional string sourceTitle = 1;
+     */
+    sourceTitle: string;
 
-  /**
-   * @generated from field: optional whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata.BotPlanningSearchSourceProvider provider = 2;
-   */
-  provider: BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourcesMetadata_BotPlanningSearchSourceProvider;
+    /**
+     * @generated from field: optional whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata.BotPlanningSearchSourceProvider provider = 2;
+     */
+    provider: BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourcesMetadata_BotPlanningSearchSourceProvider;
 
-  /**
-   * @generated from field: optional string sourceUrl = 3;
-   */
-  sourceUrl: string;
-};
+    /**
+     * @generated from field: optional string sourceUrl = 3;
+     */
+    sourceUrl: string;
+  };
 
 /**
  * Describes the message whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata.
@@ -2971,22 +3054,23 @@ export declare const BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPla
 /**
  * @generated from message whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningStepSectionMetadata
  */
-export declare type BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningStepSectionMetadata = Message$1<"whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningStepSectionMetadata"> & {
-  /**
-   * @generated from field: optional string sectionTitle = 1;
-   */
-  sectionTitle: string;
+export declare type BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningStepSectionMetadata =
+  Message$1<"whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningStepSectionMetadata"> & {
+    /**
+     * @generated from field: optional string sectionTitle = 1;
+     */
+    sectionTitle: string;
 
-  /**
-   * @generated from field: optional string sectionBody = 2;
-   */
-  sectionBody: string;
+    /**
+     * @generated from field: optional string sectionBody = 2;
+     */
+    sectionBody: string;
 
-  /**
-   * @generated from field: repeated whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourceMetadata sourcesMetadata = 3;
-   */
-  sourcesMetadata: BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourceMetadata[];
-};
+    /**
+     * @generated from field: repeated whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourceMetadata sourcesMetadata = 3;
+     */
+    sourcesMetadata: BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourceMetadata[];
+  };
 
 /**
  * Describes the message whatsapp.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningStepSectionMetadata.
@@ -3057,17 +3141,18 @@ export declare const BotProgressIndicatorMetadata_BotPlanningStepMetadata_Planni
 /**
  * @generated from message whatsapp.BotPromotionMessageMetadata
  */
-export declare type BotPromotionMessageMetadata = Message$1<"whatsapp.BotPromotionMessageMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.BotPromotionMessageMetadata.BotPromotionType promotionType = 1;
-   */
-  promotionType: BotPromotionMessageMetadata_BotPromotionType;
+export declare type BotPromotionMessageMetadata =
+  Message$1<"whatsapp.BotPromotionMessageMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.BotPromotionMessageMetadata.BotPromotionType promotionType = 1;
+     */
+    promotionType: BotPromotionMessageMetadata_BotPromotionType;
 
-  /**
-   * @generated from field: optional string buttonTitle = 2;
-   */
-  buttonTitle: string;
-};
+    /**
+     * @generated from field: optional string buttonTitle = 2;
+     */
+    buttonTitle: string;
+  };
 
 /**
  * Describes the message whatsapp.BotPromotionMessageMetadata.
@@ -3103,17 +3188,18 @@ export declare const BotPromotionMessageMetadata_BotPromotionTypeSchema: GenEnum
 /**
  * @generated from message whatsapp.BotPromptSuggestion
  */
-export declare type BotPromptSuggestion = Message$1<"whatsapp.BotPromptSuggestion"> & {
-  /**
-   * @generated from field: optional string prompt = 1;
-   */
-  prompt: string;
+export declare type BotPromptSuggestion =
+  Message$1<"whatsapp.BotPromptSuggestion"> & {
+    /**
+     * @generated from field: optional string prompt = 1;
+     */
+    prompt: string;
 
-  /**
-   * @generated from field: optional string promptId = 2;
-   */
-  promptId: string;
-};
+    /**
+     * @generated from field: optional string promptId = 2;
+     */
+    promptId: string;
+  };
 
 /**
  * Describes the message whatsapp.BotPromptSuggestion.
@@ -3124,12 +3210,13 @@ export declare const BotPromptSuggestionSchema: GenMessage<BotPromptSuggestion>;
 /**
  * @generated from message whatsapp.BotPromptSuggestions
  */
-export declare type BotPromptSuggestions = Message$1<"whatsapp.BotPromptSuggestions"> & {
-  /**
-   * @generated from field: repeated whatsapp.BotPromptSuggestion suggestions = 1;
-   */
-  suggestions: BotPromptSuggestion[];
-};
+export declare type BotPromptSuggestions =
+  Message$1<"whatsapp.BotPromptSuggestions"> & {
+    /**
+     * @generated from field: repeated whatsapp.BotPromptSuggestion suggestions = 1;
+     */
+    suggestions: BotPromptSuggestion[];
+  };
 
 /**
  * Describes the message whatsapp.BotPromptSuggestions.
@@ -3140,12 +3227,13 @@ export declare const BotPromptSuggestionsSchema: GenMessage<BotPromptSuggestions
 /**
  * @generated from message whatsapp.BotPttPromptMetadata
  */
-export declare type BotPttPromptMetadata = Message$1<"whatsapp.BotPttPromptMetadata"> & {
-  /**
-   * @generated from field: optional string transcript = 1;
-   */
-  transcript: string;
-};
+export declare type BotPttPromptMetadata =
+  Message$1<"whatsapp.BotPttPromptMetadata"> & {
+    /**
+     * @generated from field: optional string transcript = 1;
+     */
+    transcript: string;
+  };
 
 /**
  * Describes the message whatsapp.BotPttPromptMetadata.
@@ -3156,12 +3244,13 @@ export declare const BotPttPromptMetadataSchema: GenMessage<BotPttPromptMetadata
 /**
  * @generated from message whatsapp.BotQuotaMetadata
  */
-export declare type BotQuotaMetadata = Message$1<"whatsapp.BotQuotaMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.BotQuotaMetadata.BotFeatureQuotaMetadata botFeatureQuotaMetadata = 1;
-   */
-  botFeatureQuotaMetadata: BotQuotaMetadata_BotFeatureQuotaMetadata[];
-};
+export declare type BotQuotaMetadata =
+  Message$1<"whatsapp.BotQuotaMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.BotQuotaMetadata.BotFeatureQuotaMetadata botFeatureQuotaMetadata = 1;
+     */
+    botFeatureQuotaMetadata: BotQuotaMetadata_BotFeatureQuotaMetadata[];
+  };
 
 /**
  * Describes the message whatsapp.BotQuotaMetadata.
@@ -3172,22 +3261,23 @@ export declare const BotQuotaMetadataSchema: GenMessage<BotQuotaMetadata>;
 /**
  * @generated from message whatsapp.BotQuotaMetadata.BotFeatureQuotaMetadata
  */
-export declare type BotQuotaMetadata_BotFeatureQuotaMetadata = Message$1<"whatsapp.BotQuotaMetadata.BotFeatureQuotaMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.BotQuotaMetadata.BotFeatureQuotaMetadata.BotFeatureType featureType = 1;
-   */
-  featureType: BotQuotaMetadata_BotFeatureQuotaMetadata_BotFeatureType;
+export declare type BotQuotaMetadata_BotFeatureQuotaMetadata =
+  Message$1<"whatsapp.BotQuotaMetadata.BotFeatureQuotaMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.BotQuotaMetadata.BotFeatureQuotaMetadata.BotFeatureType featureType = 1;
+     */
+    featureType: BotQuotaMetadata_BotFeatureQuotaMetadata_BotFeatureType;
 
-  /**
-   * @generated from field: optional uint32 remainingQuota = 2;
-   */
-  remainingQuota: number;
+    /**
+     * @generated from field: optional uint32 remainingQuota = 2;
+     */
+    remainingQuota: number;
 
-  /**
-   * @generated from field: optional uint64 expirationTimestamp = 3;
-   */
-  expirationTimestamp: bigint;
-};
+    /**
+     * @generated from field: optional uint64 expirationTimestamp = 3;
+     */
+    expirationTimestamp: bigint;
+  };
 
 /**
  * Describes the message whatsapp.BotQuotaMetadata.BotFeatureQuotaMetadata.
@@ -3218,32 +3308,33 @@ export declare const BotQuotaMetadata_BotFeatureQuotaMetadata_BotFeatureTypeSche
 /**
  * @generated from message whatsapp.BotReminderMetadata
  */
-export declare type BotReminderMetadata = Message$1<"whatsapp.BotReminderMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey requestMessageKey = 1;
-   */
-  requestMessageKey?: MessageKey | undefined;
+export declare type BotReminderMetadata =
+  Message$1<"whatsapp.BotReminderMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey requestMessageKey = 1;
+     */
+    requestMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.BotReminderMetadata.ReminderAction action = 2;
-   */
-  action: BotReminderMetadata_ReminderAction;
+    /**
+     * @generated from field: optional whatsapp.BotReminderMetadata.ReminderAction action = 2;
+     */
+    action: BotReminderMetadata_ReminderAction;
 
-  /**
-   * @generated from field: optional string name = 3;
-   */
-  name: string;
+    /**
+     * @generated from field: optional string name = 3;
+     */
+    name: string;
 
-  /**
-   * @generated from field: optional uint64 nextTriggerTimestamp = 4;
-   */
-  nextTriggerTimestamp: bigint;
+    /**
+     * @generated from field: optional uint64 nextTriggerTimestamp = 4;
+     */
+    nextTriggerTimestamp: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.BotReminderMetadata.ReminderFrequency frequency = 5;
-   */
-  frequency: BotReminderMetadata_ReminderFrequency;
-};
+    /**
+     * @generated from field: optional whatsapp.BotReminderMetadata.ReminderFrequency frequency = 5;
+     */
+    frequency: BotReminderMetadata_ReminderFrequency;
+  };
 
 /**
  * Describes the message whatsapp.BotReminderMetadata.
@@ -3319,17 +3410,18 @@ export declare const BotReminderMetadata_ReminderFrequencySchema: GenEnum<BotRem
 /**
  * @generated from message whatsapp.BotRenderingConfigMetadata
  */
-export declare type BotRenderingConfigMetadata = Message$1<"whatsapp.BotRenderingConfigMetadata"> & {
-  /**
-   * @generated from field: optional string bloksVersioningId = 1;
-   */
-  bloksVersioningId: string;
+export declare type BotRenderingConfigMetadata =
+  Message$1<"whatsapp.BotRenderingConfigMetadata"> & {
+    /**
+     * @generated from field: optional string bloksVersioningId = 1;
+     */
+    bloksVersioningId: string;
 
-  /**
-   * @generated from field: optional double pixelDensity = 2;
-   */
-  pixelDensity: number;
-};
+    /**
+     * @generated from field: optional double pixelDensity = 2;
+     */
+    pixelDensity: number;
+  };
 
 /**
  * Describes the message whatsapp.BotRenderingConfigMetadata.
@@ -3340,12 +3432,13 @@ export declare const BotRenderingConfigMetadataSchema: GenMessage<BotRenderingCo
 /**
  * @generated from message whatsapp.BotRenderingMetadata
  */
-export declare type BotRenderingMetadata = Message$1<"whatsapp.BotRenderingMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.BotRenderingMetadata.Keyword keywords = 1;
-   */
-  keywords: BotRenderingMetadata_Keyword[];
-};
+export declare type BotRenderingMetadata =
+  Message$1<"whatsapp.BotRenderingMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.BotRenderingMetadata.Keyword keywords = 1;
+     */
+    keywords: BotRenderingMetadata_Keyword[];
+  };
 
 /**
  * Describes the message whatsapp.BotRenderingMetadata.
@@ -3356,17 +3449,18 @@ export declare const BotRenderingMetadataSchema: GenMessage<BotRenderingMetadata
 /**
  * @generated from message whatsapp.BotRenderingMetadata.Keyword
  */
-export declare type BotRenderingMetadata_Keyword = Message$1<"whatsapp.BotRenderingMetadata.Keyword"> & {
-  /**
-   * @generated from field: optional string value = 1;
-   */
-  value: string;
+export declare type BotRenderingMetadata_Keyword =
+  Message$1<"whatsapp.BotRenderingMetadata.Keyword"> & {
+    /**
+     * @generated from field: optional string value = 1;
+     */
+    value: string;
 
-  /**
-   * @generated from field: repeated string associatedPrompts = 2;
-   */
-  associatedPrompts: string[];
-};
+    /**
+     * @generated from field: repeated string associatedPrompts = 2;
+     */
+    associatedPrompts: string[];
+  };
 
 /**
  * Describes the message whatsapp.BotRenderingMetadata.Keyword.
@@ -3377,17 +3471,18 @@ export declare const BotRenderingMetadata_KeywordSchema: GenMessage<BotRendering
 /**
  * @generated from message whatsapp.BotResolvedToolCallMetadata
  */
-export declare type BotResolvedToolCallMetadata = Message$1<"whatsapp.BotResolvedToolCallMetadata"> & {
-  /**
-   * @generated from field: optional string toolCallId = 1;
-   */
-  toolCallId: string;
+export declare type BotResolvedToolCallMetadata =
+  Message$1<"whatsapp.BotResolvedToolCallMetadata"> & {
+    /**
+     * @generated from field: optional string toolCallId = 1;
+     */
+    toolCallId: string;
 
-  /**
-   * @generated from field: optional string resolutionDataSerialized = 2;
-   */
-  resolutionDataSerialized: string;
-};
+    /**
+     * @generated from field: optional string resolutionDataSerialized = 2;
+     */
+    resolutionDataSerialized: string;
+  };
 
 /**
  * Describes the message whatsapp.BotResolvedToolCallMetadata.
@@ -3398,17 +3493,18 @@ export declare const BotResolvedToolCallMetadataSchema: GenMessage<BotResolvedTo
 /**
  * @generated from message whatsapp.BotSessionMetadata
  */
-export declare type BotSessionMetadata = Message$1<"whatsapp.BotSessionMetadata"> & {
-  /**
-   * @generated from field: optional string sessionId = 1;
-   */
-  sessionId: string;
+export declare type BotSessionMetadata =
+  Message$1<"whatsapp.BotSessionMetadata"> & {
+    /**
+     * @generated from field: optional string sessionId = 1;
+     */
+    sessionId: string;
 
-  /**
-   * @generated from field: optional whatsapp.BotSessionSource sessionSource = 2;
-   */
-  sessionSource: BotSessionSource;
-};
+    /**
+     * @generated from field: optional whatsapp.BotSessionSource sessionSource = 2;
+     */
+    sessionSource: BotSessionSource;
+  };
 
 /**
  * Describes the message whatsapp.BotSessionMetadata.
@@ -3419,12 +3515,13 @@ export declare const BotSessionMetadataSchema: GenMessage<BotSessionMetadata>;
 /**
  * @generated from message whatsapp.BotSignatureVerificationMetadata
  */
-export declare type BotSignatureVerificationMetadata = Message$1<"whatsapp.BotSignatureVerificationMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.BotSignatureVerificationUseCaseProof proofs = 1;
-   */
-  proofs: BotSignatureVerificationUseCaseProof[];
-};
+export declare type BotSignatureVerificationMetadata =
+  Message$1<"whatsapp.BotSignatureVerificationMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.BotSignatureVerificationUseCaseProof proofs = 1;
+     */
+    proofs: BotSignatureVerificationUseCaseProof[];
+  };
 
 /**
  * Describes the message whatsapp.BotSignatureVerificationMetadata.
@@ -3435,32 +3532,33 @@ export declare const BotSignatureVerificationMetadataSchema: GenMessage<BotSigna
 /**
  * @generated from message whatsapp.BotSignatureVerificationUseCaseProof
  */
-export declare type BotSignatureVerificationUseCaseProof = Message$1<"whatsapp.BotSignatureVerificationUseCaseProof"> & {
-  /**
-   * @generated from field: optional int32 version = 1;
-   */
-  version: number;
+export declare type BotSignatureVerificationUseCaseProof =
+  Message$1<"whatsapp.BotSignatureVerificationUseCaseProof"> & {
+    /**
+     * @generated from field: optional int32 version = 1;
+     */
+    version: number;
 
-  /**
-   * @generated from field: optional whatsapp.BotSignatureVerificationUseCaseProof.BotSignatureUseCase useCase = 2;
-   */
-  useCase: BotSignatureVerificationUseCaseProof_BotSignatureUseCase;
+    /**
+     * @generated from field: optional whatsapp.BotSignatureVerificationUseCaseProof.BotSignatureUseCase useCase = 2;
+     */
+    useCase: BotSignatureVerificationUseCaseProof_BotSignatureUseCase;
 
-  /**
-   * @generated from field: optional bytes signature = 3;
-   */
-  signature: Uint8Array;
+    /**
+     * @generated from field: optional bytes signature = 3;
+     */
+    signature: Uint8Array;
 
-  /**
-   * @generated from field: repeated bytes certificateChain = 4;
-   */
-  certificateChain: Uint8Array[];
+    /**
+     * @generated from field: repeated bytes certificateChain = 4;
+     */
+    certificateChain: Uint8Array[];
 
-  /**
-   * @generated from field: repeated whatsapp.BotSignatureVerificationUseCaseProof.CertificateSKI certificateChainSki = 5;
-   */
-  certificateChainSki: BotSignatureVerificationUseCaseProof_CertificateSKI[];
-};
+    /**
+     * @generated from field: repeated whatsapp.BotSignatureVerificationUseCaseProof.CertificateSKI certificateChainSki = 5;
+     */
+    certificateChainSki: BotSignatureVerificationUseCaseProof_CertificateSKI[];
+  };
 
 /**
  * Describes the message whatsapp.BotSignatureVerificationUseCaseProof.
@@ -3471,17 +3569,18 @@ export declare const BotSignatureVerificationUseCaseProofSchema: GenMessage<BotS
 /**
  * @generated from message whatsapp.BotSignatureVerificationUseCaseProof.CertificateSKI
  */
-export declare type BotSignatureVerificationUseCaseProof_CertificateSKI = Message$1<"whatsapp.BotSignatureVerificationUseCaseProof.CertificateSKI"> & {
-  /**
-   * @generated from field: optional whatsapp.BotSignatureVerificationUseCaseProof.BotSignatureUseCase useCase = 1;
-   */
-  useCase: BotSignatureVerificationUseCaseProof_BotSignatureUseCase;
+export declare type BotSignatureVerificationUseCaseProof_CertificateSKI =
+  Message$1<"whatsapp.BotSignatureVerificationUseCaseProof.CertificateSKI"> & {
+    /**
+     * @generated from field: optional whatsapp.BotSignatureVerificationUseCaseProof.BotSignatureUseCase useCase = 1;
+     */
+    useCase: BotSignatureVerificationUseCaseProof_BotSignatureUseCase;
 
-  /**
-   * @generated from field: optional bytes ski = 2;
-   */
-  ski: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes ski = 2;
+     */
+    ski: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.BotSignatureVerificationUseCaseProof.CertificateSKI.
@@ -3532,12 +3631,13 @@ export declare const BotSignatureVerificationUseCaseProof_BotSignatureUseCaseSch
 /**
  * @generated from message whatsapp.BotSourcesMetadata
  */
-export declare type BotSourcesMetadata = Message$1<"whatsapp.BotSourcesMetadata"> & {
-  /**
-   * @generated from field: repeated whatsapp.BotSourcesMetadata.BotSourceItem sources = 1;
-   */
-  sources: BotSourcesMetadata_BotSourceItem[];
-};
+export declare type BotSourcesMetadata =
+  Message$1<"whatsapp.BotSourcesMetadata"> & {
+    /**
+     * @generated from field: repeated whatsapp.BotSourcesMetadata.BotSourceItem sources = 1;
+     */
+    sources: BotSourcesMetadata_BotSourceItem[];
+  };
 
 /**
  * Describes the message whatsapp.BotSourcesMetadata.
@@ -3548,42 +3648,43 @@ export declare const BotSourcesMetadataSchema: GenMessage<BotSourcesMetadata>;
 /**
  * @generated from message whatsapp.BotSourcesMetadata.BotSourceItem
  */
-export declare type BotSourcesMetadata_BotSourceItem = Message$1<"whatsapp.BotSourcesMetadata.BotSourceItem"> & {
-  /**
-   * @generated from field: optional whatsapp.BotSourcesMetadata.BotSourceItem.SourceProvider provider = 1;
-   */
-  provider: BotSourcesMetadata_BotSourceItem_SourceProvider;
+export declare type BotSourcesMetadata_BotSourceItem =
+  Message$1<"whatsapp.BotSourcesMetadata.BotSourceItem"> & {
+    /**
+     * @generated from field: optional whatsapp.BotSourcesMetadata.BotSourceItem.SourceProvider provider = 1;
+     */
+    provider: BotSourcesMetadata_BotSourceItem_SourceProvider;
 
-  /**
-   * @generated from field: optional string thumbnailCdnUrl = 2;
-   */
-  thumbnailCdnUrl: string;
+    /**
+     * @generated from field: optional string thumbnailCdnUrl = 2;
+     */
+    thumbnailCdnUrl: string;
 
-  /**
-   * @generated from field: optional string sourceProviderUrl = 3;
-   */
-  sourceProviderUrl: string;
+    /**
+     * @generated from field: optional string sourceProviderUrl = 3;
+     */
+    sourceProviderUrl: string;
 
-  /**
-   * @generated from field: optional string sourceQuery = 4;
-   */
-  sourceQuery: string;
+    /**
+     * @generated from field: optional string sourceQuery = 4;
+     */
+    sourceQuery: string;
 
-  /**
-   * @generated from field: optional string faviconCdnUrl = 5;
-   */
-  faviconCdnUrl: string;
+    /**
+     * @generated from field: optional string faviconCdnUrl = 5;
+     */
+    faviconCdnUrl: string;
 
-  /**
-   * @generated from field: optional uint32 citationNumber = 6;
-   */
-  citationNumber: number;
+    /**
+     * @generated from field: optional uint32 citationNumber = 6;
+     */
+    citationNumber: number;
 
-  /**
-   * @generated from field: optional string sourceTitle = 7;
-   */
-  sourceTitle: string;
-};
+    /**
+     * @generated from field: optional string sourceTitle = 7;
+     */
+    sourceTitle: string;
+  };
 
 /**
  * Describes the message whatsapp.BotSourcesMetadata.BotSourceItem.
@@ -3629,27 +3730,28 @@ export declare const BotSourcesMetadata_BotSourceItem_SourceProviderSchema: GenE
 /**
  * @generated from message whatsapp.BotSuggestedPromptMetadata
  */
-export declare type BotSuggestedPromptMetadata = Message$1<"whatsapp.BotSuggestedPromptMetadata"> & {
-  /**
-   * @generated from field: repeated string suggestedPrompts = 1;
-   */
-  suggestedPrompts: string[];
+export declare type BotSuggestedPromptMetadata =
+  Message$1<"whatsapp.BotSuggestedPromptMetadata"> & {
+    /**
+     * @generated from field: repeated string suggestedPrompts = 1;
+     */
+    suggestedPrompts: string[];
 
-  /**
-   * @generated from field: optional uint32 selectedPromptIndex = 2;
-   */
-  selectedPromptIndex: number;
+    /**
+     * @generated from field: optional uint32 selectedPromptIndex = 2;
+     */
+    selectedPromptIndex: number;
 
-  /**
-   * @generated from field: optional whatsapp.BotPromptSuggestions promptSuggestions = 3;
-   */
-  promptSuggestions?: BotPromptSuggestions | undefined;
+    /**
+     * @generated from field: optional whatsapp.BotPromptSuggestions promptSuggestions = 3;
+     */
+    promptSuggestions?: BotPromptSuggestions | undefined;
 
-  /**
-   * @generated from field: optional string selectedPromptId = 4;
-   */
-  selectedPromptId: string;
-};
+    /**
+     * @generated from field: optional string selectedPromptId = 4;
+     */
+    selectedPromptId: string;
+  };
 
 /**
  * Describes the message whatsapp.BotSuggestedPromptMetadata.
@@ -3660,17 +3762,18 @@ export declare const BotSuggestedPromptMetadataSchema: GenMessage<BotSuggestedPr
 /**
  * @generated from message whatsapp.BotUnifiedResponseMutation
  */
-export declare type BotUnifiedResponseMutation = Message$1<"whatsapp.BotUnifiedResponseMutation"> & {
-  /**
-   * @generated from field: optional whatsapp.BotUnifiedResponseMutation.SideBySideMetadata sbsMetadata = 1;
-   */
-  sbsMetadata?: BotUnifiedResponseMutation_SideBySideMetadata | undefined;
+export declare type BotUnifiedResponseMutation =
+  Message$1<"whatsapp.BotUnifiedResponseMutation"> & {
+    /**
+     * @generated from field: optional whatsapp.BotUnifiedResponseMutation.SideBySideMetadata sbsMetadata = 1;
+     */
+    sbsMetadata?: BotUnifiedResponseMutation_SideBySideMetadata | undefined;
 
-  /**
-   * @generated from field: repeated whatsapp.BotUnifiedResponseMutation.MediaDetailsMetadata mediaDetailsMetadataList = 2;
-   */
-  mediaDetailsMetadataList: BotUnifiedResponseMutation_MediaDetailsMetadata[];
-};
+    /**
+     * @generated from field: repeated whatsapp.BotUnifiedResponseMutation.MediaDetailsMetadata mediaDetailsMetadataList = 2;
+     */
+    mediaDetailsMetadataList: BotUnifiedResponseMutation_MediaDetailsMetadata[];
+  };
 
 /**
  * Describes the message whatsapp.BotUnifiedResponseMutation.
@@ -3681,22 +3784,23 @@ export declare const BotUnifiedResponseMutationSchema: GenMessage<BotUnifiedResp
 /**
  * @generated from message whatsapp.BotUnifiedResponseMutation.MediaDetailsMetadata
  */
-export declare type BotUnifiedResponseMutation_MediaDetailsMetadata = Message$1<"whatsapp.BotUnifiedResponseMutation.MediaDetailsMetadata"> & {
-  /**
-   * @generated from field: optional string id = 1;
-   */
-  id: string;
+export declare type BotUnifiedResponseMutation_MediaDetailsMetadata =
+  Message$1<"whatsapp.BotUnifiedResponseMutation.MediaDetailsMetadata"> & {
+    /**
+     * @generated from field: optional string id = 1;
+     */
+    id: string;
 
-  /**
-   * @generated from field: optional whatsapp.BotMediaMetadata highResMedia = 2;
-   */
-  highResMedia?: BotMediaMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.BotMediaMetadata highResMedia = 2;
+     */
+    highResMedia?: BotMediaMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.BotMediaMetadata previewMedia = 3;
-   */
-  previewMedia?: BotMediaMetadata | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.BotMediaMetadata previewMedia = 3;
+     */
+    previewMedia?: BotMediaMetadata | undefined;
+  };
 
 /**
  * Describes the message whatsapp.BotUnifiedResponseMutation.MediaDetailsMetadata.
@@ -3707,17 +3811,18 @@ export declare const BotUnifiedResponseMutation_MediaDetailsMetadataSchema: GenM
 /**
  * @generated from message whatsapp.BotUnifiedResponseMutation.SideBySideMetadata
  */
-export declare type BotUnifiedResponseMutation_SideBySideMetadata = Message$1<"whatsapp.BotUnifiedResponseMutation.SideBySideMetadata"> & {
-  /**
-   * @generated from field: optional string primaryResponseId = 1;
-   */
-  primaryResponseId: string;
+export declare type BotUnifiedResponseMutation_SideBySideMetadata =
+  Message$1<"whatsapp.BotUnifiedResponseMutation.SideBySideMetadata"> & {
+    /**
+     * @generated from field: optional string primaryResponseId = 1;
+     */
+    primaryResponseId: string;
 
-  /**
-   * @generated from field: optional bool surveyCtaHasRendered = 2;
-   */
-  surveyCtaHasRendered: boolean;
-};
+    /**
+     * @generated from field: optional bool surveyCtaHasRendered = 2;
+     */
+    surveyCtaHasRendered: boolean;
+  };
 
 /**
  * Describes the message whatsapp.BotUnifiedResponseMutation.SideBySideMetadata.
@@ -3814,17 +3919,18 @@ export declare const CallLogRecordSchema: GenMessage<CallLogRecord>;
 /**
  * @generated from message whatsapp.CallLogRecord.ParticipantInfo
  */
-export declare type CallLogRecord_ParticipantInfo = Message$1<"whatsapp.CallLogRecord.ParticipantInfo"> & {
-  /**
-   * @generated from field: optional string userJid = 1;
-   */
-  userJid: string;
+export declare type CallLogRecord_ParticipantInfo =
+  Message$1<"whatsapp.CallLogRecord.ParticipantInfo"> & {
+    /**
+     * @generated from field: optional string userJid = 1;
+     */
+    userJid: string;
 
-  /**
-   * @generated from field: optional whatsapp.CallLogRecord.CallResult callResult = 2;
-   */
-  callResult: CallLogRecord_CallResult;
-};
+    /**
+     * @generated from field: optional whatsapp.CallLogRecord.CallResult callResult = 2;
+     */
+    callResult: CallLogRecord_CallResult;
+  };
 
 /**
  * Describes the message whatsapp.CallLogRecord.ParticipantInfo.
@@ -3955,17 +4061,18 @@ export declare const CallLogRecord_SilenceReasonSchema: GenEnum<CallLogRecord_Si
 /**
  * @generated from message whatsapp.ChatLockSettings
  */
-export declare type ChatLockSettings = Message$1<"whatsapp.ChatLockSettings"> & {
-  /**
-   * @generated from field: optional bool hideLockedChats = 1;
-   */
-  hideLockedChats: boolean;
+export declare type ChatLockSettings =
+  Message$1<"whatsapp.ChatLockSettings"> & {
+    /**
+     * @generated from field: optional bool hideLockedChats = 1;
+     */
+    hideLockedChats: boolean;
 
-  /**
-   * @generated from field: optional whatsapp.UserPassword secretCode = 2;
-   */
-  secretCode?: UserPassword | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.UserPassword secretCode = 2;
+     */
+    secretCode?: UserPassword | undefined;
+  };
 
 /**
  * Describes the message whatsapp.ChatLockSettings.
@@ -4023,17 +4130,18 @@ export declare const CoexStateSyncSchema: GenMessage<CoexStateSync>;
 /**
  * @generated from message whatsapp.CoexStateSync.CollectionMutations
  */
-export declare type CoexStateSync_CollectionMutations = Message$1<"whatsapp.CoexStateSync.CollectionMutations"> & {
-  /**
-   * @generated from field: optional string collection = 1;
-   */
-  collection: string;
+export declare type CoexStateSync_CollectionMutations =
+  Message$1<"whatsapp.CoexStateSync.CollectionMutations"> & {
+    /**
+     * @generated from field: optional string collection = 1;
+     */
+    collection: string;
 
-  /**
-   * @generated from field: repeated whatsapp.CoexStateSync.Mutation mutations = 2;
-   */
-  mutations: CoexStateSync_Mutation[];
-};
+    /**
+     * @generated from field: repeated whatsapp.CoexStateSync.Mutation mutations = 2;
+     */
+    mutations: CoexStateSync_Mutation[];
+  };
 
 /**
  * Describes the message whatsapp.CoexStateSync.CollectionMutations.
@@ -4044,27 +4152,28 @@ export declare const CoexStateSync_CollectionMutationsSchema: GenMessage<CoexSta
 /**
  * @generated from message whatsapp.CoexStateSync.Mutation
  */
-export declare type CoexStateSync_Mutation = Message$1<"whatsapp.CoexStateSync.Mutation"> & {
-  /**
-   * @generated from field: optional whatsapp.SyncdIndex index = 1;
-   */
-  index?: SyncdIndex | undefined;
+export declare type CoexStateSync_Mutation =
+  Message$1<"whatsapp.CoexStateSync.Mutation"> & {
+    /**
+     * @generated from field: optional whatsapp.SyncdIndex index = 1;
+     */
+    index?: SyncdIndex | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.SyncdValue value = 2;
-   */
-  value?: SyncdValue | undefined;
+    /**
+     * @generated from field: optional whatsapp.SyncdValue value = 2;
+     */
+    value?: SyncdValue | undefined;
 
-  /**
-   * @generated from field: optional uint64 dirtyVersion = 3;
-   */
-  dirtyVersion: bigint;
+    /**
+     * @generated from field: optional uint64 dirtyVersion = 3;
+     */
+    dirtyVersion: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.SyncdMutation.SyncdOperation operation = 4;
-   */
-  operation: SyncdMutation_SyncdOperation;
-};
+    /**
+     * @generated from field: optional whatsapp.SyncdMutation.SyncdOperation operation = 4;
+     */
+    operation: SyncdMutation_SyncdOperation;
+  };
 
 /**
  * Describes the message whatsapp.CoexStateSync.Mutation.
@@ -4240,12 +4349,14 @@ export declare type ContextInfo = Message$1<"whatsapp.ContextInfo"> & {
   /**
    * @generated from field: optional whatsapp.ContextInfo.ForwardedNewsletterMessageInfo forwardedNewsletterMessageInfo = 43;
    */
-  forwardedNewsletterMessageInfo?: ContextInfo_ForwardedNewsletterMessageInfo | undefined;
+  forwardedNewsletterMessageInfo?:
+    ContextInfo_ForwardedNewsletterMessageInfo | undefined;
 
   /**
    * @generated from field: optional whatsapp.ContextInfo.BusinessMessageForwardInfo businessMessageForwardInfo = 44;
    */
-  businessMessageForwardInfo?: ContextInfo_BusinessMessageForwardInfo | undefined;
+  businessMessageForwardInfo?:
+    ContextInfo_BusinessMessageForwardInfo | undefined;
 
   /**
    * @generated from field: optional string smbClientCampaignId = 45;
@@ -4350,7 +4461,8 @@ export declare type ContextInfo = Message$1<"whatsapp.ContextInfo"> & {
   /**
    * @generated from field: optional whatsapp.ContextInfo.QuestionReplyQuotedMessage questionReplyQuotedMessage = 68;
    */
-  questionReplyQuotedMessage?: ContextInfo_QuestionReplyQuotedMessage | undefined;
+  questionReplyQuotedMessage?:
+    ContextInfo_QuestionReplyQuotedMessage | undefined;
 
   /**
    * @generated from field: optional whatsapp.ContextInfo.StatusAudienceMetadata statusAudienceMetadata = 69;
@@ -4427,27 +4539,28 @@ export declare const ContextInfoSchema: GenMessage<ContextInfo>;
 /**
  * @generated from message whatsapp.ContextInfo.AdReplyInfo
  */
-export declare type ContextInfo_AdReplyInfo = Message$1<"whatsapp.ContextInfo.AdReplyInfo"> & {
-  /**
-   * @generated from field: optional string advertiserName = 1;
-   */
-  advertiserName: string;
+export declare type ContextInfo_AdReplyInfo =
+  Message$1<"whatsapp.ContextInfo.AdReplyInfo"> & {
+    /**
+     * @generated from field: optional string advertiserName = 1;
+     */
+    advertiserName: string;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo.AdReplyInfo.MediaType mediaType = 2;
-   */
-  mediaType: ContextInfo_AdReplyInfo_MediaType;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo.AdReplyInfo.MediaType mediaType = 2;
+     */
+    mediaType: ContextInfo_AdReplyInfo_MediaType;
 
-  /**
-   * @generated from field: optional bytes jpegThumbnail = 16;
-   */
-  jpegThumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes jpegThumbnail = 16;
+     */
+    jpegThumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional string caption = 17;
-   */
-  caption: string;
-};
+    /**
+     * @generated from field: optional string caption = 17;
+     */
+    caption: string;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.AdReplyInfo.
@@ -4483,37 +4596,40 @@ export declare const ContextInfo_AdReplyInfo_MediaTypeSchema: GenEnum<ContextInf
 /**
  * @generated from message whatsapp.ContextInfo.BusinessInteractionPills
  */
-export declare type ContextInfo_BusinessInteractionPills = Message$1<"whatsapp.ContextInfo.BusinessInteractionPills"> & {
-  /**
-   * @generated from field: optional string businessJid = 1;
-   */
-  businessJid: string;
+export declare type ContextInfo_BusinessInteractionPills =
+  Message$1<"whatsapp.ContextInfo.BusinessInteractionPills"> & {
+    /**
+     * @generated from field: optional string businessJid = 1;
+     */
+    businessJid: string;
 
-  /**
-   * @generated from field: repeated whatsapp.ContextInfo.BusinessInteractionPills.Pill pills = 2;
-   */
-  pills: ContextInfo_BusinessInteractionPills_Pill[];
+    /**
+     * @generated from field: repeated whatsapp.ContextInfo.BusinessInteractionPills.Pill pills = 2;
+     */
+    pills: ContextInfo_BusinessInteractionPills_Pill[];
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo.BusinessInteractionPills.EntryPoint entryPoint = 3;
-   */
-  entryPoint: ContextInfo_BusinessInteractionPills_EntryPoint;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo.BusinessInteractionPills.EntryPoint entryPoint = 3;
+     */
+    entryPoint: ContextInfo_BusinessInteractionPills_EntryPoint;
 
-  /**
-   * @generated from field: optional bytes signedPayload = 4;
-   */
-  signedPayload: Uint8Array;
+    /**
+     * @generated from field: optional bytes signedPayload = 4;
+     */
+    signedPayload: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.BotSignatureVerificationMetadata signatureEnvelope = 5;
-   */
-  signatureEnvelope?: BotSignatureVerificationMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.BotSignatureVerificationMetadata signatureEnvelope = 5;
+     */
+    signatureEnvelope?: BotSignatureVerificationMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo.BusinessInteractionPills.UnauthenticatedBusinessMetadata unauthenticatedBusinessMetadata = 6;
-   */
-  unauthenticatedBusinessMetadata?: ContextInfo_BusinessInteractionPills_UnauthenticatedBusinessMetadata | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo.BusinessInteractionPills.UnauthenticatedBusinessMetadata unauthenticatedBusinessMetadata = 6;
+     */
+    unauthenticatedBusinessMetadata?:
+      | ContextInfo_BusinessInteractionPills_UnauthenticatedBusinessMetadata
+      | undefined;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.BusinessInteractionPills.
@@ -4524,17 +4640,18 @@ export declare const ContextInfo_BusinessInteractionPillsSchema: GenMessage<Cont
 /**
  * @generated from message whatsapp.ContextInfo.BusinessInteractionPills.Pill
  */
-export declare type ContextInfo_BusinessInteractionPills_Pill = Message$1<"whatsapp.ContextInfo.BusinessInteractionPills.Pill"> & {
-  /**
-   * @generated from field: optional whatsapp.ContextInfo.BusinessInteractionPills.PillType pillType = 1;
-   */
-  pillType: ContextInfo_BusinessInteractionPills_PillType;
+export declare type ContextInfo_BusinessInteractionPills_Pill =
+  Message$1<"whatsapp.ContextInfo.BusinessInteractionPills.Pill"> & {
+    /**
+     * @generated from field: optional whatsapp.ContextInfo.BusinessInteractionPills.PillType pillType = 1;
+     */
+    pillType: ContextInfo_BusinessInteractionPills_PillType;
 
-  /**
-   * @generated from field: optional string actionUrl = 2;
-   */
-  actionUrl: string;
-};
+    /**
+     * @generated from field: optional string actionUrl = 2;
+     */
+    actionUrl: string;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.BusinessInteractionPills.Pill.
@@ -4545,27 +4662,28 @@ export declare const ContextInfo_BusinessInteractionPills_PillSchema: GenMessage
 /**
  * @generated from message whatsapp.ContextInfo.BusinessInteractionPills.UnauthenticatedBusinessMetadata
  */
-export declare type ContextInfo_BusinessInteractionPills_UnauthenticatedBusinessMetadata = Message$1<"whatsapp.ContextInfo.BusinessInteractionPills.UnauthenticatedBusinessMetadata"> & {
-  /**
-   * @generated from field: optional string businessName = 1;
-   */
-  businessName: string;
+export declare type ContextInfo_BusinessInteractionPills_UnauthenticatedBusinessMetadata =
+  Message$1<"whatsapp.ContextInfo.BusinessInteractionPills.UnauthenticatedBusinessMetadata"> & {
+    /**
+     * @generated from field: optional string businessName = 1;
+     */
+    businessName: string;
 
-  /**
-   * @generated from field: optional string businessCategory = 2;
-   */
-  businessCategory: string;
+    /**
+     * @generated from field: optional string businessCategory = 2;
+     */
+    businessCategory: string;
 
-  /**
-   * @generated from field: optional bool businessIsOpen = 3;
-   */
-  businessIsOpen: boolean;
+    /**
+     * @generated from field: optional bool businessIsOpen = 3;
+     */
+    businessIsOpen: boolean;
 
-  /**
-   * @generated from field: optional int64 businessIsOpenSnapshotMs = 4;
-   */
-  businessIsOpenSnapshotMs: bigint;
-};
+    /**
+     * @generated from field: optional int64 businessIsOpenSnapshotMs = 4;
+     */
+    businessIsOpenSnapshotMs: bigint;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.BusinessInteractionPills.UnauthenticatedBusinessMetadata.
@@ -4691,12 +4809,13 @@ export declare const ContextInfo_BusinessInteractionPills_PillTypeSchema: GenEnu
 /**
  * @generated from message whatsapp.ContextInfo.BusinessMessageForwardInfo
  */
-export declare type ContextInfo_BusinessMessageForwardInfo = Message$1<"whatsapp.ContextInfo.BusinessMessageForwardInfo"> & {
-  /**
-   * @generated from field: optional string businessOwnerJid = 1;
-   */
-  businessOwnerJid: string;
-};
+export declare type ContextInfo_BusinessMessageForwardInfo =
+  Message$1<"whatsapp.ContextInfo.BusinessMessageForwardInfo"> & {
+    /**
+     * @generated from field: optional string businessOwnerJid = 1;
+     */
+    businessOwnerJid: string;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.BusinessMessageForwardInfo.
@@ -4707,27 +4826,28 @@ export declare const ContextInfo_BusinessMessageForwardInfoSchema: GenMessage<Co
 /**
  * @generated from message whatsapp.ContextInfo.DataSharingContext
  */
-export declare type ContextInfo_DataSharingContext = Message$1<"whatsapp.ContextInfo.DataSharingContext"> & {
-  /**
-   * @generated from field: optional bool showMmDisclosure = 1;
-   */
-  showMmDisclosure: boolean;
+export declare type ContextInfo_DataSharingContext =
+  Message$1<"whatsapp.ContextInfo.DataSharingContext"> & {
+    /**
+     * @generated from field: optional bool showMmDisclosure = 1;
+     */
+    showMmDisclosure: boolean;
 
-  /**
-   * @generated from field: optional string encryptedSignalTokenConsented = 2;
-   */
-  encryptedSignalTokenConsented: string;
+    /**
+     * @generated from field: optional string encryptedSignalTokenConsented = 2;
+     */
+    encryptedSignalTokenConsented: string;
 
-  /**
-   * @generated from field: repeated whatsapp.ContextInfo.DataSharingContext.Parameters parameters = 3;
-   */
-  parameters: ContextInfo_DataSharingContext_Parameters[];
+    /**
+     * @generated from field: repeated whatsapp.ContextInfo.DataSharingContext.Parameters parameters = 3;
+     */
+    parameters: ContextInfo_DataSharingContext_Parameters[];
 
-  /**
-   * @generated from field: optional int32 dataSharingFlags = 4;
-   */
-  dataSharingFlags: number;
-};
+    /**
+     * @generated from field: optional int32 dataSharingFlags = 4;
+     */
+    dataSharingFlags: number;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.DataSharingContext.
@@ -4738,32 +4858,33 @@ export declare const ContextInfo_DataSharingContextSchema: GenMessage<ContextInf
 /**
  * @generated from message whatsapp.ContextInfo.DataSharingContext.Parameters
  */
-export declare type ContextInfo_DataSharingContext_Parameters = Message$1<"whatsapp.ContextInfo.DataSharingContext.Parameters"> & {
-  /**
-   * @generated from field: optional string key = 1;
-   */
-  key: string;
+export declare type ContextInfo_DataSharingContext_Parameters =
+  Message$1<"whatsapp.ContextInfo.DataSharingContext.Parameters"> & {
+    /**
+     * @generated from field: optional string key = 1;
+     */
+    key: string;
 
-  /**
-   * @generated from field: optional string stringData = 2;
-   */
-  stringData: string;
+    /**
+     * @generated from field: optional string stringData = 2;
+     */
+    stringData: string;
 
-  /**
-   * @generated from field: optional int64 intData = 3;
-   */
-  intData: bigint;
+    /**
+     * @generated from field: optional int64 intData = 3;
+     */
+    intData: bigint;
 
-  /**
-   * @generated from field: optional float floatData = 4;
-   */
-  floatData: number;
+    /**
+     * @generated from field: optional float floatData = 4;
+     */
+    floatData: number;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo.DataSharingContext.Parameters contents = 5;
-   */
-  contents?: ContextInfo_DataSharingContext_Parameters | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo.DataSharingContext.Parameters contents = 5;
+     */
+    contents?: ContextInfo_DataSharingContext_Parameters | undefined;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.DataSharingContext.Parameters.
@@ -4774,167 +4895,168 @@ export declare const ContextInfo_DataSharingContext_ParametersSchema: GenMessage
 /**
  * @generated from message whatsapp.ContextInfo.ExternalAdReplyInfo
  */
-export declare type ContextInfo_ExternalAdReplyInfo = Message$1<"whatsapp.ContextInfo.ExternalAdReplyInfo"> & {
-  /**
-   * @generated from field: optional string title = 1;
-   */
-  title: string;
+export declare type ContextInfo_ExternalAdReplyInfo =
+  Message$1<"whatsapp.ContextInfo.ExternalAdReplyInfo"> & {
+    /**
+     * @generated from field: optional string title = 1;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional string body = 2;
-   */
-  body: string;
+    /**
+     * @generated from field: optional string body = 2;
+     */
+    body: string;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo.ExternalAdReplyInfo.MediaType mediaType = 3;
-   */
-  mediaType: ContextInfo_ExternalAdReplyInfo_MediaType;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo.ExternalAdReplyInfo.MediaType mediaType = 3;
+     */
+    mediaType: ContextInfo_ExternalAdReplyInfo_MediaType;
 
-  /**
-   * @generated from field: optional string thumbnailUrl = 4;
-   */
-  thumbnailUrl: string;
+    /**
+     * @generated from field: optional string thumbnailUrl = 4;
+     */
+    thumbnailUrl: string;
 
-  /**
-   * @generated from field: optional string mediaUrl = 5;
-   */
-  mediaUrl: string;
+    /**
+     * @generated from field: optional string mediaUrl = 5;
+     */
+    mediaUrl: string;
 
-  /**
-   * @generated from field: optional bytes thumbnail = 6;
-   */
-  thumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnail = 6;
+     */
+    thumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional string sourceType = 7;
-   */
-  sourceType: string;
+    /**
+     * @generated from field: optional string sourceType = 7;
+     */
+    sourceType: string;
 
-  /**
-   * @generated from field: optional string sourceId = 8;
-   */
-  sourceId: string;
+    /**
+     * @generated from field: optional string sourceId = 8;
+     */
+    sourceId: string;
 
-  /**
-   * @generated from field: optional string sourceUrl = 9;
-   */
-  sourceUrl: string;
+    /**
+     * @generated from field: optional string sourceUrl = 9;
+     */
+    sourceUrl: string;
 
-  /**
-   * @generated from field: optional bool containsAutoReply = 10;
-   */
-  containsAutoReply: boolean;
+    /**
+     * @generated from field: optional bool containsAutoReply = 10;
+     */
+    containsAutoReply: boolean;
 
-  /**
-   * @generated from field: optional bool renderLargerThumbnail = 11;
-   */
-  renderLargerThumbnail: boolean;
+    /**
+     * @generated from field: optional bool renderLargerThumbnail = 11;
+     */
+    renderLargerThumbnail: boolean;
 
-  /**
-   * @generated from field: optional bool showAdAttribution = 12;
-   */
-  showAdAttribution: boolean;
+    /**
+     * @generated from field: optional bool showAdAttribution = 12;
+     */
+    showAdAttribution: boolean;
 
-  /**
-   * @generated from field: optional string ctwaClid = 13;
-   */
-  ctwaClid: string;
+    /**
+     * @generated from field: optional string ctwaClid = 13;
+     */
+    ctwaClid: string;
 
-  /**
-   * @generated from field: optional string ref = 14;
-   */
-  ref: string;
+    /**
+     * @generated from field: optional string ref = 14;
+     */
+    ref: string;
 
-  /**
-   * @generated from field: optional bool clickToWhatsappCall = 15;
-   */
-  clickToWhatsappCall: boolean;
+    /**
+     * @generated from field: optional bool clickToWhatsappCall = 15;
+     */
+    clickToWhatsappCall: boolean;
 
-  /**
-   * @generated from field: optional bool adContextPreviewDismissed = 16;
-   */
-  adContextPreviewDismissed: boolean;
+    /**
+     * @generated from field: optional bool adContextPreviewDismissed = 16;
+     */
+    adContextPreviewDismissed: boolean;
 
-  /**
-   * @generated from field: optional string sourceApp = 17;
-   */
-  sourceApp: string;
+    /**
+     * @generated from field: optional string sourceApp = 17;
+     */
+    sourceApp: string;
 
-  /**
-   * @generated from field: optional bool automatedGreetingMessageShown = 18;
-   */
-  automatedGreetingMessageShown: boolean;
+    /**
+     * @generated from field: optional bool automatedGreetingMessageShown = 18;
+     */
+    automatedGreetingMessageShown: boolean;
 
-  /**
-   * @generated from field: optional string greetingMessageBody = 19;
-   */
-  greetingMessageBody: string;
+    /**
+     * @generated from field: optional string greetingMessageBody = 19;
+     */
+    greetingMessageBody: string;
 
-  /**
-   * @generated from field: optional string ctaPayload = 20;
-   */
-  ctaPayload: string;
+    /**
+     * @generated from field: optional string ctaPayload = 20;
+     */
+    ctaPayload: string;
 
-  /**
-   * @generated from field: optional bool disableNudge = 21;
-   */
-  disableNudge: boolean;
+    /**
+     * @generated from field: optional bool disableNudge = 21;
+     */
+    disableNudge: boolean;
 
-  /**
-   * @generated from field: optional string originalImageUrl = 22;
-   */
-  originalImageUrl: string;
+    /**
+     * @generated from field: optional string originalImageUrl = 22;
+     */
+    originalImageUrl: string;
 
-  /**
-   * @generated from field: optional string automatedGreetingMessageCtaType = 23;
-   */
-  automatedGreetingMessageCtaType: string;
+    /**
+     * @generated from field: optional string automatedGreetingMessageCtaType = 23;
+     */
+    automatedGreetingMessageCtaType: string;
 
-  /**
-   * @generated from field: optional bool wtwaAdFormat = 24;
-   */
-  wtwaAdFormat: boolean;
+    /**
+     * @generated from field: optional bool wtwaAdFormat = 24;
+     */
+    wtwaAdFormat: boolean;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo.ExternalAdReplyInfo.AdType adType = 25;
-   */
-  adType: ContextInfo_ExternalAdReplyInfo_AdType;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo.ExternalAdReplyInfo.AdType adType = 25;
+     */
+    adType: ContextInfo_ExternalAdReplyInfo_AdType;
 
-  /**
-   * @generated from field: optional string wtwaWebsiteUrl = 26;
-   */
-  wtwaWebsiteUrl: string;
+    /**
+     * @generated from field: optional string wtwaWebsiteUrl = 26;
+     */
+    wtwaWebsiteUrl: string;
 
-  /**
-   * @generated from field: optional string adPreviewUrl = 27;
-   */
-  adPreviewUrl: string;
+    /**
+     * @generated from field: optional string adPreviewUrl = 27;
+     */
+    adPreviewUrl: string;
 
-  /**
-   * @generated from field: optional bool containsCtwaFlowsAutoReply = 28;
-   */
-  containsCtwaFlowsAutoReply: boolean;
+    /**
+     * @generated from field: optional bool containsCtwaFlowsAutoReply = 28;
+     */
+    containsCtwaFlowsAutoReply: boolean;
 
-  /**
-   * @generated from field: optional int32 agmThumbnailStrategy = 29;
-   */
-  agmThumbnailStrategy: number;
+    /**
+     * @generated from field: optional int32 agmThumbnailStrategy = 29;
+     */
+    agmThumbnailStrategy: number;
 
-  /**
-   * @generated from field: optional int32 agmTitleStrategy = 30;
-   */
-  agmTitleStrategy: number;
+    /**
+     * @generated from field: optional int32 agmTitleStrategy = 30;
+     */
+    agmTitleStrategy: number;
 
-  /**
-   * @generated from field: optional int32 agmSubtitleStrategy = 31;
-   */
-  agmSubtitleStrategy: number;
+    /**
+     * @generated from field: optional int32 agmSubtitleStrategy = 31;
+     */
+    agmSubtitleStrategy: number;
 
-  /**
-   * @generated from field: optional int32 agmHeaderInteractionStrategy = 32;
-   */
-  agmHeaderInteractionStrategy: number;
-};
+    /**
+     * @generated from field: optional int32 agmHeaderInteractionStrategy = 32;
+     */
+    agmHeaderInteractionStrategy: number;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.ExternalAdReplyInfo.
@@ -4990,32 +5112,33 @@ export declare const ContextInfo_ExternalAdReplyInfo_MediaTypeSchema: GenEnum<Co
 /**
  * @generated from message whatsapp.ContextInfo.FeatureEligibilities
  */
-export declare type ContextInfo_FeatureEligibilities = Message$1<"whatsapp.ContextInfo.FeatureEligibilities"> & {
-  /**
-   * @generated from field: optional bool cannotBeReactedTo = 1 [default = false];
-   */
-  cannotBeReactedTo: boolean;
+export declare type ContextInfo_FeatureEligibilities =
+  Message$1<"whatsapp.ContextInfo.FeatureEligibilities"> & {
+    /**
+     * @generated from field: optional bool cannotBeReactedTo = 1 [default = false];
+     */
+    cannotBeReactedTo: boolean;
 
-  /**
-   * @generated from field: optional bool cannotBeRanked = 2 [default = false];
-   */
-  cannotBeRanked: boolean;
+    /**
+     * @generated from field: optional bool cannotBeRanked = 2 [default = false];
+     */
+    cannotBeRanked: boolean;
 
-  /**
-   * @generated from field: optional bool canRequestFeedback = 3 [default = false];
-   */
-  canRequestFeedback: boolean;
+    /**
+     * @generated from field: optional bool canRequestFeedback = 3 [default = false];
+     */
+    canRequestFeedback: boolean;
 
-  /**
-   * @generated from field: optional bool canBeReshared = 4 [default = false];
-   */
-  canBeReshared: boolean;
+    /**
+     * @generated from field: optional bool canBeReshared = 4 [default = false];
+     */
+    canBeReshared: boolean;
 
-  /**
-   * @generated from field: optional bool canReceiveMultiReact = 5 [default = false];
-   */
-  canReceiveMultiReact: boolean;
-};
+    /**
+     * @generated from field: optional bool canReceiveMultiReact = 5 [default = false];
+     */
+    canReceiveMultiReact: boolean;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.FeatureEligibilities.
@@ -5026,37 +5149,38 @@ export declare const ContextInfo_FeatureEligibilitiesSchema: GenMessage<ContextI
 /**
  * @generated from message whatsapp.ContextInfo.ForwardedNewsletterMessageInfo
  */
-export declare type ContextInfo_ForwardedNewsletterMessageInfo = Message$1<"whatsapp.ContextInfo.ForwardedNewsletterMessageInfo"> & {
-  /**
-   * @generated from field: optional string newsletterJid = 1;
-   */
-  newsletterJid: string;
+export declare type ContextInfo_ForwardedNewsletterMessageInfo =
+  Message$1<"whatsapp.ContextInfo.ForwardedNewsletterMessageInfo"> & {
+    /**
+     * @generated from field: optional string newsletterJid = 1;
+     */
+    newsletterJid: string;
 
-  /**
-   * @generated from field: optional int32 serverMessageId = 2;
-   */
-  serverMessageId: number;
+    /**
+     * @generated from field: optional int32 serverMessageId = 2;
+     */
+    serverMessageId: number;
 
-  /**
-   * @generated from field: optional string newsletterName = 3;
-   */
-  newsletterName: string;
+    /**
+     * @generated from field: optional string newsletterName = 3;
+     */
+    newsletterName: string;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo.ForwardedNewsletterMessageInfo.ContentType contentType = 4;
-   */
-  contentType: ContextInfo_ForwardedNewsletterMessageInfo_ContentType;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo.ForwardedNewsletterMessageInfo.ContentType contentType = 4;
+     */
+    contentType: ContextInfo_ForwardedNewsletterMessageInfo_ContentType;
 
-  /**
-   * @generated from field: optional string accessibilityText = 5;
-   */
-  accessibilityText: string;
+    /**
+     * @generated from field: optional string accessibilityText = 5;
+     */
+    accessibilityText: string;
 
-  /**
-   * @generated from field: optional string profileName = 6;
-   */
-  profileName: string;
-};
+    /**
+     * @generated from field: optional string profileName = 6;
+     */
+    profileName: string;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.ForwardedNewsletterMessageInfo.
@@ -5092,12 +5216,13 @@ export declare const ContextInfo_ForwardedNewsletterMessageInfo_ContentTypeSchem
 /**
  * @generated from message whatsapp.ContextInfo.InstagramThreadLink
  */
-export declare type ContextInfo_InstagramThreadLink = Message$1<"whatsapp.ContextInfo.InstagramThreadLink"> & {
-  /**
-   * @generated from field: optional string url = 1;
-   */
-  url: string;
-};
+export declare type ContextInfo_InstagramThreadLink =
+  Message$1<"whatsapp.ContextInfo.InstagramThreadLink"> & {
+    /**
+     * @generated from field: optional string url = 1;
+     */
+    url: string;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.InstagramThreadLink.
@@ -5108,12 +5233,13 @@ export declare const ContextInfo_InstagramThreadLinkSchema: GenMessage<ContextIn
 /**
  * @generated from message whatsapp.ContextInfo.PartiallySelectedContent
  */
-export declare type ContextInfo_PartiallySelectedContent = Message$1<"whatsapp.ContextInfo.PartiallySelectedContent"> & {
-  /**
-   * @generated from field: optional string text = 1;
-   */
-  text: string;
-};
+export declare type ContextInfo_PartiallySelectedContent =
+  Message$1<"whatsapp.ContextInfo.PartiallySelectedContent"> & {
+    /**
+     * @generated from field: optional string text = 1;
+     */
+    text: string;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.PartiallySelectedContent.
@@ -5124,22 +5250,23 @@ export declare const ContextInfo_PartiallySelectedContentSchema: GenMessage<Cont
 /**
  * @generated from message whatsapp.ContextInfo.QuestionReplyQuotedMessage
  */
-export declare type ContextInfo_QuestionReplyQuotedMessage = Message$1<"whatsapp.ContextInfo.QuestionReplyQuotedMessage"> & {
-  /**
-   * @generated from field: optional int32 serverQuestionId = 1;
-   */
-  serverQuestionId: number;
+export declare type ContextInfo_QuestionReplyQuotedMessage =
+  Message$1<"whatsapp.ContextInfo.QuestionReplyQuotedMessage"> & {
+    /**
+     * @generated from field: optional int32 serverQuestionId = 1;
+     */
+    serverQuestionId: number;
 
-  /**
-   * @generated from field: optional whatsapp.Message quotedQuestion = 2;
-   */
-  quotedQuestion?: Message | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message quotedQuestion = 2;
+     */
+    quotedQuestion?: Message | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message quotedResponse = 3;
-   */
-  quotedResponse?: Message | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message quotedResponse = 3;
+     */
+    quotedResponse?: Message | undefined;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.QuestionReplyQuotedMessage.
@@ -5150,22 +5277,23 @@ export declare const ContextInfo_QuestionReplyQuotedMessageSchema: GenMessage<Co
 /**
  * @generated from message whatsapp.ContextInfo.StatusAudienceMetadata
  */
-export declare type ContextInfo_StatusAudienceMetadata = Message$1<"whatsapp.ContextInfo.StatusAudienceMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.ContextInfo.StatusAudienceMetadata.AudienceType audienceType = 1;
-   */
-  audienceType: ContextInfo_StatusAudienceMetadata_AudienceType;
+export declare type ContextInfo_StatusAudienceMetadata =
+  Message$1<"whatsapp.ContextInfo.StatusAudienceMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.ContextInfo.StatusAudienceMetadata.AudienceType audienceType = 1;
+     */
+    audienceType: ContextInfo_StatusAudienceMetadata_AudienceType;
 
-  /**
-   * @generated from field: optional string listName = 2;
-   */
-  listName: string;
+    /**
+     * @generated from field: optional string listName = 2;
+     */
+    listName: string;
 
-  /**
-   * @generated from field: optional string listEmoji = 3;
-   */
-  listEmoji: string;
-};
+    /**
+     * @generated from field: optional string listEmoji = 3;
+     */
+    listEmoji: string;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.StatusAudienceMetadata.
@@ -5196,17 +5324,18 @@ export declare const ContextInfo_StatusAudienceMetadata_AudienceTypeSchema: GenE
 /**
  * @generated from message whatsapp.ContextInfo.UTMInfo
  */
-export declare type ContextInfo_UTMInfo = Message$1<"whatsapp.ContextInfo.UTMInfo"> & {
-  /**
-   * @generated from field: optional string utmSource = 1;
-   */
-  utmSource: string;
+export declare type ContextInfo_UTMInfo =
+  Message$1<"whatsapp.ContextInfo.UTMInfo"> & {
+    /**
+     * @generated from field: optional string utmSource = 1;
+     */
+    utmSource: string;
 
-  /**
-   * @generated from field: optional string utmCampaign = 2;
-   */
-  utmCampaign: string;
-};
+    /**
+     * @generated from field: optional string utmCampaign = 2;
+     */
+    utmCampaign: string;
+  };
 
 /**
  * Describes the message whatsapp.ContextInfo.UTMInfo.
@@ -5818,47 +5947,48 @@ export declare const Conversation_GroupAppealStatusSchema: GenEnum<Conversation_
 /**
  * @generated from message whatsapp.DeviceListMetadata
  */
-export declare type DeviceListMetadata = Message$1<"whatsapp.DeviceListMetadata"> & {
-  /**
-   * @generated from field: optional bytes senderKeyHash = 1;
-   */
-  senderKeyHash: Uint8Array;
+export declare type DeviceListMetadata =
+  Message$1<"whatsapp.DeviceListMetadata"> & {
+    /**
+     * @generated from field: optional bytes senderKeyHash = 1;
+     */
+    senderKeyHash: Uint8Array;
 
-  /**
-   * @generated from field: optional uint64 senderTimestamp = 2;
-   */
-  senderTimestamp: bigint;
+    /**
+     * @generated from field: optional uint64 senderTimestamp = 2;
+     */
+    senderTimestamp: bigint;
 
-  /**
-   * @generated from field: repeated uint32 senderKeyIndexes = 3 [packed = true];
-   */
-  senderKeyIndexes: number[];
+    /**
+     * @generated from field: repeated uint32 senderKeyIndexes = 3 [packed = true];
+     */
+    senderKeyIndexes: number[];
 
-  /**
-   * @generated from field: optional whatsapp.ADVEncryptionType senderAccountType = 4 [default = E2EE];
-   */
-  senderAccountType: ADVEncryptionType;
+    /**
+     * @generated from field: optional whatsapp.ADVEncryptionType senderAccountType = 4 [default = E2EE];
+     */
+    senderAccountType: ADVEncryptionType;
 
-  /**
-   * @generated from field: optional whatsapp.ADVEncryptionType receiverAccountType = 5 [default = E2EE];
-   */
-  receiverAccountType: ADVEncryptionType;
+    /**
+     * @generated from field: optional whatsapp.ADVEncryptionType receiverAccountType = 5 [default = E2EE];
+     */
+    receiverAccountType: ADVEncryptionType;
 
-  /**
-   * @generated from field: optional bytes recipientKeyHash = 8;
-   */
-  recipientKeyHash: Uint8Array;
+    /**
+     * @generated from field: optional bytes recipientKeyHash = 8;
+     */
+    recipientKeyHash: Uint8Array;
 
-  /**
-   * @generated from field: optional uint64 recipientTimestamp = 9;
-   */
-  recipientTimestamp: bigint;
+    /**
+     * @generated from field: optional uint64 recipientTimestamp = 9;
+     */
+    recipientTimestamp: bigint;
 
-  /**
-   * @generated from field: repeated uint32 recipientKeyIndexes = 10 [packed = true];
-   */
-  recipientKeyIndexes: number[];
-};
+    /**
+     * @generated from field: repeated uint32 recipientKeyIndexes = 10 [packed = true];
+     */
+    recipientKeyIndexes: number[];
+  };
 
 /**
  * Describes the message whatsapp.DeviceListMetadata.
@@ -5869,8 +5999,7 @@ export declare const DeviceListMetadataSchema: GenMessage<DeviceListMetadata>;
 /**
  * @generated from message whatsapp.DeviceProps
  */
-export declare type DeviceProps = Message$1<"whatsapp.DeviceProps"> & {
-};
+export declare type DeviceProps = Message$1<"whatsapp.DeviceProps"> & {};
 
 /**
  * Describes the message whatsapp.DeviceProps.
@@ -5881,132 +6010,133 @@ export declare const DevicePropsSchema: GenMessage<DeviceProps>;
 /**
  * @generated from message whatsapp.DeviceProps.HistorySyncConfig
  */
-export declare type DeviceProps_HistorySyncConfig = Message$1<"whatsapp.DeviceProps.HistorySyncConfig"> & {
-  /**
-   * @generated from field: optional uint32 fullSyncDaysLimit = 1;
-   */
-  fullSyncDaysLimit: number;
+export declare type DeviceProps_HistorySyncConfig =
+  Message$1<"whatsapp.DeviceProps.HistorySyncConfig"> & {
+    /**
+     * @generated from field: optional uint32 fullSyncDaysLimit = 1;
+     */
+    fullSyncDaysLimit: number;
 
-  /**
-   * @generated from field: optional uint32 fullSyncSizeMbLimit = 2;
-   */
-  fullSyncSizeMbLimit: number;
+    /**
+     * @generated from field: optional uint32 fullSyncSizeMbLimit = 2;
+     */
+    fullSyncSizeMbLimit: number;
 
-  /**
-   * @generated from field: optional uint32 storageQuotaMb = 3;
-   */
-  storageQuotaMb: number;
+    /**
+     * @generated from field: optional uint32 storageQuotaMb = 3;
+     */
+    storageQuotaMb: number;
 
-  /**
-   * @generated from field: optional bool inlineInitialPayloadInE2EeMsg = 4;
-   */
-  inlineInitialPayloadInE2EeMsg: boolean;
+    /**
+     * @generated from field: optional bool inlineInitialPayloadInE2EeMsg = 4;
+     */
+    inlineInitialPayloadInE2EeMsg: boolean;
 
-  /**
-   * @generated from field: optional uint32 recentSyncDaysLimit = 5;
-   */
-  recentSyncDaysLimit: number;
+    /**
+     * @generated from field: optional uint32 recentSyncDaysLimit = 5;
+     */
+    recentSyncDaysLimit: number;
 
-  /**
-   * @generated from field: optional bool supportCallLogHistory = 6;
-   */
-  supportCallLogHistory: boolean;
+    /**
+     * @generated from field: optional bool supportCallLogHistory = 6;
+     */
+    supportCallLogHistory: boolean;
 
-  /**
-   * @generated from field: optional bool supportBotUserAgentChatHistory = 7;
-   */
-  supportBotUserAgentChatHistory: boolean;
+    /**
+     * @generated from field: optional bool supportBotUserAgentChatHistory = 7;
+     */
+    supportBotUserAgentChatHistory: boolean;
 
-  /**
-   * @generated from field: optional bool supportCagReactionsAndPolls = 8;
-   */
-  supportCagReactionsAndPolls: boolean;
+    /**
+     * @generated from field: optional bool supportCagReactionsAndPolls = 8;
+     */
+    supportCagReactionsAndPolls: boolean;
 
-  /**
-   * @generated from field: optional bool supportBizHostedMsg = 9;
-   */
-  supportBizHostedMsg: boolean;
+    /**
+     * @generated from field: optional bool supportBizHostedMsg = 9;
+     */
+    supportBizHostedMsg: boolean;
 
-  /**
-   * @generated from field: optional bool supportRecentSyncChunkMessageCountTuning = 10;
-   */
-  supportRecentSyncChunkMessageCountTuning: boolean;
+    /**
+     * @generated from field: optional bool supportRecentSyncChunkMessageCountTuning = 10;
+     */
+    supportRecentSyncChunkMessageCountTuning: boolean;
 
-  /**
-   * @generated from field: optional bool supportHostedGroupMsg = 11;
-   */
-  supportHostedGroupMsg: boolean;
+    /**
+     * @generated from field: optional bool supportHostedGroupMsg = 11;
+     */
+    supportHostedGroupMsg: boolean;
 
-  /**
-   * @generated from field: optional bool supportFbidBotChatHistory = 12;
-   */
-  supportFbidBotChatHistory: boolean;
+    /**
+     * @generated from field: optional bool supportFbidBotChatHistory = 12;
+     */
+    supportFbidBotChatHistory: boolean;
 
-  /**
-   * @generated from field: optional bool supportAddOnHistorySyncMigration = 13;
-   */
-  supportAddOnHistorySyncMigration: boolean;
+    /**
+     * @generated from field: optional bool supportAddOnHistorySyncMigration = 13;
+     */
+    supportAddOnHistorySyncMigration: boolean;
 
-  /**
-   * @generated from field: optional bool supportMessageAssociation = 14;
-   */
-  supportMessageAssociation: boolean;
+    /**
+     * @generated from field: optional bool supportMessageAssociation = 14;
+     */
+    supportMessageAssociation: boolean;
 
-  /**
-   * @generated from field: optional bool supportGroupHistory = 15;
-   */
-  supportGroupHistory: boolean;
+    /**
+     * @generated from field: optional bool supportGroupHistory = 15;
+     */
+    supportGroupHistory: boolean;
 
-  /**
-   * @generated from field: optional bool onDemandReady = 16;
-   */
-  onDemandReady: boolean;
+    /**
+     * @generated from field: optional bool onDemandReady = 16;
+     */
+    onDemandReady: boolean;
 
-  /**
-   * @generated from field: optional bool supportGuestChat = 17;
-   */
-  supportGuestChat: boolean;
+    /**
+     * @generated from field: optional bool supportGuestChat = 17;
+     */
+    supportGuestChat: boolean;
 
-  /**
-   * @generated from field: optional bool completeOnDemandReady = 18;
-   */
-  completeOnDemandReady: boolean;
+    /**
+     * @generated from field: optional bool completeOnDemandReady = 18;
+     */
+    completeOnDemandReady: boolean;
 
-  /**
-   * @generated from field: optional uint32 thumbnailSyncDaysLimit = 19;
-   */
-  thumbnailSyncDaysLimit: number;
+    /**
+     * @generated from field: optional uint32 thumbnailSyncDaysLimit = 19;
+     */
+    thumbnailSyncDaysLimit: number;
 
-  /**
-   * @generated from field: optional uint32 initialSyncMaxMessagesPerChat = 20;
-   */
-  initialSyncMaxMessagesPerChat: number;
+    /**
+     * @generated from field: optional uint32 initialSyncMaxMessagesPerChat = 20;
+     */
+    initialSyncMaxMessagesPerChat: number;
 
-  /**
-   * @generated from field: optional bool supportManusHistory = 21;
-   */
-  supportManusHistory: boolean;
+    /**
+     * @generated from field: optional bool supportManusHistory = 21;
+     */
+    supportManusHistory: boolean;
 
-  /**
-   * @generated from field: optional bool supportHatchHistory = 22;
-   */
-  supportHatchHistory: boolean;
+    /**
+     * @generated from field: optional bool supportHatchHistory = 22;
+     */
+    supportHatchHistory: boolean;
 
-  /**
-   * @generated from field: repeated string supportedBotChannelFbids = 23;
-   */
-  supportedBotChannelFbids: string[];
+    /**
+     * @generated from field: repeated string supportedBotChannelFbids = 23;
+     */
+    supportedBotChannelFbids: string[];
 
-  /**
-   * @generated from field: optional bool supportInlineContacts = 24;
-   */
-  supportInlineContacts: boolean;
+    /**
+     * @generated from field: optional bool supportInlineContacts = 24;
+     */
+    supportInlineContacts: boolean;
 
-  /**
-   * @generated from field: optional bool supportNewsletter = 25;
-   */
-  supportNewsletter: boolean;
-};
+    /**
+     * @generated from field: optional bool supportNewsletter = 25;
+     */
+    supportNewsletter: boolean;
+  };
 
 /**
  * Describes the message whatsapp.DeviceProps.HistorySyncConfig.
@@ -6017,27 +6147,28 @@ export declare const DeviceProps_HistorySyncConfigSchema: GenMessage<DeviceProps
 /**
  * @generated from message whatsapp.DisappearingMode
  */
-export declare type DisappearingMode = Message$1<"whatsapp.DisappearingMode"> & {
-  /**
-   * @generated from field: optional whatsapp.DisappearingMode.Initiator initiator = 1;
-   */
-  initiator: DisappearingMode_Initiator;
+export declare type DisappearingMode =
+  Message$1<"whatsapp.DisappearingMode"> & {
+    /**
+     * @generated from field: optional whatsapp.DisappearingMode.Initiator initiator = 1;
+     */
+    initiator: DisappearingMode_Initiator;
 
-  /**
-   * @generated from field: optional whatsapp.DisappearingMode.Trigger trigger = 2;
-   */
-  trigger: DisappearingMode_Trigger;
+    /**
+     * @generated from field: optional whatsapp.DisappearingMode.Trigger trigger = 2;
+     */
+    trigger: DisappearingMode_Trigger;
 
-  /**
-   * @generated from field: optional string initiatorDeviceJid = 3;
-   */
-  initiatorDeviceJid: string;
+    /**
+     * @generated from field: optional string initiatorDeviceJid = 3;
+     */
+    initiatorDeviceJid: string;
 
-  /**
-   * @generated from field: optional bool initiatedByMe = 4;
-   */
-  initiatedByMe: boolean;
-};
+    /**
+     * @generated from field: optional bool initiatedByMe = 4;
+     */
+    initiatedByMe: boolean;
+  };
 
 /**
  * Describes the message whatsapp.DisappearingMode.
@@ -6122,19 +6253,22 @@ export declare type EmbeddedContent = Message$1<"whatsapp.EmbeddedContent"> & {
   /**
    * @generated from oneof whatsapp.EmbeddedContent.content
    */
-  content: {
-    /**
-     * @generated from field: whatsapp.EmbeddedMessage embeddedMessage = 1;
-     */
-    value: EmbeddedMessage;
-    case: "embeddedMessage";
-  } | {
-    /**
-     * @generated from field: whatsapp.EmbeddedMusic embeddedMusic = 2;
-     */
-    value: EmbeddedMusic;
-    case: "embeddedMusic";
-  } | { case: undefined; value?: undefined };
+  content:
+    | {
+        /**
+         * @generated from field: whatsapp.EmbeddedMessage embeddedMessage = 1;
+         */
+        value: EmbeddedMessage;
+        case: "embeddedMessage";
+      }
+    | {
+        /**
+         * @generated from field: whatsapp.EmbeddedMusic embeddedMusic = 2;
+         */
+        value: EmbeddedMusic;
+        case: "embeddedMusic";
+      }
+    | { case: undefined; value?: undefined };
 };
 
 /**
@@ -6248,12 +6382,13 @@ export declare const EmbeddedMusicSchema: GenMessage<EmbeddedMusic>;
 /**
  * @generated from message whatsapp.EventAdditionalMetadata
  */
-export declare type EventAdditionalMetadata = Message$1<"whatsapp.EventAdditionalMetadata"> & {
-  /**
-   * @generated from field: optional bool isStale = 1;
-   */
-  isStale: boolean;
-};
+export declare type EventAdditionalMetadata =
+  Message$1<"whatsapp.EventAdditionalMetadata"> & {
+    /**
+     * @generated from field: optional bool isStale = 1;
+     */
+    isStale: boolean;
+  };
 
 /**
  * Describes the message whatsapp.EventAdditionalMetadata.
@@ -6295,22 +6430,23 @@ export declare const EventResponseSchema: GenMessage<EventResponse>;
 /**
  * @generated from message whatsapp.ForwardedAIBotMessageInfo
  */
-export declare type ForwardedAIBotMessageInfo = Message$1<"whatsapp.ForwardedAIBotMessageInfo"> & {
-  /**
-   * @generated from field: optional string botName = 1;
-   */
-  botName: string;
+export declare type ForwardedAIBotMessageInfo =
+  Message$1<"whatsapp.ForwardedAIBotMessageInfo"> & {
+    /**
+     * @generated from field: optional string botName = 1;
+     */
+    botName: string;
 
-  /**
-   * @generated from field: optional string botJid = 2;
-   */
-  botJid: string;
+    /**
+     * @generated from field: optional string botJid = 2;
+     */
+    botJid: string;
 
-  /**
-   * @generated from field: optional string creatorName = 3;
-   */
-  creatorName: string;
-};
+    /**
+     * @generated from field: optional string creatorName = 3;
+     */
+    creatorName: string;
+  };
 
 /**
  * Describes the message whatsapp.ForwardedAIBotMessageInfo.
@@ -6432,17 +6568,18 @@ export declare const GlobalSettingsSchema: GenMessage<GlobalSettings>;
 /**
  * @generated from message whatsapp.GroupHistoryBundleInfo
  */
-export declare type GroupHistoryBundleInfo = Message$1<"whatsapp.GroupHistoryBundleInfo"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.MessageHistoryBundle deprecatedMessageHistoryBundle = 1;
-   */
-  deprecatedMessageHistoryBundle?: Message_MessageHistoryBundle | undefined;
+export declare type GroupHistoryBundleInfo =
+  Message$1<"whatsapp.GroupHistoryBundleInfo"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.MessageHistoryBundle deprecatedMessageHistoryBundle = 1;
+     */
+    deprecatedMessageHistoryBundle?: Message_MessageHistoryBundle | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.GroupHistoryBundleInfo.ProcessState processState = 2;
-   */
-  processState: GroupHistoryBundleInfo_ProcessState;
-};
+    /**
+     * @generated from field: optional whatsapp.GroupHistoryBundleInfo.ProcessState processState = 2;
+     */
+    processState: GroupHistoryBundleInfo_ProcessState;
+  };
 
 /**
  * Describes the message whatsapp.GroupHistoryBundleInfo.
@@ -6493,17 +6630,18 @@ export declare const GroupHistoryBundleInfo_ProcessStateSchema: GenEnum<GroupHis
 /**
  * @generated from message whatsapp.GroupHistoryIndividualMessageInfo
  */
-export declare type GroupHistoryIndividualMessageInfo = Message$1<"whatsapp.GroupHistoryIndividualMessageInfo"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey bundleMessageKey = 1;
-   */
-  bundleMessageKey?: MessageKey | undefined;
+export declare type GroupHistoryIndividualMessageInfo =
+  Message$1<"whatsapp.GroupHistoryIndividualMessageInfo"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey bundleMessageKey = 1;
+     */
+    bundleMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional bool editedAfterReceivedAsHistory = 2;
-   */
-  editedAfterReceivedAsHistory: boolean;
-};
+    /**
+     * @generated from field: optional bool editedAfterReceivedAsHistory = 2;
+     */
+    editedAfterReceivedAsHistory: boolean;
+  };
 
 /**
  * Describes the message whatsapp.GroupHistoryIndividualMessageInfo.
@@ -6535,22 +6673,23 @@ export declare const GroupMentionSchema: GenMessage<GroupMention>;
 /**
  * @generated from message whatsapp.GroupParticipant
  */
-export declare type GroupParticipant = Message$1<"whatsapp.GroupParticipant"> & {
-  /**
-   * @generated from field: required string userJid = 1;
-   */
-  userJid: string;
+export declare type GroupParticipant =
+  Message$1<"whatsapp.GroupParticipant"> & {
+    /**
+     * @generated from field: required string userJid = 1;
+     */
+    userJid: string;
 
-  /**
-   * @generated from field: optional whatsapp.GroupParticipant.Rank rank = 2;
-   */
-  rank: GroupParticipant_Rank;
+    /**
+     * @generated from field: optional whatsapp.GroupParticipant.Rank rank = 2;
+     */
+    rank: GroupParticipant_Rank;
 
-  /**
-   * @generated from field: optional whatsapp.MemberLabel memberLabel = 3;
-   */
-  memberLabel?: MemberLabel | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.MemberLabel memberLabel = 3;
+     */
+    memberLabel?: MemberLabel | undefined;
+  };
 
 /**
  * Describes the message whatsapp.GroupParticipant.
@@ -6586,12 +6725,13 @@ export declare const GroupParticipant_RankSchema: GenEnum<GroupParticipant_Rank>
 /**
  * @generated from message whatsapp.GroupRootKeyShare
  */
-export declare type GroupRootKeyShare = Message$1<"whatsapp.GroupRootKeyShare"> & {
-  /**
-   * @generated from field: repeated whatsapp.GroupRootKeyShareEntry keys = 1;
-   */
-  keys: GroupRootKeyShareEntry[];
-};
+export declare type GroupRootKeyShare =
+  Message$1<"whatsapp.GroupRootKeyShare"> & {
+    /**
+     * @generated from field: repeated whatsapp.GroupRootKeyShareEntry keys = 1;
+     */
+    keys: GroupRootKeyShareEntry[];
+  };
 
 /**
  * Describes the message whatsapp.GroupRootKeyShare.
@@ -6602,27 +6742,28 @@ export declare const GroupRootKeyShareSchema: GenMessage<GroupRootKeyShare>;
 /**
  * @generated from message whatsapp.GroupRootKeyShareEntry
  */
-export declare type GroupRootKeyShareEntry = Message$1<"whatsapp.GroupRootKeyShareEntry"> & {
-  /**
-   * @generated from field: optional bytes groupRootKey = 1;
-   */
-  groupRootKey: Uint8Array;
+export declare type GroupRootKeyShareEntry =
+  Message$1<"whatsapp.GroupRootKeyShareEntry"> & {
+    /**
+     * @generated from field: optional bytes groupRootKey = 1;
+     */
+    groupRootKey: Uint8Array;
 
-  /**
-   * @generated from field: optional string keyId = 2;
-   */
-  keyId: string;
+    /**
+     * @generated from field: optional string keyId = 2;
+     */
+    keyId: string;
 
-  /**
-   * @generated from field: optional int64 expiryTimestampMs = 3;
-   */
-  expiryTimestampMs: bigint;
+    /**
+     * @generated from field: optional int64 expiryTimestampMs = 3;
+     */
+    expiryTimestampMs: bigint;
 
-  /**
-   * @generated from field: optional int64 createdTimestampMs = 4;
-   */
-  createdTimestampMs: bigint;
-};
+    /**
+     * @generated from field: optional int64 createdTimestampMs = 4;
+     */
+    createdTimestampMs: bigint;
+  };
 
 /**
  * Describes the message whatsapp.GroupRootKeyShareEntry.
@@ -6633,22 +6774,23 @@ export declare const GroupRootKeyShareEntrySchema: GenMessage<GroupRootKeyShareE
 /**
  * @generated from message whatsapp.HatchMetadataSync
  */
-export declare type HatchMetadataSync = Message$1<"whatsapp.HatchMetadataSync"> & {
-  /**
-   * @generated from field: optional bytes data = 1;
-   */
-  data: Uint8Array;
+export declare type HatchMetadataSync =
+  Message$1<"whatsapp.HatchMetadataSync"> & {
+    /**
+     * @generated from field: optional bytes data = 1;
+     */
+    data: Uint8Array;
 
-  /**
-   * @generated from field: optional int64 timestampMs = 2;
-   */
-  timestampMs: bigint;
+    /**
+     * @generated from field: optional int64 timestampMs = 2;
+     */
+    timestampMs: bigint;
 
-  /**
-   * @generated from field: optional string requestId = 3;
-   */
-  requestId: string;
-};
+    /**
+     * @generated from field: optional string requestId = 3;
+     */
+    requestId: string;
+  };
 
 /**
  * Describes the message whatsapp.HatchMetadataSync.
@@ -6856,35 +6998,40 @@ export declare const HistorySyncMsgSchema: GenMessage<HistorySyncMsg>;
 /**
  * @generated from message whatsapp.HydratedTemplateButton
  */
-export declare type HydratedTemplateButton = Message$1<"whatsapp.HydratedTemplateButton"> & {
-  /**
-   * @generated from field: optional uint32 index = 4;
-   */
-  index: number;
+export declare type HydratedTemplateButton =
+  Message$1<"whatsapp.HydratedTemplateButton"> & {
+    /**
+     * @generated from field: optional uint32 index = 4;
+     */
+    index: number;
 
-  /**
-   * @generated from oneof whatsapp.HydratedTemplateButton.hydratedButton
-   */
-  hydratedButton: {
     /**
-     * @generated from field: whatsapp.HydratedTemplateButton.HydratedQuickReplyButton quickReplyButton = 1;
+     * @generated from oneof whatsapp.HydratedTemplateButton.hydratedButton
      */
-    value: HydratedTemplateButton_HydratedQuickReplyButton;
-    case: "quickReplyButton";
-  } | {
-    /**
-     * @generated from field: whatsapp.HydratedTemplateButton.HydratedURLButton urlButton = 2;
-     */
-    value: HydratedTemplateButton_HydratedURLButton;
-    case: "urlButton";
-  } | {
-    /**
-     * @generated from field: whatsapp.HydratedTemplateButton.HydratedCallButton callButton = 3;
-     */
-    value: HydratedTemplateButton_HydratedCallButton;
-    case: "callButton";
-  } | { case: undefined; value?: undefined };
-};
+    hydratedButton:
+      | {
+          /**
+           * @generated from field: whatsapp.HydratedTemplateButton.HydratedQuickReplyButton quickReplyButton = 1;
+           */
+          value: HydratedTemplateButton_HydratedQuickReplyButton;
+          case: "quickReplyButton";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.HydratedTemplateButton.HydratedURLButton urlButton = 2;
+           */
+          value: HydratedTemplateButton_HydratedURLButton;
+          case: "urlButton";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.HydratedTemplateButton.HydratedCallButton callButton = 3;
+           */
+          value: HydratedTemplateButton_HydratedCallButton;
+          case: "callButton";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.HydratedTemplateButton.
@@ -6895,17 +7042,18 @@ export declare const HydratedTemplateButtonSchema: GenMessage<HydratedTemplateBu
 /**
  * @generated from message whatsapp.HydratedTemplateButton.HydratedCallButton
  */
-export declare type HydratedTemplateButton_HydratedCallButton = Message$1<"whatsapp.HydratedTemplateButton.HydratedCallButton"> & {
-  /**
-   * @generated from field: optional string displayText = 1;
-   */
-  displayText: string;
+export declare type HydratedTemplateButton_HydratedCallButton =
+  Message$1<"whatsapp.HydratedTemplateButton.HydratedCallButton"> & {
+    /**
+     * @generated from field: optional string displayText = 1;
+     */
+    displayText: string;
 
-  /**
-   * @generated from field: optional string phoneNumber = 2;
-   */
-  phoneNumber: string;
-};
+    /**
+     * @generated from field: optional string phoneNumber = 2;
+     */
+    phoneNumber: string;
+  };
 
 /**
  * Describes the message whatsapp.HydratedTemplateButton.HydratedCallButton.
@@ -6916,17 +7064,18 @@ export declare const HydratedTemplateButton_HydratedCallButtonSchema: GenMessage
 /**
  * @generated from message whatsapp.HydratedTemplateButton.HydratedQuickReplyButton
  */
-export declare type HydratedTemplateButton_HydratedQuickReplyButton = Message$1<"whatsapp.HydratedTemplateButton.HydratedQuickReplyButton"> & {
-  /**
-   * @generated from field: optional string displayText = 1;
-   */
-  displayText: string;
+export declare type HydratedTemplateButton_HydratedQuickReplyButton =
+  Message$1<"whatsapp.HydratedTemplateButton.HydratedQuickReplyButton"> & {
+    /**
+     * @generated from field: optional string displayText = 1;
+     */
+    displayText: string;
 
-  /**
-   * @generated from field: optional string id = 2;
-   */
-  id: string;
-};
+    /**
+     * @generated from field: optional string id = 2;
+     */
+    id: string;
+  };
 
 /**
  * Describes the message whatsapp.HydratedTemplateButton.HydratedQuickReplyButton.
@@ -6937,27 +7086,28 @@ export declare const HydratedTemplateButton_HydratedQuickReplyButtonSchema: GenM
 /**
  * @generated from message whatsapp.HydratedTemplateButton.HydratedURLButton
  */
-export declare type HydratedTemplateButton_HydratedURLButton = Message$1<"whatsapp.HydratedTemplateButton.HydratedURLButton"> & {
-  /**
-   * @generated from field: optional string displayText = 1;
-   */
-  displayText: string;
+export declare type HydratedTemplateButton_HydratedURLButton =
+  Message$1<"whatsapp.HydratedTemplateButton.HydratedURLButton"> & {
+    /**
+     * @generated from field: optional string displayText = 1;
+     */
+    displayText: string;
 
-  /**
-   * @generated from field: optional string url = 2;
-   */
-  url: string;
+    /**
+     * @generated from field: optional string url = 2;
+     */
+    url: string;
 
-  /**
-   * @generated from field: optional string consentedUsersUrl = 3;
-   */
-  consentedUsersUrl: string;
+    /**
+     * @generated from field: optional string consentedUsersUrl = 3;
+     */
+    consentedUsersUrl: string;
 
-  /**
-   * @generated from field: optional whatsapp.HydratedTemplateButton.HydratedURLButton.WebviewPresentationType webviewPresentation = 4;
-   */
-  webviewPresentation: HydratedTemplateButton_HydratedURLButton_WebviewPresentationType;
-};
+    /**
+     * @generated from field: optional whatsapp.HydratedTemplateButton.HydratedURLButton.WebviewPresentationType webviewPresentation = 4;
+     */
+    webviewPresentation: HydratedTemplateButton_HydratedURLButton_WebviewPresentationType;
+  };
 
 /**
  * Describes the message whatsapp.HydratedTemplateButton.HydratedURLButton.
@@ -6993,17 +7143,18 @@ export declare const HydratedTemplateButton_HydratedURLButton_WebviewPresentatio
 /**
  * @generated from message whatsapp.IdentityVerificationState
  */
-export declare type IdentityVerificationState = Message$1<"whatsapp.IdentityVerificationState"> & {
-  /**
-   * @generated from field: optional bool verified = 1;
-   */
-  verified: boolean;
+export declare type IdentityVerificationState =
+  Message$1<"whatsapp.IdentityVerificationState"> & {
+    /**
+     * @generated from field: optional bool verified = 1;
+     */
+    verified: boolean;
 
-  /**
-   * @generated from field: optional uint64 actionSeq = 2;
-   */
-  actionSeq: bigint;
-};
+    /**
+     * @generated from field: optional uint64 actionSeq = 2;
+     */
+    actionSeq: bigint;
+  };
 
 /**
  * Describes the message whatsapp.IdentityVerificationState.
@@ -7014,97 +7165,98 @@ export declare const IdentityVerificationStateSchema: GenMessage<IdentityVerific
 /**
  * @generated from message whatsapp.InThreadSurveyMetadata
  */
-export declare type InThreadSurveyMetadata = Message$1<"whatsapp.InThreadSurveyMetadata"> & {
-  /**
-   * @generated from field: optional string tessaSessionId = 1;
-   */
-  tessaSessionId: string;
+export declare type InThreadSurveyMetadata =
+  Message$1<"whatsapp.InThreadSurveyMetadata"> & {
+    /**
+     * @generated from field: optional string tessaSessionId = 1;
+     */
+    tessaSessionId: string;
 
-  /**
-   * @generated from field: optional string simonSessionId = 2;
-   */
-  simonSessionId: string;
+    /**
+     * @generated from field: optional string simonSessionId = 2;
+     */
+    simonSessionId: string;
 
-  /**
-   * @generated from field: optional string simonSurveyId = 3;
-   */
-  simonSurveyId: string;
+    /**
+     * @generated from field: optional string simonSurveyId = 3;
+     */
+    simonSurveyId: string;
 
-  /**
-   * @generated from field: optional string tessaRootId = 4;
-   */
-  tessaRootId: string;
+    /**
+     * @generated from field: optional string tessaRootId = 4;
+     */
+    tessaRootId: string;
 
-  /**
-   * @generated from field: optional string requestId = 5;
-   */
-  requestId: string;
+    /**
+     * @generated from field: optional string requestId = 5;
+     */
+    requestId: string;
 
-  /**
-   * @generated from field: optional string tessaEvent = 6;
-   */
-  tessaEvent: string;
+    /**
+     * @generated from field: optional string tessaEvent = 6;
+     */
+    tessaEvent: string;
 
-  /**
-   * @generated from field: optional string invitationHeaderText = 7;
-   */
-  invitationHeaderText: string;
+    /**
+     * @generated from field: optional string invitationHeaderText = 7;
+     */
+    invitationHeaderText: string;
 
-  /**
-   * @generated from field: optional string invitationBodyText = 8;
-   */
-  invitationBodyText: string;
+    /**
+     * @generated from field: optional string invitationBodyText = 8;
+     */
+    invitationBodyText: string;
 
-  /**
-   * @generated from field: optional string invitationCtaText = 9;
-   */
-  invitationCtaText: string;
+    /**
+     * @generated from field: optional string invitationCtaText = 9;
+     */
+    invitationCtaText: string;
 
-  /**
-   * @generated from field: optional string invitationCtaUrl = 10;
-   */
-  invitationCtaUrl: string;
+    /**
+     * @generated from field: optional string invitationCtaUrl = 10;
+     */
+    invitationCtaUrl: string;
 
-  /**
-   * @generated from field: optional string surveyTitle = 11;
-   */
-  surveyTitle: string;
+    /**
+     * @generated from field: optional string surveyTitle = 11;
+     */
+    surveyTitle: string;
 
-  /**
-   * @generated from field: repeated whatsapp.InThreadSurveyMetadata.InThreadSurveyQuestion questions = 12;
-   */
-  questions: InThreadSurveyMetadata_InThreadSurveyQuestion[];
+    /**
+     * @generated from field: repeated whatsapp.InThreadSurveyMetadata.InThreadSurveyQuestion questions = 12;
+     */
+    questions: InThreadSurveyMetadata_InThreadSurveyQuestion[];
 
-  /**
-   * @generated from field: optional string surveyContinueButtonText = 13;
-   */
-  surveyContinueButtonText: string;
+    /**
+     * @generated from field: optional string surveyContinueButtonText = 13;
+     */
+    surveyContinueButtonText: string;
 
-  /**
-   * @generated from field: optional string surveySubmitButtonText = 14;
-   */
-  surveySubmitButtonText: string;
+    /**
+     * @generated from field: optional string surveySubmitButtonText = 14;
+     */
+    surveySubmitButtonText: string;
 
-  /**
-   * @generated from field: optional string privacyStatementFull = 15;
-   */
-  privacyStatementFull: string;
+    /**
+     * @generated from field: optional string privacyStatementFull = 15;
+     */
+    privacyStatementFull: string;
 
-  /**
-   * @generated from field: repeated whatsapp.InThreadSurveyMetadata.InThreadSurveyPrivacyStatementPart privacyStatementParts = 16;
-   */
-  privacyStatementParts: InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart[];
+    /**
+     * @generated from field: repeated whatsapp.InThreadSurveyMetadata.InThreadSurveyPrivacyStatementPart privacyStatementParts = 16;
+     */
+    privacyStatementParts: InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart[];
 
-  /**
-   * @generated from field: optional string feedbackToastText = 17;
-   */
-  feedbackToastText: string;
+    /**
+     * @generated from field: optional string feedbackToastText = 17;
+     */
+    feedbackToastText: string;
 
-  /**
-   * @generated from field: optional int32 startQuestionIndex = 18;
-   */
-  startQuestionIndex: number;
-};
+    /**
+     * @generated from field: optional int32 startQuestionIndex = 18;
+     */
+    startQuestionIndex: number;
+  };
 
 /**
  * Describes the message whatsapp.InThreadSurveyMetadata.
@@ -7115,22 +7267,23 @@ export declare const InThreadSurveyMetadataSchema: GenMessage<InThreadSurveyMeta
 /**
  * @generated from message whatsapp.InThreadSurveyMetadata.InThreadSurveyOption
  */
-export declare type InThreadSurveyMetadata_InThreadSurveyOption = Message$1<"whatsapp.InThreadSurveyMetadata.InThreadSurveyOption"> & {
-  /**
-   * @generated from field: optional string stringValue = 1;
-   */
-  stringValue: string;
+export declare type InThreadSurveyMetadata_InThreadSurveyOption =
+  Message$1<"whatsapp.InThreadSurveyMetadata.InThreadSurveyOption"> & {
+    /**
+     * @generated from field: optional string stringValue = 1;
+     */
+    stringValue: string;
 
-  /**
-   * @generated from field: optional uint32 numericValue = 2;
-   */
-  numericValue: number;
+    /**
+     * @generated from field: optional uint32 numericValue = 2;
+     */
+    numericValue: number;
 
-  /**
-   * @generated from field: optional string textTranslated = 3;
-   */
-  textTranslated: string;
-};
+    /**
+     * @generated from field: optional string textTranslated = 3;
+     */
+    textTranslated: string;
+  };
 
 /**
  * Describes the message whatsapp.InThreadSurveyMetadata.InThreadSurveyOption.
@@ -7141,17 +7294,18 @@ export declare const InThreadSurveyMetadata_InThreadSurveyOptionSchema: GenMessa
 /**
  * @generated from message whatsapp.InThreadSurveyMetadata.InThreadSurveyPrivacyStatementPart
  */
-export declare type InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart = Message$1<"whatsapp.InThreadSurveyMetadata.InThreadSurveyPrivacyStatementPart"> & {
-  /**
-   * @generated from field: optional string text = 1;
-   */
-  text: string;
+export declare type InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart =
+  Message$1<"whatsapp.InThreadSurveyMetadata.InThreadSurveyPrivacyStatementPart"> & {
+    /**
+     * @generated from field: optional string text = 1;
+     */
+    text: string;
 
-  /**
-   * @generated from field: optional string url = 2;
-   */
-  url: string;
-};
+    /**
+     * @generated from field: optional string url = 2;
+     */
+    url: string;
+  };
 
 /**
  * Describes the message whatsapp.InThreadSurveyMetadata.InThreadSurveyPrivacyStatementPart.
@@ -7162,22 +7316,23 @@ export declare const InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPartSc
 /**
  * @generated from message whatsapp.InThreadSurveyMetadata.InThreadSurveyQuestion
  */
-export declare type InThreadSurveyMetadata_InThreadSurveyQuestion = Message$1<"whatsapp.InThreadSurveyMetadata.InThreadSurveyQuestion"> & {
-  /**
-   * @generated from field: optional string questionText = 1;
-   */
-  questionText: string;
+export declare type InThreadSurveyMetadata_InThreadSurveyQuestion =
+  Message$1<"whatsapp.InThreadSurveyMetadata.InThreadSurveyQuestion"> & {
+    /**
+     * @generated from field: optional string questionText = 1;
+     */
+    questionText: string;
 
-  /**
-   * @generated from field: optional string questionId = 2;
-   */
-  questionId: string;
+    /**
+     * @generated from field: optional string questionId = 2;
+     */
+    questionId: string;
 
-  /**
-   * @generated from field: repeated whatsapp.InThreadSurveyMetadata.InThreadSurveyOption questionOptions = 3;
-   */
-  questionOptions: InThreadSurveyMetadata_InThreadSurveyOption[];
-};
+    /**
+     * @generated from field: repeated whatsapp.InThreadSurveyMetadata.InThreadSurveyOption questionOptions = 3;
+     */
+    questionOptions: InThreadSurveyMetadata_InThreadSurveyOption[];
+  };
 
 /**
  * Describes the message whatsapp.InThreadSurveyMetadata.InThreadSurveyQuestion.
@@ -7224,56 +7379,62 @@ export declare const InlineContactSchema: GenMessage<InlineContact>;
 /**
  * @generated from message whatsapp.InteractiveAnnotation
  */
-export declare type InteractiveAnnotation = Message$1<"whatsapp.InteractiveAnnotation"> & {
-  /**
-   * @generated from field: repeated whatsapp.Point polygonVertices = 1;
-   */
-  polygonVertices: Point[];
-
-  /**
-   * @generated from field: optional bool shouldSkipConfirmation = 4;
-   */
-  shouldSkipConfirmation: boolean;
-
-  /**
-   * @generated from field: optional whatsapp.EmbeddedContent embeddedContent = 5;
-   */
-  embeddedContent?: EmbeddedContent | undefined;
-
-  /**
-   * @generated from field: optional whatsapp.InteractiveAnnotation.StatusLinkType statusLinkType = 8;
-   */
-  statusLinkType: InteractiveAnnotation_StatusLinkType;
-
-  /**
-   * @generated from oneof whatsapp.InteractiveAnnotation.action
-   */
-  action: {
+export declare type InteractiveAnnotation =
+  Message$1<"whatsapp.InteractiveAnnotation"> & {
     /**
-     * @generated from field: whatsapp.Location location = 2;
+     * @generated from field: repeated whatsapp.Point polygonVertices = 1;
      */
-    value: Location;
-    case: "location";
-  } | {
+    polygonVertices: Point[];
+
     /**
-     * @generated from field: whatsapp.ContextInfo.ForwardedNewsletterMessageInfo newsletter = 3;
+     * @generated from field: optional bool shouldSkipConfirmation = 4;
      */
-    value: ContextInfo_ForwardedNewsletterMessageInfo;
-    case: "newsletter";
-  } | {
+    shouldSkipConfirmation: boolean;
+
     /**
-     * @generated from field: bool embeddedAction = 6;
+     * @generated from field: optional whatsapp.EmbeddedContent embeddedContent = 5;
      */
-    value: boolean;
-    case: "embeddedAction";
-  } | {
+    embeddedContent?: EmbeddedContent | undefined;
+
     /**
-     * @generated from field: whatsapp.TapLinkAction tapAction = 7;
+     * @generated from field: optional whatsapp.InteractiveAnnotation.StatusLinkType statusLinkType = 8;
      */
-    value: TapLinkAction;
-    case: "tapAction";
-  } | { case: undefined; value?: undefined };
-};
+    statusLinkType: InteractiveAnnotation_StatusLinkType;
+
+    /**
+     * @generated from oneof whatsapp.InteractiveAnnotation.action
+     */
+    action:
+      | {
+          /**
+           * @generated from field: whatsapp.Location location = 2;
+           */
+          value: Location;
+          case: "location";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.ContextInfo.ForwardedNewsletterMessageInfo newsletter = 3;
+           */
+          value: ContextInfo_ForwardedNewsletterMessageInfo;
+          case: "newsletter";
+        }
+      | {
+          /**
+           * @generated from field: bool embeddedAction = 6;
+           */
+          value: boolean;
+          case: "embeddedAction";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.TapLinkAction tapAction = 7;
+           */
+          value: TapLinkAction;
+          case: "tapAction";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.InteractiveAnnotation.
@@ -7309,12 +7470,13 @@ export declare const InteractiveAnnotation_StatusLinkTypeSchema: GenEnum<Interac
 /**
  * @generated from message whatsapp.InteractiveMessageAdditionalMetadata
  */
-export declare type InteractiveMessageAdditionalMetadata = Message$1<"whatsapp.InteractiveMessageAdditionalMetadata"> & {
-  /**
-   * @generated from field: optional bool isGalaxyFlowCompleted = 1;
-   */
-  isGalaxyFlowCompleted: boolean;
-};
+export declare type InteractiveMessageAdditionalMetadata =
+  Message$1<"whatsapp.InteractiveMessageAdditionalMetadata"> & {
+    /**
+     * @generated from field: optional bool isGalaxyFlowCompleted = 1;
+     */
+    isGalaxyFlowCompleted: boolean;
+  };
 
 /**
  * Describes the message whatsapp.InteractiveMessageAdditionalMetadata.
@@ -7366,12 +7528,13 @@ export declare const KeepInChatSchema: GenMessage<KeepInChat>;
 /**
  * @generated from message whatsapp.LIDMigrationMappingSyncMessage
  */
-export declare type LIDMigrationMappingSyncMessage = Message$1<"whatsapp.LIDMigrationMappingSyncMessage"> & {
-  /**
-   * @generated from field: optional bytes encodedMappingPayload = 1;
-   */
-  encodedMappingPayload: Uint8Array;
-};
+export declare type LIDMigrationMappingSyncMessage =
+  Message$1<"whatsapp.LIDMigrationMappingSyncMessage"> & {
+    /**
+     * @generated from field: optional bytes encodedMappingPayload = 1;
+     */
+    encodedMappingPayload: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.LIDMigrationMappingSyncMessage.
@@ -7527,22 +7690,23 @@ export declare const MediaDomainInfoSchema: GenMessage<MediaDomainInfo>;
 /**
  * @generated from message whatsapp.MediaNotifyMessage
  */
-export declare type MediaNotifyMessage = Message$1<"whatsapp.MediaNotifyMessage"> & {
-  /**
-   * @generated from field: optional string expressPathUrl = 1;
-   */
-  expressPathUrl: string;
+export declare type MediaNotifyMessage =
+  Message$1<"whatsapp.MediaNotifyMessage"> & {
+    /**
+     * @generated from field: optional string expressPathUrl = 1;
+     */
+    expressPathUrl: string;
 
-  /**
-   * @generated from field: optional bytes fileEncSha256 = 2;
-   */
-  fileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileEncSha256 = 2;
+     */
+    fileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional uint64 fileLength = 3;
-   */
-  fileLength: bigint;
-};
+    /**
+     * @generated from field: optional uint64 fileLength = 3;
+     */
+    fileLength: bigint;
+  };
 
 /**
  * Describes the message whatsapp.MediaNotifyMessage.
@@ -7553,8 +7717,8 @@ export declare const MediaNotifyMessageSchema: GenMessage<MediaNotifyMessage>;
 /**
  * @generated from message whatsapp.MediaRetryNotification
  */
-export declare type MediaRetryNotification = Message$1<"whatsapp.MediaRetryNotification"> & {
-};
+export declare type MediaRetryNotification =
+  Message$1<"whatsapp.MediaRetryNotification"> & {};
 
 /**
  * Describes the message whatsapp.MediaRetryNotification.
@@ -7625,7 +7789,8 @@ export declare type Message = Message$1<"whatsapp.Message"> & {
   /**
    * @generated from field: optional whatsapp.Message.SenderKeyDistributionMessage senderKeyDistributionMessage = 2;
    */
-  senderKeyDistributionMessage?: Message_SenderKeyDistributionMessage | undefined;
+  senderKeyDistributionMessage?:
+    Message_SenderKeyDistributionMessage | undefined;
 
   /**
    * @generated from field: optional whatsapp.Message.ImageMessage imageMessage = 3;
@@ -7690,7 +7855,8 @@ export declare type Message = Message$1<"whatsapp.Message"> & {
   /**
    * @generated from field: optional whatsapp.Message.SenderKeyDistributionMessage fastRatchetKeySenderKeyDistributionMessage = 15;
    */
-  fastRatchetKeySenderKeyDistributionMessage?: Message_SenderKeyDistributionMessage | undefined;
+  fastRatchetKeySenderKeyDistributionMessage?:
+    Message_SenderKeyDistributionMessage | undefined;
 
   /**
    * @generated from field: optional whatsapp.Message.SendPaymentMessage sendPaymentMessage = 16;
@@ -7710,7 +7876,8 @@ export declare type Message = Message$1<"whatsapp.Message"> & {
   /**
    * @generated from field: optional whatsapp.Message.DeclinePaymentRequestMessage declinePaymentRequestMessage = 23;
    */
-  declinePaymentRequestMessage?: Message_DeclinePaymentRequestMessage | undefined;
+  declinePaymentRequestMessage?:
+    Message_DeclinePaymentRequestMessage | undefined;
 
   /**
    * @generated from field: optional whatsapp.Message.CancelPaymentRequestMessage cancelPaymentRequestMessage = 24;
@@ -7870,7 +8037,8 @@ export declare type Message = Message$1<"whatsapp.Message"> & {
   /**
    * @generated from field: optional whatsapp.Message.ScheduledCallCreationMessage scheduledCallCreationMessage = 61;
    */
-  scheduledCallCreationMessage?: Message_ScheduledCallCreationMessage | undefined;
+  scheduledCallCreationMessage?:
+    Message_ScheduledCallCreationMessage | undefined;
 
   /**
    * @generated from field: optional whatsapp.Message.FutureProofMessage groupMentionedMessage = 62;
@@ -7945,7 +8113,8 @@ export declare type Message = Message$1<"whatsapp.Message"> & {
   /**
    * @generated from field: optional whatsapp.Message.NewsletterAdminInviteMessage newsletterAdminInviteMessage = 78;
    */
-  newsletterAdminInviteMessage?: Message_NewsletterAdminInviteMessage | undefined;
+  newsletterAdminInviteMessage?:
+    Message_NewsletterAdminInviteMessage | undefined;
 
   /**
    * @generated from field: optional whatsapp.Message.PlaceholderMessage placeholderMessage = 80;
@@ -8075,7 +8244,8 @@ export declare type Message = Message$1<"whatsapp.Message"> & {
   /**
    * @generated from field: optional whatsapp.Message.StatusStickerInteractionMessage statusStickerInteractionMessage = 110;
    */
-  statusStickerInteractionMessage?: Message_StatusStickerInteractionMessage | undefined;
+  statusStickerInteractionMessage?:
+    Message_StatusStickerInteractionMessage | undefined;
 
   /**
    * @generated from field: optional whatsapp.Message.PollCreationMessage pollCreationMessageV5 = 111;
@@ -8085,7 +8255,8 @@ export declare type Message = Message$1<"whatsapp.Message"> & {
   /**
    * @generated from field: optional whatsapp.Message.NewsletterFollowerInviteMessage newsletterFollowerInviteMessageV2 = 113;
    */
-  newsletterFollowerInviteMessageV2?: Message_NewsletterFollowerInviteMessage | undefined;
+  newsletterFollowerInviteMessageV2?:
+    Message_NewsletterFollowerInviteMessage | undefined;
 
   /**
    * @generated from field: optional whatsapp.Message.PollResultSnapshotMessage pollResultSnapshotMessageV3 = 115;
@@ -8170,7 +8341,8 @@ export declare type Message = Message$1<"whatsapp.Message"> & {
   /**
    * @generated from field: optional whatsapp.Message.FutureProofMessage botPlatformRegistrationSuccessMessage = 131;
    */
-  botPlatformRegistrationSuccessMessage?: Message_FutureProofMessage | undefined;
+  botPlatformRegistrationSuccessMessage?:
+    Message_FutureProofMessage | undefined;
 };
 
 /**
@@ -8182,22 +8354,23 @@ export declare const MessageSchema: GenMessage<Message>;
 /**
  * @generated from message whatsapp.Message.AlbumMessage
  */
-export declare type Message_AlbumMessage = Message$1<"whatsapp.Message.AlbumMessage"> & {
-  /**
-   * @generated from field: optional uint32 expectedImageCount = 2;
-   */
-  expectedImageCount: number;
+export declare type Message_AlbumMessage =
+  Message$1<"whatsapp.Message.AlbumMessage"> & {
+    /**
+     * @generated from field: optional uint32 expectedImageCount = 2;
+     */
+    expectedImageCount: number;
 
-  /**
-   * @generated from field: optional uint32 expectedVideoCount = 3;
-   */
-  expectedVideoCount: number;
+    /**
+     * @generated from field: optional uint32 expectedVideoCount = 3;
+     */
+    expectedVideoCount: number;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.AlbumMessage.
@@ -8208,17 +8381,18 @@ export declare const Message_AlbumMessageSchema: GenMessage<Message_AlbumMessage
 /**
  * @generated from message whatsapp.Message.AppStateFatalExceptionNotification
  */
-export declare type Message_AppStateFatalExceptionNotification = Message$1<"whatsapp.Message.AppStateFatalExceptionNotification"> & {
-  /**
-   * @generated from field: repeated string collectionNames = 1;
-   */
-  collectionNames: string[];
+export declare type Message_AppStateFatalExceptionNotification =
+  Message$1<"whatsapp.Message.AppStateFatalExceptionNotification"> & {
+    /**
+     * @generated from field: repeated string collectionNames = 1;
+     */
+    collectionNames: string[];
 
-  /**
-   * @generated from field: optional int64 timestamp = 2;
-   */
-  timestamp: bigint;
-};
+    /**
+     * @generated from field: optional int64 timestamp = 2;
+     */
+    timestamp: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.AppStateFatalExceptionNotification.
@@ -8229,17 +8403,18 @@ export declare const Message_AppStateFatalExceptionNotificationSchema: GenMessag
 /**
  * @generated from message whatsapp.Message.AppStateSyncKey
  */
-export declare type Message_AppStateSyncKey = Message$1<"whatsapp.Message.AppStateSyncKey"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.AppStateSyncKeyId keyId = 1;
-   */
-  keyId?: Message_AppStateSyncKeyId | undefined;
+export declare type Message_AppStateSyncKey =
+  Message$1<"whatsapp.Message.AppStateSyncKey"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.AppStateSyncKeyId keyId = 1;
+     */
+    keyId?: Message_AppStateSyncKeyId | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.AppStateSyncKeyData keyData = 2;
-   */
-  keyData?: Message_AppStateSyncKeyData | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.AppStateSyncKeyData keyData = 2;
+     */
+    keyData?: Message_AppStateSyncKeyData | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.AppStateSyncKey.
@@ -8250,22 +8425,23 @@ export declare const Message_AppStateSyncKeySchema: GenMessage<Message_AppStateS
 /**
  * @generated from message whatsapp.Message.AppStateSyncKeyData
  */
-export declare type Message_AppStateSyncKeyData = Message$1<"whatsapp.Message.AppStateSyncKeyData"> & {
-  /**
-   * @generated from field: optional bytes keyData = 1;
-   */
-  keyData: Uint8Array;
+export declare type Message_AppStateSyncKeyData =
+  Message$1<"whatsapp.Message.AppStateSyncKeyData"> & {
+    /**
+     * @generated from field: optional bytes keyData = 1;
+     */
+    keyData: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.Message.AppStateSyncKeyFingerprint fingerprint = 2;
-   */
-  fingerprint?: Message_AppStateSyncKeyFingerprint | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.AppStateSyncKeyFingerprint fingerprint = 2;
+     */
+    fingerprint?: Message_AppStateSyncKeyFingerprint | undefined;
 
-  /**
-   * @generated from field: optional int64 timestamp = 3;
-   */
-  timestamp: bigint;
-};
+    /**
+     * @generated from field: optional int64 timestamp = 3;
+     */
+    timestamp: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.AppStateSyncKeyData.
@@ -8276,22 +8452,23 @@ export declare const Message_AppStateSyncKeyDataSchema: GenMessage<Message_AppSt
 /**
  * @generated from message whatsapp.Message.AppStateSyncKeyFingerprint
  */
-export declare type Message_AppStateSyncKeyFingerprint = Message$1<"whatsapp.Message.AppStateSyncKeyFingerprint"> & {
-  /**
-   * @generated from field: optional uint32 rawId = 1;
-   */
-  rawId: number;
+export declare type Message_AppStateSyncKeyFingerprint =
+  Message$1<"whatsapp.Message.AppStateSyncKeyFingerprint"> & {
+    /**
+     * @generated from field: optional uint32 rawId = 1;
+     */
+    rawId: number;
 
-  /**
-   * @generated from field: optional uint32 currentIndex = 2;
-   */
-  currentIndex: number;
+    /**
+     * @generated from field: optional uint32 currentIndex = 2;
+     */
+    currentIndex: number;
 
-  /**
-   * @generated from field: repeated uint32 deviceIndexes = 3 [packed = true];
-   */
-  deviceIndexes: number[];
-};
+    /**
+     * @generated from field: repeated uint32 deviceIndexes = 3 [packed = true];
+     */
+    deviceIndexes: number[];
+  };
 
 /**
  * Describes the message whatsapp.Message.AppStateSyncKeyFingerprint.
@@ -8302,12 +8479,13 @@ export declare const Message_AppStateSyncKeyFingerprintSchema: GenMessage<Messag
 /**
  * @generated from message whatsapp.Message.AppStateSyncKeyId
  */
-export declare type Message_AppStateSyncKeyId = Message$1<"whatsapp.Message.AppStateSyncKeyId"> & {
-  /**
-   * @generated from field: optional bytes keyId = 1;
-   */
-  keyId: Uint8Array;
-};
+export declare type Message_AppStateSyncKeyId =
+  Message$1<"whatsapp.Message.AppStateSyncKeyId"> & {
+    /**
+     * @generated from field: optional bytes keyId = 1;
+     */
+    keyId: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.Message.AppStateSyncKeyId.
@@ -8318,12 +8496,13 @@ export declare const Message_AppStateSyncKeyIdSchema: GenMessage<Message_AppStat
 /**
  * @generated from message whatsapp.Message.AppStateSyncKeyRequest
  */
-export declare type Message_AppStateSyncKeyRequest = Message$1<"whatsapp.Message.AppStateSyncKeyRequest"> & {
-  /**
-   * @generated from field: repeated whatsapp.Message.AppStateSyncKeyId keyIds = 1;
-   */
-  keyIds: Message_AppStateSyncKeyId[];
-};
+export declare type Message_AppStateSyncKeyRequest =
+  Message$1<"whatsapp.Message.AppStateSyncKeyRequest"> & {
+    /**
+     * @generated from field: repeated whatsapp.Message.AppStateSyncKeyId keyIds = 1;
+     */
+    keyIds: Message_AppStateSyncKeyId[];
+  };
 
 /**
  * Describes the message whatsapp.Message.AppStateSyncKeyRequest.
@@ -8334,12 +8513,13 @@ export declare const Message_AppStateSyncKeyRequestSchema: GenMessage<Message_Ap
 /**
  * @generated from message whatsapp.Message.AppStateSyncKeyShare
  */
-export declare type Message_AppStateSyncKeyShare = Message$1<"whatsapp.Message.AppStateSyncKeyShare"> & {
-  /**
-   * @generated from field: repeated whatsapp.Message.AppStateSyncKey keys = 1;
-   */
-  keys: Message_AppStateSyncKey[];
-};
+export declare type Message_AppStateSyncKeyShare =
+  Message$1<"whatsapp.Message.AppStateSyncKeyShare"> & {
+    /**
+     * @generated from field: repeated whatsapp.Message.AppStateSyncKey keys = 1;
+     */
+    keys: Message_AppStateSyncKey[];
+  };
 
 /**
  * Describes the message whatsapp.Message.AppStateSyncKeyShare.
@@ -8350,87 +8530,88 @@ export declare const Message_AppStateSyncKeyShareSchema: GenMessage<Message_AppS
 /**
  * @generated from message whatsapp.Message.AudioMessage
  */
-export declare type Message_AudioMessage = Message$1<"whatsapp.Message.AudioMessage"> & {
-  /**
-   * @generated from field: optional string url = 1;
-   */
-  url: string;
+export declare type Message_AudioMessage =
+  Message$1<"whatsapp.Message.AudioMessage"> & {
+    /**
+     * @generated from field: optional string url = 1;
+     */
+    url: string;
 
-  /**
-   * @generated from field: optional string mimetype = 2;
-   */
-  mimetype: string;
+    /**
+     * @generated from field: optional string mimetype = 2;
+     */
+    mimetype: string;
 
-  /**
-   * @generated from field: optional bytes fileSha256 = 3;
-   */
-  fileSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileSha256 = 3;
+     */
+    fileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional uint64 fileLength = 4;
-   */
-  fileLength: bigint;
+    /**
+     * @generated from field: optional uint64 fileLength = 4;
+     */
+    fileLength: bigint;
 
-  /**
-   * @generated from field: optional uint32 seconds = 5;
-   */
-  seconds: number;
+    /**
+     * @generated from field: optional uint32 seconds = 5;
+     */
+    seconds: number;
 
-  /**
-   * @generated from field: optional bool ptt = 6;
-   */
-  ptt: boolean;
+    /**
+     * @generated from field: optional bool ptt = 6;
+     */
+    ptt: boolean;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 7;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 7;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes fileEncSha256 = 8;
-   */
-  fileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileEncSha256 = 8;
+     */
+    fileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional string directPath = 9;
-   */
-  directPath: string;
+    /**
+     * @generated from field: optional string directPath = 9;
+     */
+    directPath: string;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestamp = 10;
-   */
-  mediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestamp = 10;
+     */
+    mediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional bytes streamingSidecar = 18;
-   */
-  streamingSidecar: Uint8Array;
+    /**
+     * @generated from field: optional bytes streamingSidecar = 18;
+     */
+    streamingSidecar: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes waveform = 19;
-   */
-  waveform: Uint8Array;
+    /**
+     * @generated from field: optional bytes waveform = 19;
+     */
+    waveform: Uint8Array;
 
-  /**
-   * @generated from field: optional fixed32 backgroundArgb = 20;
-   */
-  backgroundArgb: number;
+    /**
+     * @generated from field: optional fixed32 backgroundArgb = 20;
+     */
+    backgroundArgb: number;
 
-  /**
-   * @generated from field: optional bool viewOnce = 21;
-   */
-  viewOnce: boolean;
+    /**
+     * @generated from field: optional bool viewOnce = 21;
+     */
+    viewOnce: boolean;
 
-  /**
-   * @generated from field: optional string accessibilityLabel = 22;
-   */
-  accessibilityLabel: string;
-};
+    /**
+     * @generated from field: optional string accessibilityLabel = 22;
+     */
+    accessibilityLabel: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.AudioMessage.
@@ -8441,27 +8622,28 @@ export declare const Message_AudioMessageSchema: GenMessage<Message_AudioMessage
 /**
  * @generated from message whatsapp.Message.BCallMessage
  */
-export declare type Message_BCallMessage = Message$1<"whatsapp.Message.BCallMessage"> & {
-  /**
-   * @generated from field: optional string sessionId = 1;
-   */
-  sessionId: string;
+export declare type Message_BCallMessage =
+  Message$1<"whatsapp.Message.BCallMessage"> & {
+    /**
+     * @generated from field: optional string sessionId = 1;
+     */
+    sessionId: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.BCallMessage.MediaType mediaType = 2;
-   */
-  mediaType: Message_BCallMessage_MediaType;
+    /**
+     * @generated from field: optional whatsapp.Message.BCallMessage.MediaType mediaType = 2;
+     */
+    mediaType: Message_BCallMessage_MediaType;
 
-  /**
-   * @generated from field: optional bytes masterKey = 3;
-   */
-  masterKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes masterKey = 3;
+     */
+    masterKey: Uint8Array;
 
-  /**
-   * @generated from field: optional string caption = 4;
-   */
-  caption: string;
-};
+    /**
+     * @generated from field: optional string caption = 4;
+     */
+    caption: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.BCallMessage.
@@ -8497,22 +8679,23 @@ export declare const Message_BCallMessage_MediaTypeSchema: GenEnum<Message_BCall
 /**
  * @generated from message whatsapp.Message.BotHistoryShareSyncMetadata
  */
-export declare type Message_BotHistoryShareSyncMetadata = Message$1<"whatsapp.Message.BotHistoryShareSyncMetadata"> & {
-  /**
-   * @generated from field: optional string botJid = 1;
-   */
-  botJid: string;
+export declare type Message_BotHistoryShareSyncMetadata =
+  Message$1<"whatsapp.Message.BotHistoryShareSyncMetadata"> & {
+    /**
+     * @generated from field: optional string botJid = 1;
+     */
+    botJid: string;
 
-  /**
-   * @generated from field: optional int64 historyShareCutoffTimestamp = 2;
-   */
-  historyShareCutoffTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 historyShareCutoffTimestamp = 2;
+     */
+    historyShareCutoffTimestamp: bigint;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.HistoryShareMessageEntry historyShareMessages = 3;
-   */
-  historyShareMessages: Message_HistoryShareMessageEntry[];
-};
+    /**
+     * @generated from field: repeated whatsapp.Message.HistoryShareMessageEntry historyShareMessages = 3;
+     */
+    historyShareMessages: Message_HistoryShareMessageEntry[];
+  };
 
 /**
  * Describes the message whatsapp.Message.BotHistoryShareSyncMetadata.
@@ -8523,67 +8706,74 @@ export declare const Message_BotHistoryShareSyncMetadataSchema: GenMessage<Messa
 /**
  * @generated from message whatsapp.Message.ButtonsMessage
  */
-export declare type Message_ButtonsMessage = Message$1<"whatsapp.Message.ButtonsMessage"> & {
-  /**
-   * @generated from field: optional string contentText = 6;
-   */
-  contentText: string;
-
-  /**
-   * @generated from field: optional string footerText = 7;
-   */
-  footerText: string;
-
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 8;
-   */
-  contextInfo?: ContextInfo | undefined;
-
-  /**
-   * @generated from field: repeated whatsapp.Message.ButtonsMessage.Button buttons = 9;
-   */
-  buttons: Message_ButtonsMessage_Button[];
-
-  /**
-   * @generated from field: optional whatsapp.Message.ButtonsMessage.HeaderType headerType = 10;
-   */
-  headerType: Message_ButtonsMessage_HeaderType;
-
-  /**
-   * @generated from oneof whatsapp.Message.ButtonsMessage.header
-   */
-  header: {
+export declare type Message_ButtonsMessage =
+  Message$1<"whatsapp.Message.ButtonsMessage"> & {
     /**
-     * @generated from field: string text = 1;
+     * @generated from field: optional string contentText = 6;
      */
-    value: string;
-    case: "text";
-  } | {
+    contentText: string;
+
     /**
-     * @generated from field: whatsapp.Message.DocumentMessage documentMessage = 2;
+     * @generated from field: optional string footerText = 7;
      */
-    value: Message_DocumentMessage;
-    case: "documentMessage";
-  } | {
+    footerText: string;
+
     /**
-     * @generated from field: whatsapp.Message.ImageMessage imageMessage = 3;
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 8;
      */
-    value: Message_ImageMessage;
-    case: "imageMessage";
-  } | {
+    contextInfo?: ContextInfo | undefined;
+
     /**
-     * @generated from field: whatsapp.Message.VideoMessage videoMessage = 4;
+     * @generated from field: repeated whatsapp.Message.ButtonsMessage.Button buttons = 9;
      */
-    value: Message_VideoMessage;
-    case: "videoMessage";
-  } | {
+    buttons: Message_ButtonsMessage_Button[];
+
     /**
-     * @generated from field: whatsapp.Message.LocationMessage locationMessage = 5;
+     * @generated from field: optional whatsapp.Message.ButtonsMessage.HeaderType headerType = 10;
      */
-    value: Message_LocationMessage;
-    case: "locationMessage";
-  } | { case: undefined; value?: undefined };
-};
+    headerType: Message_ButtonsMessage_HeaderType;
+
+    /**
+     * @generated from oneof whatsapp.Message.ButtonsMessage.header
+     */
+    header:
+      | {
+          /**
+           * @generated from field: string text = 1;
+           */
+          value: string;
+          case: "text";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.DocumentMessage documentMessage = 2;
+           */
+          value: Message_DocumentMessage;
+          case: "documentMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.ImageMessage imageMessage = 3;
+           */
+          value: Message_ImageMessage;
+          case: "imageMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.VideoMessage videoMessage = 4;
+           */
+          value: Message_VideoMessage;
+          case: "videoMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.LocationMessage locationMessage = 5;
+           */
+          value: Message_LocationMessage;
+          case: "locationMessage";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.Message.ButtonsMessage.
@@ -8594,27 +8784,28 @@ export declare const Message_ButtonsMessageSchema: GenMessage<Message_ButtonsMes
 /**
  * @generated from message whatsapp.Message.ButtonsMessage.Button
  */
-export declare type Message_ButtonsMessage_Button = Message$1<"whatsapp.Message.ButtonsMessage.Button"> & {
-  /**
-   * @generated from field: optional string buttonId = 1;
-   */
-  buttonId: string;
+export declare type Message_ButtonsMessage_Button =
+  Message$1<"whatsapp.Message.ButtonsMessage.Button"> & {
+    /**
+     * @generated from field: optional string buttonId = 1;
+     */
+    buttonId: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ButtonsMessage.Button.ButtonText buttonText = 2;
-   */
-  buttonText?: Message_ButtonsMessage_Button_ButtonText | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.ButtonsMessage.Button.ButtonText buttonText = 2;
+     */
+    buttonText?: Message_ButtonsMessage_Button_ButtonText | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ButtonsMessage.Button.Type type = 3;
-   */
-  type: Message_ButtonsMessage_Button_Type;
+    /**
+     * @generated from field: optional whatsapp.Message.ButtonsMessage.Button.Type type = 3;
+     */
+    type: Message_ButtonsMessage_Button_Type;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ButtonsMessage.Button.NativeFlowInfo nativeFlowInfo = 4;
-   */
-  nativeFlowInfo?: Message_ButtonsMessage_Button_NativeFlowInfo | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.ButtonsMessage.Button.NativeFlowInfo nativeFlowInfo = 4;
+     */
+    nativeFlowInfo?: Message_ButtonsMessage_Button_NativeFlowInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.ButtonsMessage.Button.
@@ -8625,12 +8816,13 @@ export declare const Message_ButtonsMessage_ButtonSchema: GenMessage<Message_But
 /**
  * @generated from message whatsapp.Message.ButtonsMessage.Button.ButtonText
  */
-export declare type Message_ButtonsMessage_Button_ButtonText = Message$1<"whatsapp.Message.ButtonsMessage.Button.ButtonText"> & {
-  /**
-   * @generated from field: optional string displayText = 1;
-   */
-  displayText: string;
-};
+export declare type Message_ButtonsMessage_Button_ButtonText =
+  Message$1<"whatsapp.Message.ButtonsMessage.Button.ButtonText"> & {
+    /**
+     * @generated from field: optional string displayText = 1;
+     */
+    displayText: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.ButtonsMessage.Button.ButtonText.
@@ -8641,17 +8833,18 @@ export declare const Message_ButtonsMessage_Button_ButtonTextSchema: GenMessage<
 /**
  * @generated from message whatsapp.Message.ButtonsMessage.Button.NativeFlowInfo
  */
-export declare type Message_ButtonsMessage_Button_NativeFlowInfo = Message$1<"whatsapp.Message.ButtonsMessage.Button.NativeFlowInfo"> & {
-  /**
-   * @generated from field: optional string name = 1;
-   */
-  name: string;
+export declare type Message_ButtonsMessage_Button_NativeFlowInfo =
+  Message$1<"whatsapp.Message.ButtonsMessage.Button.NativeFlowInfo"> & {
+    /**
+     * @generated from field: optional string name = 1;
+     */
+    name: string;
 
-  /**
-   * @generated from field: optional string paramsJson = 2;
-   */
-  paramsJson: string;
-};
+    /**
+     * @generated from field: optional string paramsJson = 2;
+     */
+    paramsJson: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.ButtonsMessage.Button.NativeFlowInfo.
@@ -8732,33 +8925,36 @@ export declare const Message_ButtonsMessage_HeaderTypeSchema: GenEnum<Message_Bu
 /**
  * @generated from message whatsapp.Message.ButtonsResponseMessage
  */
-export declare type Message_ButtonsResponseMessage = Message$1<"whatsapp.Message.ButtonsResponseMessage"> & {
-  /**
-   * @generated from field: optional string selectedButtonId = 1;
-   */
-  selectedButtonId: string;
-
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 3;
-   */
-  contextInfo?: ContextInfo | undefined;
-
-  /**
-   * @generated from field: optional whatsapp.Message.ButtonsResponseMessage.Type type = 4;
-   */
-  type: Message_ButtonsResponseMessage_Type;
-
-  /**
-   * @generated from oneof whatsapp.Message.ButtonsResponseMessage.response
-   */
-  response: {
+export declare type Message_ButtonsResponseMessage =
+  Message$1<"whatsapp.Message.ButtonsResponseMessage"> & {
     /**
-     * @generated from field: string selectedDisplayText = 2;
+     * @generated from field: optional string selectedButtonId = 1;
      */
-    value: string;
-    case: "selectedDisplayText";
-  } | { case: undefined; value?: undefined };
-};
+    selectedButtonId: string;
+
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 3;
+     */
+    contextInfo?: ContextInfo | undefined;
+
+    /**
+     * @generated from field: optional whatsapp.Message.ButtonsResponseMessage.Type type = 4;
+     */
+    type: Message_ButtonsResponseMessage_Type;
+
+    /**
+     * @generated from oneof whatsapp.Message.ButtonsResponseMessage.response
+     */
+    response:
+      | {
+          /**
+           * @generated from field: string selectedDisplayText = 2;
+           */
+          value: string;
+          case: "selectedDisplayText";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.Message.ButtonsResponseMessage.
@@ -8860,32 +9056,33 @@ export declare const Message_CallSchema: GenMessage<Message_Call>;
 /**
  * @generated from message whatsapp.Message.CallLogMessage
  */
-export declare type Message_CallLogMessage = Message$1<"whatsapp.Message.CallLogMessage"> & {
-  /**
-   * @generated from field: optional bool isVideo = 1;
-   */
-  isVideo: boolean;
+export declare type Message_CallLogMessage =
+  Message$1<"whatsapp.Message.CallLogMessage"> & {
+    /**
+     * @generated from field: optional bool isVideo = 1;
+     */
+    isVideo: boolean;
 
-  /**
-   * @generated from field: optional whatsapp.Message.CallLogMessage.CallOutcome callOutcome = 2;
-   */
-  callOutcome: Message_CallLogMessage_CallOutcome;
+    /**
+     * @generated from field: optional whatsapp.Message.CallLogMessage.CallOutcome callOutcome = 2;
+     */
+    callOutcome: Message_CallLogMessage_CallOutcome;
 
-  /**
-   * @generated from field: optional int64 durationSecs = 3;
-   */
-  durationSecs: bigint;
+    /**
+     * @generated from field: optional int64 durationSecs = 3;
+     */
+    durationSecs: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.Message.CallLogMessage.CallType callType = 4;
-   */
-  callType: Message_CallLogMessage_CallType;
+    /**
+     * @generated from field: optional whatsapp.Message.CallLogMessage.CallType callType = 4;
+     */
+    callType: Message_CallLogMessage_CallType;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.CallLogMessage.CallParticipant participants = 5;
-   */
-  participants: Message_CallLogMessage_CallParticipant[];
-};
+    /**
+     * @generated from field: repeated whatsapp.Message.CallLogMessage.CallParticipant participants = 5;
+     */
+    participants: Message_CallLogMessage_CallParticipant[];
+  };
 
 /**
  * Describes the message whatsapp.Message.CallLogMessage.
@@ -8896,17 +9093,18 @@ export declare const Message_CallLogMessageSchema: GenMessage<Message_CallLogMes
 /**
  * @generated from message whatsapp.Message.CallLogMessage.CallParticipant
  */
-export declare type Message_CallLogMessage_CallParticipant = Message$1<"whatsapp.Message.CallLogMessage.CallParticipant"> & {
-  /**
-   * @generated from field: optional string jid = 1;
-   */
-  jid: string;
+export declare type Message_CallLogMessage_CallParticipant =
+  Message$1<"whatsapp.Message.CallLogMessage.CallParticipant"> & {
+    /**
+     * @generated from field: optional string jid = 1;
+     */
+    jid: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.CallLogMessage.CallOutcome callOutcome = 2;
-   */
-  callOutcome: Message_CallLogMessage_CallOutcome;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.CallLogMessage.CallOutcome callOutcome = 2;
+     */
+    callOutcome: Message_CallLogMessage_CallOutcome;
+  };
 
 /**
  * Describes the message whatsapp.Message.CallLogMessage.CallParticipant.
@@ -8992,12 +9190,13 @@ export declare const Message_CallLogMessage_CallTypeSchema: GenEnum<Message_Call
 /**
  * @generated from message whatsapp.Message.CancelPaymentRequestMessage
  */
-export declare type Message_CancelPaymentRequestMessage = Message$1<"whatsapp.Message.CancelPaymentRequestMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey key = 1;
-   */
-  key?: MessageKey | undefined;
-};
+export declare type Message_CancelPaymentRequestMessage =
+  Message$1<"whatsapp.Message.CancelPaymentRequestMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey key = 1;
+     */
+    key?: MessageKey | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.CancelPaymentRequestMessage.
@@ -9029,32 +9228,33 @@ export declare const Message_ChatSchema: GenMessage<Message_Chat>;
 /**
  * @generated from message whatsapp.Message.ChatCustomImageWallpaper
  */
-export declare type Message_ChatCustomImageWallpaper = Message$1<"whatsapp.Message.ChatCustomImageWallpaper"> & {
-  /**
-   * @generated from field: optional string directPath = 1;
-   */
-  directPath: string;
+export declare type Message_ChatCustomImageWallpaper =
+  Message$1<"whatsapp.Message.ChatCustomImageWallpaper"> & {
+    /**
+     * @generated from field: optional string directPath = 1;
+     */
+    directPath: string;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 2;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 2;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes fileEncSha256 = 3;
-   */
-  fileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileEncSha256 = 3;
+     */
+    fileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes fileSha256 = 4;
-   */
-  fileSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileSha256 = 4;
+     */
+    fileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional float dimLevel = 5;
-   */
-  dimLevel: number;
-};
+    /**
+     * @generated from field: optional float dimLevel = 5;
+     */
+    dimLevel: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.ChatCustomImageWallpaper.
@@ -9065,12 +9265,13 @@ export declare const Message_ChatCustomImageWallpaperSchema: GenMessage<Message_
 /**
  * @generated from message whatsapp.Message.ChatDefaultWallpaper
  */
-export declare type Message_ChatDefaultWallpaper = Message$1<"whatsapp.Message.ChatDefaultWallpaper"> & {
-  /**
-   * @generated from field: optional bool isDoodleEnabled = 1;
-   */
-  isDoodleEnabled: boolean;
-};
+export declare type Message_ChatDefaultWallpaper =
+  Message$1<"whatsapp.Message.ChatDefaultWallpaper"> & {
+    /**
+     * @generated from field: optional bool isDoodleEnabled = 1;
+     */
+    isDoodleEnabled: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.ChatDefaultWallpaper.
@@ -9081,22 +9282,23 @@ export declare const Message_ChatDefaultWallpaperSchema: GenMessage<Message_Chat
 /**
  * @generated from message whatsapp.Message.ChatSolidColorWallpaper
  */
-export declare type Message_ChatSolidColorWallpaper = Message$1<"whatsapp.Message.ChatSolidColorWallpaper"> & {
-  /**
-   * @generated from field: optional string colorLight = 1;
-   */
-  colorLight: string;
+export declare type Message_ChatSolidColorWallpaper =
+  Message$1<"whatsapp.Message.ChatSolidColorWallpaper"> & {
+    /**
+     * @generated from field: optional string colorLight = 1;
+     */
+    colorLight: string;
 
-  /**
-   * @generated from field: optional string colorDark = 2;
-   */
-  colorDark: string;
+    /**
+     * @generated from field: optional string colorDark = 2;
+     */
+    colorDark: string;
 
-  /**
-   * @generated from field: optional bool isDoodleEnabled = 3;
-   */
-  isDoodleEnabled: boolean;
-};
+    /**
+     * @generated from field: optional bool isDoodleEnabled = 3;
+     */
+    isDoodleEnabled: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.ChatSolidColorWallpaper.
@@ -9107,17 +9309,18 @@ export declare const Message_ChatSolidColorWallpaperSchema: GenMessage<Message_C
 /**
  * @generated from message whatsapp.Message.ChatStockImageWallpaper
  */
-export declare type Message_ChatStockImageWallpaper = Message$1<"whatsapp.Message.ChatStockImageWallpaper"> & {
-  /**
-   * @generated from field: optional string stockImageId = 1;
-   */
-  stockImageId: string;
+export declare type Message_ChatStockImageWallpaper =
+  Message$1<"whatsapp.Message.ChatStockImageWallpaper"> & {
+    /**
+     * @generated from field: optional string stockImageId = 1;
+     */
+    stockImageId: string;
 
-  /**
-   * @generated from field: optional float dimLevel = 2;
-   */
-  dimLevel: number;
-};
+    /**
+     * @generated from field: optional float dimLevel = 2;
+     */
+    dimLevel: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.ChatStockImageWallpaper.
@@ -9128,51 +9331,57 @@ export declare const Message_ChatStockImageWallpaperSchema: GenMessage<Message_C
 /**
  * @generated from message whatsapp.Message.ChatThemeSetting
  */
-export declare type Message_ChatThemeSetting = Message$1<"whatsapp.Message.ChatThemeSetting"> & {
-  /**
-   * @generated from field: optional int64 settingTimestampMs = 1;
-   */
-  settingTimestampMs: bigint;
+export declare type Message_ChatThemeSetting =
+  Message$1<"whatsapp.Message.ChatThemeSetting"> & {
+    /**
+     * @generated from field: optional int64 settingTimestampMs = 1;
+     */
+    settingTimestampMs: bigint;
 
-  /**
-   * @generated from field: optional bool clearTheme = 2;
-   */
-  clearTheme: boolean;
+    /**
+     * @generated from field: optional bool clearTheme = 2;
+     */
+    clearTheme: boolean;
 
-  /**
-   * @generated from field: optional string colorSchemeId = 3;
-   */
-  colorSchemeId: string;
+    /**
+     * @generated from field: optional string colorSchemeId = 3;
+     */
+    colorSchemeId: string;
 
-  /**
-   * @generated from oneof whatsapp.Message.ChatThemeSetting.wallpaper
-   */
-  wallpaper: {
     /**
-     * @generated from field: whatsapp.Message.ChatDefaultWallpaper defaultWallpaper = 10;
+     * @generated from oneof whatsapp.Message.ChatThemeSetting.wallpaper
      */
-    value: Message_ChatDefaultWallpaper;
-    case: "defaultWallpaper";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.ChatSolidColorWallpaper solidColor = 11;
-     */
-    value: Message_ChatSolidColorWallpaper;
-    case: "solidColor";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.ChatStockImageWallpaper stockImage = 12;
-     */
-    value: Message_ChatStockImageWallpaper;
-    case: "stockImage";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.ChatCustomImageWallpaper customImage = 13;
-     */
-    value: Message_ChatCustomImageWallpaper;
-    case: "customImage";
-  } | { case: undefined; value?: undefined };
-};
+    wallpaper:
+      | {
+          /**
+           * @generated from field: whatsapp.Message.ChatDefaultWallpaper defaultWallpaper = 10;
+           */
+          value: Message_ChatDefaultWallpaper;
+          case: "defaultWallpaper";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.ChatSolidColorWallpaper solidColor = 11;
+           */
+          value: Message_ChatSolidColorWallpaper;
+          case: "solidColor";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.ChatStockImageWallpaper stockImage = 12;
+           */
+          value: Message_ChatStockImageWallpaper;
+          case: "stockImage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.ChatCustomImageWallpaper customImage = 13;
+           */
+          value: Message_ChatCustomImageWallpaper;
+          case: "customImage";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.Message.ChatThemeSetting.
@@ -9183,37 +9392,40 @@ export declare const Message_ChatThemeSettingSchema: GenMessage<Message_ChatThem
 /**
  * @generated from message whatsapp.Message.CloudAPIThreadControlNotification
  */
-export declare type Message_CloudAPIThreadControlNotification = Message$1<"whatsapp.Message.CloudAPIThreadControlNotification"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.CloudAPIThreadControlNotification.CloudAPIThreadControl status = 1;
-   */
-  status: Message_CloudAPIThreadControlNotification_CloudAPIThreadControl;
+export declare type Message_CloudAPIThreadControlNotification =
+  Message$1<"whatsapp.Message.CloudAPIThreadControlNotification"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.CloudAPIThreadControlNotification.CloudAPIThreadControl status = 1;
+     */
+    status: Message_CloudAPIThreadControlNotification_CloudAPIThreadControl;
 
-  /**
-   * @generated from field: optional int64 senderNotificationTimestampMs = 2;
-   */
-  senderNotificationTimestampMs: bigint;
+    /**
+     * @generated from field: optional int64 senderNotificationTimestampMs = 2;
+     */
+    senderNotificationTimestampMs: bigint;
 
-  /**
-   * @generated from field: optional string consumerLid = 3;
-   */
-  consumerLid: string;
+    /**
+     * @generated from field: optional string consumerLid = 3;
+     */
+    consumerLid: string;
 
-  /**
-   * @generated from field: optional string consumerPhoneNumber = 4;
-   */
-  consumerPhoneNumber: string;
+    /**
+     * @generated from field: optional string consumerPhoneNumber = 4;
+     */
+    consumerPhoneNumber: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.CloudAPIThreadControlNotification.CloudAPIThreadControlNotificationContent notificationContent = 5;
-   */
-  notificationContent?: Message_CloudAPIThreadControlNotification_CloudAPIThreadControlNotificationContent | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.CloudAPIThreadControlNotification.CloudAPIThreadControlNotificationContent notificationContent = 5;
+     */
+    notificationContent?:
+      | Message_CloudAPIThreadControlNotification_CloudAPIThreadControlNotificationContent
+      | undefined;
 
-  /**
-   * @generated from field: optional bool shouldSuppressNotification = 6;
-   */
-  shouldSuppressNotification: boolean;
-};
+    /**
+     * @generated from field: optional bool shouldSuppressNotification = 6;
+     */
+    shouldSuppressNotification: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.CloudAPIThreadControlNotification.
@@ -9224,17 +9436,18 @@ export declare const Message_CloudAPIThreadControlNotificationSchema: GenMessage
 /**
  * @generated from message whatsapp.Message.CloudAPIThreadControlNotification.CloudAPIThreadControlNotificationContent
  */
-export declare type Message_CloudAPIThreadControlNotification_CloudAPIThreadControlNotificationContent = Message$1<"whatsapp.Message.CloudAPIThreadControlNotification.CloudAPIThreadControlNotificationContent"> & {
-  /**
-   * @generated from field: optional string handoffNotificationText = 1;
-   */
-  handoffNotificationText: string;
+export declare type Message_CloudAPIThreadControlNotification_CloudAPIThreadControlNotificationContent =
+  Message$1<"whatsapp.Message.CloudAPIThreadControlNotification.CloudAPIThreadControlNotificationContent"> & {
+    /**
+     * @generated from field: optional string handoffNotificationText = 1;
+     */
+    handoffNotificationText: string;
 
-  /**
-   * @generated from field: optional string extraJson = 2;
-   */
-  extraJson: string;
-};
+    /**
+     * @generated from field: optional string extraJson = 2;
+     */
+    extraJson: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.CloudAPIThreadControlNotification.CloudAPIThreadControlNotificationContent.
@@ -9275,17 +9488,18 @@ export declare const Message_CloudAPIThreadControlNotification_CloudAPIThreadCon
 /**
  * @generated from message whatsapp.Message.CommentMessage
  */
-export declare type Message_CommentMessage = Message$1<"whatsapp.Message.CommentMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message message = 1;
-   */
-  message?: Message | undefined;
+export declare type Message_CommentMessage =
+  Message$1<"whatsapp.Message.CommentMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.Message message = 1;
+     */
+    message?: Message | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.MessageKey targetMessageKey = 2;
-   */
-  targetMessageKey?: MessageKey | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.MessageKey targetMessageKey = 2;
+     */
+    targetMessageKey?: MessageKey | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.CommentMessage.
@@ -9296,27 +9510,28 @@ export declare const Message_CommentMessageSchema: GenMessage<Message_CommentMes
 /**
  * @generated from message whatsapp.Message.ConditionalRevealMessage
  */
-export declare type Message_ConditionalRevealMessage = Message$1<"whatsapp.Message.ConditionalRevealMessage"> & {
-  /**
-   * @generated from field: optional bytes encPayload = 1;
-   */
-  encPayload: Uint8Array;
+export declare type Message_ConditionalRevealMessage =
+  Message$1<"whatsapp.Message.ConditionalRevealMessage"> & {
+    /**
+     * @generated from field: optional bytes encPayload = 1;
+     */
+    encPayload: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes encIv = 2;
-   */
-  encIv: Uint8Array;
+    /**
+     * @generated from field: optional bytes encIv = 2;
+     */
+    encIv: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ConditionalRevealMessage.ConditionalRevealMessageType conditionalRevealMessageType = 3;
-   */
-  conditionalRevealMessageType: Message_ConditionalRevealMessage_ConditionalRevealMessageType;
+    /**
+     * @generated from field: optional whatsapp.Message.ConditionalRevealMessage.ConditionalRevealMessageType conditionalRevealMessageType = 3;
+     */
+    conditionalRevealMessageType: Message_ConditionalRevealMessage_ConditionalRevealMessageType;
 
-  /**
-   * @generated from field: optional string revealKeyId = 4;
-   */
-  revealKeyId: string;
-};
+    /**
+     * @generated from field: optional string revealKeyId = 4;
+     */
+    revealKeyId: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.ConditionalRevealMessage.
@@ -9347,27 +9562,28 @@ export declare const Message_ConditionalRevealMessage_ConditionalRevealMessageTy
 /**
  * @generated from message whatsapp.Message.ContactMessage
  */
-export declare type Message_ContactMessage = Message$1<"whatsapp.Message.ContactMessage"> & {
-  /**
-   * @generated from field: optional string displayName = 1;
-   */
-  displayName: string;
+export declare type Message_ContactMessage =
+  Message$1<"whatsapp.Message.ContactMessage"> & {
+    /**
+     * @generated from field: optional string displayName = 1;
+     */
+    displayName: string;
 
-  /**
-   * @generated from field: optional string vcard = 16;
-   */
-  vcard: string;
+    /**
+     * @generated from field: optional string vcard = 16;
+     */
+    vcard: string;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional bool isSelfContact = 18;
-   */
-  isSelfContact: boolean;
-};
+    /**
+     * @generated from field: optional bool isSelfContact = 18;
+     */
+    isSelfContact: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.ContactMessage.
@@ -9378,22 +9594,23 @@ export declare const Message_ContactMessageSchema: GenMessage<Message_ContactMes
 /**
  * @generated from message whatsapp.Message.ContactsArrayMessage
  */
-export declare type Message_ContactsArrayMessage = Message$1<"whatsapp.Message.ContactsArrayMessage"> & {
-  /**
-   * @generated from field: optional string displayName = 1;
-   */
-  displayName: string;
+export declare type Message_ContactsArrayMessage =
+  Message$1<"whatsapp.Message.ContactsArrayMessage"> & {
+    /**
+     * @generated from field: optional string displayName = 1;
+     */
+    displayName: string;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.ContactMessage contacts = 2;
-   */
-  contacts: Message_ContactMessage[];
+    /**
+     * @generated from field: repeated whatsapp.Message.ContactMessage contacts = 2;
+     */
+    contacts: Message_ContactMessage[];
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.ContactsArrayMessage.
@@ -9404,12 +9621,13 @@ export declare const Message_ContactsArrayMessageSchema: GenMessage<Message_Cont
 /**
  * @generated from message whatsapp.Message.DeclinePaymentRequestMessage
  */
-export declare type Message_DeclinePaymentRequestMessage = Message$1<"whatsapp.Message.DeclinePaymentRequestMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey key = 1;
-   */
-  key?: MessageKey | undefined;
-};
+export declare type Message_DeclinePaymentRequestMessage =
+  Message$1<"whatsapp.Message.DeclinePaymentRequestMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey key = 1;
+     */
+    key?: MessageKey | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.DeclinePaymentRequestMessage.
@@ -9420,22 +9638,23 @@ export declare const Message_DeclinePaymentRequestMessageSchema: GenMessage<Mess
 /**
  * @generated from message whatsapp.Message.DeviceSentMessage
  */
-export declare type Message_DeviceSentMessage = Message$1<"whatsapp.Message.DeviceSentMessage"> & {
-  /**
-   * @generated from field: optional string destinationJid = 1;
-   */
-  destinationJid: string;
+export declare type Message_DeviceSentMessage =
+  Message$1<"whatsapp.Message.DeviceSentMessage"> & {
+    /**
+     * @generated from field: optional string destinationJid = 1;
+     */
+    destinationJid: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message message = 2;
-   */
-  message?: Message | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message message = 2;
+     */
+    message?: Message | undefined;
 
-  /**
-   * @generated from field: optional string phash = 3;
-   */
-  phash: string;
-};
+    /**
+     * @generated from field: optional string phash = 3;
+     */
+    phash: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.DeviceSentMessage.
@@ -9446,112 +9665,113 @@ export declare const Message_DeviceSentMessageSchema: GenMessage<Message_DeviceS
 /**
  * @generated from message whatsapp.Message.DocumentMessage
  */
-export declare type Message_DocumentMessage = Message$1<"whatsapp.Message.DocumentMessage"> & {
-  /**
-   * @generated from field: optional string url = 1;
-   */
-  url: string;
+export declare type Message_DocumentMessage =
+  Message$1<"whatsapp.Message.DocumentMessage"> & {
+    /**
+     * @generated from field: optional string url = 1;
+     */
+    url: string;
 
-  /**
-   * @generated from field: optional string mimetype = 2;
-   */
-  mimetype: string;
+    /**
+     * @generated from field: optional string mimetype = 2;
+     */
+    mimetype: string;
 
-  /**
-   * @generated from field: optional string title = 3;
-   */
-  title: string;
+    /**
+     * @generated from field: optional string title = 3;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional bytes fileSha256 = 4;
-   */
-  fileSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileSha256 = 4;
+     */
+    fileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional uint64 fileLength = 5;
-   */
-  fileLength: bigint;
+    /**
+     * @generated from field: optional uint64 fileLength = 5;
+     */
+    fileLength: bigint;
 
-  /**
-   * @generated from field: optional uint32 pageCount = 6;
-   */
-  pageCount: number;
+    /**
+     * @generated from field: optional uint32 pageCount = 6;
+     */
+    pageCount: number;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 7;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 7;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional string fileName = 8;
-   */
-  fileName: string;
+    /**
+     * @generated from field: optional string fileName = 8;
+     */
+    fileName: string;
 
-  /**
-   * @generated from field: optional bytes fileEncSha256 = 9;
-   */
-  fileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileEncSha256 = 9;
+     */
+    fileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional string directPath = 10;
-   */
-  directPath: string;
+    /**
+     * @generated from field: optional string directPath = 10;
+     */
+    directPath: string;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestamp = 11;
-   */
-  mediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestamp = 11;
+     */
+    mediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional bool contactVcard = 12;
-   */
-  contactVcard: boolean;
+    /**
+     * @generated from field: optional bool contactVcard = 12;
+     */
+    contactVcard: boolean;
 
-  /**
-   * @generated from field: optional string thumbnailDirectPath = 13;
-   */
-  thumbnailDirectPath: string;
+    /**
+     * @generated from field: optional string thumbnailDirectPath = 13;
+     */
+    thumbnailDirectPath: string;
 
-  /**
-   * @generated from field: optional bytes thumbnailSha256 = 14;
-   */
-  thumbnailSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnailSha256 = 14;
+     */
+    thumbnailSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes thumbnailEncSha256 = 15;
-   */
-  thumbnailEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnailEncSha256 = 15;
+     */
+    thumbnailEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes jpegThumbnail = 16;
-   */
-  jpegThumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes jpegThumbnail = 16;
+     */
+    jpegThumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional uint32 thumbnailHeight = 18;
-   */
-  thumbnailHeight: number;
+    /**
+     * @generated from field: optional uint32 thumbnailHeight = 18;
+     */
+    thumbnailHeight: number;
 
-  /**
-   * @generated from field: optional uint32 thumbnailWidth = 19;
-   */
-  thumbnailWidth: number;
+    /**
+     * @generated from field: optional uint32 thumbnailWidth = 19;
+     */
+    thumbnailWidth: number;
 
-  /**
-   * @generated from field: optional string caption = 20;
-   */
-  caption: string;
+    /**
+     * @generated from field: optional string caption = 20;
+     */
+    caption: string;
 
-  /**
-   * @generated from field: optional string accessibilityLabel = 21;
-   */
-  accessibilityLabel: string;
-};
+    /**
+     * @generated from field: optional string accessibilityLabel = 21;
+     */
+    accessibilityLabel: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.DocumentMessage.
@@ -9562,22 +9782,23 @@ export declare const Message_DocumentMessageSchema: GenMessage<Message_DocumentM
 /**
  * @generated from message whatsapp.Message.EncCommentMessage
  */
-export declare type Message_EncCommentMessage = Message$1<"whatsapp.Message.EncCommentMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey targetMessageKey = 1;
-   */
-  targetMessageKey?: MessageKey | undefined;
+export declare type Message_EncCommentMessage =
+  Message$1<"whatsapp.Message.EncCommentMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey targetMessageKey = 1;
+     */
+    targetMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional bytes encPayload = 2;
-   */
-  encPayload: Uint8Array;
+    /**
+     * @generated from field: optional bytes encPayload = 2;
+     */
+    encPayload: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes encIv = 3;
-   */
-  encIv: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes encIv = 3;
+     */
+    encIv: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.Message.EncCommentMessage.
@@ -9588,22 +9809,23 @@ export declare const Message_EncCommentMessageSchema: GenMessage<Message_EncComm
 /**
  * @generated from message whatsapp.Message.EncEventResponseMessage
  */
-export declare type Message_EncEventResponseMessage = Message$1<"whatsapp.Message.EncEventResponseMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey eventCreationMessageKey = 1;
-   */
-  eventCreationMessageKey?: MessageKey | undefined;
+export declare type Message_EncEventResponseMessage =
+  Message$1<"whatsapp.Message.EncEventResponseMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey eventCreationMessageKey = 1;
+     */
+    eventCreationMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional bytes encPayload = 2;
-   */
-  encPayload: Uint8Array;
+    /**
+     * @generated from field: optional bytes encPayload = 2;
+     */
+    encPayload: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes encIv = 3;
-   */
-  encIv: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes encIv = 3;
+     */
+    encIv: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.Message.EncEventResponseMessage.
@@ -9614,22 +9836,23 @@ export declare const Message_EncEventResponseMessageSchema: GenMessage<Message_E
 /**
  * @generated from message whatsapp.Message.EncReactionMessage
  */
-export declare type Message_EncReactionMessage = Message$1<"whatsapp.Message.EncReactionMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey targetMessageKey = 1;
-   */
-  targetMessageKey?: MessageKey | undefined;
+export declare type Message_EncReactionMessage =
+  Message$1<"whatsapp.Message.EncReactionMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey targetMessageKey = 1;
+     */
+    targetMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional bytes encPayload = 2;
-   */
-  encPayload: Uint8Array;
+    /**
+     * @generated from field: optional bytes encPayload = 2;
+     */
+    encPayload: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes encIv = 3;
-   */
-  encIv: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes encIv = 3;
+     */
+    encIv: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.Message.EncReactionMessage.
@@ -9640,52 +9863,53 @@ export declare const Message_EncReactionMessageSchema: GenMessage<Message_EncRea
 /**
  * @generated from message whatsapp.Message.EventInviteMessage
  */
-export declare type Message_EventInviteMessage = Message$1<"whatsapp.Message.EventInviteMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 1;
-   */
-  contextInfo?: ContextInfo | undefined;
+export declare type Message_EventInviteMessage =
+  Message$1<"whatsapp.Message.EventInviteMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 1;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional string eventId = 2;
-   */
-  eventId: string;
+    /**
+     * @generated from field: optional string eventId = 2;
+     */
+    eventId: string;
 
-  /**
-   * @generated from field: optional string eventTitle = 3;
-   */
-  eventTitle: string;
+    /**
+     * @generated from field: optional string eventTitle = 3;
+     */
+    eventTitle: string;
 
-  /**
-   * @generated from field: optional bytes jpegThumbnail = 4;
-   */
-  jpegThumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes jpegThumbnail = 4;
+     */
+    jpegThumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional int64 startTime = 5;
-   */
-  startTime: bigint;
+    /**
+     * @generated from field: optional int64 startTime = 5;
+     */
+    startTime: bigint;
 
-  /**
-   * @generated from field: optional string caption = 6;
-   */
-  caption: string;
+    /**
+     * @generated from field: optional string caption = 6;
+     */
+    caption: string;
 
-  /**
-   * @generated from field: optional bool isCanceled = 7;
-   */
-  isCanceled: boolean;
+    /**
+     * @generated from field: optional bool isCanceled = 7;
+     */
+    isCanceled: boolean;
 
-  /**
-   * @generated from field: optional int64 endTime = 8;
-   */
-  endTime: bigint;
+    /**
+     * @generated from field: optional int64 endTime = 8;
+     */
+    endTime: bigint;
 
-  /**
-   * @generated from field: optional string callLink = 9;
-   */
-  callLink: string;
-};
+    /**
+     * @generated from field: optional string callLink = 9;
+     */
+    callLink: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.EventInviteMessage.
@@ -9696,67 +9920,68 @@ export declare const Message_EventInviteMessageSchema: GenMessage<Message_EventI
 /**
  * @generated from message whatsapp.Message.EventMessage
  */
-export declare type Message_EventMessage = Message$1<"whatsapp.Message.EventMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 1;
-   */
-  contextInfo?: ContextInfo | undefined;
+export declare type Message_EventMessage =
+  Message$1<"whatsapp.Message.EventMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 1;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional bool isCanceled = 2;
-   */
-  isCanceled: boolean;
+    /**
+     * @generated from field: optional bool isCanceled = 2;
+     */
+    isCanceled: boolean;
 
-  /**
-   * @generated from field: optional string name = 3;
-   */
-  name: string;
+    /**
+     * @generated from field: optional string name = 3;
+     */
+    name: string;
 
-  /**
-   * @generated from field: optional string description = 4;
-   */
-  description: string;
+    /**
+     * @generated from field: optional string description = 4;
+     */
+    description: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.LocationMessage location = 5;
-   */
-  location?: Message_LocationMessage | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.LocationMessage location = 5;
+     */
+    location?: Message_LocationMessage | undefined;
 
-  /**
-   * @generated from field: optional string joinLink = 6;
-   */
-  joinLink: string;
+    /**
+     * @generated from field: optional string joinLink = 6;
+     */
+    joinLink: string;
 
-  /**
-   * @generated from field: optional int64 startTime = 7;
-   */
-  startTime: bigint;
+    /**
+     * @generated from field: optional int64 startTime = 7;
+     */
+    startTime: bigint;
 
-  /**
-   * @generated from field: optional int64 endTime = 8;
-   */
-  endTime: bigint;
+    /**
+     * @generated from field: optional int64 endTime = 8;
+     */
+    endTime: bigint;
 
-  /**
-   * @generated from field: optional bool extraGuestsAllowed = 9;
-   */
-  extraGuestsAllowed: boolean;
+    /**
+     * @generated from field: optional bool extraGuestsAllowed = 9;
+     */
+    extraGuestsAllowed: boolean;
 
-  /**
-   * @generated from field: optional bool isScheduleCall = 10;
-   */
-  isScheduleCall: boolean;
+    /**
+     * @generated from field: optional bool isScheduleCall = 10;
+     */
+    isScheduleCall: boolean;
 
-  /**
-   * @generated from field: optional bool hasReminder = 11;
-   */
-  hasReminder: boolean;
+    /**
+     * @generated from field: optional bool hasReminder = 11;
+     */
+    hasReminder: boolean;
 
-  /**
-   * @generated from field: optional int64 reminderOffsetSec = 12;
-   */
-  reminderOffsetSec: bigint;
-};
+    /**
+     * @generated from field: optional int64 reminderOffsetSec = 12;
+     */
+    reminderOffsetSec: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.EventMessage.
@@ -9767,22 +9992,23 @@ export declare const Message_EventMessageSchema: GenMessage<Message_EventMessage
 /**
  * @generated from message whatsapp.Message.EventResponseMessage
  */
-export declare type Message_EventResponseMessage = Message$1<"whatsapp.Message.EventResponseMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.EventResponseMessage.EventResponseType response = 1;
-   */
-  response: Message_EventResponseMessage_EventResponseType;
+export declare type Message_EventResponseMessage =
+  Message$1<"whatsapp.Message.EventResponseMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.EventResponseMessage.EventResponseType response = 1;
+     */
+    response: Message_EventResponseMessage_EventResponseType;
 
-  /**
-   * @generated from field: optional int64 timestampMs = 2;
-   */
-  timestampMs: bigint;
+    /**
+     * @generated from field: optional int64 timestampMs = 2;
+     */
+    timestampMs: bigint;
 
-  /**
-   * @generated from field: optional int32 extraGuestCount = 3;
-   */
-  extraGuestCount: number;
-};
+    /**
+     * @generated from field: optional int32 extraGuestCount = 3;
+     */
+    extraGuestCount: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.EventResponseMessage.
@@ -9823,167 +10049,168 @@ export declare const Message_EventResponseMessage_EventResponseTypeSchema: GenEn
 /**
  * @generated from message whatsapp.Message.ExtendedTextMessage
  */
-export declare type Message_ExtendedTextMessage = Message$1<"whatsapp.Message.ExtendedTextMessage"> & {
-  /**
-   * @generated from field: optional string text = 1;
-   */
-  text: string;
+export declare type Message_ExtendedTextMessage =
+  Message$1<"whatsapp.Message.ExtendedTextMessage"> & {
+    /**
+     * @generated from field: optional string text = 1;
+     */
+    text: string;
 
-  /**
-   * @generated from field: optional string matchedText = 2;
-   */
-  matchedText: string;
+    /**
+     * @generated from field: optional string matchedText = 2;
+     */
+    matchedText: string;
 
-  /**
-   * @generated from field: optional string description = 5;
-   */
-  description: string;
+    /**
+     * @generated from field: optional string description = 5;
+     */
+    description: string;
 
-  /**
-   * @generated from field: optional string title = 6;
-   */
-  title: string;
+    /**
+     * @generated from field: optional string title = 6;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional fixed32 textArgb = 7;
-   */
-  textArgb: number;
+    /**
+     * @generated from field: optional fixed32 textArgb = 7;
+     */
+    textArgb: number;
 
-  /**
-   * @generated from field: optional fixed32 backgroundArgb = 8;
-   */
-  backgroundArgb: number;
+    /**
+     * @generated from field: optional fixed32 backgroundArgb = 8;
+     */
+    backgroundArgb: number;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ExtendedTextMessage.FontType font = 9;
-   */
-  font: Message_ExtendedTextMessage_FontType;
+    /**
+     * @generated from field: optional whatsapp.Message.ExtendedTextMessage.FontType font = 9;
+     */
+    font: Message_ExtendedTextMessage_FontType;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ExtendedTextMessage.PreviewType previewType = 10;
-   */
-  previewType: Message_ExtendedTextMessage_PreviewType;
+    /**
+     * @generated from field: optional whatsapp.Message.ExtendedTextMessage.PreviewType previewType = 10;
+     */
+    previewType: Message_ExtendedTextMessage_PreviewType;
 
-  /**
-   * @generated from field: optional bytes jpegThumbnail = 16;
-   */
-  jpegThumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes jpegThumbnail = 16;
+     */
+    jpegThumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional bool doNotPlayInline = 18;
-   */
-  doNotPlayInline: boolean;
+    /**
+     * @generated from field: optional bool doNotPlayInline = 18;
+     */
+    doNotPlayInline: boolean;
 
-  /**
-   * @generated from field: optional string thumbnailDirectPath = 19;
-   */
-  thumbnailDirectPath: string;
+    /**
+     * @generated from field: optional string thumbnailDirectPath = 19;
+     */
+    thumbnailDirectPath: string;
 
-  /**
-   * @generated from field: optional bytes thumbnailSha256 = 20;
-   */
-  thumbnailSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnailSha256 = 20;
+     */
+    thumbnailSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes thumbnailEncSha256 = 21;
-   */
-  thumbnailEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnailEncSha256 = 21;
+     */
+    thumbnailEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 22;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 22;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestamp = 23;
-   */
-  mediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestamp = 23;
+     */
+    mediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional uint32 thumbnailHeight = 24;
-   */
-  thumbnailHeight: number;
+    /**
+     * @generated from field: optional uint32 thumbnailHeight = 24;
+     */
+    thumbnailHeight: number;
 
-  /**
-   * @generated from field: optional uint32 thumbnailWidth = 25;
-   */
-  thumbnailWidth: number;
+    /**
+     * @generated from field: optional uint32 thumbnailWidth = 25;
+     */
+    thumbnailWidth: number;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ExtendedTextMessage.InviteLinkGroupType inviteLinkGroupType = 26;
-   */
-  inviteLinkGroupType: Message_ExtendedTextMessage_InviteLinkGroupType;
+    /**
+     * @generated from field: optional whatsapp.Message.ExtendedTextMessage.InviteLinkGroupType inviteLinkGroupType = 26;
+     */
+    inviteLinkGroupType: Message_ExtendedTextMessage_InviteLinkGroupType;
 
-  /**
-   * @generated from field: optional string inviteLinkParentGroupSubjectV2 = 27;
-   */
-  inviteLinkParentGroupSubjectV2: string;
+    /**
+     * @generated from field: optional string inviteLinkParentGroupSubjectV2 = 27;
+     */
+    inviteLinkParentGroupSubjectV2: string;
 
-  /**
-   * @generated from field: optional bytes inviteLinkParentGroupThumbnailV2 = 28;
-   */
-  inviteLinkParentGroupThumbnailV2: Uint8Array;
+    /**
+     * @generated from field: optional bytes inviteLinkParentGroupThumbnailV2 = 28;
+     */
+    inviteLinkParentGroupThumbnailV2: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ExtendedTextMessage.InviteLinkGroupType inviteLinkGroupTypeV2 = 29;
-   */
-  inviteLinkGroupTypeV2: Message_ExtendedTextMessage_InviteLinkGroupType;
+    /**
+     * @generated from field: optional whatsapp.Message.ExtendedTextMessage.InviteLinkGroupType inviteLinkGroupTypeV2 = 29;
+     */
+    inviteLinkGroupTypeV2: Message_ExtendedTextMessage_InviteLinkGroupType;
 
-  /**
-   * @generated from field: optional bool viewOnce = 30;
-   */
-  viewOnce: boolean;
+    /**
+     * @generated from field: optional bool viewOnce = 30;
+     */
+    viewOnce: boolean;
 
-  /**
-   * @generated from field: optional uint32 videoHeight = 31;
-   */
-  videoHeight: number;
+    /**
+     * @generated from field: optional uint32 videoHeight = 31;
+     */
+    videoHeight: number;
 
-  /**
-   * @generated from field: optional uint32 videoWidth = 32;
-   */
-  videoWidth: number;
+    /**
+     * @generated from field: optional uint32 videoWidth = 32;
+     */
+    videoWidth: number;
 
-  /**
-   * @generated from field: optional whatsapp.Message.MMSThumbnailMetadata faviconMmsMetadata = 33;
-   */
-  faviconMmsMetadata?: Message_MMSThumbnailMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.MMSThumbnailMetadata faviconMmsMetadata = 33;
+     */
+    faviconMmsMetadata?: Message_MMSThumbnailMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.LinkPreviewMetadata linkPreviewMetadata = 34;
-   */
-  linkPreviewMetadata?: Message_LinkPreviewMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.LinkPreviewMetadata linkPreviewMetadata = 34;
+     */
+    linkPreviewMetadata?: Message_LinkPreviewMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PaymentLinkMetadata paymentLinkMetadata = 35;
-   */
-  paymentLinkMetadata?: Message_PaymentLinkMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PaymentLinkMetadata paymentLinkMetadata = 35;
+     */
+    paymentLinkMetadata?: Message_PaymentLinkMetadata | undefined;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.VideoEndCard endCardTiles = 36;
-   */
-  endCardTiles: Message_VideoEndCard[];
+    /**
+     * @generated from field: repeated whatsapp.Message.VideoEndCard endCardTiles = 36;
+     */
+    endCardTiles: Message_VideoEndCard[];
 
-  /**
-   * @generated from field: optional string videoContentUrl = 37;
-   */
-  videoContentUrl: string;
+    /**
+     * @generated from field: optional string videoContentUrl = 37;
+     */
+    videoContentUrl: string;
 
-  /**
-   * @generated from field: optional whatsapp.EmbeddedMusic musicMetadata = 38;
-   */
-  musicMetadata?: EmbeddedMusic | undefined;
+    /**
+     * @generated from field: optional whatsapp.EmbeddedMusic musicMetadata = 38;
+     */
+    musicMetadata?: EmbeddedMusic | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PaymentExtendedMetadata paymentExtendedMetadata = 39;
-   */
-  paymentExtendedMetadata?: Message_PaymentExtendedMetadata | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.PaymentExtendedMetadata paymentExtendedMetadata = 39;
+     */
+    paymentExtendedMetadata?: Message_PaymentExtendedMetadata | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.ExtendedTextMessage.
@@ -10114,17 +10341,18 @@ export declare const Message_ExtendedTextMessage_PreviewTypeSchema: GenEnum<Mess
 /**
  * @generated from message whatsapp.Message.FullHistorySyncOnDemandConfig
  */
-export declare type Message_FullHistorySyncOnDemandConfig = Message$1<"whatsapp.Message.FullHistorySyncOnDemandConfig"> & {
-  /**
-   * @generated from field: optional uint64 historyFromTimestamp = 1;
-   */
-  historyFromTimestamp: bigint;
+export declare type Message_FullHistorySyncOnDemandConfig =
+  Message$1<"whatsapp.Message.FullHistorySyncOnDemandConfig"> & {
+    /**
+     * @generated from field: optional uint64 historyFromTimestamp = 1;
+     */
+    historyFromTimestamp: bigint;
 
-  /**
-   * @generated from field: optional uint32 historyDurationDays = 2;
-   */
-  historyDurationDays: number;
-};
+    /**
+     * @generated from field: optional uint32 historyDurationDays = 2;
+     */
+    historyDurationDays: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.FullHistorySyncOnDemandConfig.
@@ -10135,22 +10363,23 @@ export declare const Message_FullHistorySyncOnDemandConfigSchema: GenMessage<Mes
 /**
  * @generated from message whatsapp.Message.FullHistorySyncOnDemandRequestMetadata
  */
-export declare type Message_FullHistorySyncOnDemandRequestMetadata = Message$1<"whatsapp.Message.FullHistorySyncOnDemandRequestMetadata"> & {
-  /**
-   * @generated from field: optional string requestId = 1;
-   */
-  requestId: string;
+export declare type Message_FullHistorySyncOnDemandRequestMetadata =
+  Message$1<"whatsapp.Message.FullHistorySyncOnDemandRequestMetadata"> & {
+    /**
+     * @generated from field: optional string requestId = 1;
+     */
+    requestId: string;
 
-  /**
-   * @generated from field: optional string businessProduct = 2;
-   */
-  businessProduct: string;
+    /**
+     * @generated from field: optional string businessProduct = 2;
+     */
+    businessProduct: string;
 
-  /**
-   * @generated from field: optional bytes opaqueClientData = 3;
-   */
-  opaqueClientData: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes opaqueClientData = 3;
+     */
+    opaqueClientData: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.Message.FullHistorySyncOnDemandRequestMetadata.
@@ -10161,12 +10390,13 @@ export declare const Message_FullHistorySyncOnDemandRequestMetadataSchema: GenMe
 /**
  * @generated from message whatsapp.Message.FutureProofMessage
  */
-export declare type Message_FutureProofMessage = Message$1<"whatsapp.Message.FutureProofMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message message = 1;
-   */
-  message?: Message | undefined;
-};
+export declare type Message_FutureProofMessage =
+  Message$1<"whatsapp.Message.FutureProofMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.Message message = 1;
+     */
+    message?: Message | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.FutureProofMessage.
@@ -10177,47 +10407,48 @@ export declare const Message_FutureProofMessageSchema: GenMessage<Message_Future
 /**
  * @generated from message whatsapp.Message.GroupInviteMessage
  */
-export declare type Message_GroupInviteMessage = Message$1<"whatsapp.Message.GroupInviteMessage"> & {
-  /**
-   * @generated from field: optional string groupJid = 1;
-   */
-  groupJid: string;
+export declare type Message_GroupInviteMessage =
+  Message$1<"whatsapp.Message.GroupInviteMessage"> & {
+    /**
+     * @generated from field: optional string groupJid = 1;
+     */
+    groupJid: string;
 
-  /**
-   * @generated from field: optional string inviteCode = 2;
-   */
-  inviteCode: string;
+    /**
+     * @generated from field: optional string inviteCode = 2;
+     */
+    inviteCode: string;
 
-  /**
-   * @generated from field: optional int64 inviteExpiration = 3;
-   */
-  inviteExpiration: bigint;
+    /**
+     * @generated from field: optional int64 inviteExpiration = 3;
+     */
+    inviteExpiration: bigint;
 
-  /**
-   * @generated from field: optional string groupName = 4;
-   */
-  groupName: string;
+    /**
+     * @generated from field: optional string groupName = 4;
+     */
+    groupName: string;
 
-  /**
-   * @generated from field: optional bytes jpegThumbnail = 5;
-   */
-  jpegThumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes jpegThumbnail = 5;
+     */
+    jpegThumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional string caption = 6;
-   */
-  caption: string;
+    /**
+     * @generated from field: optional string caption = 6;
+     */
+    caption: string;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 7;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 7;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.GroupInviteMessage.GroupType groupType = 8;
-   */
-  groupType: Message_GroupInviteMessage_GroupType;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.GroupInviteMessage.GroupType groupType = 8;
+     */
+    groupType: Message_GroupInviteMessage_GroupType;
+  };
 
 /**
  * Describes the message whatsapp.Message.GroupInviteMessage.
@@ -10248,52 +10479,53 @@ export declare const Message_GroupInviteMessage_GroupTypeSchema: GenEnum<Message
 /**
  * @generated from message whatsapp.Message.HighlyStructuredMessage
  */
-export declare type Message_HighlyStructuredMessage = Message$1<"whatsapp.Message.HighlyStructuredMessage"> & {
-  /**
-   * @generated from field: optional string namespace = 1;
-   */
-  namespace: string;
+export declare type Message_HighlyStructuredMessage =
+  Message$1<"whatsapp.Message.HighlyStructuredMessage"> & {
+    /**
+     * @generated from field: optional string namespace = 1;
+     */
+    namespace: string;
 
-  /**
-   * @generated from field: optional string elementName = 2;
-   */
-  elementName: string;
+    /**
+     * @generated from field: optional string elementName = 2;
+     */
+    elementName: string;
 
-  /**
-   * @generated from field: repeated string params = 3;
-   */
-  params: string[];
+    /**
+     * @generated from field: repeated string params = 3;
+     */
+    params: string[];
 
-  /**
-   * @generated from field: optional string fallbackLg = 4;
-   */
-  fallbackLg: string;
+    /**
+     * @generated from field: optional string fallbackLg = 4;
+     */
+    fallbackLg: string;
 
-  /**
-   * @generated from field: optional string fallbackLc = 5;
-   */
-  fallbackLc: string;
+    /**
+     * @generated from field: optional string fallbackLc = 5;
+     */
+    fallbackLc: string;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter localizableParams = 6;
-   */
-  localizableParams: Message_HighlyStructuredMessage_HSMLocalizableParameter[];
+    /**
+     * @generated from field: repeated whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter localizableParams = 6;
+     */
+    localizableParams: Message_HighlyStructuredMessage_HSMLocalizableParameter[];
 
-  /**
-   * @generated from field: optional string deterministicLg = 7;
-   */
-  deterministicLg: string;
+    /**
+     * @generated from field: optional string deterministicLg = 7;
+     */
+    deterministicLg: string;
 
-  /**
-   * @generated from field: optional string deterministicLc = 8;
-   */
-  deterministicLc: string;
+    /**
+     * @generated from field: optional string deterministicLc = 8;
+     */
+    deterministicLc: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.TemplateMessage hydratedHsm = 9;
-   */
-  hydratedHsm?: Message_TemplateMessage | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.TemplateMessage hydratedHsm = 9;
+     */
+    hydratedHsm?: Message_TemplateMessage | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.HighlyStructuredMessage.
@@ -10304,29 +10536,33 @@ export declare const Message_HighlyStructuredMessageSchema: GenMessage<Message_H
 /**
  * @generated from message whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter
  */
-export declare type Message_HighlyStructuredMessage_HSMLocalizableParameter = Message$1<"whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter"> & {
-  /**
-   * @generated from field: optional string default = 1;
-   */
-  default: string;
+export declare type Message_HighlyStructuredMessage_HSMLocalizableParameter =
+  Message$1<"whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter"> & {
+    /**
+     * @generated from field: optional string default = 1;
+     */
+    default: string;
 
-  /**
-   * @generated from oneof whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.paramOneof
-   */
-  paramOneof: {
     /**
-     * @generated from field: whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMCurrency currency = 2;
+     * @generated from oneof whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.paramOneof
      */
-    value: Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMCurrency;
-    case: "currency";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime dateTime = 3;
-     */
-    value: Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime;
-    case: "dateTime";
-  } | { case: undefined; value?: undefined };
-};
+    paramOneof:
+      | {
+          /**
+           * @generated from field: whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMCurrency currency = 2;
+           */
+          value: Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMCurrency;
+          case: "currency";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime dateTime = 3;
+           */
+          value: Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime;
+          case: "dateTime";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.
@@ -10337,17 +10573,18 @@ export declare const Message_HighlyStructuredMessage_HSMLocalizableParameterSche
 /**
  * @generated from message whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMCurrency
  */
-export declare type Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMCurrency = Message$1<"whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMCurrency"> & {
-  /**
-   * @generated from field: optional string currencyCode = 1;
-   */
-  currencyCode: string;
+export declare type Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMCurrency =
+  Message$1<"whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMCurrency"> & {
+    /**
+     * @generated from field: optional string currencyCode = 1;
+     */
+    currencyCode: string;
 
-  /**
-   * @generated from field: optional int64 amount1000 = 2;
-   */
-  amount1000: bigint;
-};
+    /**
+     * @generated from field: optional int64 amount1000 = 2;
+     */
+    amount1000: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMCurrency.
@@ -10358,24 +10595,28 @@ export declare const Message_HighlyStructuredMessage_HSMLocalizableParameter_HSM
 /**
  * @generated from message whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime
  */
-export declare type Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime = Message$1<"whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime"> & {
-  /**
-   * @generated from oneof whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.datetimeOneof
-   */
-  datetimeOneof: {
+export declare type Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime =
+  Message$1<"whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime"> & {
     /**
-     * @generated from field: whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeComponent component = 1;
+     * @generated from oneof whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.datetimeOneof
      */
-    value: Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime_HSMDateTimeComponent;
-    case: "component";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeUnixEpoch unixEpoch = 2;
-     */
-    value: Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime_HSMDateTimeUnixEpoch;
-    case: "unixEpoch";
-  } | { case: undefined; value?: undefined };
-};
+    datetimeOneof:
+      | {
+          /**
+           * @generated from field: whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeComponent component = 1;
+           */
+          value: Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime_HSMDateTimeComponent;
+          case: "component";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeUnixEpoch unixEpoch = 2;
+           */
+          value: Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime_HSMDateTimeUnixEpoch;
+          case: "unixEpoch";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.
@@ -10386,42 +10627,43 @@ export declare const Message_HighlyStructuredMessage_HSMLocalizableParameter_HSM
 /**
  * @generated from message whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeComponent
  */
-export declare type Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime_HSMDateTimeComponent = Message$1<"whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeComponent"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeComponent.DayOfWeekType dayOfWeek = 1;
-   */
-  dayOfWeek: Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime_HSMDateTimeComponent_DayOfWeekType;
+export declare type Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime_HSMDateTimeComponent =
+  Message$1<"whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeComponent"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeComponent.DayOfWeekType dayOfWeek = 1;
+     */
+    dayOfWeek: Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime_HSMDateTimeComponent_DayOfWeekType;
 
-  /**
-   * @generated from field: optional uint32 year = 2;
-   */
-  year: number;
+    /**
+     * @generated from field: optional uint32 year = 2;
+     */
+    year: number;
 
-  /**
-   * @generated from field: optional uint32 month = 3;
-   */
-  month: number;
+    /**
+     * @generated from field: optional uint32 month = 3;
+     */
+    month: number;
 
-  /**
-   * @generated from field: optional uint32 dayOfMonth = 4;
-   */
-  dayOfMonth: number;
+    /**
+     * @generated from field: optional uint32 dayOfMonth = 4;
+     */
+    dayOfMonth: number;
 
-  /**
-   * @generated from field: optional uint32 hour = 5;
-   */
-  hour: number;
+    /**
+     * @generated from field: optional uint32 hour = 5;
+     */
+    hour: number;
 
-  /**
-   * @generated from field: optional uint32 minute = 6;
-   */
-  minute: number;
+    /**
+     * @generated from field: optional uint32 minute = 6;
+     */
+    minute: number;
 
-  /**
-   * @generated from field: optional whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeComponent.CalendarType calendar = 7;
-   */
-  calendar: Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime_HSMDateTimeComponent_CalendarType;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeComponent.CalendarType calendar = 7;
+     */
+    calendar: Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime_HSMDateTimeComponent_CalendarType;
+  };
 
 /**
  * Describes the message whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeComponent.
@@ -10497,12 +10739,13 @@ export declare const Message_HighlyStructuredMessage_HSMLocalizableParameter_HSM
 /**
  * @generated from message whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeUnixEpoch
  */
-export declare type Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime_HSMDateTimeUnixEpoch = Message$1<"whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeUnixEpoch"> & {
-  /**
-   * @generated from field: optional int64 timestamp = 1;
-   */
-  timestamp: bigint;
-};
+export declare type Message_HighlyStructuredMessage_HSMLocalizableParameter_HSMDateTime_HSMDateTimeUnixEpoch =
+  Message$1<"whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeUnixEpoch"> & {
+    /**
+     * @generated from field: optional int64 timestamp = 1;
+     */
+    timestamp: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.HighlyStructuredMessage.HSMLocalizableParameter.HSMDateTime.HSMDateTimeUnixEpoch.
@@ -10513,17 +10756,18 @@ export declare const Message_HighlyStructuredMessage_HSMLocalizableParameter_HSM
 /**
  * @generated from message whatsapp.Message.HistoryShareMessageEntry
  */
-export declare type Message_HistoryShareMessageEntry = Message$1<"whatsapp.Message.HistoryShareMessageEntry"> & {
-  /**
-   * @generated from field: optional string stanzaId = 1;
-   */
-  stanzaId: string;
+export declare type Message_HistoryShareMessageEntry =
+  Message$1<"whatsapp.Message.HistoryShareMessageEntry"> & {
+    /**
+     * @generated from field: optional string stanzaId = 1;
+     */
+    stanzaId: string;
 
-  /**
-   * @generated from field: optional bytes messageSecretProof = 2;
-   */
-  messageSecretProof: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes messageSecretProof = 2;
+     */
+    messageSecretProof: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.Message.HistoryShareMessageEntry.
@@ -10534,12 +10778,13 @@ export declare const Message_HistoryShareMessageEntrySchema: GenMessage<Message_
 /**
  * @generated from message whatsapp.Message.HistorySyncMessageAccessStatus
  */
-export declare type Message_HistorySyncMessageAccessStatus = Message$1<"whatsapp.Message.HistorySyncMessageAccessStatus"> & {
-  /**
-   * @generated from field: optional bool completeAccessGranted = 1;
-   */
-  completeAccessGranted: boolean;
-};
+export declare type Message_HistorySyncMessageAccessStatus =
+  Message$1<"whatsapp.Message.HistorySyncMessageAccessStatus"> & {
+    /**
+     * @generated from field: optional bool completeAccessGranted = 1;
+     */
+    completeAccessGranted: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.HistorySyncMessageAccessStatus.
@@ -10550,82 +10795,84 @@ export declare const Message_HistorySyncMessageAccessStatusSchema: GenMessage<Me
 /**
  * @generated from message whatsapp.Message.HistorySyncNotification
  */
-export declare type Message_HistorySyncNotification = Message$1<"whatsapp.Message.HistorySyncNotification"> & {
-  /**
-   * @generated from field: optional bytes fileSha256 = 1;
-   */
-  fileSha256: Uint8Array;
+export declare type Message_HistorySyncNotification =
+  Message$1<"whatsapp.Message.HistorySyncNotification"> & {
+    /**
+     * @generated from field: optional bytes fileSha256 = 1;
+     */
+    fileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional uint64 fileLength = 2;
-   */
-  fileLength: bigint;
+    /**
+     * @generated from field: optional uint64 fileLength = 2;
+     */
+    fileLength: bigint;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 3;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 3;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes fileEncSha256 = 4;
-   */
-  fileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileEncSha256 = 4;
+     */
+    fileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional string directPath = 5;
-   */
-  directPath: string;
+    /**
+     * @generated from field: optional string directPath = 5;
+     */
+    directPath: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.HistorySyncType syncType = 6;
-   */
-  syncType: Message_HistorySyncType;
+    /**
+     * @generated from field: optional whatsapp.Message.HistorySyncType syncType = 6;
+     */
+    syncType: Message_HistorySyncType;
 
-  /**
-   * @generated from field: optional uint32 chunkOrder = 7;
-   */
-  chunkOrder: number;
+    /**
+     * @generated from field: optional uint32 chunkOrder = 7;
+     */
+    chunkOrder: number;
 
-  /**
-   * @generated from field: optional string originalMessageId = 8;
-   */
-  originalMessageId: string;
+    /**
+     * @generated from field: optional string originalMessageId = 8;
+     */
+    originalMessageId: string;
 
-  /**
-   * @generated from field: optional uint32 progress = 9;
-   */
-  progress: number;
+    /**
+     * @generated from field: optional uint32 progress = 9;
+     */
+    progress: number;
 
-  /**
-   * @generated from field: optional int64 oldestMsgInChunkTimestampSec = 10;
-   */
-  oldestMsgInChunkTimestampSec: bigint;
+    /**
+     * @generated from field: optional int64 oldestMsgInChunkTimestampSec = 10;
+     */
+    oldestMsgInChunkTimestampSec: bigint;
 
-  /**
-   * @generated from field: optional bytes initialHistBootstrapInlinePayload = 11;
-   */
-  initialHistBootstrapInlinePayload: Uint8Array;
+    /**
+     * @generated from field: optional bytes initialHistBootstrapInlinePayload = 11;
+     */
+    initialHistBootstrapInlinePayload: Uint8Array;
 
-  /**
-   * @generated from field: optional string peerDataRequestSessionId = 12;
-   */
-  peerDataRequestSessionId: string;
+    /**
+     * @generated from field: optional string peerDataRequestSessionId = 12;
+     */
+    peerDataRequestSessionId: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.FullHistorySyncOnDemandRequestMetadata fullHistorySyncOnDemandRequestMetadata = 13;
-   */
-  fullHistorySyncOnDemandRequestMetadata?: Message_FullHistorySyncOnDemandRequestMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.FullHistorySyncOnDemandRequestMetadata fullHistorySyncOnDemandRequestMetadata = 13;
+     */
+    fullHistorySyncOnDemandRequestMetadata?:
+      Message_FullHistorySyncOnDemandRequestMetadata | undefined;
 
-  /**
-   * @generated from field: optional string encHandle = 14;
-   */
-  encHandle: string;
+    /**
+     * @generated from field: optional string encHandle = 14;
+     */
+    encHandle: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.HistorySyncMessageAccessStatus messageAccessStatus = 15;
-   */
-  messageAccessStatus?: Message_HistorySyncMessageAccessStatus | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.HistorySyncMessageAccessStatus messageAccessStatus = 15;
+     */
+    messageAccessStatus?: Message_HistorySyncMessageAccessStatus | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.HistorySyncNotification.
@@ -10636,157 +10883,158 @@ export declare const Message_HistorySyncNotificationSchema: GenMessage<Message_H
 /**
  * @generated from message whatsapp.Message.ImageMessage
  */
-export declare type Message_ImageMessage = Message$1<"whatsapp.Message.ImageMessage"> & {
-  /**
-   * @generated from field: optional string url = 1;
-   */
-  url: string;
+export declare type Message_ImageMessage =
+  Message$1<"whatsapp.Message.ImageMessage"> & {
+    /**
+     * @generated from field: optional string url = 1;
+     */
+    url: string;
 
-  /**
-   * @generated from field: optional string mimetype = 2;
-   */
-  mimetype: string;
+    /**
+     * @generated from field: optional string mimetype = 2;
+     */
+    mimetype: string;
 
-  /**
-   * @generated from field: optional string caption = 3;
-   */
-  caption: string;
+    /**
+     * @generated from field: optional string caption = 3;
+     */
+    caption: string;
 
-  /**
-   * @generated from field: optional bytes fileSha256 = 4;
-   */
-  fileSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileSha256 = 4;
+     */
+    fileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional uint64 fileLength = 5;
-   */
-  fileLength: bigint;
+    /**
+     * @generated from field: optional uint64 fileLength = 5;
+     */
+    fileLength: bigint;
 
-  /**
-   * @generated from field: optional uint32 height = 6;
-   */
-  height: number;
+    /**
+     * @generated from field: optional uint32 height = 6;
+     */
+    height: number;
 
-  /**
-   * @generated from field: optional uint32 width = 7;
-   */
-  width: number;
+    /**
+     * @generated from field: optional uint32 width = 7;
+     */
+    width: number;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 8;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 8;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes fileEncSha256 = 9;
-   */
-  fileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileEncSha256 = 9;
+     */
+    fileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: repeated whatsapp.InteractiveAnnotation interactiveAnnotations = 10;
-   */
-  interactiveAnnotations: InteractiveAnnotation[];
+    /**
+     * @generated from field: repeated whatsapp.InteractiveAnnotation interactiveAnnotations = 10;
+     */
+    interactiveAnnotations: InteractiveAnnotation[];
 
-  /**
-   * @generated from field: optional string directPath = 11;
-   */
-  directPath: string;
+    /**
+     * @generated from field: optional string directPath = 11;
+     */
+    directPath: string;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestamp = 12;
-   */
-  mediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestamp = 12;
+     */
+    mediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional bytes jpegThumbnail = 16;
-   */
-  jpegThumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes jpegThumbnail = 16;
+     */
+    jpegThumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional bytes firstScanSidecar = 18;
-   */
-  firstScanSidecar: Uint8Array;
+    /**
+     * @generated from field: optional bytes firstScanSidecar = 18;
+     */
+    firstScanSidecar: Uint8Array;
 
-  /**
-   * @generated from field: optional uint32 firstScanLength = 19;
-   */
-  firstScanLength: number;
+    /**
+     * @generated from field: optional uint32 firstScanLength = 19;
+     */
+    firstScanLength: number;
 
-  /**
-   * @generated from field: optional uint32 experimentGroupId = 20;
-   */
-  experimentGroupId: number;
+    /**
+     * @generated from field: optional uint32 experimentGroupId = 20;
+     */
+    experimentGroupId: number;
 
-  /**
-   * @generated from field: optional bytes scansSidecar = 21;
-   */
-  scansSidecar: Uint8Array;
+    /**
+     * @generated from field: optional bytes scansSidecar = 21;
+     */
+    scansSidecar: Uint8Array;
 
-  /**
-   * @generated from field: repeated uint32 scanLengths = 22;
-   */
-  scanLengths: number[];
+    /**
+     * @generated from field: repeated uint32 scanLengths = 22;
+     */
+    scanLengths: number[];
 
-  /**
-   * @generated from field: optional bytes midQualityFileSha256 = 23;
-   */
-  midQualityFileSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes midQualityFileSha256 = 23;
+     */
+    midQualityFileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes midQualityFileEncSha256 = 24;
-   */
-  midQualityFileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes midQualityFileEncSha256 = 24;
+     */
+    midQualityFileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bool viewOnce = 25;
-   */
-  viewOnce: boolean;
+    /**
+     * @generated from field: optional bool viewOnce = 25;
+     */
+    viewOnce: boolean;
 
-  /**
-   * @generated from field: optional string thumbnailDirectPath = 26;
-   */
-  thumbnailDirectPath: string;
+    /**
+     * @generated from field: optional string thumbnailDirectPath = 26;
+     */
+    thumbnailDirectPath: string;
 
-  /**
-   * @generated from field: optional bytes thumbnailSha256 = 27;
-   */
-  thumbnailSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnailSha256 = 27;
+     */
+    thumbnailSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes thumbnailEncSha256 = 28;
-   */
-  thumbnailEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnailEncSha256 = 28;
+     */
+    thumbnailEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional string staticUrl = 29;
-   */
-  staticUrl: string;
+    /**
+     * @generated from field: optional string staticUrl = 29;
+     */
+    staticUrl: string;
 
-  /**
-   * @generated from field: repeated whatsapp.InteractiveAnnotation annotations = 30;
-   */
-  annotations: InteractiveAnnotation[];
+    /**
+     * @generated from field: repeated whatsapp.InteractiveAnnotation annotations = 30;
+     */
+    annotations: InteractiveAnnotation[];
 
-  /**
-   * @generated from field: optional whatsapp.Message.ImageMessage.ImageSourceType imageSourceType = 31;
-   */
-  imageSourceType: Message_ImageMessage_ImageSourceType;
+    /**
+     * @generated from field: optional whatsapp.Message.ImageMessage.ImageSourceType imageSourceType = 31;
+     */
+    imageSourceType: Message_ImageMessage_ImageSourceType;
 
-  /**
-   * @generated from field: optional string accessibilityLabel = 32;
-   */
-  accessibilityLabel: string;
+    /**
+     * @generated from field: optional string accessibilityLabel = 32;
+     */
+    accessibilityLabel: string;
 
-  /**
-   * @generated from field: optional string qrUrl = 34;
-   */
-  qrUrl: string;
-};
+    /**
+     * @generated from field: optional string qrUrl = 34;
+     */
+    qrUrl: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.ImageMessage.
@@ -10827,12 +11075,13 @@ export declare const Message_ImageMessage_ImageSourceTypeSchema: GenEnum<Message
 /**
  * @generated from message whatsapp.Message.InitialSecurityNotificationSettingSync
  */
-export declare type Message_InitialSecurityNotificationSettingSync = Message$1<"whatsapp.Message.InitialSecurityNotificationSettingSync"> & {
-  /**
-   * @generated from field: optional bool securityNotificationEnabled = 1;
-   */
-  securityNotificationEnabled: boolean;
-};
+export declare type Message_InitialSecurityNotificationSettingSync =
+  Message$1<"whatsapp.Message.InitialSecurityNotificationSettingSync"> & {
+    /**
+     * @generated from field: optional bool securityNotificationEnabled = 1;
+     */
+    securityNotificationEnabled: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.InitialSecurityNotificationSettingSync.
@@ -10843,66 +11092,72 @@ export declare const Message_InitialSecurityNotificationSettingSyncSchema: GenMe
 /**
  * @generated from message whatsapp.Message.InteractiveMessage
  */
-export declare type Message_InteractiveMessage = Message$1<"whatsapp.Message.InteractiveMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.InteractiveMessage.Header header = 1;
-   */
-  header?: Message_InteractiveMessage_Header | undefined;
-
-  /**
-   * @generated from field: optional whatsapp.Message.InteractiveMessage.Body body = 2;
-   */
-  body?: Message_InteractiveMessage_Body | undefined;
-
-  /**
-   * @generated from field: optional whatsapp.Message.InteractiveMessage.Footer footer = 3;
-   */
-  footer?: Message_InteractiveMessage_Footer | undefined;
-
-  /**
-   * @generated from field: optional whatsapp.Message.InteractiveMessage.BloksWidget bloksWidget = 8;
-   */
-  bloksWidget?: Message_InteractiveMessage_BloksWidget | undefined;
-
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 15;
-   */
-  contextInfo?: ContextInfo | undefined;
-
-  /**
-   * @generated from field: optional whatsapp.UrlTrackingMap urlTrackingMap = 16;
-   */
-  urlTrackingMap?: UrlTrackingMap | undefined;
-
-  /**
-   * @generated from oneof whatsapp.Message.InteractiveMessage.interactiveMessage
-   */
-  interactiveMessage: {
+export declare type Message_InteractiveMessage =
+  Message$1<"whatsapp.Message.InteractiveMessage"> & {
     /**
-     * @generated from field: whatsapp.Message.InteractiveMessage.ShopMessage shopStorefrontMessage = 4;
+     * @generated from field: optional whatsapp.Message.InteractiveMessage.Header header = 1;
      */
-    value: Message_InteractiveMessage_ShopMessage;
-    case: "shopStorefrontMessage";
-  } | {
+    header?: Message_InteractiveMessage_Header | undefined;
+
     /**
-     * @generated from field: whatsapp.Message.InteractiveMessage.CollectionMessage collectionMessage = 5;
+     * @generated from field: optional whatsapp.Message.InteractiveMessage.Body body = 2;
      */
-    value: Message_InteractiveMessage_CollectionMessage;
-    case: "collectionMessage";
-  } | {
+    body?: Message_InteractiveMessage_Body | undefined;
+
     /**
-     * @generated from field: whatsapp.Message.InteractiveMessage.NativeFlowMessage nativeFlowMessage = 6;
+     * @generated from field: optional whatsapp.Message.InteractiveMessage.Footer footer = 3;
      */
-    value: Message_InteractiveMessage_NativeFlowMessage;
-    case: "nativeFlowMessage";
-  } | {
+    footer?: Message_InteractiveMessage_Footer | undefined;
+
     /**
-     * @generated from field: whatsapp.Message.InteractiveMessage.CarouselMessage carouselMessage = 7;
+     * @generated from field: optional whatsapp.Message.InteractiveMessage.BloksWidget bloksWidget = 8;
      */
-    value: Message_InteractiveMessage_CarouselMessage;
-    case: "carouselMessage";
-  } | { case: undefined; value?: undefined };
-};
+    bloksWidget?: Message_InteractiveMessage_BloksWidget | undefined;
+
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 15;
+     */
+    contextInfo?: ContextInfo | undefined;
+
+    /**
+     * @generated from field: optional whatsapp.UrlTrackingMap urlTrackingMap = 16;
+     */
+    urlTrackingMap?: UrlTrackingMap | undefined;
+
+    /**
+     * @generated from oneof whatsapp.Message.InteractiveMessage.interactiveMessage
+     */
+    interactiveMessage:
+      | {
+          /**
+           * @generated from field: whatsapp.Message.InteractiveMessage.ShopMessage shopStorefrontMessage = 4;
+           */
+          value: Message_InteractiveMessage_ShopMessage;
+          case: "shopStorefrontMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.InteractiveMessage.CollectionMessage collectionMessage = 5;
+           */
+          value: Message_InteractiveMessage_CollectionMessage;
+          case: "collectionMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.InteractiveMessage.NativeFlowMessage nativeFlowMessage = 6;
+           */
+          value: Message_InteractiveMessage_NativeFlowMessage;
+          case: "nativeFlowMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.InteractiveMessage.CarouselMessage carouselMessage = 7;
+           */
+          value: Message_InteractiveMessage_CarouselMessage;
+          case: "carouselMessage";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveMessage.
@@ -10913,27 +11168,28 @@ export declare const Message_InteractiveMessageSchema: GenMessage<Message_Intera
 /**
  * @generated from message whatsapp.Message.InteractiveMessage.BloksWidget
  */
-export declare type Message_InteractiveMessage_BloksWidget = Message$1<"whatsapp.Message.InteractiveMessage.BloksWidget"> & {
-  /**
-   * @generated from field: optional string uuid = 1;
-   */
-  uuid: string;
+export declare type Message_InteractiveMessage_BloksWidget =
+  Message$1<"whatsapp.Message.InteractiveMessage.BloksWidget"> & {
+    /**
+     * @generated from field: optional string uuid = 1;
+     */
+    uuid: string;
 
-  /**
-   * @generated from field: optional string data = 2;
-   */
-  data: string;
+    /**
+     * @generated from field: optional string data = 2;
+     */
+    data: string;
 
-  /**
-   * @generated from field: optional string type = 3;
-   */
-  type: string;
+    /**
+     * @generated from field: optional string type = 3;
+     */
+    type: string;
 
-  /**
-   * @generated from field: optional string fallback = 4;
-   */
-  fallback: string;
-};
+    /**
+     * @generated from field: optional string fallback = 4;
+     */
+    fallback: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveMessage.BloksWidget.
@@ -10944,12 +11200,13 @@ export declare const Message_InteractiveMessage_BloksWidgetSchema: GenMessage<Me
 /**
  * @generated from message whatsapp.Message.InteractiveMessage.Body
  */
-export declare type Message_InteractiveMessage_Body = Message$1<"whatsapp.Message.InteractiveMessage.Body"> & {
-  /**
-   * @generated from field: optional string text = 1;
-   */
-  text: string;
-};
+export declare type Message_InteractiveMessage_Body =
+  Message$1<"whatsapp.Message.InteractiveMessage.Body"> & {
+    /**
+     * @generated from field: optional string text = 1;
+     */
+    text: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveMessage.Body.
@@ -10960,22 +11217,23 @@ export declare const Message_InteractiveMessage_BodySchema: GenMessage<Message_I
 /**
  * @generated from message whatsapp.Message.InteractiveMessage.CarouselMessage
  */
-export declare type Message_InteractiveMessage_CarouselMessage = Message$1<"whatsapp.Message.InteractiveMessage.CarouselMessage"> & {
-  /**
-   * @generated from field: repeated whatsapp.Message.InteractiveMessage cards = 1;
-   */
-  cards: Message_InteractiveMessage[];
+export declare type Message_InteractiveMessage_CarouselMessage =
+  Message$1<"whatsapp.Message.InteractiveMessage.CarouselMessage"> & {
+    /**
+     * @generated from field: repeated whatsapp.Message.InteractiveMessage cards = 1;
+     */
+    cards: Message_InteractiveMessage[];
 
-  /**
-   * @generated from field: optional int32 messageVersion = 2 [default = 1];
-   */
-  messageVersion: number;
+    /**
+     * @generated from field: optional int32 messageVersion = 2 [default = 1];
+     */
+    messageVersion: number;
 
-  /**
-   * @generated from field: optional whatsapp.Message.InteractiveMessage.CarouselMessage.CarouselCardType carouselCardType = 3 [default = HSCROLL_CARDS];
-   */
-  carouselCardType: Message_InteractiveMessage_CarouselMessage_CarouselCardType;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.InteractiveMessage.CarouselMessage.CarouselCardType carouselCardType = 3 [default = HSCROLL_CARDS];
+     */
+    carouselCardType: Message_InteractiveMessage_CarouselMessage_CarouselCardType;
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveMessage.CarouselMessage.
@@ -11011,22 +11269,23 @@ export declare const Message_InteractiveMessage_CarouselMessage_CarouselCardType
 /**
  * @generated from message whatsapp.Message.InteractiveMessage.CollectionMessage
  */
-export declare type Message_InteractiveMessage_CollectionMessage = Message$1<"whatsapp.Message.InteractiveMessage.CollectionMessage"> & {
-  /**
-   * @generated from field: optional string bizJid = 1;
-   */
-  bizJid: string;
+export declare type Message_InteractiveMessage_CollectionMessage =
+  Message$1<"whatsapp.Message.InteractiveMessage.CollectionMessage"> & {
+    /**
+     * @generated from field: optional string bizJid = 1;
+     */
+    bizJid: string;
 
-  /**
-   * @generated from field: optional string id = 2;
-   */
-  id: string;
+    /**
+     * @generated from field: optional string id = 2;
+     */
+    id: string;
 
-  /**
-   * @generated from field: optional int32 messageVersion = 3 [default = 1];
-   */
-  messageVersion: number;
-};
+    /**
+     * @generated from field: optional int32 messageVersion = 3 [default = 1];
+     */
+    messageVersion: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveMessage.CollectionMessage.
@@ -11037,28 +11296,31 @@ export declare const Message_InteractiveMessage_CollectionMessageSchema: GenMess
 /**
  * @generated from message whatsapp.Message.InteractiveMessage.Footer
  */
-export declare type Message_InteractiveMessage_Footer = Message$1<"whatsapp.Message.InteractiveMessage.Footer"> & {
-  /**
-   * @generated from field: optional string text = 1;
-   */
-  text: string;
-
-  /**
-   * @generated from field: optional bool hasMediaAttachment = 3;
-   */
-  hasMediaAttachment: boolean;
-
-  /**
-   * @generated from oneof whatsapp.Message.InteractiveMessage.Footer.media
-   */
-  media: {
+export declare type Message_InteractiveMessage_Footer =
+  Message$1<"whatsapp.Message.InteractiveMessage.Footer"> & {
     /**
-     * @generated from field: whatsapp.Message.AudioMessage audioMessage = 2;
+     * @generated from field: optional string text = 1;
      */
-    value: Message_AudioMessage;
-    case: "audioMessage";
-  } | { case: undefined; value?: undefined };
-};
+    text: string;
+
+    /**
+     * @generated from field: optional bool hasMediaAttachment = 3;
+     */
+    hasMediaAttachment: boolean;
+
+    /**
+     * @generated from oneof whatsapp.Message.InteractiveMessage.Footer.media
+     */
+    media:
+      | {
+          /**
+           * @generated from field: whatsapp.Message.AudioMessage audioMessage = 2;
+           */
+          value: Message_AudioMessage;
+          case: "audioMessage";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveMessage.Footer.
@@ -11069,68 +11331,76 @@ export declare const Message_InteractiveMessage_FooterSchema: GenMessage<Message
 /**
  * @generated from message whatsapp.Message.InteractiveMessage.Header
  */
-export declare type Message_InteractiveMessage_Header = Message$1<"whatsapp.Message.InteractiveMessage.Header"> & {
-  /**
-   * @generated from field: optional string title = 1;
-   */
-  title: string;
+export declare type Message_InteractiveMessage_Header =
+  Message$1<"whatsapp.Message.InteractiveMessage.Header"> & {
+    /**
+     * @generated from field: optional string title = 1;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional string subtitle = 2;
-   */
-  subtitle: string;
+    /**
+     * @generated from field: optional string subtitle = 2;
+     */
+    subtitle: string;
 
-  /**
-   * @generated from field: optional bool hasMediaAttachment = 5;
-   */
-  hasMediaAttachment: boolean;
+    /**
+     * @generated from field: optional bool hasMediaAttachment = 5;
+     */
+    hasMediaAttachment: boolean;
 
-  /**
-   * @generated from field: optional whatsapp.Message.InteractiveMessage.BloksWidget bloksWidget = 10;
-   */
-  bloksWidget?: Message_InteractiveMessage_BloksWidget | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.InteractiveMessage.BloksWidget bloksWidget = 10;
+     */
+    bloksWidget?: Message_InteractiveMessage_BloksWidget | undefined;
 
-  /**
-   * @generated from oneof whatsapp.Message.InteractiveMessage.Header.media
-   */
-  media: {
     /**
-     * @generated from field: whatsapp.Message.DocumentMessage documentMessage = 3;
+     * @generated from oneof whatsapp.Message.InteractiveMessage.Header.media
      */
-    value: Message_DocumentMessage;
-    case: "documentMessage";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.ImageMessage imageMessage = 4;
-     */
-    value: Message_ImageMessage;
-    case: "imageMessage";
-  } | {
-    /**
-     * @generated from field: bytes jpegThumbnail = 6;
-     */
-    value: Uint8Array;
-    case: "jpegThumbnail";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.VideoMessage videoMessage = 7;
-     */
-    value: Message_VideoMessage;
-    case: "videoMessage";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.LocationMessage locationMessage = 8;
-     */
-    value: Message_LocationMessage;
-    case: "locationMessage";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.ProductMessage productMessage = 9;
-     */
-    value: Message_ProductMessage;
-    case: "productMessage";
-  } | { case: undefined; value?: undefined };
-};
+    media:
+      | {
+          /**
+           * @generated from field: whatsapp.Message.DocumentMessage documentMessage = 3;
+           */
+          value: Message_DocumentMessage;
+          case: "documentMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.ImageMessage imageMessage = 4;
+           */
+          value: Message_ImageMessage;
+          case: "imageMessage";
+        }
+      | {
+          /**
+           * @generated from field: bytes jpegThumbnail = 6;
+           */
+          value: Uint8Array;
+          case: "jpegThumbnail";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.VideoMessage videoMessage = 7;
+           */
+          value: Message_VideoMessage;
+          case: "videoMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.LocationMessage locationMessage = 8;
+           */
+          value: Message_LocationMessage;
+          case: "locationMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.ProductMessage productMessage = 9;
+           */
+          value: Message_ProductMessage;
+          case: "productMessage";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveMessage.Header.
@@ -11141,22 +11411,23 @@ export declare const Message_InteractiveMessage_HeaderSchema: GenMessage<Message
 /**
  * @generated from message whatsapp.Message.InteractiveMessage.NativeFlowMessage
  */
-export declare type Message_InteractiveMessage_NativeFlowMessage = Message$1<"whatsapp.Message.InteractiveMessage.NativeFlowMessage"> & {
-  /**
-   * @generated from field: repeated whatsapp.Message.InteractiveMessage.NativeFlowMessage.NativeFlowButton buttons = 1;
-   */
-  buttons: Message_InteractiveMessage_NativeFlowMessage_NativeFlowButton[];
+export declare type Message_InteractiveMessage_NativeFlowMessage =
+  Message$1<"whatsapp.Message.InteractiveMessage.NativeFlowMessage"> & {
+    /**
+     * @generated from field: repeated whatsapp.Message.InteractiveMessage.NativeFlowMessage.NativeFlowButton buttons = 1;
+     */
+    buttons: Message_InteractiveMessage_NativeFlowMessage_NativeFlowButton[];
 
-  /**
-   * @generated from field: optional string messageParamsJson = 2;
-   */
-  messageParamsJson: string;
+    /**
+     * @generated from field: optional string messageParamsJson = 2;
+     */
+    messageParamsJson: string;
 
-  /**
-   * @generated from field: optional int32 messageVersion = 3 [default = 1];
-   */
-  messageVersion: number;
-};
+    /**
+     * @generated from field: optional int32 messageVersion = 3 [default = 1];
+     */
+    messageVersion: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveMessage.NativeFlowMessage.
@@ -11167,17 +11438,18 @@ export declare const Message_InteractiveMessage_NativeFlowMessageSchema: GenMess
 /**
  * @generated from message whatsapp.Message.InteractiveMessage.NativeFlowMessage.NativeFlowButton
  */
-export declare type Message_InteractiveMessage_NativeFlowMessage_NativeFlowButton = Message$1<"whatsapp.Message.InteractiveMessage.NativeFlowMessage.NativeFlowButton"> & {
-  /**
-   * @generated from field: optional string name = 1;
-   */
-  name: string;
+export declare type Message_InteractiveMessage_NativeFlowMessage_NativeFlowButton =
+  Message$1<"whatsapp.Message.InteractiveMessage.NativeFlowMessage.NativeFlowButton"> & {
+    /**
+     * @generated from field: optional string name = 1;
+     */
+    name: string;
 
-  /**
-   * @generated from field: optional string buttonParamsJson = 2;
-   */
-  buttonParamsJson: string;
-};
+    /**
+     * @generated from field: optional string buttonParamsJson = 2;
+     */
+    buttonParamsJson: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveMessage.NativeFlowMessage.NativeFlowButton.
@@ -11188,22 +11460,23 @@ export declare const Message_InteractiveMessage_NativeFlowMessage_NativeFlowButt
 /**
  * @generated from message whatsapp.Message.InteractiveMessage.ShopMessage
  */
-export declare type Message_InteractiveMessage_ShopMessage = Message$1<"whatsapp.Message.InteractiveMessage.ShopMessage"> & {
-  /**
-   * @generated from field: optional string id = 1;
-   */
-  id: string;
+export declare type Message_InteractiveMessage_ShopMessage =
+  Message$1<"whatsapp.Message.InteractiveMessage.ShopMessage"> & {
+    /**
+     * @generated from field: optional string id = 1;
+     */
+    id: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.InteractiveMessage.ShopMessage.Surface surface = 2;
-   */
-  surface: Message_InteractiveMessage_ShopMessage_Surface;
+    /**
+     * @generated from field: optional whatsapp.Message.InteractiveMessage.ShopMessage.Surface surface = 2;
+     */
+    surface: Message_InteractiveMessage_ShopMessage_Surface;
 
-  /**
-   * @generated from field: optional int32 messageVersion = 3 [default = 1];
-   */
-  messageVersion: number;
-};
+    /**
+     * @generated from field: optional int32 messageVersion = 3 [default = 1];
+     */
+    messageVersion: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveMessage.ShopMessage.
@@ -11244,28 +11517,31 @@ export declare const Message_InteractiveMessage_ShopMessage_SurfaceSchema: GenEn
 /**
  * @generated from message whatsapp.Message.InteractiveResponseMessage
  */
-export declare type Message_InteractiveResponseMessage = Message$1<"whatsapp.Message.InteractiveResponseMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.InteractiveResponseMessage.Body body = 1;
-   */
-  body?: Message_InteractiveResponseMessage_Body | undefined;
-
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 15;
-   */
-  contextInfo?: ContextInfo | undefined;
-
-  /**
-   * @generated from oneof whatsapp.Message.InteractiveResponseMessage.interactiveResponseMessage
-   */
-  interactiveResponseMessage: {
+export declare type Message_InteractiveResponseMessage =
+  Message$1<"whatsapp.Message.InteractiveResponseMessage"> & {
     /**
-     * @generated from field: whatsapp.Message.InteractiveResponseMessage.NativeFlowResponseMessage nativeFlowResponseMessage = 2;
+     * @generated from field: optional whatsapp.Message.InteractiveResponseMessage.Body body = 1;
      */
-    value: Message_InteractiveResponseMessage_NativeFlowResponseMessage;
-    case: "nativeFlowResponseMessage";
-  } | { case: undefined; value?: undefined };
-};
+    body?: Message_InteractiveResponseMessage_Body | undefined;
+
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 15;
+     */
+    contextInfo?: ContextInfo | undefined;
+
+    /**
+     * @generated from oneof whatsapp.Message.InteractiveResponseMessage.interactiveResponseMessage
+     */
+    interactiveResponseMessage:
+      | {
+          /**
+           * @generated from field: whatsapp.Message.InteractiveResponseMessage.NativeFlowResponseMessage nativeFlowResponseMessage = 2;
+           */
+          value: Message_InteractiveResponseMessage_NativeFlowResponseMessage;
+          case: "nativeFlowResponseMessage";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveResponseMessage.
@@ -11276,17 +11552,18 @@ export declare const Message_InteractiveResponseMessageSchema: GenMessage<Messag
 /**
  * @generated from message whatsapp.Message.InteractiveResponseMessage.Body
  */
-export declare type Message_InteractiveResponseMessage_Body = Message$1<"whatsapp.Message.InteractiveResponseMessage.Body"> & {
-  /**
-   * @generated from field: optional string text = 1;
-   */
-  text: string;
+export declare type Message_InteractiveResponseMessage_Body =
+  Message$1<"whatsapp.Message.InteractiveResponseMessage.Body"> & {
+    /**
+     * @generated from field: optional string text = 1;
+     */
+    text: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.InteractiveResponseMessage.Body.Format format = 2 [default = DEFAULT];
-   */
-  format: Message_InteractiveResponseMessage_Body_Format;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.InteractiveResponseMessage.Body.Format format = 2 [default = DEFAULT];
+     */
+    format: Message_InteractiveResponseMessage_Body_Format;
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveResponseMessage.Body.
@@ -11317,22 +11594,23 @@ export declare const Message_InteractiveResponseMessage_Body_FormatSchema: GenEn
 /**
  * @generated from message whatsapp.Message.InteractiveResponseMessage.NativeFlowResponseMessage
  */
-export declare type Message_InteractiveResponseMessage_NativeFlowResponseMessage = Message$1<"whatsapp.Message.InteractiveResponseMessage.NativeFlowResponseMessage"> & {
-  /**
-   * @generated from field: optional string name = 1;
-   */
-  name: string;
+export declare type Message_InteractiveResponseMessage_NativeFlowResponseMessage =
+  Message$1<"whatsapp.Message.InteractiveResponseMessage.NativeFlowResponseMessage"> & {
+    /**
+     * @generated from field: optional string name = 1;
+     */
+    name: string;
 
-  /**
-   * @generated from field: optional string paramsJson = 2;
-   */
-  paramsJson: string;
+    /**
+     * @generated from field: optional string paramsJson = 2;
+     */
+    paramsJson: string;
 
-  /**
-   * @generated from field: optional int32 version = 3 [default = 1];
-   */
-  version: number;
-};
+    /**
+     * @generated from field: optional int32 version = 3 [default = 1];
+     */
+    version: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.InteractiveResponseMessage.NativeFlowResponseMessage.
@@ -11343,57 +11621,58 @@ export declare const Message_InteractiveResponseMessage_NativeFlowResponseMessag
 /**
  * @generated from message whatsapp.Message.InvoiceMessage
  */
-export declare type Message_InvoiceMessage = Message$1<"whatsapp.Message.InvoiceMessage"> & {
-  /**
-   * @generated from field: optional string note = 1;
-   */
-  note: string;
+export declare type Message_InvoiceMessage =
+  Message$1<"whatsapp.Message.InvoiceMessage"> & {
+    /**
+     * @generated from field: optional string note = 1;
+     */
+    note: string;
 
-  /**
-   * @generated from field: optional string token = 2;
-   */
-  token: string;
+    /**
+     * @generated from field: optional string token = 2;
+     */
+    token: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.InvoiceMessage.AttachmentType attachmentType = 3;
-   */
-  attachmentType: Message_InvoiceMessage_AttachmentType;
+    /**
+     * @generated from field: optional whatsapp.Message.InvoiceMessage.AttachmentType attachmentType = 3;
+     */
+    attachmentType: Message_InvoiceMessage_AttachmentType;
 
-  /**
-   * @generated from field: optional string attachmentMimetype = 4;
-   */
-  attachmentMimetype: string;
+    /**
+     * @generated from field: optional string attachmentMimetype = 4;
+     */
+    attachmentMimetype: string;
 
-  /**
-   * @generated from field: optional bytes attachmentMediaKey = 5;
-   */
-  attachmentMediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes attachmentMediaKey = 5;
+     */
+    attachmentMediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional int64 attachmentMediaKeyTimestamp = 6;
-   */
-  attachmentMediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 attachmentMediaKeyTimestamp = 6;
+     */
+    attachmentMediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional bytes attachmentFileSha256 = 7;
-   */
-  attachmentFileSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes attachmentFileSha256 = 7;
+     */
+    attachmentFileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes attachmentFileEncSha256 = 8;
-   */
-  attachmentFileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes attachmentFileEncSha256 = 8;
+     */
+    attachmentFileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional string attachmentDirectPath = 9;
-   */
-  attachmentDirectPath: string;
+    /**
+     * @generated from field: optional string attachmentDirectPath = 9;
+     */
+    attachmentDirectPath: string;
 
-  /**
-   * @generated from field: optional bytes attachmentJpegThumbnail = 10;
-   */
-  attachmentJpegThumbnail: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes attachmentJpegThumbnail = 10;
+     */
+    attachmentJpegThumbnail: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.Message.InvoiceMessage.
@@ -11424,22 +11703,23 @@ export declare const Message_InvoiceMessage_AttachmentTypeSchema: GenEnum<Messag
 /**
  * @generated from message whatsapp.Message.KeepInChatMessage
  */
-export declare type Message_KeepInChatMessage = Message$1<"whatsapp.Message.KeepInChatMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey key = 1;
-   */
-  key?: MessageKey | undefined;
+export declare type Message_KeepInChatMessage =
+  Message$1<"whatsapp.Message.KeepInChatMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey key = 1;
+     */
+    key?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.KeepType keepType = 2;
-   */
-  keepType: KeepType;
+    /**
+     * @generated from field: optional whatsapp.KeepType keepType = 2;
+     */
+    keepType: KeepType;
 
-  /**
-   * @generated from field: optional int64 timestampMs = 3;
-   */
-  timestampMs: bigint;
-};
+    /**
+     * @generated from field: optional int64 timestampMs = 3;
+     */
+    timestampMs: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.KeepInChatMessage.
@@ -11450,52 +11730,53 @@ export declare const Message_KeepInChatMessageSchema: GenMessage<Message_KeepInC
 /**
  * @generated from message whatsapp.Message.LinkPreviewMetadata
  */
-export declare type Message_LinkPreviewMetadata = Message$1<"whatsapp.Message.LinkPreviewMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.PaymentLinkMetadata paymentLinkMetadata = 1;
-   */
-  paymentLinkMetadata?: Message_PaymentLinkMetadata | undefined;
+export declare type Message_LinkPreviewMetadata =
+  Message$1<"whatsapp.Message.LinkPreviewMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.PaymentLinkMetadata paymentLinkMetadata = 1;
+     */
+    paymentLinkMetadata?: Message_PaymentLinkMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.URLMetadata urlMetadata = 2;
-   */
-  urlMetadata?: Message_URLMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.URLMetadata urlMetadata = 2;
+     */
+    urlMetadata?: Message_URLMetadata | undefined;
 
-  /**
-   * @generated from field: optional uint32 fbExperimentId = 3;
-   */
-  fbExperimentId: number;
+    /**
+     * @generated from field: optional uint32 fbExperimentId = 3;
+     */
+    fbExperimentId: number;
 
-  /**
-   * @generated from field: optional uint32 linkMediaDuration = 4;
-   */
-  linkMediaDuration: number;
+    /**
+     * @generated from field: optional uint32 linkMediaDuration = 4;
+     */
+    linkMediaDuration: number;
 
-  /**
-   * @generated from field: optional whatsapp.Message.LinkPreviewMetadata.SocialMediaPostType socialMediaPostType = 5;
-   */
-  socialMediaPostType: Message_LinkPreviewMetadata_SocialMediaPostType;
+    /**
+     * @generated from field: optional whatsapp.Message.LinkPreviewMetadata.SocialMediaPostType socialMediaPostType = 5;
+     */
+    socialMediaPostType: Message_LinkPreviewMetadata_SocialMediaPostType;
 
-  /**
-   * @generated from field: optional bool linkInlineVideoMuted = 6;
-   */
-  linkInlineVideoMuted: boolean;
+    /**
+     * @generated from field: optional bool linkInlineVideoMuted = 6;
+     */
+    linkInlineVideoMuted: boolean;
 
-  /**
-   * @generated from field: optional string videoContentUrl = 7;
-   */
-  videoContentUrl: string;
+    /**
+     * @generated from field: optional string videoContentUrl = 7;
+     */
+    videoContentUrl: string;
 
-  /**
-   * @generated from field: optional whatsapp.EmbeddedMusic musicMetadata = 8;
-   */
-  musicMetadata?: EmbeddedMusic | undefined;
+    /**
+     * @generated from field: optional whatsapp.EmbeddedMusic musicMetadata = 8;
+     */
+    musicMetadata?: EmbeddedMusic | undefined;
 
-  /**
-   * @generated from field: optional string videoContentCaption = 9;
-   */
-  videoContentCaption: string;
-};
+    /**
+     * @generated from field: optional string videoContentCaption = 9;
+     */
+    videoContentCaption: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.LinkPreviewMetadata.
@@ -11546,47 +11827,48 @@ export declare const Message_LinkPreviewMetadata_SocialMediaPostTypeSchema: GenE
 /**
  * @generated from message whatsapp.Message.ListMessage
  */
-export declare type Message_ListMessage = Message$1<"whatsapp.Message.ListMessage"> & {
-  /**
-   * @generated from field: optional string title = 1;
-   */
-  title: string;
+export declare type Message_ListMessage =
+  Message$1<"whatsapp.Message.ListMessage"> & {
+    /**
+     * @generated from field: optional string title = 1;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional string description = 2;
-   */
-  description: string;
+    /**
+     * @generated from field: optional string description = 2;
+     */
+    description: string;
 
-  /**
-   * @generated from field: optional string buttonText = 3;
-   */
-  buttonText: string;
+    /**
+     * @generated from field: optional string buttonText = 3;
+     */
+    buttonText: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ListMessage.ListType listType = 4;
-   */
-  listType: Message_ListMessage_ListType;
+    /**
+     * @generated from field: optional whatsapp.Message.ListMessage.ListType listType = 4;
+     */
+    listType: Message_ListMessage_ListType;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.ListMessage.Section sections = 5;
-   */
-  sections: Message_ListMessage_Section[];
+    /**
+     * @generated from field: repeated whatsapp.Message.ListMessage.Section sections = 5;
+     */
+    sections: Message_ListMessage_Section[];
 
-  /**
-   * @generated from field: optional whatsapp.Message.ListMessage.ProductListInfo productListInfo = 6;
-   */
-  productListInfo?: Message_ListMessage_ProductListInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.ListMessage.ProductListInfo productListInfo = 6;
+     */
+    productListInfo?: Message_ListMessage_ProductListInfo | undefined;
 
-  /**
-   * @generated from field: optional string footerText = 7;
-   */
-  footerText: string;
+    /**
+     * @generated from field: optional string footerText = 7;
+     */
+    footerText: string;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 8;
-   */
-  contextInfo?: ContextInfo | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 8;
+     */
+    contextInfo?: ContextInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.ListMessage.
@@ -11597,12 +11879,13 @@ export declare const Message_ListMessageSchema: GenMessage<Message_ListMessage>;
 /**
  * @generated from message whatsapp.Message.ListMessage.Product
  */
-export declare type Message_ListMessage_Product = Message$1<"whatsapp.Message.ListMessage.Product"> & {
-  /**
-   * @generated from field: optional string productId = 1;
-   */
-  productId: string;
-};
+export declare type Message_ListMessage_Product =
+  Message$1<"whatsapp.Message.ListMessage.Product"> & {
+    /**
+     * @generated from field: optional string productId = 1;
+     */
+    productId: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.ListMessage.Product.
@@ -11613,17 +11896,18 @@ export declare const Message_ListMessage_ProductSchema: GenMessage<Message_ListM
 /**
  * @generated from message whatsapp.Message.ListMessage.ProductListHeaderImage
  */
-export declare type Message_ListMessage_ProductListHeaderImage = Message$1<"whatsapp.Message.ListMessage.ProductListHeaderImage"> & {
-  /**
-   * @generated from field: optional string productId = 1;
-   */
-  productId: string;
+export declare type Message_ListMessage_ProductListHeaderImage =
+  Message$1<"whatsapp.Message.ListMessage.ProductListHeaderImage"> & {
+    /**
+     * @generated from field: optional string productId = 1;
+     */
+    productId: string;
 
-  /**
-   * @generated from field: optional bytes jpegThumbnail = 2;
-   */
-  jpegThumbnail: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes jpegThumbnail = 2;
+     */
+    jpegThumbnail: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.Message.ListMessage.ProductListHeaderImage.
@@ -11634,22 +11918,23 @@ export declare const Message_ListMessage_ProductListHeaderImageSchema: GenMessag
 /**
  * @generated from message whatsapp.Message.ListMessage.ProductListInfo
  */
-export declare type Message_ListMessage_ProductListInfo = Message$1<"whatsapp.Message.ListMessage.ProductListInfo"> & {
-  /**
-   * @generated from field: repeated whatsapp.Message.ListMessage.ProductSection productSections = 1;
-   */
-  productSections: Message_ListMessage_ProductSection[];
+export declare type Message_ListMessage_ProductListInfo =
+  Message$1<"whatsapp.Message.ListMessage.ProductListInfo"> & {
+    /**
+     * @generated from field: repeated whatsapp.Message.ListMessage.ProductSection productSections = 1;
+     */
+    productSections: Message_ListMessage_ProductSection[];
 
-  /**
-   * @generated from field: optional whatsapp.Message.ListMessage.ProductListHeaderImage headerImage = 2;
-   */
-  headerImage?: Message_ListMessage_ProductListHeaderImage | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.ListMessage.ProductListHeaderImage headerImage = 2;
+     */
+    headerImage?: Message_ListMessage_ProductListHeaderImage | undefined;
 
-  /**
-   * @generated from field: optional string businessOwnerJid = 3;
-   */
-  businessOwnerJid: string;
-};
+    /**
+     * @generated from field: optional string businessOwnerJid = 3;
+     */
+    businessOwnerJid: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.ListMessage.ProductListInfo.
@@ -11660,17 +11945,18 @@ export declare const Message_ListMessage_ProductListInfoSchema: GenMessage<Messa
 /**
  * @generated from message whatsapp.Message.ListMessage.ProductSection
  */
-export declare type Message_ListMessage_ProductSection = Message$1<"whatsapp.Message.ListMessage.ProductSection"> & {
-  /**
-   * @generated from field: optional string title = 1;
-   */
-  title: string;
+export declare type Message_ListMessage_ProductSection =
+  Message$1<"whatsapp.Message.ListMessage.ProductSection"> & {
+    /**
+     * @generated from field: optional string title = 1;
+     */
+    title: string;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.ListMessage.Product products = 2;
-   */
-  products: Message_ListMessage_Product[];
-};
+    /**
+     * @generated from field: repeated whatsapp.Message.ListMessage.Product products = 2;
+     */
+    products: Message_ListMessage_Product[];
+  };
 
 /**
  * Describes the message whatsapp.Message.ListMessage.ProductSection.
@@ -11681,22 +11967,23 @@ export declare const Message_ListMessage_ProductSectionSchema: GenMessage<Messag
 /**
  * @generated from message whatsapp.Message.ListMessage.Row
  */
-export declare type Message_ListMessage_Row = Message$1<"whatsapp.Message.ListMessage.Row"> & {
-  /**
-   * @generated from field: optional string title = 1;
-   */
-  title: string;
+export declare type Message_ListMessage_Row =
+  Message$1<"whatsapp.Message.ListMessage.Row"> & {
+    /**
+     * @generated from field: optional string title = 1;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional string description = 2;
-   */
-  description: string;
+    /**
+     * @generated from field: optional string description = 2;
+     */
+    description: string;
 
-  /**
-   * @generated from field: optional string rowId = 3;
-   */
-  rowId: string;
-};
+    /**
+     * @generated from field: optional string rowId = 3;
+     */
+    rowId: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.ListMessage.Row.
@@ -11707,17 +11994,18 @@ export declare const Message_ListMessage_RowSchema: GenMessage<Message_ListMessa
 /**
  * @generated from message whatsapp.Message.ListMessage.Section
  */
-export declare type Message_ListMessage_Section = Message$1<"whatsapp.Message.ListMessage.Section"> & {
-  /**
-   * @generated from field: optional string title = 1;
-   */
-  title: string;
+export declare type Message_ListMessage_Section =
+  Message$1<"whatsapp.Message.ListMessage.Section"> & {
+    /**
+     * @generated from field: optional string title = 1;
+     */
+    title: string;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.ListMessage.Row rows = 2;
-   */
-  rows: Message_ListMessage_Row[];
-};
+    /**
+     * @generated from field: repeated whatsapp.Message.ListMessage.Row rows = 2;
+     */
+    rows: Message_ListMessage_Row[];
+  };
 
 /**
  * Describes the message whatsapp.Message.ListMessage.Section.
@@ -11753,32 +12041,34 @@ export declare const Message_ListMessage_ListTypeSchema: GenEnum<Message_ListMes
 /**
  * @generated from message whatsapp.Message.ListResponseMessage
  */
-export declare type Message_ListResponseMessage = Message$1<"whatsapp.Message.ListResponseMessage"> & {
-  /**
-   * @generated from field: optional string title = 1;
-   */
-  title: string;
+export declare type Message_ListResponseMessage =
+  Message$1<"whatsapp.Message.ListResponseMessage"> & {
+    /**
+     * @generated from field: optional string title = 1;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ListResponseMessage.ListType listType = 2;
-   */
-  listType: Message_ListResponseMessage_ListType;
+    /**
+     * @generated from field: optional whatsapp.Message.ListResponseMessage.ListType listType = 2;
+     */
+    listType: Message_ListResponseMessage_ListType;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ListResponseMessage.SingleSelectReply singleSelectReply = 3;
-   */
-  singleSelectReply?: Message_ListResponseMessage_SingleSelectReply | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.ListResponseMessage.SingleSelectReply singleSelectReply = 3;
+     */
+    singleSelectReply?:
+      Message_ListResponseMessage_SingleSelectReply | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 4;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 4;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional string description = 5;
-   */
-  description: string;
-};
+    /**
+     * @generated from field: optional string description = 5;
+     */
+    description: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.ListResponseMessage.
@@ -11789,12 +12079,13 @@ export declare const Message_ListResponseMessageSchema: GenMessage<Message_ListR
 /**
  * @generated from message whatsapp.Message.ListResponseMessage.SingleSelectReply
  */
-export declare type Message_ListResponseMessage_SingleSelectReply = Message$1<"whatsapp.Message.ListResponseMessage.SingleSelectReply"> & {
-  /**
-   * @generated from field: optional string selectedRowId = 1;
-   */
-  selectedRowId: string;
-};
+export declare type Message_ListResponseMessage_SingleSelectReply =
+  Message$1<"whatsapp.Message.ListResponseMessage.SingleSelectReply"> & {
+    /**
+     * @generated from field: optional string selectedRowId = 1;
+     */
+    selectedRowId: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.ListResponseMessage.SingleSelectReply.
@@ -11825,57 +12116,58 @@ export declare const Message_ListResponseMessage_ListTypeSchema: GenEnum<Message
 /**
  * @generated from message whatsapp.Message.LiveLocationMessage
  */
-export declare type Message_LiveLocationMessage = Message$1<"whatsapp.Message.LiveLocationMessage"> & {
-  /**
-   * @generated from field: optional double degreesLatitude = 1;
-   */
-  degreesLatitude: number;
+export declare type Message_LiveLocationMessage =
+  Message$1<"whatsapp.Message.LiveLocationMessage"> & {
+    /**
+     * @generated from field: optional double degreesLatitude = 1;
+     */
+    degreesLatitude: number;
 
-  /**
-   * @generated from field: optional double degreesLongitude = 2;
-   */
-  degreesLongitude: number;
+    /**
+     * @generated from field: optional double degreesLongitude = 2;
+     */
+    degreesLongitude: number;
 
-  /**
-   * @generated from field: optional uint32 accuracyInMeters = 3;
-   */
-  accuracyInMeters: number;
+    /**
+     * @generated from field: optional uint32 accuracyInMeters = 3;
+     */
+    accuracyInMeters: number;
 
-  /**
-   * @generated from field: optional float speedInMps = 4;
-   */
-  speedInMps: number;
+    /**
+     * @generated from field: optional float speedInMps = 4;
+     */
+    speedInMps: number;
 
-  /**
-   * @generated from field: optional uint32 degreesClockwiseFromMagneticNorth = 5;
-   */
-  degreesClockwiseFromMagneticNorth: number;
+    /**
+     * @generated from field: optional uint32 degreesClockwiseFromMagneticNorth = 5;
+     */
+    degreesClockwiseFromMagneticNorth: number;
 
-  /**
-   * @generated from field: optional string caption = 6;
-   */
-  caption: string;
+    /**
+     * @generated from field: optional string caption = 6;
+     */
+    caption: string;
 
-  /**
-   * @generated from field: optional int64 sequenceNumber = 7;
-   */
-  sequenceNumber: bigint;
+    /**
+     * @generated from field: optional int64 sequenceNumber = 7;
+     */
+    sequenceNumber: bigint;
 
-  /**
-   * @generated from field: optional uint32 timeOffset = 8;
-   */
-  timeOffset: number;
+    /**
+     * @generated from field: optional uint32 timeOffset = 8;
+     */
+    timeOffset: number;
 
-  /**
-   * @generated from field: optional bytes jpegThumbnail = 16;
-   */
-  jpegThumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes jpegThumbnail = 16;
+     */
+    jpegThumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.LiveLocationMessage.
@@ -11886,67 +12178,68 @@ export declare const Message_LiveLocationMessageSchema: GenMessage<Message_LiveL
 /**
  * @generated from message whatsapp.Message.LocationMessage
  */
-export declare type Message_LocationMessage = Message$1<"whatsapp.Message.LocationMessage"> & {
-  /**
-   * @generated from field: optional double degreesLatitude = 1;
-   */
-  degreesLatitude: number;
+export declare type Message_LocationMessage =
+  Message$1<"whatsapp.Message.LocationMessage"> & {
+    /**
+     * @generated from field: optional double degreesLatitude = 1;
+     */
+    degreesLatitude: number;
 
-  /**
-   * @generated from field: optional double degreesLongitude = 2;
-   */
-  degreesLongitude: number;
+    /**
+     * @generated from field: optional double degreesLongitude = 2;
+     */
+    degreesLongitude: number;
 
-  /**
-   * @generated from field: optional string name = 3;
-   */
-  name: string;
+    /**
+     * @generated from field: optional string name = 3;
+     */
+    name: string;
 
-  /**
-   * @generated from field: optional string address = 4;
-   */
-  address: string;
+    /**
+     * @generated from field: optional string address = 4;
+     */
+    address: string;
 
-  /**
-   * @generated from field: optional string url = 5;
-   */
-  url: string;
+    /**
+     * @generated from field: optional string url = 5;
+     */
+    url: string;
 
-  /**
-   * @generated from field: optional bool isLive = 6;
-   */
-  isLive: boolean;
+    /**
+     * @generated from field: optional bool isLive = 6;
+     */
+    isLive: boolean;
 
-  /**
-   * @generated from field: optional uint32 accuracyInMeters = 7;
-   */
-  accuracyInMeters: number;
+    /**
+     * @generated from field: optional uint32 accuracyInMeters = 7;
+     */
+    accuracyInMeters: number;
 
-  /**
-   * @generated from field: optional float speedInMps = 8;
-   */
-  speedInMps: number;
+    /**
+     * @generated from field: optional float speedInMps = 8;
+     */
+    speedInMps: number;
 
-  /**
-   * @generated from field: optional uint32 degreesClockwiseFromMagneticNorth = 9;
-   */
-  degreesClockwiseFromMagneticNorth: number;
+    /**
+     * @generated from field: optional uint32 degreesClockwiseFromMagneticNorth = 9;
+     */
+    degreesClockwiseFromMagneticNorth: number;
 
-  /**
-   * @generated from field: optional string comment = 11;
-   */
-  comment: string;
+    /**
+     * @generated from field: optional string comment = 11;
+     */
+    comment: string;
 
-  /**
-   * @generated from field: optional bytes jpegThumbnail = 16;
-   */
-  jpegThumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes jpegThumbnail = 16;
+     */
+    jpegThumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.LocationMessage.
@@ -11957,42 +12250,43 @@ export declare const Message_LocationMessageSchema: GenMessage<Message_LocationM
 /**
  * @generated from message whatsapp.Message.MMSThumbnailMetadata
  */
-export declare type Message_MMSThumbnailMetadata = Message$1<"whatsapp.Message.MMSThumbnailMetadata"> & {
-  /**
-   * @generated from field: optional string thumbnailDirectPath = 1;
-   */
-  thumbnailDirectPath: string;
+export declare type Message_MMSThumbnailMetadata =
+  Message$1<"whatsapp.Message.MMSThumbnailMetadata"> & {
+    /**
+     * @generated from field: optional string thumbnailDirectPath = 1;
+     */
+    thumbnailDirectPath: string;
 
-  /**
-   * @generated from field: optional bytes thumbnailSha256 = 2;
-   */
-  thumbnailSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnailSha256 = 2;
+     */
+    thumbnailSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes thumbnailEncSha256 = 3;
-   */
-  thumbnailEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnailEncSha256 = 3;
+     */
+    thumbnailEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 4;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 4;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestamp = 5;
-   */
-  mediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestamp = 5;
+     */
+    mediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional uint32 thumbnailHeight = 6;
-   */
-  thumbnailHeight: number;
+    /**
+     * @generated from field: optional uint32 thumbnailHeight = 6;
+     */
+    thumbnailHeight: number;
 
-  /**
-   * @generated from field: optional uint32 thumbnailWidth = 7;
-   */
-  thumbnailWidth: number;
-};
+    /**
+     * @generated from field: optional uint32 thumbnailWidth = 7;
+     */
+    thumbnailWidth: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.MMSThumbnailMetadata.
@@ -12003,27 +12297,28 @@ export declare const Message_MMSThumbnailMetadataSchema: GenMessage<Message_MMST
 /**
  * @generated from message whatsapp.Message.MarkAsVerifiedAction
  */
-export declare type Message_MarkAsVerifiedAction = Message$1<"whatsapp.Message.MarkAsVerifiedAction"> & {
-  /**
-   * @generated from field: optional string userJidString = 1;
-   */
-  userJidString: string;
+export declare type Message_MarkAsVerifiedAction =
+  Message$1<"whatsapp.Message.MarkAsVerifiedAction"> & {
+    /**
+     * @generated from field: optional string userJidString = 1;
+     */
+    userJidString: string;
 
-  /**
-   * @generated from field: optional bool verified = 2;
-   */
-  verified: boolean;
+    /**
+     * @generated from field: optional bool verified = 2;
+     */
+    verified: boolean;
 
-  /**
-   * @generated from field: optional bytes verifiedIdentityKey = 3;
-   */
-  verifiedIdentityKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes verifiedIdentityKey = 3;
+     */
+    verifiedIdentityKey: Uint8Array;
 
-  /**
-   * @generated from field: optional uint64 actionSeq = 4;
-   */
-  actionSeq: bigint;
-};
+    /**
+     * @generated from field: optional uint64 actionSeq = 4;
+     */
+    actionSeq: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.MarkAsVerifiedAction.
@@ -12034,47 +12329,48 @@ export declare const Message_MarkAsVerifiedActionSchema: GenMessage<Message_Mark
 /**
  * @generated from message whatsapp.Message.MessageHistoryBundle
  */
-export declare type Message_MessageHistoryBundle = Message$1<"whatsapp.Message.MessageHistoryBundle"> & {
-  /**
-   * @generated from field: optional string mimetype = 1;
-   */
-  mimetype: string;
+export declare type Message_MessageHistoryBundle =
+  Message$1<"whatsapp.Message.MessageHistoryBundle"> & {
+    /**
+     * @generated from field: optional string mimetype = 1;
+     */
+    mimetype: string;
 
-  /**
-   * @generated from field: optional bytes fileSha256 = 2;
-   */
-  fileSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileSha256 = 2;
+     */
+    fileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 3;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 3;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes fileEncSha256 = 4;
-   */
-  fileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileEncSha256 = 4;
+     */
+    fileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional string directPath = 5;
-   */
-  directPath: string;
+    /**
+     * @generated from field: optional string directPath = 5;
+     */
+    directPath: string;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestamp = 6;
-   */
-  mediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestamp = 6;
+     */
+    mediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 7;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 7;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.MessageHistoryMetadata messageHistoryMetadata = 8;
-   */
-  messageHistoryMetadata?: Message_MessageHistoryMetadata | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.MessageHistoryMetadata messageHistoryMetadata = 8;
+     */
+    messageHistoryMetadata?: Message_MessageHistoryMetadata | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.MessageHistoryBundle.
@@ -12085,32 +12381,33 @@ export declare const Message_MessageHistoryBundleSchema: GenMessage<Message_Mess
 /**
  * @generated from message whatsapp.Message.MessageHistoryMetadata
  */
-export declare type Message_MessageHistoryMetadata = Message$1<"whatsapp.Message.MessageHistoryMetadata"> & {
-  /**
-   * @generated from field: repeated string historyReceivers = 1;
-   */
-  historyReceivers: string[];
+export declare type Message_MessageHistoryMetadata =
+  Message$1<"whatsapp.Message.MessageHistoryMetadata"> & {
+    /**
+     * @generated from field: repeated string historyReceivers = 1;
+     */
+    historyReceivers: string[];
 
-  /**
-   * @generated from field: optional int64 oldestMessageTimestampInWindow = 2;
-   */
-  oldestMessageTimestampInWindow: bigint;
+    /**
+     * @generated from field: optional int64 oldestMessageTimestampInWindow = 2;
+     */
+    oldestMessageTimestampInWindow: bigint;
 
-  /**
-   * @generated from field: optional int64 messageCount = 3;
-   */
-  messageCount: bigint;
+    /**
+     * @generated from field: optional int64 messageCount = 3;
+     */
+    messageCount: bigint;
 
-  /**
-   * @generated from field: repeated string nonHistoryReceivers = 4;
-   */
-  nonHistoryReceivers: string[];
+    /**
+     * @generated from field: repeated string nonHistoryReceivers = 4;
+     */
+    nonHistoryReceivers: string[];
 
-  /**
-   * @generated from field: optional int64 oldestMessageTimestampInBundle = 5;
-   */
-  oldestMessageTimestampInBundle: bigint;
-};
+    /**
+     * @generated from field: optional int64 oldestMessageTimestampInBundle = 5;
+     */
+    oldestMessageTimestampInBundle: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.MessageHistoryMetadata.
@@ -12121,22 +12418,24 @@ export declare const Message_MessageHistoryMetadataSchema: GenMessage<Message_Me
 /**
  * @generated from message whatsapp.Message.MessageHistoryNotice
  */
-export declare type Message_MessageHistoryNotice = Message$1<"whatsapp.Message.MessageHistoryNotice"> & {
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 1;
-   */
-  contextInfo?: ContextInfo | undefined;
+export declare type Message_MessageHistoryNotice =
+  Message$1<"whatsapp.Message.MessageHistoryNotice"> & {
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 1;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.MessageHistoryMetadata messageHistoryMetadata = 2;
-   */
-  messageHistoryMetadata?: Message_MessageHistoryMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.MessageHistoryMetadata messageHistoryMetadata = 2;
+     */
+    messageHistoryMetadata?: Message_MessageHistoryMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.BotHistoryShareSyncMetadata botHistoryShareSyncMetadata = 3;
-   */
-  botHistoryShareSyncMetadata?: Message_BotHistoryShareSyncMetadata | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.BotHistoryShareSyncMetadata botHistoryShareSyncMetadata = 3;
+     */
+    botHistoryShareSyncMetadata?:
+      Message_BotHistoryShareSyncMetadata | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.MessageHistoryNotice.
@@ -12147,32 +12446,33 @@ export declare const Message_MessageHistoryNoticeSchema: GenMessage<Message_Mess
 /**
  * @generated from message whatsapp.Message.MusicMessage
  */
-export declare type Message_MusicMessage = Message$1<"whatsapp.Message.MusicMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.EmbeddedMusic embeddedMusic = 1;
-   */
-  embeddedMusic?: EmbeddedMusic | undefined;
+export declare type Message_MusicMessage =
+  Message$1<"whatsapp.Message.MusicMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.EmbeddedMusic embeddedMusic = 1;
+     */
+    embeddedMusic?: EmbeddedMusic | undefined;
 
-  /**
-   * @generated from field: optional string songUri = 2;
-   */
-  songUri: string;
+    /**
+     * @generated from field: optional string songUri = 2;
+     */
+    songUri: string;
 
-  /**
-   * @generated from field: optional string artworkUri = 3;
-   */
-  artworkUri: string;
+    /**
+     * @generated from field: optional string artworkUri = 3;
+     */
+    artworkUri: string;
 
-  /**
-   * @generated from field: optional int32 style = 4;
-   */
-  style: number;
+    /**
+     * @generated from field: optional int32 style = 4;
+     */
+    style: number;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 5;
-   */
-  contextInfo?: ContextInfo | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 5;
+     */
+    contextInfo?: ContextInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.MusicMessage.
@@ -12183,37 +12483,38 @@ export declare const Message_MusicMessageSchema: GenMessage<Message_MusicMessage
 /**
  * @generated from message whatsapp.Message.NewsletterAdminInviteMessage
  */
-export declare type Message_NewsletterAdminInviteMessage = Message$1<"whatsapp.Message.NewsletterAdminInviteMessage"> & {
-  /**
-   * @generated from field: optional string newsletterJid = 1;
-   */
-  newsletterJid: string;
+export declare type Message_NewsletterAdminInviteMessage =
+  Message$1<"whatsapp.Message.NewsletterAdminInviteMessage"> & {
+    /**
+     * @generated from field: optional string newsletterJid = 1;
+     */
+    newsletterJid: string;
 
-  /**
-   * @generated from field: optional string newsletterName = 2;
-   */
-  newsletterName: string;
+    /**
+     * @generated from field: optional string newsletterName = 2;
+     */
+    newsletterName: string;
 
-  /**
-   * @generated from field: optional bytes jpegThumbnail = 3;
-   */
-  jpegThumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes jpegThumbnail = 3;
+     */
+    jpegThumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional string caption = 4;
-   */
-  caption: string;
+    /**
+     * @generated from field: optional string caption = 4;
+     */
+    caption: string;
 
-  /**
-   * @generated from field: optional int64 inviteExpiration = 5;
-   */
-  inviteExpiration: bigint;
+    /**
+     * @generated from field: optional int64 inviteExpiration = 5;
+     */
+    inviteExpiration: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 6;
-   */
-  contextInfo?: ContextInfo | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 6;
+     */
+    contextInfo?: ContextInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.NewsletterAdminInviteMessage.
@@ -12224,32 +12525,33 @@ export declare const Message_NewsletterAdminInviteMessageSchema: GenMessage<Mess
 /**
  * @generated from message whatsapp.Message.NewsletterFollowerInviteMessage
  */
-export declare type Message_NewsletterFollowerInviteMessage = Message$1<"whatsapp.Message.NewsletterFollowerInviteMessage"> & {
-  /**
-   * @generated from field: optional string newsletterJid = 1;
-   */
-  newsletterJid: string;
+export declare type Message_NewsletterFollowerInviteMessage =
+  Message$1<"whatsapp.Message.NewsletterFollowerInviteMessage"> & {
+    /**
+     * @generated from field: optional string newsletterJid = 1;
+     */
+    newsletterJid: string;
 
-  /**
-   * @generated from field: optional string newsletterName = 2;
-   */
-  newsletterName: string;
+    /**
+     * @generated from field: optional string newsletterName = 2;
+     */
+    newsletterName: string;
 
-  /**
-   * @generated from field: optional bytes jpegThumbnail = 3;
-   */
-  jpegThumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes jpegThumbnail = 3;
+     */
+    jpegThumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional string caption = 4;
-   */
-  caption: string;
+    /**
+     * @generated from field: optional string caption = 4;
+     */
+    caption: string;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 5;
-   */
-  contextInfo?: ContextInfo | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 5;
+     */
+    contextInfo?: ContextInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.NewsletterFollowerInviteMessage.
@@ -12260,82 +12562,83 @@ export declare const Message_NewsletterFollowerInviteMessageSchema: GenMessage<M
 /**
  * @generated from message whatsapp.Message.OrderMessage
  */
-export declare type Message_OrderMessage = Message$1<"whatsapp.Message.OrderMessage"> & {
-  /**
-   * @generated from field: optional string orderId = 1;
-   */
-  orderId: string;
+export declare type Message_OrderMessage =
+  Message$1<"whatsapp.Message.OrderMessage"> & {
+    /**
+     * @generated from field: optional string orderId = 1;
+     */
+    orderId: string;
 
-  /**
-   * @generated from field: optional bytes thumbnail = 2;
-   */
-  thumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnail = 2;
+     */
+    thumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional int32 itemCount = 3;
-   */
-  itemCount: number;
+    /**
+     * @generated from field: optional int32 itemCount = 3;
+     */
+    itemCount: number;
 
-  /**
-   * @generated from field: optional whatsapp.Message.OrderMessage.OrderStatus status = 4;
-   */
-  status: Message_OrderMessage_OrderStatus;
+    /**
+     * @generated from field: optional whatsapp.Message.OrderMessage.OrderStatus status = 4;
+     */
+    status: Message_OrderMessage_OrderStatus;
 
-  /**
-   * @generated from field: optional whatsapp.Message.OrderMessage.OrderSurface surface = 5;
-   */
-  surface: Message_OrderMessage_OrderSurface;
+    /**
+     * @generated from field: optional whatsapp.Message.OrderMessage.OrderSurface surface = 5;
+     */
+    surface: Message_OrderMessage_OrderSurface;
 
-  /**
-   * @generated from field: optional string message = 6;
-   */
-  message: string;
+    /**
+     * @generated from field: optional string message = 6;
+     */
+    message: string;
 
-  /**
-   * @generated from field: optional string orderTitle = 7;
-   */
-  orderTitle: string;
+    /**
+     * @generated from field: optional string orderTitle = 7;
+     */
+    orderTitle: string;
 
-  /**
-   * @generated from field: optional string sellerJid = 8;
-   */
-  sellerJid: string;
+    /**
+     * @generated from field: optional string sellerJid = 8;
+     */
+    sellerJid: string;
 
-  /**
-   * @generated from field: optional string token = 9;
-   */
-  token: string;
+    /**
+     * @generated from field: optional string token = 9;
+     */
+    token: string;
 
-  /**
-   * @generated from field: optional int64 totalAmount1000 = 10;
-   */
-  totalAmount1000: bigint;
+    /**
+     * @generated from field: optional int64 totalAmount1000 = 10;
+     */
+    totalAmount1000: bigint;
 
-  /**
-   * @generated from field: optional string totalCurrencyCode = 11;
-   */
-  totalCurrencyCode: string;
+    /**
+     * @generated from field: optional string totalCurrencyCode = 11;
+     */
+    totalCurrencyCode: string;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional int32 messageVersion = 12 [default = 1];
-   */
-  messageVersion: number;
+    /**
+     * @generated from field: optional int32 messageVersion = 12 [default = 1];
+     */
+    messageVersion: number;
 
-  /**
-   * @generated from field: optional whatsapp.MessageKey orderRequestMessageId = 13;
-   */
-  orderRequestMessageId?: MessageKey | undefined;
+    /**
+     * @generated from field: optional whatsapp.MessageKey orderRequestMessageId = 13;
+     */
+    orderRequestMessageId?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional string catalogType = 15;
-   */
-  catalogType: string;
-};
+    /**
+     * @generated from field: optional string catalogType = 15;
+     */
+    catalogType: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.OrderMessage.
@@ -12386,22 +12689,23 @@ export declare const Message_OrderMessage_OrderSurfaceSchema: GenEnum<Message_Or
 /**
  * @generated from message whatsapp.Message.PaymentExtendedMetadata
  */
-export declare type Message_PaymentExtendedMetadata = Message$1<"whatsapp.Message.PaymentExtendedMetadata"> & {
-  /**
-   * @generated from field: optional uint32 type = 1;
-   */
-  type: number;
+export declare type Message_PaymentExtendedMetadata =
+  Message$1<"whatsapp.Message.PaymentExtendedMetadata"> & {
+    /**
+     * @generated from field: optional uint32 type = 1;
+     */
+    type: number;
 
-  /**
-   * @generated from field: optional string platform = 2;
-   */
-  platform: string;
+    /**
+     * @generated from field: optional string platform = 2;
+     */
+    platform: string;
 
-  /**
-   * @generated from field: optional string messageParamsJson = 3;
-   */
-  messageParamsJson: string;
-};
+    /**
+     * @generated from field: optional string messageParamsJson = 3;
+     */
+    messageParamsJson: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PaymentExtendedMetadata.
@@ -12412,32 +12716,33 @@ export declare const Message_PaymentExtendedMetadataSchema: GenMessage<Message_P
 /**
  * @generated from message whatsapp.Message.PaymentInviteMessage
  */
-export declare type Message_PaymentInviteMessage = Message$1<"whatsapp.Message.PaymentInviteMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.PaymentInviteMessage.ServiceType serviceType = 1;
-   */
-  serviceType: Message_PaymentInviteMessage_ServiceType;
+export declare type Message_PaymentInviteMessage =
+  Message$1<"whatsapp.Message.PaymentInviteMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.PaymentInviteMessage.ServiceType serviceType = 1;
+     */
+    serviceType: Message_PaymentInviteMessage_ServiceType;
 
-  /**
-   * @generated from field: optional int64 expiryTimestamp = 2;
-   */
-  expiryTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 expiryTimestamp = 2;
+     */
+    expiryTimestamp: bigint;
 
-  /**
-   * @generated from field: optional bool incentiveEligible = 3;
-   */
-  incentiveEligible: boolean;
+    /**
+     * @generated from field: optional bool incentiveEligible = 3;
+     */
+    incentiveEligible: boolean;
 
-  /**
-   * @generated from field: optional string referralId = 4;
-   */
-  referralId: string;
+    /**
+     * @generated from field: optional string referralId = 4;
+     */
+    referralId: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PaymentInviteMessage.InviteType inviteType = 5;
-   */
-  inviteType: Message_PaymentInviteMessage_InviteType;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.PaymentInviteMessage.InviteType inviteType = 5;
+     */
+    inviteType: Message_PaymentInviteMessage_InviteType;
+  };
 
 /**
  * Describes the message whatsapp.Message.PaymentInviteMessage.
@@ -12503,22 +12808,23 @@ export declare const Message_PaymentInviteMessage_ServiceTypeSchema: GenEnum<Mes
 /**
  * @generated from message whatsapp.Message.PaymentLinkMetadata
  */
-export declare type Message_PaymentLinkMetadata = Message$1<"whatsapp.Message.PaymentLinkMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.PaymentLinkMetadata.PaymentLinkButton button = 1;
-   */
-  button?: Message_PaymentLinkMetadata_PaymentLinkButton | undefined;
+export declare type Message_PaymentLinkMetadata =
+  Message$1<"whatsapp.Message.PaymentLinkMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.PaymentLinkMetadata.PaymentLinkButton button = 1;
+     */
+    button?: Message_PaymentLinkMetadata_PaymentLinkButton | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PaymentLinkMetadata.PaymentLinkHeader header = 2;
-   */
-  header?: Message_PaymentLinkMetadata_PaymentLinkHeader | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PaymentLinkMetadata.PaymentLinkHeader header = 2;
+     */
+    header?: Message_PaymentLinkMetadata_PaymentLinkHeader | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PaymentLinkMetadata.PaymentLinkProvider provider = 3;
-   */
-  provider?: Message_PaymentLinkMetadata_PaymentLinkProvider | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.PaymentLinkMetadata.PaymentLinkProvider provider = 3;
+     */
+    provider?: Message_PaymentLinkMetadata_PaymentLinkProvider | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.PaymentLinkMetadata.
@@ -12529,12 +12835,13 @@ export declare const Message_PaymentLinkMetadataSchema: GenMessage<Message_Payme
 /**
  * @generated from message whatsapp.Message.PaymentLinkMetadata.PaymentLinkButton
  */
-export declare type Message_PaymentLinkMetadata_PaymentLinkButton = Message$1<"whatsapp.Message.PaymentLinkMetadata.PaymentLinkButton"> & {
-  /**
-   * @generated from field: optional string displayText = 1;
-   */
-  displayText: string;
-};
+export declare type Message_PaymentLinkMetadata_PaymentLinkButton =
+  Message$1<"whatsapp.Message.PaymentLinkMetadata.PaymentLinkButton"> & {
+    /**
+     * @generated from field: optional string displayText = 1;
+     */
+    displayText: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PaymentLinkMetadata.PaymentLinkButton.
@@ -12545,12 +12852,13 @@ export declare const Message_PaymentLinkMetadata_PaymentLinkButtonSchema: GenMes
 /**
  * @generated from message whatsapp.Message.PaymentLinkMetadata.PaymentLinkHeader
  */
-export declare type Message_PaymentLinkMetadata_PaymentLinkHeader = Message$1<"whatsapp.Message.PaymentLinkMetadata.PaymentLinkHeader"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.PaymentLinkMetadata.PaymentLinkHeader.PaymentLinkHeaderType headerType = 1;
-   */
-  headerType: Message_PaymentLinkMetadata_PaymentLinkHeader_PaymentLinkHeaderType;
-};
+export declare type Message_PaymentLinkMetadata_PaymentLinkHeader =
+  Message$1<"whatsapp.Message.PaymentLinkMetadata.PaymentLinkHeader"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.PaymentLinkMetadata.PaymentLinkHeader.PaymentLinkHeaderType headerType = 1;
+     */
+    headerType: Message_PaymentLinkMetadata_PaymentLinkHeader_PaymentLinkHeaderType;
+  };
 
 /**
  * Describes the message whatsapp.Message.PaymentLinkMetadata.PaymentLinkHeader.
@@ -12581,12 +12889,13 @@ export declare const Message_PaymentLinkMetadata_PaymentLinkHeader_PaymentLinkHe
 /**
  * @generated from message whatsapp.Message.PaymentLinkMetadata.PaymentLinkProvider
  */
-export declare type Message_PaymentLinkMetadata_PaymentLinkProvider = Message$1<"whatsapp.Message.PaymentLinkMetadata.PaymentLinkProvider"> & {
-  /**
-   * @generated from field: optional string paramsJson = 1;
-   */
-  paramsJson: string;
-};
+export declare type Message_PaymentLinkMetadata_PaymentLinkProvider =
+  Message$1<"whatsapp.Message.PaymentLinkMetadata.PaymentLinkProvider"> & {
+    /**
+     * @generated from field: optional string paramsJson = 1;
+     */
+    paramsJson: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PaymentLinkMetadata.PaymentLinkProvider.
@@ -12597,52 +12906,53 @@ export declare const Message_PaymentLinkMetadata_PaymentLinkProviderSchema: GenM
 /**
  * @generated from message whatsapp.Message.PaymentReminderMessage
  */
-export declare type Message_PaymentReminderMessage = Message$1<"whatsapp.Message.PaymentReminderMessage"> & {
-  /**
-   * @generated from field: optional string reminderId = 1;
-   */
-  reminderId: string;
+export declare type Message_PaymentReminderMessage =
+  Message$1<"whatsapp.Message.PaymentReminderMessage"> & {
+    /**
+     * @generated from field: optional string reminderId = 1;
+     */
+    reminderId: string;
 
-  /**
-   * @generated from field: optional string instanceId = 2;
-   */
-  instanceId: string;
+    /**
+     * @generated from field: optional string instanceId = 2;
+     */
+    instanceId: string;
 
-  /**
-   * @generated from field: optional string description = 3;
-   */
-  description: string;
+    /**
+     * @generated from field: optional string description = 3;
+     */
+    description: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PaymentReminderMessage.ReminderFrequency frequency = 4;
-   */
-  frequency: Message_PaymentReminderMessage_ReminderFrequency;
+    /**
+     * @generated from field: optional whatsapp.Message.PaymentReminderMessage.ReminderFrequency frequency = 4;
+     */
+    frequency: Message_PaymentReminderMessage_ReminderFrequency;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PaymentReminderMessage.ReminderStatus status = 5;
-   */
-  status: Message_PaymentReminderMessage_ReminderStatus;
+    /**
+     * @generated from field: optional whatsapp.Message.PaymentReminderMessage.ReminderStatus status = 5;
+     */
+    status: Message_PaymentReminderMessage_ReminderStatus;
 
-  /**
-   * @generated from field: optional string payeeVpa = 6;
-   */
-  payeeVpa: string;
+    /**
+     * @generated from field: optional string payeeVpa = 6;
+     */
+    payeeVpa: string;
 
-  /**
-   * @generated from field: optional string payeeJid = 7;
-   */
-  payeeJid: string;
+    /**
+     * @generated from field: optional string payeeJid = 7;
+     */
+    payeeJid: string;
 
-  /**
-   * @generated from field: optional string payerJid = 8;
-   */
-  payerJid: string;
+    /**
+     * @generated from field: optional string payerJid = 8;
+     */
+    payerJid: string;
 
-  /**
-   * @generated from field: optional whatsapp.Money amount = 9;
-   */
-  amount?: Money | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Money amount = 9;
+     */
+    amount?: Money | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.PaymentReminderMessage.
@@ -12728,67 +13038,83 @@ export declare const Message_PaymentReminderMessage_ReminderStatusSchema: GenEnu
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestMessage
  */
-export declare type Message_PeerDataOperationRequestMessage = Message$1<"whatsapp.Message.PeerDataOperationRequestMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestType peerDataOperationRequestType = 1;
-   */
-  peerDataOperationRequestType: Message_PeerDataOperationRequestType;
+export declare type Message_PeerDataOperationRequestMessage =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestType peerDataOperationRequestType = 1;
+     */
+    peerDataOperationRequestType: Message_PeerDataOperationRequestType;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.PeerDataOperationRequestMessage.RequestStickerReupload requestStickerReupload = 2;
-   */
-  requestStickerReupload: Message_PeerDataOperationRequestMessage_RequestStickerReupload[];
+    /**
+     * @generated from field: repeated whatsapp.Message.PeerDataOperationRequestMessage.RequestStickerReupload requestStickerReupload = 2;
+     */
+    requestStickerReupload: Message_PeerDataOperationRequestMessage_RequestStickerReupload[];
 
-  /**
-   * @generated from field: repeated whatsapp.Message.PeerDataOperationRequestMessage.RequestUrlPreview requestUrlPreview = 3;
-   */
-  requestUrlPreview: Message_PeerDataOperationRequestMessage_RequestUrlPreview[];
+    /**
+     * @generated from field: repeated whatsapp.Message.PeerDataOperationRequestMessage.RequestUrlPreview requestUrlPreview = 3;
+     */
+    requestUrlPreview: Message_PeerDataOperationRequestMessage_RequestUrlPreview[];
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest historySyncOnDemandRequest = 4;
-   */
-  historySyncOnDemandRequest?: Message_PeerDataOperationRequestMessage_HistorySyncOnDemandRequest | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest historySyncOnDemandRequest = 4;
+     */
+    historySyncOnDemandRequest?:
+      | Message_PeerDataOperationRequestMessage_HistorySyncOnDemandRequest
+      | undefined;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.PeerDataOperationRequestMessage.PlaceholderMessageResendRequest placeholderMessageResendRequest = 5;
-   */
-  placeholderMessageResendRequest: Message_PeerDataOperationRequestMessage_PlaceholderMessageResendRequest[];
+    /**
+     * @generated from field: repeated whatsapp.Message.PeerDataOperationRequestMessage.PlaceholderMessageResendRequest placeholderMessageResendRequest = 5;
+     */
+    placeholderMessageResendRequest: Message_PeerDataOperationRequestMessage_PlaceholderMessageResendRequest[];
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.FullHistorySyncOnDemandRequest fullHistorySyncOnDemandRequest = 6;
-   */
-  fullHistorySyncOnDemandRequest?: Message_PeerDataOperationRequestMessage_FullHistorySyncOnDemandRequest | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.FullHistorySyncOnDemandRequest fullHistorySyncOnDemandRequest = 6;
+     */
+    fullHistorySyncOnDemandRequest?:
+      | Message_PeerDataOperationRequestMessage_FullHistorySyncOnDemandRequest
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.SyncDCollectionFatalRecoveryRequest syncdCollectionFatalRecoveryRequest = 7;
-   */
-  syncdCollectionFatalRecoveryRequest?: Message_PeerDataOperationRequestMessage_SyncDCollectionFatalRecoveryRequest | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.SyncDCollectionFatalRecoveryRequest syncdCollectionFatalRecoveryRequest = 7;
+     */
+    syncdCollectionFatalRecoveryRequest?:
+      | Message_PeerDataOperationRequestMessage_SyncDCollectionFatalRecoveryRequest
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.HistorySyncChunkRetryRequest historySyncChunkRetryRequest = 8;
-   */
-  historySyncChunkRetryRequest?: Message_PeerDataOperationRequestMessage_HistorySyncChunkRetryRequest | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.HistorySyncChunkRetryRequest historySyncChunkRetryRequest = 8;
+     */
+    historySyncChunkRetryRequest?:
+      | Message_PeerDataOperationRequestMessage_HistorySyncChunkRetryRequest
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.GalaxyFlowAction galaxyFlowAction = 9;
-   */
-  galaxyFlowAction?: Message_PeerDataOperationRequestMessage_GalaxyFlowAction | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.GalaxyFlowAction galaxyFlowAction = 9;
+     */
+    galaxyFlowAction?:
+      Message_PeerDataOperationRequestMessage_GalaxyFlowAction | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.CompanionCanonicalUserNonceFetchRequest companionCanonicalUserNonceFetchRequest = 10;
-   */
-  companionCanonicalUserNonceFetchRequest?: Message_PeerDataOperationRequestMessage_CompanionCanonicalUserNonceFetchRequest | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.CompanionCanonicalUserNonceFetchRequest companionCanonicalUserNonceFetchRequest = 10;
+     */
+    companionCanonicalUserNonceFetchRequest?:
+      | Message_PeerDataOperationRequestMessage_CompanionCanonicalUserNonceFetchRequest
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsContactListRequest bizBroadcastInsightsContactListRequest = 11;
-   */
-  bizBroadcastInsightsContactListRequest?: Message_PeerDataOperationRequestMessage_BizBroadcastInsightsContactListRequest | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsContactListRequest bizBroadcastInsightsContactListRequest = 11;
+     */
+    bizBroadcastInsightsContactListRequest?:
+      | Message_PeerDataOperationRequestMessage_BizBroadcastInsightsContactListRequest
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsRefreshRequest bizBroadcastInsightsRefreshRequest = 12;
-   */
-  bizBroadcastInsightsRefreshRequest?: Message_PeerDataOperationRequestMessage_BizBroadcastInsightsRefreshRequest | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsRefreshRequest bizBroadcastInsightsRefreshRequest = 12;
+     */
+    bizBroadcastInsightsRefreshRequest?:
+      | Message_PeerDataOperationRequestMessage_BizBroadcastInsightsRefreshRequest
+      | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestMessage.
@@ -12799,12 +13125,13 @@ export declare const Message_PeerDataOperationRequestMessageSchema: GenMessage<M
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsContactListRequest
  */
-export declare type Message_PeerDataOperationRequestMessage_BizBroadcastInsightsContactListRequest = Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsContactListRequest"> & {
-  /**
-   * @generated from field: optional string campaignId = 1;
-   */
-  campaignId: string;
-};
+export declare type Message_PeerDataOperationRequestMessage_BizBroadcastInsightsContactListRequest =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsContactListRequest"> & {
+    /**
+     * @generated from field: optional string campaignId = 1;
+     */
+    campaignId: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsContactListRequest.
@@ -12815,12 +13142,13 @@ export declare const Message_PeerDataOperationRequestMessage_BizBroadcastInsight
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsRefreshRequest
  */
-export declare type Message_PeerDataOperationRequestMessage_BizBroadcastInsightsRefreshRequest = Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsRefreshRequest"> & {
-  /**
-   * @generated from field: optional string campaignId = 1;
-   */
-  campaignId: string;
-};
+export declare type Message_PeerDataOperationRequestMessage_BizBroadcastInsightsRefreshRequest =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsRefreshRequest"> & {
+    /**
+     * @generated from field: optional string campaignId = 1;
+     */
+    campaignId: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsRefreshRequest.
@@ -12831,12 +13159,13 @@ export declare const Message_PeerDataOperationRequestMessage_BizBroadcastInsight
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestMessage.CompanionCanonicalUserNonceFetchRequest
  */
-export declare type Message_PeerDataOperationRequestMessage_CompanionCanonicalUserNonceFetchRequest = Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.CompanionCanonicalUserNonceFetchRequest"> & {
-  /**
-   * @generated from field: optional string registrationTraceId = 1;
-   */
-  registrationTraceId: string;
-};
+export declare type Message_PeerDataOperationRequestMessage_CompanionCanonicalUserNonceFetchRequest =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.CompanionCanonicalUserNonceFetchRequest"> & {
+    /**
+     * @generated from field: optional string registrationTraceId = 1;
+     */
+    registrationTraceId: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestMessage.CompanionCanonicalUserNonceFetchRequest.
@@ -12847,22 +13176,25 @@ export declare const Message_PeerDataOperationRequestMessage_CompanionCanonicalU
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestMessage.FullHistorySyncOnDemandRequest
  */
-export declare type Message_PeerDataOperationRequestMessage_FullHistorySyncOnDemandRequest = Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.FullHistorySyncOnDemandRequest"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.FullHistorySyncOnDemandRequestMetadata requestMetadata = 1;
-   */
-  requestMetadata?: Message_FullHistorySyncOnDemandRequestMetadata | undefined;
+export declare type Message_PeerDataOperationRequestMessage_FullHistorySyncOnDemandRequest =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.FullHistorySyncOnDemandRequest"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.FullHistorySyncOnDemandRequestMetadata requestMetadata = 1;
+     */
+    requestMetadata?:
+      Message_FullHistorySyncOnDemandRequestMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.DeviceProps.HistorySyncConfig historySyncConfig = 2;
-   */
-  historySyncConfig?: DeviceProps_HistorySyncConfig | undefined;
+    /**
+     * @generated from field: optional whatsapp.DeviceProps.HistorySyncConfig historySyncConfig = 2;
+     */
+    historySyncConfig?: DeviceProps_HistorySyncConfig | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.FullHistorySyncOnDemandConfig fullHistorySyncOnDemandConfig = 3;
-   */
-  fullHistorySyncOnDemandConfig?: Message_FullHistorySyncOnDemandConfig | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.FullHistorySyncOnDemandConfig fullHistorySyncOnDemandConfig = 3;
+     */
+    fullHistorySyncOnDemandConfig?:
+      Message_FullHistorySyncOnDemandConfig | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestMessage.FullHistorySyncOnDemandRequest.
@@ -12873,32 +13205,33 @@ export declare const Message_PeerDataOperationRequestMessage_FullHistorySyncOnDe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestMessage.GalaxyFlowAction
  */
-export declare type Message_PeerDataOperationRequestMessage_GalaxyFlowAction = Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.GalaxyFlowAction"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.GalaxyFlowAction.GalaxyFlowActionType type = 1;
-   */
-  type: Message_PeerDataOperationRequestMessage_GalaxyFlowAction_GalaxyFlowActionType;
+export declare type Message_PeerDataOperationRequestMessage_GalaxyFlowAction =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.GalaxyFlowAction"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage.GalaxyFlowAction.GalaxyFlowActionType type = 1;
+     */
+    type: Message_PeerDataOperationRequestMessage_GalaxyFlowAction_GalaxyFlowActionType;
 
-  /**
-   * @generated from field: optional string flowId = 2;
-   */
-  flowId: string;
+    /**
+     * @generated from field: optional string flowId = 2;
+     */
+    flowId: string;
 
-  /**
-   * @generated from field: optional string stanzaId = 3;
-   */
-  stanzaId: string;
+    /**
+     * @generated from field: optional string stanzaId = 3;
+     */
+    stanzaId: string;
 
-  /**
-   * @generated from field: optional string galaxyFlowDownloadRequestId = 4;
-   */
-  galaxyFlowDownloadRequestId: string;
+    /**
+     * @generated from field: optional string galaxyFlowDownloadRequestId = 4;
+     */
+    galaxyFlowDownloadRequestId: string;
 
-  /**
-   * @generated from field: optional string agmId = 5;
-   */
-  agmId: string;
-};
+    /**
+     * @generated from field: optional string agmId = 5;
+     */
+    agmId: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestMessage.GalaxyFlowAction.
@@ -12929,27 +13262,28 @@ export declare const Message_PeerDataOperationRequestMessage_GalaxyFlowAction_Ga
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestMessage.HistorySyncChunkRetryRequest
  */
-export declare type Message_PeerDataOperationRequestMessage_HistorySyncChunkRetryRequest = Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.HistorySyncChunkRetryRequest"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.HistorySyncType syncType = 1;
-   */
-  syncType: Message_HistorySyncType;
+export declare type Message_PeerDataOperationRequestMessage_HistorySyncChunkRetryRequest =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.HistorySyncChunkRetryRequest"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.HistorySyncType syncType = 1;
+     */
+    syncType: Message_HistorySyncType;
 
-  /**
-   * @generated from field: optional uint32 chunkOrder = 2;
-   */
-  chunkOrder: number;
+    /**
+     * @generated from field: optional uint32 chunkOrder = 2;
+     */
+    chunkOrder: number;
 
-  /**
-   * @generated from field: optional string chunkNotificationId = 3;
-   */
-  chunkNotificationId: string;
+    /**
+     * @generated from field: optional string chunkNotificationId = 3;
+     */
+    chunkNotificationId: string;
 
-  /**
-   * @generated from field: optional bool regenerateChunk = 4;
-   */
-  regenerateChunk: boolean;
-};
+    /**
+     * @generated from field: optional bool regenerateChunk = 4;
+     */
+    regenerateChunk: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestMessage.HistorySyncChunkRetryRequest.
@@ -12960,42 +13294,43 @@ export declare const Message_PeerDataOperationRequestMessage_HistorySyncChunkRet
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest
  */
-export declare type Message_PeerDataOperationRequestMessage_HistorySyncOnDemandRequest = Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest"> & {
-  /**
-   * @generated from field: optional string chatJid = 1;
-   */
-  chatJid: string;
+export declare type Message_PeerDataOperationRequestMessage_HistorySyncOnDemandRequest =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest"> & {
+    /**
+     * @generated from field: optional string chatJid = 1;
+     */
+    chatJid: string;
 
-  /**
-   * @generated from field: optional string oldestMsgId = 2;
-   */
-  oldestMsgId: string;
+    /**
+     * @generated from field: optional string oldestMsgId = 2;
+     */
+    oldestMsgId: string;
 
-  /**
-   * @generated from field: optional bool oldestMsgFromMe = 3;
-   */
-  oldestMsgFromMe: boolean;
+    /**
+     * @generated from field: optional bool oldestMsgFromMe = 3;
+     */
+    oldestMsgFromMe: boolean;
 
-  /**
-   * @generated from field: optional int32 onDemandMsgCount = 4;
-   */
-  onDemandMsgCount: number;
+    /**
+     * @generated from field: optional int32 onDemandMsgCount = 4;
+     */
+    onDemandMsgCount: number;
 
-  /**
-   * @generated from field: optional int64 oldestMsgTimestampMs = 5;
-   */
-  oldestMsgTimestampMs: bigint;
+    /**
+     * @generated from field: optional int64 oldestMsgTimestampMs = 5;
+     */
+    oldestMsgTimestampMs: bigint;
 
-  /**
-   * @generated from field: optional string accountLid = 6;
-   */
-  accountLid: string;
+    /**
+     * @generated from field: optional string accountLid = 6;
+     */
+    accountLid: string;
 
-  /**
-   * @generated from field: optional bool supportInlineResponse = 7;
-   */
-  supportInlineResponse: boolean;
-};
+    /**
+     * @generated from field: optional bool supportInlineResponse = 7;
+     */
+    supportInlineResponse: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest.
@@ -13006,12 +13341,13 @@ export declare const Message_PeerDataOperationRequestMessage_HistorySyncOnDemand
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestMessage.PlaceholderMessageResendRequest
  */
-export declare type Message_PeerDataOperationRequestMessage_PlaceholderMessageResendRequest = Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.PlaceholderMessageResendRequest"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey messageKey = 1;
-   */
-  messageKey?: MessageKey | undefined;
-};
+export declare type Message_PeerDataOperationRequestMessage_PlaceholderMessageResendRequest =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.PlaceholderMessageResendRequest"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey messageKey = 1;
+     */
+    messageKey?: MessageKey | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestMessage.PlaceholderMessageResendRequest.
@@ -13022,12 +13358,13 @@ export declare const Message_PeerDataOperationRequestMessage_PlaceholderMessageR
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestMessage.RequestStickerReupload
  */
-export declare type Message_PeerDataOperationRequestMessage_RequestStickerReupload = Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.RequestStickerReupload"> & {
-  /**
-   * @generated from field: optional string fileSha256 = 1;
-   */
-  fileSha256: string;
-};
+export declare type Message_PeerDataOperationRequestMessage_RequestStickerReupload =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.RequestStickerReupload"> & {
+    /**
+     * @generated from field: optional string fileSha256 = 1;
+     */
+    fileSha256: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestMessage.RequestStickerReupload.
@@ -13038,17 +13375,18 @@ export declare const Message_PeerDataOperationRequestMessage_RequestStickerReupl
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestMessage.RequestUrlPreview
  */
-export declare type Message_PeerDataOperationRequestMessage_RequestUrlPreview = Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.RequestUrlPreview"> & {
-  /**
-   * @generated from field: optional string url = 1;
-   */
-  url: string;
+export declare type Message_PeerDataOperationRequestMessage_RequestUrlPreview =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.RequestUrlPreview"> & {
+    /**
+     * @generated from field: optional string url = 1;
+     */
+    url: string;
 
-  /**
-   * @generated from field: optional bool includeHqThumbnail = 2;
-   */
-  includeHqThumbnail: boolean;
-};
+    /**
+     * @generated from field: optional bool includeHqThumbnail = 2;
+     */
+    includeHqThumbnail: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestMessage.RequestUrlPreview.
@@ -13059,17 +13397,18 @@ export declare const Message_PeerDataOperationRequestMessage_RequestUrlPreviewSc
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestMessage.SyncDCollectionFatalRecoveryRequest
  */
-export declare type Message_PeerDataOperationRequestMessage_SyncDCollectionFatalRecoveryRequest = Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.SyncDCollectionFatalRecoveryRequest"> & {
-  /**
-   * @generated from field: optional string collectionName = 1;
-   */
-  collectionName: string;
+export declare type Message_PeerDataOperationRequestMessage_SyncDCollectionFatalRecoveryRequest =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestMessage.SyncDCollectionFatalRecoveryRequest"> & {
+    /**
+     * @generated from field: optional string collectionName = 1;
+     */
+    collectionName: string;
 
-  /**
-   * @generated from field: optional int64 timestamp = 2;
-   */
-  timestamp: bigint;
-};
+    /**
+     * @generated from field: optional int64 timestamp = 2;
+     */
+    timestamp: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestMessage.SyncDCollectionFatalRecoveryRequest.
@@ -13080,22 +13419,23 @@ export declare const Message_PeerDataOperationRequestMessage_SyncDCollectionFata
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage
  */
-export declare type Message_PeerDataOperationRequestResponseMessage = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestType peerDataOperationRequestType = 1;
-   */
-  peerDataOperationRequestType: Message_PeerDataOperationRequestType;
+export declare type Message_PeerDataOperationRequestResponseMessage =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestType peerDataOperationRequestType = 1;
+     */
+    peerDataOperationRequestType: Message_PeerDataOperationRequestType;
 
-  /**
-   * @generated from field: optional string stanzaId = 2;
-   */
-  stanzaId: string;
+    /**
+     * @generated from field: optional string stanzaId = 2;
+     */
+    stanzaId: string;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult peerDataOperationResult = 3;
-   */
-  peerDataOperationResult: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult[];
-};
+    /**
+     * @generated from field: repeated whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult peerDataOperationResult = 3;
+     */
+    peerDataOperationResult: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult[];
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.
@@ -13106,72 +13446,95 @@ export declare const Message_PeerDataOperationRequestResponseMessageSchema: GenM
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult"> & {
-  /**
-   * @generated from field: optional whatsapp.MediaRetryNotification.ResultType mediaUploadResult = 1;
-   */
-  mediaUploadResult: MediaRetryNotification_ResultType;
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult"> & {
+    /**
+     * @generated from field: optional whatsapp.MediaRetryNotification.ResultType mediaUploadResult = 1;
+     */
+    mediaUploadResult: MediaRetryNotification_ResultType;
 
-  /**
-   * @generated from field: optional whatsapp.Message.StickerMessage stickerMessage = 2;
-   */
-  stickerMessage?: Message_StickerMessage | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.StickerMessage stickerMessage = 2;
+     */
+    stickerMessage?: Message_StickerMessage | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse linkPreviewResponse = 3;
-   */
-  linkPreviewResponse?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_LinkPreviewResponse | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse linkPreviewResponse = 3;
+     */
+    linkPreviewResponse?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_LinkPreviewResponse
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.PlaceholderMessageResendResponse placeholderMessageResendResponse = 4;
-   */
-  placeholderMessageResendResponse?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_PlaceholderMessageResendResponse | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.PlaceholderMessageResendResponse placeholderMessageResendResponse = 4;
+     */
+    placeholderMessageResendResponse?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_PlaceholderMessageResendResponse
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.WaffleNonceFetchResponse waffleNonceFetchRequestResponse = 5;
-   */
-  waffleNonceFetchRequestResponse?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_WaffleNonceFetchResponse | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.WaffleNonceFetchResponse waffleNonceFetchRequestResponse = 5;
+     */
+    waffleNonceFetchRequestResponse?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_WaffleNonceFetchResponse
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FullHistorySyncOnDemandRequestResponse fullHistorySyncOnDemandRequestResponse = 6;
-   */
-  fullHistorySyncOnDemandRequestResponse?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_FullHistorySyncOnDemandRequestResponse | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FullHistorySyncOnDemandRequestResponse fullHistorySyncOnDemandRequestResponse = 6;
+     */
+    fullHistorySyncOnDemandRequestResponse?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_FullHistorySyncOnDemandRequestResponse
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.CompanionMetaNonceFetchResponse companionMetaNonceFetchRequestResponse = 7;
-   */
-  companionMetaNonceFetchRequestResponse?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_CompanionMetaNonceFetchResponse | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.CompanionMetaNonceFetchResponse companionMetaNonceFetchRequestResponse = 7;
+     */
+    companionMetaNonceFetchRequestResponse?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_CompanionMetaNonceFetchResponse
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.SyncDSnapshotFatalRecoveryResponse syncdSnapshotFatalRecoveryResponse = 8;
-   */
-  syncdSnapshotFatalRecoveryResponse?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_SyncDSnapshotFatalRecoveryResponse | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.SyncDSnapshotFatalRecoveryResponse syncdSnapshotFatalRecoveryResponse = 8;
+     */
+    syncdSnapshotFatalRecoveryResponse?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_SyncDSnapshotFatalRecoveryResponse
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.CompanionCanonicalUserNonceFetchResponse companionCanonicalUserNonceFetchRequestResponse = 9;
-   */
-  companionCanonicalUserNonceFetchRequestResponse?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_CompanionCanonicalUserNonceFetchResponse | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.CompanionCanonicalUserNonceFetchResponse companionCanonicalUserNonceFetchRequestResponse = 9;
+     */
+    companionCanonicalUserNonceFetchRequestResponse?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_CompanionCanonicalUserNonceFetchResponse
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.HistorySyncChunkRetryResponse historySyncChunkRetryResponse = 10;
-   */
-  historySyncChunkRetryResponse?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_HistorySyncChunkRetryResponse | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.HistorySyncChunkRetryResponse historySyncChunkRetryResponse = 10;
+     */
+    historySyncChunkRetryResponse?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_HistorySyncChunkRetryResponse
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FlowResponsesCsvBundle flowResponsesCsvBundle = 11;
-   */
-  flowResponsesCsvBundle?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_FlowResponsesCsvBundle | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FlowResponsesCsvBundle flowResponsesCsvBundle = 11;
+     */
+    flowResponsesCsvBundle?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_FlowResponsesCsvBundle
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.BizBroadcastInsightsContactListResponse bizBroadcastInsightsContactListResponse = 12;
-   */
-  bizBroadcastInsightsContactListResponse?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_BizBroadcastInsightsContactListResponse | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.BizBroadcastInsightsContactListResponse bizBroadcastInsightsContactListResponse = 12;
+     */
+    bizBroadcastInsightsContactListResponse?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_BizBroadcastInsightsContactListResponse
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.ContactRefreshResponse contactRefreshResponse = 13;
-   */
-  contactRefreshResponse?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_ContactRefreshResponse | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.ContactRefreshResponse contactRefreshResponse = 13;
+     */
+    contactRefreshResponse?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_ContactRefreshResponse
+      | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.
@@ -13182,22 +13545,23 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.BizBroadcastInsightsContactListResponse
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_BizBroadcastInsightsContactListResponse = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.BizBroadcastInsightsContactListResponse"> & {
-  /**
-   * @generated from field: optional string campaignId = 1;
-   */
-  campaignId: string;
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_BizBroadcastInsightsContactListResponse =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.BizBroadcastInsightsContactListResponse"> & {
+    /**
+     * @generated from field: optional string campaignId = 1;
+     */
+    campaignId: string;
 
-  /**
-   * @generated from field: optional int64 timestampMs = 2;
-   */
-  timestampMs: bigint;
+    /**
+     * @generated from field: optional int64 timestampMs = 2;
+     */
+    timestampMs: bigint;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.BizBroadcastInsightsContactState contacts = 3;
-   */
-  contacts: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_BizBroadcastInsightsContactState[];
-};
+    /**
+     * @generated from field: repeated whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.BizBroadcastInsightsContactState contacts = 3;
+     */
+    contacts: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_BizBroadcastInsightsContactState[];
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.BizBroadcastInsightsContactListResponse.
@@ -13208,17 +13572,18 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.BizBroadcastInsightsContactState
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_BizBroadcastInsightsContactState = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.BizBroadcastInsightsContactState"> & {
-  /**
-   * @generated from field: optional string contactJid = 1;
-   */
-  contactJid: string;
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_BizBroadcastInsightsContactState =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.BizBroadcastInsightsContactState"> & {
+    /**
+     * @generated from field: optional string contactJid = 1;
+     */
+    contactJid: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.InsightDeliveryState state = 2;
-   */
-  state: Message_InsightDeliveryState;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.InsightDeliveryState state = 2;
+     */
+    state: Message_InsightDeliveryState;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.BizBroadcastInsightsContactState.
@@ -13229,22 +13594,23 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.CompanionCanonicalUserNonceFetchResponse
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_CompanionCanonicalUserNonceFetchResponse = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.CompanionCanonicalUserNonceFetchResponse"> & {
-  /**
-   * @generated from field: optional string nonce = 1;
-   */
-  nonce: string;
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_CompanionCanonicalUserNonceFetchResponse =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.CompanionCanonicalUserNonceFetchResponse"> & {
+    /**
+     * @generated from field: optional string nonce = 1;
+     */
+    nonce: string;
 
-  /**
-   * @generated from field: optional string waFbid = 2;
-   */
-  waFbid: string;
+    /**
+     * @generated from field: optional string waFbid = 2;
+     */
+    waFbid: string;
 
-  /**
-   * @generated from field: optional bool forceRefresh = 3;
-   */
-  forceRefresh: boolean;
-};
+    /**
+     * @generated from field: optional bool forceRefresh = 3;
+     */
+    forceRefresh: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.CompanionCanonicalUserNonceFetchResponse.
@@ -13255,12 +13621,13 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.CompanionMetaNonceFetchResponse
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_CompanionMetaNonceFetchResponse = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.CompanionMetaNonceFetchResponse"> & {
-  /**
-   * @generated from field: optional string nonce = 1;
-   */
-  nonce: string;
-};
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_CompanionMetaNonceFetchResponse =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.CompanionMetaNonceFetchResponse"> & {
+    /**
+     * @generated from field: optional string nonce = 1;
+     */
+    nonce: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.CompanionMetaNonceFetchResponse.
@@ -13271,27 +13638,28 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.ContactRefreshResponse
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_ContactRefreshResponse = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.ContactRefreshResponse"> & {
-  /**
-   * @generated from field: repeated string coveredRequestIds = 1;
-   */
-  coveredRequestIds: string[];
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_ContactRefreshResponse =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.ContactRefreshResponse"> & {
+    /**
+     * @generated from field: repeated string coveredRequestIds = 1;
+     */
+    coveredRequestIds: string[];
 
-  /**
-   * @generated from field: optional uint64 collectionVersion = 2;
-   */
-  collectionVersion: bigint;
+    /**
+     * @generated from field: optional uint64 collectionVersion = 2;
+     */
+    collectionVersion: bigint;
 
-  /**
-   * @generated from field: optional int64 primaryDurationMs = 3;
-   */
-  primaryDurationMs: bigint;
+    /**
+     * @generated from field: optional int64 primaryDurationMs = 3;
+     */
+    primaryDurationMs: bigint;
 
-  /**
-   * @generated from field: optional uint32 uniqueContactCount = 4;
-   */
-  uniqueContactCount: number;
-};
+    /**
+     * @generated from field: optional uint32 uniqueContactCount = 4;
+     */
+    uniqueContactCount: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.ContactRefreshResponse.
@@ -13302,57 +13670,58 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FlowResponsesCsvBundle
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_FlowResponsesCsvBundle = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FlowResponsesCsvBundle"> & {
-  /**
-   * @generated from field: optional string flowId = 1;
-   */
-  flowId: string;
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_FlowResponsesCsvBundle =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FlowResponsesCsvBundle"> & {
+    /**
+     * @generated from field: optional string flowId = 1;
+     */
+    flowId: string;
 
-  /**
-   * @generated from field: optional string galaxyFlowDownloadRequestId = 2;
-   */
-  galaxyFlowDownloadRequestId: string;
+    /**
+     * @generated from field: optional string galaxyFlowDownloadRequestId = 2;
+     */
+    galaxyFlowDownloadRequestId: string;
 
-  /**
-   * @generated from field: optional string fileName = 3;
-   */
-  fileName: string;
+    /**
+     * @generated from field: optional string fileName = 3;
+     */
+    fileName: string;
 
-  /**
-   * @generated from field: optional string mimetype = 4;
-   */
-  mimetype: string;
+    /**
+     * @generated from field: optional string mimetype = 4;
+     */
+    mimetype: string;
 
-  /**
-   * @generated from field: optional bytes fileSha256 = 5;
-   */
-  fileSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileSha256 = 5;
+     */
+    fileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 6;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 6;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes fileEncSha256 = 7;
-   */
-  fileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileEncSha256 = 7;
+     */
+    fileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional string directPath = 8;
-   */
-  directPath: string;
+    /**
+     * @generated from field: optional string directPath = 8;
+     */
+    directPath: string;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestamp = 9;
-   */
-  mediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestamp = 9;
+     */
+    mediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional uint64 fileLength = 10;
-   */
-  fileLength: bigint;
-};
+    /**
+     * @generated from field: optional uint64 fileLength = 10;
+     */
+    fileLength: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FlowResponsesCsvBundle.
@@ -13363,17 +13732,19 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FullHistorySyncOnDemandRequestResponse
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_FullHistorySyncOnDemandRequestResponse = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FullHistorySyncOnDemandRequestResponse"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.FullHistorySyncOnDemandRequestMetadata requestMetadata = 1;
-   */
-  requestMetadata?: Message_FullHistorySyncOnDemandRequestMetadata | undefined;
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_FullHistorySyncOnDemandRequestResponse =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FullHistorySyncOnDemandRequestResponse"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.FullHistorySyncOnDemandRequestMetadata requestMetadata = 1;
+     */
+    requestMetadata?:
+      Message_FullHistorySyncOnDemandRequestMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FullHistorySyncOnDemandResponseCode responseCode = 2;
-   */
-  responseCode: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_FullHistorySyncOnDemandResponseCode;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FullHistorySyncOnDemandResponseCode responseCode = 2;
+     */
+    responseCode: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_FullHistorySyncOnDemandResponseCode;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FullHistorySyncOnDemandRequestResponse.
@@ -13384,32 +13755,33 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.HistorySyncChunkRetryResponse
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_HistorySyncChunkRetryResponse = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.HistorySyncChunkRetryResponse"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.HistorySyncType syncType = 1;
-   */
-  syncType: Message_HistorySyncType;
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_HistorySyncChunkRetryResponse =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.HistorySyncChunkRetryResponse"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.HistorySyncType syncType = 1;
+     */
+    syncType: Message_HistorySyncType;
 
-  /**
-   * @generated from field: optional uint32 chunkOrder = 2;
-   */
-  chunkOrder: number;
+    /**
+     * @generated from field: optional uint32 chunkOrder = 2;
+     */
+    chunkOrder: number;
 
-  /**
-   * @generated from field: optional string requestId = 3;
-   */
-  requestId: string;
+    /**
+     * @generated from field: optional string requestId = 3;
+     */
+    requestId: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.HistorySyncChunkRetryResponseCode responseCode = 4;
-   */
-  responseCode: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_HistorySyncChunkRetryResponseCode;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.HistorySyncChunkRetryResponseCode responseCode = 4;
+     */
+    responseCode: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_HistorySyncChunkRetryResponseCode;
 
-  /**
-   * @generated from field: optional bool canRecover = 5;
-   */
-  canRecover: boolean;
-};
+    /**
+     * @generated from field: optional bool canRecover = 5;
+     */
+    canRecover: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.HistorySyncChunkRetryResponse.
@@ -13420,47 +13792,52 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_LinkPreviewResponse = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse"> & {
-  /**
-   * @generated from field: optional string url = 1;
-   */
-  url: string;
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_LinkPreviewResponse =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse"> & {
+    /**
+     * @generated from field: optional string url = 1;
+     */
+    url: string;
 
-  /**
-   * @generated from field: optional string title = 2;
-   */
-  title: string;
+    /**
+     * @generated from field: optional string title = 2;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional string description = 3;
-   */
-  description: string;
+    /**
+     * @generated from field: optional string description = 3;
+     */
+    description: string;
 
-  /**
-   * @generated from field: optional bytes thumbData = 4;
-   */
-  thumbData: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbData = 4;
+     */
+    thumbData: Uint8Array;
 
-  /**
-   * @generated from field: optional string matchText = 6;
-   */
-  matchText: string;
+    /**
+     * @generated from field: optional string matchText = 6;
+     */
+    matchText: string;
 
-  /**
-   * @generated from field: optional string previewType = 7;
-   */
-  previewType: string;
+    /**
+     * @generated from field: optional string previewType = 7;
+     */
+    previewType: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.LinkPreviewHighQualityThumbnail hqThumbnail = 8;
-   */
-  hqThumbnail?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_LinkPreviewResponse_LinkPreviewHighQualityThumbnail | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.LinkPreviewHighQualityThumbnail hqThumbnail = 8;
+     */
+    hqThumbnail?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_LinkPreviewResponse_LinkPreviewHighQualityThumbnail
+      | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.PaymentLinkPreviewMetadata previewMetadata = 9;
-   */
-  previewMetadata?: Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_LinkPreviewResponse_PaymentLinkPreviewMetadata | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.PaymentLinkPreviewMetadata previewMetadata = 9;
+     */
+    previewMetadata?:
+      | Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_LinkPreviewResponse_PaymentLinkPreviewMetadata
+      | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.
@@ -13471,42 +13848,43 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.LinkPreviewHighQualityThumbnail
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_LinkPreviewResponse_LinkPreviewHighQualityThumbnail = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.LinkPreviewHighQualityThumbnail"> & {
-  /**
-   * @generated from field: optional string directPath = 1;
-   */
-  directPath: string;
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_LinkPreviewResponse_LinkPreviewHighQualityThumbnail =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.LinkPreviewHighQualityThumbnail"> & {
+    /**
+     * @generated from field: optional string directPath = 1;
+     */
+    directPath: string;
 
-  /**
-   * @generated from field: optional string thumbHash = 2;
-   */
-  thumbHash: string;
+    /**
+     * @generated from field: optional string thumbHash = 2;
+     */
+    thumbHash: string;
 
-  /**
-   * @generated from field: optional string encThumbHash = 3;
-   */
-  encThumbHash: string;
+    /**
+     * @generated from field: optional string encThumbHash = 3;
+     */
+    encThumbHash: string;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 4;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 4;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestampMs = 5;
-   */
-  mediaKeyTimestampMs: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestampMs = 5;
+     */
+    mediaKeyTimestampMs: bigint;
 
-  /**
-   * @generated from field: optional int32 thumbWidth = 6;
-   */
-  thumbWidth: number;
+    /**
+     * @generated from field: optional int32 thumbWidth = 6;
+     */
+    thumbWidth: number;
 
-  /**
-   * @generated from field: optional int32 thumbHeight = 7;
-   */
-  thumbHeight: number;
-};
+    /**
+     * @generated from field: optional int32 thumbHeight = 7;
+     */
+    thumbHeight: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.LinkPreviewHighQualityThumbnail.
@@ -13517,32 +13895,33 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.PaymentLinkPreviewMetadata
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_LinkPreviewResponse_PaymentLinkPreviewMetadata = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.PaymentLinkPreviewMetadata"> & {
-  /**
-   * @generated from field: optional bool isBusinessVerified = 1;
-   */
-  isBusinessVerified: boolean;
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_LinkPreviewResponse_PaymentLinkPreviewMetadata =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.PaymentLinkPreviewMetadata"> & {
+    /**
+     * @generated from field: optional bool isBusinessVerified = 1;
+     */
+    isBusinessVerified: boolean;
 
-  /**
-   * @generated from field: optional string providerName = 2;
-   */
-  providerName: string;
+    /**
+     * @generated from field: optional string providerName = 2;
+     */
+    providerName: string;
 
-  /**
-   * @generated from field: optional string amount = 3;
-   */
-  amount: string;
+    /**
+     * @generated from field: optional string amount = 3;
+     */
+    amount: string;
 
-  /**
-   * @generated from field: optional string offset = 4;
-   */
-  offset: string;
+    /**
+     * @generated from field: optional string offset = 4;
+     */
+    offset: string;
 
-  /**
-   * @generated from field: optional string currency = 5;
-   */
-  currency: string;
-};
+    /**
+     * @generated from field: optional string currency = 5;
+     */
+    currency: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.LinkPreviewResponse.PaymentLinkPreviewMetadata.
@@ -13553,12 +13932,13 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.PlaceholderMessageResendResponse
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_PlaceholderMessageResendResponse = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.PlaceholderMessageResendResponse"> & {
-  /**
-   * @generated from field: optional bytes webMessageInfoBytes = 1;
-   */
-  webMessageInfoBytes: Uint8Array;
-};
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_PlaceholderMessageResendResponse =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.PlaceholderMessageResendResponse"> & {
+    /**
+     * @generated from field: optional bytes webMessageInfoBytes = 1;
+     */
+    webMessageInfoBytes: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.PlaceholderMessageResendResponse.
@@ -13569,17 +13949,18 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.SyncDSnapshotFatalRecoveryResponse
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_SyncDSnapshotFatalRecoveryResponse = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.SyncDSnapshotFatalRecoveryResponse"> & {
-  /**
-   * @generated from field: optional bytes collectionSnapshot = 1;
-   */
-  collectionSnapshot: Uint8Array;
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_SyncDSnapshotFatalRecoveryResponse =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.SyncDSnapshotFatalRecoveryResponse"> & {
+    /**
+     * @generated from field: optional bytes collectionSnapshot = 1;
+     */
+    collectionSnapshot: Uint8Array;
 
-  /**
-   * @generated from field: optional bool isCompressed = 2;
-   */
-  isCompressed: boolean;
-};
+    /**
+     * @generated from field: optional bool isCompressed = 2;
+     */
+    isCompressed: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.SyncDSnapshotFatalRecoveryResponse.
@@ -13590,17 +13971,18 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.WaffleNonceFetchResponse
  */
-export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_WaffleNonceFetchResponse = Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.WaffleNonceFetchResponse"> & {
-  /**
-   * @generated from field: optional string nonce = 1;
-   */
-  nonce: string;
+export declare type Message_PeerDataOperationRequestResponseMessage_PeerDataOperationResult_WaffleNonceFetchResponse =
+  Message$1<"whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.WaffleNonceFetchResponse"> & {
+    /**
+     * @generated from field: optional string nonce = 1;
+     */
+    nonce: string;
 
-  /**
-   * @generated from field: optional string waEntFbid = 2;
-   */
-  waEntFbid: string;
-};
+    /**
+     * @generated from field: optional string waEntFbid = 2;
+     */
+    waEntFbid: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.WaffleNonceFetchResponse.
@@ -13701,22 +14083,23 @@ export declare const Message_PeerDataOperationRequestResponseMessage_PeerDataOpe
 /**
  * @generated from message whatsapp.Message.PinInChatMessage
  */
-export declare type Message_PinInChatMessage = Message$1<"whatsapp.Message.PinInChatMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey key = 1;
-   */
-  key?: MessageKey | undefined;
+export declare type Message_PinInChatMessage =
+  Message$1<"whatsapp.Message.PinInChatMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey key = 1;
+     */
+    key?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PinInChatMessage.Type type = 2;
-   */
-  type: Message_PinInChatMessage_Type;
+    /**
+     * @generated from field: optional whatsapp.Message.PinInChatMessage.Type type = 2;
+     */
+    type: Message_PinInChatMessage_Type;
 
-  /**
-   * @generated from field: optional int64 senderTimestampMs = 3;
-   */
-  senderTimestampMs: bigint;
-};
+    /**
+     * @generated from field: optional int64 senderTimestampMs = 3;
+     */
+    senderTimestampMs: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.PinInChatMessage.
@@ -13752,12 +14135,13 @@ export declare const Message_PinInChatMessage_TypeSchema: GenEnum<Message_PinInC
 /**
  * @generated from message whatsapp.Message.PlaceholderMessage
  */
-export declare type Message_PlaceholderMessage = Message$1<"whatsapp.Message.PlaceholderMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.PlaceholderMessage.PlaceholderType type = 1;
-   */
-  type: Message_PlaceholderMessage_PlaceholderType;
-};
+export declare type Message_PlaceholderMessage =
+  Message$1<"whatsapp.Message.PlaceholderMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.PlaceholderMessage.PlaceholderType type = 1;
+     */
+    type: Message_PlaceholderMessage_PlaceholderType;
+  };
 
 /**
  * Describes the message whatsapp.Message.PlaceholderMessage.
@@ -13783,22 +14167,23 @@ export declare const Message_PlaceholderMessage_PlaceholderTypeSchema: GenEnum<M
 /**
  * @generated from message whatsapp.Message.PollAddOptionMessage
  */
-export declare type Message_PollAddOptionMessage = Message$1<"whatsapp.Message.PollAddOptionMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey pollCreationMessageKey = 1;
-   */
-  pollCreationMessageKey?: MessageKey | undefined;
+export declare type Message_PollAddOptionMessage =
+  Message$1<"whatsapp.Message.PollAddOptionMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey pollCreationMessageKey = 1;
+     */
+    pollCreationMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PollCreationMessage.Option addOption = 2;
-   */
-  addOption?: Message_PollCreationMessage_Option | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PollCreationMessage.Option addOption = 2;
+     */
+    addOption?: Message_PollCreationMessage_Option | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PollUpdateMessageMetadata metadata = 3;
-   */
-  metadata?: Message_PollUpdateMessageMetadata | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.PollUpdateMessageMetadata metadata = 3;
+     */
+    metadata?: Message_PollUpdateMessageMetadata | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.PollAddOptionMessage.
@@ -13809,62 +14194,63 @@ export declare const Message_PollAddOptionMessageSchema: GenMessage<Message_Poll
 /**
  * @generated from message whatsapp.Message.PollCreationMessage
  */
-export declare type Message_PollCreationMessage = Message$1<"whatsapp.Message.PollCreationMessage"> & {
-  /**
-   * @generated from field: optional bytes encKey = 1;
-   */
-  encKey: Uint8Array;
+export declare type Message_PollCreationMessage =
+  Message$1<"whatsapp.Message.PollCreationMessage"> & {
+    /**
+     * @generated from field: optional bytes encKey = 1;
+     */
+    encKey: Uint8Array;
 
-  /**
-   * @generated from field: optional string name = 2;
-   */
-  name: string;
+    /**
+     * @generated from field: optional string name = 2;
+     */
+    name: string;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.PollCreationMessage.Option options = 3;
-   */
-  options: Message_PollCreationMessage_Option[];
+    /**
+     * @generated from field: repeated whatsapp.Message.PollCreationMessage.Option options = 3;
+     */
+    options: Message_PollCreationMessage_Option[];
 
-  /**
-   * @generated from field: optional uint32 selectableOptionsCount = 4;
-   */
-  selectableOptionsCount: number;
+    /**
+     * @generated from field: optional uint32 selectableOptionsCount = 4;
+     */
+    selectableOptionsCount: number;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 5;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 5;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PollContentType pollContentType = 6;
-   */
-  pollContentType: Message_PollContentType;
+    /**
+     * @generated from field: optional whatsapp.Message.PollContentType pollContentType = 6;
+     */
+    pollContentType: Message_PollContentType;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PollType pollType = 7;
-   */
-  pollType: Message_PollType;
+    /**
+     * @generated from field: optional whatsapp.Message.PollType pollType = 7;
+     */
+    pollType: Message_PollType;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PollCreationMessage.Option correctAnswer = 8;
-   */
-  correctAnswer?: Message_PollCreationMessage_Option | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PollCreationMessage.Option correctAnswer = 8;
+     */
+    correctAnswer?: Message_PollCreationMessage_Option | undefined;
 
-  /**
-   * @generated from field: optional int64 endTime = 9;
-   */
-  endTime: bigint;
+    /**
+     * @generated from field: optional int64 endTime = 9;
+     */
+    endTime: bigint;
 
-  /**
-   * @generated from field: optional bool hideParticipantName = 10;
-   */
-  hideParticipantName: boolean;
+    /**
+     * @generated from field: optional bool hideParticipantName = 10;
+     */
+    hideParticipantName: boolean;
 
-  /**
-   * @generated from field: optional bool allowAddOption = 11;
-   */
-  allowAddOption: boolean;
-};
+    /**
+     * @generated from field: optional bool allowAddOption = 11;
+     */
+    allowAddOption: boolean;
+  };
 
 /**
  * Describes the message whatsapp.Message.PollCreationMessage.
@@ -13875,17 +14261,18 @@ export declare const Message_PollCreationMessageSchema: GenMessage<Message_PollC
 /**
  * @generated from message whatsapp.Message.PollCreationMessage.Option
  */
-export declare type Message_PollCreationMessage_Option = Message$1<"whatsapp.Message.PollCreationMessage.Option"> & {
-  /**
-   * @generated from field: optional string optionName = 1;
-   */
-  optionName: string;
+export declare type Message_PollCreationMessage_Option =
+  Message$1<"whatsapp.Message.PollCreationMessage.Option"> & {
+    /**
+     * @generated from field: optional string optionName = 1;
+     */
+    optionName: string;
 
-  /**
-   * @generated from field: optional string optionHash = 2;
-   */
-  optionHash: string;
-};
+    /**
+     * @generated from field: optional string optionHash = 2;
+     */
+    optionHash: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PollCreationMessage.Option.
@@ -13896,17 +14283,18 @@ export declare const Message_PollCreationMessage_OptionSchema: GenMessage<Messag
 /**
  * @generated from message whatsapp.Message.PollEncValue
  */
-export declare type Message_PollEncValue = Message$1<"whatsapp.Message.PollEncValue"> & {
-  /**
-   * @generated from field: optional bytes encPayload = 1;
-   */
-  encPayload: Uint8Array;
+export declare type Message_PollEncValue =
+  Message$1<"whatsapp.Message.PollEncValue"> & {
+    /**
+     * @generated from field: optional bytes encPayload = 1;
+     */
+    encPayload: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes encIv = 2;
-   */
-  encIv: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes encIv = 2;
+     */
+    encIv: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.Message.PollEncValue.
@@ -13917,27 +14305,28 @@ export declare const Message_PollEncValueSchema: GenMessage<Message_PollEncValue
 /**
  * @generated from message whatsapp.Message.PollResultSnapshotMessage
  */
-export declare type Message_PollResultSnapshotMessage = Message$1<"whatsapp.Message.PollResultSnapshotMessage"> & {
-  /**
-   * @generated from field: optional string name = 1;
-   */
-  name: string;
+export declare type Message_PollResultSnapshotMessage =
+  Message$1<"whatsapp.Message.PollResultSnapshotMessage"> & {
+    /**
+     * @generated from field: optional string name = 1;
+     */
+    name: string;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.PollResultSnapshotMessage.PollVote pollVotes = 2;
-   */
-  pollVotes: Message_PollResultSnapshotMessage_PollVote[];
+    /**
+     * @generated from field: repeated whatsapp.Message.PollResultSnapshotMessage.PollVote pollVotes = 2;
+     */
+    pollVotes: Message_PollResultSnapshotMessage_PollVote[];
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 3;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 3;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PollType pollType = 4;
-   */
-  pollType: Message_PollType;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.PollType pollType = 4;
+     */
+    pollType: Message_PollType;
+  };
 
 /**
  * Describes the message whatsapp.Message.PollResultSnapshotMessage.
@@ -13948,17 +14337,18 @@ export declare const Message_PollResultSnapshotMessageSchema: GenMessage<Message
 /**
  * @generated from message whatsapp.Message.PollResultSnapshotMessage.PollVote
  */
-export declare type Message_PollResultSnapshotMessage_PollVote = Message$1<"whatsapp.Message.PollResultSnapshotMessage.PollVote"> & {
-  /**
-   * @generated from field: optional string optionName = 1;
-   */
-  optionName: string;
+export declare type Message_PollResultSnapshotMessage_PollVote =
+  Message$1<"whatsapp.Message.PollResultSnapshotMessage.PollVote"> & {
+    /**
+     * @generated from field: optional string optionName = 1;
+     */
+    optionName: string;
 
-  /**
-   * @generated from field: optional int64 optionVoteCount = 2;
-   */
-  optionVoteCount: bigint;
-};
+    /**
+     * @generated from field: optional int64 optionVoteCount = 2;
+     */
+    optionVoteCount: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.PollResultSnapshotMessage.PollVote.
@@ -13969,27 +14359,28 @@ export declare const Message_PollResultSnapshotMessage_PollVoteSchema: GenMessag
 /**
  * @generated from message whatsapp.Message.PollUpdateMessage
  */
-export declare type Message_PollUpdateMessage = Message$1<"whatsapp.Message.PollUpdateMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey pollCreationMessageKey = 1;
-   */
-  pollCreationMessageKey?: MessageKey | undefined;
+export declare type Message_PollUpdateMessage =
+  Message$1<"whatsapp.Message.PollUpdateMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey pollCreationMessageKey = 1;
+     */
+    pollCreationMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PollEncValue vote = 2;
-   */
-  vote?: Message_PollEncValue | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PollEncValue vote = 2;
+     */
+    vote?: Message_PollEncValue | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PollUpdateMessageMetadata metadata = 3;
-   */
-  metadata?: Message_PollUpdateMessageMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PollUpdateMessageMetadata metadata = 3;
+     */
+    metadata?: Message_PollUpdateMessageMetadata | undefined;
 
-  /**
-   * @generated from field: optional int64 senderTimestampMs = 4;
-   */
-  senderTimestampMs: bigint;
-};
+    /**
+     * @generated from field: optional int64 senderTimestampMs = 4;
+     */
+    senderTimestampMs: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.PollUpdateMessage.
@@ -14000,17 +14391,18 @@ export declare const Message_PollUpdateMessageSchema: GenMessage<Message_PollUpd
 /**
  * @generated from message whatsapp.Message.PollUpdateMessageMetadata
  */
-export declare type Message_PollUpdateMessageMetadata = Message$1<"whatsapp.Message.PollUpdateMessageMetadata"> & {
-  /**
-   * @generated from field: optional bytes pollNameHash = 1;
-   */
-  pollNameHash: Uint8Array;
+export declare type Message_PollUpdateMessageMetadata =
+  Message$1<"whatsapp.Message.PollUpdateMessageMetadata"> & {
+    /**
+     * @generated from field: optional bytes pollNameHash = 1;
+     */
+    pollNameHash: Uint8Array;
 
-  /**
-   * @generated from field: optional string lastEditStanzaId = 2;
-   */
-  lastEditStanzaId: string;
-};
+    /**
+     * @generated from field: optional string lastEditStanzaId = 2;
+     */
+    lastEditStanzaId: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.PollUpdateMessageMetadata.
@@ -14021,12 +14413,13 @@ export declare const Message_PollUpdateMessageMetadataSchema: GenMessage<Message
 /**
  * @generated from message whatsapp.Message.PollVoteMessage
  */
-export declare type Message_PollVoteMessage = Message$1<"whatsapp.Message.PollVoteMessage"> & {
-  /**
-   * @generated from field: repeated bytes selectedOptions = 1;
-   */
-  selectedOptions: Uint8Array[];
-};
+export declare type Message_PollVoteMessage =
+  Message$1<"whatsapp.Message.PollVoteMessage"> & {
+    /**
+     * @generated from field: repeated bytes selectedOptions = 1;
+     */
+    selectedOptions: Uint8Array[];
+  };
 
 /**
  * Describes the message whatsapp.Message.PollVoteMessage.
@@ -14037,37 +14430,38 @@ export declare const Message_PollVoteMessageSchema: GenMessage<Message_PollVoteM
 /**
  * @generated from message whatsapp.Message.ProductMessage
  */
-export declare type Message_ProductMessage = Message$1<"whatsapp.Message.ProductMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.ProductMessage.ProductSnapshot product = 1;
-   */
-  product?: Message_ProductMessage_ProductSnapshot | undefined;
+export declare type Message_ProductMessage =
+  Message$1<"whatsapp.Message.ProductMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.ProductMessage.ProductSnapshot product = 1;
+     */
+    product?: Message_ProductMessage_ProductSnapshot | undefined;
 
-  /**
-   * @generated from field: optional string businessOwnerJid = 2;
-   */
-  businessOwnerJid: string;
+    /**
+     * @generated from field: optional string businessOwnerJid = 2;
+     */
+    businessOwnerJid: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ProductMessage.CatalogSnapshot catalog = 4;
-   */
-  catalog?: Message_ProductMessage_CatalogSnapshot | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.ProductMessage.CatalogSnapshot catalog = 4;
+     */
+    catalog?: Message_ProductMessage_CatalogSnapshot | undefined;
 
-  /**
-   * @generated from field: optional string body = 5;
-   */
-  body: string;
+    /**
+     * @generated from field: optional string body = 5;
+     */
+    body: string;
 
-  /**
-   * @generated from field: optional string footer = 6;
-   */
-  footer: string;
+    /**
+     * @generated from field: optional string footer = 6;
+     */
+    footer: string;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.ProductMessage.
@@ -14078,22 +14472,23 @@ export declare const Message_ProductMessageSchema: GenMessage<Message_ProductMes
 /**
  * @generated from message whatsapp.Message.ProductMessage.CatalogSnapshot
  */
-export declare type Message_ProductMessage_CatalogSnapshot = Message$1<"whatsapp.Message.ProductMessage.CatalogSnapshot"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.ImageMessage catalogImage = 1;
-   */
-  catalogImage?: Message_ImageMessage | undefined;
+export declare type Message_ProductMessage_CatalogSnapshot =
+  Message$1<"whatsapp.Message.ProductMessage.CatalogSnapshot"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.ImageMessage catalogImage = 1;
+     */
+    catalogImage?: Message_ImageMessage | undefined;
 
-  /**
-   * @generated from field: optional string title = 2;
-   */
-  title: string;
+    /**
+     * @generated from field: optional string title = 2;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional string description = 3;
-   */
-  description: string;
-};
+    /**
+     * @generated from field: optional string description = 3;
+     */
+    description: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.ProductMessage.CatalogSnapshot.
@@ -14104,67 +14499,68 @@ export declare const Message_ProductMessage_CatalogSnapshotSchema: GenMessage<Me
 /**
  * @generated from message whatsapp.Message.ProductMessage.ProductSnapshot
  */
-export declare type Message_ProductMessage_ProductSnapshot = Message$1<"whatsapp.Message.ProductMessage.ProductSnapshot"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.ImageMessage productImage = 1;
-   */
-  productImage?: Message_ImageMessage | undefined;
+export declare type Message_ProductMessage_ProductSnapshot =
+  Message$1<"whatsapp.Message.ProductMessage.ProductSnapshot"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.ImageMessage productImage = 1;
+     */
+    productImage?: Message_ImageMessage | undefined;
 
-  /**
-   * @generated from field: optional string productId = 2;
-   */
-  productId: string;
+    /**
+     * @generated from field: optional string productId = 2;
+     */
+    productId: string;
 
-  /**
-   * @generated from field: optional string title = 3;
-   */
-  title: string;
+    /**
+     * @generated from field: optional string title = 3;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional string description = 4;
-   */
-  description: string;
+    /**
+     * @generated from field: optional string description = 4;
+     */
+    description: string;
 
-  /**
-   * @generated from field: optional string currencyCode = 5;
-   */
-  currencyCode: string;
+    /**
+     * @generated from field: optional string currencyCode = 5;
+     */
+    currencyCode: string;
 
-  /**
-   * @generated from field: optional int64 priceAmount1000 = 6;
-   */
-  priceAmount1000: bigint;
+    /**
+     * @generated from field: optional int64 priceAmount1000 = 6;
+     */
+    priceAmount1000: bigint;
 
-  /**
-   * @generated from field: optional string retailerId = 7;
-   */
-  retailerId: string;
+    /**
+     * @generated from field: optional string retailerId = 7;
+     */
+    retailerId: string;
 
-  /**
-   * @generated from field: optional string url = 8;
-   */
-  url: string;
+    /**
+     * @generated from field: optional string url = 8;
+     */
+    url: string;
 
-  /**
-   * @generated from field: optional uint32 productImageCount = 9;
-   */
-  productImageCount: number;
+    /**
+     * @generated from field: optional uint32 productImageCount = 9;
+     */
+    productImageCount: number;
 
-  /**
-   * @generated from field: optional string firstImageId = 11;
-   */
-  firstImageId: string;
+    /**
+     * @generated from field: optional string firstImageId = 11;
+     */
+    firstImageId: string;
 
-  /**
-   * @generated from field: optional int64 salePriceAmount1000 = 12;
-   */
-  salePriceAmount1000: bigint;
+    /**
+     * @generated from field: optional int64 salePriceAmount1000 = 12;
+     */
+    salePriceAmount1000: bigint;
 
-  /**
-   * @generated from field: optional string signedUrl = 13;
-   */
-  signedUrl: string;
-};
+    /**
+     * @generated from field: optional string signedUrl = 13;
+     */
+    signedUrl: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.ProductMessage.ProductSnapshot.
@@ -14175,157 +14571,164 @@ export declare const Message_ProductMessage_ProductSnapshotSchema: GenMessage<Me
 /**
  * @generated from message whatsapp.Message.ProtocolMessage
  */
-export declare type Message_ProtocolMessage = Message$1<"whatsapp.Message.ProtocolMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey key = 1;
-   */
-  key?: MessageKey | undefined;
+export declare type Message_ProtocolMessage =
+  Message$1<"whatsapp.Message.ProtocolMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey key = 1;
+     */
+    key?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ProtocolMessage.Type type = 2;
-   */
-  type: Message_ProtocolMessage_Type;
+    /**
+     * @generated from field: optional whatsapp.Message.ProtocolMessage.Type type = 2;
+     */
+    type: Message_ProtocolMessage_Type;
 
-  /**
-   * @generated from field: optional uint32 ephemeralExpiration = 4;
-   */
-  ephemeralExpiration: number;
+    /**
+     * @generated from field: optional uint32 ephemeralExpiration = 4;
+     */
+    ephemeralExpiration: number;
 
-  /**
-   * @generated from field: optional int64 ephemeralSettingTimestamp = 5;
-   */
-  ephemeralSettingTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 ephemeralSettingTimestamp = 5;
+     */
+    ephemeralSettingTimestamp: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.Message.HistorySyncNotification historySyncNotification = 6;
-   */
-  historySyncNotification?: Message_HistorySyncNotification | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.HistorySyncNotification historySyncNotification = 6;
+     */
+    historySyncNotification?: Message_HistorySyncNotification | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.AppStateSyncKeyShare appStateSyncKeyShare = 7;
-   */
-  appStateSyncKeyShare?: Message_AppStateSyncKeyShare | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.AppStateSyncKeyShare appStateSyncKeyShare = 7;
+     */
+    appStateSyncKeyShare?: Message_AppStateSyncKeyShare | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.AppStateSyncKeyRequest appStateSyncKeyRequest = 8;
-   */
-  appStateSyncKeyRequest?: Message_AppStateSyncKeyRequest | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.AppStateSyncKeyRequest appStateSyncKeyRequest = 8;
+     */
+    appStateSyncKeyRequest?: Message_AppStateSyncKeyRequest | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.InitialSecurityNotificationSettingSync initialSecurityNotificationSettingSync = 9;
-   */
-  initialSecurityNotificationSettingSync?: Message_InitialSecurityNotificationSettingSync | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.InitialSecurityNotificationSettingSync initialSecurityNotificationSettingSync = 9;
+     */
+    initialSecurityNotificationSettingSync?:
+      Message_InitialSecurityNotificationSettingSync | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.AppStateFatalExceptionNotification appStateFatalExceptionNotification = 10;
-   */
-  appStateFatalExceptionNotification?: Message_AppStateFatalExceptionNotification | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.AppStateFatalExceptionNotification appStateFatalExceptionNotification = 10;
+     */
+    appStateFatalExceptionNotification?:
+      Message_AppStateFatalExceptionNotification | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.DisappearingMode disappearingMode = 11;
-   */
-  disappearingMode?: DisappearingMode | undefined;
+    /**
+     * @generated from field: optional whatsapp.DisappearingMode disappearingMode = 11;
+     */
+    disappearingMode?: DisappearingMode | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message editedMessage = 14;
-   */
-  editedMessage?: Message | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message editedMessage = 14;
+     */
+    editedMessage?: Message | undefined;
 
-  /**
-   * @generated from field: optional int64 timestampMs = 15;
-   */
-  timestampMs: bigint;
+    /**
+     * @generated from field: optional int64 timestampMs = 15;
+     */
+    timestampMs: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage peerDataOperationRequestMessage = 16;
-   */
-  peerDataOperationRequestMessage?: Message_PeerDataOperationRequestMessage | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestMessage peerDataOperationRequestMessage = 16;
+     */
+    peerDataOperationRequestMessage?:
+      Message_PeerDataOperationRequestMessage | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage peerDataOperationRequestResponseMessage = 17;
-   */
-  peerDataOperationRequestResponseMessage?: Message_PeerDataOperationRequestResponseMessage | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.PeerDataOperationRequestResponseMessage peerDataOperationRequestResponseMessage = 17;
+     */
+    peerDataOperationRequestResponseMessage?:
+      Message_PeerDataOperationRequestResponseMessage | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.BotFeedbackMessage botFeedbackMessage = 18;
-   */
-  botFeedbackMessage?: BotFeedbackMessage | undefined;
+    /**
+     * @generated from field: optional whatsapp.BotFeedbackMessage botFeedbackMessage = 18;
+     */
+    botFeedbackMessage?: BotFeedbackMessage | undefined;
 
-  /**
-   * @generated from field: optional string invokerJid = 19;
-   */
-  invokerJid: string;
+    /**
+     * @generated from field: optional string invokerJid = 19;
+     */
+    invokerJid: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.RequestWelcomeMessageMetadata requestWelcomeMessageMetadata = 20;
-   */
-  requestWelcomeMessageMetadata?: Message_RequestWelcomeMessageMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.RequestWelcomeMessageMetadata requestWelcomeMessageMetadata = 20;
+     */
+    requestWelcomeMessageMetadata?:
+      Message_RequestWelcomeMessageMetadata | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.MediaNotifyMessage mediaNotifyMessage = 21;
-   */
-  mediaNotifyMessage?: MediaNotifyMessage | undefined;
+    /**
+     * @generated from field: optional whatsapp.MediaNotifyMessage mediaNotifyMessage = 21;
+     */
+    mediaNotifyMessage?: MediaNotifyMessage | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.CloudAPIThreadControlNotification cloudApiThreadControlNotification = 22;
-   */
-  cloudApiThreadControlNotification?: Message_CloudAPIThreadControlNotification | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.CloudAPIThreadControlNotification cloudApiThreadControlNotification = 22;
+     */
+    cloudApiThreadControlNotification?:
+      Message_CloudAPIThreadControlNotification | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.LIDMigrationMappingSyncMessage lidMigrationMappingSyncMessage = 23;
-   */
-  lidMigrationMappingSyncMessage?: LIDMigrationMappingSyncMessage | undefined;
+    /**
+     * @generated from field: optional whatsapp.LIDMigrationMappingSyncMessage lidMigrationMappingSyncMessage = 23;
+     */
+    lidMigrationMappingSyncMessage?: LIDMigrationMappingSyncMessage | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.LimitSharing limitSharing = 24;
-   */
-  limitSharing?: LimitSharing | undefined;
+    /**
+     * @generated from field: optional whatsapp.LimitSharing limitSharing = 24;
+     */
+    limitSharing?: LimitSharing | undefined;
 
-  /**
-   * @generated from field: optional bytes aiPsiMetadata = 25;
-   */
-  aiPsiMetadata: Uint8Array;
+    /**
+     * @generated from field: optional bytes aiPsiMetadata = 25;
+     */
+    aiPsiMetadata: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.AIQueryFanout aiQueryFanout = 26;
-   */
-  aiQueryFanout?: AIQueryFanout | undefined;
+    /**
+     * @generated from field: optional whatsapp.AIQueryFanout aiQueryFanout = 26;
+     */
+    aiQueryFanout?: AIQueryFanout | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.MemberLabel memberLabel = 27;
-   */
-  memberLabel?: MemberLabel | undefined;
+    /**
+     * @generated from field: optional whatsapp.MemberLabel memberLabel = 27;
+     */
+    memberLabel?: MemberLabel | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.AIMediaCollectionMessage aiMediaCollectionMessage = 28;
-   */
-  aiMediaCollectionMessage?: AIMediaCollectionMessage | undefined;
+    /**
+     * @generated from field: optional whatsapp.AIMediaCollectionMessage aiMediaCollectionMessage = 28;
+     */
+    aiMediaCollectionMessage?: AIMediaCollectionMessage | undefined;
 
-  /**
-   * @generated from field: optional uint32 afterReadDuration = 29;
-   */
-  afterReadDuration: number;
+    /**
+     * @generated from field: optional uint32 afterReadDuration = 29;
+     */
+    afterReadDuration: number;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ChatThemeSetting chatThemeSetting = 30;
-   */
-  chatThemeSetting?: Message_ChatThemeSetting | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.ChatThemeSetting chatThemeSetting = 30;
+     */
+    chatThemeSetting?: Message_ChatThemeSetting | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.AIMetadataOperation aiMetadataOperation = 31;
-   */
-  aiMetadataOperation?: AIMetadataOperation | undefined;
+    /**
+     * @generated from field: optional whatsapp.AIMetadataOperation aiMetadataOperation = 31;
+     */
+    aiMetadataOperation?: AIMetadataOperation | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.MarkAsVerifiedAction markAsVerifiedAction = 32;
-   */
-  markAsVerifiedAction?: Message_MarkAsVerifiedAction | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.MarkAsVerifiedAction markAsVerifiedAction = 32;
+     */
+    markAsVerifiedAction?: Message_MarkAsVerifiedAction | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.CoexStateSync coexStateSync = 33;
-   */
-  coexStateSync?: CoexStateSync | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.CoexStateSync coexStateSync = 33;
+     */
+    coexStateSync?: CoexStateSync | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.ProtocolMessage.
@@ -14506,17 +14909,18 @@ export declare const Message_ProtocolMessage_TypeSchema: GenEnum<Message_Protoco
 /**
  * @generated from message whatsapp.Message.QuestionResponseMessage
  */
-export declare type Message_QuestionResponseMessage = Message$1<"whatsapp.Message.QuestionResponseMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey key = 1;
-   */
-  key?: MessageKey | undefined;
+export declare type Message_QuestionResponseMessage =
+  Message$1<"whatsapp.Message.QuestionResponseMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey key = 1;
+     */
+    key?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional string text = 2;
-   */
-  text: string;
-};
+    /**
+     * @generated from field: optional string text = 2;
+     */
+    text: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.QuestionResponseMessage.
@@ -14527,27 +14931,28 @@ export declare const Message_QuestionResponseMessageSchema: GenMessage<Message_Q
 /**
  * @generated from message whatsapp.Message.ReactionMessage
  */
-export declare type Message_ReactionMessage = Message$1<"whatsapp.Message.ReactionMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey key = 1;
-   */
-  key?: MessageKey | undefined;
+export declare type Message_ReactionMessage =
+  Message$1<"whatsapp.Message.ReactionMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey key = 1;
+     */
+    key?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional string text = 2;
-   */
-  text: string;
+    /**
+     * @generated from field: optional string text = 2;
+     */
+    text: string;
 
-  /**
-   * @generated from field: optional string groupingKey = 3;
-   */
-  groupingKey: string;
+    /**
+     * @generated from field: optional string groupingKey = 3;
+     */
+    groupingKey: string;
 
-  /**
-   * @generated from field: optional int64 senderTimestampMs = 4;
-   */
-  senderTimestampMs: bigint;
-};
+    /**
+     * @generated from field: optional int64 senderTimestampMs = 4;
+     */
+    senderTimestampMs: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.ReactionMessage.
@@ -14558,42 +14963,43 @@ export declare const Message_ReactionMessageSchema: GenMessage<Message_ReactionM
 /**
  * @generated from message whatsapp.Message.RequestPaymentMessage
  */
-export declare type Message_RequestPaymentMessage = Message$1<"whatsapp.Message.RequestPaymentMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message noteMessage = 4;
-   */
-  noteMessage?: Message | undefined;
+export declare type Message_RequestPaymentMessage =
+  Message$1<"whatsapp.Message.RequestPaymentMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.Message noteMessage = 4;
+     */
+    noteMessage?: Message | undefined;
 
-  /**
-   * @generated from field: optional string currencyCodeIso4217 = 1;
-   */
-  currencyCodeIso4217: string;
+    /**
+     * @generated from field: optional string currencyCodeIso4217 = 1;
+     */
+    currencyCodeIso4217: string;
 
-  /**
-   * @generated from field: optional uint64 amount1000 = 2;
-   */
-  amount1000: bigint;
+    /**
+     * @generated from field: optional uint64 amount1000 = 2;
+     */
+    amount1000: bigint;
 
-  /**
-   * @generated from field: optional string requestFrom = 3;
-   */
-  requestFrom: string;
+    /**
+     * @generated from field: optional string requestFrom = 3;
+     */
+    requestFrom: string;
 
-  /**
-   * @generated from field: optional int64 expiryTimestamp = 5;
-   */
-  expiryTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 expiryTimestamp = 5;
+     */
+    expiryTimestamp: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.Money amount = 6;
-   */
-  amount?: Money | undefined;
+    /**
+     * @generated from field: optional whatsapp.Money amount = 6;
+     */
+    amount?: Money | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.PaymentBackground background = 7;
-   */
-  background?: PaymentBackground | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.PaymentBackground background = 7;
+     */
+    background?: PaymentBackground | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.RequestPaymentMessage.
@@ -14604,12 +15010,13 @@ export declare const Message_RequestPaymentMessageSchema: GenMessage<Message_Req
 /**
  * @generated from message whatsapp.Message.RequestPhoneNumberMessage
  */
-export declare type Message_RequestPhoneNumberMessage = Message$1<"whatsapp.Message.RequestPhoneNumberMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 1;
-   */
-  contextInfo?: ContextInfo | undefined;
-};
+export declare type Message_RequestPhoneNumberMessage =
+  Message$1<"whatsapp.Message.RequestPhoneNumberMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 1;
+     */
+    contextInfo?: ContextInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.RequestPhoneNumberMessage.
@@ -14620,22 +15027,23 @@ export declare const Message_RequestPhoneNumberMessageSchema: GenMessage<Message
 /**
  * @generated from message whatsapp.Message.RequestWelcomeMessageMetadata
  */
-export declare type Message_RequestWelcomeMessageMetadata = Message$1<"whatsapp.Message.RequestWelcomeMessageMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.RequestWelcomeMessageMetadata.LocalChatState localChatState = 1;
-   */
-  localChatState: Message_RequestWelcomeMessageMetadata_LocalChatState;
+export declare type Message_RequestWelcomeMessageMetadata =
+  Message$1<"whatsapp.Message.RequestWelcomeMessageMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.RequestWelcomeMessageMetadata.LocalChatState localChatState = 1;
+     */
+    localChatState: Message_RequestWelcomeMessageMetadata_LocalChatState;
 
-  /**
-   * @generated from field: optional whatsapp.Message.RequestWelcomeMessageMetadata.WelcomeTrigger welcomeTrigger = 2;
-   */
-  welcomeTrigger: Message_RequestWelcomeMessageMetadata_WelcomeTrigger;
+    /**
+     * @generated from field: optional whatsapp.Message.RequestWelcomeMessageMetadata.WelcomeTrigger welcomeTrigger = 2;
+     */
+    welcomeTrigger: Message_RequestWelcomeMessageMetadata_WelcomeTrigger;
 
-  /**
-   * @generated from field: optional whatsapp.BotAgentMetadata botAgentMetadata = 3;
-   */
-  botAgentMetadata?: BotAgentMetadata | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.BotAgentMetadata botAgentMetadata = 3;
+     */
+    botAgentMetadata?: BotAgentMetadata | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.RequestWelcomeMessageMetadata.
@@ -14686,12 +15094,13 @@ export declare const Message_RequestWelcomeMessageMetadata_WelcomeTriggerSchema:
 /**
  * @generated from message whatsapp.Message.RootSecretDistributeMessage
  */
-export declare type Message_RootSecretDistributeMessage = Message$1<"whatsapp.Message.RootSecretDistributeMessage"> & {
-  /**
-   * @generated from field: optional string chatJid = 1;
-   */
-  chatJid: string;
-};
+export declare type Message_RootSecretDistributeMessage =
+  Message$1<"whatsapp.Message.RootSecretDistributeMessage"> & {
+    /**
+     * @generated from field: optional string chatJid = 1;
+     */
+    chatJid: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.RootSecretDistributeMessage.
@@ -14702,22 +15111,23 @@ export declare const Message_RootSecretDistributeMessageSchema: GenMessage<Messa
 /**
  * @generated from message whatsapp.Message.ScheduledCallCreationMessage
  */
-export declare type Message_ScheduledCallCreationMessage = Message$1<"whatsapp.Message.ScheduledCallCreationMessage"> & {
-  /**
-   * @generated from field: optional int64 scheduledTimestampMs = 1;
-   */
-  scheduledTimestampMs: bigint;
+export declare type Message_ScheduledCallCreationMessage =
+  Message$1<"whatsapp.Message.ScheduledCallCreationMessage"> & {
+    /**
+     * @generated from field: optional int64 scheduledTimestampMs = 1;
+     */
+    scheduledTimestampMs: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ScheduledCallCreationMessage.CallType callType = 2;
-   */
-  callType: Message_ScheduledCallCreationMessage_CallType;
+    /**
+     * @generated from field: optional whatsapp.Message.ScheduledCallCreationMessage.CallType callType = 2;
+     */
+    callType: Message_ScheduledCallCreationMessage_CallType;
 
-  /**
-   * @generated from field: optional string title = 3;
-   */
-  title: string;
-};
+    /**
+     * @generated from field: optional string title = 3;
+     */
+    title: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.ScheduledCallCreationMessage.
@@ -14753,17 +15163,18 @@ export declare const Message_ScheduledCallCreationMessage_CallTypeSchema: GenEnu
 /**
  * @generated from message whatsapp.Message.ScheduledCallEditMessage
  */
-export declare type Message_ScheduledCallEditMessage = Message$1<"whatsapp.Message.ScheduledCallEditMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey key = 1;
-   */
-  key?: MessageKey | undefined;
+export declare type Message_ScheduledCallEditMessage =
+  Message$1<"whatsapp.Message.ScheduledCallEditMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey key = 1;
+     */
+    key?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.ScheduledCallEditMessage.EditType editType = 2;
-   */
-  editType: Message_ScheduledCallEditMessage_EditType;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.ScheduledCallEditMessage.EditType editType = 2;
+     */
+    editType: Message_ScheduledCallEditMessage_EditType;
+  };
 
 /**
  * Describes the message whatsapp.Message.ScheduledCallEditMessage.
@@ -14794,32 +15205,33 @@ export declare const Message_ScheduledCallEditMessage_EditTypeSchema: GenEnum<Me
 /**
  * @generated from message whatsapp.Message.SecretEncryptedMessage
  */
-export declare type Message_SecretEncryptedMessage = Message$1<"whatsapp.Message.SecretEncryptedMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey targetMessageKey = 1;
-   */
-  targetMessageKey?: MessageKey | undefined;
+export declare type Message_SecretEncryptedMessage =
+  Message$1<"whatsapp.Message.SecretEncryptedMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey targetMessageKey = 1;
+     */
+    targetMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional bytes encPayload = 2;
-   */
-  encPayload: Uint8Array;
+    /**
+     * @generated from field: optional bytes encPayload = 2;
+     */
+    encPayload: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes encIv = 3;
-   */
-  encIv: Uint8Array;
+    /**
+     * @generated from field: optional bytes encIv = 3;
+     */
+    encIv: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.Message.SecretEncryptedMessage.SecretEncType secretEncType = 4;
-   */
-  secretEncType: Message_SecretEncryptedMessage_SecretEncType;
+    /**
+     * @generated from field: optional whatsapp.Message.SecretEncryptedMessage.SecretEncType secretEncType = 4;
+     */
+    secretEncType: Message_SecretEncryptedMessage_SecretEncType;
 
-  /**
-   * @generated from field: optional string remoteKeyId = 5;
-   */
-  remoteKeyId: string;
-};
+    /**
+     * @generated from field: optional string remoteKeyId = 5;
+     */
+    remoteKeyId: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.SecretEncryptedMessage.
@@ -14870,27 +15282,28 @@ export declare const Message_SecretEncryptedMessage_SecretEncTypeSchema: GenEnum
 /**
  * @generated from message whatsapp.Message.SendPaymentMessage
  */
-export declare type Message_SendPaymentMessage = Message$1<"whatsapp.Message.SendPaymentMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message noteMessage = 2;
-   */
-  noteMessage?: Message | undefined;
+export declare type Message_SendPaymentMessage =
+  Message$1<"whatsapp.Message.SendPaymentMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.Message noteMessage = 2;
+     */
+    noteMessage?: Message | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.MessageKey requestMessageKey = 3;
-   */
-  requestMessageKey?: MessageKey | undefined;
+    /**
+     * @generated from field: optional whatsapp.MessageKey requestMessageKey = 3;
+     */
+    requestMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.PaymentBackground background = 4;
-   */
-  background?: PaymentBackground | undefined;
+    /**
+     * @generated from field: optional whatsapp.PaymentBackground background = 4;
+     */
+    background?: PaymentBackground | undefined;
 
-  /**
-   * @generated from field: optional string transactionData = 5;
-   */
-  transactionData: string;
-};
+    /**
+     * @generated from field: optional string transactionData = 5;
+     */
+    transactionData: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.SendPaymentMessage.
@@ -14901,17 +15314,18 @@ export declare const Message_SendPaymentMessageSchema: GenMessage<Message_SendPa
 /**
  * @generated from message whatsapp.Message.SenderKeyDistributionMessage
  */
-export declare type Message_SenderKeyDistributionMessage = Message$1<"whatsapp.Message.SenderKeyDistributionMessage"> & {
-  /**
-   * @generated from field: optional string groupId = 1;
-   */
-  groupId: string;
+export declare type Message_SenderKeyDistributionMessage =
+  Message$1<"whatsapp.Message.SenderKeyDistributionMessage"> & {
+    /**
+     * @generated from field: optional string groupId = 1;
+     */
+    groupId: string;
 
-  /**
-   * @generated from field: optional bytes axolotlSenderKeyDistributionMessage = 2;
-   */
-  axolotlSenderKeyDistributionMessage: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes axolotlSenderKeyDistributionMessage = 2;
+     */
+    axolotlSenderKeyDistributionMessage: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.Message.SenderKeyDistributionMessage.
@@ -14922,42 +15336,43 @@ export declare const Message_SenderKeyDistributionMessageSchema: GenMessage<Mess
 /**
  * @generated from message whatsapp.Message.SplitPaymentMessage
  */
-export declare type Message_SplitPaymentMessage = Message$1<"whatsapp.Message.SplitPaymentMessage"> & {
-  /**
-   * @generated from field: optional string splitId = 1;
-   */
-  splitId: string;
+export declare type Message_SplitPaymentMessage =
+  Message$1<"whatsapp.Message.SplitPaymentMessage"> & {
+    /**
+     * @generated from field: optional string splitId = 1;
+     */
+    splitId: string;
 
-  /**
-   * @generated from field: optional whatsapp.Money totalAmount = 2;
-   */
-  totalAmount?: Money | undefined;
+    /**
+     * @generated from field: optional whatsapp.Money totalAmount = 2;
+     */
+    totalAmount?: Money | undefined;
 
-  /**
-   * @generated from field: optional string description = 3;
-   */
-  description: string;
+    /**
+     * @generated from field: optional string description = 3;
+     */
+    description: string;
 
-  /**
-   * @generated from field: optional string requesterJid = 4;
-   */
-  requesterJid: string;
+    /**
+     * @generated from field: optional string requesterJid = 4;
+     */
+    requesterJid: string;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.SplitPaymentParticipant participants = 5;
-   */
-  participants: Message_SplitPaymentParticipant[];
+    /**
+     * @generated from field: repeated whatsapp.Message.SplitPaymentParticipant participants = 5;
+     */
+    participants: Message_SplitPaymentParticipant[];
 
-  /**
-   * @generated from field: optional int64 createdAtMs = 6;
-   */
-  createdAtMs: bigint;
+    /**
+     * @generated from field: optional int64 createdAtMs = 6;
+     */
+    createdAtMs: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.SplitPaymentMessage.
@@ -14968,22 +15383,23 @@ export declare const Message_SplitPaymentMessageSchema: GenMessage<Message_Split
 /**
  * @generated from message whatsapp.Message.SplitPaymentParticipant
  */
-export declare type Message_SplitPaymentParticipant = Message$1<"whatsapp.Message.SplitPaymentParticipant"> & {
-  /**
-   * @generated from field: optional string jid = 1;
-   */
-  jid: string;
+export declare type Message_SplitPaymentParticipant =
+  Message$1<"whatsapp.Message.SplitPaymentParticipant"> & {
+    /**
+     * @generated from field: optional string jid = 1;
+     */
+    jid: string;
 
-  /**
-   * @generated from field: optional whatsapp.Money amount = 2;
-   */
-  amount?: Money | undefined;
+    /**
+     * @generated from field: optional whatsapp.Money amount = 2;
+     */
+    amount?: Money | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.SplitPaymentParticipant.SplitPaymentStatus status = 3;
-   */
-  status: Message_SplitPaymentParticipant_SplitPaymentStatus;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.SplitPaymentParticipant.SplitPaymentStatus status = 3;
+     */
+    status: Message_SplitPaymentParticipant_SplitPaymentStatus;
+  };
 
 /**
  * Describes the message whatsapp.Message.SplitPaymentParticipant.
@@ -15014,17 +15430,18 @@ export declare const Message_SplitPaymentParticipant_SplitPaymentStatusSchema: G
 /**
  * @generated from message whatsapp.Message.SplitPaymentUpdateMessage
  */
-export declare type Message_SplitPaymentUpdateMessage = Message$1<"whatsapp.Message.SplitPaymentUpdateMessage"> & {
-  /**
-   * @generated from field: optional string splitId = 1;
-   */
-  splitId: string;
+export declare type Message_SplitPaymentUpdateMessage =
+  Message$1<"whatsapp.Message.SplitPaymentUpdateMessage"> & {
+    /**
+     * @generated from field: optional string splitId = 1;
+     */
+    splitId: string;
 
-  /**
-   * @generated from field: optional string participantJid = 2;
-   */
-  participantJid: string;
-};
+    /**
+     * @generated from field: optional string participantJid = 2;
+     */
+    participantJid: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.SplitPaymentUpdateMessage.
@@ -15035,12 +15452,13 @@ export declare const Message_SplitPaymentUpdateMessageSchema: GenMessage<Message
 /**
  * @generated from message whatsapp.Message.StatusLinkPreviewMetadata
  */
-export declare type Message_StatusLinkPreviewMetadata = Message$1<"whatsapp.Message.StatusLinkPreviewMetadata"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.StatusLinkPreviewMetadata.Style style = 1;
-   */
-  style: Message_StatusLinkPreviewMetadata_Style;
-};
+export declare type Message_StatusLinkPreviewMetadata =
+  Message$1<"whatsapp.Message.StatusLinkPreviewMetadata"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.StatusLinkPreviewMetadata.Style style = 1;
+     */
+    style: Message_StatusLinkPreviewMetadata_Style;
+  };
 
 /**
  * Describes the message whatsapp.Message.StatusLinkPreviewMetadata.
@@ -15081,22 +15499,23 @@ export declare const Message_StatusLinkPreviewMetadata_StyleSchema: GenEnum<Mess
 /**
  * @generated from message whatsapp.Message.StatusNotificationMessage
  */
-export declare type Message_StatusNotificationMessage = Message$1<"whatsapp.Message.StatusNotificationMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey responseMessageKey = 1;
-   */
-  responseMessageKey?: MessageKey | undefined;
+export declare type Message_StatusNotificationMessage =
+  Message$1<"whatsapp.Message.StatusNotificationMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey responseMessageKey = 1;
+     */
+    responseMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.MessageKey originalMessageKey = 2;
-   */
-  originalMessageKey?: MessageKey | undefined;
+    /**
+     * @generated from field: optional whatsapp.MessageKey originalMessageKey = 2;
+     */
+    originalMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.StatusNotificationMessage.StatusNotificationType type = 3;
-   */
-  type: Message_StatusNotificationMessage_StatusNotificationType;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.StatusNotificationMessage.StatusNotificationType type = 3;
+     */
+    type: Message_StatusNotificationMessage_StatusNotificationType;
+  };
 
 /**
  * Describes the message whatsapp.Message.StatusNotificationMessage.
@@ -15142,17 +15561,18 @@ export declare const Message_StatusNotificationMessage_StatusNotificationTypeSch
 /**
  * @generated from message whatsapp.Message.StatusQuestionAnswerMessage
  */
-export declare type Message_StatusQuestionAnswerMessage = Message$1<"whatsapp.Message.StatusQuestionAnswerMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey key = 1;
-   */
-  key?: MessageKey | undefined;
+export declare type Message_StatusQuestionAnswerMessage =
+  Message$1<"whatsapp.Message.StatusQuestionAnswerMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey key = 1;
+     */
+    key?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional string text = 2;
-   */
-  text: string;
-};
+    /**
+     * @generated from field: optional string text = 2;
+     */
+    text: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.StatusQuestionAnswerMessage.
@@ -15163,27 +15583,28 @@ export declare const Message_StatusQuestionAnswerMessageSchema: GenMessage<Messa
 /**
  * @generated from message whatsapp.Message.StatusQuotedMessage
  */
-export declare type Message_StatusQuotedMessage = Message$1<"whatsapp.Message.StatusQuotedMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.StatusQuotedMessage.StatusQuotedMessageType type = 1;
-   */
-  type: Message_StatusQuotedMessage_StatusQuotedMessageType;
+export declare type Message_StatusQuotedMessage =
+  Message$1<"whatsapp.Message.StatusQuotedMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.StatusQuotedMessage.StatusQuotedMessageType type = 1;
+     */
+    type: Message_StatusQuotedMessage_StatusQuotedMessageType;
 
-  /**
-   * @generated from field: optional string text = 2;
-   */
-  text: string;
+    /**
+     * @generated from field: optional string text = 2;
+     */
+    text: string;
 
-  /**
-   * @generated from field: optional bytes thumbnail = 3;
-   */
-  thumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnail = 3;
+     */
+    thumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.MessageKey originalStatusId = 4;
-   */
-  originalStatusId?: MessageKey | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.MessageKey originalStatusId = 4;
+     */
+    originalStatusId?: MessageKey | undefined;
+  };
 
 /**
  * Describes the message whatsapp.Message.StatusQuotedMessage.
@@ -15209,22 +15630,23 @@ export declare const Message_StatusQuotedMessage_StatusQuotedMessageTypeSchema: 
 /**
  * @generated from message whatsapp.Message.StatusStickerInteractionMessage
  */
-export declare type Message_StatusStickerInteractionMessage = Message$1<"whatsapp.Message.StatusStickerInteractionMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageKey key = 1;
-   */
-  key?: MessageKey | undefined;
+export declare type Message_StatusStickerInteractionMessage =
+  Message$1<"whatsapp.Message.StatusStickerInteractionMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageKey key = 1;
+     */
+    key?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional string stickerKey = 2;
-   */
-  stickerKey: string;
+    /**
+     * @generated from field: optional string stickerKey = 2;
+     */
+    stickerKey: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.StatusStickerInteractionMessage.StatusStickerType type = 3;
-   */
-  type: Message_StatusStickerInteractionMessage_StatusStickerType;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.StatusStickerInteractionMessage.StatusStickerType type = 3;
+     */
+    type: Message_StatusStickerInteractionMessage_StatusStickerType;
+  };
 
 /**
  * Describes the message whatsapp.Message.StatusStickerInteractionMessage.
@@ -15255,117 +15677,118 @@ export declare const Message_StatusStickerInteractionMessage_StatusStickerTypeSc
 /**
  * @generated from message whatsapp.Message.StickerMessage
  */
-export declare type Message_StickerMessage = Message$1<"whatsapp.Message.StickerMessage"> & {
-  /**
-   * @generated from field: optional string url = 1;
-   */
-  url: string;
+export declare type Message_StickerMessage =
+  Message$1<"whatsapp.Message.StickerMessage"> & {
+    /**
+     * @generated from field: optional string url = 1;
+     */
+    url: string;
 
-  /**
-   * @generated from field: optional bytes fileSha256 = 2;
-   */
-  fileSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileSha256 = 2;
+     */
+    fileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes fileEncSha256 = 3;
-   */
-  fileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileEncSha256 = 3;
+     */
+    fileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 4;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 4;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional string mimetype = 5;
-   */
-  mimetype: string;
+    /**
+     * @generated from field: optional string mimetype = 5;
+     */
+    mimetype: string;
 
-  /**
-   * @generated from field: optional uint32 height = 6;
-   */
-  height: number;
+    /**
+     * @generated from field: optional uint32 height = 6;
+     */
+    height: number;
 
-  /**
-   * @generated from field: optional uint32 width = 7;
-   */
-  width: number;
+    /**
+     * @generated from field: optional uint32 width = 7;
+     */
+    width: number;
 
-  /**
-   * @generated from field: optional string directPath = 8;
-   */
-  directPath: string;
+    /**
+     * @generated from field: optional string directPath = 8;
+     */
+    directPath: string;
 
-  /**
-   * @generated from field: optional uint64 fileLength = 9;
-   */
-  fileLength: bigint;
+    /**
+     * @generated from field: optional uint64 fileLength = 9;
+     */
+    fileLength: bigint;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestamp = 10;
-   */
-  mediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestamp = 10;
+     */
+    mediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional uint32 firstFrameLength = 11;
-   */
-  firstFrameLength: number;
+    /**
+     * @generated from field: optional uint32 firstFrameLength = 11;
+     */
+    firstFrameLength: number;
 
-  /**
-   * @generated from field: optional bytes firstFrameSidecar = 12;
-   */
-  firstFrameSidecar: Uint8Array;
+    /**
+     * @generated from field: optional bytes firstFrameSidecar = 12;
+     */
+    firstFrameSidecar: Uint8Array;
 
-  /**
-   * @generated from field: optional bool isAnimated = 13;
-   */
-  isAnimated: boolean;
+    /**
+     * @generated from field: optional bool isAnimated = 13;
+     */
+    isAnimated: boolean;
 
-  /**
-   * @generated from field: optional bytes pngThumbnail = 16;
-   */
-  pngThumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes pngThumbnail = 16;
+     */
+    pngThumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional int64 stickerSentTs = 18;
-   */
-  stickerSentTs: bigint;
+    /**
+     * @generated from field: optional int64 stickerSentTs = 18;
+     */
+    stickerSentTs: bigint;
 
-  /**
-   * @generated from field: optional bool isAvatar = 19;
-   */
-  isAvatar: boolean;
+    /**
+     * @generated from field: optional bool isAvatar = 19;
+     */
+    isAvatar: boolean;
 
-  /**
-   * @generated from field: optional bool isAiSticker = 20;
-   */
-  isAiSticker: boolean;
+    /**
+     * @generated from field: optional bool isAiSticker = 20;
+     */
+    isAiSticker: boolean;
 
-  /**
-   * @generated from field: optional bool isLottie = 21;
-   */
-  isLottie: boolean;
+    /**
+     * @generated from field: optional bool isLottie = 21;
+     */
+    isLottie: boolean;
 
-  /**
-   * @generated from field: optional string accessibilityLabel = 22;
-   */
-  accessibilityLabel: string;
+    /**
+     * @generated from field: optional string accessibilityLabel = 22;
+     */
+    accessibilityLabel: string;
 
-  /**
-   * @generated from field: optional int32 premium = 24;
-   */
-  premium: number;
+    /**
+     * @generated from field: optional int32 premium = 24;
+     */
+    premium: number;
 
-  /**
-   * @generated from field: optional string emojis = 25;
-   */
-  emojis: string;
-};
+    /**
+     * @generated from field: optional string emojis = 25;
+     */
+    emojis: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.StickerMessage.
@@ -15376,117 +15799,118 @@ export declare const Message_StickerMessageSchema: GenMessage<Message_StickerMes
 /**
  * @generated from message whatsapp.Message.StickerPackMessage
  */
-export declare type Message_StickerPackMessage = Message$1<"whatsapp.Message.StickerPackMessage"> & {
-  /**
-   * @generated from field: optional string stickerPackId = 1;
-   */
-  stickerPackId: string;
+export declare type Message_StickerPackMessage =
+  Message$1<"whatsapp.Message.StickerPackMessage"> & {
+    /**
+     * @generated from field: optional string stickerPackId = 1;
+     */
+    stickerPackId: string;
 
-  /**
-   * @generated from field: optional string name = 2;
-   */
-  name: string;
+    /**
+     * @generated from field: optional string name = 2;
+     */
+    name: string;
 
-  /**
-   * @generated from field: optional string publisher = 3;
-   */
-  publisher: string;
+    /**
+     * @generated from field: optional string publisher = 3;
+     */
+    publisher: string;
 
-  /**
-   * @generated from field: repeated whatsapp.Message.StickerPackMessage.Sticker stickers = 4;
-   */
-  stickers: Message_StickerPackMessage_Sticker[];
+    /**
+     * @generated from field: repeated whatsapp.Message.StickerPackMessage.Sticker stickers = 4;
+     */
+    stickers: Message_StickerPackMessage_Sticker[];
 
-  /**
-   * @generated from field: optional uint64 fileLength = 5;
-   */
-  fileLength: bigint;
+    /**
+     * @generated from field: optional uint64 fileLength = 5;
+     */
+    fileLength: bigint;
 
-  /**
-   * @generated from field: optional bytes fileSha256 = 6;
-   */
-  fileSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileSha256 = 6;
+     */
+    fileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes fileEncSha256 = 7;
-   */
-  fileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileEncSha256 = 7;
+     */
+    fileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 8;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 8;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional string directPath = 9;
-   */
-  directPath: string;
+    /**
+     * @generated from field: optional string directPath = 9;
+     */
+    directPath: string;
 
-  /**
-   * @generated from field: optional string caption = 10;
-   */
-  caption: string;
+    /**
+     * @generated from field: optional string caption = 10;
+     */
+    caption: string;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 11;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 11;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional string packDescription = 12;
-   */
-  packDescription: string;
+    /**
+     * @generated from field: optional string packDescription = 12;
+     */
+    packDescription: string;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestamp = 13;
-   */
-  mediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestamp = 13;
+     */
+    mediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional string trayIconFileName = 14;
-   */
-  trayIconFileName: string;
+    /**
+     * @generated from field: optional string trayIconFileName = 14;
+     */
+    trayIconFileName: string;
 
-  /**
-   * @generated from field: optional string thumbnailDirectPath = 15;
-   */
-  thumbnailDirectPath: string;
+    /**
+     * @generated from field: optional string thumbnailDirectPath = 15;
+     */
+    thumbnailDirectPath: string;
 
-  /**
-   * @generated from field: optional bytes thumbnailSha256 = 16;
-   */
-  thumbnailSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnailSha256 = 16;
+     */
+    thumbnailSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes thumbnailEncSha256 = 17;
-   */
-  thumbnailEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnailEncSha256 = 17;
+     */
+    thumbnailEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional uint32 thumbnailHeight = 18;
-   */
-  thumbnailHeight: number;
+    /**
+     * @generated from field: optional uint32 thumbnailHeight = 18;
+     */
+    thumbnailHeight: number;
 
-  /**
-   * @generated from field: optional uint32 thumbnailWidth = 19;
-   */
-  thumbnailWidth: number;
+    /**
+     * @generated from field: optional uint32 thumbnailWidth = 19;
+     */
+    thumbnailWidth: number;
 
-  /**
-   * @generated from field: optional string imageDataHash = 20;
-   */
-  imageDataHash: string;
+    /**
+     * @generated from field: optional string imageDataHash = 20;
+     */
+    imageDataHash: string;
 
-  /**
-   * @generated from field: optional uint64 stickerPackSize = 21;
-   */
-  stickerPackSize: bigint;
+    /**
+     * @generated from field: optional uint64 stickerPackSize = 21;
+     */
+    stickerPackSize: bigint;
 
-  /**
-   * @generated from field: optional whatsapp.Message.StickerPackMessage.StickerPackOrigin stickerPackOrigin = 22;
-   */
-  stickerPackOrigin: Message_StickerPackMessage_StickerPackOrigin;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.StickerPackMessage.StickerPackOrigin stickerPackOrigin = 22;
+     */
+    stickerPackOrigin: Message_StickerPackMessage_StickerPackOrigin;
+  };
 
 /**
  * Describes the message whatsapp.Message.StickerPackMessage.
@@ -15497,42 +15921,43 @@ export declare const Message_StickerPackMessageSchema: GenMessage<Message_Sticke
 /**
  * @generated from message whatsapp.Message.StickerPackMessage.Sticker
  */
-export declare type Message_StickerPackMessage_Sticker = Message$1<"whatsapp.Message.StickerPackMessage.Sticker"> & {
-  /**
-   * @generated from field: optional string fileName = 1;
-   */
-  fileName: string;
+export declare type Message_StickerPackMessage_Sticker =
+  Message$1<"whatsapp.Message.StickerPackMessage.Sticker"> & {
+    /**
+     * @generated from field: optional string fileName = 1;
+     */
+    fileName: string;
 
-  /**
-   * @generated from field: optional bool isAnimated = 2;
-   */
-  isAnimated: boolean;
+    /**
+     * @generated from field: optional bool isAnimated = 2;
+     */
+    isAnimated: boolean;
 
-  /**
-   * @generated from field: repeated string emojis = 3;
-   */
-  emojis: string[];
+    /**
+     * @generated from field: repeated string emojis = 3;
+     */
+    emojis: string[];
 
-  /**
-   * @generated from field: optional string accessibilityLabel = 4;
-   */
-  accessibilityLabel: string;
+    /**
+     * @generated from field: optional string accessibilityLabel = 4;
+     */
+    accessibilityLabel: string;
 
-  /**
-   * @generated from field: optional bool isLottie = 5;
-   */
-  isLottie: boolean;
+    /**
+     * @generated from field: optional bool isLottie = 5;
+     */
+    isLottie: boolean;
 
-  /**
-   * @generated from field: optional string mimetype = 6;
-   */
-  mimetype: string;
+    /**
+     * @generated from field: optional string mimetype = 6;
+     */
+    mimetype: string;
 
-  /**
-   * @generated from field: optional int32 premium = 7;
-   */
-  premium: number;
-};
+    /**
+     * @generated from field: optional int32 premium = 7;
+     */
+    premium: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.StickerPackMessage.Sticker.
@@ -15568,22 +15993,23 @@ export declare const Message_StickerPackMessage_StickerPackOriginSchema: GenEnum
 /**
  * @generated from message whatsapp.Message.StickerSyncRMRMessage
  */
-export declare type Message_StickerSyncRMRMessage = Message$1<"whatsapp.Message.StickerSyncRMRMessage"> & {
-  /**
-   * @generated from field: repeated string filehash = 1;
-   */
-  filehash: string[];
+export declare type Message_StickerSyncRMRMessage =
+  Message$1<"whatsapp.Message.StickerSyncRMRMessage"> & {
+    /**
+     * @generated from field: repeated string filehash = 1;
+     */
+    filehash: string[];
 
-  /**
-   * @generated from field: optional string rmrSource = 2;
-   */
-  rmrSource: string;
+    /**
+     * @generated from field: optional string rmrSource = 2;
+     */
+    rmrSource: string;
 
-  /**
-   * @generated from field: optional int64 requestTimestamp = 3;
-   */
-  requestTimestamp: bigint;
-};
+    /**
+     * @generated from field: optional int64 requestTimestamp = 3;
+     */
+    requestTimestamp: bigint;
+  };
 
 /**
  * Describes the message whatsapp.Message.StickerSyncRMRMessage.
@@ -15594,32 +16020,33 @@ export declare const Message_StickerSyncRMRMessageSchema: GenMessage<Message_Sti
 /**
  * @generated from message whatsapp.Message.TemplateButtonReplyMessage
  */
-export declare type Message_TemplateButtonReplyMessage = Message$1<"whatsapp.Message.TemplateButtonReplyMessage"> & {
-  /**
-   * @generated from field: optional string selectedId = 1;
-   */
-  selectedId: string;
+export declare type Message_TemplateButtonReplyMessage =
+  Message$1<"whatsapp.Message.TemplateButtonReplyMessage"> & {
+    /**
+     * @generated from field: optional string selectedId = 1;
+     */
+    selectedId: string;
 
-  /**
-   * @generated from field: optional string selectedDisplayText = 2;
-   */
-  selectedDisplayText: string;
+    /**
+     * @generated from field: optional string selectedDisplayText = 2;
+     */
+    selectedDisplayText: string;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 3;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 3;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional uint32 selectedIndex = 4;
-   */
-  selectedIndex: number;
+    /**
+     * @generated from field: optional uint32 selectedIndex = 4;
+     */
+    selectedIndex: number;
 
-  /**
-   * @generated from field: optional uint32 selectedCarouselCardIndex = 5;
-   */
-  selectedCarouselCardIndex: number;
-};
+    /**
+     * @generated from field: optional uint32 selectedCarouselCardIndex = 5;
+     */
+    selectedCarouselCardIndex: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.TemplateButtonReplyMessage.
@@ -15630,45 +16057,51 @@ export declare const Message_TemplateButtonReplyMessageSchema: GenMessage<Messag
 /**
  * @generated from message whatsapp.Message.TemplateMessage
  */
-export declare type Message_TemplateMessage = Message$1<"whatsapp.Message.TemplateMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 3;
-   */
-  contextInfo?: ContextInfo | undefined;
-
-  /**
-   * @generated from field: optional whatsapp.Message.TemplateMessage.HydratedFourRowTemplate hydratedTemplate = 4;
-   */
-  hydratedTemplate?: Message_TemplateMessage_HydratedFourRowTemplate | undefined;
-
-  /**
-   * @generated from field: optional string templateId = 9;
-   */
-  templateId: string;
-
-  /**
-   * @generated from oneof whatsapp.Message.TemplateMessage.format
-   */
-  format: {
+export declare type Message_TemplateMessage =
+  Message$1<"whatsapp.Message.TemplateMessage"> & {
     /**
-     * @generated from field: whatsapp.Message.TemplateMessage.FourRowTemplate fourRowTemplate = 1;
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 3;
      */
-    value: Message_TemplateMessage_FourRowTemplate;
-    case: "fourRowTemplate";
-  } | {
+    contextInfo?: ContextInfo | undefined;
+
     /**
-     * @generated from field: whatsapp.Message.TemplateMessage.HydratedFourRowTemplate hydratedFourRowTemplate = 2;
+     * @generated from field: optional whatsapp.Message.TemplateMessage.HydratedFourRowTemplate hydratedTemplate = 4;
      */
-    value: Message_TemplateMessage_HydratedFourRowTemplate;
-    case: "hydratedFourRowTemplate";
-  } | {
+    hydratedTemplate?:
+      Message_TemplateMessage_HydratedFourRowTemplate | undefined;
+
     /**
-     * @generated from field: whatsapp.Message.InteractiveMessage interactiveMessageTemplate = 5;
+     * @generated from field: optional string templateId = 9;
      */
-    value: Message_InteractiveMessage;
-    case: "interactiveMessageTemplate";
-  } | { case: undefined; value?: undefined };
-};
+    templateId: string;
+
+    /**
+     * @generated from oneof whatsapp.Message.TemplateMessage.format
+     */
+    format:
+      | {
+          /**
+           * @generated from field: whatsapp.Message.TemplateMessage.FourRowTemplate fourRowTemplate = 1;
+           */
+          value: Message_TemplateMessage_FourRowTemplate;
+          case: "fourRowTemplate";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.TemplateMessage.HydratedFourRowTemplate hydratedFourRowTemplate = 2;
+           */
+          value: Message_TemplateMessage_HydratedFourRowTemplate;
+          case: "hydratedFourRowTemplate";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.InteractiveMessage interactiveMessageTemplate = 5;
+           */
+          value: Message_InteractiveMessage;
+          case: "interactiveMessageTemplate";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.Message.TemplateMessage.
@@ -15679,57 +16112,64 @@ export declare const Message_TemplateMessageSchema: GenMessage<Message_TemplateM
 /**
  * @generated from message whatsapp.Message.TemplateMessage.FourRowTemplate
  */
-export declare type Message_TemplateMessage_FourRowTemplate = Message$1<"whatsapp.Message.TemplateMessage.FourRowTemplate"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.HighlyStructuredMessage content = 6;
-   */
-  content?: Message_HighlyStructuredMessage | undefined;
+export declare type Message_TemplateMessage_FourRowTemplate =
+  Message$1<"whatsapp.Message.TemplateMessage.FourRowTemplate"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.HighlyStructuredMessage content = 6;
+     */
+    content?: Message_HighlyStructuredMessage | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.HighlyStructuredMessage footer = 7;
-   */
-  footer?: Message_HighlyStructuredMessage | undefined;
+    /**
+     * @generated from field: optional whatsapp.Message.HighlyStructuredMessage footer = 7;
+     */
+    footer?: Message_HighlyStructuredMessage | undefined;
 
-  /**
-   * @generated from field: repeated whatsapp.TemplateButton buttons = 8;
-   */
-  buttons: TemplateButton[];
+    /**
+     * @generated from field: repeated whatsapp.TemplateButton buttons = 8;
+     */
+    buttons: TemplateButton[];
 
-  /**
-   * @generated from oneof whatsapp.Message.TemplateMessage.FourRowTemplate.title
-   */
-  title: {
     /**
-     * @generated from field: whatsapp.Message.DocumentMessage documentMessage = 1;
+     * @generated from oneof whatsapp.Message.TemplateMessage.FourRowTemplate.title
      */
-    value: Message_DocumentMessage;
-    case: "documentMessage";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.HighlyStructuredMessage highlyStructuredMessage = 2;
-     */
-    value: Message_HighlyStructuredMessage;
-    case: "highlyStructuredMessage";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.ImageMessage imageMessage = 3;
-     */
-    value: Message_ImageMessage;
-    case: "imageMessage";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.VideoMessage videoMessage = 4;
-     */
-    value: Message_VideoMessage;
-    case: "videoMessage";
-  } | {
-    /**
-     * @generated from field: whatsapp.Message.LocationMessage locationMessage = 5;
-     */
-    value: Message_LocationMessage;
-    case: "locationMessage";
-  } | { case: undefined; value?: undefined };
-};
+    title:
+      | {
+          /**
+           * @generated from field: whatsapp.Message.DocumentMessage documentMessage = 1;
+           */
+          value: Message_DocumentMessage;
+          case: "documentMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.HighlyStructuredMessage highlyStructuredMessage = 2;
+           */
+          value: Message_HighlyStructuredMessage;
+          case: "highlyStructuredMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.ImageMessage imageMessage = 3;
+           */
+          value: Message_ImageMessage;
+          case: "imageMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.VideoMessage videoMessage = 4;
+           */
+          value: Message_VideoMessage;
+          case: "videoMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.LocationMessage locationMessage = 5;
+           */
+          value: Message_LocationMessage;
+          case: "locationMessage";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.Message.TemplateMessage.FourRowTemplate.
@@ -15740,67 +16180,74 @@ export declare const Message_TemplateMessage_FourRowTemplateSchema: GenMessage<M
 /**
  * @generated from message whatsapp.Message.TemplateMessage.HydratedFourRowTemplate
  */
-export declare type Message_TemplateMessage_HydratedFourRowTemplate = Message$1<"whatsapp.Message.TemplateMessage.HydratedFourRowTemplate"> & {
-  /**
-   * @generated from field: optional string hydratedContentText = 6;
-   */
-  hydratedContentText: string;
-
-  /**
-   * @generated from field: optional string hydratedFooterText = 7;
-   */
-  hydratedFooterText: string;
-
-  /**
-   * @generated from field: repeated whatsapp.HydratedTemplateButton hydratedButtons = 8;
-   */
-  hydratedButtons: HydratedTemplateButton[];
-
-  /**
-   * @generated from field: optional string templateId = 9;
-   */
-  templateId: string;
-
-  /**
-   * @generated from field: optional bool maskLinkedDevices = 10;
-   */
-  maskLinkedDevices: boolean;
-
-  /**
-   * @generated from oneof whatsapp.Message.TemplateMessage.HydratedFourRowTemplate.title
-   */
-  title: {
+export declare type Message_TemplateMessage_HydratedFourRowTemplate =
+  Message$1<"whatsapp.Message.TemplateMessage.HydratedFourRowTemplate"> & {
     /**
-     * @generated from field: whatsapp.Message.DocumentMessage documentMessage = 1;
+     * @generated from field: optional string hydratedContentText = 6;
      */
-    value: Message_DocumentMessage;
-    case: "documentMessage";
-  } | {
+    hydratedContentText: string;
+
     /**
-     * @generated from field: string hydratedTitleText = 2;
+     * @generated from field: optional string hydratedFooterText = 7;
      */
-    value: string;
-    case: "hydratedTitleText";
-  } | {
+    hydratedFooterText: string;
+
     /**
-     * @generated from field: whatsapp.Message.ImageMessage imageMessage = 3;
+     * @generated from field: repeated whatsapp.HydratedTemplateButton hydratedButtons = 8;
      */
-    value: Message_ImageMessage;
-    case: "imageMessage";
-  } | {
+    hydratedButtons: HydratedTemplateButton[];
+
     /**
-     * @generated from field: whatsapp.Message.VideoMessage videoMessage = 4;
+     * @generated from field: optional string templateId = 9;
      */
-    value: Message_VideoMessage;
-    case: "videoMessage";
-  } | {
+    templateId: string;
+
     /**
-     * @generated from field: whatsapp.Message.LocationMessage locationMessage = 5;
+     * @generated from field: optional bool maskLinkedDevices = 10;
      */
-    value: Message_LocationMessage;
-    case: "locationMessage";
-  } | { case: undefined; value?: undefined };
-};
+    maskLinkedDevices: boolean;
+
+    /**
+     * @generated from oneof whatsapp.Message.TemplateMessage.HydratedFourRowTemplate.title
+     */
+    title:
+      | {
+          /**
+           * @generated from field: whatsapp.Message.DocumentMessage documentMessage = 1;
+           */
+          value: Message_DocumentMessage;
+          case: "documentMessage";
+        }
+      | {
+          /**
+           * @generated from field: string hydratedTitleText = 2;
+           */
+          value: string;
+          case: "hydratedTitleText";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.ImageMessage imageMessage = 3;
+           */
+          value: Message_ImageMessage;
+          case: "imageMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.VideoMessage videoMessage = 4;
+           */
+          value: Message_VideoMessage;
+          case: "videoMessage";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.Message.LocationMessage locationMessage = 5;
+           */
+          value: Message_LocationMessage;
+          case: "locationMessage";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.Message.TemplateMessage.HydratedFourRowTemplate.
@@ -15811,12 +16258,13 @@ export declare const Message_TemplateMessage_HydratedFourRowTemplateSchema: GenM
 /**
  * @generated from message whatsapp.Message.URLMetadata
  */
-export declare type Message_URLMetadata = Message$1<"whatsapp.Message.URLMetadata"> & {
-  /**
-   * @generated from field: optional uint32 fbExperimentId = 1;
-   */
-  fbExperimentId: number;
-};
+export declare type Message_URLMetadata =
+  Message$1<"whatsapp.Message.URLMetadata"> & {
+    /**
+     * @generated from field: optional uint32 fbExperimentId = 1;
+     */
+    fbExperimentId: number;
+  };
 
 /**
  * Describes the message whatsapp.Message.URLMetadata.
@@ -15827,27 +16275,28 @@ export declare const Message_URLMetadataSchema: GenMessage<Message_URLMetadata>;
 /**
  * @generated from message whatsapp.Message.VideoEndCard
  */
-export declare type Message_VideoEndCard = Message$1<"whatsapp.Message.VideoEndCard"> & {
-  /**
-   * @generated from field: required string username = 1;
-   */
-  username: string;
+export declare type Message_VideoEndCard =
+  Message$1<"whatsapp.Message.VideoEndCard"> & {
+    /**
+     * @generated from field: required string username = 1;
+     */
+    username: string;
 
-  /**
-   * @generated from field: required string caption = 2;
-   */
-  caption: string;
+    /**
+     * @generated from field: required string caption = 2;
+     */
+    caption: string;
 
-  /**
-   * @generated from field: required string thumbnailImageUrl = 3;
-   */
-  thumbnailImageUrl: string;
+    /**
+     * @generated from field: required string thumbnailImageUrl = 3;
+     */
+    thumbnailImageUrl: string;
 
-  /**
-   * @generated from field: required string profilePictureUrl = 4;
-   */
-  profilePictureUrl: string;
-};
+    /**
+     * @generated from field: required string profilePictureUrl = 4;
+     */
+    profilePictureUrl: string;
+  };
 
 /**
  * Describes the message whatsapp.Message.VideoEndCard.
@@ -15858,157 +16307,158 @@ export declare const Message_VideoEndCardSchema: GenMessage<Message_VideoEndCard
 /**
  * @generated from message whatsapp.Message.VideoMessage
  */
-export declare type Message_VideoMessage = Message$1<"whatsapp.Message.VideoMessage"> & {
-  /**
-   * @generated from field: optional string url = 1;
-   */
-  url: string;
+export declare type Message_VideoMessage =
+  Message$1<"whatsapp.Message.VideoMessage"> & {
+    /**
+     * @generated from field: optional string url = 1;
+     */
+    url: string;
 
-  /**
-   * @generated from field: optional string mimetype = 2;
-   */
-  mimetype: string;
+    /**
+     * @generated from field: optional string mimetype = 2;
+     */
+    mimetype: string;
 
-  /**
-   * @generated from field: optional bytes fileSha256 = 3;
-   */
-  fileSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileSha256 = 3;
+     */
+    fileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional uint64 fileLength = 4;
-   */
-  fileLength: bigint;
+    /**
+     * @generated from field: optional uint64 fileLength = 4;
+     */
+    fileLength: bigint;
 
-  /**
-   * @generated from field: optional uint32 seconds = 5;
-   */
-  seconds: number;
+    /**
+     * @generated from field: optional uint32 seconds = 5;
+     */
+    seconds: number;
 
-  /**
-   * @generated from field: optional bytes mediaKey = 6;
-   */
-  mediaKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes mediaKey = 6;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional string caption = 7;
-   */
-  caption: string;
+    /**
+     * @generated from field: optional string caption = 7;
+     */
+    caption: string;
 
-  /**
-   * @generated from field: optional bool gifPlayback = 8;
-   */
-  gifPlayback: boolean;
+    /**
+     * @generated from field: optional bool gifPlayback = 8;
+     */
+    gifPlayback: boolean;
 
-  /**
-   * @generated from field: optional uint32 height = 9;
-   */
-  height: number;
+    /**
+     * @generated from field: optional uint32 height = 9;
+     */
+    height: number;
 
-  /**
-   * @generated from field: optional uint32 width = 10;
-   */
-  width: number;
+    /**
+     * @generated from field: optional uint32 width = 10;
+     */
+    width: number;
 
-  /**
-   * @generated from field: optional bytes fileEncSha256 = 11;
-   */
-  fileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileEncSha256 = 11;
+     */
+    fileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: repeated whatsapp.InteractiveAnnotation interactiveAnnotations = 12;
-   */
-  interactiveAnnotations: InteractiveAnnotation[];
+    /**
+     * @generated from field: repeated whatsapp.InteractiveAnnotation interactiveAnnotations = 12;
+     */
+    interactiveAnnotations: InteractiveAnnotation[];
 
-  /**
-   * @generated from field: optional string directPath = 13;
-   */
-  directPath: string;
+    /**
+     * @generated from field: optional string directPath = 13;
+     */
+    directPath: string;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestamp = 14;
-   */
-  mediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestamp = 14;
+     */
+    mediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional bytes jpegThumbnail = 16;
-   */
-  jpegThumbnail: Uint8Array;
+    /**
+     * @generated from field: optional bytes jpegThumbnail = 16;
+     */
+    jpegThumbnail: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
-   */
-  contextInfo?: ContextInfo | undefined;
+    /**
+     * @generated from field: optional whatsapp.ContextInfo contextInfo = 17;
+     */
+    contextInfo?: ContextInfo | undefined;
 
-  /**
-   * @generated from field: optional bytes streamingSidecar = 18;
-   */
-  streamingSidecar: Uint8Array;
+    /**
+     * @generated from field: optional bytes streamingSidecar = 18;
+     */
+    streamingSidecar: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.Message.VideoMessage.Attribution gifAttribution = 19;
-   */
-  gifAttribution: Message_VideoMessage_Attribution;
+    /**
+     * @generated from field: optional whatsapp.Message.VideoMessage.Attribution gifAttribution = 19;
+     */
+    gifAttribution: Message_VideoMessage_Attribution;
 
-  /**
-   * @generated from field: optional bool viewOnce = 20;
-   */
-  viewOnce: boolean;
+    /**
+     * @generated from field: optional bool viewOnce = 20;
+     */
+    viewOnce: boolean;
 
-  /**
-   * @generated from field: optional string thumbnailDirectPath = 21;
-   */
-  thumbnailDirectPath: string;
+    /**
+     * @generated from field: optional string thumbnailDirectPath = 21;
+     */
+    thumbnailDirectPath: string;
 
-  /**
-   * @generated from field: optional bytes thumbnailSha256 = 22;
-   */
-  thumbnailSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnailSha256 = 22;
+     */
+    thumbnailSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes thumbnailEncSha256 = 23;
-   */
-  thumbnailEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes thumbnailEncSha256 = 23;
+     */
+    thumbnailEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional string staticUrl = 24;
-   */
-  staticUrl: string;
+    /**
+     * @generated from field: optional string staticUrl = 24;
+     */
+    staticUrl: string;
 
-  /**
-   * @generated from field: repeated whatsapp.InteractiveAnnotation annotations = 25;
-   */
-  annotations: InteractiveAnnotation[];
+    /**
+     * @generated from field: repeated whatsapp.InteractiveAnnotation annotations = 25;
+     */
+    annotations: InteractiveAnnotation[];
 
-  /**
-   * @generated from field: optional string accessibilityLabel = 26;
-   */
-  accessibilityLabel: string;
+    /**
+     * @generated from field: optional string accessibilityLabel = 26;
+     */
+    accessibilityLabel: string;
 
-  /**
-   * @generated from field: repeated whatsapp.ProcessedVideo processedVideos = 27;
-   */
-  processedVideos: ProcessedVideo[];
+    /**
+     * @generated from field: repeated whatsapp.ProcessedVideo processedVideos = 27;
+     */
+    processedVideos: ProcessedVideo[];
 
-  /**
-   * @generated from field: optional uint32 externalShareFullVideoDurationInSeconds = 28;
-   */
-  externalShareFullVideoDurationInSeconds: number;
+    /**
+     * @generated from field: optional uint32 externalShareFullVideoDurationInSeconds = 28;
+     */
+    externalShareFullVideoDurationInSeconds: number;
 
-  /**
-   * @generated from field: optional uint64 motionPhotoPresentationOffsetMs = 29;
-   */
-  motionPhotoPresentationOffsetMs: bigint;
+    /**
+     * @generated from field: optional uint64 motionPhotoPresentationOffsetMs = 29;
+     */
+    motionPhotoPresentationOffsetMs: bigint;
 
-  /**
-   * @generated from field: optional string metadataUrl = 30;
-   */
-  metadataUrl: string;
+    /**
+     * @generated from field: optional string metadataUrl = 30;
+     */
+    metadataUrl: string;
 
-  /**
-   * @generated from field: optional whatsapp.Message.VideoMessage.VideoSourceType videoSourceType = 31;
-   */
-  videoSourceType: Message_VideoMessage_VideoSourceType;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.VideoMessage.VideoSourceType videoSourceType = 31;
+     */
+    videoSourceType: Message_VideoMessage_VideoSourceType;
+  };
 
 /**
  * Describes the message whatsapp.Message.VideoMessage.
@@ -16375,17 +16825,18 @@ export declare const MessageAddOn_MessageAddOnTypeSchema: GenEnum<MessageAddOn_M
 /**
  * @generated from message whatsapp.MessageAddOnContextInfo
  */
-export declare type MessageAddOnContextInfo = Message$1<"whatsapp.MessageAddOnContextInfo"> & {
-  /**
-   * @generated from field: optional uint32 messageAddOnDurationInSecs = 1;
-   */
-  messageAddOnDurationInSecs: number;
+export declare type MessageAddOnContextInfo =
+  Message$1<"whatsapp.MessageAddOnContextInfo"> & {
+    /**
+     * @generated from field: optional uint32 messageAddOnDurationInSecs = 1;
+     */
+    messageAddOnDurationInSecs: number;
 
-  /**
-   * @generated from field: optional whatsapp.MessageContextInfo.MessageAddonExpiryType messageAddOnExpiryType = 2;
-   */
-  messageAddOnExpiryType: MessageContextInfo_MessageAddonExpiryType;
-};
+    /**
+     * @generated from field: optional whatsapp.MessageContextInfo.MessageAddonExpiryType messageAddOnExpiryType = 2;
+     */
+    messageAddOnExpiryType: MessageContextInfo_MessageAddonExpiryType;
+  };
 
 /**
  * Describes the message whatsapp.MessageAddOnContextInfo.
@@ -16396,22 +16847,23 @@ export declare const MessageAddOnContextInfoSchema: GenMessage<MessageAddOnConte
 /**
  * @generated from message whatsapp.MessageAssociation
  */
-export declare type MessageAssociation = Message$1<"whatsapp.MessageAssociation"> & {
-  /**
-   * @generated from field: optional whatsapp.MessageAssociation.AssociationType associationType = 1;
-   */
-  associationType: MessageAssociation_AssociationType;
+export declare type MessageAssociation =
+  Message$1<"whatsapp.MessageAssociation"> & {
+    /**
+     * @generated from field: optional whatsapp.MessageAssociation.AssociationType associationType = 1;
+     */
+    associationType: MessageAssociation_AssociationType;
 
-  /**
-   * @generated from field: optional whatsapp.MessageKey parentMessageKey = 2;
-   */
-  parentMessageKey?: MessageKey | undefined;
+    /**
+     * @generated from field: optional whatsapp.MessageKey parentMessageKey = 2;
+     */
+    parentMessageKey?: MessageKey | undefined;
 
-  /**
-   * @generated from field: optional int32 messageIndex = 3;
-   */
-  messageIndex: number;
-};
+    /**
+     * @generated from field: optional int32 messageIndex = 3;
+     */
+    messageIndex: number;
+  };
 
 /**
  * Describes the message whatsapp.MessageAssociation.
@@ -16537,102 +16989,103 @@ export declare const MessageAssociation_AssociationTypeSchema: GenEnum<MessageAs
 /**
  * @generated from message whatsapp.MessageContextInfo
  */
-export declare type MessageContextInfo = Message$1<"whatsapp.MessageContextInfo"> & {
-  /**
-   * @generated from field: optional whatsapp.DeviceListMetadata deviceListMetadata = 1;
-   */
-  deviceListMetadata?: DeviceListMetadata | undefined;
+export declare type MessageContextInfo =
+  Message$1<"whatsapp.MessageContextInfo"> & {
+    /**
+     * @generated from field: optional whatsapp.DeviceListMetadata deviceListMetadata = 1;
+     */
+    deviceListMetadata?: DeviceListMetadata | undefined;
 
-  /**
-   * @generated from field: optional int32 deviceListMetadataVersion = 2;
-   */
-  deviceListMetadataVersion: number;
+    /**
+     * @generated from field: optional int32 deviceListMetadataVersion = 2;
+     */
+    deviceListMetadataVersion: number;
 
-  /**
-   * @generated from field: optional bytes messageSecret = 3;
-   */
-  messageSecret: Uint8Array;
+    /**
+     * @generated from field: optional bytes messageSecret = 3;
+     */
+    messageSecret: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes paddingBytes = 4;
-   */
-  paddingBytes: Uint8Array;
+    /**
+     * @generated from field: optional bytes paddingBytes = 4;
+     */
+    paddingBytes: Uint8Array;
 
-  /**
-   * @generated from field: optional uint32 messageAddOnDurationInSecs = 5;
-   */
-  messageAddOnDurationInSecs: number;
+    /**
+     * @generated from field: optional uint32 messageAddOnDurationInSecs = 5;
+     */
+    messageAddOnDurationInSecs: number;
 
-  /**
-   * @generated from field: optional bytes botMessageSecret = 6;
-   */
-  botMessageSecret: Uint8Array;
+    /**
+     * @generated from field: optional bytes botMessageSecret = 6;
+     */
+    botMessageSecret: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.BotMetadata botMetadata = 7;
-   */
-  botMetadata?: BotMetadata | undefined;
+    /**
+     * @generated from field: optional whatsapp.BotMetadata botMetadata = 7;
+     */
+    botMetadata?: BotMetadata | undefined;
 
-  /**
-   * @generated from field: optional int32 reportingTokenVersion = 8;
-   */
-  reportingTokenVersion: number;
+    /**
+     * @generated from field: optional int32 reportingTokenVersion = 8;
+     */
+    reportingTokenVersion: number;
 
-  /**
-   * @generated from field: optional whatsapp.MessageContextInfo.MessageAddonExpiryType messageAddOnExpiryType = 9;
-   */
-  messageAddOnExpiryType: MessageContextInfo_MessageAddonExpiryType;
+    /**
+     * @generated from field: optional whatsapp.MessageContextInfo.MessageAddonExpiryType messageAddOnExpiryType = 9;
+     */
+    messageAddOnExpiryType: MessageContextInfo_MessageAddonExpiryType;
 
-  /**
-   * @generated from field: optional whatsapp.MessageAssociation messageAssociation = 10;
-   */
-  messageAssociation?: MessageAssociation | undefined;
+    /**
+     * @generated from field: optional whatsapp.MessageAssociation messageAssociation = 10;
+     */
+    messageAssociation?: MessageAssociation | undefined;
 
-  /**
-   * @generated from field: optional bool capiCreatedGroup = 11;
-   */
-  capiCreatedGroup: boolean;
+    /**
+     * @generated from field: optional bool capiCreatedGroup = 11;
+     */
+    capiCreatedGroup: boolean;
 
-  /**
-   * @generated from field: optional string supportPayload = 12;
-   */
-  supportPayload: string;
+    /**
+     * @generated from field: optional string supportPayload = 12;
+     */
+    supportPayload: string;
 
-  /**
-   * @generated from field: optional whatsapp.LimitSharing limitSharing = 13;
-   */
-  limitSharing?: LimitSharing | undefined;
+    /**
+     * @generated from field: optional whatsapp.LimitSharing limitSharing = 13;
+     */
+    limitSharing?: LimitSharing | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.LimitSharing limitSharingV2 = 14;
-   */
-  limitSharingV2?: LimitSharing | undefined;
+    /**
+     * @generated from field: optional whatsapp.LimitSharing limitSharingV2 = 14;
+     */
+    limitSharingV2?: LimitSharing | undefined;
 
-  /**
-   * @generated from field: repeated whatsapp.ThreadID threadId = 15;
-   */
-  threadId: ThreadID[];
+    /**
+     * @generated from field: repeated whatsapp.ThreadID threadId = 15;
+     */
+    threadId: ThreadID[];
 
-  /**
-   * @generated from field: optional whatsapp.WebLinkRenderConfig weblinkRenderConfig = 16;
-   */
-  weblinkRenderConfig: WebLinkRenderConfig;
+    /**
+     * @generated from field: optional whatsapp.WebLinkRenderConfig weblinkRenderConfig = 16;
+     */
+    weblinkRenderConfig: WebLinkRenderConfig;
 
-  /**
-   * @generated from field: optional bytes teeBotMetadata = 17;
-   */
-  teeBotMetadata: Uint8Array;
+    /**
+     * @generated from field: optional bytes teeBotMetadata = 17;
+     */
+    teeBotMetadata: Uint8Array;
 
-  /**
-   * @generated from field: optional whatsapp.NonE2EEAttestation accountEncryptionAttestation = 18;
-   */
-  accountEncryptionAttestation?: NonE2EEAttestation | undefined;
+    /**
+     * @generated from field: optional whatsapp.NonE2EEAttestation accountEncryptionAttestation = 18;
+     */
+    accountEncryptionAttestation?: NonE2EEAttestation | undefined;
 
-  /**
-   * @generated from field: optional bytes associatedPrimaryIdentityKey = 19;
-   */
-  associatedPrimaryIdentityKey: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes associatedPrimaryIdentityKey = 19;
+     */
+    associatedPrimaryIdentityKey: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.MessageContextInfo.
@@ -16720,12 +17173,13 @@ export declare const MoneySchema: GenMessage<Money>;
 /**
  * @generated from message whatsapp.NonE2EEAttestation
  */
-export declare type NonE2EEAttestation = Message$1<"whatsapp.NonE2EEAttestation"> & {
-  /**
-   * @generated from field: optional whatsapp.NonE2EEAttestation.AccountType accountType = 1;
-   */
-  accountType: NonE2EEAttestation_AccountType;
-};
+export declare type NonE2EEAttestation =
+  Message$1<"whatsapp.NonE2EEAttestation"> & {
+    /**
+     * @generated from field: optional whatsapp.NonE2EEAttestation.AccountType accountType = 1;
+     */
+    accountType: NonE2EEAttestation_AccountType;
+  };
 
 /**
  * Describes the message whatsapp.NonE2EEAttestation.
@@ -16761,37 +17215,38 @@ export declare const NonE2EEAttestation_AccountTypeSchema: GenEnum<NonE2EEAttest
 /**
  * @generated from message whatsapp.NotificationSettings
  */
-export declare type NotificationSettings = Message$1<"whatsapp.NotificationSettings"> & {
-  /**
-   * @generated from field: optional string messageVibrate = 1;
-   */
-  messageVibrate: string;
+export declare type NotificationSettings =
+  Message$1<"whatsapp.NotificationSettings"> & {
+    /**
+     * @generated from field: optional string messageVibrate = 1;
+     */
+    messageVibrate: string;
 
-  /**
-   * @generated from field: optional string messagePopup = 2;
-   */
-  messagePopup: string;
+    /**
+     * @generated from field: optional string messagePopup = 2;
+     */
+    messagePopup: string;
 
-  /**
-   * @generated from field: optional string messageLight = 3;
-   */
-  messageLight: string;
+    /**
+     * @generated from field: optional string messageLight = 3;
+     */
+    messageLight: string;
 
-  /**
-   * @generated from field: optional bool lowPriorityNotifications = 4;
-   */
-  lowPriorityNotifications: boolean;
+    /**
+     * @generated from field: optional bool lowPriorityNotifications = 4;
+     */
+    lowPriorityNotifications: boolean;
 
-  /**
-   * @generated from field: optional bool reactionsMuted = 5;
-   */
-  reactionsMuted: boolean;
+    /**
+     * @generated from field: optional bool reactionsMuted = 5;
+     */
+    reactionsMuted: boolean;
 
-  /**
-   * @generated from field: optional string callVibrate = 6;
-   */
-  callVibrate: string;
-};
+    /**
+     * @generated from field: optional string callVibrate = 6;
+     */
+    callVibrate: string;
+  };
 
 /**
  * Describes the message whatsapp.NotificationSettings.
@@ -16848,17 +17303,18 @@ export declare const PastParticipant_LeaveReasonSchema: GenEnum<PastParticipant_
 /**
  * @generated from message whatsapp.PastParticipants
  */
-export declare type PastParticipants = Message$1<"whatsapp.PastParticipants"> & {
-  /**
-   * @generated from field: optional string groupJid = 1;
-   */
-  groupJid: string;
+export declare type PastParticipants =
+  Message$1<"whatsapp.PastParticipants"> & {
+    /**
+     * @generated from field: optional string groupJid = 1;
+     */
+    groupJid: string;
 
-  /**
-   * @generated from field: repeated whatsapp.PastParticipant pastParticipants = 2;
-   */
-  pastParticipants: PastParticipant[];
-};
+    /**
+     * @generated from field: repeated whatsapp.PastParticipant pastParticipants = 2;
+     */
+    pastParticipants: PastParticipant[];
+  };
 
 /**
  * Describes the message whatsapp.PastParticipants.
@@ -16869,57 +17325,58 @@ export declare const PastParticipantsSchema: GenMessage<PastParticipants>;
 /**
  * @generated from message whatsapp.PaymentBackground
  */
-export declare type PaymentBackground = Message$1<"whatsapp.PaymentBackground"> & {
-  /**
-   * @generated from field: optional string id = 1;
-   */
-  id: string;
+export declare type PaymentBackground =
+  Message$1<"whatsapp.PaymentBackground"> & {
+    /**
+     * @generated from field: optional string id = 1;
+     */
+    id: string;
 
-  /**
-   * @generated from field: optional uint64 fileLength = 2;
-   */
-  fileLength: bigint;
+    /**
+     * @generated from field: optional uint64 fileLength = 2;
+     */
+    fileLength: bigint;
 
-  /**
-   * @generated from field: optional uint32 width = 3;
-   */
-  width: number;
+    /**
+     * @generated from field: optional uint32 width = 3;
+     */
+    width: number;
 
-  /**
-   * @generated from field: optional uint32 height = 4;
-   */
-  height: number;
+    /**
+     * @generated from field: optional uint32 height = 4;
+     */
+    height: number;
 
-  /**
-   * @generated from field: optional string mimetype = 5;
-   */
-  mimetype: string;
+    /**
+     * @generated from field: optional string mimetype = 5;
+     */
+    mimetype: string;
 
-  /**
-   * @generated from field: optional fixed32 placeholderArgb = 6;
-   */
-  placeholderArgb: number;
+    /**
+     * @generated from field: optional fixed32 placeholderArgb = 6;
+     */
+    placeholderArgb: number;
 
-  /**
-   * @generated from field: optional fixed32 textArgb = 7;
-   */
-  textArgb: number;
+    /**
+     * @generated from field: optional fixed32 textArgb = 7;
+     */
+    textArgb: number;
 
-  /**
-   * @generated from field: optional fixed32 subtextArgb = 8;
-   */
-  subtextArgb: number;
+    /**
+     * @generated from field: optional fixed32 subtextArgb = 8;
+     */
+    subtextArgb: number;
 
-  /**
-   * @generated from field: optional whatsapp.PaymentBackground.MediaData mediaData = 9;
-   */
-  mediaData?: PaymentBackground_MediaData | undefined;
+    /**
+     * @generated from field: optional whatsapp.PaymentBackground.MediaData mediaData = 9;
+     */
+    mediaData?: PaymentBackground_MediaData | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.PaymentBackground.Type type = 10;
-   */
-  type: PaymentBackground_Type;
-};
+    /**
+     * @generated from field: optional whatsapp.PaymentBackground.Type type = 10;
+     */
+    type: PaymentBackground_Type;
+  };
 
 /**
  * Describes the message whatsapp.PaymentBackground.
@@ -16930,32 +17387,33 @@ export declare const PaymentBackgroundSchema: GenMessage<PaymentBackground>;
 /**
  * @generated from message whatsapp.PaymentBackground.MediaData
  */
-export declare type PaymentBackground_MediaData = Message$1<"whatsapp.PaymentBackground.MediaData"> & {
-  /**
-   * @generated from field: optional bytes mediaKey = 1;
-   */
-  mediaKey: Uint8Array;
+export declare type PaymentBackground_MediaData =
+  Message$1<"whatsapp.PaymentBackground.MediaData"> & {
+    /**
+     * @generated from field: optional bytes mediaKey = 1;
+     */
+    mediaKey: Uint8Array;
 
-  /**
-   * @generated from field: optional int64 mediaKeyTimestamp = 2;
-   */
-  mediaKeyTimestamp: bigint;
+    /**
+     * @generated from field: optional int64 mediaKeyTimestamp = 2;
+     */
+    mediaKeyTimestamp: bigint;
 
-  /**
-   * @generated from field: optional bytes fileSha256 = 3;
-   */
-  fileSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileSha256 = 3;
+     */
+    fileSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional bytes fileEncSha256 = 4;
-   */
-  fileEncSha256: Uint8Array;
+    /**
+     * @generated from field: optional bytes fileEncSha256 = 4;
+     */
+    fileEncSha256: Uint8Array;
 
-  /**
-   * @generated from field: optional string directPath = 5;
-   */
-  directPath: string;
-};
+    /**
+     * @generated from field: optional string directPath = 5;
+     */
+    directPath: string;
+  };
 
 /**
  * Describes the message whatsapp.PaymentBackground.MediaData.
@@ -17322,17 +17780,18 @@ export declare const PaymentInfo_TxnStatusSchema: GenEnum<PaymentInfo_TxnStatus>
 /**
  * @generated from message whatsapp.PhoneNumberToLIDMapping
  */
-export declare type PhoneNumberToLIDMapping = Message$1<"whatsapp.PhoneNumberToLIDMapping"> & {
-  /**
-   * @generated from field: optional string pnJid = 1;
-   */
-  pnJid: string;
+export declare type PhoneNumberToLIDMapping =
+  Message$1<"whatsapp.PhoneNumberToLIDMapping"> & {
+    /**
+     * @generated from field: optional string pnJid = 1;
+     */
+    pnJid: string;
 
-  /**
-   * @generated from field: optional string lidJid = 2;
-   */
-  lidJid: string;
-};
+    /**
+     * @generated from field: optional string lidJid = 2;
+     */
+    lidJid: string;
+  };
 
 /**
  * Describes the message whatsapp.PhoneNumberToLIDMapping.
@@ -17461,17 +17920,18 @@ export declare const PointSchema: GenMessage<Point>;
 /**
  * @generated from message whatsapp.PollAdditionalMetadata
  */
-export declare type PollAdditionalMetadata = Message$1<"whatsapp.PollAdditionalMetadata"> & {
-  /**
-   * @generated from field: optional bool pollInvalidated = 1;
-   */
-  pollInvalidated: boolean;
+export declare type PollAdditionalMetadata =
+  Message$1<"whatsapp.PollAdditionalMetadata"> & {
+    /**
+     * @generated from field: optional bool pollInvalidated = 1;
+     */
+    pollInvalidated: boolean;
 
-  /**
-   * @generated from field: repeated whatsapp.PollAdditionalMetadata.PollNameHashHistoryEntry pollNameHashHistory = 2;
-   */
-  pollNameHashHistory: PollAdditionalMetadata_PollNameHashHistoryEntry[];
-};
+    /**
+     * @generated from field: repeated whatsapp.PollAdditionalMetadata.PollNameHashHistoryEntry pollNameHashHistory = 2;
+     */
+    pollNameHashHistory: PollAdditionalMetadata_PollNameHashHistoryEntry[];
+  };
 
 /**
  * Describes the message whatsapp.PollAdditionalMetadata.
@@ -17482,17 +17942,18 @@ export declare const PollAdditionalMetadataSchema: GenMessage<PollAdditionalMeta
 /**
  * @generated from message whatsapp.PollAdditionalMetadata.PollNameHashHistoryEntry
  */
-export declare type PollAdditionalMetadata_PollNameHashHistoryEntry = Message$1<"whatsapp.PollAdditionalMetadata.PollNameHashHistoryEntry"> & {
-  /**
-   * @generated from field: optional string editStanzaId = 1;
-   */
-  editStanzaId: string;
+export declare type PollAdditionalMetadata_PollNameHashHistoryEntry =
+  Message$1<"whatsapp.PollAdditionalMetadata.PollNameHashHistoryEntry"> & {
+    /**
+     * @generated from field: optional string editStanzaId = 1;
+     */
+    editStanzaId: string;
 
-  /**
-   * @generated from field: optional bytes pollNameHash = 2;
-   */
-  pollNameHash: Uint8Array;
-};
+    /**
+     * @generated from field: optional bytes pollNameHash = 2;
+     */
+    pollNameHash: Uint8Array;
+  };
 
 /**
  * Describes the message whatsapp.PollAdditionalMetadata.PollNameHashHistoryEntry.
@@ -17544,12 +18005,13 @@ export declare const PollUpdateSchema: GenMessage<PollUpdate>;
 /**
  * @generated from message whatsapp.PremiumMessageInfo
  */
-export declare type PremiumMessageInfo = Message$1<"whatsapp.PremiumMessageInfo"> & {
-  /**
-   * @generated from field: optional string serverCampaignId = 1;
-   */
-  serverCampaignId: string;
-};
+export declare type PremiumMessageInfo =
+  Message$1<"whatsapp.PremiumMessageInfo"> & {
+    /**
+     * @generated from field: optional string serverCampaignId = 1;
+     */
+    serverCampaignId: string;
+  };
 
 /**
  * Describes the message whatsapp.PremiumMessageInfo.
@@ -17662,17 +18124,18 @@ export declare const PushnameSchema: GenMessage<Pushname>;
 /**
  * @generated from message whatsapp.QuarantinedMessage
  */
-export declare type QuarantinedMessage = Message$1<"whatsapp.QuarantinedMessage"> & {
-  /**
-   * @generated from field: optional bytes originalData = 1;
-   */
-  originalData: Uint8Array;
+export declare type QuarantinedMessage =
+  Message$1<"whatsapp.QuarantinedMessage"> & {
+    /**
+     * @generated from field: optional bytes originalData = 1;
+     */
+    originalData: Uint8Array;
 
-  /**
-   * @generated from field: optional string extractedText = 2;
-   */
-  extractedText: string;
-};
+    /**
+     * @generated from field: optional string extractedText = 2;
+     */
+    extractedText: string;
+  };
 
 /**
  * Describes the message whatsapp.QuarantinedMessage.
@@ -17719,17 +18182,18 @@ export declare const ReactionSchema: GenMessage<Reaction>;
 /**
  * @generated from message whatsapp.ReportingTokenInfo
  */
-export declare type ReportingTokenInfo = Message$1<"whatsapp.ReportingTokenInfo"> & {
-  /**
-   * @generated from field: optional bytes reportingTag = 1;
-   */
-  reportingTag: Uint8Array;
+export declare type ReportingTokenInfo =
+  Message$1<"whatsapp.ReportingTokenInfo"> & {
+    /**
+     * @generated from field: optional bytes reportingTag = 1;
+     */
+    reportingTag: Uint8Array;
 
-  /**
-   * @generated from field: optional uint64 reportingTagTimestamp = 2;
-   */
-  reportingTagTimestamp: bigint;
-};
+    /**
+     * @generated from field: optional uint64 reportingTagTimestamp = 2;
+     */
+    reportingTagTimestamp: bigint;
+  };
 
 /**
  * Describes the message whatsapp.ReportingTokenInfo.
@@ -17740,22 +18204,23 @@ export declare const ReportingTokenInfoSchema: GenMessage<ReportingTokenInfo>;
 /**
  * @generated from message whatsapp.ScheduledMessageMetadata
  */
-export declare type ScheduledMessageMetadata = Message$1<"whatsapp.ScheduledMessageMetadata"> & {
-  /**
-   * @generated from field: optional string revealKeyId = 1;
-   */
-  revealKeyId: string;
+export declare type ScheduledMessageMetadata =
+  Message$1<"whatsapp.ScheduledMessageMetadata"> & {
+    /**
+     * @generated from field: optional string revealKeyId = 1;
+     */
+    revealKeyId: string;
 
-  /**
-   * @generated from field: optional bytes revealKey = 2;
-   */
-  revealKey: Uint8Array;
+    /**
+     * @generated from field: optional bytes revealKey = 2;
+     */
+    revealKey: Uint8Array;
 
-  /**
-   * @generated from field: optional uint64 scheduledTime = 3;
-   */
-  scheduledTime: bigint;
-};
+    /**
+     * @generated from field: optional uint64 scheduledTime = 3;
+     */
+    scheduledTime: bigint;
+  };
 
 /**
  * Describes the message whatsapp.ScheduledMessageMetadata.
@@ -17766,22 +18231,23 @@ export declare const ScheduledMessageMetadataSchema: GenMessage<ScheduledMessage
 /**
  * @generated from message whatsapp.SessionTransparencyMetadata
  */
-export declare type SessionTransparencyMetadata = Message$1<"whatsapp.SessionTransparencyMetadata"> & {
-  /**
-   * @generated from field: optional string disclaimerText = 1;
-   */
-  disclaimerText: string;
+export declare type SessionTransparencyMetadata =
+  Message$1<"whatsapp.SessionTransparencyMetadata"> & {
+    /**
+     * @generated from field: optional string disclaimerText = 1;
+     */
+    disclaimerText: string;
 
-  /**
-   * @generated from field: optional string hcaId = 2;
-   */
-  hcaId: string;
+    /**
+     * @generated from field: optional string hcaId = 2;
+     */
+    hcaId: string;
 
-  /**
-   * @generated from field: optional whatsapp.SessionTransparencyType sessionTransparencyType = 3;
-   */
-  sessionTransparencyType: SessionTransparencyType;
-};
+    /**
+     * @generated from field: optional whatsapp.SessionTransparencyType sessionTransparencyType = 3;
+     */
+    sessionTransparencyType: SessionTransparencyType;
+  };
 
 /**
  * Describes the message whatsapp.SessionTransparencyMetadata.
@@ -17792,58 +18258,66 @@ export declare const SessionTransparencyMetadataSchema: GenMessage<SessionTransp
 /**
  * @generated from message whatsapp.StatusAttribution
  */
-export declare type StatusAttribution = Message$1<"whatsapp.StatusAttribution"> & {
-  /**
-   * @generated from field: optional whatsapp.StatusAttribution.Type type = 1;
-   */
-  type: StatusAttribution_Type;
+export declare type StatusAttribution =
+  Message$1<"whatsapp.StatusAttribution"> & {
+    /**
+     * @generated from field: optional whatsapp.StatusAttribution.Type type = 1;
+     */
+    type: StatusAttribution_Type;
 
-  /**
-   * @generated from field: optional string actionUrl = 2;
-   */
-  actionUrl: string;
+    /**
+     * @generated from field: optional string actionUrl = 2;
+     */
+    actionUrl: string;
 
-  /**
-   * @generated from oneof whatsapp.StatusAttribution.attributionData
-   */
-  attributionData: {
     /**
-     * @generated from field: whatsapp.StatusAttribution.StatusReshare statusReshare = 3;
+     * @generated from oneof whatsapp.StatusAttribution.attributionData
      */
-    value: StatusAttribution_StatusReshare;
-    case: "statusReshare";
-  } | {
-    /**
-     * @generated from field: whatsapp.StatusAttribution.ExternalShare externalShare = 4;
-     */
-    value: StatusAttribution_ExternalShare;
-    case: "externalShare";
-  } | {
-    /**
-     * @generated from field: whatsapp.StatusAttribution.Music music = 5;
-     */
-    value: StatusAttribution_Music;
-    case: "music";
-  } | {
-    /**
-     * @generated from field: whatsapp.StatusAttribution.GroupStatus groupStatus = 6;
-     */
-    value: StatusAttribution_GroupStatus;
-    case: "groupStatus";
-  } | {
-    /**
-     * @generated from field: whatsapp.StatusAttribution.RLAttribution rlAttribution = 7;
-     */
-    value: StatusAttribution_RLAttribution;
-    case: "rlAttribution";
-  } | {
-    /**
-     * @generated from field: whatsapp.StatusAttribution.AiCreatedAttribution aiCreatedAttribution = 8;
-     */
-    value: StatusAttribution_AiCreatedAttribution;
-    case: "aiCreatedAttribution";
-  } | { case: undefined; value?: undefined };
-};
+    attributionData:
+      | {
+          /**
+           * @generated from field: whatsapp.StatusAttribution.StatusReshare statusReshare = 3;
+           */
+          value: StatusAttribution_StatusReshare;
+          case: "statusReshare";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.StatusAttribution.ExternalShare externalShare = 4;
+           */
+          value: StatusAttribution_ExternalShare;
+          case: "externalShare";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.StatusAttribution.Music music = 5;
+           */
+          value: StatusAttribution_Music;
+          case: "music";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.StatusAttribution.GroupStatus groupStatus = 6;
+           */
+          value: StatusAttribution_GroupStatus;
+          case: "groupStatus";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.StatusAttribution.RLAttribution rlAttribution = 7;
+           */
+          value: StatusAttribution_RLAttribution;
+          case: "rlAttribution";
+        }
+      | {
+          /**
+           * @generated from field: whatsapp.StatusAttribution.AiCreatedAttribution aiCreatedAttribution = 8;
+           */
+          value: StatusAttribution_AiCreatedAttribution;
+          case: "aiCreatedAttribution";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.StatusAttribution.
@@ -17854,12 +18328,13 @@ export declare const StatusAttributionSchema: GenMessage<StatusAttribution>;
 /**
  * @generated from message whatsapp.StatusAttribution.AiCreatedAttribution
  */
-export declare type StatusAttribution_AiCreatedAttribution = Message$1<"whatsapp.StatusAttribution.AiCreatedAttribution"> & {
-  /**
-   * @generated from field: optional whatsapp.StatusAttribution.AiCreatedAttribution.Source source = 1;
-   */
-  source: StatusAttribution_AiCreatedAttribution_Source;
-};
+export declare type StatusAttribution_AiCreatedAttribution =
+  Message$1<"whatsapp.StatusAttribution.AiCreatedAttribution"> & {
+    /**
+     * @generated from field: optional whatsapp.StatusAttribution.AiCreatedAttribution.Source source = 1;
+     */
+    source: StatusAttribution_AiCreatedAttribution_Source;
+  };
 
 /**
  * Describes the message whatsapp.StatusAttribution.AiCreatedAttribution.
@@ -17890,27 +18365,28 @@ export declare const StatusAttribution_AiCreatedAttribution_SourceSchema: GenEnu
 /**
  * @generated from message whatsapp.StatusAttribution.ExternalShare
  */
-export declare type StatusAttribution_ExternalShare = Message$1<"whatsapp.StatusAttribution.ExternalShare"> & {
-  /**
-   * @generated from field: optional string actionUrl = 1;
-   */
-  actionUrl: string;
+export declare type StatusAttribution_ExternalShare =
+  Message$1<"whatsapp.StatusAttribution.ExternalShare"> & {
+    /**
+     * @generated from field: optional string actionUrl = 1;
+     */
+    actionUrl: string;
 
-  /**
-   * @generated from field: optional whatsapp.StatusAttribution.ExternalShare.Source source = 2;
-   */
-  source: StatusAttribution_ExternalShare_Source;
+    /**
+     * @generated from field: optional whatsapp.StatusAttribution.ExternalShare.Source source = 2;
+     */
+    source: StatusAttribution_ExternalShare_Source;
 
-  /**
-   * @generated from field: optional int32 duration = 3;
-   */
-  duration: number;
+    /**
+     * @generated from field: optional int32 duration = 3;
+     */
+    duration: number;
 
-  /**
-   * @generated from field: optional string actionFallbackUrl = 4;
-   */
-  actionFallbackUrl: string;
-};
+    /**
+     * @generated from field: optional string actionFallbackUrl = 4;
+     */
+    actionFallbackUrl: string;
+  };
 
 /**
  * Describes the message whatsapp.StatusAttribution.ExternalShare.
@@ -18001,12 +18477,13 @@ export declare const StatusAttribution_ExternalShare_SourceSchema: GenEnum<Statu
 /**
  * @generated from message whatsapp.StatusAttribution.GroupStatus
  */
-export declare type StatusAttribution_GroupStatus = Message$1<"whatsapp.StatusAttribution.GroupStatus"> & {
-  /**
-   * @generated from field: optional string authorJid = 1;
-   */
-  authorJid: string;
-};
+export declare type StatusAttribution_GroupStatus =
+  Message$1<"whatsapp.StatusAttribution.GroupStatus"> & {
+    /**
+     * @generated from field: optional string authorJid = 1;
+     */
+    authorJid: string;
+  };
 
 /**
  * Describes the message whatsapp.StatusAttribution.GroupStatus.
@@ -18017,37 +18494,38 @@ export declare const StatusAttribution_GroupStatusSchema: GenMessage<StatusAttri
 /**
  * @generated from message whatsapp.StatusAttribution.Music
  */
-export declare type StatusAttribution_Music = Message$1<"whatsapp.StatusAttribution.Music"> & {
-  /**
-   * @generated from field: optional string authorName = 1;
-   */
-  authorName: string;
+export declare type StatusAttribution_Music =
+  Message$1<"whatsapp.StatusAttribution.Music"> & {
+    /**
+     * @generated from field: optional string authorName = 1;
+     */
+    authorName: string;
 
-  /**
-   * @generated from field: optional string songId = 2;
-   */
-  songId: string;
+    /**
+     * @generated from field: optional string songId = 2;
+     */
+    songId: string;
 
-  /**
-   * @generated from field: optional string title = 3;
-   */
-  title: string;
+    /**
+     * @generated from field: optional string title = 3;
+     */
+    title: string;
 
-  /**
-   * @generated from field: optional string author = 4;
-   */
-  author: string;
+    /**
+     * @generated from field: optional string author = 4;
+     */
+    author: string;
 
-  /**
-   * @generated from field: optional string artistAttribution = 5;
-   */
-  artistAttribution: string;
+    /**
+     * @generated from field: optional string artistAttribution = 5;
+     */
+    artistAttribution: string;
 
-  /**
-   * @generated from field: optional bool isExplicit = 6;
-   */
-  isExplicit: boolean;
-};
+    /**
+     * @generated from field: optional bool isExplicit = 6;
+     */
+    isExplicit: boolean;
+  };
 
 /**
  * Describes the message whatsapp.StatusAttribution.Music.
@@ -18058,12 +18536,13 @@ export declare const StatusAttribution_MusicSchema: GenMessage<StatusAttribution
 /**
  * @generated from message whatsapp.StatusAttribution.RLAttribution
  */
-export declare type StatusAttribution_RLAttribution = Message$1<"whatsapp.StatusAttribution.RLAttribution"> & {
-  /**
-   * @generated from field: optional whatsapp.StatusAttribution.RLAttribution.Source source = 1;
-   */
-  source: StatusAttribution_RLAttribution_Source;
-};
+export declare type StatusAttribution_RLAttribution =
+  Message$1<"whatsapp.StatusAttribution.RLAttribution"> & {
+    /**
+     * @generated from field: optional whatsapp.StatusAttribution.RLAttribution.Source source = 1;
+     */
+    source: StatusAttribution_RLAttribution_Source;
+  };
 
 /**
  * Describes the message whatsapp.StatusAttribution.RLAttribution.
@@ -18104,17 +18583,18 @@ export declare const StatusAttribution_RLAttribution_SourceSchema: GenEnum<Statu
 /**
  * @generated from message whatsapp.StatusAttribution.StatusReshare
  */
-export declare type StatusAttribution_StatusReshare = Message$1<"whatsapp.StatusAttribution.StatusReshare"> & {
-  /**
-   * @generated from field: optional whatsapp.StatusAttribution.StatusReshare.Source source = 1;
-   */
-  source: StatusAttribution_StatusReshare_Source;
+export declare type StatusAttribution_StatusReshare =
+  Message$1<"whatsapp.StatusAttribution.StatusReshare"> & {
+    /**
+     * @generated from field: optional whatsapp.StatusAttribution.StatusReshare.Source source = 1;
+     */
+    source: StatusAttribution_StatusReshare_Source;
 
-  /**
-   * @generated from field: optional whatsapp.StatusAttribution.StatusReshare.Metadata metadata = 2;
-   */
-  metadata?: StatusAttribution_StatusReshare_Metadata | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.StatusAttribution.StatusReshare.Metadata metadata = 2;
+     */
+    metadata?: StatusAttribution_StatusReshare_Metadata | undefined;
+  };
 
 /**
  * Describes the message whatsapp.StatusAttribution.StatusReshare.
@@ -18125,27 +18605,28 @@ export declare const StatusAttribution_StatusReshareSchema: GenMessage<StatusAtt
 /**
  * @generated from message whatsapp.StatusAttribution.StatusReshare.Metadata
  */
-export declare type StatusAttribution_StatusReshare_Metadata = Message$1<"whatsapp.StatusAttribution.StatusReshare.Metadata"> & {
-  /**
-   * @generated from field: optional int32 duration = 1;
-   */
-  duration: number;
+export declare type StatusAttribution_StatusReshare_Metadata =
+  Message$1<"whatsapp.StatusAttribution.StatusReshare.Metadata"> & {
+    /**
+     * @generated from field: optional int32 duration = 1;
+     */
+    duration: number;
 
-  /**
-   * @generated from field: optional string channelJid = 2;
-   */
-  channelJid: string;
+    /**
+     * @generated from field: optional string channelJid = 2;
+     */
+    channelJid: string;
 
-  /**
-   * @generated from field: optional int32 channelMessageId = 3;
-   */
-  channelMessageId: number;
+    /**
+     * @generated from field: optional int32 channelMessageId = 3;
+     */
+    channelMessageId: number;
 
-  /**
-   * @generated from field: optional bool hasMultipleReshares = 4;
-   */
-  hasMultipleReshares: boolean;
-};
+    /**
+     * @generated from field: optional bool hasMultipleReshares = 4;
+     */
+    hasMultipleReshares: boolean;
+  };
 
 /**
  * Describes the message whatsapp.StatusAttribution.StatusReshare.Metadata.
@@ -18266,12 +18747,13 @@ export declare const StatusAttribution_TypeSchema: GenEnum<StatusAttribution_Typ
 /**
  * @generated from message whatsapp.StatusMentionMessage
  */
-export declare type StatusMentionMessage = Message$1<"whatsapp.StatusMentionMessage"> & {
-  /**
-   * @generated from field: optional whatsapp.Message quotedStatus = 1;
-   */
-  quotedStatus?: Message | undefined;
-};
+export declare type StatusMentionMessage =
+  Message$1<"whatsapp.StatusMentionMessage"> & {
+    /**
+     * @generated from field: optional whatsapp.Message quotedStatus = 1;
+     */
+    quotedStatus?: Message | undefined;
+  };
 
 /**
  * Describes the message whatsapp.StatusMentionMessage.
@@ -18400,8 +18882,7 @@ export declare const SyncdIndexSchema: GenMessage<SyncdIndex>;
 /**
  * @generated from message whatsapp.SyncdMutation
  */
-export declare type SyncdMutation = Message$1<"whatsapp.SyncdMutation"> & {
-};
+export declare type SyncdMutation = Message$1<"whatsapp.SyncdMutation"> & {};
 
 /**
  * Describes the message whatsapp.SyncdMutation.
@@ -18478,25 +18959,29 @@ export declare type TemplateButton = Message$1<"whatsapp.TemplateButton"> & {
   /**
    * @generated from oneof whatsapp.TemplateButton.button
    */
-  button: {
-    /**
-     * @generated from field: whatsapp.TemplateButton.QuickReplyButton quickReplyButton = 1;
-     */
-    value: TemplateButton_QuickReplyButton;
-    case: "quickReplyButton";
-  } | {
-    /**
-     * @generated from field: whatsapp.TemplateButton.URLButton urlButton = 2;
-     */
-    value: TemplateButton_URLButton;
-    case: "urlButton";
-  } | {
-    /**
-     * @generated from field: whatsapp.TemplateButton.CallButton callButton = 3;
-     */
-    value: TemplateButton_CallButton;
-    case: "callButton";
-  } | { case: undefined; value?: undefined };
+  button:
+    | {
+        /**
+         * @generated from field: whatsapp.TemplateButton.QuickReplyButton quickReplyButton = 1;
+         */
+        value: TemplateButton_QuickReplyButton;
+        case: "quickReplyButton";
+      }
+    | {
+        /**
+         * @generated from field: whatsapp.TemplateButton.URLButton urlButton = 2;
+         */
+        value: TemplateButton_URLButton;
+        case: "urlButton";
+      }
+    | {
+        /**
+         * @generated from field: whatsapp.TemplateButton.CallButton callButton = 3;
+         */
+        value: TemplateButton_CallButton;
+        case: "callButton";
+      }
+    | { case: undefined; value?: undefined };
 };
 
 /**
@@ -18508,17 +18993,18 @@ export declare const TemplateButtonSchema: GenMessage<TemplateButton>;
 /**
  * @generated from message whatsapp.TemplateButton.CallButton
  */
-export declare type TemplateButton_CallButton = Message$1<"whatsapp.TemplateButton.CallButton"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.HighlyStructuredMessage displayText = 1;
-   */
-  displayText?: Message_HighlyStructuredMessage | undefined;
+export declare type TemplateButton_CallButton =
+  Message$1<"whatsapp.TemplateButton.CallButton"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.HighlyStructuredMessage displayText = 1;
+     */
+    displayText?: Message_HighlyStructuredMessage | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.HighlyStructuredMessage phoneNumber = 2;
-   */
-  phoneNumber?: Message_HighlyStructuredMessage | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.HighlyStructuredMessage phoneNumber = 2;
+     */
+    phoneNumber?: Message_HighlyStructuredMessage | undefined;
+  };
 
 /**
  * Describes the message whatsapp.TemplateButton.CallButton.
@@ -18529,17 +19015,18 @@ export declare const TemplateButton_CallButtonSchema: GenMessage<TemplateButton_
 /**
  * @generated from message whatsapp.TemplateButton.QuickReplyButton
  */
-export declare type TemplateButton_QuickReplyButton = Message$1<"whatsapp.TemplateButton.QuickReplyButton"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.HighlyStructuredMessage displayText = 1;
-   */
-  displayText?: Message_HighlyStructuredMessage | undefined;
+export declare type TemplateButton_QuickReplyButton =
+  Message$1<"whatsapp.TemplateButton.QuickReplyButton"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.HighlyStructuredMessage displayText = 1;
+     */
+    displayText?: Message_HighlyStructuredMessage | undefined;
 
-  /**
-   * @generated from field: optional string id = 2;
-   */
-  id: string;
-};
+    /**
+     * @generated from field: optional string id = 2;
+     */
+    id: string;
+  };
 
 /**
  * Describes the message whatsapp.TemplateButton.QuickReplyButton.
@@ -18550,17 +19037,18 @@ export declare const TemplateButton_QuickReplyButtonSchema: GenMessage<TemplateB
 /**
  * @generated from message whatsapp.TemplateButton.URLButton
  */
-export declare type TemplateButton_URLButton = Message$1<"whatsapp.TemplateButton.URLButton"> & {
-  /**
-   * @generated from field: optional whatsapp.Message.HighlyStructuredMessage displayText = 1;
-   */
-  displayText?: Message_HighlyStructuredMessage | undefined;
+export declare type TemplateButton_URLButton =
+  Message$1<"whatsapp.TemplateButton.URLButton"> & {
+    /**
+     * @generated from field: optional whatsapp.Message.HighlyStructuredMessage displayText = 1;
+     */
+    displayText?: Message_HighlyStructuredMessage | undefined;
 
-  /**
-   * @generated from field: optional whatsapp.Message.HighlyStructuredMessage url = 2;
-   */
-  url?: Message_HighlyStructuredMessage | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.Message.HighlyStructuredMessage url = 2;
+     */
+    url?: Message_HighlyStructuredMessage | undefined;
+  };
 
 /**
  * Describes the message whatsapp.TemplateButton.URLButton.
@@ -18633,27 +19121,28 @@ export declare const UrlTrackingMapSchema: GenMessage<UrlTrackingMap>;
 /**
  * @generated from message whatsapp.UrlTrackingMap.UrlTrackingMapElement
  */
-export declare type UrlTrackingMap_UrlTrackingMapElement = Message$1<"whatsapp.UrlTrackingMap.UrlTrackingMapElement"> & {
-  /**
-   * @generated from field: optional string originalUrl = 1;
-   */
-  originalUrl: string;
+export declare type UrlTrackingMap_UrlTrackingMapElement =
+  Message$1<"whatsapp.UrlTrackingMap.UrlTrackingMapElement"> & {
+    /**
+     * @generated from field: optional string originalUrl = 1;
+     */
+    originalUrl: string;
 
-  /**
-   * @generated from field: optional string unconsentedUsersUrl = 2;
-   */
-  unconsentedUsersUrl: string;
+    /**
+     * @generated from field: optional string unconsentedUsersUrl = 2;
+     */
+    unconsentedUsersUrl: string;
 
-  /**
-   * @generated from field: optional string consentedUsersUrl = 3;
-   */
-  consentedUsersUrl: string;
+    /**
+     * @generated from field: optional string consentedUsersUrl = 3;
+     */
+    consentedUsersUrl: string;
 
-  /**
-   * @generated from field: optional uint32 cardIndex = 4;
-   */
-  cardIndex: number;
-};
+    /**
+     * @generated from field: optional uint32 cardIndex = 4;
+     */
+    cardIndex: number;
+  };
 
 /**
  * Describes the message whatsapp.UrlTrackingMap.UrlTrackingMapElement.
@@ -18695,17 +19184,18 @@ export declare const UserPasswordSchema: GenMessage<UserPassword>;
 /**
  * @generated from message whatsapp.UserPassword.TransformerArg
  */
-export declare type UserPassword_TransformerArg = Message$1<"whatsapp.UserPassword.TransformerArg"> & {
-  /**
-   * @generated from field: optional string key = 1;
-   */
-  key: string;
+export declare type UserPassword_TransformerArg =
+  Message$1<"whatsapp.UserPassword.TransformerArg"> & {
+    /**
+     * @generated from field: optional string key = 1;
+     */
+    key: string;
 
-  /**
-   * @generated from field: optional whatsapp.UserPassword.TransformerArg.Value value = 2;
-   */
-  value?: UserPassword_TransformerArg_Value | undefined;
-};
+    /**
+     * @generated from field: optional whatsapp.UserPassword.TransformerArg.Value value = 2;
+     */
+    value?: UserPassword_TransformerArg_Value | undefined;
+  };
 
 /**
  * Describes the message whatsapp.UserPassword.TransformerArg.
@@ -18716,24 +19206,28 @@ export declare const UserPassword_TransformerArgSchema: GenMessage<UserPassword_
 /**
  * @generated from message whatsapp.UserPassword.TransformerArg.Value
  */
-export declare type UserPassword_TransformerArg_Value = Message$1<"whatsapp.UserPassword.TransformerArg.Value"> & {
-  /**
-   * @generated from oneof whatsapp.UserPassword.TransformerArg.Value.value
-   */
-  value: {
+export declare type UserPassword_TransformerArg_Value =
+  Message$1<"whatsapp.UserPassword.TransformerArg.Value"> & {
     /**
-     * @generated from field: bytes asBlob = 1;
+     * @generated from oneof whatsapp.UserPassword.TransformerArg.Value.value
      */
-    value: Uint8Array;
-    case: "asBlob";
-  } | {
-    /**
-     * @generated from field: uint32 asUnsignedInteger = 2;
-     */
-    value: number;
-    case: "asUnsignedInteger";
-  } | { case: undefined; value?: undefined };
-};
+    value:
+      | {
+          /**
+           * @generated from field: bytes asBlob = 1;
+           */
+          value: Uint8Array;
+          case: "asBlob";
+        }
+      | {
+          /**
+           * @generated from field: uint32 asUnsignedInteger = 2;
+           */
+          value: number;
+          case: "asUnsignedInteger";
+        }
+      | { case: undefined; value?: undefined };
+  };
 
 /**
  * Describes the message whatsapp.UserPassword.TransformerArg.Value.
@@ -18830,22 +19324,23 @@ export declare const UserReceiptSchema: GenMessage<UserReceipt>;
 /**
  * @generated from message whatsapp.WallpaperSettings
  */
-export declare type WallpaperSettings = Message$1<"whatsapp.WallpaperSettings"> & {
-  /**
-   * @generated from field: optional string filename = 1;
-   */
-  filename: string;
+export declare type WallpaperSettings =
+  Message$1<"whatsapp.WallpaperSettings"> & {
+    /**
+     * @generated from field: optional string filename = 1;
+     */
+    filename: string;
 
-  /**
-   * @generated from field: optional uint32 opacity = 2;
-   */
-  opacity: number;
+    /**
+     * @generated from field: optional uint32 opacity = 2;
+     */
+    opacity: number;
 
-  /**
-   * @generated from field: optional bool isGenAi = 3;
-   */
-  isGenAi: boolean;
-};
+    /**
+     * @generated from field: optional bool isGenAi = 3;
+     */
+    isGenAi: boolean;
+  };
 
 /**
  * Describes the message whatsapp.WallpaperSettings.
@@ -19170,7 +19665,8 @@ export declare type WebMessageInfo = Message$1<"whatsapp.WebMessageInfo"> & {
   /**
    * @generated from field: optional whatsapp.GroupHistoryIndividualMessageInfo groupHistoryIndividualMessageInfo = 74;
    */
-  groupHistoryIndividualMessageInfo?: GroupHistoryIndividualMessageInfo | undefined;
+  groupHistoryIndividualMessageInfo?:
+    GroupHistoryIndividualMessageInfo | undefined;
 
   /**
    * @generated from field: optional whatsapp.GroupHistoryBundleInfo groupHistoryBundleInfo = 75;
@@ -19180,7 +19676,8 @@ export declare type WebMessageInfo = Message$1<"whatsapp.WebMessageInfo"> & {
   /**
    * @generated from field: optional whatsapp.InteractiveMessageAdditionalMetadata interactiveMessageAdditionalMetadata = 76;
    */
-  interactiveMessageAdditionalMetadata?: InteractiveMessageAdditionalMetadata | undefined;
+  interactiveMessageAdditionalMetadata?:
+    InteractiveMessageAdditionalMetadata | undefined;
 
   /**
    * @generated from field: optional whatsapp.QuarantinedMessage quarantinedMessage = 77;
@@ -21068,4 +21565,3 @@ export enum WebLinkRenderConfig {
  * Describes the enum whatsapp.WebLinkRenderConfig.
  */
 export declare const WebLinkRenderConfigSchema: GenEnum<WebLinkRenderConfig>;
-
