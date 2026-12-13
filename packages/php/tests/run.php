@@ -129,6 +129,11 @@ require __DIR__ . '/groups.php';
 require __DIR__ . '/connections.php';
 require __DIR__ . '/integrations_calls.php';
 
+require __DIR__.'/regional_hosts.php';
+require __DIR__.'/testing_methods.php';
+require __DIR__.'/stickers_terms.php';
+require __DIR__.'/required_idempotency_keys.php';
+
 require __DIR__."/client_tokens.php";
 
 require __DIR__."/chats.php";
@@ -176,6 +181,7 @@ require __DIR__.'/business_account_modes.php';
 require __DIR__.'/templates.php';
 
 require __DIR__.'/campaigns.php';
+require __DIR__.'/open_responses.php';
 require __DIR__.'/campaign_followups.php';
 require __DIR__.'/campaign_segments_drip.php';
 require __DIR__.'/raw_parity.php';
