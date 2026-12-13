@@ -461,7 +461,7 @@ async fn platform_campaign_drafts_open_fields_and_recipient_contracts_native_wir
         "DELETE",
         "/platform/campaigns/campaign?projectId=project",
         None,
-        json!({"data":{"deleted":true}}),
+        json!({"data":{"removed":true}}),
         client
             .campaigns()
             .delete("campaign", &params, RequestOptions::default())
@@ -508,7 +508,9 @@ async fn platform_campaign_drafts_open_fields_and_recipient_contracts_native_wir
 }
 #[tokio::test]
 async fn platform_campaign_lifecycle_payloads_and_reported_conversions_native_wire() {
-    let body: PlatformCampaignPayload = [("projectId".into(), json!("project"))].into();
+    let body = PlatformCampaignParameters {
+        project_id: "project".into(),
+    };
     wire_team!(
         client,
         "POST",
@@ -530,30 +532,30 @@ async fn platform_campaign_lifecycle_payloads_and_reported_conversions_native_wi
         "POST",
         "/platform/campaigns/campaign/pause",
         Some(json!({"projectId":"project"})),
-        json!({"data":{"operationId":"operation"}}),
+        json!({"data":{"id":"campaign","status":"paused","operationId":"operation"}}),
         client
             .campaigns()
-            .pause("campaign", Some(&body), RequestOptions::default())
+            .pause("campaign", &body, RequestOptions::default())
     );
     wire_team!(
         client,
         "POST",
         "/platform/campaigns/campaign/resume",
         Some(json!({"projectId":"project"})),
-        json!({"data":{"operationId":"operation"}}),
+        json!({"data":{"id":"campaign","status":"paused","operationId":"operation"}}),
         client
             .campaigns()
-            .resume("campaign", Some(&body), RequestOptions::default())
+            .resume("campaign", &body, RequestOptions::default())
     );
     wire_team!(
         client,
         "POST",
         "/platform/campaigns/campaign/stop",
         Some(json!({"projectId":"project"})),
-        json!({"data":{"operationId":null}}),
+        json!({"data":{"id":"campaign","status":"cancelled","operationId":null}}),
         client
             .campaigns()
-            .stop("campaign", Some(&body), RequestOptions::default())
+            .stop("campaign", &body, RequestOptions::default())
     );
     wire_team!(
         client,
@@ -563,34 +565,44 @@ async fn platform_campaign_lifecycle_payloads_and_reported_conversions_native_wi
         json!({"data":{"archived":true}}),
         client
             .campaigns()
-            .archive("campaign", Some(&body), RequestOptions::default())
+            .archive("campaign", &body, RequestOptions::default())
     );
     wire_team!(
         client,
         "POST",
         "/platform/campaigns/campaign/duplicate",
-        Some(json!({"projectId":"project"})),
-        json!({"data":{"id":"copy"}}),
-        client
-            .campaigns()
-            .duplicate("campaign", Some(&body), RequestOptions::default())
+        Some(json!({"projectId":"project","name":"Copy"})),
+        json!({"data":campaign()}),
+        client.campaigns().duplicate(
+            "campaign",
+            &DuplicatePlatformCampaignRequest {
+                project_id: "project".into(),
+                name: Some("Copy".into()),
+            },
+            RequestOptions::default(),
+        )
     );
     wire_team!(
         client,
         "POST",
         "/platform/campaigns/campaign/requeue",
-        Some(json!({"projectId":"project"})),
+        Some(json!({"projectId":"project","includeSkippedError":true})),
         json!({"data":{"requeued":1}}),
-        client
-            .campaigns()
-            .requeue("campaign", Some(&body), RequestOptions::default())
+        client.campaigns().requeue(
+            "campaign",
+            &RequeuePlatformCampaignRequest {
+                project_id: "project".into(),
+                include_skipped_error: Some(true),
+            },
+            RequestOptions::default(),
+        )
     );
     wire_team!(
         client,
         "POST",
         "/platform/campaigns/campaign/reschedule",
         Some(json!({"projectId":"project","scheduledAt":null})),
-        json!({"data":{"operationId":"operation"}}),
+        json!({"data":{"id":"campaign","status":"paused","operationId":"operation"}}),
         client.campaigns().reschedule(
             "campaign",
             &ReschedulePlatformCampaignRequest {
@@ -685,13 +697,12 @@ fn follow_up_contract_models_and_sparse_timing() {
             .keys()
             .collect::<std::collections::BTreeSet<_>>()
     );
-    assert!(serde_json::from_value::<CampaignFollowUp>(
-        json!({"message":{"type":"image","text":"invalid"}})
-    )
-    .is_err());
-    assert!(
-        serde_json::from_value::<CampaignFollowUp>(json!({"message":{"type":"template"}})).is_err()
-    );
+    let later: CampaignFollowUp =
+        serde_json::from_value(json!({"message":{"type":"image","url":"later"}})).unwrap();
+    assert!(matches!(
+        later.message,
+        CampaignFollowUpMessage::Unrecognized(_)
+    ));
 }
 #[tokio::test]
 async fn receipt_timed_follow_up_native_campaign_requests_and_optional_responses() {

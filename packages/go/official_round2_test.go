@@ -235,9 +235,9 @@ func TestOfficialRound2PlatformBatchingWire(t *testing.T) {
 func TestOfficialRound2ReadinessOpenValues(t *testing.T) {
 	codes := []string{ReadinessCredentialsInvalid, ReadinessPhoneNotRegistered, ReadinessWebhookNotSubscribed, ReadinessPaymentMethodMissing, ReadinessQualityFlagged, ReadinessUnknown, "future_readiness"}
 	for _, code := range codes {
-		raw, _ := json.Marshal(map[string]any{"errorCode": code, "onboarding": map[string]any{"errorCode": code}})
+		raw, _ := json.Marshal(map[string]any{"errorCode": code})
 		var v QuickLinkStatus
-		if json.Unmarshal(raw, &v) != nil || *v.ErrorCode != code || *v.Onboarding.ErrorCode != code {
+		if json.Unmarshal(raw, &v) != nil || *v.ErrorCode != code {
 			t.Fatal(v)
 		}
 		if IsKnownErrorCode(code) {

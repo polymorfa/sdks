@@ -113,7 +113,7 @@ async fn participant_group_and_client_calls_need_no_dummy_fields_and_preserve_vi
     let client = MessagingClient::new(
         Credential::client_token("pmfa_ct_Zml4dHVyZQ").unwrap(),
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             max_network_retries: 0,
             ..Default::default()
         },

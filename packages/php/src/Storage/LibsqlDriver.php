@@ -4,10 +4,7 @@ declare(strict_types=1);
 
 namespace Polymorfa\Storage;
 
-/** Borrowed official turso/libsql Connection. The optional driver requires PHP8.3+FFI.
- * Source verified at 4f6c5669ee844074865a1ea4935d5440ebd28571.
- * Checked execute() handles BEGIN/COMMIT/ROLLBACK; no administrative REST claim.
- */
+/** Uses a connection that your application opened with the official turso/libsql package, which needs PHP 8.3 and FFI. */
 final class LibsqlDriver implements SqlDriver
 {
     /** @var (\Closure(string,list<string|int|float|bool|null>):mixed)|null */ private ?\Closure $execute;

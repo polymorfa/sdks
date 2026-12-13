@@ -9,17 +9,17 @@ import (
 // linked_devices ID, never the event UUID. Length checks belong to downloaders.
 type DirectHistorySyncCommon struct {
 	webhookPayloadBase
-	Delivery                 string              `json:"delivery"`
-	WhatsAppIDs              WhatsAppMessageIDs  `json:"whatsapp_ids"`
-	OriginalWhatsAppIDs      *WhatsAppMessageIDs `json:"original_whatsapp_ids,omitempty"`
-	WhatsAppID               string              `json:"whatsapp_id,omitempty"`
-	OriginalWhatsAppID       string              `json:"original_whatsapp_id,omitempty"`
-	SyncType                 string              `json:"syncType"`
-	ChunkOrder               *uint64             `json:"chunkOrder,omitempty"`
-	Progress                 *int                `json:"progress,omitempty"`
-	FileLength               uint64              `json:"fileLength"`
-	OldestMessageAt          *string             `json:"oldestMessageAt,omitempty"`
-	PeerDataRequestSessionID *string             `json:"peerDataRequestSessionId,omitempty"`
+	Delivery                    string              `json:"delivery"`
+	WhatsAppIDs                 WhatsAppMessageIDs  `json:"whatsapp_ids"`
+	OriginalWhatsAppIDs         *WhatsAppMessageIDs `json:"original_whatsapp_ids,omitempty"`
+	WhatsAppID                  string              `json:"whatsapp_id,omitempty"`
+	OriginalWhatsAppID          string              `json:"original_whatsapp_id,omitempty"`
+	SyncType                    string              `json:"syncType"`
+	ChunkOrder                  *uint64             `json:"chunkOrder,omitempty"`
+	Progress                    *int                `json:"progress,omitempty"`
+	FileLength                  uint64              `json:"fileLength"`
+	OldestMessageAt             *string             `json:"oldestMessageAt,omitempty"`
+	PeerDataRequestConnectionID *string             `json:"peerDataRequestConnectionId,omitempty"`
 }
 type DirectHistorySyncMedia struct {
 	Type          string  `json:"type"`

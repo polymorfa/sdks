@@ -1,4 +1,4 @@
-//! The merged hosted-history contract. Access remains gated by API enrollment and HMS.
+//! Hosted chats and messages. Reads need HMS on the Connection.
 use crate::{
     models::{
         ConversationIdentity, MessageTransport, SuccessEnvelope, SuccessResponse,
@@ -9,25 +9,37 @@ use crate::{
 };
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum HistoryChatKind {
     Direct,
     Group,
     Channel,
     Broadcast,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum MessageDirection {
     Inbound,
     Outbound,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum HistoryOrder {
     Desc,
     Asc,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct HistoryMessageSummary {
@@ -56,8 +68,9 @@ pub struct HistoryMedia {
     pub file_length: u64,
     pub url: String,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum HistoryMediaRetrievalState {
     Pending,
     Stored,
@@ -67,6 +80,9 @@ pub enum HistoryMediaRetrievalState {
     UnsupportedType,
     Failed,
     Cancelled,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct HistoryMediaRetrieval {
@@ -90,7 +106,7 @@ pub struct HistoryPollOption {
 #[serde(rename_all = "camelCase")]
 pub struct HistoryMessage {
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub order: Option<crate::official_round2::CloudOrder>,
+    pub order: Option<crate::official_api::CloudOrder>,
     #[serde(flatten)]
     pub summary: HistoryMessageSummary,
     pub conversation: HistoryConversation,
@@ -107,6 +123,16 @@ pub struct HistoryMessage {
     pub filename: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ptt: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sticker_type: Option<crate::stickers::StickerType>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<crate::webhook_payloads::StickerOrigin>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub emojis: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub accessibility_label: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sticker_pack: Option<crate::webhook_payloads::StickerPackMetadata>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub latitude: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -178,20 +204,28 @@ pub struct EditMessageRequest {
     pub transport: Option<MessageTransport>,
     pub text: String,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ServiceWindowState {
     Open,
     Closed,
     Unknown,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ServiceWindowReason {
     NotTracked,
     TrackingStarted,
     NotificationsInterrupted,
     IdentityUnlinked,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

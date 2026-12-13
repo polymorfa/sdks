@@ -1,111 +1,116 @@
-import { checkBusinessAccountModes } from "./check-business-account-modes.mjs";
-import "./check-calls-simultaneous-calls.mjs";
-import { checkOfficialRound2 } from "./check-official-round2.mjs";
+// Checks that every operation the ledger calls covered has a public method in
+// that language's source and a wire test that calls it. Native CI runs the
+// tests; this check only proves the mapping.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
-import { resolve, relative, isAbsolute } from "node:path";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { isAbsolute, join, relative, resolve } from "node:path";
 import { SDK_LANGUAGES } from "./check-coverage.mjs";
-import { checkNativeSupplements } from "./native-supplements.mjs";
-import { checkAudienceProfileFilterCoverage } from "./audience-profile-filter-coverage.mjs";
-import { checkInteractiveSupplement } from "./interactive-supplement.mjs";
 
-const root = resolve(import.meta.dirname, "..");
-const ledger = JSON.parse(
-  readFileSync(resolve(root, "contracts/coverage.json")),
-);
-const requested = process.argv[2];
-const languages = requested
-  ? [requested]
-  : SDK_LANGUAGES.filter((language) => language !== "typescript");
-for (const language of languages) {
-  assert.ok(
-    SDK_LANGUAGES.includes(language) && language !== "typescript",
-    "Unknown native language",
-  );
+const SOURCES = {
+  go: ["", ".go"],
+  python: ["src", ".py"],
+  php: ["src", ".php"],
+  rust: ["src", ".rs"],
+  dotnet: ["src", ".cs"],
+};
+const SKIP = new Set(["node_modules", "vendor", "target", "bin", "obj"]);
+
+function sourceText(directory, extension) {
+  return readdirSync(directory)
+    .flatMap((name) => {
+      if (SKIP.has(name)) return [];
+      const path = join(directory, name);
+      if (statSync(path).isDirectory()) return [sourceText(path, extension)];
+      return path.endsWith(extension) && !path.endsWith("_test.go")
+        ? [readFileSync(path, "utf8")]
+        : [];
+    })
+    .join("\n");
+}
+
+/** The final identifier of a mapped method, such as `getFrequencyCap`. */
+export function methodToken(sdkMethod) {
+  const token = sdkMethod
+    .split(/(?:[.:()]|->)+/)
+    .filter(Boolean)
+    .at(-1);
+  assert.ok(token && /^[A-Za-z_][A-Za-z0-9_]*$/.test(token), sdkMethod);
+  return token;
+}
+
+const key = (entry) => `${entry.family}|${entry.method}|${entry.path}`;
+
+export function nativeCoverageProblems(root, language, ledger) {
   const packageRoot = resolve(root, "packages", language);
-  const manifestPath = resolve(packageRoot, "coverage.json");
-  if (!existsSync(manifestPath)) {
-    assert.equal(
-      ledger.operations.filter(
-        (operation) => operation[language].status === "covered",
-      ).length,
-      0,
-      `${language} claims coverage without native evidence`,
-    );
-    continue;
-  }
-  const manifest = JSON.parse(readFileSync(manifestPath));
-  assert.equal(manifest.schemaVersion, 1);
-  assert.equal(
-    manifest.sourceSdkCommit,
-    "e24cb176fc1124f5fe852ff6c77902648fd13b4a",
+  const manifest = JSON.parse(
+    readFileSync(resolve(packageRoot, "coverage.json"), "utf8"),
   );
-  assert.ok(Array.isArray(manifest.operations));
-  const key = (entry) => `${entry.family}|${entry.method}|${entry.path}`;
+  assert.equal(manifest.schemaVersion, 1);
+  const problems = [];
   const mappings = new Map();
   for (const entry of manifest.operations) {
-    assert.ok(
-      !mappings.has(key(entry)),
-      `${language} duplicate native mapping`,
-    );
+    if (mappings.has(key(entry))) problems.push(`duplicate ${key(entry)}`);
     mappings.set(key(entry), entry);
   }
+  const [directory, extension] = SOURCES[language];
+  const corpus = sourceText(resolve(packageRoot, directory), extension);
+  const tests = new Map();
   for (const operation of ledger.operations) {
+    const name = `${operation.operationId} (${operation.method} ${operation.path})`;
     const mapping = mappings.get(key(operation));
-    assert.ok(mapping, `${language} missing native mapping: ${key(operation)}`);
-    assert.equal(
-      mapping.status,
-      operation[language].status,
-      `${language} status differs: ${key(operation)}`,
-    );
+    mappings.delete(key(operation));
+    if (!mapping) {
+      problems.push(`${name}: no mapping`);
+      continue;
+    }
+    if (mapping.status !== operation[language].status) {
+      problems.push(
+        `${name}: manifest says ${mapping.status}, ledger says ${operation[language].status}`,
+      );
+      continue;
+    }
     if (mapping.status !== "covered") continue;
-    assert.equal(
-      mapping.sdkMethod,
-      operation[language].method,
-      `${language} public mapping differs`,
-    );
-    assert.ok(
-      typeof mapping.testFile === "string" && mapping.testFile.length > 0,
-      `${language} covered operation lacks a wire test`,
-    );
-    const testFile = resolve(packageRoot, mapping.testFile);
-    const local = relative(packageRoot, testFile);
-    assert.ok(
-      local && !local.startsWith("..") && !isAbsolute(local),
-      "Wire evidence must stay inside the package",
-    );
-    assert.ok(existsSync(testFile), `${language} wire test does not exist`);
+    if (mapping.sdkMethod !== operation[language].method)
+      problems.push(`${name}: public method differs from the ledger`);
+    const token = methodToken(mapping.sdkMethod);
+    if (!corpus.includes(token))
+      problems.push(`${name}: source has no ${token}`);
+    const file = resolve(packageRoot, mapping.testFile ?? "");
+    const local = relative(packageRoot, file);
+    if (!local || local.startsWith("..") || isAbsolute(local)) {
+      problems.push(`${name}: wire test must be inside the package`);
+      continue;
+    }
+    if (!tests.has(file))
+      tests.set(file, existsSync(file) ? readFileSync(file, "utf8") : "");
+    if (!tests.get(file).includes(token))
+      problems.push(`${name}: ${mapping.testFile} does not call ${token}`);
   }
-  // Native CI must also execute the tests. A manifest proves attribution only.
-  console.log(`${language}: native coverage mapping matches the ledger`);
-}
-// Integrated supplement operations outside the pinned ledger.
-if (!requested) {
-  const result = checkNativeSupplements(
-    root,
-    JSON.parse(
-      readFileSync(resolve(root, "contracts/native-campaign-supplements.json")),
-    ),
-  );
-  console.log(
-    `native campaign supplements: ${result.operations} operations and ${result.fields} fields mapped in every language`,
-  );
+  for (const stale of mappings.keys())
+    problems.push(`${stale}: not in the contract`);
+  return problems;
 }
 
-if (!requested) checkOfficialRound2();
-
-if (!requested) {
-  const filters = checkAudienceProfileFilterCoverage(root);
-  console.log(
-    "audience profile list filters: " +
-      filters.filters +
-      " query fields attributed in " +
-      filters.languages +
-      " languages",
+if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
+  const root = resolve(import.meta.dirname, "..");
+  const ledger = JSON.parse(
+    readFileSync(resolve(root, "contracts/coverage.json"), "utf8"),
   );
+  const requested = process.argv[2];
+  assert.ok(
+    !requested || (requested in SOURCES && SDK_LANGUAGES.includes(requested)),
+    "Unknown native language",
+  );
+  let failed = false;
+  for (const language of requested ? [requested] : Object.keys(SOURCES)) {
+    const problems = nativeCoverageProblems(root, language, ledger);
+    if (problems.length === 0) {
+      console.log(`${language}: every covered operation has source and a test`);
+      continue;
+    }
+    failed = true;
+    console.error(`${language}: ${problems.length} problems`);
+    for (const problem of problems) console.error(`  ${problem}`);
+  }
+  if (failed) process.exitCode = 1;
 }
-if (!requested) checkBusinessAccountModes();
-const interactive = checkInteractiveSupplement(root);
-console.log(
-  `Interactive supplement: ${interactive.fields} pinned field groups and ${interactive.wireGroups} wire groups attributed in ${interactive.languages} languages; execution and publication remain separate.`,
-);

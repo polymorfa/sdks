@@ -12,7 +12,36 @@ public sealed record EventConversation(string Id, string? PhoneNumber = null, st
 public sealed record NativeFlowResponse(string Name, string ParamsJson, int? Version = null);
 public sealed record ReplyChoice(string Kind, string Id);
 public sealed record PollOption(string Name, string Hash);
-public sealed record LinkedDeviceMessagePayload(string Id, [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, EventConversation Conversation, bool FromMe, long Timestamp, string PushName, bool IsGroup, string Type, string? Text = null, string? Caption = null, string? MimeType = null, bool? Ptt = null, string? Filename = null, double? Latitude = null, double? Longitude = null, string? DisplayName = null, string? Title = null, string? Reaction = null, string? ReactionTo = null, string? RevokedId = null, string? Media = null, string? MediaUrl = null, bool? Edited = null, IReadOnlyList<PollOption>? PollOptions = null, bool? Unavailable = null, string? UnavailableReason = null, NativeFlowResponse? NativeFlowResponse = null, ReplyChoice? ReplyChoice = null, string? ParentMessageId = null, [property: JsonPropertyName("whatsapp_id")] string? WhatsAppId = null)
+/// <summary>Media details shared by linked-device message events. Every field is optional.</summary>
+public abstract record MessageMediaDetails
+{
+    public StickerType? StickerType { get; init; }
+    /// <summary><c>avatar</c> or <c>ai</c> when WhatsApp generated the sticker.</summary>
+    public string? Origin { get; init; }
+    public IReadOnlyList<string>? Emojis { get; init; }
+    public string? AccessibilityLabel { get; init; }
+    public StickerPackMetadata? StickerPack { get; init; }
+    /// <summary>Width in pixels.</summary>
+    public int? Width { get; init; }
+    /// <summary>Height in pixels.</summary>
+    public int? Height { get; init; }
+    /// <summary>Audio or video duration in seconds.</summary>
+    public double? Seconds { get; init; }
+    /// <summary>Voice note waveform, up to 64 samples from 0 to 1.</summary>
+    public IReadOnlyList<double>? Waveform { get; init; }
+    public int? PageCount { get; init; }
+    public MediaThumbnail? Thumbnail { get; init; }
+    public LinkPreview? LinkPreview { get; init; }
+    public MessageAssociation? Association { get; init; }
+    /// <summary><c>hd</c> on the HD half of a pair, <c>standard</c> on the message it replaces.</summary>
+    public string? Quality { get; init; }
+}
+/// <summary>A small preview image encoded as base64.</summary>
+public sealed record MediaThumbnail(string ContentType, string Data, int? Width = null, int? Height = null);
+public sealed record LinkPreview(string Url, string? Title = null, string? Description = null, string? PreviewType = null, MediaThumbnail? Thumbnail = null);
+/// <summary>Links a message to its album, HD pair or other parent message.</summary>
+public sealed record MessageAssociation(string Type, string? ParentMessageId = null);
+public sealed record LinkedDeviceMessagePayload(string Id, [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, EventConversation Conversation, bool FromMe, long Timestamp, string PushName, bool IsGroup, string Type, string? Text = null, string? Caption = null, string? MimeType = null, bool? Ptt = null, string? Filename = null, double? Latitude = null, double? Longitude = null, string? DisplayName = null, string? Title = null, string? Reaction = null, string? ReactionTo = null, string? RevokedId = null, string? Media = null, string? MediaUrl = null, bool? Edited = null, IReadOnlyList<PollOption>? PollOptions = null, bool? Unavailable = null, string? UnavailableReason = null, NativeFlowResponse? NativeFlowResponse = null, ReplyChoice? ReplyChoice = null, string? ParentMessageId = null, [property: JsonPropertyName("whatsapp_id")] string? WhatsAppId = null) : MessageMediaDetails
 {
     [JsonExtensionData] public Dictionary<string, JsonElement>? AdditionalFields { get; init; }
 }
@@ -24,7 +53,7 @@ public sealed record CloudMessagePayload(string Id, [property: JsonPropertyName(
 {
     [JsonExtensionData] public Dictionary<string, JsonElement>? AdditionalFields { get; init; }
 }
-public sealed record MessageSentPayload(string Id, [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, EventConversation Conversation, string Type, long Timestamp, [property: JsonPropertyName("whatsapp_id")] string? WhatsAppId = null);
+public sealed record MessageSentPayload(string Id, [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, EventConversation Conversation, string Type, long Timestamp, [property: JsonPropertyName("whatsapp_id")] string? WhatsAppId = null) : MessageMediaDetails;
 public sealed record MetaPricingReport(bool? Billable = null, [property: JsonPropertyName("pricing_model")] string? PricingModel = null, string? Category = null, string? Type = null);
 public sealed record AcknowledgedMessage(string Id, [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, [property: JsonPropertyName("whatsapp_id")] string? WhatsAppId = null);
 public sealed record MessageAckPayload(IReadOnlyList<AcknowledgedMessage> Messages, EventConversation Conversation, string Type, long Timestamp, IdentityReference? From = null, IdentityReference? Sender = null, MetaPricingReport? Pricing = null);
@@ -61,7 +90,16 @@ public sealed record CallParticipantLeftPayload(string CallId, string Participan
 public sealed record CallConnection(string Id, string Participant, string Transport);
 public sealed record CallConnectionJoinedPayload(string CallId, CallConnection Connection);
 public sealed record CallConnectionLeftPayload(string CallId, string ConnectionId, string Participant, string Reason);
-public sealed record NewsletterUpdatePayload(string Id, string Action, bool? Muted = null);
+/// <summary>SourceTimestamp is the ISO 8601 time WhatsApp reported. The event timestamp is when Polymorfa sent the event.</summary>
+public sealed record NewsletterUpdatePayload(string Id, string Action, bool? Muted = null, string? SourceTimestamp = null, IReadOnlyList<NewsletterMessageObservation>? Messages = null, NewsletterMilestone? Milestone = null);
+public sealed record NewsletterMessageReference(string Id, [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds);
+public sealed record NewsletterViewCount(long Count, string? Type = null);
+/// <summary>Counts WhatsApp reported for one channel post. Position is the post's place in the channel, not a message ID.</summary>
+public sealed record NewsletterMessageObservation(long Position, NewsletterMessageReference? Message = null, string? Timestamp = null, IReadOnlyList<NewsletterViewCount>? ViewCounts = null, long? Forwards = null, IReadOnlyDictionary<string, long>? ReactionCounts = null);
+/// <summary>Position is absent for channel milestones such as follower counts.</summary>
+public sealed record NewsletterMilestone(string Type, long Value, long? Position = null, string? ReactionCode = null);
+/// <summary>A change to a saved sticker. Times are Unix milliseconds.</summary>
+public sealed record StickerUpdatePayload(string Kind, long Timestamp, string? FileSha256 = null, bool? Favorite = null, long? LastStickerSentTs = null, bool? FromFullSync = null, string? RequestId = null, string? Status = null, string? Media = null, StickerDescriptor? Descriptor = null, StickerType? StickerType = null, IReadOnlyList<string>? Emojis = null, string? AccessibilityLabel = null);
 public sealed record BlocklistChange(string Action, string Id, string? PhoneNumber = null, string? Bsuid = null, string? Username = null);
 public sealed record BlocklistUpdatePayload(string Action, IReadOnlyList<BlocklistChange> Changes);
 public sealed record LabelsUpdatePayload(string Action, string? LabelId = null, IdentityReference? From = null, string? Label = null, string? Name = null, int? Color = null, int? OrderIndex = null, bool? Deleted = null, bool? Labeled = null, long? ObservedAt = null, string? MessageId = null, bool? Starred = null);
@@ -110,8 +148,16 @@ public sealed record CampaignResumedPayload(string CampaignId, long SentCount, l
 public sealed record CampaignCompletedPayload(string CampaignId, long SentCount, long DeliveredCount, long ReadCount, long FailedCount, long SkippedCount, long ResponseCount, long CompletedAt, long DurationMs);
 public sealed record CampaignFailedPayload(string CampaignId, string Reason, long FailedAt);
 public sealed record CampaignStoppedPayload(string CampaignId, long SentCount, long AbandonedCount, long StoppedAt);
-public sealed record CampaignRecipientSentPayload(string CampaignId, string RecipientId, string Phone, string ConnectionKey, string ExternalMessageId, string VariantKey, int Attempt);
-public sealed record CampaignRecipientFailedPayload(string CampaignId, string RecipientId, string Phone, int Attempts, string Error, long FailedAt);
+public sealed record CampaignRecipientSentPayload(string CampaignId, string RecipientId, string Phone, string ConnectionKey, string ExternalMessageId, string VariantKey, int Attempt, int? MessageIndex = null);
+/// <summary>DeliveredAt is the Unix time in seconds of the first delivery receipt.</summary>
+public sealed record CampaignRecipientDeliveredPayload(string CampaignId, string RecipientId, string Phone, string ConnectionKey, string ExternalMessageId, long DeliveredAt);
+/// <summary>ReadAt is the Unix time in seconds of the first read receipt.</summary>
+public sealed record CampaignRecipientReadPayload(string CampaignId, string RecipientId, string Phone, string ConnectionKey, string ExternalMessageId, long ReadAt);
+/// <summary>RepliedAt is the Unix time in seconds of the first reply. ResponseMs counts from the send to that reply.</summary>
+public sealed record CampaignRecipientRepliedPayload(string CampaignId, string RecipientId, string Phone, string ConnectionKey, string? ExternalMessageId, long RepliedAt, long ResponseMs);
+/// <summary>OpenedAt is the Unix time in seconds of this recipient's first open of the link.</summary>
+public sealed record CampaignRecipientLinkOpenedPayload(string CampaignId, string RecipientId, string LinkKey, long OpenedAt);
+public sealed record CampaignRecipientFailedPayload(string CampaignId, string RecipientId, string Phone, int Attempts, string Error, long FailedAt, int? MessageIndex = null);
 /// <summary>SkippedAt is Unix milliseconds. Optional sequence positions include zero.</summary>
 public sealed record CampaignRecipientSkippedPayload(string CampaignId, string RecipientId, string Phone, string Reason, long SkippedAt)
 {

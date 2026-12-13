@@ -63,7 +63,7 @@ $history = [];
 $client = new Polymorfa\Client($credential, http:mocked([jsonResponse(['data' => [],'page' => ['hasMore' => true,'nextOffset' => '1','highWatermark' => '2']]),jsonResponse(['data' => [],'page' => ['hasMore' => false,'nextOffset' => null,'highWatermark' => '2']])], $history));
 $indexed = $client->events->list(['afterOffset' => '0']);
 check($indexed instanceof Polymorfa\IndexedEventPage && $indexed->nextPage()->highWatermark === '2', 'Indexed event next page');
-check((string)$history[1]['request']->getUri() === 'https://api.polymorfa.com/platform/events?afterOffset=1', 'Offset query advancement');
+check((string)$history[1]['request']->getUri() === 'https://eu.messaging.polymorfa.com/platform/events?afterOffset=1', 'Offset query advancement');
 foreach ([['hasMore' => true,'nextOffset' => '0','highWatermark' => '2'],['hasMore' => true,'nextOffset' => '3','highWatermark' => '2'],['hasMore' => false,'nextOffset' => '1','highWatermark' => '2']] as $invalid) {
     $history = [];
     $client = new Polymorfa\Client($credential, http:mocked([jsonResponse(['data' => [],'page' => $invalid])], $history));

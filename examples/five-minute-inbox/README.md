@@ -7,7 +7,7 @@ you write is two files: the handler route (about 20 lines) and the page
 | Step | What you do                                                                                                      | Time |
 | ---- | ---------------------------------------------------------------------------------------------------------------- | ---- |
 | 1    | `npm install @polymorfa/sdk @polymorfa/nextjs @polymorfa/ui-kit`                                                 | 30 s |
-| 2    | Copy `.env.example` to `.env.local` and fill in the API key, session and webhook secret                          | 60 s |
+| 2    | Copy `.env.example` to `.env.local` and fill in the API key, Connection and webhook secret                       | 60 s |
 | 3    | Add `app/api/polymorfa/[...route]/route.ts`                                                                      | 90 s |
 | 4    | Add `app/inbox/page.tsx`                                                                                         | 30 s |
 | 5    | Point a webhook at `https://<your-host>/api/polymorfa/webhooks`, run `npm run dev`, send a message to the number | 60 s |
@@ -27,6 +27,3 @@ number. Webhook setup assumes a public URL (for example a deployed preview).
   one in the browser (`document.cookie = "demo_user=ada"`) to sign in.
 - The API key stays on the server. The browser gets a short-lived client
   token, refreshed before it expires.
-
-The packages are not published yet; inside this repository, link the
-workspaces.

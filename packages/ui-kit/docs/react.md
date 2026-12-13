@@ -55,8 +55,8 @@ a local cache, pass `createStoreInboxSource(store, { backend })` from
 `@polymorfa/ui-kit/store`. Every part takes `className` and `classNames` for its
 slots and follows `appearance`, including `unstyled`.
 
-`<CampaignComposer/>` is not included: campaign creation needs a server
-credential, so it belongs behind a handler route that does not exist yet.
+There is no campaign component. Creating a campaign needs a server credential,
+so build it on your server.
 
 ```tsx
 import { MessageList, PolymorfaProvider } from "@polymorfa/ui-kit/react";
@@ -88,8 +88,13 @@ the user sends a message.
 ```tsx
 import { GroupDetails, NewChat } from "@polymorfa/ui-kit/react";
 
-<NewChat onOpen={(conversation) => inbox.open(conversation)} onClose={close} />
-<GroupDetails groupId="120363012345678901" selfId={accountUserId} />
+<>
+  <NewChat
+    onOpen={(conversation) => inbox.open(conversation)}
+    onClose={close}
+  />
+  <GroupDetails groupId="120363012345678901" selfId={accountUserId} />
+</>;
 ```
 
 `<NewChat groups={false}/>` hides New group. Pass `contacts` or `groups` to
@@ -121,9 +126,6 @@ Chats/Calls switch when the grant allows `read_calls`.
 ```
 
 Pass `source` for your own backend, or `onCall` to place calls yourself.
-The regional call-history API is a separate deployment dependency. Until it
-is configured, the default source reports an error; pass `source` for local
-sample data or your own authorized records.
 
 ## Chat
 
@@ -393,18 +395,18 @@ An unstyled provider skips the bundled stylesheet.
 search, unread/draft/archive filters, observed receipts, pinned ordering and
 keyboard navigation. Supply both `actions` and `onAction` to show authorized
 WhatsApp mutations; errors keep the observed state. There is no default mutation
-transport. [Read the list adapter contract](../../../docs/chat-components.md#controlled-conversation-list).
+transport.
 
 ## Inline chat workspace
 
-See [chat components](../../../docs/chat-components.md) for the inline `ChatWindow` /
-`pmfa-chat-window`, observed receipts, media, presentation filters and failure-preserving
-composer actions. History and sends remain owned by your authorized data source.
+`ChatWindow` and `<pmfa-chat-window>` show one conversation inside your page,
+with delivery receipts, media and filters. A failed send stays in the composer.
+Your data source reads the history and sends the messages.
 
 The composer offers a named Photos, Videos, Audio and Documents picker, plus
 voice notes and ready-media previews. React uses `attachmentKinds`; Web Components
 use `attachment-kinds`. Supply authorized upload/send adapters and disable media
-when uploading is unavailable. See [the chat guide](../../../docs/chat-components.md#compose-media).
+when uploading is unavailable.
 
 ### Chat additions
 
@@ -452,10 +454,6 @@ bundle. Template and other surfaces retain English fallback; caller overrides
 still win. Appearance slots include `messageToolbar`, `messageSearch`,
 `messageFilters`, `contentUnavailable`, `orderCart`, `orderHeader`, `orderItems`,
 `orderItem`, `orderToggle`, `chatDetails` and `chatDetailsField`.
-
-These additions do not provide private Console transports or imply that regional
-retained-contact CRUD, browser streaming, or replies and uploads from retained
-regional chats are publicly available.
 
 ### Host menus and contact avatars
 

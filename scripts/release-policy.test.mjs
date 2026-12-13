@@ -76,7 +76,9 @@ test("preview cannot claim acceptance or promote its receipt to nightly or stabl
       r.preview.apiSource.contracts.messaging.sha256 = "invalid";
     },
     (r) => {
-      r.preview.coverage.languages.go.incomplete = [];
+      // A gap in the counts must be named in the incomplete list.
+      r.preview.coverage.languages.go.counts.covered -= 1;
+      r.preview.coverage.languages.go.counts.missing += 1;
     },
     (r) => {
       r.channel = "nightly";
@@ -126,9 +128,8 @@ test("release source refuses a dirty, mismatched or unmerged revision", async ()
     "release-gate.mjs",
     "release-policy.mjs",
     "check-coverage.mjs",
-    "interactive-supplement.mjs",
-    "audience-profile-filter-coverage.mjs",
-    "native-supplements.mjs",
+    "route-tables.mjs",
+    "sync-contract.mjs",
   ])
     copyFileSync(
       new URL(`./${name}`, import.meta.url),
@@ -215,9 +216,8 @@ test("pack rejects foreign source and fingerprints before changing package input
     "release-gate.mjs",
     "release-policy.mjs",
     "check-coverage.mjs",
-    "interactive-supplement.mjs",
-    "audience-profile-filter-coverage.mjs",
-    "native-supplements.mjs",
+    "route-tables.mjs",
+    "sync-contract.mjs",
   ])
     copyFileSync(
       new URL(`./${name}`, import.meta.url),

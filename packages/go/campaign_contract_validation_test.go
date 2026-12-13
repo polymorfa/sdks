@@ -227,7 +227,7 @@ func TestCampaignContractUnionsAndRequiredModels(t *testing.T) {
 			t.Fatal(string(again))
 		}
 	}
-	for _, raw := range []string{`null`, `{}`, `{"kind":"unknown"}`, `{"kind":"buttons","body":"b","buttons":null}`, `{"kind":"flow_form","flowId":null,"body":"b","buttonText":"go","screen":"S"}`} {
+	for _, raw := range []string{`null`, `{}`, `{"kind":"buttons","body":"b","buttons":null}`, `{"kind":"flow_form","flowId":null,"body":"b","buttonText":"go","screen":"S"}`} {
 		if _, e := decodeReplySend([]byte(raw)); e == nil {
 			t.Fatalf("accepted %s", raw)
 		}

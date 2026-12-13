@@ -30,7 +30,7 @@ internal static class Configuration41Tests
         foreach (var mode in new[] { "standard", "zero_knowledge" })
             await Team("GET", "/platform/connections/s", null, Envelope(ConnectionJson.Replace("zero_knowledge", mode)), async c => Check((await c.Connections.RetrieveAsync("s")).Data.Data.SignalMode is not null, "Immutable fact"));
         await Team("GET", "/platform/connections/s", null, Envelope(Change(ConnectionJson, "signalMode", null, true)), async c => Check((await c.Connections.RetrieveAsync("s")).Data.Data.SignalMode is null, "Legacy optional fact"));
-        await Team("GET", "/platform/connections/s", null, Envelope(Change(ConnectionJson, "signalMode", null)), c => InvalidResponse(async () => { await c.Connections.RetrieveAsync("s"); }));
+        await Team("GET", "/platform/connections/s", null, Envelope(Change(ConnectionJson, "signalMode", null)), async c => Check((await c.Connections.RetrieveAsync("s")).Data.Data.SignalMode is null, "Null signal mode"));
         var update = new UpdateConnectionRequest(new(Set: new(HistorySync: new(Delivery: HistorySyncDeliveryOverride.Descriptor))), 0);
         foreach (var messaging in new[] { false, true })
         {
@@ -38,25 +38,20 @@ internal static class Configuration41Tests
             if (messaging) await Messaging("PUT", "/platform/connections/s", expected, Envelope(ConnectionJson), async c => { await c.Connections.UpdateAsync("s", update); }, version: "2026-10-14");
             else await Team("PUT", "/platform/connections/s", expected, Envelope(ConnectionJson), async c => { await c.Connections.UpdateAsync("s", update); }, version: "2026-10-14");
         }
-        foreach (var config in new[] { Config.Replace("\"historySync.delivery\":\"platform\"", "\"historySync.delivery\":\"consent\""), Config.Replace("\"delivery\":\"descriptor\"", "\"delivery\":null") })
-            await Team("GET", "/platform/connection-configuration", null, Envelope(config, false), c => InvalidResponse(async () => { await c.Configuration.RetrieveAsync(); }));
+        await Team("GET", "/platform/connection-configuration", null, Envelope(Config.Replace("\"delivery\":\"descriptor\"", "\"delivery\":\"future\""), false), async c => { await c.Configuration.RetrieveAsync(); });
         await NoHttp(async (_, c) => { await c.Configuration.UpdateAsync(new(new(Set: new(HistorySync: new(Delivery: PatchValue<HistorySyncDeliveryOverride?>.Set(null)))), 0)); });
-        await NoHttp(async (_, c) => { await c.Configuration.UpdateAsync(new(new(Set: new(HistorySync: new(Delivery: (HistorySyncDeliveryOverride)1))), 0)); });
-        await Messaging("POST", "/messaging/quicklinks", "{}", Envelope(QuickLinkJson), async c => { await c.QuickLinks.CreateAsync(); });
+        await NoHttp(async (_, c) => { await c.Configuration.UpdateAsync(new(new(Set: new(HistorySync: new(Delivery: default(HistorySyncDeliveryOverride)))), 0)); });
+        await Messaging("POST", "/platform/quicklinks", "{}", Envelope(QuickLinkJson), async c => { await c.QuickLinks.CreateAsync(); });
         foreach (var mode in new[] { SignalCustodyMode.Standard, SignalCustodyMode.ZeroKnowledge })
         {
             var modeText = mode == SignalCustodyMode.Standard ? "standard" : "zero_knowledge";
-            await Messaging("POST", "/messaging/quicklinks", "{\"signalMode\":\"" + modeText + "\"}", Envelope(QuickLinkJson), async c => { await c.QuickLinks.CreateAsync(new(SignalMode: mode)); }, version: "2026-10-14");
-            await Messaging("POST", "/messaging/quicklinks", "{\"signalMode\":\"" + modeText + "\"}", Envelope(QuickLinkJson), async c => { await c.QuickLinks.CreateAsync(new(SignalMode: mode), new() { ApiVersion = "2026-09-22" }); });
+            await Messaging("POST", "/platform/quicklinks", "{\"signalMode\":\"" + modeText + "\"}", Envelope(QuickLinkJson), async c => { await c.QuickLinks.CreateAsync(new(SignalMode: mode)); }, version: "2026-10-14");
+            await Messaging("POST", "/platform/quicklinks", "{\"signalMode\":\"" + modeText + "\"}", Envelope(QuickLinkJson), async c => { await c.QuickLinks.CreateAsync(new(SignalMode: mode), new() { ApiVersion = "2026-09-22" }); });
         }
-        await Messaging("POST", "/messaging/quicklinks", "{\"configuration\":{\"historySync\":{\"consent\":\"force_off\",\"delivery\":\"descriptor\"}}}", Envelope(QuickLinkJson), async c => { await c.QuickLinks.CreateAsync(new(Configuration: new(HistorySync: new(Consent: "force_off", Delivery: HistorySyncDeliveryOverride.Descriptor)))); }, version: "2026-10-14");
-        await Messaging("POST", "/messaging/quicklinks", "{\"purpose\":\"add_method\",\"connection\":\"s\",\"connectionGoal\":\"hybrid\",\"addMethod\":\"linked_devices\"}", Envelope(QuickLinkJson.Replace("initial", "add_method")), async c => { await c.QuickLinks.CreateAsync(new(Purpose: "add_method", Connection: "s", AddMethod: "linked_devices", ConnectionGoal: "hybrid")); });
+        await Messaging("POST", "/platform/quicklinks", "{\"configuration\":{\"historySync\":{\"consent\":\"force_off\",\"delivery\":\"descriptor\"}}}", Envelope(QuickLinkJson), async c => { await c.QuickLinks.CreateAsync(new(Configuration: new(HistorySync: new(Consent: "force_off", Delivery: HistorySyncDeliveryOverride.Descriptor)))); }, version: "2026-10-14");
+        await Messaging("POST", "/platform/quicklinks", "{\"purpose\":\"add_method\",\"connection\":\"s\",\"connectionGoal\":\"hybrid\",\"addMethod\":\"linked_devices\"}", Envelope(QuickLinkJson.Replace("initial", "add_method")), async c => { await c.QuickLinks.CreateAsync(new(Purpose: "add_method", Connection: "s", AddMethod: "linked_devices", ConnectionGoal: "hybrid")); });
         foreach (var body in new[] { new CreateQuickLinkRequest(Connection: "s"), new CreateQuickLinkRequest(AddMethod: "linked_devices"), new CreateQuickLinkRequest(Purpose: "reauthorization"), new CreateQuickLinkRequest(Purpose: "add_method", Connection: "s"), new CreateQuickLinkRequest(Purpose: "add_method", Connection: "s", AddMethod: "linked_devices", SignalMode: SignalCustodyMode.Standard), new CreateQuickLinkRequest(Purpose: "add_method", Connection: "s", AddMethod: "linked_devices", CustomerId: Project), new CreateQuickLinkRequest(Purpose: "add_method", Connection: "s", AddMethod: "linked_devices", ExternalId: "external"), new CreateQuickLinkRequest(Purpose: "add_method", Connection: "s", AddMethod: "linked_devices", ConnectionGoal: "single"), new CreateQuickLinkRequest(SignalMode: PatchValue<SignalCustodyMode?>.Set(null)), new CreateQuickLinkRequest(Configuration: new(HistorySync: new(Delivery: PatchValue<HistorySyncDeliveryOverride?>.Set(null)))) })
             await NoHttp(async (c, _) => { await c.QuickLinks.CreateAsync(body); });
-        foreach (var alias in new[] { "signalMode", "zeroKnowledge", "signal_mode", "signalModeDefault", "signalRelay" })
-        {
-            try { JsonSerializer.Deserialize<QuickLinkConfiguration>("{\"" + alias + "\":false}", new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase }); throw new Exception("Reserved alias accepted"); } catch (JsonException) { Check(true, "Closed configuration"); }
-        }
         Console.WriteLine("PASS configuration41 actual GET/update and QuickLinkJson branch/version controls");
     }
 }

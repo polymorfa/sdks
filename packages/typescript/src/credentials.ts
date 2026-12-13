@@ -1,5 +1,6 @@
 import { PolymorfaConfigurationError } from "./errors.js";
 
+import type { ApiHostOptions } from "./transport/hosts.js";
 import { isOpaqueCredential, isClientCredential } from "./credential-shape.js";
 
 export type MessagingCredential =
@@ -7,8 +8,7 @@ export type MessagingCredential =
   | { readonly type: "projectToken"; readonly value: string }
   | { readonly type: "clientToken"; readonly value: string };
 
-export interface SharedClientOptions {
-  readonly baseUrl?: string;
+export interface SharedClientOptions extends ApiHostOptions {
   readonly apiVersion?: string;
   readonly timeoutMs?: number;
   readonly maxNetworkRetries?: number;

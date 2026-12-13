@@ -14,12 +14,12 @@ foreach ($ecPrincipals as $principal) {
     ecCheck($r->data['data']['capabilities'][0]['value'] === null && $r->data['data']['capabilities'][1]['value'] === false, 'Group nullable capability and Client support');
 }
 $ecPhone = ['connection' => 's','phone' => '+15555555555','online' => false,'devices' => [['deviceId' => 1],['deviceId' => 99]]];
-$ecTestingPath = '/messaging/s/phone';
+$ecTestingPath = '/messaging/testing/projects/project/connections/s/phone';
 $ecNine = [
  ['getGroupCapabilities','GET','/messaging/s/groups/g/capabilities',null,['success' => true,'data' => $ecCapabilities],fn (?Polymorfa\RequestOptions $o = null) => $ecMessaging->groups->getCapabilities('s', 'g', $o),200,'2026-09-22'],
- ['getTestingPhone','GET',$ecTestingPath,null,$ecPhone,fn (?Polymorfa\RequestOptions $o = null) => $ecMessaging->testing->getPhone('s', $o),200,'2026-09-22'],
- ['sendTestingPhoneMessage','POST',$ecTestingPath.'/messages',['to' => '+15555555555','text' => 'hello'],['connection' => 's','to' => '+15555555555','messageId' => null],fn (?Polymorfa\RequestOptions $o = null) => $ecMessaging->testing->sendPhoneMessage('s', ['to' => '+15555555555','text' => 'hello'], $o),202,'2026-09-22'],
- ['unlinkTestingPhoneDevice','POST',$ecTestingPath.'/devices/99/unlink',null,['connection' => 's','deviceId' => 99,'unlinked' => true],fn (?Polymorfa\RequestOptions $o = null) => $ecMessaging->testing->unlinkPhoneDevice('s', 99, $o),200,'2026-09-22'],
+ ['getTestingPhone','GET',$ecTestingPath,null,$ecPhone,fn (?Polymorfa\RequestOptions $o = null) => $ecMessaging->testing->getPhone('project', 's', $o),200,'2026-09-22'],
+ ['sendTestingPhoneMessage','POST',$ecTestingPath.'/messages',['to' => '+15555555555','text' => 'hello'],['connection' => 's','to' => '+15555555555','messageId' => null],fn (?Polymorfa\RequestOptions $o = null) => $ecMessaging->testing->sendPhoneMessage('project', 's', ['to' => '+15555555555','text' => 'hello'], $o),202,'2026-09-22'],
+ ['unlinkTestingPhoneDevice','POST',$ecTestingPath.'/devices/99/unlink',null,['connection' => 's','deviceId' => 99,'unlinked' => true],fn (?Polymorfa\RequestOptions $o = null) => $ecMessaging->testing->unlinkPhoneDevice('project', 's', 99, $o),200,'2026-09-22'],
  ['retryHistoryChunk','POST','/messaging/s/history/chunks/retry',['syncType' => 'FULL','chunkOrder' => 0,'regenerate' => false],['success' => true,'data' => ['requestId' => 'native-retry','status' => 'requested']],fn (?Polymorfa\RequestOptions $o = null) => $ecMessaging->historySync->requestChunkRetry('s', ['syncType' => 'FULL','chunkOrder' => 0,'regenerate' => false], $o),200,'2026-10-14'],
  ['deleteHistoryMedia','POST','/messaging/s/history/media/delete',['directPath' => '/mms/history/file','fileEncSha256' => '//////////////////////////////////////////8=','encHandle' => 'handle','companionMetaNonce' => 'nonce'],['success' => true,'data' => ['status' => 'deleted']],fn (?Polymorfa\RequestOptions $o = null) => $ecMessaging->historySync->deleteChunk('s', '/mms/history/file', str_repeat("\xff", 32), 'handle', 'nonce', $o),200,'2026-10-14'],
 ];
@@ -96,11 +96,11 @@ foreach ($ecPrincipals as $principal) {
 }
 // Handwritten sticker input. The returned resource id is a producer-valid 19-digit string.
 foreach ([false,true] as $animated) {
-    $descriptor = new Polymorfa\WhatsAppMediaSendDescriptor('sticker', '/mms/sticker/file', 'https://mmg.whatsapp.net/mms/sticker/file', str_repeat('k', 32), str_repeat('h', 32), str_repeat('e', 32), 19, 'image/webp', new Polymorfa\WhatsAppMediaSendMetadata(width:512, height:512, isAnimated:$animated));
-    $wire = ['directPath' => '/mms/sticker/file','url' => 'https://mmg.whatsapp.net/mms/sticker/file','mediaKey' => base64_encode(str_repeat('k', 32)),'fileSha256' => base64_encode(str_repeat('h', 32)),'fileEncSha256' => base64_encode(str_repeat('e', 32)),'fileLength' => 19,'mimeType' => 'image/webp','width' => 512,'height' => 512,'isAnimated' => $animated];
+    $descriptor = new Polymorfa\WhatsAppMediaSendDescriptor('sticker', '/mms/sticker/file', 'https://mmg.whatsapp.net/mms/sticker/file', str_repeat('k', 32), str_repeat('h', 32), str_repeat('e', 32), 19, 'image/webp', new Polymorfa\WhatsAppMediaSendMetadata(width:512, height:512, stickerType:$animated ? 'animated' : 'static'));
+    $wire = ['directPath' => '/mms/sticker/file','url' => 'https://mmg.whatsapp.net/mms/sticker/file','mediaKey' => base64_encode(str_repeat('k', 32)),'fileSha256' => base64_encode(str_repeat('h', 32)),'fileEncSha256' => base64_encode(str_repeat('e', 32)),'fileLength' => 19,'mimeType' => 'image/webp','width' => 512,'height' => 512,'stickerType' => $animated ? 'animated' : 'static'];
     $sent = ['id' => '1234567890123456789','whatsapp_ids' => ['linked_devices' => 'native-message'],'conversation' => ['id' => 'chat'],'timestamp' => '2026-10-16T00:00:00Z','status' => 'sent','type' => 'sticker','content' => ['sticker' => ['descriptor' => $wire]]];
     $r = $ecRun('POST', '/messaging/s/messages/send', ['conversation' => ['id' => 'chat'],'content' => ['sticker' => ['descriptor' => $wire]]], ['success' => true,'data' => $sent], fn () => $ecMessaging->messages->send('s', ['conversation' => ['id' => 'chat'],'content' => ['sticker' => ['descriptor' => $descriptor]]]), ['version' => '2026-10-14']);
-    ecCheck($r->data['data']['id'] === '1234567890123456789' && $r->data['data']['content']['sticker']['descriptor']->metadata->isAnimated === $animated, 'Sticker typed response/binary fields/id');
+    ecCheck($r->data['data']['id'] === '1234567890123456789' && $r->data['data']['content']['sticker']['descriptor']->metadata->stickerType === ($animated ? 'animated' : 'static'), 'Sticker typed response/binary fields/id');
 }
 $ecStickerWire = $wire;
 $ecStickerSent = $sent;

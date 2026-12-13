@@ -31,7 +31,7 @@ async fn team_and_project_webhook_public_methods_native_wire_contracts() {
         };
         let secret =
             json!({"version":1,"createdAt":"2026-10-11T12:00:00Z","previousValidUntil":null});
-        let webhook = json!({"batching":{"enabled":false,"maxEvents":100,"windowMs":1000},"id":"hook","teamId":"team","owner":if project { "project" } else { "team" },"projectId":if project { Some("project") } else { None },"url":"https://example.test/webhook","eventTypes":["message.received"],"enabled":true,"format":"native","retryPolicy":{"maximumAttempts":3,"backoff":"exponential","initialDelaySeconds":5},"headers":[{"name":"x-custom"}],"secret":secret,"createdAt":"2026-10-11T12:00:00Z","updatedAt":"2026-10-11T12:00:00Z"});
+        let webhook = json!({"batching":{"enabled":false,"maxEvents":100,"windowMs":1000},"id":"hook","teamId":"team","owner":if project { "project" } else { "team" },"projectId":if project { Some("project") } else { None },"url":"https://example.test/webhook","eventTypes":["message.received"],"enabled":true,"format":"native","retryPolicy":{"maximumAttempts":3,"backoff":"exponential","initialDelaySeconds":5},"headers":[{"name":"x-custom"}],"phoneOfflineStartDay":7,"secret":secret,"createdAt":"2026-10-11T12:00:00Z","updatedAt":"2026-10-11T12:00:00Z"});
         let (base, server) = support::wire(
             "GET",
             &format!("{prefix}/webhooks?enabled=true&eventType=message.received&limit=1"),
@@ -86,6 +86,7 @@ async fn team_and_project_webhook_public_methods_native_wire_contracts() {
                 name: "x-custom".into(),
                 value: "configured-value".into(),
             }]),
+            phone_offline_start_day: Some(9),
         };
         webhook_wire!(
             project,
@@ -93,7 +94,7 @@ async fn team_and_project_webhook_public_methods_native_wire_contracts() {
             "POST",
             "/webhooks",
             Some(
-                json!({"url":"https://example.test/webhook","eventTypes":["message.received"],"retryPolicy":{"maximumAttempts":3,"backoff":"exponential","initialDelaySeconds":5},"headers":[{"name":"x-custom","value":"configured-value"}]})
+                json!({"url":"https://example.test/webhook","eventTypes":["message.received"],"retryPolicy":{"maximumAttempts":3,"backoff":"exponential","initialDelaySeconds":5},"headers":[{"name":"x-custom","value":"configured-value"}],"phoneOfflineStartDay":9})
             ),
             json!({"webhook":webhook,"operationId":null,"idempotency":receipt(),"secret":"fixture-signing-secret","secretAvailable":true}),
             resource,

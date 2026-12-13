@@ -51,7 +51,7 @@ async fn reply(socket: &mut TcpStream, status: u16, kind: &str, body: &str) {
 }
 fn options(base: String) -> ClientOptions {
     ClientOptions {
-        base_url: base,
+        base_url: Some(base),
         max_network_retries: 0,
         ..Default::default()
     }

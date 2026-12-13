@@ -19,7 +19,7 @@ UnavailableReason = Literal[
 ]
 EnforcementRung = Literal["none", "notify", "throttle", "block_cold", "suspend"]
 AppealState = Literal["none", "requested", "granted", "denied"]
-ExplanationGroup = Literal["direct_condition", "delivery", "connection", "conduct", "cadence"]
+ExplanationGroup = Literal["direct_condition", "delivery", "method", "conduct", "cadence"]
 FindingStatus = Literal["open", "acknowledged", "resolved", "not_measured"]
 FindingSeverity = Literal["info", "warning", "critical"]
 IncidentKind = Literal[
@@ -74,7 +74,7 @@ class ExplanationFactor(TypedDict):
 class ExplanationPenalties(TypedDict):
     conduct: float
     delivery: float
-    connection: float
+    method: float
     restriction: float
     total: float
 
@@ -512,10 +512,10 @@ class BanSafeObservations(Resource):
         )
 
     async def create_incident(
-        self, body: ReportIncident, *, options: RequestOptions
+        self, body: ReportIncident, *, options: RequestOptions = O
     ) -> ApiResponse[DataEnvelope[IncidentReceipt]]:
         return await self._request(
-            "POST", "/platform/bansafe/incidents", body=body, options=options
+            "POST", "/platform/bansafe/incidents", body=body, options=options.with_idempotency_key()
         )
 
     async def retract_incident(

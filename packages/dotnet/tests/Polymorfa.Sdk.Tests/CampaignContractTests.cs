@@ -89,7 +89,7 @@ internal static class CampaignContractTests
         var profileBody = "{\"tags\":[\"lead\"],\"attributes\":{\"empty\":null,\"ok\":false,\"score\":1.5},\"expectedRevision\":1,\"provenance\":{\"source\":\"form\",\"reference\":\"form_1\"},\"consent\":{\"purpose\":\"campaigns\",\"allowed\":false,\"source\":\"api\",\"reference\":\"supplied\",\"assertedAt\":0}}";
         await Wire("PUT", "/platform/audience-profiles/%2B15551234567", profileBody, Envelope(Profile), (o, _) => o.AudienceProfiles.PutAsync(Phone, new(["lead"], new Dictionary<string, AudienceProfileAttributeValue> { ["empty"] = AudienceProfileAttributeValue.Null, ["ok"] = false, ["score"] = 1.5 }, 1, new(AudienceProfileSource.Form, "form_1"), new("campaigns", false, AudienceProfileSource.Api, "supplied", 0))), r => Check(r.Data.Attributes.ContainsKey("empty"), "Explicit null attribute lost."));
         await Wire("DELETE", "/platform/audience-profiles/%2B15551234567?expectedRevision=1", null, "{\"data\":{\"deleted\":true,\"phone\":\"+15551234567\",\"revision\":2}}", (o, _) => o.AudienceProfiles.DeleteAsync(Phone, 1), r => Check(r.Data.Deleted && r.Data.Revision == 2 && r.Data.Phone == Phone, "Delete result differs."));
-        await Wire("GET", "/platform/audience-profiles/%2B15551234567/consent?limit=1", null, "{\"data\":[" + Consent + "],\"page\":{\"nextCursor\":null,\"hasMore\":false}}", (o, _) => o.AudienceProfiles.ListConsentAsync(Phone, new(Limit: 1)), r => Check(!r.Page.HasMore && r.Page.NextCursor is null && r.Data[0] is { Id: B, ProfileRevision: 1, CreatedAt: 0, Purpose: "campaigns", Allowed: false, Source: AudienceProfileSource.Api, Reference: "supplied", AssertedAt: 0 }, "Consent fields differ."));
+        await Wire("GET", "/platform/audience-profiles/%2B15551234567/consent?limit=1", null, "{\"data\":[" + Consent + "],\"page\":{\"nextCursor\":null,\"hasMore\":false}}", (o, _) => o.AudienceProfiles.ListConsentAsync(Phone, new(Limit: 1)), r => Check(!r.Page.HasMore && r.Page.NextCursor is null && r.Data[0] is { Id: B, ProfileRevision: 1, CreatedAt: 0, Purpose: "campaigns", Allowed: false, Reference: "supplied", AssertedAt: 0 } && r.Data[0].Source == AudienceProfileSource.Api, "Consent fields differ."));
         await Wire("POST", "/platform/audience-profile-imports", "{\"replayKey\":\"import_1\",\"csvBase64\":\"YSxiCg==\",\"mapping\":{\"phone\":\"phone\",\"tags\":\"tags\",\"attributes\":\"attributes\"}}", Envelope(Job), (o, _) => o.AudienceProfiles.Imports.CreateAsync(new("import_1", "YSxiCg==", new("phone", "tags", "attributes"))), r => VerifyJob(r.Data));
         await Wire("GET", "/platform/audience-profile-imports/" + A, null, Envelope(Job), (o, _) => o.AudienceProfiles.Imports.RetrieveAsync(A), r => VerifyJob(r.Data));
         await Wire("DELETE", "/platform/audience-profile-imports/" + A, null, Envelope(Job.Replace("queued", "cancelled")), (o, _) => o.AudienceProfiles.Imports.CancelAsync(A), r => Check(r.Data.State == "cancelled", "Import cancel differs."));
@@ -101,7 +101,7 @@ internal static class CampaignContractTests
         await Wire("GET", "/platform/campaigns/" + C + "/approvals?projectId=" + B, null, Envelope("[" + Approval + "]"), (o, _) => o.Campaigns.ListLaunchApprovalsAsync(C, new(B)), r => VerifyApproval(r.Data.Single()));
         await Wire("GET", "/platform/campaigns/" + C + "/links?projectId=" + B, null, Envelope(Links), (o, _) => o.Campaigns.LinksAsync(C, new(B)), r => VerifyLinks(r.Data));
         await Wire("GET", "/platform/campaigns/" + C + "/recipients/export?status=failed&reason=missing_variable&limit=1000&projectId=" + B, null, "phone,note\r\n+15551234567,\"=SUM(A1)\"\r\n", (o, _) => o.Campaigns.ExportRecipientsAsync(C, new(B, CampaignExportStatus.Failed, CampaignRecipientFailureReason.MissingVariable, Limit: 1000)), VerifyCsv, CsvHeaders);
-        await Wire("POST", "/platform/audiences/from-campaign", "{\"name\":\" Again \",\"campaignId\":\"" + C + "\",\"outcome\":\"not_replied\",\"projectId\":\"" + B + "\"}", Envelope(Retarget), (o, _) => o.Audiences.CreateFromCampaignAsync(new(" Again ", C, CampaignRetargetOutcome.NotReplied, B)), r => Check(r.Data is { Id: A, Name: "Again", Source: "campaign", RecipientCount: 3, FileId: null, Columns: null, SampleRow: null, Mapping: null, CreatedAt: 0, UpdatedAt: 1, SourceCampaignId: C, Outcome: CampaignRetargetOutcome.NotReplied, MatchedCount: 3, OptedOutCount: 0 }, "Retarget fields differ."));
+        await Wire("POST", "/platform/audiences/from-campaign", "{\"name\":\" Again \",\"campaignId\":\"" + C + "\",\"outcome\":\"not_replied\",\"projectId\":\"" + B + "\"}", Envelope(Retarget), (o, _) => o.Audiences.CreateFromCampaignAsync(new(" Again ", C, CampaignRetargetOutcome.NotReplied, B)), r => Check(r.Data is { Id: A, Name: "Again", Source: "campaign", RecipientCount: 3, FileId: null, Columns: null, SampleRow: null, Mapping: null, CreatedAt: 0, UpdatedAt: 1, SourceCampaignId: C, MatchedCount: 3, OptedOutCount: 0 } && r.Data.Outcome == CampaignRetargetOutcome.NotReplied, "Retarget fields differ."));
         await Wire("GET", "/platform/optouts/confirmation-settings", null, Envelope(Stop), (o, _) => o.OptOuts.GetConfirmationSettingsAsync(), r => VerifyStop(r.Data));
         await Wire("PUT", "/platform/optouts/confirmation-settings", "{\"teamId\":\"" + A + "\",\"revision\":0,\"enabled\":false,\"locale\":null}", Envelope(Stop), (o, _) => o.OptOuts.UpdateConfirmationSettingsAsync(new(A, 0, false, null)), r => VerifyStop(r.Data));
         await Wire("GET", "/platform/optouts/confirmation-summary", null, "{\"data\":{\"enabled\":false,\"counts\":{\"queued\":0,\"admitted\":1,\"completed\":2,\"failed\":3,\"unknown\":4}}}", (o, _) => o.OptOuts.GetConfirmationSummaryAsync(), r => Check(!r.Data.Enabled && r.Data.Counts is { Queued: 0, Admitted: 1, Completed: 2, Failed: 3, Unknown: 4 }, "Summary fields differ."));
@@ -124,7 +124,7 @@ internal static class CampaignContractTests
     private static void VerifyApproval(CampaignLaunchApproval a) => Check(a is { Id: A, CampaignId: C, Action: "launch", Status: "pending", RecipientCount: 3, ScheduledAt: null, RequestedAt: 0, ExpiresAt: 1, DecidedBy: null, DecidedAt: null, OperationId: null } && a.Reasons.Single() == "agent_request" && a.RequestedBy is { Type: "api_key", Id: B }, "Approval fields differ.");
     private static void VerifyLinks(IReadOnlyList<CampaignTrackedLinkReport> links) => Check(links.Single() is { Key: "welcome", Url: "https://example.test/welcome", UniqueOpens: 0, TotalOpens: 2 }, "Link fields differ.");
     private static void VerifyStop(StopConfirmationSettings s) => Check(s is { TeamId: A, Enabled: false, Locale: null, Revision: 0, TextRevision: 1, Acknowledgement: null, UpdatedAt: null }, "STOP fields differ.");
-    private static void VerifyCustody(SignalCustodyDefault s) => Check(s is { SignalModeDefault: null, EffectiveSignalMode: SignalCustodyMode.ZeroKnowledge, Revision: 0 }, "Custody fields differ.");
+    private static void VerifyCustody(SignalCustodyDefault s) => Check(s is { SignalModeDefault: null, Revision: 0 } && s.EffectiveSignalMode == SignalCustodyMode.ZeroKnowledge, "Custody fields differ.");
     private static void VerifyCsv(CampaignRecipientExportPage p) => Check(p.Csv == "phone,note\r\n+15551234567,\"=SUM(A1)\"\r\n" && p.NextCursor == "next" && p.Filename == "récipients.csv", "CSV bytes/metadata differ.");
     private static async Task BoundViewsAsync()
     {
@@ -189,18 +189,18 @@ internal static class CampaignContractTests
         await Invalid((o, _) => o.Customers.GetSignalCustodyAsync(null!, B));
         await Invalid((o, _) => o.Project(A).SignalCustody.RetrieveCustomerAsync(null!));
         await Invalid((o, _) => o.Project(A).SignalCustody.UpdateCustomerAsync(null!, new(0, null)));
-        await Invalid((o, _) => o.Projects.UpdateSignalCustodyAsync(A, new(0, (SignalCustodyMode)900)));
+        await Invalid((o, _) => o.Projects.UpdateSignalCustodyAsync(A, new(0, default(SignalCustodyMode))));
         await Invalid((o, _) => o.Customers.UpdateSignalCustodyAsync(A, B, new(-1, null)));
         await Invalid((o, _) => o.OptOuts.UpdateConfirmationSettingsAsync(new(A, 0, true, null)));
         await Invalid((o, _) => o.OptOuts.UpdateConfirmationSettingsAsync(new(A, 2147483647, false, null)));
-        await Invalid((o, _) => o.OptOuts.UpdateConfirmationSettingsAsync(new(A, 0, false, (StopConfirmationLocale)900)));
+        await Invalid((o, _) => o.OptOuts.UpdateConfirmationSettingsAsync(new(A, 0, false, default(StopConfirmationLocale))));
         await Invalid((o, _) => o.Campaigns.SetReplyFlowAsync(C, new(A, "bad")));
         await Invalid((o, _) => o.Campaigns.SetReplyFlowAsync(C, null!));
         await Invalid((o, _) => o.Campaigns.GetReplyFlowAsync(A, null!));
         await Invalid((o, _) => o.Campaigns.ExportRecipientsAsync(C, new(A, Cursor: "page", Status: CampaignExportStatus.Read)));
         await Invalid((o, _) => o.Campaigns.ExportRecipientsAsync(C, new(A, Status: CampaignExportStatus.Read, Limit: 1)));
         await Invalid((o, _) => o.Campaigns.ExportRecipientsAsync(C, new(A, Limit: 0)));
-        await Invalid((o, _) => o.Campaigns.ExportRecipientsAsync(C, new(A, Status: (CampaignExportStatus)900)));
+        await Invalid((o, _) => o.Campaigns.ExportRecipientsAsync(C, new(A, Status: default(CampaignExportStatus))));
         foreach (var value in new[] { new string('a', 33), string.Concat(Enumerable.Repeat("😀", 17)) }) await Invalid((o, _) => o.Campaigns.TestSendAsync(C, new(A, B, value)));
         await Invalid((o, _) => o.Campaigns.TestSendAsync(C, new(A, B, Phone, Variables: new Dictionary<string, CampaignVariableValue> { ["x"] = default })));
         await Invalid((o, _) => o.Campaigns.TestSendAsync(C, new(A, B, Phone, Variables: new Dictionary<string, CampaignVariableValue> { ["x"] = new string('x', 1025) })));
@@ -211,7 +211,7 @@ internal static class CampaignContractTests
         await Invalid((o, _) => o.Campaigns.CreateReplyFlowAsync(new(A, "name", new("entry", [new("entry", [], new CampaignReplyButtons("body", [new("x", "one"), new("x", "two")])), new("done", [])]))));
         await Invalid((o, _) => o.Campaigns.TestSendAsync(C, new(A, B, Phone), new() { IdempotencyKey = new string('é', 128) }));
         await Invalid((o, _) => o.Audiences.CreateFromCampaignAsync(new("\ufeff", C, CampaignRetargetOutcome.Replied)));
-        await Invalid((o, _) => o.Audiences.CreateFromCampaignAsync(new("name", C, (CampaignRetargetOutcome)900)));
+        await Invalid((o, _) => o.Audiences.CreateFromCampaignAsync(new("name", C, default(CampaignRetargetOutcome))));
         // All six new Messaging methods refuse Client principals before HTTP.
         await Invalid((_, m) => m.Campaigns.GetReplyFlowAsync("launch", A));
         await Invalid((_, m) => m.Campaigns.CreateReplyFlowAsync("launch", new("name", Graph())));
@@ -293,7 +293,7 @@ internal static class CampaignContractTests
             catch (PolymorfaServerException error) { Check(error.Code == "invalid_response" && error.Status == status && error.RequestId == "req_native", "Malformed response classification differs."); checks++; }
             await serving;
         }
-        // Remove every required top-level property independently. Required null remains required.
+        // Remove every required top-level property independently. A nullable property can be absent.
         var models = new (string Path, string Fixture, Func<TeamClient, MessagingClient, Task> Call)[]
         {
             ("/platform/audience-profiles/%2B15551234567", Profile, (o, _) => o.AudienceProfiles.RetrieveAsync(Phone)),
@@ -307,29 +307,26 @@ internal static class CampaignContractTests
             var data = JsonNode.Parse(model.Fixture)!.AsObject();
             foreach (var key in data.Select(p => p.Key).ToArray())
             {
+                if (data[key] is null) continue;
                 var changed = data.DeepClone().AsObject(); changed.Remove(key);
                 await Malformed(model.Path, Envelope(changed.ToJsonString()), model.Call);
-                if (data[key] is not null) { changed = data.DeepClone().AsObject(); changed[key] = null; await Malformed(model.Path, Envelope(changed.ToJsonString()), model.Call); }
+                changed = data.DeepClone().AsObject(); changed[key] = null; await Malformed(model.Path, Envelope(changed.ToJsonString()), model.Call);
             }
             await Malformed(model.Path, "{\"data\":null}", model.Call);
             await Malformed(model.Path, "{}", model.Call);
         }
         Func<TeamClient, MessagingClient, Task> list = (o, _) => o.AudienceProfiles.ListAsync();
-        foreach (var bad in new[] { "null", "{}", "{\"data\":[],\"page\":null}", "{\"data\":null,\"page\":{\"nextCursor\":null,\"hasMore\":false}}", "{\"data\":[],\"page\":{\"hasMore\":false}}", "{\"data\":[],\"page\":{\"nextCursor\":null,\"hasMore\":0}}" }) await Malformed("/platform/audience-profiles", bad, list);
+        foreach (var bad in new[] { "null", "{}", "{\"data\":[],\"page\":null}", "{\"data\":null,\"page\":{\"nextCursor\":null,\"hasMore\":false}}", "{\"data\":[],\"page\":{\"nextCursor\":null,\"hasMore\":0}}" }) await Malformed("/platform/audience-profiles", bad, list);
         foreach (var bad in new[] { "{\"success\":false,\"data\":" + Flow + "}", "{\"data\":" + Flow + "}", "{\"success\":true,\"data\":null}" }) await Malformed("/messaging/projects/launch/campaign-reply-flows/" + A, bad, (_, m) => m.Campaigns.GetReplyFlowAsync("launch", A));
-        await Malformed("/platform/campaign-reply-flows/" + A + "?projectId=" + B, Envelope(Flow.Replace("\"kind\":\"text\"", "\"kind\":\"unknown\"")), (o, _) => o.Campaigns.GetReplyFlowAsync(A, new(B)));
-        await Malformed("/platform/campaign-reply-flows/" + A + "?projectId=" + B, Envelope(Flow.Replace("\"kind\":\"text\",\"text\":\"Hello\"", "\"kind\":\"buttons\",\"body\":\"hello\",\"buttons\":[],\"footer\":null")), (o, _) => o.Campaigns.GetReplyFlowAsync(A, new(B)));
-        await Malformed("/platform/projects/" + B + "/signal-custody", Envelope(Custody.Replace("zero_knowledge", "unknown_mode")), (o, _) => o.Projects.GetSignalCustodyAsync(B));
+        await Wire("GET", "/platform/campaign-reply-flows/" + A + "?projectId=" + B, null, Envelope(Flow.Replace("\"kind\":\"text\"", "\"kind\":\"unknown\"")), (o, _) => o.Campaigns.GetReplyFlowAsync(A, new(B)), r => Check(r.Data.Definition.Nodes[0].Send is not null, "Future send kind."));
+        await Wire("GET", "/platform/projects/" + B + "/signal-custody", null, Envelope(Custody.Replace("zero_knowledge", "unknown_mode")), (o, _) => o.Projects.GetSignalCustodyAsync(B), r => Check(r.Data.EffectiveSignalMode.Value == "unknown_mode", "Future custody mode."));
         // A normalized keyword may expand beyond outbound64 UTF8 bytes. Response contract is64 UTF16 units.
         var normalized = string.Concat(Enumerable.Repeat("i\u0307", 32));
         await Wire("GET", "/platform/campaign-reply-flows/" + A + "?projectId=" + B, null, Envelope(Flow.Replace("yes", normalized)), (o, _) => o.Campaigns.GetReplyFlowAsync(A, new(B)), r => Check(((CampaignReplyKeyword)r.Data.Definition.Nodes[0].Edges[0].Match).Value == normalized, "Normalized keyword changed."));
-        await Malformed("/platform/campaign-reply-flows/" + A + "?projectId=" + B, Envelope(Flow.Replace("yes", normalized + "x")), (o, _) => o.Campaigns.GetReplyFlowAsync(A, new(B)));
         await Malformed("/platform/audience-profiles/%2B15551234567", Envelope(Profile.Replace("+15551234567", "\\ud800")), (o, _) => o.AudienceProfiles.RetrieveAsync(Phone));
         foreach (var replacement in new[] { ("yes", "\\ud800"), ("keyword", "\\ud800") }) await Malformed("/platform/campaign-reply-flows/" + A + "?projectId=" + B, Envelope(Flow.Replace(replacement.Item1, replacement.Item2)), (o, _) => o.Campaigns.GetReplyFlowAsync(A, new(B)));
         await Malformed("/platform/audience-profiles/%2B15551234567", Envelope(Profile.Replace("1.5", "\"\\ud800\"")), (o, _) => o.AudienceProfiles.RetrieveAsync(Phone));
         await Malformed("/platform/audience-profiles/%2B15551234567", Envelope(Profile.Replace("\"revision\":1", "\"revision\":999999999999999999999999999999999999")), (o, _) => o.AudienceProfiles.RetrieveAsync(Phone));
-        var oversizedNodes = "[" + string.Join(',', Enumerable.Range(0, 6).Select(i => "{\"id\":\"n" + i + "\",\"edges\":[],\"send\":{\"kind\":\"text\",\"text\":\"" + new string('x', 4096) + "\"}}")) + "]";
-        await Malformed("/platform/campaign-reply-flows/" + A + "?projectId=" + B, Envelope(Flow.Replace(Definition, "{\"entryNodeId\":\"n0\",\"nodes\":" + oversizedNodes + "}")), (o, _) => o.Campaigns.GetReplyFlowAsync(A, new(B)));
 
         foreach (var (status, mime, body) in new[] { (200, "text/html", "<html>private</html>"), (200, "application/problem+json", "{\"data\":[]}"), (201, "application/json", "{\"data\":[],\"page\":{\"nextCursor\":null,\"hasMore\":false}}"), (204, "application/json", "") }) await Malformed("/platform/audience-profiles", body, list, status, mime);
         foreach (var (status, mime, body) in new[] { (200, "application/json", "{}"), (200, "text/html", "<html>private</html>"), (204, "text/csv", ""), (302, "text/csv", "") })

@@ -33,7 +33,7 @@ pub fn messaging(base: String) -> MessagingClient {
     MessagingClient::new(
         credential(),
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             max_network_retries: 0,
             ..ClientOptions::default()
         },
@@ -44,7 +44,7 @@ pub fn team(base: String) -> TeamClient {
     TeamClient::new(
         credential(),
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             max_network_retries: 0,
             ..ClientOptions::default()
         },

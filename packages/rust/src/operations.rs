@@ -127,7 +127,11 @@ pub enum OperationTransitionPosition {
     },
 }
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ListOperationTransitionsParameters {
+    /// Team clients can name the operation's project.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub project_id: Option<String>,
     #[serde(flatten, skip_serializing_if = "Option::is_none")]
     pub position: Option<OperationTransitionPosition>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -209,7 +213,9 @@ impl Operations<'_> {
         parameters: &ListOperationTransitionsParameters,
         options: RequestOptions,
     ) -> Result<CursorPage<OperationTransition>> {
+        self.project_filter(parameters.project_id.as_ref())?;
         let mut parameters_query = query(&ListOperationTransitionsParameters {
+            project_id: parameters.project_id.clone(),
             position: None,
             limit: parameters.limit,
         })?;

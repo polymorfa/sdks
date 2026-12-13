@@ -84,9 +84,11 @@ $server->onText(function (Server $server, Connection $connection, Text $message)
         $record(['type' => 'preferences','callId' => explode('/', $context['path'])[3],'audioMuted' => $frame['audioMuted'] ?? false]);
         $connection->text(json_encode(['type' => 'media_state','requestId' => $frame['requestId'],'audioMuted' => $frame['audioMuted'] ?? false,'videoEnabled' => $frame['videoEnabled'] ?? false,'screenSharing' => $frame['screenSharing'] ?? false], JSON_THROW_ON_ERROR));
     } elseif (($frame['type'] ?? '') === 'waiting_room_control') {
-        if ($frame['operation'] !== 'admit' || $frame['participantId'] !== '123') { throw new RuntimeException('Wrong waiting control'); }
-        $connection->text(json_encode(['type'=>'waiting_room_result','requestId'=>'unrelated','ok'=>true], JSON_THROW_ON_ERROR));
-        $connection->text(json_encode(['type'=>'waiting_room_result','requestId'=>$frame['requestId'],'ok'=>true], JSON_THROW_ON_ERROR));
+        if ($frame['operation'] !== 'admit' || $frame['participantId'] !== '123') {
+            throw new RuntimeException('Wrong waiting control');
+        }
+        $connection->text(json_encode(['type' => 'waiting_room_result','requestId' => 'unrelated','ok' => true], JSON_THROW_ON_ERROR));
+        $connection->text(json_encode(['type' => 'waiting_room_result','requestId' => $frame['requestId'],'ok' => true], JSON_THROW_ON_ERROR));
     } elseif (($frame['type'] ?? '') === 'ping') {
         $connection->text('{"type":"pong"}');
     } elseif (($frame['type'] ?? '') === 'auth') {

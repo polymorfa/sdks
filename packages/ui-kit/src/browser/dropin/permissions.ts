@@ -35,6 +35,7 @@ export type PolymorfaPermission =
   | "channels_manage"
   | "business_read"
   | "presence_write"
+  | "stickers_manage"
   | "connect_whatsapp"
   | "manage_templates";
 
@@ -70,6 +71,7 @@ export const POLYMORFA_PERMISSIONS: readonly PolymorfaPermission[] =
     "channels_manage",
     "business_read",
     "presence_write",
+    "stickers_manage",
     "connect_whatsapp",
     "manage_templates",
   ]);

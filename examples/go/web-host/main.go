@@ -198,11 +198,11 @@ func main() {
 		log.Fatal("Configure the example account, authorized number, recipient and webhook secret.")
 	}
 	credential := polymorfa.Credential{Kind: polymorfa.ProjectToken, Value: os.Getenv("POLYMORFA_PROJECT_TOKEN")}
-	base := os.Getenv("POLYMORFA_API_BASE_URL")
-	if base == "" {
-		base = "https://api.polymorfa.com"
-	}
-	client, err := polymorfa.NewMessagingClient(polymorfa.Config{Credential: credential, BaseURL: base})
+	client, err := polymorfa.NewMessagingClient(polymorfa.Config{
+		Credential: credential,
+		Region:     polymorfa.MessagingRegion(os.Getenv("POLYMORFA_REGION")),
+		BaseURL:    os.Getenv("POLYMORFA_API_BASE_URL"),
+	})
 	if err != nil {
 		log.Fatal("Invalid API configuration.")
 	}

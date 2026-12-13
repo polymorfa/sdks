@@ -13,7 +13,6 @@ import {
 import type {
   BrowserActionOptions,
   BrowserActionResponse,
-  BrowserAsyncAcceptedData,
   BrowserChatPresenceData,
   BrowserContact,
   BrowserCallPage,
@@ -199,8 +198,7 @@ export class BrowserPresenceResource {
     options: BrowserActionOptions = {},
   ): Promise<
     BrowserActionResponse<
-      | BrowserSuccessEnvelope<BrowserPresenceSubscriptionData>
-      | BrowserSuccessEnvelope<BrowserAsyncAcceptedData>
+      BrowserSuccessEnvelope<BrowserPresenceSubscriptionData>
     >
   > {
     return this.transport.request({

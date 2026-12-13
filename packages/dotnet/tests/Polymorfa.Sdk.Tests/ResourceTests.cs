@@ -15,7 +15,7 @@ internal static class ResourceTests
         await Messaging("GET", "/messaging/s/contacts/u", null, Contact, async c => { var r = await c.Contacts.RetrieveAsync("s", "u"); Equal(r.Data.Data.Name, "Peer"); });
         await Messaging("GET", "/messaging/s/contacts/u/picture", null, "{\"success\":true,\"data\":{\"url\":\"https://example.invalid/picture\"}}", async c => { var r = await c.Contacts.PictureAsync("s", "u"); Equal(r.Data.Data.Url, "https://example.invalid/picture"); });
         await Messaging("GET", "/messaging/s/contacts/u/info", null, "{\"success\":true,\"data\":{\"id\":\"u\",\"status\":\"Available\",\"pictureId\":\"p\",\"verifiedName\":\"Peer\",\"devices\":[{\"id\":\"d\",\"device\":2}]}}", async c => { var r = await c.Contacts.InfoAsync("s", "u"); Equal(r.Data.Data.Devices[0].Device, 2); });
-        await Messaging("GET", "/messaging/s/contacts/u/devices", null, "{\"success\":true,\"data\":[\"device\"]}", async c => { var r = await c.Contacts.DevicesAsync("s", "u"); Equal(r.Data.Data[0], "device"); });
+        await Messaging("GET", "/messaging/s/contacts/u/devices", null, "{\"success\":true,\"data\":[{\"device\":2,\"phoneNumber\":\"+15550001111\"}]}", async c => { var r = await c.Contacts.DevicesAsync("s", "u"); Equal(r.Data.Data[0].Device, 2); Equal(r.Data.Data[0].PhoneNumber, "+15550001111"); });
         await Messaging("GET", "/messaging/s/contacts/u/business-profile", null, "{\"success\":true,\"data\":{\"id\":\"u\",\"address\":\"Street\",\"email\":\"support@example.invalid\",\"description\":\"Shop\",\"websites\":[],\"coverPhotoId\":\"p\",\"categories\":[],\"options\":{\"x\":\"y\"},\"hoursTimeZone\":\"UTC\",\"hours\":[]}}", async c => { var r = await c.Contacts.BusinessProfileAsync("s", "u"); Equal(r.Data.Data.Options["x"], "y"); });
         await Messaging("POST", "/messaging/s/contacts/u/block", null, Success, async c => True((await c.Contacts.BlockAsync("s", "u")).Data.Success));
         await Messaging("POST", "/messaging/s/contacts/u/unblock", null, Success, async c => True((await c.Contacts.UnblockAsync("s", "u")).Data.Success));
@@ -59,6 +59,6 @@ internal static class ResourceTests
         try { await invoke(client); await serving; }
         catch { await serving; throw; }
     }
-    internal static void Equal<T>(T actual, T expected) { if (!EqualityComparer<T>.Default.Equals(actual, expected)) throw new Exception("Typed response value differs."); }
+    internal static void Equal<T>(T actual, T expected) { if (!EqualityComparer<T>.Default.Equals(actual, expected)) throw new Exception($"Typed response value differs. Expected: {expected}. Actual: {actual}."); }
     internal static void True(bool actual) => Equal(actual, true);
 }

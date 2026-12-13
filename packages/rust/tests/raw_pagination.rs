@@ -134,7 +134,7 @@ async fn messaging_raw_and_bound_project_raw_preserve_paging_request() {
         support::credential(),
         "project",
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             ..Default::default()
         },
     )
@@ -154,7 +154,7 @@ async fn project_raw_rejects_escape_and_authorization_override_before_any_reques
         support::credential(),
         "project",
         ClientOptions {
-            base_url: "http://127.0.0.1:1".into(),
+            base_url: Some("http://127.0.0.1:1".into()),
             ..Default::default()
         },
     )
@@ -195,7 +195,7 @@ async fn raw_decoder_errors_and_cancelled_next_page_are_preserved() {
     let client = TeamClient::new(
         support::credential(),
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             ..Default::default()
         },
     )

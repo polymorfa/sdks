@@ -58,17 +58,17 @@ final class Channels extends Resource
         /** @var ApiResponse<array{success:bool,data:list<ChannelMessage>}> */
         return $this->request('GET', self::path($connection, $channelId).'/message-updates', query:$params, options:$options);
     }
-    /** @return ApiResponse<Success|array{success:bool,data:array{status:'VIEWED'}|Accepted}> */
+    /** @return ApiResponse<Success> */
     public function markMessageViewed(string $connection, string $channelId, string $messageId, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<Success|array{success:bool,data:array{status:'VIEWED'}|Accepted}> */
+        /** @var ApiResponse<Success> */
         return $this->request('POST', self::path($connection, $channelId).'/messages/'.self::segment($messageId).'/viewed', options:$options);
     }
     /** @param Reaction $body
-     * @return ApiResponse<Success|array{success:bool,data:array{status:'UPDATED'}|Accepted}> */
+     * @return ApiResponse<Success> */
     public function reactToMessage(string $connection, string $channelId, string $messageId, array $body, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<Success|array{success:bool,data:array{status:'UPDATED'}|Accepted}> */
+        /** @var ApiResponse<Success> */
         return $this->request('POST', self::path($connection, $channelId).'/messages/'.self::segment($messageId).'/reaction', $body, options:($options ?? new RequestOptions())->withIdempotencyKey());
     }
     /** @return ApiResponse<array{success:bool,data:LiveUpdates|Accepted}> */
@@ -77,28 +77,28 @@ final class Channels extends Resource
         /** @var ApiResponse<array{success:bool,data:LiveUpdates|Accepted}> */
         return $this->request('POST', self::path($connection, $channelId).'/live-updates', options:$options);
     }
-    /** @return ApiResponse<Success|array{success:bool,data:array{status:'FOLLOWED'}|Accepted}> */
+    /** @return ApiResponse<Success> */
     public function follow(string $connection, string $channelId, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<Success|array{success:bool,data:array{status:'FOLLOWED'}|Accepted}> */
+        /** @var ApiResponse<Success> */
         return $this->request('POST', self::path($connection, $channelId).'/follow', options:$options);
     }
-    /** @return ApiResponse<Success|array{success:bool,data:array{status:'UNFOLLOWED'}|Accepted}> */
+    /** @return ApiResponse<Success> */
     public function unfollow(string $connection, string $channelId, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<Success|array{success:bool,data:array{status:'UNFOLLOWED'}|Accepted}> */
+        /** @var ApiResponse<Success> */
         return $this->request('POST', self::path($connection, $channelId).'/unfollow', options:$options);
     }
-    /** @return ApiResponse<Success|array{success:bool,data:array{status:'MUTED'}|Accepted}> */
+    /** @return ApiResponse<Success> */
     public function mute(string $connection, string $channelId, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<Success|array{success:bool,data:array{status:'MUTED'}|Accepted}> */
+        /** @var ApiResponse<Success> */
         return $this->request('POST', self::path($connection, $channelId).'/mute', options:$options);
     }
-    /** @return ApiResponse<Success|array{success:bool,data:array{status:'UNMUTED'}|Accepted}> */
+    /** @return ApiResponse<Success> */
     public function unmute(string $connection, string $channelId, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<Success|array{success:bool,data:array{status:'UNMUTED'}|Accepted}> */
+        /** @var ApiResponse<Success> */
         return $this->request('POST', self::path($connection, $channelId).'/unmute', options:$options);
     }
     private static function path(string $connection, ?string $channelId = null): string

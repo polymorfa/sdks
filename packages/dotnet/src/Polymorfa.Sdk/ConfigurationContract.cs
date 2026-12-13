@@ -37,7 +37,7 @@ internal static class ConfigurationContract
     internal static JsonElement QuickLink(CreateQuickLinkRequest body, out bool intent)
     {
         var value = CampaignContractValidation.Capture(body);
-        CampaignContractValidation.Fields(value, ["purpose", "connection", "projectId", "customerId", "externalId", "connectionGoal", "addMethod", "configuration", "billingControls", "signalMode"], []);
+        CampaignContractValidation.Fields(value, ["purpose", "connection", "projectId", "customerId", "externalId", "connectionGoal", "addMethod", "configuration", "billingControls", "signalMode", "region", "autoRegionTarget"], []);
         var purpose = body.Purpose ?? "initial";
         if (purpose is not ("initial" or "add_method")) Invalid("purpose");
         if (purpose == "add_method")

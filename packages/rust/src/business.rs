@@ -8,8 +8,7 @@ use crate::{
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-// Field lists are handwritten from the pinned TypeScript contract. Optional fields
-// distinguish omitted values from required fields on the native response boundary.
+// Optional fields separate values the API omits from required fields.
 macro_rules! model{($name:ident{$($required:ident:$required_ty:ty),*;$($optional:ident:$optional_ty:ty),*$(,)?})=>{#[derive(Clone,Debug,Serialize,Deserialize)]#[serde(rename_all="camelCase")]pub struct $name{$(pub $required:$required_ty,)*$(#[serde(skip_serializing_if="Option::is_none")]pub $optional:Option<$optional_ty>,)*}}}
 model!(BusinessProfileCategory{id:String,name:String;});
 model!(BusinessProfileHours{day_of_week:String,mode:String,open_time:String,close_time:String;});
@@ -28,8 +27,9 @@ pub struct BusinessProfile {
     pub hours_time_zone: String,
     pub hours: Vec<BusinessProfileHours>,
 }
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
+#[non_exhaustive]
 pub enum BusinessWeekday {
     Sun,
     Mon,
@@ -38,9 +38,13 @@ pub enum BusinessWeekday {
     Thu,
     Fri,
     Sat,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "mode", rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BusinessProfileDay {
     SpecificHours {
         #[serde(rename = "dayOfWeek")]
@@ -59,6 +63,9 @@ pub enum BusinessProfileDay {
         #[serde(rename = "dayOfWeek")]
         day_of_week: BusinessWeekday,
     },
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
 }
 model!(BusinessProfileHoursUpdate{time_zone:String,days:Vec<BusinessProfileDay>;});
 #[derive(Clone, Debug, Default, Serialize)]
@@ -194,8 +201,9 @@ pub struct BusinessOrderLookupRequest {
 model!(BusinessOrderPrice{subtotal:String,total:String,currency:String;price_status:String});
 model!(BusinessOrderProduct{id:String,price:String,currency:String,name:String,quantity:u32;image_id:String,image_url:String,variant_properties:String});
 model!(BusinessOrder{id:String,created_at:u64,price:BusinessOrderPrice,products:Vec<BusinessOrderProduct>;catalog_id:String});
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+#[non_exhaustive]
 pub enum BusinessMerchantEntityType {
     SoleProprietorship,
     Partnership,
@@ -203,6 +211,9 @@ pub enum BusinessMerchantEntityType {
     PublicCompany,
     LimitedLiabilityPartnership,
     Other,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 model!(BusinessMerchantContact{email:String,landline_number:String,mobile_number:String;});
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -219,11 +230,15 @@ pub struct BusinessAdStatus {
     pub has_active_ctwa_ad: bool,
     pub has_created_ad: bool,
 }
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
+#[non_exhaustive]
 pub enum BusinessAccountSync {
     Disable,
     Import,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -259,8 +274,9 @@ pub struct BusinessLinkedAccounts {
     #[serde(rename = "whatsAppAdIdentity", skip_serializing_if = "Option::is_none")]
     pub whatsapp_ad_identity: Option<BusinessWhatsAppAdIdentity>,
 }
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum BusinessFeature {
     MetaVerified,
     MarketingMessages,
@@ -268,6 +284,9 @@ pub enum BusinessFeature {
     GenaiImage,
     MetaOne,
     BbPro,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 model!(BusinessFeatureEligibility{feature:BusinessFeature,status:String;expiration:u64,additional_params:String,show_privacy_interstitial_to_new_users:bool,v1_enabled:bool});
 model!(BusinessEligibility{features:Vec<BusinessFeatureEligibility>;});

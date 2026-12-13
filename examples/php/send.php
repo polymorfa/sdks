@@ -11,4 +11,4 @@ $response=$client->messages->send((string)getenv('POLYMORFA_CONNECTION'),[
     'conversation'=>['phoneNumber'=>(string)getenv('POLYMORFA_RECIPIENT')],
     'content'=>['text'=>'Hello from PHP'],
 ],new RequestOptions(idempotencyKey:(string)getenv('POLYMORFA_IDEMPOTENCY_KEY')));
-echo $response->data['data']['id']."\n";
+echo ($response->data['data']['id'] ?? 'accepted')."\n";

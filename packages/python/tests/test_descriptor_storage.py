@@ -154,7 +154,7 @@ async def test_descriptor_dispatch(branch, mode):
         {"progress": True},
         {"syncType": ""},
         {"oldestMessageAt": "2026-02-30T00:00:00Z"},
-        {"peerDataRequestSessionId": None},
+        {"peerDataRequestConnectionId": None},
         {"whatsapp_id": ""},
     ],
 )

@@ -27,16 +27,36 @@ type PlatformConnection struct {
 	CreationTime int64   `json:"_creationTime"`
 	ProjectID    string  `json:"projectId"`
 	ConnectionID string  `json:"connectionId"`
-	Name         string  `json:"name"`
+	Name         *string `json:"name"`
 	Phone        *string `json:"phone"`
 	Platform     *string `json:"platform"`
 	IsBusiness   bool    `json:"isBusiness"`
 	TestMode     bool    `json:"testMode"`
 	TierOverride *string `json:"tierOverride"`
 	Status       string  `json:"status"`
+	StatusReason *string `json:"statusReason"`
 	MessageCount int64   `json:"messageCount"`
 	LastActiveAt *int64  `json:"lastActiveAt"`
-	PaidUntil    *int64  `json:"paidUntil"`
+	// PaidUntil is the end of the charged window in Unix milliseconds.
+	PaidUntil *int64                      `json:"paidUntil"`
+	Customer  *PlatformConnectionCustomer `json:"customer"`
+	Claim     PlatformConnectionClaim     `json:"claim"`
+	Inspector ConnectionInspector         `json:"inspector"`
+}
+type PlatformConnectionCustomer struct {
+	ID        string  `json:"id"`
+	Name      *string `json:"name"`
+	IsDefault bool    `json:"isDefault"`
+}
+
+// PlatformConnectionClaim reports who is calling with the Connection. The
+// other fields are set when Kind is "claimed-elsewhere".
+type PlatformConnectionClaim struct {
+	Kind        string  `json:"kind"`
+	DisplayName string  `json:"displayName,omitempty"`
+	AvatarURL   *string `json:"avatarUrl,omitempty"`
+	AvatarSeed  string  `json:"avatarSeed,omitempty"`
+	ClaimedAt   *int64  `json:"claimedAt,omitempty"`
 }
 type ProjectIcon struct {
 	Type      string `json:"type"`
@@ -181,24 +201,31 @@ type PlatformWebhook struct {
 	Secret      WebhookSecretMetadata   `json:"secret"`
 	CreatedAt   string                  `json:"createdAt"`
 	UpdatedAt   string                  `json:"updatedAt"`
+	// PhoneOfflineStartDay is the first day without the phone, 7 to 13, on
+	// which this webhook receives connection.phone_offline.
+	PhoneOfflineStartDay int `json:"phoneOfflineStartDay"`
 }
 type CreateWebhookRequest struct {
-	Batching    *WebhookBatchingInput `json:"batching,omitempty"`
-	URL         string                `json:"url"`
-	EventTypes  []string              `json:"eventTypes"`
-	Enabled     *bool                 `json:"enabled,omitempty"`
-	Format      string                `json:"format,omitempty"`
-	RetryPolicy *WebhookRetryPolicy   `json:"retryPolicy,omitempty"`
-	Headers     []WebhookHeaderInput  `json:"headers,omitempty"`
+	// PhoneOfflineStartDay is 7 to 13. The default is 10.
+	PhoneOfflineStartDay *int                  `json:"phoneOfflineStartDay,omitempty"`
+	Batching             *WebhookBatchingInput `json:"batching,omitempty"`
+	URL                  string                `json:"url"`
+	EventTypes           []string              `json:"eventTypes"`
+	Enabled              *bool                 `json:"enabled,omitempty"`
+	Format               string                `json:"format,omitempty"`
+	RetryPolicy          *WebhookRetryPolicy   `json:"retryPolicy,omitempty"`
+	Headers              []WebhookHeaderInput  `json:"headers,omitempty"`
 }
 type UpdateWebhookRequest struct {
-	Batching    *WebhookBatchingInput `json:"batching,omitempty"`
-	URL         string                `json:"url,omitempty"`
-	EventTypes  *[]string             `json:"eventTypes,omitempty"`
-	Enabled     *bool                 `json:"enabled,omitempty"`
-	Format      string                `json:"format,omitempty"`
-	RetryPolicy *WebhookRetryPolicy   `json:"retryPolicy,omitempty"`
-	Headers     *[]WebhookHeaderInput `json:"headers,omitempty"`
+	// PhoneOfflineStartDay is 7 to 13. Nil keeps the saved value.
+	PhoneOfflineStartDay *int                  `json:"phoneOfflineStartDay,omitempty"`
+	Batching             *WebhookBatchingInput `json:"batching,omitempty"`
+	URL                  string                `json:"url,omitempty"`
+	EventTypes           *[]string             `json:"eventTypes,omitempty"`
+	Enabled              *bool                 `json:"enabled,omitempty"`
+	Format               string                `json:"format,omitempty"`
+	RetryPolicy          *WebhookRetryPolicy   `json:"retryPolicy,omitempty"`
+	Headers              *[]WebhookHeaderInput `json:"headers,omitempty"`
 }
 type ListWebhooksParams struct {
 	ListParams

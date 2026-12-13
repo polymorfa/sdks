@@ -8,12 +8,16 @@ use crate::{
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
+#[non_exhaustive]
 pub enum AudienceSource {
     Csv,
     Manual,
     Api,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct AudienceImportMapping {
@@ -103,8 +107,7 @@ pub struct DeleteAudienceMemberResult {
     pub phone: String,
     pub recipient_count: u64,
 }
-/// The pinned TS contract explicitly declares this open object for uploads and
-/// legacy audience reads; named result objects above are decoded separately.
+/// An open JSON object, used for uploads and audience reads without a fixed shape.
 pub type AudiencePayload = BTreeMap<String, serde_json::Value>;
 pub struct Audiences<'a>(pub(crate) &'a HttpTransport);
 fn audience(id: &str) -> String {

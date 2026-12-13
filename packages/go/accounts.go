@@ -14,10 +14,10 @@ type Team struct {
 	Timezone                 *string `json:"timezone"`
 	CreditBalanceCents       float64 `json:"creditBalanceCents"`
 	LowBalanceThresholdCents float64 `json:"lowBalanceThresholdCents"`
-	BillingEmail             string  `json:"billingEmail"`
-	Status                   string  `json:"status"`
-	Plan                     string  `json:"plan"`
-	PlanStatus               string  `json:"planStatus"`
+	BillingEmail             *string `json:"billingEmail"`
+	Status                   *string `json:"status"`
+	Plan                     *string `json:"plan"`
+	PlanStatus               *string `json:"planStatus"`
 	IsActive                 bool    `json:"isActive"`
 	CreatedAt                int64   `json:"createdAt"`
 	UpdatedAt                int64   `json:"updatedAt"`

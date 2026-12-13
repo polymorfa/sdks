@@ -14,7 +14,7 @@ async fn all_four_account_modes_use_native_put_and_preserve_bare_response() {
         let reply = json!({"connection":"demo /a","accountType":wire,"primaryPlatform":null,"changed":true,"unlinkedDevices":[2,7]});
         let (base, server) = support::wire(
             "PUT",
-            "/messaging/demo%20%2Fa/phone/account-mode",
+            "/messaging/testing/projects/project%201/connections/demo%20%2Fa/phone/account-mode",
             Some(json!({"accountType":wire})),
             reply,
         )
@@ -23,6 +23,7 @@ async fn all_four_account_modes_use_native_put_and_preserve_bare_response() {
         let result = client
             .testing()
             .set_account_mode(
+                "project 1",
                 "demo /a",
                 &TestingAccountModeRequest {
                     account_type: mode,
@@ -39,10 +40,11 @@ async fn all_four_account_modes_use_native_put_and_preserve_bare_response() {
 }
 #[tokio::test]
 async fn ios_mode_and_completed_noop_survive_native_wire() {
-    let (base, server) = support::wire("PUT", "/messaging/demo/phone/account-mode", Some(json!({"accountType":"business_app","primaryPlatform":"ios"})), json!({"connection":"demo","accountType":"business_app","primaryPlatform":"ios","changed":false,"unlinkedDevices":[]})).await;
+    let (base, server) = support::wire("PUT", "/messaging/testing/projects/project%201/connections/demo/phone/account-mode", Some(json!({"accountType":"business_app","primaryPlatform":"ios"})), json!({"connection":"demo","accountType":"business_app","primaryPlatform":"ios","changed":false,"unlinkedDevices":[]})).await;
     let result = support::messaging(base)
         .testing()
         .set_account_mode(
+            "project 1",
             "demo",
             &TestingAccountModeRequest {
                 account_type: WhatsAppAccountType::BusinessApp,
@@ -65,6 +67,7 @@ async fn cloud_platform_is_refused_before_io() {
     let result = client
         .testing()
         .set_account_mode(
+            "project 1",
             "demo",
             &TestingAccountModeRequest {
                 account_type: WhatsAppAccountType::MetaCloud,
@@ -79,12 +82,11 @@ async fn cloud_platform_is_refused_before_io() {
 async fn required_mode_response_fields_are_checked() {
     for malformed in [
         json!({"connection":"demo"}),
-        json!({"connection":"demo","accountType":"personal","primaryPlatform":null,"changed":false,"unlinkedDevices":[]}),
         json!({"connection":"demo","accountType":"business_app","changed":false,"unlinkedDevices":[]}),
     ] {
         let (base, server) = support::wire(
             "PUT",
-            "/messaging/demo/phone/account-mode",
+            "/messaging/testing/projects/project%201/connections/demo/phone/account-mode",
             Some(json!({"accountType":"business_app"})),
             malformed,
         )
@@ -92,6 +94,7 @@ async fn required_mode_response_fields_are_checked() {
         assert!(support::messaging(base)
             .testing()
             .set_account_mode(
+                "project 1",
                 "demo",
                 &TestingAccountModeRequest {
                     account_type: WhatsAppAccountType::BusinessApp,

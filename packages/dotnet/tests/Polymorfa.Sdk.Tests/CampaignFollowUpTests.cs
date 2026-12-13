@@ -57,7 +57,7 @@ internal static class CampaignFollowUpTests
         ResourceTests.Equal(JsonSerializer.Deserialize<Campaign>("{}", Json)!.FollowUp, null);
         ResourceTests.Equal(JsonSerializer.Deserialize<Campaign>("{\"followUp\":null}", Json)!.FollowUp, null);
         ResourceTests.Equal(JsonSerializer.Deserialize<CampaignFollowUpSummary>(Summary.Replace("\"read\"", "null"), Json)!.AnchorKind, null);
-        foreach (var malformed in new[] { "{\"type\":\"image\",\"text\":\"bad\"}", "{\"type\":\"template\"}" })
+        foreach (var malformed in new[] { "{\"text\":\"bad\"}", "{\"type\":\"template\"}" })
         {
             try { JsonSerializer.Deserialize<CampaignFollowUpMessage>(malformed, Json); throw new Exception("Invalid follow-up union accepted"); }
             catch (JsonException) { }

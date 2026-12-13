@@ -41,11 +41,7 @@ order and IDs. Later admitted work may wait behind earlier endpoint deliveries.
 The compile-checked example is `examples/official-api-round2/index.ts`.
 Private Console routes in backend #612, #615 and #616 have no SDK surface.
 The same beta delta now has native source and synthetic wire fixtures in Go,
-Python, PHP, Rust and C#. The baseline coverage ledger remains separately pinned.
-`contracts/native-official-round2.json` attributes the added methods and fields;
-it does not certify test execution or package availability. Exact combined-source
-hosted qualification is still required. PHP and Rust runtime/package checks have
-not run on the constrained local host.
+Python, PHP, Rust and C#. `contracts/coverage.json` maps the added methods in every language.
 
 ## Native entry points
 

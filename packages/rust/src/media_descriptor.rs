@@ -1,7 +1,12 @@
-//! Standard sends carry the media key to the API. Zero-knowledge sends use `signal_descriptor` locally.
+//! Descriptors for media you encrypted and uploaded yourself.
+//!
+//! A normal send passes the media key to the API. With a client-held Signal session, use
+//! `signal_descriptor`, which stays on your side.
+use crate::message_content::{StickerContent, StickerPackContent, StickerSource};
 use crate::{
     direct_media::UploadLocation,
     media_encrypt::{EncryptedMediaInfo, UploadMediaType},
+    stickers::StickerType,
     Result,
 };
 use base64::{engine::general_purpose::STANDARD, Engine as _};
@@ -14,7 +19,7 @@ pub struct MediaSendMetadata {
     pub seconds: Option<u32>,
     pub waveform: Option<Vec<u8>>,
     pub media_key_timestamp: Option<u64>,
-    pub is_animated: Option<bool>,
+    pub sticker_type: Option<StickerType>,
 }
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -39,7 +44,7 @@ pub struct MediaSendDescriptor {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub media_key_timestamp: Option<u64>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub is_animated: Option<bool>,
+    pub sticker_type: Option<StickerType>,
 }
 impl std::fmt::Debug for MediaSendDescriptor {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -49,7 +54,6 @@ impl std::fmt::Debug for MediaSendDescriptor {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DescriptorMediaContent {
-    #[serde(flatten)]
     pub descriptor: MediaSendDescriptor,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption: Option<String>,
@@ -57,7 +61,6 @@ pub struct DescriptorMediaContent {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DescriptorFileContent {
-    #[serde(flatten)]
     pub descriptor: MediaSendDescriptor,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption: Option<String>,
@@ -67,7 +70,6 @@ pub struct DescriptorFileContent {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DescriptorVoiceContent {
-    #[serde(flatten)]
     pub descriptor: MediaSendDescriptor,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ptt: Option<bool>,
@@ -98,7 +100,7 @@ pub fn media_send_descriptor(
         seconds: metadata.seconds,
         waveform: metadata.waveform.map(|b| STANDARD.encode(b)),
         media_key_timestamp: metadata.media_key_timestamp,
-        is_animated: metadata.is_animated,
+        sticker_type: metadata.sticker_type,
     };
     descriptor.validate(info.media_type)?;
     Ok(descriptor)
@@ -160,15 +162,20 @@ impl MediaSendDescriptor {
             }
         }
         if kind == UploadMediaType::Sticker {
-            if self.mime_type != "image/webp"
+            let format = match self.mime_type.as_str() {
+                "image/webp" => self.sticker_type != Some(StickerType::Lottie),
+                "application/was" => self.sticker_type == Some(StickerType::Lottie),
+                _ => false,
+            };
+            if !format
                 || self.thumbnail.is_some()
                 || self.seconds.is_some()
                 || self.waveform.is_some()
             {
                 return Err(invalid("sticker"));
             }
-        } else if self.is_animated.is_some() {
-            return Err(invalid("isAnimated"));
+        } else if self.sticker_type.is_some() {
+            return Err(invalid("stickerType"));
         }
         Ok(())
     }
@@ -179,7 +186,7 @@ impl MediaSendDescriptor {
         file_name: Option<String>,
     ) -> Result<crate::signal::SignalMediaDescriptor> {
         self.validate(kind)?;
-        if self.thumbnail.is_some() || self.waveform.is_some() || self.is_animated.is_some() {
+        if self.thumbnail.is_some() || self.waveform.is_some() || self.sticker_type.is_some() {
             return Err(invalid(
                 "Signal service metadata is unsupported by this contract",
             ));
@@ -222,7 +229,16 @@ impl crate::models::MessageContent {
                     UploadMediaType::Audio
                 },
             )),
-            Self::Sticker { sticker } => Some((sticker, UploadMediaType::Sticker)),
+            Self::Sticker {
+                sticker:
+                    StickerContent {
+                        source: StickerSource::Descriptor { descriptor },
+                        ..
+                    },
+            } => Some((descriptor, UploadMediaType::Sticker)),
+            Self::StickerPack {
+                sticker_pack: StickerPackContent::Uploaded(pack),
+            } => Some((&pack.descriptor, UploadMediaType::Document)),
             _ => None,
         }
     }

@@ -6,12 +6,12 @@ namespace Polymorfa;
 
 /**
  * @phpstan-type AudioBody string|resource
- * @phpstan-type Tts array{provider:string,voiceId:string,model:string,text:string,characters:int,keySource:string,credentialId:?string}
- * @phpstan-type Asset array{id:string,projectId:string,name:string,source:string,status:string,failureReason:?string,originalFormat:?string,originalContentType:?string,sizeBytes:?int,durationMs:int|float|null,contentSha256:?string,tts:Tts|null,retentionDays:?int,expiresAt:?string,inUseCount:int,revision:int,createdAt:string,updatedAt:string,readyAt:?string}
+ * @phpstan-type Tts array{provider:'elevenlabs'|'openai',voiceId:string,model:string,text:string,characters:int,keySource:'customer'|'managed',credentialId:?string}
+ * @phpstan-type Asset array{id:string,projectId:string,name:string,source:'upload'|'tts',status:'pending_upload'|'uploaded'|'transcoding'|'ready'|'failed',failureReason:'decode_failed'|'processing_failed'|'silent'|'too_large'|'too_long'|'tts_failed'|'unsupported_format'|null,originalFormat:'m4a'|'mp3'|'ogg'|'wav'|null,originalContentType:?string,sizeBytes:?int,durationMs:int|float|null,contentSha256:?string,tts:Tts|null,retentionDays:?int,expiresAt:?string,inUseCount:int,revision:int,createdAt:string,updatedAt:string,readyAt:?string}
  * @phpstan-type Upload array{url:string,method:'POST',headers:array<string,string>,maxBytes:int,expiresAt:string}
  * @phpstan-type UploadCreated array{asset:Asset,upload:Upload}
  * @phpstan-type Preview array{url:string,contentType:'audio/ogg',expiresAt:string}
- * @phpstan-type ProviderCredential array{id:string,projectId:?string,provider:string,label:string,keyFingerprint:string,status:string,verifiedAt:?string,lastError:?string,revision:int,createdAt:string,updatedAt:string}
+ * @phpstan-type ProviderCredential array{id:string,projectId:?string,provider:'elevenlabs'|'openai',label:string,keyFingerprint:string,status:'unverified'|'valid'|'invalid',verifiedAt:?string,lastError:'forbidden_scope'|'provider_unavailable'|'quota_exceeded'|'unauthorized'|null,revision:int,createdAt:string,updatedAt:string}
  * @phpstan-type Deleted array{id:string,deleted:true}
  * @phpstan-type ListParams array{status?:'pending_upload'|'uploaded'|'transcoding'|'ready'|'failed',cursor?:string,limit?:int}
  * @phpstan-type ContentType 'audio/mpeg'|'audio/wav'|'audio/x-wav'|'audio/ogg'|'audio/mp4'|'audio/x-m4a'

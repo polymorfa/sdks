@@ -21,7 +21,7 @@ $cases = [
  ['POST','/platform/voice/provider-credentials/key1/verify',null,['data' => $provider],fn ($c) => $c->providerCredentials->verify('key1'),$provider],
  ['DELETE','/platform/voice/provider-credentials/key1',null,['data' => ['id' => 'key1','deleted' => true]],fn ($c) => $c->providerCredentials->delete('key1'),['id' => 'key1','deleted' => true]],
 ];
-nativeCases($cases, fn ($credential, $url) => new Polymorfa\Resources\Voice(new Polymorfa\HttpTransport($credential, $url), 'p1'));
+nativeCases($cases, fn ($credential, $url) => new Polymorfa\Resources\Voice(new Polymorfa\HttpTransport($credential, baseUrl:$url), 'p1'));
 $history = [];
 $foreign = $asset;
 $foreign['projectId'] = 'p2';
@@ -54,6 +54,13 @@ check($voice->audio->upload(['name' => 'Greeting','contentType' => 'audio/wav','
 fclose($body);
 check(count($history) === 2 && $history[0]['request']->getHeaderLine('idempotency-key') === 'asset-key' && $history[1]['request']->getHeaderLine('idempotency-key') === '', 'Voice completion uses fresh API command');
 check(count($storageHistory) === 1 && $storageHistory[0]['request']->getHeaderLine('authorization') === '' && $storageHistory[0]['request']->getHeaderLine('idempotency-key') === '' && (string)$storageHistory[0]['request']->getBody() === 'abc', 'Voice upload separate credential-free binary transport');
+foreach ([new GuzzleHttp\Psr7\Response(403, [], 'denied'),new GuzzleHttp\Exception\ConnectException('cURL error 7 for '.$upload['upload']['url'], new GuzzleHttp\Psr7\Request('POST', $upload['upload']['url']))] as $storageFailure) {
+    $history = [];
+    $storageHistory = [];
+    $voice = new Polymorfa\Resources\Voice(new Polymorfa\HttpTransport($credential, http:mocked([jsonResponse(['data' => $upload])], $history)), 'p1', false, mocked([$storageFailure], $storageHistory));
+    $error = raises(fn () => $voice->audio->upload(['name' => 'Greeting','contentType' => 'audio/wav','sizeBytes' => 3], 'abc'), Polymorfa\PolymorfaException::class);
+    check(!str_contains((string)$error, $upload['upload']['url']) && $error->getPrevious() === null, 'A failed upload does not expose the signed URL');
+}
 $history = [];
 $voice = new Polymorfa\Resources\Voice(new Polymorfa\HttpTransport($credential, http:mocked([], $history)), 'p1');
 raises(fn () => $voice->audio->upload(['name' => 'Greeting','contentType' => 'audio/wav','sizeBytes' => 3], 'ab'), Polymorfa\ValidationException::class);

@@ -180,6 +180,13 @@ pub struct UpdateConnectionCallSettingsRequest {
     pub simultaneous_calls: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub acknowledge_risk: Option<bool>,
+    /// Published simultaneous-call terms version to accept while turning
+    /// `simultaneous_calls` on. Read it with `TeamClient::feature_terms`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub accept_terms: Option<String>,
+    /// Language of the accepted terms. Defaults to English.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub terms_locale: Option<crate::feature_terms::FeatureTermsLocale>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expected_revision: Option<u64>,
 }
@@ -589,6 +596,13 @@ impl Voip<'_> {
             .is_some_and(|route| !matches!(route.as_str(), "clients" | "sip_trunk"))
         {
             return Err(configuration("inbound_route"));
+        }
+        if body
+            .accept_terms
+            .as_ref()
+            .is_some_and(|version| version.is_empty() || version.encode_utf16().count() > 100)
+        {
+            return Err(configuration("accept_terms"));
         }
         self.0
             .request(

@@ -14,7 +14,7 @@ public sealed record OperationTransition(string OperationId, long Sequence, stri
 public sealed record OperationCancellationReceipt(ManagementOperation Operation, string OperationId, IdempotencyReceipt Idempotency);
 public sealed record ListOperationsParameters(string? Status = null, string? Kind = null, string? ResourceType = null, string? ResourceId = null, string? Since = null, string? Until = null, int? Limit = null, string? Cursor = null, string? ProjectId = null);
 public sealed record RetrieveOperationParameters(int? Wait = null, long? AfterSequence = null, string? ProjectId = null);
-public sealed record ListOperationTransitionsParameters(long? AfterSequence = null, string? Cursor = null, int? Limit = null);
+public sealed record ListOperationTransitionsParameters(long? AfterSequence = null, string? Cursor = null, int? Limit = null, string? ProjectId = null);
 public sealed record WaitForOperationOptions
 {
     public TimeSpan MaximumWait { get; init; } = TimeSpan.FromMinutes(5);
@@ -42,7 +42,7 @@ public sealed class Operations : Resource
     public Task<CursorPage<OperationTransition>> ListTransitionsAsync(string id, ListOperationTransitionsParameters? parameters = null, RequestOptions? options = null)
     {
         if (parameters?.AfterSequence is not null && parameters.Cursor is not null) throw new PolymorfaValidationException("Use afterSequence or cursor for transitions.", "invalid_parameter");
-        return CursorPage<OperationTransition>.LoadAsync(Http, Path(id) + "/transitions", Query(parameters), options ?? new());
+        return CursorPage<OperationTransition>.LoadAsync(Http, Path(id) + "/transitions", Query(parameters is null ? null : parameters with { ProjectId = Project(parameters.ProjectId) }), options ?? new());
     }
     public async Task<ApiResponse<OperationCancellationReceipt>> CancelAsync(string id, RequestOptions? options = null)
     {

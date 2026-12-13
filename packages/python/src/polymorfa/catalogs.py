@@ -1,4 +1,4 @@
-"""Known catalog values from the pinned TypeScript public server and Calls exports."""
+"""Values the API documents today. New values can appear at any time."""
 
 from types import MappingProxyType
 from typing import Final

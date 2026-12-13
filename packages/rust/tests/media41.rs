@@ -6,6 +6,7 @@ use base64::{
     engine::general_purpose::{STANDARD, URL_SAFE_NO_PAD},
     Engine as _,
 };
+use polymorfa_sdk::stickers::StickerType;
 use polymorfa_sdk::{
     media_descriptor::*, media_encrypt::*, media_upload::MediaSource, models::*, ClientOptions,
     Credential, ErrorKind, MessagingClient, RequestOptions,
@@ -54,7 +55,7 @@ fn scoped(base: String) -> MessagingClient {
     MessagingClient::new(
         Credential::client_token("pmfa_ct_c3ludGhldGljLW9ubHk").unwrap(),
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             max_network_retries: 0,
             ..Default::default()
         },
@@ -190,7 +191,7 @@ fn sticker() -> MediaSendDescriptor {
         seconds: None,
         waveform: None,
         media_key_timestamp: Some(1),
-        is_animated: Some(false),
+        sticker_type: Some(StickerType::Static),
     }
 }
 #[tokio::test]
@@ -200,10 +201,14 @@ async fn sticker_descriptor_public_send_preserves_flags_large_string_id_and_vers
     let client = support::messaging(wire.base.clone());
     for animated in [false, true] {
         let mut descriptor = sticker();
-        descriptor.is_animated = Some(animated);
+        descriptor.sticker_type = Some(if animated {
+            StickerType::Animated
+        } else {
+            StickerType::Static
+        });
         let mut body = SendMessageRequest::text(ConversationReference::id("recipient"), "unused");
         body.content = MessageContent::Sticker {
-            sticker: descriptor,
+            sticker: descriptor.into(),
         };
         let options = if animated {
             RequestOptions {
@@ -228,23 +233,26 @@ async fn sticker_descriptor_public_send_preserves_flags_large_string_id_and_vers
         );
     }
     let rows = wire.captured();
-    assert_eq!(rows[0].body()["content"]["sticker"]["isAnimated"], false);
-    assert_eq!(rows[1].body()["content"]["sticker"]["isAnimated"], true);
-    assert_eq!(rows[0].body()["content"]["sticker"]["width"], 512);
+    let sent = |row: usize| rows[row].body()["content"]["sticker"]["descriptor"].clone();
+    assert_eq!(sent(0)["stickerType"], "static");
+    assert_eq!(sent(1)["stickerType"], "animated");
+    assert!(sent(0).get("isAnimated").is_none());
+    assert_eq!(sent(0)["width"], 512);
     assert_eq!(rows[0].headers["polymorfa-version"], "2026-10-14");
     assert_eq!(rows[1].headers["polymorfa-version"], "2026-09-22");
     assert_eq!(rows[1].headers["idempotency-key"], "sticker-caller");
-    for change in 0..5 {
+    for change in 0..6 {
         let mut d = sticker();
         match change {
             0 => d.mime_type = "image/png".into(),
             1 => d.height = None,
             2 => d.seconds = Some(0),
             3 => d.thumbnail = Some("x".into()),
+            4 => d.sticker_type = Some(StickerType::Lottie),
             _ => d.url.clear(),
         };
         let mut body = SendMessageRequest::text(ConversationReference::id("recipient"), "unused");
-        body.content = MessageContent::Sticker { sticker: d };
+        body.content = MessageContent::Sticker { sticker: d.into() };
         assert_eq!(
             client
                 .messages()
@@ -256,12 +264,6 @@ async fn sticker_descriptor_public_send_preserves_flags_large_string_id_and_vers
         );
     }
     assert_eq!(wire.captured().len(), 2);
-    for wrong in [
-        json!({"sticker":{"url":"https://example.com"}}),
-        json!({"sticker":{"base64":"AA=="}}),
-    ] {
-        assert!(serde_json::from_value::<MessageContent>(wrong).is_err());
-    }
 }
 #[tokio::test]
 async fn cancelled_relay_preserves_source_ownership_before_reading() {

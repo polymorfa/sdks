@@ -9,14 +9,14 @@ use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, time::Duration};
 macro_rules! model {($name:ident {$($field:ident:$kind:ty),* $(,)?})=>{#[derive(Clone,Debug,Serialize,Deserialize)] #[serde(rename_all="camelCase")] pub struct $name {$(pub $field:$kind),*}};}
-macro_rules! enumeration {($name:ident {$($variant:ident=>$value:literal),+})=>{#[derive(Clone,Copy,Debug,Serialize,Deserialize)] pub enum $name {$(#[serde(rename=$value)] $variant),+}};}
+macro_rules! enumeration {($name:ident {$($variant:ident=>$value:literal),+})=>{#[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)] #[non_exhaustive] pub enum $name {$(#[serde(rename=$value)] $variant,)+ #[doc="A value newer than this SDK."] #[serde(untagged)] Unrecognized(String)}};}
 enumeration!(VoiceStatus {PendingUpload=>"pending_upload",Uploaded=>"uploaded",Transcoding=>"transcoding",Ready=>"ready",Failed=>"failed"});
 enumeration!(VoiceProvider {Elevenlabs=>"elevenlabs",Openai=>"openai"});
 enumeration!(UploadContentType {Mp3=>"audio/mpeg",Wav=>"audio/wav",XWav=>"audio/x-wav",Ogg=>"audio/ogg",Mp4=>"audio/mp4",XM4a=>"audio/x-m4a"});
 enumeration!(ElevenlabsModel {MultilingualV2=>"eleven_multilingual_v2",FlashV25=>"eleven_flash_v2_5",TurboV25=>"eleven_turbo_v2_5"});
 enumeration!(OpenaiModel {Gpt4oMiniTts=>"gpt-4o-mini-tts",Tts1=>"tts-1",Tts1Hd=>"tts-1-hd"});
 enumeration!(OpenaiVoice {Alloy=>"alloy",Ash=>"ash",Ballad=>"ballad",Coral=>"coral",Echo=>"echo",Fable=>"fable",Nova=>"nova",Onyx=>"onyx",Sage=>"sage",Shimmer=>"shimmer",Verse=>"verse"});
-// These response strings deliberately preserve future API values, as the pinned TS unions do.
+// These response strings keep values added by later API versions.
 model!(VoiceTts {provider:String,voice_id:String,model:String,text:String,characters:u64,key_source:String,credential_id:Option<String>});
 model!(VoiceAsset {id:String,project_id:String,name:String,source:String,status:String,failure_reason:Option<String>,original_format:Option<String>,original_content_type:Option<String>,size_bytes:Option<u64>,duration_ms:Option<f64>,content_sha256:Option<String>,tts:Option<VoiceTts>,retention_days:Option<u32>,expires_at:Option<String>,in_use_count:u64,revision:u64,created_at:String,updated_at:String,ready_at:Option<String>});
 /// Upload/preview URLs are bearer capabilities and do not implement Debug.
@@ -296,7 +296,7 @@ impl VoiceAudio<'_> {
         if let Some(v) = &p.cursor {
             q.insert("cursor".into(), v.clone().into());
         }
-        if let Some(v) = p.status {
+        if let Some(v) = &p.status {
             q.insert(
                 "status".into(),
                 serde_json::to_value(v).unwrap().as_str().unwrap().into(),

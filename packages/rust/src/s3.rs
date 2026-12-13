@@ -14,8 +14,6 @@ use std::{collections::BTreeMap, future::Future, path::PathBuf, sync::Arc};
 use tokio::io::AsyncReadExt as _;
 use tokio_util::sync::CancellationToken;
 
-pub const SOURCE_SDK_COMMIT: &str = "254fc6a2d073e7fc79420cf95f9b03927d00c04a";
-
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum S3WhatsAppEgress {
     #[default]

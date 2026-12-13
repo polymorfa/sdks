@@ -248,16 +248,22 @@ describe("Client campaigns", () => {
       projectId: "018f0000-0000-7000-8000-000000000001",
       skipMissingVariables: false,
     });
-    await client.campaigns.pause("campaign/a", { reason: "pause" });
-    await client.campaigns.resume("campaign/a", { reason: "resume" });
+    await client.campaigns.pause("campaign/a", { projectId: "project/a" });
+    await client.campaigns.resume("campaign/a", { projectId: "project/a" });
     await client.campaigns.stop(
       "campaign/a",
-      { reason: "stop" },
+      { projectId: "project/a" },
       { idempotencyKey: "platform-campaign-stop" },
     );
-    await client.campaigns.archive("campaign/a", { reason: "archive" });
-    await client.campaigns.duplicate("campaign/a", { reason: "duplicate" });
-    await client.campaigns.requeue("campaign/a", { reason: "requeue" });
+    await client.campaigns.archive("campaign/a", { projectId: "project/a" });
+    await client.campaigns.duplicate("campaign/a", {
+      projectId: "project/a",
+      name: "Copy",
+    });
+    await client.campaigns.requeue("campaign/a", {
+      projectId: "project/a",
+      includeSkippedError: true,
+    });
     await client.campaigns.analytics("campaign/a", { projectId: "project/a" });
     await client.campaigns.events("campaign/a", { projectId: "project/a" });
     await client.campaigns.recipients("campaign/a", {
@@ -287,12 +293,12 @@ describe("Client campaigns", () => {
     }
     expect(requests.slice(0, 7).map(({ body }) => body)).toEqual([
       '{"projectId":"018f0000-0000-7000-8000-000000000001","skipMissingVariables":false}',
-      '{"reason":"pause"}',
-      '{"reason":"resume"}',
-      '{"reason":"stop"}',
-      '{"reason":"archive"}',
-      '{"reason":"duplicate"}',
-      '{"reason":"requeue"}',
+      '{"projectId":"project/a"}',
+      '{"projectId":"project/a"}',
+      '{"projectId":"project/a"}',
+      '{"projectId":"project/a"}',
+      '{"projectId":"project/a","name":"Copy"}',
+      '{"projectId":"project/a","includeSkippedError":true}',
     ]);
   });
 

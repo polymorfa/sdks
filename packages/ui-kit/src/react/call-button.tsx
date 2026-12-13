@@ -29,7 +29,7 @@ export function browserCallsFor(
     calls = createBrowserCalls({
       connection,
       getClientToken: client.getClientToken,
-      ...(client.baseUrl === undefined ? {} : { baseUrl: client.baseUrl }),
+      baseUrl: client.baseUrl,
     });
     byConnection.set(connection, calls);
   }

@@ -95,12 +95,14 @@ async fn project_draft_templates_definition_and_operations_native_wire() {
             RequestOptions::default()
         )
     );
+    let mut submitted = project_template();
+    submitted["submission"] = json!({"connection":"support","status":"PENDING","autoApproved":false,"metaTemplateId":null});
     wire_messaging!(
         client,
         "POST",
         "/messaging/projects/project/templates/template/submit",
         Some(json!({"connection":"support"})),
-        json!({"success":true,"data":{"accepted":true,"name":"hello"}}),
+        json!({"success":true,"data":submitted}),
         client.templates().submit(
             "project",
             "template",
@@ -183,7 +185,7 @@ async fn official_api_templates_native_wire() {
     );
 }
 #[test]
-fn typed_template_definition_variants_preserve_closed_shapes() {
+fn typed_template_definition_variants_round_trip() {
     for value in [
         json!({"format":"none"}),
         json!({"format":"location","example":{"latitude":1.0,"longitude":2.0,"address":"Street"}}),
@@ -194,5 +196,8 @@ fn typed_template_definition_variants_preserve_closed_shapes() {
         let header: TemplateHeader = serde_json::from_value(value.clone()).unwrap();
         assert_eq!(serde_json::to_value(header).unwrap(), value);
     }
-    assert!(serde_json::from_value::<TemplateDefinitionVersion>(json!(2)).is_err());
+    assert!(matches!(
+        serde_json::from_value::<TemplateDefinitionVersion>(json!(2)).unwrap(),
+        TemplateDefinitionVersion::Unrecognized(2)
+    ));
 }

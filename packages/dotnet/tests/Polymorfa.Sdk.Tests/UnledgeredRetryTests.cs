@@ -67,7 +67,7 @@ internal static class UnledgeredRetryTests
             else if (operation == "descriptor")
             {
                 var media = new WhatsAppMediaSendDescriptor("/sticker.enc", new byte[32], new byte[32], new byte[32], 100, "image/webp", "https://mmg.whatsapp.net/sticker.enc") { Width = 64, Height = 64 };
-                await client.Messages.SendAsync("s", new(new(Id: "recipient"), new StickerContent(media)), options);
+                await client.Messages.SendAsync("s", new(new(Id: "recipient"), new StickerContent(new(Descriptor: media))), options);
             }
             else await client.Profile.GetAsync("s", options);
             Check(peer.Requests.Count == 2, "Established " + operation + " retry lost");

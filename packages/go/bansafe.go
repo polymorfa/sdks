@@ -23,7 +23,7 @@ type BanSafeHealthExplanationFactor struct {
 type BanSafeHealthPenalties struct {
 	Conduct     float64 `json:"conduct"`
 	Delivery    float64 `json:"delivery"`
-	Connection  float64 `json:"connection"`
+	Method      float64 `json:"method"`
 	Restriction float64 `json:"restriction"`
 	Total       float64 `json:"total"`
 }

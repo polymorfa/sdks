@@ -1,5 +1,4 @@
-//! Campaign, customer-supplied profile and future custody-default contract types.
-//! These source additions consume the unpublished 2026-10-14 contract.
+//! Campaign, audience profile and Signal custody types.
 use serde::{Deserialize, Deserializer, Serialize};
 use std::collections::BTreeMap;
 
@@ -17,7 +16,7 @@ where
 {
     T::deserialize(d).map(Some)
 }
-macro_rules! enumeration {($n:ident{$($v:ident=$s:literal),+$(,)?})=>{#[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize,Deserialize)]pub enum $n{$(#[serde(rename=$s)]$v),+}};}
+macro_rules! enumeration {($n:ident{$($v:ident=$s:literal),+$(,)?})=>{#[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)]#[non_exhaustive] pub enum $n {$(#[serde(rename=$s)]$v,)+ #[doc="A value newer than this SDK."] #[serde(untagged)] Unrecognized(String)}};}
 macro_rules! model {($n:ident{$($r:ident:$rt:ty),*};{$($z:ident:$zt:ty),*};{$($o:ident:$ot:ty),*})=>{#[derive(Clone,Debug,Serialize,Deserialize)]#[serde(rename_all="camelCase")]pub struct $n{$(pub $r:$rt,)*$(#[serde(deserialize_with="required_nullable")]pub $z:Option<$zt>,)*$(#[serde(default,skip_serializing_if="Option::is_none",deserialize_with="optional_nonnull")]pub $o:Option<$ot>,)*}};}
 enumeration!(ReplyChoiceKind{Button="button",List="list"});
 enumeration!(CampaignTestStatus{Sent="sent"});
@@ -37,6 +36,7 @@ model!(CampaignReplyButton{id:String,text:String};{};{});
 model!(CampaignReplyRow{id:String,title:String};{};{description:String});
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CampaignReplyFlowSend {
     Text {
         text: String,
@@ -77,9 +77,13 @@ pub enum CampaignReplyFlowSend {
         footer: Option<String>,
         screen: String,
     },
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CampaignReplyFlowMatch {
     Choice {
         #[serde(rename = "replyKind")]
@@ -90,6 +94,9 @@ pub enum CampaignReplyFlowMatch {
         value: String,
     },
     FlowSubmission,
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
 }
 model!(CampaignReplyFlowEdge{r#match:CampaignReplyFlowMatch,to:String};{};{});
 model!(CampaignReplyFlowNode{id:String,edges:Vec<CampaignReplyFlowEdge>};{};{send:CampaignReplyFlowSend});

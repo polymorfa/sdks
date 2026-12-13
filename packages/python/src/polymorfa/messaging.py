@@ -49,6 +49,7 @@ from .models import (
     Contact,
     ContactBlocklist,
     ContactCheck,
+    ContactDevice,
     ContactInfo,
     ContactPicture,
     CustomerServiceWindow,
@@ -124,6 +125,8 @@ _CALL_SETTING_KEYS = frozenset(
         "hostCloudApiCalls",
         "simultaneousCalls",
         "acknowledgeRisk",
+        "acceptTerms",
+        "termsLocale",
         "expectedRevision",
     )
 )
@@ -388,7 +391,7 @@ class QuickLinks(Resource):
             ):
                 raise ValidationError("Invalid initial billing controls.")
         return await self._request(
-            "POST", "/messaging/quicklinks", body=V.capture(value), options=options
+            "POST", "/platform/quicklinks", body=V.capture(value), options=options
         )
 
     async def availability(
@@ -397,7 +400,7 @@ class QuickLinks(Resource):
         self._server()
         return await self._request(
             "GET",
-            "/messaging/quicklinks/availability",
+            "/platform/quicklinks/availability",
             query={"projectId": project_id, "connection": connection},
             options=options,
         )
@@ -407,13 +410,13 @@ class QuickLinks(Resource):
     ) -> ApiResponse[Envelope[QuickLinkStatus]]:
         self._server()
         return await self._request(
-            "GET", f"/messaging/quicklinks/{segment(link_id)}", options=options
+            "GET", f"/platform/quicklinks/{segment(link_id)}", options=options
         )
 
     async def cancel(self, link_id: str, *, options: RequestOptions = O) -> ApiResponse[Success]:
         self._server()
         return await self._request(
-            "DELETE", f"/messaging/quicklinks/{segment(link_id)}", options=options
+            "DELETE", f"/platform/quicklinks/{segment(link_id)}", options=options
         )
 
 
@@ -697,7 +700,7 @@ class Contacts(Resource):
 
     async def devices(
         self, connection: str, contact_id: str, *, options: RequestOptions = O
-    ) -> ApiResponse[Envelope[builtins.list[str]]]:
+    ) -> ApiResponse[Envelope[builtins.list[ContactDevice]]]:
         return await self._request(
             "GET", self._path(connection, contact_id) + "/devices", options=options
         )
@@ -1010,6 +1013,14 @@ class Voip(Resource):
                 raise ValidationError("Call switches must be booleans.")
         if "inboundRoute" in body and body["inboundRoute"] not in ("clients", "sip_trunk"):
             raise ValidationError("Invalid inbound call route.")
+        if "acceptTerms" in body and (
+            not isinstance(body["acceptTerms"], str)
+            or not body["acceptTerms"].strip()
+            or len(body["acceptTerms"]) > 100
+        ):
+            raise ValidationError("acceptTerms must be a terms version of 1 to 100 characters.")
+        if "termsLocale" in body and body["termsLocale"] not in ("en", "pt-BR"):
+            raise ValidationError("termsLocale must be en or pt-BR.")
         revision = body.get("expectedRevision")
         if revision is not None and (
             isinstance(revision, bool)

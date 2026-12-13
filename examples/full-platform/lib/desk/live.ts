@@ -396,7 +396,11 @@ export class PolymorfaDesk implements DeskData {
     const connections = response.data.data;
     const health = await this.#health();
     return connections.map((connection, index) =>
-      toConnection(connection, index, health.get(connection.name)),
+      toConnection(
+        connection,
+        index,
+        health.get(connection.name ?? connection.connectionId),
+      ),
     );
   }
 
@@ -697,12 +701,13 @@ function toConnection(
   index: number,
   health: number | null | undefined,
 ): Connection {
+  const name = connection.name ?? connection.connectionId;
   const score = health ?? (connection.status === "connected" ? 90 : 50);
   const level: HealthLevel =
     score >= 80 ? "healthy" : score >= 60 ? "watch" : "at_risk";
   return {
-    id: connection.name,
-    name: connection.name,
+    id: name,
+    name,
     phone: connection.phone,
     platform: connection.platform,
     isBusiness: connection.isBusiness,

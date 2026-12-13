@@ -37,15 +37,15 @@ $cases = [
  ['POST',$base,['projectId' => '11111111-1111-4111-8111-111111111111'] + $input,$data($campaign),fn ($c) => $c->campaigns->create(['projectId' => '11111111-1111-4111-8111-111111111111'] + $input)],
  ['GET',$base.'/campaign?projectId=11111111-1111-4111-8111-111111111111',null,$data($campaign),fn ($c) => $c->campaigns->retrieve('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111'])],
  ['PATCH',$base.'/campaign?projectId=11111111-1111-4111-8111-111111111111',['recipientListId' => null],$data($campaign),fn ($c) => $c->campaigns->update('campaign', ['recipientListId' => null], ['projectId' => '11111111-1111-4111-8111-111111111111'])],
- ['DELETE',$base.'/campaign?projectId=11111111-1111-4111-8111-111111111111',null,$data(['deleted' => true]),fn ($c) => $c->campaigns->delete('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111'])],
+ ['DELETE',$base.'/campaign?projectId=11111111-1111-4111-8111-111111111111',null,$data(['removed' => true]),fn ($c) => $c->campaigns->delete('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111'])],
  ['POST',$base.'/campaign/launch',['projectId' => '11111111-1111-4111-8111-111111111111'],$data(['id' => 'campaign','status' => 'queued','operationId' => 'operation']),fn ($c) => $c->campaigns->launch('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111'])],
- ['POST',$base.'/campaign/reschedule',['projectId' => '11111111-1111-4111-8111-111111111111','scheduledAt' => null],$data(['operationId' => 'operation']),fn ($c) => $c->campaigns->reschedule('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111','scheduledAt' => null])],
- ['POST',$base.'/campaign/pause',null,$data(['operationId' => 'operation']),fn ($c) => $c->campaigns->pause('campaign')],
- ['POST',$base.'/campaign/resume',null,$data(['operationId' => 'operation']),fn ($c) => $c->campaigns->resume('campaign')],
- ['POST',$base.'/campaign/stop',null,$data(['operationId' => null]),fn ($c) => $c->campaigns->stop('campaign')],
- ['POST',$base.'/campaign/archive',null,$data(['archived' => true]),fn ($c) => $c->campaigns->archive('campaign')],
- ['POST',$base.'/campaign/duplicate',[],$data(['id' => 'copy']),fn ($c) => $c->campaigns->duplicate('campaign', [])],
- ['POST',$base.'/campaign/requeue',['includeSkippedError' => false],$data(['requeued' => 1]),fn ($c) => $c->campaigns->requeue('campaign', ['includeSkippedError' => false])],
+ ['POST',$base.'/campaign/reschedule',['projectId' => '11111111-1111-4111-8111-111111111111','scheduledAt' => null],$data(['id' => 'campaign','status' => 'draft','operationId' => 'operation']),fn ($c) => $c->campaigns->reschedule('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111','scheduledAt' => null])],
+ ['POST',$base.'/campaign/pause',['projectId' => '11111111-1111-4111-8111-111111111111'],$data(['id' => 'campaign','status' => 'paused','operationId' => 'operation']),fn ($c) => $c->campaigns->pause('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111'])],
+ ['POST',$base.'/campaign/resume',['projectId' => '11111111-1111-4111-8111-111111111111'],$data(['id' => 'campaign','status' => 'running','operationId' => 'operation']),fn ($c) => $c->campaigns->resume('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111'])],
+ ['POST',$base.'/campaign/stop',['projectId' => '11111111-1111-4111-8111-111111111111'],$data(['id' => 'campaign','status' => 'cancelled','operationId' => null]),fn ($c) => $c->campaigns->stop('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111'])],
+ ['POST',$base.'/campaign/archive',['projectId' => '11111111-1111-4111-8111-111111111111'],$data(['archived' => true]),fn ($c) => $c->campaigns->archive('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111'])],
+ ['POST',$base.'/campaign/duplicate',['projectId' => '11111111-1111-4111-8111-111111111111'],$data(['id' => 'copy'] + $campaign),fn ($c) => $c->campaigns->duplicate('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111'])],
+ ['POST',$base.'/campaign/requeue',['projectId' => '11111111-1111-4111-8111-111111111111','includeSkippedError' => false],$data(['requeued' => 1]),fn ($c) => $c->campaigns->requeue('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111','includeSkippedError' => false])],
  ['GET',$base.'/campaign/analytics?projectId=11111111-1111-4111-8111-111111111111',null,$data($platformAnalytics),fn ($c) => $c->campaigns->analytics('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111'])],
  ['GET',$base.'/campaign/events?projectId=11111111-1111-4111-8111-111111111111',null,$data(['events' => []]),fn ($c) => $c->campaigns->events('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111'])],
  ['GET',$base.'/campaign/recipients?projectId=11111111-1111-4111-8111-111111111111&status=queued&limit=2',null,['data' => [$recipient],'page' => ['nextCursor' => null,'hasMore' => false]],fn ($c) => $c->campaigns->recipients('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111','status' => 'queued','limit' => 2])],
@@ -54,6 +54,12 @@ $cases = [
  ['GET',$base.'/campaign/conversions?projectId=11111111-1111-4111-8111-111111111111',null,$data($report),fn ($c) => $c->campaigns->conversions('campaign', ['projectId' => '11111111-1111-4111-8111-111111111111'])],
 ];
 nativeCases($cases, fn ($credential, $url) => new Polymorfa\Client($credential, baseUrl:$url));
+foreach (['pause','resume','stop','archive','duplicate','requeue'] as $action) {
+    $history = [];
+    $client = new Polymorfa\Client($credential, http:mocked([], $history));
+    raises(fn () => $client->campaigns->$action('campaign', ['projectId' => '']), Polymorfa\ConfigurationException::class);
+    check($history === [], 'Campaign actions need a project');
+}
 $interactive = ['projectId' => '11111111-1111-4111-8111-111111111111', 'name' => 'Interactive', 'messagesArray' => [[
     'version' => 2, 'source' => 'Choose an offer', 'media' => ['kind' => 'image', 'url' => 'https://example.test/offer'],
     'buttons' => [['kind' => 'reply', 'label' => 'Choose', 'id' => 'offer-stable'], ['kind' => 'link', 'label' => 'Open', 'url' => 'https://example.test/offer']],

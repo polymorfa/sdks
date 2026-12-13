@@ -4,7 +4,8 @@ import type {
   CreateProjectTemplateRequest,
   ListProjectTemplatesResponse,
   PreviewProjectTemplateRequest,
-  ProjectTemplateOperationResponse,
+  ProjectTemplatePreviewResponse,
+  SubmitProjectTemplateResponse,
   ProjectTemplateResponse,
   SubmitProjectTemplateRequest,
   SuccessResponse,
@@ -81,7 +82,7 @@ export class TemplatesResource {
     templateId: string,
     body: PreviewProjectTemplateRequest = {},
     options: RequestOptions = {},
-  ): Promise<ApiResponse<ProjectTemplateOperationResponse>> {
+  ): Promise<ApiResponse<ProjectTemplatePreviewResponse>> {
     return this.transport.request({
       method: "POST",
       path: `${templatePath(projectSlug, templateId)}/preview`,
@@ -96,7 +97,7 @@ export class TemplatesResource {
     templateId: string,
     body: SubmitProjectTemplateRequest,
     options: RequestOptions = {},
-  ): Promise<ApiResponse<ProjectTemplateOperationResponse>> {
+  ): Promise<ApiResponse<SubmitProjectTemplateResponse>> {
     return this.transport.request({
       method: "POST",
       path: `${templatePath(projectSlug, templateId)}/submit`,

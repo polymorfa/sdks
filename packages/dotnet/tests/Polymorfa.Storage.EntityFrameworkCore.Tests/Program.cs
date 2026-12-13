@@ -31,7 +31,7 @@ static async Task Verify(StorageSqlDialect dialect, string connection)
     var naming = new SqlStorageOptions { TablePrefix = "ef_" + Guid.NewGuid().ToString("N")[..8] + "_" }; var contextOptions = Options(dialect, connection);
     await using var adapter = await Adapter(dialect, connection, naming); await adapter.SetupAsync();
     await using var context = new PolymorfaStorageDbContext(contextOptions, dialect, naming);
-    Check(context.Model.GetEntityTypes().Count() == 17, "EF model must contain all17 shared types");
+    Check(context.Model.GetEntityTypes().Count() == 18, "EF model must contain all17 shared types and the schema version");
     foreach (var entity in Enum.GetValues<StorageEntity>())
     {
         var row = Row(entity); Check((await adapter.CommitAsync(new[] { new StoragePut(entity, row, null) })).Ok, "Native row insert");

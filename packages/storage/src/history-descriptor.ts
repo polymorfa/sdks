@@ -74,7 +74,7 @@ export function historyDescriptor(v: unknown): DirectHistorySyncPayload {
       "chunkOrder",
       "progress",
       "oldestMessageAt",
-      "peerDataRequestSessionId",
+      "peerDataRequestConnectionId",
       "media",
       "inline",
     ]) ||
@@ -97,8 +97,8 @@ export function historyDescriptor(v: unknown): DirectHistorySyncPayload {
   )
     return fail();
   if (
-    own(v, "peerDataRequestSessionId") &&
-    typeof v.peerDataRequestSessionId !== "string"
+    own(v, "peerDataRequestConnectionId") &&
+    typeof v.peerDataRequestConnectionId !== "string"
   )
     return fail();
   if (own(v, "oldestMessageAt") && !datetime(v.oldestMessageAt)) return fail();

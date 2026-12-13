@@ -116,7 +116,7 @@ echo "Native Signal HTTP/SSE/media/manualACK, header isolation, deadlines, exact
 $directory = getenv('POLYMORFA_SIGNAL_FIXTURE_DIRECTORY');
 if ($directory !== false && $directory !== '') {
     $metadata = json_decode(file_get_contents($directory.'/metadata.json'), true, flags:JSON_THROW_ON_ERROR);
-    check($metadata['syntheticOnly'] && $metadata['sourceCommit'] === SignalSidecarClient::SOURCE_COMMIT, 'Actual service fixture exact source');
+    check($metadata['syntheticOnly'] && $metadata['sourceCommit'] === '61209057729b002a2122b898d744a8813a702fc7', 'Actual service fixture exact source');
     $host = getenv('POLYMORFA_SIGNAL_FIXTURE_HOST');
     $http = null;
     if ($host !== false && $host !== '') {

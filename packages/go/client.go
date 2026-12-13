@@ -126,5 +126,6 @@ func (c *ProjectClient) Raw(ctx context.Context, r RawRequest) (RawResponse, err
 	return raw(ctx, c.t, r)
 }
 func raw(ctx context.Context, t *transport, r RawRequest) (RawResponse, error) {
+	r.Options.service = r.Service
 	return request[json.RawMessage](ctx, t, r.Method, r.Path, r.Query, r.Body, r.Options)
 }

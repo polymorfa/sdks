@@ -209,12 +209,12 @@ element.configuration = {
 
 ## Inline chat workspace
 
-See [chat components](../../../docs/chat-components.md) for the inline `ChatWindow` /
-`pmfa-chat-window`, observed receipts, media, presentation filters and failure-preserving
-composer actions. History and sends remain owned by your authorized data source.
+`ChatWindow` and `<pmfa-chat-window>` show one conversation inside your page,
+with delivery receipts, media and filters. A failed send stays in the composer.
+Your data source reads the history and sends the messages.
 
 Configure `attachmentKinds` in React or `attachment-kinds` in Web Components to
 offer a named Photos, Videos, Audio and Documents picker. Without that setting,
 the composer uses the single picker controlled by `accept`. Voice notes and
 ready-media previews are also available. Supply authorized upload/send adapters and disable media
-when uploading is unavailable. See [the chat guide](../../../docs/chat-components.md#compose-media).
+when uploading is unavailable.

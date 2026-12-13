@@ -18,103 +18,20 @@ import {
   type GroupCapabilities,
 } from "../src/index.js";
 
-interface Schema {
-  readonly $ref?: string;
-  readonly type?: string;
-  readonly enum?: readonly unknown[];
-  readonly nullable?: boolean;
-  readonly properties?: Readonly<Record<string, Schema>>;
-  readonly required?: readonly string[];
-  readonly additionalProperties?: boolean | Schema;
-  readonly items?: Schema;
-  readonly allOf?: readonly Schema[];
-  readonly oneOf?: readonly Schema[];
-  readonly anyOf?: readonly Schema[];
-}
+import {
+  load,
+  resolveRef,
+  root,
+  violations,
+  type OpenApiDocument,
+} from "./support/openapi.js";
 
-interface OpenApiDocument {
-  readonly components: { readonly schemas: Readonly<Record<string, Schema>> };
-}
-
-const root = resolve(import.meta.dirname, "../../..");
-const load = (family: "messaging" | "platform") =>
-  JSON.parse(
-    readFileSync(resolve(root, `contracts/openapi.${family}.json`), "utf8"),
-  ) as OpenApiDocument;
 const baselineMessaging = load("messaging");
 const abpropsContract = JSON.parse(
   readFileSync(resolve(root, "contracts/abprops-capabilities.json"), "utf8"),
 ) as OpenApiDocument;
 const messaging = baselineMessaging;
 const platform = load("platform");
-
-function resolveRef(document: OpenApiDocument, schema: Schema): Schema {
-  if (schema.$ref === undefined) return schema;
-  const name = schema.$ref.split("/").pop()!;
-  const target = document.components.schemas[name];
-  if (target === undefined) throw new Error(`Unresolved ${schema.$ref}`);
-  return resolveRef(document, target);
-}
-
-/** Validates a value against the OpenAPI subset used by webhook schemas. */
-function violations(
-  document: OpenApiDocument,
-  input: Schema,
-  value: unknown,
-  path = "$",
-): string[] {
-  const schema = resolveRef(document, input);
-  if (value === null)
-    return schema.nullable === true || schema.enum?.includes(null) === true
-      ? []
-      : [`${path} is null but not nullable`];
-  if (schema.allOf)
-    return schema.allOf.flatMap((part) =>
-      violations(document, part, value, path),
-    );
-  const alternatives = schema.oneOf ?? schema.anyOf;
-  if (alternatives)
-    return alternatives.some(
-      (part) => violations(document, part, value, path).length === 0,
-    )
-      ? []
-      : [`${path} matches no alternative`];
-  if (schema.enum && !schema.enum.includes(value))
-    return [`${path}=${JSON.stringify(value)} is outside the enum`];
-  switch (schema.type) {
-    case "string":
-      return typeof value === "string" ? [] : [`${path} is not a string`];
-    case "integer":
-      return Number.isInteger(value) ? [] : [`${path} is not an integer`];
-    case "number":
-      return typeof value === "number" ? [] : [`${path} is not a number`];
-    case "boolean":
-      return typeof value === "boolean" ? [] : [`${path} is not a boolean`];
-    case "array":
-      return Array.isArray(value)
-        ? value.flatMap((item, index) =>
-            violations(document, schema.items ?? {}, item, `${path}[${index}]`),
-          )
-        : [`${path} is not an array`];
-  }
-  if (schema.type !== "object" && schema.properties === undefined) return [];
-  if (typeof value !== "object" || Array.isArray(value))
-    return [`${path} is not an object`];
-  const record = value as Record<string, unknown>;
-  const properties = schema.properties ?? {};
-  return [
-    ...(schema.required ?? [])
-      .filter((key) => !(key in record))
-      .map((key) => `${path}.${key} is required`),
-    ...Object.entries(record).flatMap(([key, item]) =>
-      key in properties
-        ? violations(document, properties[key]!, item, `${path}.${key}`)
-        : schema.additionalProperties === false
-          ? [`${path}.${key} is not in the contract`]
-          : [],
-    ),
-  ];
-}
 
 type RequiredKeys<T> = {
   [K in keyof T]-?: object extends Pick<T, K> ? never : K;
@@ -197,6 +114,29 @@ const customerRequired = [
   "actorKind",
 ] as const;
 const campaign = { campaignId: "cmp_1" } as const;
+const receipt = {
+  ...campaign,
+  recipientId: "rcp_1",
+  phone: "+15551234567",
+  connectionKey: "support",
+} as const;
+const receiptRequired = [
+  "campaignId",
+  "recipientId",
+  "phone",
+  "connectionKey",
+] as const;
+const SHA256 = "B".repeat(42) + "A=";
+const STICKER_DESCRIPTOR: NonNullable<
+  WebhookPayloadMap["sticker.update"]["descriptor"]
+> = {
+  directPath: "/sticker",
+  mediaKey: SHA256,
+  fileSha256: SHA256,
+  fileEncSha256: SHA256,
+  mimeType: "image/webp",
+  stickerType: "static",
+};
 
 type P = WebhookPayloadMap;
 const PAYLOADS: {
@@ -724,6 +664,52 @@ const PAYLOADS: {
       "attempt",
     ],
   ),
+  "campaign.recipient_delivered": shape<P["campaign.recipient_delivered"]>()(
+    { ...receipt, externalMessageId: "msg_1", deliveredAt: 1_790_000_000 },
+    [...receiptRequired, "externalMessageId", "deliveredAt"],
+  ),
+  "campaign.recipient_read": shape<P["campaign.recipient_read"]>()(
+    { ...receipt, externalMessageId: "msg_1", readAt: 1_790_000_001 },
+    [...receiptRequired, "externalMessageId", "readAt"],
+  ),
+  "campaign.recipient_replied": shape<P["campaign.recipient_replied"]>()(
+    {
+      ...receipt,
+      externalMessageId: null,
+      repliedAt: 1_790_000_002,
+      responseMs: 2_000,
+    },
+    [...receiptRequired, "externalMessageId", "repliedAt", "responseMs"],
+  ),
+  "campaign.recipient_link_opened": shape<
+    P["campaign.recipient_link_opened"]
+  >()(
+    {
+      ...campaign,
+      recipientId: "rcp_1",
+      linkKey: "offer",
+      openedAt: 1_790_000_003,
+    },
+    ["campaignId", "recipientId", "linkKey", "openedAt"],
+  ),
+  "sticker.update": shape<P["sticker.update"]>()(
+    {
+      kind: "favorite",
+      timestamp: 1_790_000_000_000,
+      fileSha256: SHA256,
+      favorite: true,
+      lastStickerSentTs: 1_789_000_000_000,
+      fromFullSync: false,
+      requestId: "req_1",
+      status: "ok",
+      media: "available",
+      descriptor: STICKER_DESCRIPTOR,
+      stickerType: "static",
+      emojis: ["\u{1F44B}"],
+      accessibilityLabel: "A waving hand",
+    },
+    ["kind", "timestamp"],
+  ),
   "campaign.recipient_failed": shape<P["campaign.recipient_failed"]>()(
     {
       ...campaign,
@@ -808,6 +794,7 @@ type LegacyEventType = Exclude<
   | "connection.restriction_updated"
   | "template.status"
   | "connection.logged_out"
+  | "sticker.update"
 >;
 
 /** Union payloads whose PAYLOADS fixture covers one named alternative. */
@@ -854,24 +841,8 @@ describe("webhook catalog contract", () => {
       ),
     );
   });
-  it("lists exactly the events the pinned Messaging contract defines", () => {
-    // Contract revision f180dc1ee2 added these events. No SDK types them yet;
-    // remove an entry here when its payload type and fixture land.
-    const pendingEvents = [
-      "campaign.recipient_delivered",
-      "campaign.recipient_link_opened",
-      "campaign.recipient_read",
-      "campaign.recipient_replied",
-      "sticker.update",
-    ];
-    const spec = [...specEvents().keys()];
-    for (const type of pendingEvents) {
-      expect(spec).toContain(type);
-      expect(KNOWN_WEBHOOK_EVENT_TYPES as readonly string[]).not.toContain(
-        type,
-      );
-    }
-    expect(spec.filter((type) => !pendingEvents.includes(type)).sort()).toEqual(
+  it("lists exactly the events the Messaging API description defines", () => {
+    expect([...specEvents().keys()].sort()).toEqual(
       [...KNOWN_WEBHOOK_EVENT_TYPES].sort(),
     );
   });

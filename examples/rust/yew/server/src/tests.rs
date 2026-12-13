@@ -47,7 +47,7 @@ async fn real_app_login_uses_opaque_cookie_and_server_assignment_for_native_toke
         client: MessagingClient::new(
             Credential::team_api_key("pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k").unwrap(),
             ClientOptions {
-                base_url: api_url,
+                base_url: Some(api_url),
                 max_network_retries: 0,
                 ..Default::default()
             },
@@ -188,7 +188,7 @@ async fn connect_and_conversation_require_app_session_and_keep_assignment_on_ser
                     })
                     .unwrap_or(0);
                 if bytes.len() >= end + 4 + length {
-                    assert!(head.starts_with("POST /messaging/quicklinks HTTP/1.1"));
+                    assert!(head.starts_with("POST /platform/quicklinks HTTP/1.1"));
                     assert_eq!(
                         serde_json::from_slice::<serde_json::Value>(&bytes[end + 4..]).unwrap(),
                         json!({"purpose":"add_method","connection":"authorized-support","addMethod":"linked_devices","connectionGoal":"hybrid"})
@@ -206,7 +206,7 @@ async fn connect_and_conversation_require_app_session_and_keep_assignment_on_ser
         client: MessagingClient::new(
             Credential::team_api_key("pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k").unwrap(),
             ClientOptions {
-                base_url: api_url,
+                base_url: Some(api_url),
                 max_network_retries: 0,
                 ..Default::default()
             },
@@ -306,7 +306,7 @@ async fn native_inbox_sends_once_and_consumes_signed_peer_reply_after_reload() {
         client: MessagingClient::new(
             Credential::project_token("pmfa_pt_AAECAwQFBgcICQoLDA0ODxAREhM73f-k").unwrap(),
             ClientOptions {
-                base_url: api_url,
+                base_url: Some(api_url),
                 max_network_retries: 0,
                 ..Default::default()
             },

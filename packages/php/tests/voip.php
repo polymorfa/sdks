@@ -8,10 +8,10 @@ $settings = $vectors['settings'] + ['simultaneousCalls' => false];
 $quality = $vectors['quality'];
 $ok = ['success' => true];
 $cases = [
- ['POST','/messaging/voip/calls/call_1/waiting-room',['connectionId'=>'connection_1','control'=>['type'=>'waiting_room_control','requestId'=>'request_123','operation'=>'deny','participantId'=>'123']],['success'=>true,'data'=>['type'=>'waiting_room_result','requestId'=>'request_123','ok'=>true]],false,fn($r)=>$r->moderateWaitingRoom('call_1',['connectionId'=>'connection_1','control'=>['type'=>'waiting_room_control','requestId'=>'request_123','operation'=>'deny','participantId'=>'123']])],
- ['PUT','/platform/connections/support/call-settings',['simultaneousCalls' => true,'acknowledgeRisk' => true],['success' => true,'data' => array_replace($settings,['simultaneousCalls' => true])],true,fn ($r) => $r->updateCallSettings('support',['simultaneousCalls' => true,'acknowledgeRisk' => true])],
- ['PUT','/platform/connections/support/call-settings',['simultaneousCalls' => false],['success' => true,'data' => $settings],true,fn ($r) => $r->updateCallSettings('support',['simultaneousCalls' => false])],
- ['PUT','/platform/connections/support/call-settings',['simultaneousCalls' => true],['success' => true,'data' => array_replace($settings,['simultaneousCalls' => true])],true,fn ($r) => $r->updateCallSettings('support',['simultaneousCalls' => true])],
+ ['POST','/messaging/voip/calls/call_1/waiting-room',['connectionId' => 'connection_1','control' => ['type' => 'waiting_room_control','requestId' => 'request_123','operation' => 'deny','participantId' => '123']],['success' => true,'data' => ['type' => 'waiting_room_result','requestId' => 'request_123','ok' => true]],false,fn ($r) => $r->moderateWaitingRoom('call_1', ['connectionId' => 'connection_1','control' => ['type' => 'waiting_room_control','requestId' => 'request_123','operation' => 'deny','participantId' => '123']])],
+ ['PUT','/platform/connections/support/call-settings',['simultaneousCalls' => true,'acknowledgeRisk' => true],['success' => true,'data' => array_replace($settings, ['simultaneousCalls' => true])],true,fn ($r) => $r->updateCallSettings('support', ['simultaneousCalls' => true,'acknowledgeRisk' => true])],
+ ['PUT','/platform/connections/support/call-settings',['simultaneousCalls' => false],['success' => true,'data' => $settings],true,fn ($r) => $r->updateCallSettings('support', ['simultaneousCalls' => false])],
+ ['PUT','/platform/connections/support/call-settings',['simultaneousCalls' => true],['success' => true,'data' => array_replace($settings, ['simultaneousCalls' => true])],true,fn ($r) => $r->updateCallSettings('support', ['simultaneousCalls' => true])],
 
  ['POST','/messaging/voip/calls',['connection' => 'support','to' => '+15551234567','participant' => 'agent_1','video' => true],['success' => true,'data' => ['callId' => 'call_1','connection' => 'support','video' => true]],false,fn ($r) => $r->place(['connection' => 'support','to' => '+15551234567','participant' => 'agent_1','video' => true])],
  ['POST','/messaging/voip/calls/call_1/accept',['exclusive' => true,'participant' => 'agent_1'],['success' => true,'data' => ['answered' => true,'answeredBy' => 'server:agent_1','exclusive' => true]],false,fn ($r) => $r->accept('call_1', ['exclusive' => true,'participant' => 'agent_1'])],
@@ -50,7 +50,7 @@ foreach ([fn () => $client->voip->updateCallSettings('support', ['acknowledgeRis
     raises($invalid, Polymorfa\ValidationException::class);
 }
 check($history === [], 'Call guards before transport');
-foreach ([fn ($r) => $r->createCallLink(['connection' => 'support']),fn ($r) => $r->moderateWaitingRoom('call_1', ['connectionId'=>'connection_1','control'=>['type'=>'waiting_room_control','requestId'=>'request_123','operation'=>'deny','participantId'=>'123']], new Polymorfa\RequestOptions(idempotencyKey:'key', maxNetworkRetries:3)),fn ($r) => $r->sendReaction('call_1', ['connectionId' => 'connection_1','emoji' => '👍'], new Polymorfa\RequestOptions(idempotencyKey:'key', maxNetworkRetries:3)),fn ($r) => $r->setHandRaised('call_1', ['connectionId' => 'connection_1','raised' => true], new Polymorfa\RequestOptions(idempotencyKey:'key', maxNetworkRetries:3))] as $invoke) {
+foreach ([fn ($r) => $r->createCallLink(['connection' => 'support']),fn ($r) => $r->moderateWaitingRoom('call_1', ['connectionId' => 'connection_1','control' => ['type' => 'waiting_room_control','requestId' => 'request_123','operation' => 'deny','participantId' => '123']], new Polymorfa\RequestOptions(idempotencyKey:'key', maxNetworkRetries:3)),fn ($r) => $r->sendReaction('call_1', ['connectionId' => 'connection_1','emoji' => '👍'], new Polymorfa\RequestOptions(idempotencyKey:'key', maxNetworkRetries:3)),fn ($r) => $r->setHandRaised('call_1', ['connectionId' => 'connection_1','raised' => true], new Polymorfa\RequestOptions(idempotencyKey:'key', maxNetworkRetries:3))] as $invoke) {
     $history = [];
     $client = new Polymorfa\MessagingClient($credential, http:mocked([jsonResponse(['error' => ['code' => 'service_unavailable']], 503)], $history));
     raises(fn () => $invoke($client->voip), Polymorfa\ServerException::class);
@@ -70,7 +70,9 @@ foreach ($coverage['cases'] as $case) {
         check($result->data['data'] === $settings, 'Coverage end exact response');
         check($result->data['data']['simultaneousCallsCoverageExcludedUntil'] === $case['until'], 'Coverage nullable RFC3339');
         check($history[0]['request']->getMethod() === $method && $history[0]['request']->getUri()->getPath() === '/platform/connections/support/call-settings', 'Coverage route');
-        if ($method === 'PUT') check(json_decode((string) $history[0]['request']->getBody(), true) === ['callsEnabled' => false], 'Coverage end not writable');
+        if ($method === 'PUT') {
+            check(json_decode((string) $history[0]['request']->getBody(), true) === ['callsEnabled' => false], 'Coverage end not writable');
+        }
     }
 }
 $history = [];

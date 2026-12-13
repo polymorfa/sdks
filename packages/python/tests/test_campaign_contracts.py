@@ -407,7 +407,8 @@ async def test_messaging_server_operations_refuse_client_before_http(operation):
     async with (
         wire() as (owner, requests),
         AsyncMessagingClient(
-            Credential("client_token", "pmfa_ct_Zml4dHVyZQ"), base_url=owner._transport._base_url
+            Credential("client_token", "pmfa_ct_Zml4dHVyZQ"),
+            base_url=owner._transport._hosts.messaging,
         ) as client,
     ):
         args = {
@@ -448,7 +449,7 @@ async def test_messaging_routes_escape_slug_and_keep_envelope(operation, tail, b
                 "project_token",
                 "pmfa_pt_AAECAwQFBgcICQoLDA0ODxAREhM73f-k",
             ),
-            base_url=owner._transport._base_url,
+            base_url=owner._transport._hosts.messaging,
         ) as client:
             args = (
                 ["slug/+"]
@@ -487,7 +488,7 @@ async def test_csv_is_one_exact_page_and_keeps_safe_metadata(resource):
                     "project_token",
                     "pmfa_pt_AAECAwQFBgcICQoLDA0ODxAREhM73f-k",
                 ),
-                base_url=client._transport._base_url,
+                base_url=client._transport._hosts.messaging,
             ) as messaging:
                 result = await messaging.campaigns.export_recipients("slug", ID, {"limit": 1})
         assert result.data == {"csv": csv, "nextCursor": "next", "filename": "recipients one.csv"}
@@ -660,7 +661,7 @@ async def test_invalid_response_shapes_fail_without_outbound_revalidation(change
                 "project_token",
                 "pmfa_pt_AAECAwQFBgcICQoLDA0ODxAREhM73f-k",
             ),
-            base_url=owner._transport._base_url,
+            base_url=owner._transport._hosts.messaging,
         ) as client:
             with pytest.raises(ServerError) as failure:
                 await client.campaigns.get_reply_flow("slug", ID)

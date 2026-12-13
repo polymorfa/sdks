@@ -8,7 +8,7 @@ use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 macro_rules! model {($name:ident {$($field:ident:$kind:ty),* $(,)?})=>{#[derive(Clone,Debug,Serialize,Deserialize)] #[serde(rename_all="camelCase")] pub struct $name {$(pub $field:$kind),*}};}
-macro_rules! enumeration {($name:ident {$($variant:ident=>$value:literal),+})=>{#[derive(Clone,Copy,Debug,Serialize,Deserialize)] pub enum $name {$(#[serde(rename=$value)] $variant),+}};}
+macro_rules! enumeration {($name:ident {$($variant:ident=>$value:literal),+})=>{#[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)] #[non_exhaustive] pub enum $name {$(#[serde(rename=$value)] $variant,)+ #[doc="A value newer than this SDK."] #[serde(untagged)] Unrecognized(String)}};}
 model!(FunctionDefinition {id:String,project_id:String,name:String,enabled:bool,revision:u64,active_deployment_id:Option<String>,created_at:String,updated_at:String});
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -433,10 +433,13 @@ impl FunctionInvocations<'_> {
         b: &CreateInvocationRequest,
         o: RequestOptions,
     ) -> Result<ApiResponse<FunctionInvocationResult>> {
+        let o = o.idempotent();
         if !o.idempotency_key.as_ref().is_some_and(|k| {
             !k.is_empty() && k.len() <= 128 && k.bytes().all(|b| (33..=126).contains(&b))
         }) {
-            return Err(invalid("A valid invocation idempotency key is required"));
+            return Err(invalid(
+                "The invocation idempotency key must be 1 to 128 visible ASCII characters",
+            ));
         }
         if let Some(id) = &b.deployment_id {
             identifier(id)?;

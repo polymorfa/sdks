@@ -29,10 +29,19 @@ final readonly class ProjectClient
     public Resources\SipTrunks $sipTrunks;
     public Resources\Usage $usage;
     public string $projectId;
+    /**
+     * @param 'eu'|'br' $region Region of the Connections this client works with.
+     * @param ?string $baseUrl Sends every request to one origin, such as a local server or a proxy.
+     * @param ?string $platformBaseUrl Replaces the Platform API origin.
+     * @param ?string $messagingBaseUrl Replaces the Messaging API origin.
+     */
     public function __construct(
         Credential $credential,
         string $projectId,
-        string $baseUrl = 'https://api.polymorfa.com',
+        string $region = 'eu',
+        ?string $baseUrl = null,
+        ?string $platformBaseUrl = null,
+        ?string $messagingBaseUrl = null,
         string $apiVersion = HttpTransport::API_VERSION,
         float $timeout = 30,
         int $maxNetworkRetries = 2,
@@ -43,7 +52,7 @@ final readonly class ProjectClient
         if ($credential->kind === 'client_token' || trim($projectId) === '') {
             throw new ConfigurationException('projectId');
         }
-        $transport ??= new HttpTransport($credential, $baseUrl, $apiVersion, $timeout, $maxNetworkRetries, $proxy, $http);
+        $transport ??= new HttpTransport($credential, $region, $baseUrl, $platformBaseUrl, $messagingBaseUrl, $apiVersion, $timeout, $maxNetworkRetries, $proxy, $http);
         $this->projectId = $projectId;
         $this->campaigns = new Resources\ProjectCampaigns($transport, $projectId);
         $this->signalCustody = new Resources\ProjectSignalCustody($transport, $projectId);

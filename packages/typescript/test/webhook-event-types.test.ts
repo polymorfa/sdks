@@ -3,7 +3,6 @@ import { describe, expect, expectTypeOf, it } from "vitest";
 
 import type {
   BlocklistUpdatePayload,
-  IncomingOrderCart,
   WhatsAppMessageIds,
   BusinessQuickReplyUpdatePayload,
   CallAcceptedPayload,
@@ -36,6 +35,9 @@ import type {
   LabelsUpdatePayload,
   LinkedDeviceMessageType,
   MessageAckPayload,
+  MessageMediaDetails,
+  NewsletterMessageObservation,
+  NewsletterMilestone,
   MessageDeletePayload,
   MetaPricingReport,
   MessageEchoPayload,
@@ -102,13 +104,14 @@ type ExpectedLinkedDeviceMessageType =
   | "list_reply"
   | "poll"
   | "sticker"
+  | "sticker_pack"
   | "reaction"
   | "revoke"
   | "edited"
   | "unknown";
 
-type ExpectedMessagePayload = {
-  readonly order?: IncomingOrderCart;
+interface ExpectedMessagePayload extends MessageMediaDetails {
+  readonly order?: never;
   readonly id: string;
   readonly whatsapp_ids: WhatsAppMessageIds;
   readonly whatsapp_id?: string;
@@ -140,7 +143,7 @@ type ExpectedMessagePayload = {
   readonly replyChoice?: ExpectedReplyChoice;
   readonly parentMessageId?: string;
   readonly [key: string]: unknown;
-};
+}
 
 type ExpectedOfficialGroupError = {
   readonly code: number;
@@ -430,6 +433,9 @@ type ExpectedPayloads = {
     readonly id: string;
     readonly action: string;
     readonly muted?: boolean;
+    readonly sourceTimestamp?: string;
+    readonly messages?: readonly NewsletterMessageObservation[];
+    readonly milestone?: NewsletterMilestone;
   };
   readonly "presence.update": {
     readonly observedAt: number;

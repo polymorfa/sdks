@@ -1,5 +1,6 @@
 import type { SharedClientOptions } from "./credentials.js";
 import { HttpTransport } from "./transport/http.js";
+import { apiHostOptions } from "./transport/hosts.js";
 import type { ApiResponse, RequestOptions } from "./transport/types.js";
 
 export type SystemClientOptions = SharedClientOptions;
@@ -39,7 +40,7 @@ export class SystemClient {
 
   constructor(options: SystemClientOptions = {}) {
     this.#transport = new HttpTransport({
-      baseUrl: options.baseUrl ?? "https://api.polymorfa.com",
+      ...apiHostOptions(options),
       timeoutMs: options.timeoutMs ?? 30_000,
       maxNetworkRetries: options.maxNetworkRetries ?? 2,
       ...(options.apiVersion === undefined

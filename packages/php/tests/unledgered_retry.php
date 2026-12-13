@@ -23,7 +23,7 @@ try {
         foreach (['drop','429','503'] as $outcome) {
             foreach (['keyed','unkeyed','default'] as $policy) {
                 $control->get('/__reset');
-                $options = new Polymorfa\RequestOptions(apiVersion:'2026-10-14',maxNetworkRetries:$policy === 'default' ? null : 1, idempotencyKey:$policy === 'keyed' ? 'caller-key' : null, headers:['x-caller' => 'retained', 'x-outcome' => $outcome]);
+                $options = new Polymorfa\RequestOptions(apiVersion:'2026-10-14', maxNetworkRetries:$policy === 'default' ? null : 1, idempotencyKey:$policy === 'keyed' ? 'caller-key' : null, headers:['x-caller' => 'retained', 'x-outcome' => $outcome]);
                 $error = null;
                 $opens = 0;
                 $streams = [];
@@ -49,7 +49,9 @@ try {
                 $headers = $records[0]['headers'];
                 check($headers['authorization'] === $credential->authorization() && $headers['x-caller'] === 'retained' && $headers['polymorfa-version'] === '2026-10-14', 'Caller headers retained');
                 check(($headers['idempotency-key'] ?? null) === ($policy === 'keyed' ? 'caller-key' : null), 'Caller key retained');
-                if ($operation === 'catalog-sync') { check($records[0]['length'] === 0, 'Catalog sync wire body remains empty'); }
+                if ($operation === 'catalog-sync') {
+                    check($records[0]['length'] === 0, 'Catalog sync wire body remains empty');
+                }
                 if ($operation === 'relay') {
                     check($records[0]['length'] === 26 && $opens === 1 && !$streams[0]->isReadable(), 'Relay ciphertext opened and closed once');
                 }

@@ -34,7 +34,6 @@ public sealed class CustomerMediaStorageException(string message) : PolymorfaExc
 /// <summary>Media archive and ETag-pinned source bridge, matching TypeScript source 254fc6a. No Signal or API credential is used by storage.</summary>
 public sealed class S3MediaStore
 {
-    public const string SourceSdkCommit = "254fc6a2d073e7fc79420cf95f9b03927d00c04a";
     private readonly IAmazonS3 client; private readonly string bucket, prefix;
     public S3MediaStore(S3MediaStoreOptions options)
     {

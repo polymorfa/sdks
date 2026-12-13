@@ -1,7 +1,5 @@
 package polymorfa
 
-import "context"
-
 type WhatsAppAccountType string
 
 const (
@@ -54,28 +52,4 @@ func validateTestingMode(account WhatsAppAccountType, platform TestingPrimaryPla
 		}
 	}
 	return nil
-}
-
-// SetAccountMode changes a Test Connection's mode and unlinks its companions on a change.
-func (r *Testing) SetAccountMode(ctx context.Context, connection string, input TestingAccountModeRequest, o ...RequestOptions) (Response[TestingAccountMode], error) {
-	if err := serverOnly(r.t); err != nil {
-		return Response[TestingAccountMode]{}, err
-	}
-	if err := contractText(connection, "connection", 1, 256); err != nil {
-		return Response[TestingAccountMode]{}, err
-	}
-	if err := validateTestingMode(input.AccountType, input.PrimaryPlatform, true); err != nil {
-		return Response[TestingAccountMode]{}, err
-	}
-	response, err := endpointBare[TestingAccountMode](ctx, r.t, "PUT", phonePath(connection)+"/account-mode", nil, input, options(o), 200)
-	if err != nil {
-		return response, err
-	}
-	if contractOne(string(response.Data.AccountType), "accountType", "whatsapp_app", "business_app", "meta_cloud", "meta_coexistence") != nil {
-		return response, campaignResponseError(response.Metadata)
-	}
-	if p := response.Data.PrimaryPlatform; p != nil && contractOne(string(*p), "primaryPlatform", "android", "ios") != nil {
-		return response, campaignResponseError(response.Metadata)
-	}
-	return response, nil
 }

@@ -37,19 +37,6 @@ customer answer, pushed to the browser as live events.
 
 ## Run it
 
-The Polymorfa packages are not on npm yet. Inside this repository, build them
-first:
-
-```bash
-npm ci
-npm run build
-npm run build:workspaces
-```
-
-Then install the example's dependencies, pointing the `@polymorfa/*`
-dependencies at the local builds (for example with `npm link` or packed
-tarballs), and start it:
-
 ```bash
 cd examples/full-platform
 npm install
@@ -70,9 +57,7 @@ routes refuse to mint tokens, so forged cookies never reach Polymorfa.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fpolymorfa%2Fsdks&root-directory=examples%2Ffull-platform&project-name=acme-support)
 
-The button is a placeholder until the `@polymorfa/*` packages are published;
-set the project's root directory to `examples/full-platform`. Demo mode needs
-no environment variables. To use your Polymorfa project, add the variables
+Set the project's root directory to `examples/full-platform`. Demo mode needs no environment variables. To use your Polymorfa project, add the variables
 below in the Vercel project settings.
 
 The in-memory stores in this example hold one process's state. Serverless
@@ -91,16 +76,16 @@ Copy `.env.example` to `.env.local` and fill it in:
 | `POLYMORFA_PROJECT_ID`               | The project the project token is bound to                                           |
 | `POLYMORFA_PROJECT_SLUG`             | Template and Messaging campaign routes                                              |
 | `POLYMORFA_CONNECTION`               | The Connection the support team uses                                                |
-| `POLYMORFA_TEMPLATE_SESSION`         | The Cloud API session that submits templates to Meta                                |
-| `POLYMORFA_AGENT_SESSIONS`           | Optional comma-separated extra sessions agents may use                              |
+| `POLYMORFA_TEMPLATE_CONNECTION`      | The Official API Connection that submits templates to Meta                          |
+| `POLYMORFA_AGENT_CONNECTIONS`        | Optional comma-separated extra Connections agents may use                           |
 | `POLYMORFA_WEBHOOK_SECRET`           | Signing secret of the management webhook at `/api/polymorfa/webhooks`               |
 | `POLYMORFA_MESSAGING_WEBHOOK_SECRET` | Secret you choose for the Messaging webhook at `/api/polymorfa/messaging-webhooks`  |
 | `APP_ORIGIN`                         | Public origin of this app, for webhook URLs, client rules and CSRF checks           |
-| `POLYMORFA_API_BASE_URL`             | Optional API origin; defaults to `https://api.polymorfa.com`                        |
+| `POLYMORFA_API_BASE_URL`             | Optional origin for a local API; otherwise `eu` regional hosts                      |
 
 These values are server-only. Never prefix them with `NEXT_PUBLIC_`.
 
-Then, in **Admin → Messaging API**, apply the session's client rules, and in
+Then, in **Admin → Messaging API**, apply the Connection's client rules, and in
 **Admin → Webhooks**, register this app. Registration targets
 `/api/polymorfa/webhooks` and subscribes to every event the handler uses
 (`WEBHOOK_EVENTS` in `lib/webhooks.ts`). The signing secret is shown once,
@@ -183,31 +168,31 @@ flowchart LR
 
 ## Features and SDK surfaces
 
-| Feature                                                                | SDK surface                                                                                                         | Files                                                              |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Chat, reply, retry, attachments, date separators                       | `ConversationController`, `MessageComposerController`, `MessageList`, `ComposeBox` (`renderMessage`, `onReply`)     | `ui/tickets/chat.tsx`, `ui/tickets/message-view.tsx`               |
-| Emoji, voice notes, `/` quick replies, attach and note actions         | `ComposeBox` `emoji`, `voiceNotes`, `quickReplies`, `startActions`, `endActions`                                    | `ui/tickets/chat.tsx`                                              |
-| Sending text, media, voice, location, contact, template, buttons, list | `MessagingClient.messages.send`                                                                                     | `lib/desk/live.ts`, `app/api/messaging/messages/route.ts`          |
-| Reactions, read receipts, typing                                       | `messages.react`, `messages.markSeen`, `messages.setTyping`                                                         | `lib/desk/live.ts`                                                 |
-| Presence in the chat header                                            | `presence.getForChat`                                                                                               | `lib/desk/live.ts`, `app/api/messaging/presence/route.ts`          |
-| New ticket number check, contact import, block and unblock             | `contacts.check`, `contacts.list`, `contacts.block`, `contacts.unblock`                                             | `lib/desk/live.ts`, `app/api/messaging/contacts/route.ts`          |
-| Tags on contacts and the Tags page                                     | `labels.list`, `create`, `update`, `delete`, `replaceForChat`                                                       | `lib/desk/live.ts`, `app/api/messaging/labels/route.ts`            |
-| Quick replies page and composer menu                                   | `quickReplies.list`, `create`, `replace`, `delete`                                                                  | `lib/desk/live.ts`, `app/api/messaging/quick-replies/route.ts`     |
-| Templates library, picker and builder                                  | `templates.list`, `TemplateBuilder`, `TemplateBuilderController`, `createTemplateBuilderRoute`                      | `ui/pages/templates.tsx`, `app/api/polymorfa/templates/route.ts`   |
-| Campaigns and the create wizard                                        | `MessagingClient.campaigns` (`list`, `create`, `launch`, `pause`, `resume`, `stop`)                                 | `lib/desk/live.ts`, `app/api/messaging/campaigns/route.ts`         |
-| Connections, QR and pairing code, restart, logout, delete              | `sessions.list`, `qr`, `requestPairingCode`, `restart`, `logout`, `delete`, `start`, `stop`                         | `lib/desk/live.ts`, `app/api/messaging/sessions/route.ts`          |
-| Connect a connection (hosted QuickLink URL only)                       | `quickLinks.create`                                                                                                 | `lib/desk/live.ts`, `app/api/messaging/quicklinks/route.ts`        |
-| BanSafe health on connection cards and in Admin                        | `Client.banSafe`                                                                                                    | `lib/desk/live.ts`, `app/api/admin/bansafe/route.ts`               |
-| Calls, dial pad, incoming calls                                        | `createBrowserCalls`, `CallSurface`, `DialPad`, `clientTokens.mint`, `voip.reject`, `voip.end`                      | `ui/calls.ts`, `ui/pages/calls.tsx`, `app/api/messaging/calls/*`   |
-| Webhooks and live events                                               | `readVerifiedWebhook`, `constructWebhookEvent`, `isEvent`, `WebhookEventOf`                                         | `lib/webhooks.ts`, `lib/realtime.ts`, `lib/browser/live-events.ts` |
-| Browser client tokens                                                  | `createClientTokenRoute`, `createMessagingClientTokenMint`                                                          | `app/api/polymorfa/token/route.ts`                                 |
-| Theme, accent, density, locale and direction                           | `PolymorfaProvider`, `appearance.darkVariables`, `createLocale`                                                     | `app/providers.tsx`, `ui/pages/settings.tsx`                       |
-| Development assistant                                                  | `DevAssistant`, `mountDevAssistant` (`position`, `defaultOpen`, `offset`)                                           | `app/providers.tsx`                                                |
-| Web Components                                                         | `definePolymorfaElements`, `pmfa-message-list`, `pmfa-template-builder`                                             | `app/elements/elements.tsx`                                        |
-| Admin: team, members, API keys, project tokens                         | `Client.teams`, `members`, `apiKeys`, `projectTokens`                                                               | `app/api/admin/team/route.ts`                                      |
-| Admin: projects, billing, security, customers, audiences, opt-outs     | `Client.projects`, `billing`, `auditLogs`, `securityIncidents`, `sessionBans`, `customers`, `audiences`, `optOuts`  | `app/api/admin/*`                                                  |
-| Admin: call policy and do-not-call list                                | `Client.callPolicy`, `callOptOuts`                                                                                  | `app/api/admin/call-consent/route.ts`                              |
-| Admin: webhooks, deliveries, events, session settings, platform        | `Client<"project">.webhooks`, `webhookDeliveries`, `events`, `sessionConfiguration`, `SystemClient`, `BridgeClient` | `app/api/admin/*`                                                  |
+| Feature                                                                | SDK surface                                                                                                            | Files                                                              |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Chat, reply, retry, attachments, date separators                       | `ConversationController`, `MessageComposerController`, `MessageList`, `ComposeBox` (`renderMessage`, `onReply`)        | `ui/tickets/chat.tsx`, `ui/tickets/message-view.tsx`               |
+| Emoji, voice notes, `/` quick replies, attach and note actions         | `ComposeBox` `emoji`, `voiceNotes`, `quickReplies`, `startActions`, `endActions`                                       | `ui/tickets/chat.tsx`                                              |
+| Sending text, media, voice, location, contact, template, buttons, list | `MessagingClient.messages.send`                                                                                        | `lib/desk/live.ts`, `app/api/messaging/messages/route.ts`          |
+| Reactions, read receipts, typing                                       | `messages.react`, `messages.markSeen`, `messages.setTyping`                                                            | `lib/desk/live.ts`                                                 |
+| Presence in the chat header                                            | `presence.getForChat`                                                                                                  | `lib/desk/live.ts`, `app/api/messaging/presence/route.ts`          |
+| New ticket number check, contact import, block and unblock             | `contacts.check`, `contacts.list`, `contacts.block`, `contacts.unblock`                                                | `lib/desk/live.ts`, `app/api/messaging/contacts/route.ts`          |
+| Tags on contacts and the Tags page                                     | `labels.list`, `create`, `update`, `delete`, `replaceForChat`                                                          | `lib/desk/live.ts`, `app/api/messaging/labels/route.ts`            |
+| Quick replies page and composer menu                                   | `quickReplies.list`, `create`, `replace`, `delete`                                                                     | `lib/desk/live.ts`, `app/api/messaging/quick-replies/route.ts`     |
+| Templates library, picker and builder                                  | `templates.list`, `TemplateBuilder`, `TemplateBuilderController`, `createTemplateBuilderRoute`                         | `ui/pages/templates.tsx`, `app/api/polymorfa/templates/route.ts`   |
+| Campaigns and the create wizard                                        | `MessagingClient.campaigns` (`list`, `create`, `launch`, `pause`, `resume`, `stop`)                                    | `lib/desk/live.ts`, `app/api/messaging/campaigns/route.ts`         |
+| Connections, QR and pairing code, restart, logout, delete              | `connections.list`, `qr`, `requestPairingCode`, `restart`, `logout`, `delete`, `start`, `stop`                         | `lib/desk/live.ts`, `app/api/messaging/sessions/route.ts`          |
+| Connect a connection (hosted QuickLink URL only)                       | `quickLinks.create`                                                                                                    | `lib/desk/live.ts`, `app/api/messaging/quicklinks/route.ts`        |
+| BanSafe health on connection cards and in Admin                        | `Client.banSafe`                                                                                                       | `lib/desk/live.ts`, `app/api/admin/bansafe/route.ts`               |
+| Calls, dial pad, incoming calls                                        | `createBrowserCalls`, `CallSurface`, `DialPad`, `clientTokens.mint`, `voip.reject`, `voip.end`                         | `ui/calls.ts`, `ui/pages/calls.tsx`, `app/api/messaging/calls/*`   |
+| Webhooks and live events                                               | `readVerifiedWebhook`, `constructWebhookEvent`, `isEvent`, `WebhookEventOf`                                            | `lib/webhooks.ts`, `lib/realtime.ts`, `lib/browser/live-events.ts` |
+| Browser client tokens                                                  | `createClientTokenRoute`, `createMessagingClientTokenMint`                                                             | `app/api/polymorfa/token/route.ts`                                 |
+| Theme, accent, density, locale and direction                           | `PolymorfaProvider`, `appearance.darkVariables`, `createLocale`                                                        | `app/providers.tsx`, `ui/pages/settings.tsx`                       |
+| Development assistant                                                  | `DevAssistant`, `mountDevAssistant` (`position`, `defaultOpen`, `offset`)                                              | `app/providers.tsx`                                                |
+| Web Components                                                         | `definePolymorfaElements`, `pmfa-message-list`, `pmfa-template-builder`                                                | `app/elements/elements.tsx`                                        |
+| Admin: team and members                                                | `Client.teams`, `members`                                                                                              | `app/api/admin/team/route.ts`                                      |
+| Admin: projects, billing, security, customers, audiences, opt-outs     | `Client.projects`, `billing`, `auditLogs`, `securityIncidents`, `connectionBans`, `customers`, `audiences`, `optOuts`  | `app/api/admin/*`                                                  |
+| Admin: call policy and do-not-call list                                | `Client.callPolicy`, `callOptOuts`                                                                                     | `app/api/admin/call-consent/route.ts`                              |
+| Admin: webhooks, deliveries, events, Connection settings, platform     | `Client<"project">.webhooks`, `webhookDeliveries`, `events`, `connectionConfiguration`, `SystemClient`, `BridgeClient` | `app/api/admin/*`                                                  |
 
 The routes under `app/api/messaging` and `app/api/admin` cover the rest of the
 SDK as JSON actions (groups, channels, privacy, profile, business profile and
@@ -254,11 +239,11 @@ Browsers never receive a server credential. `lib/polymorfa.ts` calls
   `Content-Security-Policy: sandbox`; everything else downloads as
   `application/octet-stream`. Polymorfa fetches uploads through short-lived,
   HMAC-signed URLs.
-- Session controls, campaigns, QuickLink creation and admin pages require the
+- Connection controls, campaigns, QuickLink creation and admin pages require the
   admin role on the server, not only in the UI.
 - QuickLink is a page hosted by Polymorfa. The app creates a link and sends
-  the person to its `url`; it renders no QuickLink UI. New sessions are
-  created through QuickLink, so there is no session "create" call.
+  the person to its `url`; it renders no QuickLink UI. New Connections
+  are created through QuickLink, so there is no "create" call.
 
 ## Limits of this example
 
@@ -267,14 +252,10 @@ Browsers never receive a server credential. `lib/polymorfa.ts` calls
   `.ts` and `.tsx` files.
 - Tickets, history, uploads and live events live in one server process. Use a
   database, object storage and a shared pub/sub in production.
-- The Messaging API does not serve chat history yet, so a chat shows messages
-  this app received through webhooks or sent itself.
+- A chat shows the messages this app received through webhooks or sent itself.
+  It does not read hosted message history.
 - Agents, queues and assignment are app-side concepts; this example seeds
   them and does not persist changes.
 - Voice note transcripts are a placeholder; connect a speech-to-text service
   to fill them in.
-- The server SDK has no call placement method. Calls are placed with the
-  browser client token through `BrowserCallsApi`.
-- Campaign creation requires a name and the server-configured project. Its
-  named optional JSON fields pass through unchanged. Campaign lifecycle actions
-  retain open payloads; audience creation uses the SDK's typed import request.
+- Calls are placed in the browser with a client token, not from the server.

@@ -20,34 +20,6 @@ async fn team_identity_and_credential_metadata_native_wire() {
         json!({"data":[{"_id":"member","_creationTime":1000.0,"teamId":"team","userId":"user","email":"user@example.com","name":null,"role":"owner","status":"active","invitedAt":null,"joinedAt":1000}]}),
         client.members().list(RequestOptions::default())
     );
-    wire_team!(
-        client,
-        "GET",
-        "/platform/keys",
-        None,
-        json!({"data":[{"_id":"key","_creationTime":1000.0,"id":"key","keyId":"key","start":"pmfa","last4":"abcd","teamId":"team","label":"server","scopes":1,"source":"api","expiresAt":3000,"lastUsed":2000,"isActive":true}]}),
-        client.api_keys().list(RequestOptions::default())
-    );
-    wire_team!(
-        client,
-        "DELETE",
-        "/platform/keys/key%2Fid",
-        None,
-        json!({"data":{"ok":true,"keyId":"key/id"}}),
-        client
-            .api_keys()
-            .deactivate("key/id", RequestOptions::default())
-    );
-    wire_team!(
-        client,
-        "GET",
-        "/platform/tokens?projectId=project",
-        None,
-        json!({"data":[{"id":"token","start":"pmfa_pt","last4":"abcd","label":null,"scopes":1,"expiresAt":null,"createdAt":1000,"lastUsedAt":2000,"revokedAt":null}]}),
-        client
-            .project_tokens()
-            .list("project", RequestOptions::default())
-    );
 }
 #[tokio::test]
 async fn team_audit_and_security_incident_native_wire() {

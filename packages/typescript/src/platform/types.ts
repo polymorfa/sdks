@@ -22,8 +22,10 @@ import type {
   CampaignSendWindowRequest,
   CampaignVariant,
   CampaignVariantStrategy,
+  ConnectionInspectorState,
   InvalidRecipientRow,
   ConnectionMethodKind,
+  RequeueCampaignRequest,
 } from "../messaging/types.js";
 
 export interface DataEnvelope<T> {
@@ -234,10 +236,15 @@ export interface CreatePlatformCampaignRequest {
 }
 
 /**
- * Campaign returned by Platform list, get, create and update. The contract
- * keeps the object open, so unnamed fields pass through as `unknown`.
+ * A campaign on the Platform API. Fields this type does not name pass through
+ * as `unknown`.
  */
 export interface PlatformCampaign extends Campaign {
+  readonly composerBlueprint?: unknown;
+  readonly messages?: unknown;
+  readonly audienceRef?: unknown;
+  readonly senderConfig?: unknown;
+  readonly complianceConfig?: unknown;
   readonly [field: string]: unknown;
 }
 
@@ -261,14 +268,18 @@ export interface ReschedulePlatformCampaignRequest extends PlatformCampaignParam
   readonly scheduledAt: number | null;
 }
 
+export type DuplicatePlatformCampaignRequest = PlatformCampaignParams & {
+  /** Name of the copy, 1 to 200 characters. */
+  readonly name?: string;
+};
+
+export type RequeuePlatformCampaignRequest = PlatformCampaignParams &
+  RequeueCampaignRequest;
+
 /**
- * Body accepted by `campaigns.update`.
- *
- * The contract declares this body as an open object, so any field passes
- * through. `recipientListId` is named because its behaviour is specified:
- * pointing a campaign at another audience, or detaching it with null, is
- * accepted only while the campaign is an unlaunched draft whose audience has
- * not been copied into recipients. After that the API refuses the change.
+ * Changes to a campaign. `recipientListId` points an unlaunched draft at
+ * another audience, or detaches it with null. The API refuses that change once
+ * the audience has been copied into recipients.
  */
 export interface UpdatePlatformCampaignRequest {
   /** Select the owning project in request params. */
@@ -286,6 +297,10 @@ export interface UpdatePlatformCampaignRequest {
   readonly name?: string;
   readonly recipientListId?: string | null;
   readonly senderConfig?: Readonly<Record<string, unknown>>;
+  readonly recipientCount?: number;
+  readonly composerBlueprint?: unknown;
+  readonly audienceRef?: unknown;
+  readonly complianceConfig?: unknown;
   /** Unix milliseconds, or null. Only while the campaign is an unlaunched draft. */
   readonly scheduledAt?: number | null;
   /** Null removes the window. Only while the campaign is a draft or paused. */
@@ -588,28 +603,6 @@ export interface TierPricing {
   readonly features: readonly string[];
 }
 
-/** Metadata for a team key. Raw key material is never returned. */
-export interface ApiKey {
-  readonly _id: string;
-  readonly _creationTime: number;
-  readonly id: string;
-  readonly keyId: string;
-  readonly start: string;
-  readonly last4: string;
-  readonly teamId: string;
-  readonly label: string;
-  readonly scopes: number;
-  readonly source: string;
-  readonly expiresAt: number;
-  readonly lastUsed?: number;
-  readonly isActive: boolean;
-}
-
-export interface ApiKeyDeactivation {
-  readonly ok: true;
-  readonly keyId: string;
-}
-
 export type TeamMemberRole = "owner" | "admin" | "member";
 
 export interface TeamMember {
@@ -679,19 +672,6 @@ export interface SecurityIncident {
 
 export interface SecurityIncidentAcknowledgement {
   readonly acknowledged: true;
-}
-
-/** Project-token metadata. The bearer token itself is never returned. */
-export interface ProjectToken {
-  readonly id: string;
-  readonly start: string;
-  readonly last4: string;
-  readonly label: string | null;
-  readonly scopes: number;
-  readonly expiresAt: number | null;
-  readonly createdAt: number;
-  readonly lastUsedAt: number | null;
-  readonly revokedAt: number | null;
 }
 
 export interface ProjectIcon {
@@ -798,18 +778,41 @@ export interface PlatformConnection {
   readonly _creationTime: number;
   readonly projectId: string;
   readonly connectionId: string;
-  readonly name: string;
+  readonly name: string | null;
   readonly phone: string | null;
   readonly platform: string | null;
   readonly isBusiness: boolean;
   readonly testMode: boolean;
   readonly tierOverride: ConnectionTier | null;
   readonly status: string;
+  /** Machine-readable reason for the status, when there is one. */
+  readonly statusReason: string | null;
   readonly messageCount: number;
   readonly lastActiveAt: number | null;
   /** Charged rolling-window expiry in epoch milliseconds; null if never charged. */
   readonly paidUntil: number | null;
+  /** The Customer that owns the Connection, or null without Customers. */
+  readonly customer: {
+    readonly id: string;
+    readonly name: string | null;
+    readonly isDefault: boolean;
+  } | null;
+  /** Who claimed the Connection in Polymorfa Inspector. */
+  readonly claim: PlatformConnectionClaim;
+  readonly inspector: ConnectionInspectorState;
 }
+
+export type PlatformConnectionClaim =
+  | { readonly kind: "unclaimed" }
+  | {
+      readonly kind: "claimed-elsewhere";
+      readonly displayName: string;
+      readonly avatarUrl: string | null;
+      /** Stable seed for a generated avatar. */
+      readonly avatarSeed: string;
+      /** Unix milliseconds. */
+      readonly claimedAt: number;
+    };
 
 export interface ManagedConnection {
   readonly id: string;
@@ -1053,7 +1056,7 @@ export interface BanSafeHealthProbabilities {
 }
 
 export type BanSafeHealthExplanationGroup =
-  "direct_condition" | "delivery" | "connection" | "conduct" | "cadence";
+  "direct_condition" | "delivery" | "method" | "conduct" | "cadence";
 
 export interface BanSafeHealthExplanationFactor {
   readonly group: BanSafeHealthExplanationGroup;
@@ -1067,7 +1070,8 @@ export interface BanSafeHealthExplanation {
   readonly penalties: {
     readonly conduct: number;
     readonly delivery: number;
-    readonly connection: number;
+    /** How the number connects to WhatsApp. */
+    readonly method: number;
     readonly restriction: number;
     readonly total: number;
   };
@@ -1139,7 +1143,7 @@ export interface BanSafeConnectionWarmup {
   readonly curve: readonly WarmupCurvePoint[];
 }
 
-export interface BanSafeConnectionDetail extends BanSafeConnection {
+export interface BanSafeConnectionDetail extends BanSafeHealthProjection {
   readonly warmup: BanSafeConnectionWarmup;
   readonly findings: readonly BanSafeFinding[];
   readonly liftRequires: string | null;
@@ -1679,9 +1683,30 @@ export interface LaunchPlatformCampaignRequest {
   readonly scheduledAt?: number;
   readonly skipMissingVariables?: boolean;
 }
-export interface PlatformCampaignLaunchResult extends PlatformCampaign {
+/** A campaign change that runs as an operation. Read it with `operations.get`. */
+export interface PlatformCampaignOperation {
+  readonly id: string;
+  readonly status: PlatformCampaignStatus;
   readonly operationId: string;
+  readonly [field: string]: unknown;
 }
+/** `operationId` is null when nothing was sending and the stop took effect at once. */
+export interface PlatformCampaignStopResult {
+  readonly id: string;
+  readonly status: PlatformCampaignStatus;
+  readonly operationId: string | null;
+  readonly [field: string]: unknown;
+}
+
+export type PlatformCampaignStatus =
+  | "draft"
+  | "running"
+  | "paused"
+  | "cancelling"
+  | "cancelled"
+  | "completed"
+  | "failed"
+  | "archived";
 
 /** Team settings. Revision 0 and updatedAt null until first saved. */
 export interface CampaignFrequencyCapSettings extends CampaignFrequencyCap {

@@ -149,6 +149,10 @@ type QuickLinkTesting struct {
 	Country       string                `json:"country,omitempty"`
 	Configuration *TestingConfiguration `json:"configuration,omitempty"`
 	Editable      []string              `json:"editable,omitempty"`
+	// Method is "linked_device" (the default), "cloud_api" or "hybrid". Hybrid
+	// requires Tier "pro".
+	Method string `json:"method,omitempty"`
+	Tier   string `json:"tier,omitempty"`
 }
 type QuickLinkHistorySync struct {
 	Delivery    *HistorySyncDeliveryPatch `json:"delivery,omitempty"`
@@ -160,60 +164,61 @@ type BillingControls struct {
 	LimitCredits *float64 `json:"limitCredits"`
 	Priority     int      `json:"priority"`
 }
+
+// QuickLinkRegion is a Messaging region, or QuickLinkRegionAuto.
+type QuickLinkRegion string
+
+const (
+	QuickLinkRegionEU QuickLinkRegion = "eu"
+	QuickLinkRegionBR QuickLinkRegion = "br"
+	// QuickLinkRegionAuto picks the closest eligible region when the phone
+	// holder opens the link.
+	QuickLinkRegionAuto QuickLinkRegion = "auto"
+)
+
 type CreateQuickLinkRequest struct {
-	SignalMode      *SignalCustodyMode      `json:"signalMode,omitempty"`
-	BillingControls *BillingControls        `json:"billingControls,omitempty"`
-	Purpose         string                  `json:"purpose,omitempty"`
-	Connection      string                  `json:"connection,omitempty"`
-	ConnectionGoal  string                  `json:"connectionGoal,omitempty"`
-	AddMethod       string                  `json:"addMethod,omitempty"`
-	ProjectID       string                  `json:"projectId,omitempty"`
-	CustomerID      string                  `json:"customerId,omitempty"`
-	ExternalID      string                  `json:"externalId,omitempty"`
-	Configuration   *QuickLinkConfiguration `json:"configuration,omitempty"`
+	// Region is the region for the new Connection. When empty, it follows the
+	// Customer, project or team default.
+	Region QuickLinkRegion `json:"region,omitempty"`
+	// AutoRegionTarget applies only to QuickLinkRegionAuto. The default is
+	// "connection"; "customer" also saves the choice on a Customer without one.
+	AutoRegionTarget string                  `json:"autoRegionTarget,omitempty"`
+	SignalMode       *SignalCustodyMode      `json:"signalMode,omitempty"`
+	BillingControls  *BillingControls        `json:"billingControls,omitempty"`
+	Purpose          string                  `json:"purpose,omitempty"`
+	Connection       string                  `json:"connection,omitempty"`
+	ConnectionGoal   string                  `json:"connectionGoal,omitempty"`
+	AddMethod        string                  `json:"addMethod,omitempty"`
+	ProjectID        string                  `json:"projectId,omitempty"`
+	CustomerID       string                  `json:"customerId,omitempty"`
+	ExternalID       string                  `json:"externalId,omitempty"`
+	Configuration    *QuickLinkConfiguration `json:"configuration,omitempty"`
 }
 type QuickLink struct {
+	Purpose          string          `json:"purpose"`
+	ConnectionGoal   string          `json:"connectionGoal"`
+	AddMethod        string          `json:"addMethod,omitempty"`
+	ID               string          `json:"id"`
+	URL              string          `json:"url"`
+	Connection       string          `json:"connection"`
+	ExpiresAt        *string         `json:"expiresAt"`
+	Region           QuickLinkRegion `json:"region,omitempty"`
+	AutoRegionTarget string          `json:"autoRegionTarget,omitempty"`
+	// CandidateRegions lists the regions an automatic choice can select.
+	CandidateRegions []MessagingRegion `json:"candidateRegions,omitempty"`
+}
+type QuickLinkStatus struct {
 	Purpose        string  `json:"purpose"`
 	ConnectionGoal string  `json:"connectionGoal"`
 	AddMethod      string  `json:"addMethod,omitempty"`
+	HybridPhase    *string `json:"hybridPhase"`
 	ID             string  `json:"id"`
-	URL            string  `json:"url"`
+	Status         string  `json:"status"`
 	Connection     string  `json:"connection"`
 	ExpiresAt      *string `json:"expiresAt"`
-}
-type CloudSyncRequest struct {
-	Request         string `json:"request"`
-	ReceiptRecorded bool   `json:"receiptRecorded"`
-	Delivery        string `json:"delivery,omitempty"`
-}
-type CloudSyncStatus struct {
-	Contacts CloudSyncRequest `json:"contacts"`
-	History  CloudSyncRequest `json:"history"`
-}
-type QuickLinkOnboarding struct {
-	Stage           string          `json:"stage"`
-	Connection      *string         `json:"connection"`
-	Coexistence     *bool           `json:"coexistence"`
-	ContactsSync    string          `json:"contactsSync"`
-	HistorySync     string          `json:"historySync"`
-	HistoryProgress float64         `json:"historyProgress"`
-	Sync            CloudSyncStatus `json:"sync"`
-	ErrorCode       *string         `json:"errorCode"`
-}
-type QuickLinkStatus struct {
-	Purpose        string               `json:"purpose"`
-	ConnectionGoal string               `json:"connectionGoal"`
-	AddMethod      string               `json:"addMethod,omitempty"`
-	HybridPhase    *string              `json:"hybridPhase"`
-	Onboarding     *QuickLinkOnboarding `json:"onboarding,omitempty"`
-	ID             string               `json:"id"`
-	Status         string               `json:"status"`
-	Connection     string               `json:"connection"`
-	ExpiresAt      *string              `json:"expiresAt"`
-	OpenedAt       *string              `json:"openedAt"`
-	ConnectedAt    *string              `json:"connectedAt"`
-	Phone          *string              `json:"phone"`
-	ErrorCode      *string              `json:"errorCode"`
+	OpenedAt       *string `json:"openedAt"`
+	ConnectedAt    *string `json:"connectedAt"`
+	ErrorCode      *string `json:"errorCode"`
 }
 type QuickLinkAvailability struct {
 	Allowed   bool    `json:"allowed"`
@@ -249,25 +254,25 @@ func (r *QuickLinks) Create(ctx context.Context, b CreateQuickLinkRequest, o ...
 			return Response[Envelope[QuickLink]]{}, configuration("billingControls", "Initial billing controls require a real new Connection.")
 		}
 	}
-	return request[Envelope[QuickLink]](ctx, r.t, "POST", "/messaging/quicklinks", nil, b, deliveryOptions(options(o), intent))
+	return request[Envelope[QuickLink]](ctx, r.t, "POST", "/platform/quicklinks", nil, b, deliveryOptions(options(o), intent))
 }
 func (r *QuickLinks) Availability(ctx context.Context, projectID, connection string, o ...RequestOptions) (Response[Envelope[QuickLinkAvailability]], error) {
 	if err := serverOnly(r.t); err != nil {
 		return Response[Envelope[QuickLinkAvailability]]{}, err
 	}
-	return request[Envelope[QuickLinkAvailability]](ctx, r.t, "GET", "/messaging/quicklinks/availability", url.Values{"projectId": {projectID}, "connection": {connection}}, nil, options(o))
+	return request[Envelope[QuickLinkAvailability]](ctx, r.t, "GET", "/platform/quicklinks/availability", url.Values{"projectId": {projectID}, "connection": {connection}}, nil, options(o))
 }
 func (r *QuickLinks) Retrieve(ctx context.Context, id string, o ...RequestOptions) (Response[Envelope[QuickLinkStatus]], error) {
 	if err := serverOnly(r.t); err != nil {
 		return Response[Envelope[QuickLinkStatus]]{}, err
 	}
-	return request[Envelope[QuickLinkStatus]](ctx, r.t, "GET", "/messaging/quicklinks/"+escaped(id), nil, nil, options(o))
+	return request[Envelope[QuickLinkStatus]](ctx, r.t, "GET", "/platform/quicklinks/"+escaped(id), nil, nil, options(o))
 }
 func (r *QuickLinks) Cancel(ctx context.Context, id string, o ...RequestOptions) (Response[Success], error) {
 	if err := serverOnly(r.t); err != nil {
 		return Response[Success]{}, err
 	}
-	return request[Success](ctx, r.t, "DELETE", "/messaging/quicklinks/"+escaped(id), nil, nil, options(o))
+	return request[Success](ctx, r.t, "DELETE", "/platform/quicklinks/"+escaped(id), nil, nil, options(o))
 }
 
 type MintClientTokenRequest struct {
@@ -296,9 +301,16 @@ type ClientRules struct {
 	MaxConcurrency         *int   `json:"maxConcurrency,omitempty"`
 	MaxSetupsPerMinute     *int   `json:"maxSetupsPerMinute,omitempty"`
 	AllowedNumber          string `json:"allowedNumber,omitempty"`
+	Enabled                bool   `json:"enabled"`
 }
+
+// SetClientRulesRequest replaces a Connection's client-token rules. Both
+// RecipientMode and Enabled are always sent: leaving Enabled false turns client
+// tokens off for the Connection.
 type SetClientRulesRequest struct {
-	RecipientMode          string  `json:"recipientMode,omitempty"`
+	// RecipientMode is "conversation", "any" or "none".
+	RecipientMode          string  `json:"recipientMode"`
+	Enabled                bool    `json:"enabled"`
 	AllowedActions         string  `json:"allowedActions,omitempty"`
 	RateLimit              *int    `json:"rateLimit,omitempty"`
 	MaxDaily               *int    `json:"maxDaily,omitempty"`
@@ -328,6 +340,9 @@ func (r *ClientTokens) RetrieveRules(ctx context.Context, s string, o ...Request
 func (r *ClientTokens) UpdateRules(ctx context.Context, s string, b SetClientRulesRequest, o ...RequestOptions) (Response[Success], error) {
 	if err := serverOnly(r.t); err != nil {
 		return Response[Success]{}, err
+	}
+	if b.RecipientMode == "" {
+		return Response[Success]{}, validation("recipientMode is required.")
 	}
 	return request[Success](ctx, r.t, "PUT", connectionPath(s)+"/client-rules", nil, b, options(o))
 }

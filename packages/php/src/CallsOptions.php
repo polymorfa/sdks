@@ -6,10 +6,12 @@ namespace Polymorfa;
 
 final readonly class CallsOptions
 {
+    /** @param 'eu'|'br' $region Region of the Connection that carries the calls. */
     public function __construct(
         public ?string $connection = null,
         public ?string $participant = null,
-        public string $baseUrl = 'https://api.polymorfa.com',
+        public string $region = 'eu',
+        public ?string $baseUrl = null,
         public float $connectTimeout = 10,
         public float $controlTimeout = 5,
         public float $heartbeat = 15,
@@ -20,13 +22,7 @@ final readonly class CallsOptions
         public bool $diagnostics = true,
         public float $mediaHeartbeat = 5
     ) {
-        $parts = parse_url($baseUrl);
-        if ($parts === false || !isset($parts['host'],$parts['scheme']) || !in_array($parts['scheme'], ['http','https'], true)
-            || isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])
-            || !in_array($parts['path'] ?? '', ['','/'], true)
-            || ($parts['scheme'] === 'http' && !in_array($parts['host'], ['localhost','127.0.0.1','[::1]'], true))) {
-            throw new ConfigurationException('baseUrl');
-        }
+        $this->origin();
         foreach ([$connectTimeout,$controlTimeout,$minBackoff,$maxBackoff] as $seconds) {
             if (!is_finite($seconds) || $seconds <= 0) {
                 throw new ConfigurationException('callsTimeout');
@@ -41,5 +37,11 @@ final readonly class CallsOptions
             || ($participant !== null && !preg_match('/^[A-Za-z0-9._:@-]{1,128}$/D', $participant))) {
             throw new ConfigurationException('callsOptions');
         }
+    }
+
+    /** @internal Origin of the Messaging service that carries calls. */
+    public function origin(): string
+    {
+        return ApiHosts::resolve($this->region, $this->baseUrl)->messaging;
     }
 }

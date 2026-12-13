@@ -299,7 +299,7 @@ export interface AudienceFromCampaignResult {
   readonly fileId: string | null;
   readonly columns: readonly string[] | null;
   readonly sampleRow: Readonly<Record<string, string>> | null;
-  /** This field is an open object in the public contract. */
+  /** Column mapping used to create the audience. The API can add keys. */
   readonly mapping: Readonly<Record<string, unknown>> | null;
   readonly createdAt: number;
   readonly updatedAt: number;

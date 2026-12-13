@@ -11,12 +11,11 @@ use crate::{
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-macro_rules! wire_enum{($name:ident{$($variant:ident=$wire:literal),*$(,)?})=>{#[derive(Clone,Copy,Debug,Serialize,Deserialize)]pub enum $name{$(#[serde(rename=$wire)]$variant),*}}}
+macro_rules! wire_enum{($name:ident{$($variant:ident=$wire:literal),*$(,)?})=>{#[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)]#[non_exhaustive] pub enum $name {$(#[serde(rename=$wire)]$variant,)+ #[doc="A value newer than this SDK."] #[serde(untagged)] Unrecognized(String)}}}
 macro_rules! model{($name:ident{$($field:ident:$ty:ty),*;$($opt:ident:$opt_ty:ty),*$(,)?})=>{#[derive(Clone,Debug,Serialize,Deserialize)]#[serde(rename_all="camelCase")]pub struct $name{$(pub $field:$ty,)*$(#[serde(skip_serializing_if="Option::is_none")]pub $opt:Option<$opt_ty>,)*}}}
 
 /// A recipient-variable binding. Empty bindings and numeric mapping keys are valid.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct CampaignVariableBinding {
     #[serde(
         default,
@@ -33,7 +32,6 @@ pub struct CampaignVariableBinding {
 }
 pub type CampaignVariableMapping = BTreeMap<String, CampaignVariableBinding>;
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct CampaignTrackedLink {
     pub key: String,
     pub url: String,
@@ -43,23 +41,27 @@ wire_enum!(CampaignWinnerCriterion{Delivery="delivery",Read="read",Reply="reply"
 wire_enum!(CampaignWeekday{Monday="monday",Tuesday="tuesday",Wednesday="wednesday",Thursday="thursday",Friday="friday",Saturday="saturday",Sunday="sunday"});
 wire_enum!(CampaignRecipientStatus{Queued="queued",Sending="sending",Sent="sent",Delivered="delivered",Read="read",Failed="failed",Skipped="skipped"});
 wire_enum!(InvalidRecipientReason{MissingPhone="missing_phone",InvalidPhone="invalid_phone",InvalidVariables="invalid_variables",InvalidEntry="invalid_entry"});
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
-#[serde(try_from = "u8", into = "u8")]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(from = "u8", into = "u8")]
+#[non_exhaustive]
 pub enum CampaignBlueprintVersion {
     V2,
+    /// A value newer than this SDK.
+    Unrecognized(u8),
 }
 impl From<CampaignBlueprintVersion> for u8 {
-    fn from(_: CampaignBlueprintVersion) -> Self {
-        2
+    fn from(version: CampaignBlueprintVersion) -> Self {
+        match version {
+            CampaignBlueprintVersion::V2 => 2,
+            CampaignBlueprintVersion::Unrecognized(version) => version,
+        }
     }
 }
-impl TryFrom<u8> for CampaignBlueprintVersion {
-    type Error = &'static str;
-    fn try_from(v: u8) -> std::result::Result<Self, Self::Error> {
-        if v == 2 {
-            Ok(Self::V2)
-        } else {
-            Err("campaign blueprint version must be 2")
+impl From<u8> for CampaignBlueprintVersion {
+    fn from(version: u8) -> Self {
+        match version {
+            2 => Self::V2,
+            version => Self::Unrecognized(version),
         }
     }
 }
@@ -93,6 +95,7 @@ model!(CampaignVariant{key:String,label:String,weight:u8,blueprint:CampaignVaria
 model!(CampaignVariantStrategy{winner_criterion:CampaignWinnerCriterion,holdout_percent:u8,auto_promote:bool,test_window_minutes:u32;test_slice_percent:u8});
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "state", rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CampaignExperimentOutcome {
     Promoted {
         #[serde(rename = "winnerKey")]
@@ -101,6 +104,9 @@ pub enum CampaignExperimentOutcome {
     Inconclusive {
         reason: CampaignInconclusiveReason,
     },
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
 }
 wire_enum!(CampaignInconclusiveReason{InsufficientEvidence="insufficient_evidence"});
 model!(CampaignExperimentVariantResult{key:String,label:String,weight:u8,assigned:u64,sent:u64,delivered:u64,read:u64,replied:u64,outcome_rate:f64;});
@@ -117,7 +123,8 @@ pub struct CampaignExperimentResults {
 model!(CampaignMessageVariation{key:String,weight:u8,blueprint:CampaignVariantMessage;});
 /// A follow-up sends either text or a project-scoped template.
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(tag = "type", rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CampaignFollowUpMessage {
     Text {
         text: String,
@@ -126,11 +133,14 @@ pub enum CampaignFollowUpMessage {
         #[serde(rename = "templateId")]
         template_id: String,
     },
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
 }
 // Receipt-timed beta follow-up. Timing stays optional even in returned configuration.
 // Enrollment, defaults, bounds, and send eligibility remain API-owned.
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct CampaignFollowUp {
     pub message: CampaignFollowUpMessage,
     #[serde(
@@ -409,7 +419,7 @@ pub struct CampaignStopOperation {
     pub operation_id: Option<String>,
 }
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct LaunchCampaignRequest {
     #[serde(
         default,
@@ -543,13 +553,13 @@ impl ListCampaignRecipientsParameters {
     }
     fn query(&self) -> Vec<(&'static str, String)> {
         let mut query = Vec::new();
-        if let Some(v) = self.reason {
+        if let Some(v) = &self.reason {
             query.push((
                 "reason",
                 serde_json::to_value(v).unwrap().as_str().unwrap().into(),
             ));
         }
-        if let Some(v) = self.status {
+        if let Some(v) = &self.status {
             query.push((
                 "status",
                 serde_json::to_value(v).unwrap().as_str().unwrap().into(),
@@ -1117,7 +1127,7 @@ pub struct CampaignMessage {
     pub extensions: BTreeMap<String, serde_json::Value>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct LaunchPlatformCampaignRequest {
     pub project_id: String,
     #[serde(
@@ -1135,14 +1145,46 @@ pub struct LaunchPlatformCampaignRequest {
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PlatformCampaignLaunchResult {
+pub struct PlatformCampaignOperation {
     pub id: String,
-    pub status: String,
+    pub status: PlatformCampaignStatus,
     pub operation_id: String,
     #[serde(flatten)]
     pub extensions: BTreeMap<String, serde_json::Value>,
 }
+/// The result of `stop`. `operation_id` is `None` when nothing was sending and the stop took
+/// effect at once.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PlatformCampaignStopResult {
+    pub id: String,
+    pub status: PlatformCampaignStatus,
+    #[serde(deserialize_with = "required_nullable")]
+    pub operation_id: Option<String>,
+    #[serde(flatten)]
+    pub extensions: BTreeMap<String, serde_json::Value>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct PlatformCampaignRemoval {
+    pub removed: bool,
+}
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DuplicatePlatformCampaignRequest {
+    pub project_id: String,
+    /// Name of the copy, 1 to 200 characters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RequeuePlatformCampaignRequest {
+    pub project_id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub include_skipped_error: Option<bool>,
+}
 
+wire_enum!(PlatformCampaignStatus{Draft="draft",Running="running",Paused="paused",Cancelling="cancelling",Cancelled="cancelled",Completed="completed",Failed="failed",Archived="archived"});
 pub type PlatformCampaignPayload = BTreeMap<String, serde_json::Value>;
 pub struct PlatformCampaigns<'a>(pub(crate) &'a HttpTransport);
 fn platform_campaign(id: &str) -> String {
@@ -1264,7 +1306,7 @@ impl PlatformCampaigns<'_> {
         id: &str,
         params: &PlatformCampaignParameters,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignRemoval>>> {
         self.0
             .request::<_, ()>(
                 Method::DELETE,
@@ -1280,7 +1322,7 @@ impl PlatformCampaigns<'_> {
         id: &str,
         body: &LaunchPlatformCampaignRequest,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignLaunchResult>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignOperation>>> {
         if !crate::campaign_existing::uuid(&body.project_id)
             || body.scheduled_at.is_some_and(|n| !n.is_finite())
         {
@@ -1299,31 +1341,31 @@ impl PlatformCampaigns<'_> {
     pub async fn pause(
         &self,
         id: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &PlatformCampaignParameters,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignOperation>>> {
         self.action(id, "pause", body, options.idempotent()).await
     }
     pub async fn resume(
         &self,
         id: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &PlatformCampaignParameters,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignOperation>>> {
         self.action(id, "resume", body, options.idempotent()).await
     }
     pub async fn stop(
         &self,
         id: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &PlatformCampaignParameters,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignStopResult>>> {
         self.action(id, "stop", body, options.idempotent()).await
     }
     pub async fn archive(
         &self,
         id: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &PlatformCampaignParameters,
         options: RequestOptions,
     ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
         self.action(id, "archive", body, options).await
@@ -1331,15 +1373,15 @@ impl PlatformCampaigns<'_> {
     pub async fn duplicate(
         &self,
         id: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &DuplicatePlatformCampaignRequest,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaign>>> {
         self.action(id, "duplicate", body, options).await
     }
     pub async fn requeue(
         &self,
         id: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &RequeuePlatformCampaignRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
         self.action(id, "requeue", body, options).await
@@ -1349,7 +1391,7 @@ impl PlatformCampaigns<'_> {
         id: &str,
         body: &ReschedulePlatformCampaignRequest,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignOperation>>> {
         self.0
             .request(
                 Method::POST,
@@ -1399,8 +1441,8 @@ impl PlatformCampaigns<'_> {
         options: RequestOptions,
     ) -> Result<ApiResponse<PlatformCampaignRecipientsEnvelope>> {
         ListCampaignRecipientsParameters {
-            reason: params.reason,
-            status: params.status,
+            reason: params.reason.clone(),
+            status: params.status.clone(),
             cursor: params.cursor.clone(),
             limit: params.limit,
         }
@@ -1408,8 +1450,8 @@ impl PlatformCampaigns<'_> {
         let mut query = vec![("projectId", params.project_id.clone())];
         query.extend(
             ListCampaignRecipientsParameters {
-                reason: params.reason,
-                status: params.status,
+                reason: params.reason.clone(),
+                status: params.status.clone(),
                 cursor: params.cursor.clone(),
                 limit: params.limit,
             }
@@ -1486,19 +1528,19 @@ impl PlatformCampaigns<'_> {
             )
             .await
     }
-    async fn action(
+    async fn action<T: serde::de::DeserializeOwned>(
         &self,
         id: &str,
         action: &str,
-        body: Option<&PlatformCampaignPayload>,
+        body: &impl Serialize,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<T>>> {
         self.0
             .request(
                 Method::POST,
                 &format!("{}/{action}", platform_campaign(id)),
                 &[],
-                body,
+                Some(body),
                 options,
             )
             .await
@@ -1549,7 +1591,7 @@ pub struct CampaignDrip {
 }
 /// Create settings; the API applies audience, true and false to omitted fields.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct CampaignDripInput {
     #[serde(
         default,
@@ -1572,7 +1614,7 @@ pub struct CampaignDripInput {
 }
 /// Partial settings. Omitted fields keep their stored values; no defaults apply.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct CampaignDripPatch {
     #[serde(
         default,

@@ -6,7 +6,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <PackageId>Polymorfa.Storage.Cosmos</PackageId>
     <Version>0.1.0-dev.0</Version>
-    <Description>Customer-owned Azure Cosmos DB storage for Polymorfa.</Description>
+    <Description>Store Polymorfa chats and events in your own Azure Cosmos DB container.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/polymorfa/sdks</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>

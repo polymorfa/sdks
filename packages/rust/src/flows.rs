@@ -7,11 +7,11 @@ use crate::{
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-/// Flow JSON is an explicitly open document in the pinned API contract.
+/// Flow JSON is an open document.
 pub type FlowDefinition = BTreeMap<String, serde_json::Value>;
 macro_rules! model {($name:ident {$($field:ident:$kind:ty),* $(,)?})=>{#[derive(Clone,Debug,Serialize,Deserialize)] #[serde(rename_all="camelCase")] pub struct $name {$(pub $field:$kind),*}};}
 macro_rules! optional_model {($name:ident {$($field:ident:$kind:ty),* $(,)?})=>{#[derive(Clone,Debug,Default,Serialize,Deserialize)] #[serde(rename_all="camelCase")] pub struct $name {$(#[serde(skip_serializing_if="Option::is_none")] pub $field:Option<$kind>),*}};}
-macro_rules! enumeration {($name:ident {$($variant:ident=>$value:literal),+})=>{#[derive(Clone,Copy,Debug,Serialize,Deserialize)] pub enum $name {$(#[serde(rename=$value)] $variant),+}};}
+macro_rules! enumeration {($name:ident {$($variant:ident=>$value:literal),+})=>{#[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)] #[non_exhaustive] pub enum $name {$(#[serde(rename=$value)] $variant,)+ #[doc="A value newer than this SDK."] #[serde(untagged)] Unrecognized(String)}};}
 enumeration!(FlowCategory {SignUp=>"SIGN_UP",SignIn=>"SIGN_IN",AppointmentBooking=>"APPOINTMENT_BOOKING",LeadGeneration=>"LEAD_GENERATION",ContactUs=>"CONTACT_US",CustomerSupport=>"CUSTOMER_SUPPORT",Survey=>"SURVEY",Other=>"OTHER"});
 enumeration!(FlowDraftStatus {Draft=>"draft",Ready=>"ready",Archived=>"archived"});
 enumeration!(FlowUploadState {Stale=>"stale",Creating=>"creating",Uploading=>"uploading",Valid=>"valid",Invalid=>"invalid",Failed=>"failed"});

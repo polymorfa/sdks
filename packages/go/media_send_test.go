@@ -121,8 +121,7 @@ func TestDescriptorBoundsKindsAndExclusiveSources(t *testing.T) {
 	one := int64(1)
 	seconds := int64(86401)
 	stamp := int64(1<<40 + 1)
-	falseValue := false
-	for _, metadata := range []WhatsAppMediaSendMetadata{{Width: &one}, {Width: &large, Height: &one}, {Width: &negative, Height: &one}, {Seconds: &seconds}, {Waveform: []byte{1}}, {Thumbnail: make([]byte, 16385)}, {MediaKeyTimestamp: &stamp}, {IsAnimated: &falseValue}, {MimeType: "image/jpeg\r\nprivate"}} {
+	for _, metadata := range []WhatsAppMediaSendMetadata{{Width: &one}, {Width: &large, Height: &one}, {Width: &negative, Height: &one}, {Seconds: &seconds}, {Waveform: []byte{1}}, {Thumbnail: make([]byte, 16385)}, {MediaKeyTimestamp: &stamp}, {StickerType: "static"}, {MimeType: "image/jpeg\r\nprivate"}} {
 		if _, err := ToWhatsAppMediaSendDescriptor(upload, metadata); err == nil {
 			t.Fatal("invalid metadata accepted")
 		}

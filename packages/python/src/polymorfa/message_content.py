@@ -1,4 +1,4 @@
-"""Handwritten composed message variants from the pinned Messaging contract."""
+"""Message content variants."""
 
 from typing import Literal
 
@@ -51,12 +51,30 @@ class Base64Media(TypedDict):
     caption: NotRequired[str]
 
 
+class UrlImage(UrlMedia):
+    quality: NotRequired[Literal["standard", "hd"]]
+
+
+class Base64Image(Base64Media):
+    quality: NotRequired[Literal["standard", "hd"]]
+
+
+class UrlVideo(UrlMedia):
+    thumbnail: NotRequired[str]
+
+
+class Base64Video(Base64Media):
+    thumbnail: NotRequired[str]
+
+
 class UrlFile(UrlMedia):
     filename: NotRequired[str]
+    thumbnail: NotRequired[str]
 
 
 class Base64File(Base64Media):
     filename: NotRequired[str]
+    thumbnail: NotRequired[str]
 
 
 class UrlVoice(UrlMedia):
@@ -72,6 +90,10 @@ class DescriptorMedia(TypedDict):
     caption: NotRequired[str]
 
 
+class DescriptorImage(DescriptorMedia):
+    quality: NotRequired[Literal["standard", "hd"]]
+
+
 class DescriptorFile(DescriptorMedia):
     filename: NotRequired[str]
 
@@ -81,8 +103,72 @@ class DescriptorVoice(TypedDict):
     ptt: NotRequired[bool]
 
 
-class DescriptorSticker(TypedDict):
+class StickerDetails(TypedDict):
+    emojis: NotRequired[list[str]]
+    accessibilityLabel: NotRequired[str]
+
+
+class UrlSticker(StickerDetails):
+    url: str
+
+
+class Base64Sticker(StickerDetails):
+    base64: str
+
+
+class DescriptorSticker(StickerDetails):
     descriptor: MediaSendDescriptor
+
+
+class UrlStickerPackItem(UrlSticker):
+    fileName: NotRequired[str]
+
+
+class Base64StickerPackItem(Base64Sticker):
+    fileName: NotRequired[str]
+
+
+class UploadedStickerPackItem(StickerDetails):
+    fileName: str
+    stickerType: Literal["static", "animated", "lottie"]
+
+
+class UrlStickerPackIcon(TypedDict):
+    url: str
+
+
+class Base64StickerPackIcon(TypedDict):
+    base64: str
+
+
+class StickerPackDetails(TypedDict):
+    id: str
+    name: str
+    publisher: str
+    description: NotRequired[str]
+    caption: NotRequired[str]
+
+
+class ImageStickerPack(StickerPackDetails):
+    """A pack Polymorfa builds from image URLs or bytes."""
+
+    items: list[UrlStickerPackItem | Base64StickerPackItem]
+    trayIcon: NotRequired[UrlStickerPackIcon | Base64StickerPackIcon]
+
+
+class UploadedStickerPack(StickerPackDetails):
+    """A pack archive you encrypted and uploaded yourself."""
+
+    items: list[UploadedStickerPackItem]
+    descriptor: MediaSendDescriptor
+    trayIconFileName: NotRequired[str]
+    thumbnailDescriptor: NotRequired[MediaSendDescriptor]
+
+
+class ForwardedStickerPack(TypedDict):
+    """A received pack, sent on with its media reference."""
+
+    forwardMedia: str
 
 
 class ProductUrlMedia(TypedDict):
@@ -469,11 +555,11 @@ class TextContent(TypedDict):
 
 
 class ImageContent(TypedDict):
-    image: UrlMedia | Base64Media | DescriptorMedia
+    image: UrlImage | Base64Image | DescriptorImage
 
 
 class VideoContent(TypedDict):
-    video: UrlMedia | Base64Media | DescriptorMedia
+    video: UrlVideo | Base64Video | DescriptorMedia
 
 
 class FileContent(TypedDict):
@@ -485,7 +571,11 @@ class VoiceContent(TypedDict):
 
 
 class StickerContent(TypedDict):
-    sticker: DescriptorSticker
+    sticker: UrlSticker | Base64Sticker | DescriptorSticker
+
+
+class StickerPackContent(TypedDict):
+    stickerPack: ImageStickerPack | UploadedStickerPack | ForwardedStickerPack
 
 
 class PollContent(TypedDict):
@@ -555,6 +645,7 @@ Content = (
     | FileContent
     | VoiceContent
     | StickerContent
+    | StickerPackContent
     | PollContent
     | LocationContent
     | ContactContent

@@ -92,6 +92,10 @@ npm can take minutes to serve an accepted upload. The publisher waits up to ten
 minutes per package. If it still times out, re-run the failed job: it resumes at
 the first unconfirmed package and never uploads an existing version again.
 
+`@polymorfa/ui-kit` imports `@polymorfa/sdk/calls/internal` and accepts any
+compatible SDK in its range. An SDK patch or minor release must keep that entry
+compatible with the published UI Kit.
+
 ## Operator configuration
 
 - Keep the existing `npm-dev` trusted publishers for `publish-dev.yml`.

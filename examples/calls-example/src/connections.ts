@@ -17,7 +17,9 @@ export function createCallingConnection(
     readonly connection: string;
     readonly label: string;
     readonly token: string;
-    readonly baseUrl: string;
+    readonly region?: "eu" | "br";
+    /** One host for every request, for a local API. */
+    readonly baseUrl?: string;
   },
   callbacks: Pick<BrowserCallsOptions, "onError" | "onDiagnostic"> = {},
   create = createBrowserCalls,
@@ -32,7 +34,8 @@ export function createCallingConnection(
   const calls = create({
     ...callbacks,
     connection,
-    baseUrl: input.baseUrl,
+    ...(input.region === undefined ? {} : { region: input.region }),
+    ...(input.baseUrl ? { baseUrl: input.baseUrl } : {}),
     // Each closure belongs to one Connection. Selection never changes its token.
     getClientToken: () =>
       disposed

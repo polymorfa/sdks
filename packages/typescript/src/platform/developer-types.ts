@@ -203,7 +203,6 @@ export type ListTeamWebhooksParams = ListWebhooksParams;
 export interface RotateWebhookSecretInput {
   readonly overlapSeconds?: number;
 }
-export type RetryWebhookDeliveryInput = Readonly<Record<string, never>>;
 export interface TeamWebhookTestInput {
   readonly eventType?: string;
   readonly body?: never;
@@ -354,7 +353,7 @@ export type OperationStatus =
 export type OperationKind =
   | "auth_projection_repair"
   | "connection_lifecycle"
-  | "auth_session_purge"
+  | "auth_connection_purge"
   | "label_projection_purge"
   | "billing_reconciliation"
   | "auto_top_up"
@@ -435,6 +434,9 @@ export interface RetrieveOperationParams {
 export interface RetrieveTeamOperationParams extends RetrieveOperationParams {
   readonly projectId?: string;
 }
+/** Team clients may name the operation's project. */
+export type ListTeamOperationTransitionsParams =
+  ListOperationTransitionsParams & { readonly projectId?: string };
 export type ListOperationTransitionsParams =
   | {
       readonly afterSequence?: number;

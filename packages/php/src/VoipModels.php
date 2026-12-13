@@ -21,7 +21,7 @@ namespace Polymorfa;
  * @phpstan-type Reaction array{connectionId:string,participant?:string,emoji:''|'👍'|'❤️'|'😂'|'😮'|'😢'|'🙏'}
  * @phpstan-type WaitingRoomControl (array{type:'waiting_room_control',requestId:string,operation:'toggle',enabled:bool}|array{type:'waiting_room_control',requestId:string,operation:'admit'|'deny',participantId:string})
  * @phpstan-type WaitingRoomControlRequest array{connectionId:string,participant?:string,control:WaitingRoomControl}
- * @phpstan-type WaitingRoomControlResult array{type:'waiting_room_result',requestId:string,ok:bool,code?:string}
+ * @phpstan-type WaitingRoomControlResult array{type:'waiting_room_result',requestId:string,ok:bool,code?:'connection_unavailable'|'invalid_waiting_room_control'|'unsupported_operation'|'waiting_room_admin_required'|'waiting_room_control_failed'|'waiting_room_control_unknown'|'waiting_room_target_unavailable'|'waiting_room_unavailable'}
  * @phpstan-type HandRaised array{connectionId:string,participant?:string,raised:bool}
  * @phpstan-type ReportClient array{sdk:string,version:string,platform:'browser'|'node'|'other'}
  * @phpstan-type Quality array{rttMs?:int,jitterMs?:int,packetsLost?:int,packetsReceived?:int,audioCodec?:string,videoCodec?:string,candidateType?:'host'|'srflx'|'prflx'|'relay',reconnects?:int}

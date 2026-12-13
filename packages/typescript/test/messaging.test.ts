@@ -59,7 +59,7 @@ describe("MessagingClient connections", () => {
     });
     expect(requests.map(({ method, path }) => `${method} ${path}`)).toEqual([
       "GET /platform/connections",
-      "POST /messaging/quicklinks",
+      "POST /platform/quicklinks",
     ]);
     expect(client.connections).not.toHaveProperty("create");
   });

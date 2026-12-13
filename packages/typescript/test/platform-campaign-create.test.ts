@@ -202,11 +202,13 @@ it("returns the archive receipt and surfaces an active-campaign conflict", async
     credential: { type: "teamApiKey", value: TEAM_API_KEY },
     baseUrl: server.url,
   });
-  const receipt = await client.campaigns.archive("campaign-1");
+  const receipt = await client.campaigns.archive("campaign-1", {
+    projectId: "project-1",
+  });
   expect(receipt.data.data).toMatchObject({ status: "archived" });
-  await expect(client.campaigns.archive("campaign-2")).rejects.toBeInstanceOf(
-    PolymorfaConflictError,
-  );
+  await expect(
+    client.campaigns.archive("campaign-2", { projectId: "project-1" }),
+  ).rejects.toBeInstanceOf(PolymorfaConflictError);
   expect(server.requests.map(({ method, path }) => [method, path])).toEqual([
     ["POST", "/platform/campaigns/campaign-1/archive"],
     ["POST", "/platform/campaigns/campaign-2/archive"],
