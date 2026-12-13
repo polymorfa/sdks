@@ -3,12 +3,28 @@ using System.Text.Json.Serialization;
 
 namespace Polymorfa.Sdk;
 
-[JsonConverter(typeof(HistorySyncDeliveryConverter))]
-public enum HistorySyncDelivery { Archive, Descriptor }
-[JsonConverter(typeof(HistorySyncDeliveryOverrideConverter))]
-public enum HistorySyncDeliveryOverride { Descriptor }
-[JsonConverter(typeof(ConfigurationSourceConverter))]
-public enum ConfigurationSource { Platform, Team, Project, Connection }
+[JsonConverter(typeof(ApiStringConverter<HistorySyncDelivery>))]
+public readonly record struct HistorySyncDelivery(string Value) : IApiString
+{
+    public static HistorySyncDelivery Archive => new("archive");
+    public static HistorySyncDelivery Descriptor => new("descriptor");
+    public override string ToString() => Value;
+}
+[JsonConverter(typeof(ApiStringConverter<HistorySyncDeliveryOverride>))]
+public readonly record struct HistorySyncDeliveryOverride(string Value) : IApiString
+{
+    public static HistorySyncDeliveryOverride Descriptor => new("descriptor");
+    public override string ToString() => Value;
+}
+[JsonConverter(typeof(ApiStringConverter<ConfigurationSource>))]
+public readonly record struct ConfigurationSource(string Value) : IApiString
+{
+    public static ConfigurationSource Platform => new("platform");
+    public static ConfigurationSource Team => new("team");
+    public static ConfigurationSource Project => new("project");
+    public static ConfigurationSource Connection => new("connection");
+    public override string ToString() => Value;
+}
 public sealed record HistorySyncPolicy(string Mode, bool RequestFull, HistorySyncDelivery? Delivery = null);
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record HistorySyncOverride(string? Mode = null, bool? RequestFull = null, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<HistorySyncDeliveryOverride?> Delivery = default);
@@ -50,6 +66,3 @@ public sealed class ConfigurationResource : Resource
 }
 public sealed record UpdateConfigurationRequest(ConnectionConfigurationPatch Configuration, long Revision);
 
-internal sealed class HistorySyncDeliveryConverter() : JsonStringEnumConverter<HistorySyncDelivery>(JsonNamingPolicy.SnakeCaseLower, allowIntegerValues: false);
-internal sealed class HistorySyncDeliveryOverrideConverter() : JsonStringEnumConverter<HistorySyncDeliveryOverride>(JsonNamingPolicy.SnakeCaseLower, allowIntegerValues: false);
-internal sealed class ConfigurationSourceConverter() : JsonStringEnumConverter<ConfigurationSource>(JsonNamingPolicy.SnakeCaseLower, allowIntegerValues: false);

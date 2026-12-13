@@ -47,24 +47,31 @@ public sealed record StarRequest(ConversationReference Conversation, string Id, 
 public sealed record MessageOperation(string OperationId, string Status, string? Transport, string? RejectionCode, MessageOperationReceipt? Receipt);
 public sealed record MessageOperationReceipt([property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, string Timestamp);
 
-public sealed record CreateQuickLinkRequest(string? Purpose = null, string? Connection = null, string? ProjectId = null, string? CustomerId = null, string? ExternalId = null, string? ConnectionGoal = null, string? AddMethod = null, QuickLinkConfiguration? Configuration = null, BillingControls? BillingControls = null, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<SignalCustodyMode?> SignalMode = default);
+public sealed record CreateQuickLinkRequest(string? Purpose = null, string? Connection = null, string? ProjectId = null, string? CustomerId = null, string? ExternalId = null, string? ConnectionGoal = null, string? AddMethod = null, QuickLinkConfiguration? Configuration = null, BillingControls? BillingControls = null, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<SignalCustodyMode?> SignalMode = default)
+{
+    /// <summary>Region for the new Connection: <c>eu</c>, <c>br</c> or <c>auto</c>. <c>auto</c> picks the closest eligible region when the phone holder opens the link. Omitted, it follows the Customer, project or team default.</summary>
+    public string? Region { get; init; }
+    /// <summary>What an automatic region choice is saved on: <c>connection</c> (default) or <c>customer</c>. Only with <c>auto</c>.</summary>
+    public string? AutoRegionTarget { get; init; }
+}
 public sealed record BillingControls([property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] decimal? LimitCredits, int Priority);
 public sealed record TestingProfile(string? Name = null, string? Status = null);
 public sealed record TestingConfiguration(TestingProfile? Profile = null, TestingAccountType? AccountType = null, string? ReplyBehavior = null, string? FailureScenario = null, string? HistoryFixtureId = null, TestingPrimaryPlatform? PrimaryPlatform = null);
-public sealed record QuickLinkTesting(string? Country = null, TestingConfiguration? Configuration = null, IReadOnlyList<string>? Editable = null);
+/// <summary><c>Method</c> is linked_device, cloud_api or hybrid. <c>hybrid</c> needs the <c>pro</c> tier; <c>Tier</c> defaults to <c>standard</c>.</summary>
+public sealed record QuickLinkTesting(string? Country = null, TestingConfiguration? Configuration = null, IReadOnlyList<string>? Editable = null, string? Method = null, string? Tier = null);
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record QuickLinkConfiguration(string? ConnectionPreference = null, string? ConnectionEnforcement = null, IReadOnlyList<string>? Methods = null, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<string> DefaultMethod = default, string? PrefillPhone = null, bool? AllowPhoneChange = null, QuickLinkHistorySync? HistorySync = null, ObservationOverride? Observation = null, HmsConfiguration? Hms = null, QuickLinkTesting? Testing = null);
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record QuickLinkHistorySync(string? Consent = null, string? Mode = null, bool? RequestFull = null, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<HistorySyncDeliveryOverride?> Delivery = default);
 public sealed record QuickLink(string Purpose, string ConnectionGoal, string? AddMethod, string Id, string Url, string Connection, string? ExpiresAt)
 {
+    public string? Region { get; init; }
+    public string? AutoRegionTarget { get; init; }
+    /// <summary>Regions an automatic choice can select.</summary>
+    public IReadOnlyList<string>? CandidateRegions { get; init; }
     public override string ToString() => $"QuickLink {{ Id = {Id}, Url = [REDACTED] }}";
 }
-public sealed record QuickLinkStatus(string Purpose, string ConnectionGoal, string? AddMethod, string? HybridPhase, string Id, string Status, string Connection, string? ExpiresAt, string? OpenedAt, string? ConnectedAt, string? Phone, string? ErrorCode, QuickLinkOnboarding? Onboarding);
-public sealed record CloudContactSyncStatus(string Request, bool ReceiptRecorded);
-public sealed record CloudHistorySyncStatus(string Request, bool ReceiptRecorded, string Delivery);
-public sealed record CloudSyncStatus(CloudContactSyncStatus Contacts, CloudHistorySyncStatus History);
-public sealed record QuickLinkOnboarding(string Stage, string? Connection, bool? Coexistence, string ContactsSync, string HistorySync, double HistoryProgress, CloudSyncStatus Sync, string? ErrorCode);
+public sealed record QuickLinkStatus(string Purpose, string ConnectionGoal, string? AddMethod, string? HybridPhase, string Id, string Status, string Connection, string? ExpiresAt, string? OpenedAt, string? ConnectedAt, string? ErrorCode);
 public sealed record HybridQuickLinkAvailability(bool Allowed, string? AddMethod, IReadOnlyList<ConnectionStatus> Methods, string? ResumeQuickLinkId);
 public sealed record ConnectionStatus(string Kind, string Status, bool Enabled);
 

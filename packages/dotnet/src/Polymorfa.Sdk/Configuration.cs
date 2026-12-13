@@ -62,7 +62,14 @@ public sealed class Credential
 
 public sealed record ClientOptions
 {
-    public Uri BaseUrl { get; init; } = new("https://api.polymorfa.com");
+    /// <summary>Region of the Connections this client works with: <c>eu</c> or <c>br</c>. A Connection answers only in its own region, so use one client per region.</summary>
+    public string Region { get; init; } = MessagingRegions.Eu;
+    /// <summary>Sends every request to one origin, such as a local server or a proxy.</summary>
+    public Uri? BaseUrl { get; init; }
+    /// <summary>Replaces the Platform API origin. Takes precedence over <see cref="BaseUrl"/>.</summary>
+    public Uri? PlatformBaseUrl { get; init; }
+    /// <summary>Replaces the Messaging API origin. Takes precedence over <see cref="BaseUrl"/>.</summary>
+    public Uri? MessagingBaseUrl { get; init; }
     public string ApiVersion { get; init; } = SdkVersion.NativeApiVersion;
     public TimeSpan Timeout { get; init; } = TimeSpan.FromSeconds(30);
     public int MaxNetworkRetries { get; init; } = 2;
@@ -80,6 +87,8 @@ public sealed record RequestOptions
     public int? MaxNetworkRetries { get; init; }
     public TimeSpan? Timeout { get; init; }
     public CancellationToken CancellationToken { get; init; }
+    /// <summary>Overrides the service chosen from the route table. Raw requests set it.</summary>
+    internal ApiService? Service { get; init; }
     internal RequestOptions WithIdempotency() => IdempotencyHeaders.Prepare(this, generate: true);
 }
 public static class SdkVersion

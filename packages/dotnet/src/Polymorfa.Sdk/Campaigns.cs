@@ -11,10 +11,28 @@ public sealed record CampaignFollowUp(CampaignFollowUpMessage Message, int? Dela
 [JsonConverter(typeof(CampaignFollowUpMessageConverter))] public abstract record CampaignFollowUpMessage;
 public sealed record CampaignFollowUpText(string Text) : CampaignFollowUpMessage;
 public sealed record CampaignFollowUpTemplate(string TemplateId) : CampaignFollowUpMessage;
-[JsonConverter(typeof(CampaignFollowUpStatusConverter))]
-public enum CampaignFollowUpStatus { WaitingReceipt, Scheduled, Sending, Sent, Cancelled, Expired, Failed, OutcomeUnknown }
-[JsonConverter(typeof(CampaignFollowUpAnchorKindConverter))]
-public enum CampaignFollowUpAnchorKind { Delivered, Read }
+/// <summary>A message type this SDK version does not model. Requests reject it.</summary>
+public sealed record UnknownCampaignFollowUpMessage(JsonElement Raw) : CampaignFollowUpMessage;
+[JsonConverter(typeof(ApiStringConverter<CampaignFollowUpStatus>))]
+public readonly record struct CampaignFollowUpStatus(string Value) : IApiString
+{
+    public static CampaignFollowUpStatus WaitingReceipt => new("waiting_receipt");
+    public static CampaignFollowUpStatus Scheduled => new("scheduled");
+    public static CampaignFollowUpStatus Sending => new("sending");
+    public static CampaignFollowUpStatus Sent => new("sent");
+    public static CampaignFollowUpStatus Cancelled => new("cancelled");
+    public static CampaignFollowUpStatus Expired => new("expired");
+    public static CampaignFollowUpStatus Failed => new("failed");
+    public static CampaignFollowUpStatus OutcomeUnknown => new("outcome_unknown");
+    public override string ToString() => Value;
+}
+[JsonConverter(typeof(ApiStringConverter<CampaignFollowUpAnchorKind>))]
+public readonly record struct CampaignFollowUpAnchorKind(string Value) : IApiString
+{
+    public static CampaignFollowUpAnchorKind Delivered => new("delivered");
+    public static CampaignFollowUpAnchorKind Read => new("read");
+    public override string ToString() => Value;
+}
 /// <summary>Receipt and outcome times are Unix milliseconds; absent receipts are null.</summary>
 public sealed record CampaignFollowUpSummary(string Id, string ConnectionId, CampaignFollowUpStatus Status, CampaignFollowUpAnchorKind? AnchorKind, long? FirstDeliveredAt, long? FirstReadAt, long? DueAt, long ExpiresAt, long? SentAt, long? DeliveredAt, long? ReadAt, long? RepliedAt, string? Reason, string? CommandId);
 public sealed record CampaignFollowUpReport(long Total, long Waiting, long Scheduled, long Sending, long Sent, long Delivered, long Read, long Replied, long Cancelled, long Expired, long Failed, long Unknown, long? NextDueAt);
@@ -23,6 +41,8 @@ public sealed record CampaignVariantStrategy(string WinnerCriterion, int Holdout
 [JsonConverter(typeof(CampaignOutcomeConverter))] public abstract record CampaignExperimentOutcome;
 public sealed record CampaignPromoted(string WinnerKey) : CampaignExperimentOutcome;
 public sealed record CampaignInconclusive(string Reason) : CampaignExperimentOutcome;
+/// <summary>An outcome this SDK version does not model.</summary>
+public sealed record UnknownCampaignExperimentOutcome(JsonElement Raw) : CampaignExperimentOutcome;
 public sealed record CampaignExperimentVariantResult(string Key, string Label, int Weight, long Assigned, long Sent, long Delivered, long Read, long Replied, decimal OutcomeRate);
 public sealed record CampaignExperimentResults(string Criterion, CampaignExperimentOutcome? Outcome, long HoldoutCount, long ReserveCount, IReadOnlyList<CampaignExperimentVariantResult> Variants);
 public sealed record CampaignSendWindowRange(string Start, string End);
@@ -228,19 +248,17 @@ public sealed partial class PlatformCampaigns : Resource
     public Task<ApiResponse<DataEnvelope<IReadOnlyDictionary<string, JsonElement>>>> RescheduleAsync(string id, ReschedulePlatformCampaignRequest input, RequestOptions? options = null) => Post<DataEnvelope<IReadOnlyDictionary<string, JsonElement>>>(Path(id) + "/reschedule", input, CampaignOptions.Idempotent(options));
     public Task<ApiResponse<DataEnvelope<PlatformCampaignAnalytics>>> AnalyticsAsync(string id, PlatformCampaignParameters parameters, RequestOptions? options = null) => ExistingContractCodec.Request<DataEnvelope<PlatformCampaignAnalytics>>(Http, HttpMethod.Get, Path(id) + "/analytics", options: options, query: Query(parameters));
     public Task<ApiResponse<DataEnvelope<IReadOnlyDictionary<string, JsonElement>>>> EventsAsync(string id, PlatformCampaignParameters parameters, RequestOptions? options = null) => Get<DataEnvelope<IReadOnlyDictionary<string, JsonElement>>>(Path(id) + "/events", options, parameters);
-    public Task<ApiResponse<CursorEnvelope<CampaignRecipient>>> RecipientsAsync(string id, ListPlatformCampaignRecipientsParameters parameters, RequestOptions? options = null) => ExistingContractCodec.Request<CursorEnvelope<CampaignRecipient>>(Http, HttpMethod.Get, Path(id) + "/recipients", options: options, query: CampaignExistingValidation.Recipients(parameters, true), platformRecipients: true);
+    public Task<ApiResponse<CursorEnvelope<CampaignRecipient>>> RecipientsAsync(string id, ListPlatformCampaignRecipientsParameters parameters, RequestOptions? options = null) => ExistingContractCodec.Request<CursorEnvelope<CampaignRecipient>>(Http, HttpMethod.Get, Path(id) + "/recipients", options: options, query: CampaignExistingValidation.Recipients(parameters, true));
     public Task<ApiResponse<DataEnvelope<AddCampaignRecipientsResult>>> AddRecipientsAsync(string id, AddPlatformCampaignRecipientsRequest input, RequestOptions? options = null) => ExistingContractCodec.Request<DataEnvelope<AddCampaignRecipientsResult>>(Http, HttpMethod.Post, Path(id) + "/recipients", ExistingContractCodec.Capture(input), CampaignOptions.Append(options));
     public Task<ApiResponse<DataEnvelope<CampaignConversion>>> RecordConversionAsync(string id, RecordCampaignConversionRequest input, RequestOptions? options = null) => Post<DataEnvelope<CampaignConversion>>(Path(id) + "/conversions", input, options);
     public Task<ApiResponse<DataEnvelope<CampaignConversionReport>>> ConversionsAsync(string id, PlatformCampaignParameters parameters, RequestOptions? options = null) => Get<DataEnvelope<CampaignConversionReport>>(Path(id) + "/conversions", options, parameters);
 }
 internal sealed class CampaignOutcomeConverter : JsonConverter<CampaignExperimentOutcome>
 {
-    public override CampaignExperimentOutcome Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options) { using var doc = JsonDocument.ParseValue(ref reader); var json = doc.RootElement; return json.GetProperty("state").GetString() switch { "promoted" => new CampaignPromoted(json.GetProperty("winnerKey").GetString()!), "inconclusive" => new CampaignInconclusive(json.GetProperty("reason").GetString()!), _ => throw new JsonException("Invalid experiment outcome.") }; }
-    public override void Write(Utf8JsonWriter writer, CampaignExperimentOutcome value, JsonSerializerOptions options) { writer.WriteStartObject(); if (value is CampaignPromoted p) { writer.WriteString("state", "promoted"); writer.WriteString("winnerKey", p.WinnerKey); } else if (value is CampaignInconclusive i) { writer.WriteString("state", "inconclusive"); writer.WriteString("reason", i.Reason); } else throw new JsonException("Invalid experiment outcome."); writer.WriteEndObject(); }
+    public override CampaignExperimentOutcome Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options) { using var doc = JsonDocument.ParseValue(ref reader); var json = doc.RootElement; return json.GetProperty("state").GetString() switch { "promoted" => new CampaignPromoted(json.GetProperty("winnerKey").GetString()!), "inconclusive" => new CampaignInconclusive(json.GetProperty("reason").GetString()!), _ => new UnknownCampaignExperimentOutcome(json.Clone()) }; }
+    public override void Write(Utf8JsonWriter writer, CampaignExperimentOutcome value, JsonSerializerOptions options) { if (value is UnknownCampaignExperimentOutcome unknown) { unknown.Raw.WriteTo(writer); return; } writer.WriteStartObject(); if (value is CampaignPromoted p) { writer.WriteString("state", "promoted"); writer.WriteString("winnerKey", p.WinnerKey); } else if (value is CampaignInconclusive i) { writer.WriteString("state", "inconclusive"); writer.WriteString("reason", i.Reason); } else throw new JsonException("Invalid experiment outcome."); writer.WriteEndObject(); }
 }
 
-internal sealed class CampaignFollowUpStatusConverter() : JsonStringEnumConverter<CampaignFollowUpStatus>(JsonNamingPolicy.SnakeCaseLower, allowIntegerValues: false);
-internal sealed class CampaignFollowUpAnchorKindConverter() : JsonStringEnumConverter<CampaignFollowUpAnchorKind>(JsonNamingPolicy.SnakeCaseLower, allowIntegerValues: false);
 internal sealed class CampaignFollowUpMessageConverter : JsonConverter<CampaignFollowUpMessage>
 {
     public override CampaignFollowUpMessage Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
@@ -252,12 +270,13 @@ internal sealed class CampaignFollowUpMessageConverter : JsonConverter<CampaignF
         {
             "text" => new CampaignFollowUpText(RequiredString(value, "text")),
             "template" => new CampaignFollowUpTemplate(RequiredString(value, "templateId")),
-            _ => throw new JsonException("Invalid follow-up message type.")
+            _ => new UnknownCampaignFollowUpMessage(value.Clone())
         };
     }
     private static string RequiredString(JsonElement value, string field) => value.TryGetProperty(field, out var result) && result.ValueKind == JsonValueKind.String ? result.GetString()! : throw new JsonException($"Follow-up {field} is required.");
     public override void Write(Utf8JsonWriter writer, CampaignFollowUpMessage value, JsonSerializerOptions options)
     {
+        if (value is UnknownCampaignFollowUpMessage unknown) { unknown.Raw.WriteTo(writer); return; }
         writer.WriteStartObject();
         switch (value)
         {

@@ -5,9 +5,6 @@ namespace Polymorfa.Sdk;
 
 public sealed record Team(string Id, string ExternalId, string Name, string? Slug, string Email, string? Timezone, decimal CreditBalanceCents, decimal LowBalanceThresholdCents, string? BillingEmail, string? Status, string? Plan, string? PlanStatus, bool IsActive, long CreatedAt, long UpdatedAt);
 public sealed record TeamMember([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string TeamId, string UserId, string Email, string? Name, string Role, string Status, long? InvitedAt, long? JoinedAt);
-public sealed record ApiKey([property: JsonPropertyName("_id")] string RecordId, [property: JsonPropertyName("_creationTime")] long CreationTime, string Id, string KeyId, string Start, string Last4, string TeamId, string Label, long Scopes, string Source, long ExpiresAt, bool IsActive, long? LastUsed = null);
-public sealed record ApiKeyDeactivation(bool Ok, string KeyId);
-public sealed record ProjectToken(string Id, string Start, string Last4, string? Label, long Scopes, long? ExpiresAt, long CreatedAt, long? LastUsedAt, long? RevokedAt);
 public sealed record AuditLog(string Id, string ActorEmail, string? ActorUserId, string? ActorRole, string Action, string Resource, string? ProjectId, string? ProjectName, string? Ip, string? UserAgent, long? Duration, string? Source, string? Description, string Result, JsonElement Metadata, long CreatedAt);
 public sealed record ListAuditLogsParameters(string? Action = null, string? Resource = null, int? Limit = null);
 public sealed record ConnectionBan(string Id, string ConnectionName, int? BanCode, string? BanReason, long? BanExpiresAt, long OccurredAt, string Status);
@@ -30,17 +27,6 @@ public sealed class Members : Resource
 {
     internal Members(HttpTransport http) : base(http) { }
     public Task<ApiResponse<DataEnvelope<IReadOnlyList<TeamMember>>>> ListAsync(RequestOptions? options = null) => Get<DataEnvelope<IReadOnlyList<TeamMember>>>("/platform/members", options);
-}
-public sealed class ApiKeys : Resource
-{
-    internal ApiKeys(HttpTransport http) : base(http) { }
-    public Task<ApiResponse<DataEnvelope<IReadOnlyList<ApiKey>>>> ListAsync(RequestOptions? options = null) => Get<DataEnvelope<IReadOnlyList<ApiKey>>>("/platform/keys", options);
-    public Task<ApiResponse<DataEnvelope<ApiKeyDeactivation>>> DeactivateAsync(string id, RequestOptions? options = null) => Delete<DataEnvelope<ApiKeyDeactivation>>("/platform/keys/" + E(id), options);
-}
-public sealed class ProjectTokens : Resource
-{
-    internal ProjectTokens(HttpTransport http) : base(http) { }
-    public Task<ApiResponse<DataEnvelope<IReadOnlyList<ProjectToken>>>> ListAsync(string projectId, RequestOptions? options = null) => Get<DataEnvelope<IReadOnlyList<ProjectToken>>>("/platform/tokens", options, new { projectId });
 }
 public sealed class AuditLogs : Resource
 {
