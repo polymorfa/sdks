@@ -35,6 +35,10 @@ internal static class StickerTests
             var handler = new CaptureHandler(); using var client = new MessagingClient(CampaignExistingTests.Key, new() { TransportHandler = handler });
             try { await client.Messages.SendAsync("s", new(new(Id: "c"), new StickerContent(invalid))); throw new Exception("Invalid sticker accepted"); } catch (PolymorfaConfigurationException) { ResourceTests.Equal(handler.Requests.Count, 0); }
         }
+        {
+            var handler = new CaptureHandler(); using var client = new MessagingClient(CampaignExistingTests.Key, new() { TransportHandler = handler });
+            try { await client.Stickers.SetFavoriteAsync("s", SetStickerFavoriteRequest.Add(Hash, descriptor with { StickerType = default(StickerType) })); throw new Exception("Unassigned sticker type accepted"); } catch (PolymorfaConfigurationException) { ResourceTests.Equal(handler.Requests.Count, 0); }
+        }
         Console.WriteLine("PASS sticker collections, sticker sends, sticker packs and HD media sends");
     }
     private static Task Send(MessageContent content, string expected, string version = "2026-09-22") => CampaignExistingTests.Messaging("POST", "/messaging/s/messages/send", "{\"conversation\":{\"id\":\"c\"},\"content\":" + expected + "}", "{\"success\":true,\"data\":{\"id\":\"m\",\"whatsapp_ids\":{\"linked_devices\":\"wa\"},\"conversation\":{\"id\":\"c\"},\"timestamp\":\"2026-12-01\",\"status\":\"sent\",\"type\":\"sticker\",\"hdMessageId\":\"m2\",\"content\":" + expected + "}}", async c => ResourceTests.Equal((await c.Messages.SendAsync("s", new(new(Id: "c"), content))).Data.Data.HdMessageId, "m2"), version: version);

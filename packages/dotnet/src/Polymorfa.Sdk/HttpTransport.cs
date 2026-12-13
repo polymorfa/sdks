@@ -36,10 +36,16 @@ internal sealed class HttpTransport : IDisposable
         ValidateHandler(handler);
         http = new HttpClient(handler, disposeHandler: options.TransportHandler is null) { Timeout = Timeout.InfiniteTimeSpan };
     }
+    private static byte[] Encode(object body)
+    {
+        try { return JsonSerializer.SerializeToUtf8Bytes(body, body.GetType(), Json); }
+        // For example, an open enum value that was never assigned.
+        catch (JsonException error) { throw new PolymorfaConfigurationException("Invalid request body. " + error.Message); }
+    }
     internal async Task<ApiResponse<T>> RequestAsync<T>(HttpMethod method, string path, object? body, RequestOptions? requestOptions, IReadOnlyList<KeyValuePair<string, string>>? query = null)
     {
         var options = IdempotencyHeaders.Prepare(requestOptions ?? new RequestOptions());
-        var bytes = body is CampaignCapturedBody captured ? captured.Bytes : body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, body.GetType(), Json);
+        var bytes = body is CampaignCapturedBody captured ? captured.Bytes : body is null ? null : Encode(body);
         var previousAttempts = 0;
         var maximumRetries = options.MaxNetworkRetries ?? Options.MaxNetworkRetries;
         var safe = method == HttpMethod.Get || method == HttpMethod.Head || method == HttpMethod.Options || !string.IsNullOrEmpty(options.IdempotencyKey);
