@@ -314,8 +314,8 @@ The team view also exposes these management resources:
   export of call records for the team or one project (also on project clients)
 - `voice`: Voice Automation beta audio uploads, synthesis, previews, retention,
   deletion and provider credentials, subject to API enrollment and deployment
-- `callRetention`: retrieve and update how long Polymorfa keeps the team's
-  call data (also readable on project clients; changes need a team API key)
+- `callRetention`: retrieve how long Polymorfa keeps the team's call data (also
+  on project clients). `update` is deprecated: only the Console can change it
 - `billing`: retrieve balance and currency, inspect usage meters, list
   transactions and tier pricing
 - `usage`: read metered call usage for a month, list or iterate usage records

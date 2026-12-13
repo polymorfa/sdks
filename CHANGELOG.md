@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `callRetention.update` is deprecated in all six SDKs. The API now refuses it
+  for every API key with `dashboard_session_required`, which is a known error
+  code in each SDK. Change call data retention in the Console; reading it still
+  works. Accepting feature terms and raising or removing a spending limit
+  return the same error. Requires the matching API change.
 - Client tokens cover a messaging frontend. All six SDKs, the drop-in handler
   and the UI Kit accept the new Connection actions `conversations_read`,
   `conversations_manage`, `labels_read`, `labels_manage`, `contacts_manage`,

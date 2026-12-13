@@ -1110,21 +1110,18 @@ file.end();
 
 ## Call data retention
 
-`Client.callRetention` reads and changes how long Polymorfa keeps your team's
-call data. It is one setting for the whole team, so a project client reads the
-same value as its team. Changing it requires a team API key; a project token
-receives `PolymorfaAuthorizationError`.
+`Client.callRetention` reads how long Polymorfa keeps your team's call data. It
+is one setting for the whole team, so a project client reads the same value as
+its team.
 
 ```ts
 const { data: current } = await platform.callRetention.retrieve();
 // { policy: "extended", retentionDays: 90, appliesTo: [...], revision: 0, updatedAt: null }
-
-await platform.callRetention.update({
-  policy: "custom",
-  retentionDays: 45,
-  expectedRevision: current.revision,
-});
 ```
+
+`update` is deprecated. API keys can no longer change this setting, so every
+update throws `PolymorfaAuthorizationError` with `code`
+`dashboard_session_required`. A team owner or admin changes it in the Console.
 
 To read the team setting with a project token when you do not have its project
 ID, create the retention client directly:
@@ -1142,16 +1139,7 @@ This client exposes only call retention. Other project-token methods still
 require an explicit project ID.
 
 `policy` is `short` (7 days), `standard` (30 days), `extended` (90 days, the
-default), `compliance` (365 days), or `custom`. `custom` requires
-`retentionDays` (1 to 2555), and `UpdateCallRetentionRequest` rejects a
-`custom` update without it at compile time. With a named policy, omit `retentionDays` or send
-exactly that policy's period; any other value raises
-`PolymorfaValidationError` with `code` `invalid_parameter`. When
-`expectedRevision` no longer matches the stored revision (0 for a team on the
-default), the update raises `PolymorfaConflictError` with `code`
-`state_conflict`. The revision guard is optional: omitting
-`expectedRevision` applies the update without checking for intervening changes
-(last write wins).
+default), `compliance` (365 days), or `custom` (`retentionDays`, 1 to 2555).
 
 Deletion of call data older than `retentionDays` starts on a date Polymorfa
 announces in its changelog; until then the setting records a choice and

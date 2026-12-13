@@ -21,7 +21,10 @@ final class CallRetention extends PlatformResource
     public function retrieve(?RequestOptions $options = null): ApiResponse
     { /** @var ApiResponse<Retention> */ return $this->unwrapped('GET', $this->prefix, options:$options);
     }
-    /** @param UpdateRetention $body
+    /**
+     * @deprecated API keys can no longer change this setting. Every update fails with
+     * dashboard_session_required. A team owner or admin changes it in the Console.
+     * @param UpdateRetention $body
      * @return ApiResponse<Retention> */
     public function update(array $body, ?RequestOptions $options = null): ApiResponse
     { /** @var ApiResponse<Retention> */ return $this->unwrapped('PUT', $this->prefix, $body, options:$options);
