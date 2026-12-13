@@ -24,13 +24,14 @@ from .cloud_graph import CloudCatalogs, CloudMarketing, FlowEncryption
 from .customers import Customers
 from .direct_media import HistorySync, WhatsAppMedia
 from .errors import ConfigurationError
+from .feature_terms import FeatureTerms
 from .flows import Flows
 from .functions import Functions
 from .groups import Groups
 from .observations import Identities, Labels, Privacy
 from .official_groups import OfficialGroups
 from .official_round2 import Catalogs
-from .onboarding import CloudOnboarding, Testing
+from .onboarding import CloudOnboarding
 from .passkeys import Passkeys
 from .platform_media import Media as PlatformMedia
 from .policies import ConnectionConfigurations, HybridLink, ObservationPolicies
@@ -38,6 +39,7 @@ from .quick_replies import QuickReplies, Users
 from .request_logs import RequestLogs
 from .settings import OptOuts, QuickLinkConfiguration
 from .sip import SipTrunks
+from .stickers import Stickers
 from .team import (
     ApiKeys,
     AuditLogs,
@@ -48,6 +50,7 @@ from .team import (
     Teams,
 )
 from .templates import CloudTemplates, Templates
+from .testing import Testing
 from .transport import ClientOptions, Credential, Transport
 from .usage import Usage
 from .voice import Voice
@@ -74,6 +77,7 @@ class AsyncMessagingClient:
     ban_safe: BanSafe
     channels: Channels
     quick_replies: QuickReplies
+    stickers: Stickers
     users: Users
     business: Business
     client_tokens: ClientTokens
@@ -116,6 +120,7 @@ class AsyncMessagingClient:
             ("ban_safe", BanSafe),
             ("channels", Channels),
             ("quick_replies", QuickReplies),
+            ("stickers", Stickers),
             ("users", Users),
             ("business", Business),
             ("client_tokens", ClientTokens),
@@ -242,6 +247,7 @@ class AsyncClient:
     call_opt_outs: CallOptOuts
     opt_outs: OptOuts
     customers: Customers
+    feature_terms: FeatureTerms
     teams: Teams
     members: Members
     api_keys: ApiKeys
@@ -304,6 +310,7 @@ class AsyncClient:
             ("connection_configuration", ConnectionConfigurations),
             ("audiences", Audiences),
             ("customers", Customers),
+            ("feature_terms", FeatureTerms),
             ("call_retention", CallRetentions),
             ("call_policy", CallPolicies),
             ("call_opt_outs", CallOptOuts),

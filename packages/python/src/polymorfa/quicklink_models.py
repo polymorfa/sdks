@@ -1,4 +1,4 @@
-"""QuickLink input, onboarding and Hybrid Link availability contracts."""
+"""QuickLink input, progress and Hybrid Link availability contracts."""
 
 from typing import Literal
 
@@ -7,10 +7,15 @@ from typing_extensions import Never, NotRequired, TypedDict
 from .business_account_modes import TestingPrimaryPlatform, WhatsAppAccountType
 from .campaign_contract_models import SignalCustodyMode
 from .configuration import Hms, ObservationPatch
+from .hosts import MessagingRegion
 
 Purpose = Literal["initial", "add_method", "reauthorization"]
 ConnectionMethodKind = Literal["linked_devices", "official_api"]
 Goal = Literal["single", "hybrid"]
+
+
+Region = Literal["eu", "br", "auto"]
+AutoRegionTarget = Literal["connection", "customer"]
 
 
 class TestingProfile(TypedDict, total=False):
@@ -42,6 +47,8 @@ class Testing(TypedDict, total=False):
     country: str
     configuration: TestingConfiguration
     editable: list[TestingField]
+    method: Literal["linked_device", "cloud_api", "hybrid"]
+    tier: Literal["standard", "pro"]
 
 
 class HistorySync(TypedDict, total=False):
@@ -71,6 +78,8 @@ class BillingControls(TypedDict):
 
 class CreateBase(TypedDict, total=False):
     projectId: str
+    region: Region
+    autoRegionTarget: AutoRegionTarget
     configuration: Configuration
 
 
@@ -107,38 +116,9 @@ class Link(TypedDict):
     url: str
     connection: str
     expiresAt: str | None
-
-
-SyncRequest = Literal[
-    "not_applicable", "not_requested", "pending", "requesting", "accepted", "declined", "unknown"
-]
-
-
-class ContactsSync(TypedDict):
-    request: SyncRequest
-    receiptRecorded: bool
-
-
-class HistorySyncState(ContactsSync):
-    delivery: Literal[
-        "not_applicable", "not_requested", "unconfirmed", "partial", "complete", "declined"
-    ]
-
-
-class SyncStatus(TypedDict):
-    contacts: ContactsSync
-    history: HistorySyncState
-
-
-class Onboarding(TypedDict):
-    stage: str
-    connection: str | None
-    coexistence: bool | None
-    contactsSync: str
-    historySync: str
-    historyProgress: int
-    sync: SyncStatus
-    errorCode: str | None
+    region: NotRequired[Region]
+    autoRegionTarget: NotRequired[AutoRegionTarget]
+    candidateRegions: NotRequired[list[MessagingRegion]]
 
 
 class Status(TypedDict):
@@ -146,14 +126,12 @@ class Status(TypedDict):
     connectionGoal: Goal
     addMethod: NotRequired[ConnectionMethodKind]
     hybridPhase: Literal["cloud_setup", "linked_pairing", "repair_linked", "ready"] | None
-    onboarding: NotRequired[Onboarding | None]
     id: str
     status: Literal["pending", "opened", "linked", "connected", "failed", "cancelled"]
     connection: str
     expiresAt: str | None
     openedAt: str | None
     connectedAt: str | None
-    phone: str | None
     errorCode: str | None
 
 

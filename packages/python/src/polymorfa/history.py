@@ -1,4 +1,4 @@
-"""Verified local history decode using the same pinned protocol as TypeScript.
+"""Verified local history decode using WhatsApp's published message schema.
 
 Cellar whatsapp-1049950004 modules/WAMediaHkdfInfo.js:14 selects History keys;
 modules/WAWebHandleHistorySyncChunk.js:134-136 inflates before protobuf decoding.

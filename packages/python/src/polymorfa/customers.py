@@ -175,10 +175,12 @@ class Customers(PlatformResource):
         )
 
     async def enable(
-        self, project_id: str, *, options: RequestOptions
+        self, project_id: str, *, options: RequestOptions = O
     ) -> ApiResponse[DataEnvelope[CustomersEnabled]]:
         return await self._request(
-            "POST", f"/platform/projects/{segment(project_id)}/customers/enable", options=options
+            "POST",
+            f"/platform/projects/{segment(project_id)}/customers/enable",
+            options=options.with_idempotency_key(),
         )
 
     async def list(
@@ -197,10 +199,13 @@ class Customers(PlatformResource):
         return await self._page("/platform/customers", query, options)
 
     async def create(
-        self, body: CustomerInput | None = None, *, options: RequestOptions
+        self, body: CustomerInput | None = None, *, options: RequestOptions = O
     ) -> ApiResponse[DataEnvelope[Customer]]:
         return await self._request(
-            "POST", "/platform/customers", body={} if body is None else body, options=options
+            "POST",
+            "/platform/customers",
+            body={} if body is None else body,
+            options=options.with_idempotency_key(),
         )
 
     async def retrieve(
@@ -221,23 +226,23 @@ class Customers(PlatformResource):
         )
 
     async def archive(
-        self, customer_id: str, body: CustomerProject | None = None, *, options: RequestOptions
+        self, customer_id: str, body: CustomerProject | None = None, *, options: RequestOptions = O
     ) -> ApiResponse[DataEnvelope[Customer]]:
         return await self._request(
             "POST",
             f"/platform/customers/{segment(customer_id)}/archive",
             body={} if body is None else body,
-            options=options,
+            options=options.with_idempotency_key(),
         )
 
     async def restore(
-        self, customer_id: str, body: CustomerProject | None = None, *, options: RequestOptions
+        self, customer_id: str, body: CustomerProject | None = None, *, options: RequestOptions = O
     ) -> ApiResponse[DataEnvelope[Customer]]:
         return await self._request(
             "POST",
             f"/platform/customers/{segment(customer_id)}/restore",
             body={} if body is None else body,
-            options=options,
+            options=options.with_idempotency_key(),
         )
 
     async def list_connections(
@@ -266,13 +271,17 @@ class Customers(PlatformResource):
         )
 
     async def create_pairing_link(
-        self, customer_id: str, body: CreatePairingLink | None = None, *, options: RequestOptions
+        self,
+        customer_id: str,
+        body: CreatePairingLink | None = None,
+        *,
+        options: RequestOptions = O,
     ) -> ApiResponse[DataEnvelope[CreatedPairingLink]]:
         return await self._request(
             "POST",
             f"/platform/customers/{segment(customer_id)}/pairing-links",
             body={} if body is None else body,
-            options=options,
+            options=options.with_idempotency_key(),
         )
 
     async def list_pairing_links(
@@ -306,11 +315,11 @@ class Customers(PlatformResource):
         connection_id: str,
         body: TransferConnection,
         *,
-        options: RequestOptions,
+        options: RequestOptions = O,
     ) -> ApiResponse[DataEnvelope[CustomerConnection]]:
         return await self._request(
             "POST",
             f"/platform/customers/{segment(customer_id)}/connections/{segment(connection_id)}/transfer",
             body=body,
-            options=options,
+            options=options.with_idempotency_key(),
         )

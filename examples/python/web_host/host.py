@@ -51,13 +51,18 @@ class Host:
         self.state_lock = threading.RLock()
         self.send_lock = threading.Lock()
         self.origin = os.environ.get("EXAMPLE_APP_ORIGIN", "http://127.0.0.1:8080")
-        self.api = os.environ.get("POLYMORFA_API_BASE_URL", "https://api.polymorfa.com")
+        self.region = os.environ.get("POLYMORFA_REGION", "eu")
+        # Only for a local API. Leave it unset to use the region's Messaging host.
+        self.api = os.environ.get("POLYMORFA_API_BASE_URL") or None
         self.credential = Credential("project_token", os.environ["POLYMORFA_PROJECT_TOKEN"])
         if not self.username or not self.connection or not os.environ["EXAMPLE_APP_PASSWORD"]:
             raise ValueError("Configure the example account and authorized Connection.")
         if urlsplit(self.origin).hostname not in ("127.0.0.1", "localhost", "::1"):
             raise ValueError("The example host is restricted to loopback.")
         self.sessions: dict[str, float] = {}
+
+    def client(self) -> AsyncMessagingClient:
+        return AsyncMessagingClient(self.credential, region=self.region, base_url=self.api)
 
     def authenticated(self, cookie: str | None) -> bool:
         return cookie is not None and self.sessions.get(cookie, 0) > time.time()
@@ -95,7 +100,7 @@ class Host:
         )
 
     async def mint(self) -> dict[str, object]:
-        async with AsyncMessagingClient(self.credential, base_url=self.api) as client:
+        async with self.client() as client:
             response = await client.client_tokens.mint(
                 {
                     "ephemeralId": "example:local-app-user",
@@ -120,7 +125,7 @@ class Host:
         }
 
     async def connect_connection(self) -> object:
-        async with AsyncMessagingClient(self.credential, base_url=self.api) as client:
+        async with self.client() as client:
             result = await client.quick_links.create(
                 {
                     "purpose": "add_method",
@@ -172,7 +177,7 @@ class Host:
                     return Reply(429, {"error": "example_send_capacity_reached"})
                 attempt = self.attempts[key] = {"text": text, "message": None}
             try:
-                async with AsyncMessagingClient(self.credential, base_url=self.api) as client:
+                async with self.client() as client:
                     response = await client.messages.send(
                         self.connection,
                         {"conversation": {"phoneNumber": self.peer}, "content": {"text": text}},

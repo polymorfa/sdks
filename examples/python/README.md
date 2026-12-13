@@ -1,13 +1,23 @@
 # Python server examples
 
-These examples use the unpublished source SDK. From the repository root, run `uv run --project packages/python examples/python/send.py`. Set `POLYMORFA_API_KEY`, `POLYMORFA_CONNECTION`, `POLYMORFA_RECIPIENT`, and `POLYMORFA_IDEMPOTENCY_KEY` in your server environment. The send example makes a real authorized API request.
+Every example uses real credentials and makes real requests. Run them from the repository root with `uv run --project packages/python`.
 
-For FastAPI, install the `fastapi` extra and run the webhook app with an ASGI server; include the Django view in your existing application's URL configuration with the `django` extra. Set `POLYMORFA_WEBHOOK_SECRET`. Both adapters verify original request bytes, retain unknown events, and reject altered payloads. Add durable deduplication and processing in your application.
+| Example                                   | What it does                                                            | Extra                 |
+| ----------------------------------------- | ----------------------------------------------------------------------- | --------------------- |
+| `send.py`                                 | Sends one text message                                                  | none                  |
+| `fastapi_webhook.py`, `django_webhook.py` | Verify and read webhooks                                                | `fastapi` or `django` |
+| `programmatic_calls.py`                   | Answers incoming calls and reads PCM audio                              | `calls`               |
+| `calls_media.py`                          | Attaches to the media of one call                                       | `calls`               |
+| `web_host/`                               | Runs a small FastAPI or Django app with sign-in, an inbox and QuickLink | `fastapi` or `django` |
 
-Install the `calls` extra for `calls_media.py`. The example attaches to an already admitted Call using server credentials and an authorized participant. Set the Call ID, connection ID and participant environment variables named in the source. Calls access, connection permissions and service enrollment are enforced by the API. This example receives PCM; it does not capture a microphone.
+For `send.py`, set `POLYMORFA_API_KEY`, `POLYMORFA_CONNECTION`, `POLYMORFA_RECIPIENT` and `POLYMORFA_IDEMPOTENCY_KEY`:
 
-`programmatic_calls.py` answers incoming Calls and consumes negotiated PCM with
-the high-level server client. `web_host/` provides runnable FastAPI and Django
-application hosts with templates, HTMX, authenticated token minting and the
-existing TypeScript Web Components. See its README for environment variables
-and run commands.
+```sh
+uv run --project packages/python examples/python/send.py
+```
+
+The webhook examples need `POLYMORFA_WEBHOOK_SECRET`. They verify the original request bytes and accept event types they do not know. Store handled event IDs in your own database before you use them in production.
+
+`calls_media.py` reads the call, connection and participant from the environment variables named in its source. The API decides whether the connection can use calls.
+
+See [the web host guide](web_host/README.md) for its settings.
