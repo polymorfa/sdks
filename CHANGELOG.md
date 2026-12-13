@@ -32,6 +32,9 @@ These changes apply to `@polymorfa/sdk`, `@polymorfa/ui-kit` and
 - `Client.optOuts` requests are typed.
 - `Client.apiKeys` and `Client.projectTokens` are removed. Manage keys in the
   Console.
+- `Client.customers.transferNumber` is now `transferConnection`.
+- `MessagingClient.stickers.bootstrapRecents` is now `requestRecents`.
+- `webhookDeliveries.retry` takes its options as the second argument.
 - Image, video, file, voice and sticker messages have their own content types.
   `MediaMessageKind` and `MessageMediaContent` are removed. Media descriptors
   accept only the fields of their media type, and a sticker's `isAnimated` is now
@@ -67,6 +70,17 @@ These changes apply to `@polymorfa/sdk`, `@polymorfa/ui-kit` and
 
 **UI Kit**
 
+- `@polymorfa/ui-kit` replaces four packages. Change imports from
+  `@polymorfa/react` to `@polymorfa/ui-kit/react`, `@polymorfa/elements` to
+  `@polymorfa/ui-kit/web-components`, `@polymorfa/browser` to `@polymorfa/ui-kit`
+  and `@polymorfa/ui` to `@polymorfa/ui-kit/appearance`.
+- `definePolymorfa()` is now `defineUiKit()`.
+- `ConnectWhatsAppButton` is now `QuickLinkButton`. Give it the `url` of a
+  QuickLink your server created.
+- `CallNumberPicker` is now `CallConnectionPicker`, and the `CallButton` prop
+  `session` is now `connection`.
+- `SessionStatus` and `TemplateManager` are removed. Build them from the
+  controllers.
 - `BrowserAsyncAcceptedData` is removed.
 - `BrowserMessageResult.content` is always present.
 - Browsers can send stickers, sticker packs, video and file thumbnails, and
