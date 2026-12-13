@@ -1,6 +1,6 @@
 # MAUI Blazor Hybrid
 
-This Mac Catalyst application hosts the existing `blazor-components` Razor component and `@polymorfa/ui-kit/web-components`. It uses an authenticated application server to mint short-lived client tokens and load inbox history. It contains no server API key. These development sources do not establish registry publication or hosted API availability.
+This Mac Catalyst application hosts the existing `blazor-components` Razor component and `@polymorfa/ui-kit/web-components`. It uses an authenticated application server to mint short-lived client tokens and load inbox history. It contains no server API key.
 
 ## Build and run
 
@@ -40,4 +40,4 @@ node packages/dotnet/examples/maui/bridge-tests/native-bridge.test.mjs
 
 The console tests use actual TCP HTTP responses to check authentication, exact Origin, fixed route admission, cookie isolation, redirects, HTML failures, body limits, cancellation, stalled-body deadlines, revocation and logout. The JavaScript tests check the opaque WebView origin, route and method allowlists, discarded browser fields, cancellation and restoration of the original fetch function. An optional `--live http://127.0.0.1:58284/` argument exercises the local ASP.NET Core example with the synthetic test password `local-example-only`.
 
-The Mac Catalyst app was built with warnings treated as errors and exercised on macOS 26.6: native sign-in mounted the shared components, obtained a scoped token, loaded the empty synthetic inbox and signed out. The owning ASP.NET server independently confirmed the login, config, token, history and logout requests. This proves the local native host and authentication bridge; it does not prove live WhatsApp or provider connectivity. Windows, Android and iOS hosts are not supplied or exercised.
+The example does not include Windows, Android or iOS hosts.

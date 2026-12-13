@@ -9,7 +9,7 @@ public sealed record WhatsAppUploadGrant(IReadOnlyList<string> Hosts, Uri Upload
 {
     public override string ToString() => "WhatsAppUploadGrant(redacted)";
 }
-public sealed record WhatsAppUploadLocation(string DirectPath, string Url, string? Handle = null)
+public sealed record WhatsAppUploadLocation(string DirectPath, string Url, string? Handle = null, string? ObjectId = null)
 {
     public override string ToString() => "WhatsAppUploadLocation(redacted)";
 }
@@ -94,8 +94,8 @@ public sealed class HistorySyncResource
         {
             var data = WhatsAppMediaResource.CanonicalData(response);
             var requestId = data.GetProperty("requestId"); var status = data.GetProperty("status");
-            if (requestId.ValueKind != JsonValueKind.String || string.IsNullOrEmpty(requestId.GetString()) || status.ValueKind != JsonValueKind.String || status.GetString() != "requested") throw new JsonException();
-            return new(requestId.GetString()!, "requested");
+            if (requestId.ValueKind != JsonValueKind.String || string.IsNullOrEmpty(requestId.GetString()) || status.ValueKind != JsonValueKind.String) throw new JsonException();
+            return new(requestId.GetString()!, status.GetString()!);
         }
         catch (Exception error) when (error is JsonException or InvalidOperationException or KeyNotFoundException) { throw WhatsAppMediaResource.InvalidResponse(response.Metadata); }
     }

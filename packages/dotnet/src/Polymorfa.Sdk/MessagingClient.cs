@@ -12,6 +12,7 @@ public sealed class MessagingClient : IDisposable
     public MessagingWebhooks Webhooks { get; }
     public Calls Calls { get; }
     public CloudOnboarding CloudOnboarding { get; }
+    public Stickers Stickers { get; }
     public Testing Testing { get; }
     public ObservationPolicies ObservationPolicies { get; }
     public HybridLink HybridLink { get; }
@@ -41,10 +42,11 @@ public sealed class MessagingClient : IDisposable
     public MessagingClient(Credential credential, ClientOptions? options = null)
     {
         if (credential.Kind != CredentialKind.ClientToken) credential.RequireServer();
-        http = new(credential, options ?? new()); Passkeys = new(http); Connections = new(http); Messages = new(http); QuickLinks = new(http); Webhooks = new(http); Calls = new(http); CloudOnboarding = new(http); Testing = new(http); ObservationPolicies = new(http); HybridLink = new(http); Templates = new(http); Campaigns = new(http); CloudGraph = new(http); CloudTemplates = new(http); Business = new(http); Channels = new(http); QuickReplies = new(http); BanSafe = new(http); Contacts = new(http); OfficialGroups = new(http); Catalogs = new(http); Groups = new(http); Chats = new(http); Labels = new(http); Presence = new(http); Profile = new(http); Privacy = new(http); ClientTokens = new(http); Identities = new(http); Users = new(http); Media = new(http); WhatsAppMedia = new(http); HistorySync = new(http);
+        http = new(credential, options ?? new()); Passkeys = new(http); Connections = new(http); Messages = new(http); QuickLinks = new(http); Webhooks = new(http); Calls = new(http); CloudOnboarding = new(http); Stickers = new(http); Testing = new(http); ObservationPolicies = new(http); HybridLink = new(http); Templates = new(http); Campaigns = new(http); CloudGraph = new(http); CloudTemplates = new(http); Business = new(http); Channels = new(http); QuickReplies = new(http); BanSafe = new(http); Contacts = new(http); OfficialGroups = new(http); Catalogs = new(http); Groups = new(http); Chats = new(http); Labels = new(http); Presence = new(http); Profile = new(http); Privacy = new(http); ClientTokens = new(http); Identities = new(http); Users = new(http); Media = new(http); WhatsAppMedia = new(http); HistorySync = new(http);
     }
     public Task<RawCursorPage<T>> PaginateRawAsync<T>(RawRequest request, RawPageDecoder<T> decode, string cursorParameter = "cursor") => RawCursorPage<T>.LoadAsync(http, request, decode, cursorParameter);
-    public Task<ApiResponse<T>> RawAsync<T>(HttpMethod method, string path, JsonElement? body = null, RequestOptions? options = null, IReadOnlyList<KeyValuePair<string, string>>? query = null) => http.RequestAsync<T>(method, path, body, options, query);
+    /// <summary>Calls a route the SDK has no method for. Set <paramref name="service"/> only for a route newer than this SDK version.</summary>
+    public Task<ApiResponse<T>> RawAsync<T>(HttpMethod method, string path, JsonElement? body = null, RequestOptions? options = null, IReadOnlyList<KeyValuePair<string, string>>? query = null, ApiService? service = null) => http.RequestAsync<T>(method, path, body, RawRequest.With(options, service), query);
     public void Dispose() => http.Dispose();
 }
 public sealed partial class MessagingConnections
@@ -73,9 +75,18 @@ public sealed class Messages
     {
         InteractiveMessages.Validate(body.Content);
         if (body.Conversation.Id is null && body.Conversation.PhoneNumber is null && body.Conversation.Bsuid is null && body.Conversation.Username is null) throw new PolymorfaValidationException("A conversation identifier is required.", "invalid_parameter");
-        var descriptor = body.Content switch { DescriptorImageContent c => (c.Image, WhatsAppUploadMediaType.Image), DescriptorVideoContent c => (c.Video, WhatsAppUploadMediaType.Video), DescriptorFileContent c => (c.File, WhatsAppUploadMediaType.Document), DescriptorVoiceContent c => (c.Voice, c.Voice.Ptt == true ? WhatsAppUploadMediaType.Ptt : WhatsAppUploadMediaType.Audio), StickerContent c => (c.Sticker, WhatsAppUploadMediaType.Sticker), _ => ((WhatsAppMediaSendDescriptor?)null, default(WhatsAppUploadMediaType)) };
-        if (body.Content is StickerContent { Sticker: null }) throw new PolymorfaConfigurationException("A sticker descriptor is required.");
-        if (descriptor.Item1 is { } media) { media.Validate(descriptor.Item2); options = WhatsAppMediaResource.Version(options); }
+        var (media, kind) = body.Content switch
+        {
+            ImageContent c => (c.Image?.Descriptor, WhatsAppUploadMediaType.Image),
+            VideoContent c => (c.Video?.Descriptor, WhatsAppUploadMediaType.Video),
+            FileContent c => (c.File?.Descriptor, WhatsAppUploadMediaType.Document),
+            VoiceContent c => (c.Voice?.Descriptor, WhatsAppUploadMediaType.Audio),
+            StickerContent c => (c.Sticker?.Descriptor, WhatsAppUploadMediaType.Sticker),
+            _ => (null, default),
+        };
+        if (body.Content is StickerContent sticker) (sticker.Sticker ?? throw new PolymorfaConfigurationException("A sticker is required.")).Validate();
+        media?.Validate(kind);
+        if (media is not null || body.Content is StickerPackContent { StickerPack.Descriptor: not null }) options = WhatsAppMediaResource.Version(options);
         return http.RequestAsync<SuccessEnvelope<MessageResponse>>(HttpMethod.Post, Path(connection, "send"), body, (options ?? new()).WithIdempotency());
     }
     public Task<ApiResponse<SuccessEnvelope<StatusResult>>> MarkSeenAsync(string connection, SeenRequest body, RequestOptions? options = null) => http.RequestAsync<SuccessEnvelope<StatusResult>>(HttpMethod.Post, Path(connection, "seen"), body, options);
@@ -84,6 +95,7 @@ public sealed class Messages
     public Task<ApiResponse<SuccessEnvelope<StatusResult>>> StarAsync(string connection, StarRequest body, RequestOptions? options = null) => http.RequestAsync<SuccessEnvelope<StatusResult>>(HttpMethod.Post, Path(connection, "star"), body, options);
     public Task<ApiResponse<SuccessEnvelope<MessageOperation>>> OperationStatusAsync(string connection, string operationId, RequestOptions? options = null) { http.Credential.RequireServer(); return http.RequestAsync<SuccessEnvelope<MessageOperation>>(HttpMethod.Get, $"/messaging/{Uri.EscapeDataString(connection)}/operations/{Uri.EscapeDataString(operationId)}", null, options); }
 }
+/// <summary>Hosted links that pair a phone or an Official API number with a Connection.</summary>
 public sealed class QuickLinks
 {
     private readonly HttpTransport http;
@@ -95,11 +107,11 @@ public sealed class QuickLinks
         if (body.Purpose == "add_method" && string.IsNullOrWhiteSpace(body.Connection)) throw new PolymorfaValidationException("An add_method link requires connection.", "invalid_parameter");
         if (body.BillingControls is { } billing && (billing.Priority < 0 || billing.Priority > 1_000_000 || billing.LimitCredits < 0 || billing.LimitCredits > 1_000_000 || billing.LimitCredits is decimal limit && decimal.Round(limit, 6) != limit || body.Purpose == "add_method" || body.Configuration?.Testing is not null)) throw new PolymorfaValidationException("Invalid billingControls.", "invalid_parameter");
         var captured = ConfigurationContract.QuickLink(body, out var intent);
-        return http.RequestAsync<SuccessEnvelope<QuickLink>>(HttpMethod.Post, "/messaging/quicklinks", new CampaignCapturedBody(CampaignContractCodec.Encode(captured)), ExistingContractCodec.Options(options, intent));
+        return http.RequestAsync<SuccessEnvelope<QuickLink>>(HttpMethod.Post, "/platform/quicklinks", new CampaignCapturedBody(CampaignContractCodec.Encode(captured)), ExistingContractCodec.Options(options, intent));
     }
-    public Task<ApiResponse<SuccessEnvelope<QuickLinkStatus>>> RetrieveAsync(string id, RequestOptions? options = null) { http.Credential.RequireServer(); return http.RequestAsync<SuccessEnvelope<QuickLinkStatus>>(HttpMethod.Get, $"/messaging/quicklinks/{Uri.EscapeDataString(id)}", null, options); }
-    public Task<ApiResponse<SuccessResponse>> CancelAsync(string id, RequestOptions? options = null) { http.Credential.RequireServer(); return http.RequestAsync<SuccessResponse>(HttpMethod.Delete, $"/messaging/quicklinks/{Uri.EscapeDataString(id)}", null, options); }
-    public Task<ApiResponse<SuccessEnvelope<HybridQuickLinkAvailability>>> AvailabilityAsync(string projectId, string connection, RequestOptions? options = null) { http.Credential.RequireServer(); return http.RequestAsync<SuccessEnvelope<HybridQuickLinkAvailability>>(HttpMethod.Get, "/messaging/quicklinks/availability", null, options, [new("projectId", projectId), new("connection", connection)]); }
+    public Task<ApiResponse<SuccessEnvelope<QuickLinkStatus>>> RetrieveAsync(string id, RequestOptions? options = null) { http.Credential.RequireServer(); return http.RequestAsync<SuccessEnvelope<QuickLinkStatus>>(HttpMethod.Get, $"/platform/quicklinks/{Uri.EscapeDataString(id)}", null, options); }
+    public Task<ApiResponse<SuccessResponse>> CancelAsync(string id, RequestOptions? options = null) { http.Credential.RequireServer(); return http.RequestAsync<SuccessResponse>(HttpMethod.Delete, $"/platform/quicklinks/{Uri.EscapeDataString(id)}", null, options); }
+    public Task<ApiResponse<SuccessEnvelope<HybridQuickLinkAvailability>>> AvailabilityAsync(string projectId, string connection, RequestOptions? options = null) { http.Credential.RequireServer(); return http.RequestAsync<SuccessEnvelope<HybridQuickLinkAvailability>>(HttpMethod.Get, "/platform/quicklinks/availability", null, options, [new("projectId", projectId), new("connection", connection)]); }
 }
 public sealed class MessagingWebhooks
 {
