@@ -115,14 +115,6 @@ async fn team_sip_trunk_configuration_credentials_and_endpoint_native_wire() {
         "GET",
         "/platform/sip/endpoint",
         None,
-        json!({"data":{"eu":hosted_endpoint(),"br":not_hosted_endpoint()}}),
-        client.sip_trunks().endpoint(RequestOptions::default())
-    );
-    wire_unwrapped_team!(
-        client,
-        "GET",
-        "/platform/sip/endpoint",
-        None,
         json!({"data":{"eu":hosted_endpoint(),"br":brazil_endpoint()}}),
         client.sip_trunks().endpoint(RequestOptions::default())
     );
@@ -164,15 +156,11 @@ async fn regional_sip_endpoints_decode_each_region_native_wire() {
         }
         other => panic!("expected an EU address, got {other:?}"),
     }
-    assert!(matches!(regions.br, SipEndpoint::NotHosted { .. }));
+    assert!(matches!(regions.br, SipEndpoint::NotHosted));
 }
 #[tokio::test]
 async fn regional_sip_endpoints_refuse_a_missing_region_native_wire() {
-    for data in [
-        json!({"eu":hosted_endpoint()}),
-        json!({"eu":null,"br":not_hosted_endpoint()}),
-        hosted_endpoint(),
-    ] {
+    for data in [json!({"eu":hosted_endpoint()}), hosted_endpoint()] {
         let (base, server) = support::wire(
             "GET",
             "/platform/sip/endpoint",

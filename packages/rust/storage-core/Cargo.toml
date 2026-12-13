@@ -3,11 +3,15 @@ name = "polymorfa-storage-core"
 version = "0.1.0-dev.0"
 edition = "2021"
 rust-version = "1.85"
-description = "Portable customer-owned storage schema and fenced merge engine for Polymorfa"
+description = "Storage schema and merge engine for keeping Polymorfa data in your own database"
 license = "MIT"
 repository = "https://github.com/polymorfa/sdks"
 readme = "README.md"
-include = ["Cargo.toml", "Cargo.lock", "README.md", "src/**", "tests/*.rs", "tests/support/**", "fixtures/**"]
+homepage = "https://polymorfa.com"
+documentation = "https://docs.rs/polymorfa-storage-core"
+keywords = ["polymorfa", "whatsapp", "storage", "sync"]
+categories = ["database"]
+include = ["Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "src/**"]
 [dependencies]
 event-listener = "=5.4.2"
 base64 = "0.22"

@@ -40,7 +40,7 @@ fn signed(event: &str, payload: Value) -> WebhookEvent {
     decoded
 }
 #[test]
-fn every_pinned_known_event_has_a_typed_verified_payload_and_unknown_events_preserve_json() {
+fn every_documented_event_has_a_typed_verified_payload_and_unknown_events_preserve_json() {
     let participant = json!({"id":"p","phoneNumber":"+15551234567","bsuid":"bsuid","username":"pat","audioMuted":false,"video":false,"state":"connected","handRaised":true});
     let capabilities = json!({"connection":"s","projectId":"project","status":"synced","syncedAt":null,"checkedAt":null,"accountType":"business","capabilities":[{"key":"channels","kind":"feature","unit":null,"value":true,"source":"server"}],"changedKeys":["channels"]});
     let customer_link = merge(customer(), json!({"pairingLinkId":"link"}));
@@ -146,6 +146,26 @@ fn every_pinned_known_event_has_a_typed_verified_payload_and_unknown_events_pres
         (
             "campaign.recipient_sent",
             json!({"campaignId":"c","recipientId":"r","phone":"+15551234567","connectionKey":"s","externalMessageId":"message","variantKey":"v","attempt":1}),
+        ),
+        (
+            "campaign.recipient_delivered",
+            json!({"campaignId":"c","recipientId":"r","phone":"+15551234567","connectionKey":"s","externalMessageId":"message","deliveredAt":1800000000}),
+        ),
+        (
+            "campaign.recipient_read",
+            json!({"campaignId":"c","recipientId":"r","phone":"+15551234567","connectionKey":"s","externalMessageId":"message","readAt":1800000000}),
+        ),
+        (
+            "campaign.recipient_replied",
+            json!({"campaignId":"c","recipientId":"r","phone":"+15551234567","connectionKey":"s","externalMessageId":null,"repliedAt":1800000000,"responseMs":5000}),
+        ),
+        (
+            "campaign.recipient_link_opened",
+            json!({"campaignId":"c","recipientId":"r","linkKey":"offer","openedAt":1800000000}),
+        ),
+        (
+            "sticker.update",
+            json!({"kind":"favorite","timestamp":1800000000,"fileSha256":"hash","favorite":true,"fromFullSync":false,"stickerType":"animated","emojis":["x"],"accessibilityLabel":"Wave"}),
         ),
         (
             "campaign.recipient_skipped",
@@ -365,22 +385,28 @@ fn every_pinned_known_event_has_a_typed_verified_payload_and_unknown_events_pres
             .collect::<BTreeSet<_>>(),
         KNOWN_EVENT_TYPES.iter().copied().collect()
     );
-    let pinned: Value = serde_json::from_str(include_str!(
-        "fixtures/known-webhook-events.connections.json"
-    ))
-    .unwrap();
+    let documented: BTreeSet<String> = [
+        include_str!("../../../contracts/openapi.messaging.json"),
+        include_str!("../../../contracts/openapi.platform.json"),
+    ]
+    .into_iter()
+    .flat_map(|contract| {
+        let contract: Value = serde_json::from_str(contract).unwrap();
+        let schemas = contract["components"]["schemas"].as_object().unwrap();
+        schemas
+            .values()
+            .filter_map(|schema| schema["properties"]["event"]["enum"].as_array())
+            .filter(|events| events.len() == 1)
+            .map(|events| events[0].as_str().unwrap().to_owned())
+            .collect::<Vec<_>>()
+    })
+    .collect();
     assert_eq!(
-        pinned["sourceSdkCommit"],
-        "90e3d6d0275a33b661f5a224db6196f88cde1492"
-    );
-    assert_eq!(
-        KNOWN_EVENT_TYPES.iter().copied().collect::<BTreeSet<_>>(),
-        pinned["events"]
-            .as_array()
-            .unwrap()
+        KNOWN_EVENT_TYPES
             .iter()
-            .map(|event| event.as_str().unwrap())
-            .collect()
+            .map(|event| (*event).to_owned())
+            .collect::<BTreeSet<_>>(),
+        documented
     );
     for (event, expected) in cases {
         let result = signed(event, expected.clone());

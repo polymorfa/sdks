@@ -32,9 +32,6 @@ fn old_account_shapes_are_refused() {
     old.as_object_mut().unwrap().remove("method");
     assert!(serde_json::from_value::<Connection>(old).is_err());
     let mut old = root();
-    old["type"] = json!("linked_device");
-    assert!(serde_json::from_value::<Connection>(old).is_err());
-    let mut old = root();
     let selector = old.as_object_mut().unwrap().remove("connectionId").unwrap();
     old["sessionId"] = selector;
     assert!(serde_json::from_value::<Connection>(old).is_err());

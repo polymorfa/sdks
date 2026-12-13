@@ -6,7 +6,7 @@ use crate::{
 };
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
-macro_rules! wire_enum{($name:ident{$($variant:ident=$wire:literal),*$(,)?})=>{#[derive(Clone,Copy,Debug,Serialize,Deserialize)]pub enum $name{$(#[serde(rename=$wire)]$variant),*}}}
+macro_rules! wire_enum{($name:ident{$($variant:ident=$wire:literal),*$(,)?})=>{#[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)]#[non_exhaustive] pub enum $name {$(#[serde(rename=$wire)]$variant,)+ #[doc="A value newer than this SDK."] #[serde(untagged)] Unrecognized(String)}}}
 wire_enum!(SipTrunkDirection{Outbound="outbound",Inbound="inbound",Both="both"});
 wire_enum!(SipTransport{Udp="udp",Tcp="tcp",Tls="tls"});
 wire_enum!(SipCodec{Pcmu="PCMU",Pcma="PCMA",Opus="opus"});
@@ -77,6 +77,7 @@ pub struct SipEndpointRtp {
 /// range; `NotHosted` means the region has no SIP address.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "status")]
+#[non_exhaustive]
 pub enum SipEndpoint {
     #[serde(rename = "hosted")]
     Hosted {
@@ -85,11 +86,10 @@ pub enum SipEndpoint {
         rtp: SipEndpointRtp,
     },
     #[serde(rename = "sip_not_hosted")]
-    NotHosted {
-        host: (),
-        transports: [SipEndpointTransport; 0],
-        rtp: (),
-    },
+    NotHosted,
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
 }
 /// The SIP address of each Connection region. Use `eu` for Connections in the
 /// EU region and `br` for Connections in the Brazil region. Both are always

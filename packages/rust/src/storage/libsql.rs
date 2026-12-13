@@ -16,7 +16,7 @@ impl Default for LibsqlStorageOptions {
         }
     }
 }
-/// Schema-3 DDL shared with the SQL adapters and TypeScript storage producer.
+/// Schema-3 DDL shared with the SQL adapters.
 pub fn schema_statements(options: &LibsqlStorageOptions) -> StorageResult<Vec<String>> {
     super::sql_schema::schema_statements(SqlDialect::Sqlite, &sql_options(options))
 }

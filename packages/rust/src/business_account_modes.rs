@@ -1,23 +1,28 @@
-//! Test Connection account modes. This operation is restricted to trusted servers.
+//! Account modes of Test Connections and the encryption state of contacts.
 pub use crate::webhook_payloads::WhatsAppAccountType;
-use crate::{
-    transport::{encode, HttpTransport},
-    ApiResponse, RequestOptions, Result,
-};
+use crate::Result;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum TestingPrimaryPlatform {
     Android,
     Ios,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ContactEncryption {
     EndToEnd,
     Hybrid,
     NotEndToEnd,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -44,27 +49,4 @@ pub(crate) fn validate(
         return Err(crate::transport::configuration("primaryPlatform"));
     }
     Ok(())
-}
-impl crate::onboarding::Testing<'_> {
-    pub async fn set_account_mode(
-        &self,
-        connection: &str,
-        input: &TestingAccountModeRequest,
-        options: RequestOptions,
-    ) -> Result<ApiResponse<TestingAccountMode>> {
-        let http: &HttpTransport = self.0;
-        http.server()?;
-        crate::campaign_contract_validation::text(connection, 1, 256, "connection")?;
-        validate(Some(&input.account_type), input.primary_platform.as_ref())?;
-        let response: ApiResponse<TestingAccountMode> = http
-            .request(
-                reqwest::Method::PUT,
-                &format!("/messaging/{}/phone/account-mode", encode(connection)),
-                &[],
-                Some(input),
-                options,
-            )
-            .await?;
-        crate::onboarding::phone_response(response, 200, true)
-    }
 }

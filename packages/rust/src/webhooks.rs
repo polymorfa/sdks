@@ -184,8 +184,8 @@ pub fn create_fixture(event: &WebhookEvent, secret: &str) -> Result<WebhookFixtu
             "invalid_webhook_event",
         )
     })?;
-    // HMAC accepts an empty key for fixture generation, as the pinned TS helper
-    // does. Verification deliberately refuses an empty configured secret.
+    // HMAC accepts an empty key for fixture generation, and
+    // verification refuses an empty configured secret.
     let mut mac =
         Hmac::<Sha256>::new_from_slice(secret.as_bytes()).map_err(|_| signature_error())?;
     mac.update(&body);
@@ -385,7 +385,11 @@ pub const KNOWN_EVENT_TYPES: &[&str] = &[
     "campaign.failed",
     "campaign.launched",
     "campaign.paused",
+    "campaign.recipient_delivered",
     "campaign.recipient_failed",
+    "campaign.recipient_link_opened",
+    "campaign.recipient_read",
+    "campaign.recipient_replied",
     "campaign.recipient_sent",
     "campaign.recipient_skipped",
     "campaign.rescheduled",
@@ -441,6 +445,7 @@ pub const KNOWN_EVENT_TYPES: &[&str] = &[
     "connection.phone_offline",
     "connection.restriction_updated",
     "connection.status",
+    "sticker.update",
     "template.status",
     "usage.recorded",
     "voice.asset_failed",
@@ -462,11 +467,7 @@ pub enum WebhookDelivery {
 /// Authenticate the entire original envelope before dispatch. Deduplicate all IDs.
 pub fn construct_delivery(raw: &[u8], signature: &str, secret: &str) -> Result<WebhookDelivery> {
     if !verify_signature(raw, signature, secret) {
-        return Err(Error::local(
-            ErrorKind::Authentication,
-            "Webhook signature verification failed.",
-            "invalid_webhook_signature",
-        ));
+        return Err(signature_error());
     }
     parse_verified_delivery(raw)
 }
@@ -488,10 +489,8 @@ pub fn parse_verified_delivery(raw: &[u8]) -> Result<WebhookDelivery> {
             "invalid_webhook_batch",
         )
     };
-    let obj = value.as_object().ok_or_else(fail)?;
     let id = value.get("id").and_then(|v| v.as_str()).ok_or_else(fail)?;
-    if obj.len() != 4
-        || value.get("version").and_then(|v| v.as_u64()) != Some(1)
+    if value.get("version").and_then(|v| v.as_u64()) != Some(1)
         || id.len() != 36
         || uuid::Uuid::parse_str(id).is_err()
     {

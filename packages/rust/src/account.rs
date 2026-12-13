@@ -161,7 +161,7 @@ impl Contacts<'_> {
         connection: &str,
         contact_id: &str,
         options: RequestOptions,
-    ) -> Result<ApiResponse<SuccessEnvelope<Vec<String>>>> {
+    ) -> Result<ApiResponse<SuccessEnvelope<Vec<UserDevice>>>> {
         self.0
             .get(
                 &format!("{}/devices", contact_path(connection, contact_id)),
@@ -449,11 +449,15 @@ impl Privacy<'_> {
 pub struct SetPresenceRequest {
     pub presence: PresenceState,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum PresenceState {
     Available,
     Unavailable,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

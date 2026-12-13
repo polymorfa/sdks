@@ -9,13 +9,18 @@ use futures_util::Stream;
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 macro_rules! model {($name:ident {$($field:ident:$kind:ty),* $(,)?})=>{#[derive(Clone,Debug,Serialize,Deserialize)] #[serde(rename_all="camelCase")] pub struct $name {$(pub $field:$kind),*}};}
-macro_rules! enumeration {($name:ident {$($variant:ident=>$value:literal),+})=>{#[derive(Clone,Copy,Debug,Serialize,Deserialize)] pub enum $name {$(#[serde(rename=$value)] $variant),+}};}
+macro_rules! enumeration {($name:ident {$($variant:ident=>$value:literal),+})=>{#[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)] #[non_exhaustive] pub enum $name {$(#[serde(rename=$value)] $variant,)+ #[doc="A value newer than this SDK."] #[serde(untagged)] Unrecognized(String)}};}
 enumeration!(CallDirection {Inbound=>"inbound",Outbound=>"outbound"});
 enumeration!(CallUpstream {LinkedDevice=>"linked_device",CloudApi=>"cloud_api"});
 enumeration!(CallOutcome {Answered=>"answered",Missed=>"missed",Declined=>"declined",Failed=>"failed",InProgress=>"in_progress"});
 enumeration!(CallRecordState {Offered=>"offered",Accepted=>"accepted",Rejected=>"rejected",Missed=>"missed",Ended=>"ended"});
 enumeration!(StatsGroupBy {Day=>"day",Hour=>"hour",Connection=>"connection",Outcome=>"outcome"});
-enumeration!(CallExportFormat {Csv=>"csv",Ndjson=>"ndjson"});
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum CallExportFormat {
+    Csv,
+    Ndjson,
+}
 enumeration!(ParticipantState {Invited=>"invited",Ringing=>"ringing",Connected=>"connected",Left=>"left"});
 enumeration!(ConnectionTransport {Webrtc=>"webrtc",Socket=>"socket",Sip=>"sip",Unknown=>"unknown"});
 enumeration!(ConnectionReason {Left=>"left",Replaced=>"replaced",Claimed=>"claimed",CallEnded=>"call_ended",SipBusy=>"sip_busy",SipDeclined=>"sip_declined",SipNoAnswer=>"sip_no_answer",SipUnavailable=>"sip_unavailable",SipAuthFailed=>"sip_auth_failed"});
@@ -30,14 +35,14 @@ model!(CallEndReason {
 });
 model!(CallParticipant {id:String,state:ParticipantState,first_seen_at:String,updated_at:String,left_reason:Option<String>});
 model!(CallConnection {id:String,participant:String,transport:ConnectionTransport,joined_at:Option<String>,left_at:Option<String>,reason:Option<ConnectionReason>});
-model!(CallTelemetry {status:TelemetryStatus,source:TelemetrySource,setup_ms:Option<f64>,ring_ms:Option<f64>,codec:Option<String>,jitter_ms:Option<f64>,packets_lost:Option<u64>,rtt_ms:Option<f64>,received_kbps:Option<f64>,sent_kbps:Option<f64>});
+model!(CallTelemetry {status:TelemetryStatus,source:TelemetrySource,setup_ms:Option<f64>,ring_ms:Option<f64>,codec:Option<String>,jitter_ms:Option<f64>,packets_lost:Option<i64>,rtt_ms:Option<f64>,received_kbps:Option<f64>,sent_kbps:Option<f64>});
 model!(AppQuality {reported_at:String,rtt_ms:Option<f64>,jitter_ms:Option<f64>,packets_lost:Option<u64>,packets_received:Option<u64>,audio_codec:Option<String>,video_codec:Option<String>,candidate_type:Option<CandidateType>,reconnects:Option<u32>});
 model!(AppError {
     code: String,
     reported_at: String
 });
 model!(AppConnection {connection_id:String,participant:String,client:Option<crate::voip::CallReportClient>,quality:Option<AppQuality>,errors:Vec<AppError>});
-model!(AppReports {status:AppReportsStatus,connections:Vec<AppConnection>,truncated:bool});
+model!(AppReports {status:AppReportsStatus,connections:Option<Vec<AppConnection>>,truncated:bool});
 model!(CallSummary {call_id:String,connection_id:String,project_id:Option<String>,direction:CallDirection,state:CallRecordState,live:bool,backend:String,has_video:bool,peer_ref:Option<String>,started_at:String,connected_at:Option<String>,ended_at:Option<String>,duration_seconds:Option<f64>,end_reason:Option<CallEndReason>,answered_by:Option<String>,exclusive:Option<bool>});
 model!(HistoryEvent {
     event_id: String,
@@ -49,7 +54,7 @@ model!(CallCorrelation {
     call_id: String,
     connection_id: String
 });
-model!(CallRecordDetail {call:CallSummary,participants:Vec<CallParticipant>,connections:Vec<CallConnection>,telemetry:CallTelemetry,app_reports:AppReports,history:CallHistory,correlation:CallCorrelation});
+model!(CallRecordDetail {call:CallSummary,participants:Vec<CallParticipant>,connections:Option<Vec<CallConnection>>,telemetry:CallTelemetry,app_reports:AppReports,history:CallHistory,correlation:CallCorrelation});
 model!(CallStatsMetrics {calls:u64,answered:u64,missed:u64,declined:u64,failed:u64,in_progress:u64,answer_rate:Option<f64>,total_duration_seconds:f64,average_duration_seconds:Option<f64>});
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct CallStatsGroup {
@@ -126,13 +131,13 @@ impl CallRecords<'_> {
             text(v, 128)?;
             q.insert("connectionId".into(), v.clone().into());
         }
-        if let Some(v) = p.direction {
+        if let Some(v) = &p.direction {
             q.insert("direction".into(), enum_value(v).into());
         }
-        if let Some(v) = p.upstream {
+        if let Some(v) = &p.upstream {
             q.insert("upstream".into(), enum_value(v).into());
         }
-        if let Some(v) = p.outcome {
+        if let Some(v) = &p.outcome {
             q.insert("outcome".into(), enum_value(v).into());
         }
         for (k, v) in [("since", &p.since), ("until", &p.until)] {
@@ -176,7 +181,7 @@ impl CallRecords<'_> {
         o: RequestOptions,
     ) -> Result<ApiResponse<CallStats>> {
         let mut q = self.filters(&p.filters)?;
-        if let Some(v) = p.group_by {
+        if let Some(v) = &p.group_by {
             q.insert("groupBy".into(), enum_value(v).into());
         }
         if let Some(v) = &p.timezone {

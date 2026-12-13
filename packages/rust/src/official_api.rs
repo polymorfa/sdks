@@ -1,4 +1,4 @@
-//! Beta Connection cache, readiness and delivery contracts. No provider access grant.
+//! Official API catalogs, marketing status, orders and webhook batching. Several are in beta.
 use crate::{
     models::SuccessEnvelope,
     transport::{encode, HttpTransport},
@@ -142,7 +142,7 @@ pub const CLOUD_READINESS_FAILURE_CODES: &[&str] = &[
     "meta_readiness_unknown",
 ];
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct WebhookBatchingInput {
     pub enabled: bool,
     #[serde(skip_serializing_if = "Option::is_none")]

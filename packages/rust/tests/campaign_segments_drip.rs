@@ -429,7 +429,7 @@ async fn writes_previews_and_enrollment_are_sent_once_with_safe_errors() {
             let team = TeamClient::new(
                 support::credential(),
                 ClientOptions {
-                    base_url: base.clone(),
+                    base_url: Some(base.clone()),
                     ..retrying()
                 },
             )
@@ -437,7 +437,7 @@ async fn writes_previews_and_enrollment_are_sent_once_with_safe_errors() {
             let messaging = MessagingClient::new(
                 support::credential(),
                 ClientOptions {
-                    base_url: base,
+                    base_url: Some(base),
                     ..retrying()
                 },
             )
@@ -547,7 +547,7 @@ async fn writes_previews_and_enrollment_are_sent_once_with_safe_errors() {
     let team = TeamClient::new(
         support::credential(),
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             ..retrying()
         },
     )
@@ -570,7 +570,7 @@ async fn malformed_segments_blank_ids_projects_and_step_bounds_fail_before_sendi
     let team = TeamClient::new(
         support::credential(),
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             ..ClientOptions::default()
         },
     )
@@ -831,7 +831,7 @@ async fn drip_partial_patch_enrollment_and_stored_reads() {
 }
 
 #[test]
-fn types_match_pinned_supplements() {
+fn types_match_the_contract() {
     let cap: Value = serde_json::from_str(include_str!(
         "../../../contracts/campaign-frequency-cap.json"
     ))
@@ -840,8 +840,6 @@ fn types_match_pinned_supplements() {
         "../../../contracts/campaign-segments-drip.json"
     ))
     .unwrap();
-    assert_eq!(cap["commit"], "15db8b1c9d88e2ceccb58c851e731feabb659a39");
-    assert_eq!(seg["commit"], "15db8b1c9d88e2ceccb58c851e731feabb659a39");
     let keys = |v: Value| {
         let mut k: Vec<String> = v.as_object().unwrap().keys().cloned().collect();
         k.sort();

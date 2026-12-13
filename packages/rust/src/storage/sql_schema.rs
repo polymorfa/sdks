@@ -155,7 +155,7 @@ pub(super) fn table(
     }
     Ok(t)
 }
-/// Schema-3 DDL compatible with the TypeScript storage producer. No connection secrets enter the script.
+/// Schema-3 DDL shared by every Polymorfa storage adapter. No connection secrets enter the script.
 pub fn schema_statements(
     dialect: SqlDialect,
     options: &SqlStorageOptions,

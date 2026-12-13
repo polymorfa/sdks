@@ -72,11 +72,15 @@ pub struct JoinGroupRequest {
 pub struct GroupAdminOnlySettingRequest {
     pub admins_only: bool,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum GroupMemberAddMode {
     AdminAdd,
     AllMemberAdd,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct GroupMemberAddModeRequest {
@@ -86,7 +90,8 @@ pub struct GroupMemberAddModeRequest {
 pub struct GroupJoinApprovalRequest {
     pub required: bool,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum GroupCapabilityKey {
     #[serde(rename = "polls.endTime")]
     PollsEndTime,
@@ -94,17 +99,28 @@ pub enum GroupCapabilityKey {
     PollsHideVoters,
     #[serde(rename = "polls.creatorEdit")]
     PollsCreatorEdit,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum GroupCapabilityKind {
     Feature,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum GroupCapabilitySource {
     Server,
     ClientDefault,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct GroupCapability {

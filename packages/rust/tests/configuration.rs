@@ -54,7 +54,7 @@ async fn connection_effective_configuration_and_revision_patch_native_wire() {
 }
 
 #[tokio::test]
-async fn quicklink_configuration_testing_history_and_onboarding_native_wire() {
+async fn quicklink_configuration_and_status_native_wire() {
     let overrides = QuickLinkConfiguration {
         observation: Some(ObservationConfigurationPatch {
             label_mode: Some(LabelObservationMode::Project),
@@ -62,6 +62,8 @@ async fn quicklink_configuration_testing_history_and_onboarding_native_wire() {
         }),
         hms: Some(HmsConfiguration::Disabled),
         testing: Some(QuickLinkTestingConfiguration {
+            method: Some(polymorfa_sdk::testing::TestingMethod::Hybrid),
+            tier: Some(polymorfa_sdk::platform_connections::ConnectionTier::Pro),
             country: Some("US".into()),
             configuration: Some(TestingConfiguration {
                 profile: Some(TestingProfile {
@@ -94,11 +96,11 @@ async fn quicklink_configuration_testing_history_and_onboarding_native_wire() {
         configuration: Some(overrides.clone()),
         ..CreateQuickLinkRequest::default()
     };
-    let expected = json!({"projectId":"project","configuration":{"observation":{"labelMode":"project"},"hms":{"enabled":false},"testing":{"country":"US","configuration":{"profile":{"name":"Support","status":"Ready"},"accountType":"business_app","primaryPlatform":"ios","replyBehavior":"echo","failureScenario":"none","historyFixtureId":"support"},"editable":["profile.name"]},"connectionPreference":"both","connectionEnforcement":"prefer","methods":["qr","code"],"defaultMethod":null,"prefillPhone":"+15551234567","allowPhoneChange":false,"historySync":{"consent":"optional","mode":"deliver","requestFull":true}}});
+    let expected = json!({"projectId":"project","configuration":{"observation":{"labelMode":"project"},"hms":{"enabled":false},"testing":{"method":"hybrid","tier":"pro","country":"US","configuration":{"profile":{"name":"Support","status":"Ready"},"accountType":"business_app","primaryPlatform":"ios","replyBehavior":"echo","failureScenario":"none","historyFixtureId":"support"},"editable":["profile.name"]},"connectionPreference":"both","connectionEnforcement":"prefer","methods":["qr","code"],"defaultMethod":null,"prefillPhone":"+15551234567","allowPhoneChange":false,"historySync":{"consent":"optional","mode":"deliver","requestFull":true}}});
     wire_messaging!(
         client,
         "POST",
-        "/messaging/quicklinks",
+        "/platform/quicklinks",
         Some(expected),
         json!({"success":true,"data":{"id":"link","url":"https://link.polymorfa.com/link","connection":"s","purpose":"initial","connectionGoal":"hybrid","expiresAt":null}}),
         client
@@ -108,9 +110,9 @@ async fn quicklink_configuration_testing_history_and_onboarding_native_wire() {
     wire_messaging!(
         client,
         "GET",
-        "/messaging/quicklinks/link",
+        "/platform/quicklinks/link",
         None,
-        json!({"success":true,"data":{"id":"link","connection":"s","purpose":"initial","connectionGoal":"hybrid","hybridPhase":"linked_pairing","status":"opened","expiresAt":"2026-10-12T12:00:00Z","openedAt":"2026-10-11T12:00:00Z","connectedAt":null,"phone":null,"errorCode":null,"onboarding":{"stage":"linked_pairing","connection":"official_api","coexistence":true,"contactsSync":"complete","historySync":"pending","historyProgress":0.5,"sync":{"contacts":{"request":"accepted","receiptRecorded":true},"history":{"request":"pending","receiptRecorded":false,"delivery":"unconfirmed"}},"errorCode":null}}}),
+        json!({"success":true,"data":{"id":"link","connection":"s","purpose":"initial","connectionGoal":"hybrid","hybridPhase":"linked_pairing","status":"opened","expiresAt":"2026-10-12T12:00:00Z","openedAt":"2026-10-11T12:00:00Z","connectedAt":null,"errorCode":null}}),
         client
             .quick_links()
             .retrieve("link", RequestOptions::default())

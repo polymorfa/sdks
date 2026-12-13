@@ -14,7 +14,7 @@ fn client(base: String) -> MessagingClient {
     MessagingClient::new(
         support::credential(),
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             max_network_retries: 1,
             ..Default::default()
         },

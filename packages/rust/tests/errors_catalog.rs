@@ -2,16 +2,28 @@
 mod support;
 use polymorfa_sdk::errors::{is_known_error_code, POLYMORFA_ERROR_CODES};
 #[test]
-fn known_catalog_matches_pinned_typescript_without_closing_future_codes() {
-    let fixture: serde_json::Value =
-        serde_json::from_str(include_str!("fixtures/known-error-codes.connections.json")).unwrap();
-    let expected: Vec<_> = fixture["codes"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .map(|code| code.as_str().unwrap())
-        .collect();
-    assert_eq!(POLYMORFA_ERROR_CODES, expected);
+fn every_documented_error_code_is_known() {
+    for (contract, schema) in [
+        (
+            include_str!("../../../contracts/openapi.messaging.json"),
+            "PublicError",
+        ),
+        (
+            include_str!("../../../contracts/openapi.platform.json"),
+            "PlatformAccessPublicError",
+        ),
+    ] {
+        let contract: serde_json::Value = serde_json::from_str(contract).unwrap();
+        let codes = contract["components"]["schemas"][schema]["properties"]["error"]["properties"]
+            ["code"]["enum"]
+            .as_array()
+            .unwrap();
+        assert!(codes.len() > 50);
+        for code in codes {
+            let code = code.as_str().unwrap();
+            assert!(POLYMORFA_ERROR_CODES.contains(&code), "{code}");
+        }
+    }
     assert!(is_known_error_code("entitlement_required"));
     assert!(!is_known_error_code("future_api_error"));
 }

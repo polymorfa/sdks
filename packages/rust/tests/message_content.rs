@@ -33,6 +33,8 @@ async fn all_typed_message_content_variants_round_trip_on_the_wire() {
         json!({"orderDetails":{"referenceId":"order-1","type":"physical-goods","body":"Payment instructions","footer":"Shop","currency":"BRL","totalAmount":amount,"paymentSettings":{"pixDynamicCode":{"code":"pix-code","merchantName":"Shop","key":"merchant@example.com","keyType":"EMAIL"},"paymentLink":{"uri":"https://example.com/pay"},"boleto":{"digitableLine":"1".repeat(47)}},"order":{"catalogId":"catalog","expiration":{"timestamp":1900000000,"description":"Pay by tomorrow"},"items":[{"retailerId":"sku","name":"Coffee","amount":amount,"quantity":1.0,"saleAmount":amount}],"subtotal":amount,"tax":{"value":0.0,"offset":100,"description":"Tax"},"shipping":{"value":0.0,"offset":100},"discount":{"value":0.0,"offset":100,"description":"Discount","programName":"Loyalty"}},"headerImageUrl":"https://example.com/thumb.jpg"}}),
         json!({"orderDetails":{"referenceId":"order-2","type":"digital-goods","body":"Pay here","currency":"BRL","totalAmount":amount,"paymentSettings":{"paymentLink":{"uri":"https://example.com/pay"}}}}),
         json!({"orderStatus":{"referenceId":"order-1","body":"Paid","footer":"Shop","order":{"status":"processing","description":"Packing"},"payment":{"status":"captured","timestamp":1800000000}}}),
+        json!({"image":{"url":"https://example.com/photo.jpg","quality":"hd"}}),
+        json!({"video":{"url":"https://example.com/clip.mp4","thumbnail":"AAAA"}}),
         json!({"template":{"name":"hello_world","language":"en_US","components":[{"type":"body","parameters":[{"type":"text","text":"Pat"}]}]}}),
     ];
     for content in variants {
