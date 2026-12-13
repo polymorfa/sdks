@@ -13,6 +13,9 @@ keywords = ["polymorfa", "whatsapp", "messaging", "api", "sdk"]
 categories = ["api-bindings", "asynchronous"]
 include = ["Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "src/**", "release-contract.json"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [features]
 default = []
 storage-sql = ["dep:sqlx"]

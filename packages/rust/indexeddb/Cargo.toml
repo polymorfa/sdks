@@ -12,6 +12,9 @@ documentation = "https://docs.rs/polymorfa-storage-indexeddb"
 keywords = ["polymorfa", "indexeddb", "wasm", "storage", "whatsapp"]
 categories = ["database", "wasm"]
 include = ["Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "src/**"]
+[package.metadata.docs.rs]
+default-target = "wasm32-unknown-unknown"
+targets = ["wasm32-unknown-unknown"]
 [dependencies]
 polymorfa-storage-core = { version = "=0.1.0-dev.0", path = "../storage-core" }
 [target.'cfg(target_arch = "wasm32")'.dependencies]
