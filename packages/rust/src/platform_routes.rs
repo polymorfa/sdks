@@ -72,6 +72,8 @@ pub(crate) const PLATFORM_ROUTES: &[(&str, &str)] = &[
     ("PUT", "/platform/projects/{}/signal-custody"),
     ("GET", "/platform/projects/{}/warmup-plan"),
     ("PUT", "/platform/projects/{}/warmup-plan"),
+    ("GET", "/platform/quicklink"),
+    ("PUT", "/platform/quicklink"),
     ("POST", "/platform/quicklinks"),
     ("GET", "/platform/quicklinks/availability"),
     ("DELETE", "/platform/quicklinks/{}"),

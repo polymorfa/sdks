@@ -2227,6 +2227,14 @@
     {
       "family": "platform",
       "method": "DELETE",
+      "path": "/console/quicklinks/{id}",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
       "path": "/console/sip-trunks/{trunkId}",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -2651,6 +2659,14 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/console/pairing/availability",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/console/profile",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -2700,6 +2716,22 @@
       "path": "/console/projects/{projectId}/setup",
       "status": "excluded",
       "reason": "Console-only project setup uses dashboard identity and is unavailable to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/quicklinks/{id}",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/quicklinks/availability",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
     },
     {
       "family": "platform",
@@ -4292,6 +4324,14 @@
       "path": "/console/quicklink/logo/uploads",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/console/quicklinks",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
     },
     {
       "family": "platform",

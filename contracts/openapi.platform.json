@@ -3,7 +3,7 @@
   "info": {
     "title": "Polymorfa Console & Management API",
     "version": "1.0.0",
-    "description": "Complete console/management surface. Resource-oriented REST: `{param}` path variables, single-word action sub-resources.\n\nNamespaces decide inclusion:\n- `/platform/…` — **public registry** (287 endpoints): each endpoint declares either a scoped `pmfa_` team key or a verified live dashboard JWT, or dashboard-only authorization when a specific user's authority is required. Only implemented handlers are published to customers and SDKs.\n- `/console/…` — **console-only** (133 endpoints): verified dashboard identity. EXCLUDED from the published spec; reason per endpoint.\n\nThe published customer spec = this document filtered to `x-audience: public` endpoints with an implemented runtime handler.\nMost transitional body/response schemas remain loose (`additionalProperties: true`); connection-control operations use explicit strict schemas."
+    "description": "Complete console/management surface. Resource-oriented REST: `{param}` path variables, single-word action sub-resources.\n\nNamespaces decide inclusion:\n- `/platform/…` — **public registry** (287 endpoints): each endpoint declares either a scoped `pmfa_` team key or a verified live dashboard JWT, or dashboard-only authorization when a specific user's authority is required. Only implemented handlers are published to customers and SDKs.\n- `/console/…` — **console-only** (138 endpoints): verified dashboard identity. EXCLUDED from the published spec; reason per endpoint.\n\nThe published customer spec = this document filtered to `x-audience: public` endpoints with an implemented runtime handler.\nMost transitional body/response schemas remain loose (`additionalProperties: true`); connection-control operations use explicit strict schemas."
   },
   "servers": [
     {
@@ -3900,6 +3900,1232 @@
         "x-audience": "console",
         "x-dashboard-only": true,
         "x-excluded-reason": "Live dashboard membership; acceptance and withdrawal require a team owner or admin."
+      }
+    },
+    "/console/pairing/availability": {
+      "get": {
+        "operationId": "getConsoleConnectionAvailability",
+        "summary": "Read what a member can start in New connection",
+        "description": "Returns the ways the signed-in member can start a Connection in a project, and the regions that can run it. An option that cannot run is returned as unavailable.",
+        "tags": [
+          "QuickLink"
+        ],
+        "x-audience": "console",
+        "x-dashboard-only": true,
+        "x-excluded-reason": "Native dashboard route for the signed-in member's own QuickLinks. API keys use /platform/quicklinks.",
+        "security": [
+          {
+            "ConsoleSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "customerId",
+            "in": "query",
+            "required": false,
+            "description": "Customer the Connection is for. Its default region applies before the project's.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Available options and regions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "consoleReal",
+                        "shareReal",
+                        "shareTest",
+                        "hybridLink",
+                        "cloud",
+                        "hybrid",
+                        "customerOwnedSignal",
+                        "regional"
+                      ],
+                      "properties": {
+                        "consoleReal": {
+                          "type": "boolean",
+                          "enum": [
+                            false
+                          ],
+                          "description": "Pairing a real number inside the Console."
+                        },
+                        "shareReal": {
+                          "type": "boolean",
+                          "description": "Sharing a QuickLink for a real number."
+                        },
+                        "shareTest": {
+                          "type": "boolean",
+                          "enum": [
+                            false
+                          ],
+                          "description": "Sharing a QuickLink for a test number."
+                        },
+                        "hybridLink": {
+                          "type": "boolean",
+                          "enum": [
+                            false
+                          ]
+                        },
+                        "cloud": {
+                          "type": "object",
+                          "required": [
+                            "available",
+                            "reason"
+                          ],
+                          "properties": {
+                            "available": {
+                              "type": "boolean",
+                              "enum": [
+                                false
+                              ]
+                            },
+                            "reason": {
+                              "type": "string",
+                              "enum": [
+                                "region_unavailable"
+                              ]
+                            }
+                          }
+                        },
+                        "hybrid": {
+                          "type": "object",
+                          "required": [
+                            "available",
+                            "reason"
+                          ],
+                          "properties": {
+                            "available": {
+                              "type": "boolean",
+                              "enum": [
+                                false
+                              ]
+                            },
+                            "reason": {
+                              "type": "string",
+                              "enum": [
+                                "region_unavailable"
+                              ]
+                            }
+                          }
+                        },
+                        "customerOwnedSignal": {
+                          "type": "boolean",
+                          "enum": [
+                            false
+                          ]
+                        },
+                        "regional": {
+                          "type": "object",
+                          "required": [
+                            "regions",
+                            "defaultRegion"
+                          ],
+                          "properties": {
+                            "regions": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "eu",
+                                  "br"
+                                ]
+                              },
+                              "description": "Regions that can run new links."
+                            },
+                            "defaultRegion": {
+                              "type": "string",
+                              "enum": [
+                                "eu",
+                                "br",
+                                null
+                              ],
+                              "nullable": true,
+                              "description": "Region used when none is chosen, or null when it cannot run links."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid project or customer ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid dashboard JWT, or identity no longer active",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardUnauthorizedError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No selected team",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found in this team",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`team_context_changed`: the selected team changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Availability could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/console/quicklinks": {
+      "post": {
+        "operationId": "createConsoleQuickLink",
+        "tags": [
+          "QuickLink"
+        ],
+        "summary": "Create a QuickLink",
+        "description": "Creates a QuickLink owned by the signed-in member. It keeps working after they sign out and cannot start once they leave the team. `projectId` is required. Only a team owner or admin can set `billingControls`.",
+        "security": [
+          {
+            "ConsoleSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Supply the same key when retrying the same creation request."
+            },
+            "required": false,
+            "name": "Idempotency-Key",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlatformAccessCreateQuickLinkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "QuickLink created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformAccessQuickLinkResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid dashboard JWT, or identity no longer active",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardUnauthorizedError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The team or project cannot use these options",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "QuickLink or project unavailable to the caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`payg_required`: the team is not on Pay-As-You-Go. `region_unavailable`: the region cannot create Connections. `state_conflict`: the request conflicts with an earlier one. `team_context_changed`: the selected team changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Regional QuickLink service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-audience": "console",
+        "x-dashboard-only": true,
+        "x-excluded-reason": "Native dashboard route for the signed-in member's own QuickLinks. API keys use /platform/quicklinks."
+      }
+    },
+    "/console/quicklinks/availability": {
+      "get": {
+        "operationId": "getConsoleQuickLinkAvailability",
+        "tags": [
+          "QuickLink"
+        ],
+        "summary": "Read method addition availability",
+        "security": [
+          {
+            "ConsoleSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "projectId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "required": true,
+            "name": "connection",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Connection state and permitted addition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "resumeQuickLinkId": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "allowed": {
+                              "type": "boolean"
+                            },
+                            "addMethod": {
+                              "type": "string",
+                              "nullable": true,
+                              "enum": [
+                                "linked_devices",
+                                "official_api",
+                                null
+                              ]
+                            },
+                            "methods": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "linked_devices",
+                                      "official_api"
+                                    ]
+                                  },
+                                  "status": {
+                                    "type": "string"
+                                  },
+                                  "enabled": {
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "status",
+                                  "enabled"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "resumeQuickLinkId",
+                            "allowed",
+                            "addMethod",
+                            "methods"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "reason"
+                          ],
+                          "properties": {
+                            "reason": {
+                              "type": "string",
+                              "enum": [
+                                "region_unavailable"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid dashboard JWT, or identity no longer active",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardUnauthorizedError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The team or project cannot use these options",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "QuickLink or project unavailable to the caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`team_context_changed`: the selected team changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Regional QuickLink service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Returns a Connection's methods. No region can add a second method, so `reason` is always `region_unavailable`.",
+        "x-audience": "console",
+        "x-dashboard-only": true,
+        "x-excluded-reason": "Native dashboard route for the signed-in member's own QuickLinks. API keys use /platform/quicklinks."
+      }
+    },
+    "/console/quicklinks/{id}": {
+      "get": {
+        "operationId": "getConsoleQuickLink",
+        "tags": [
+          "QuickLink"
+        ],
+        "summary": "Read QuickLink status",
+        "security": [
+          {
+            "ConsoleSession": []
+          }
+        ],
+        "description": "Reads progress for a QuickLink the signed-in member created. The connected number stays in the Messaging region, so `phone` is always null.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current QuickLink status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/PlatformAccessPlatformQuickLinkStatus"
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "phone"
+                          ],
+                          "properties": {
+                            "phone": {
+                              "type": "string",
+                              "nullable": true,
+                              "enum": [
+                                null
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid dashboard JWT, or identity no longer active",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardUnauthorizedError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The team or project cannot use these options",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "QuickLink or project unavailable to the caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`team_context_changed`: the selected team changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Regional QuickLink service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-audience": "console",
+        "x-dashboard-only": true,
+        "x-excluded-reason": "Native dashboard route for the signed-in member's own QuickLinks. API keys use /platform/quicklinks."
+      },
+      "delete": {
+        "operationId": "cancelConsoleQuickLink",
+        "tags": [
+          "QuickLink"
+        ],
+        "summary": "Cancel a QuickLink",
+        "description": "Cancels a QuickLink the signed-in member created. Connection cleanup may finish after the response.",
+        "security": [
+          {
+            "ConsoleSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cancelled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "QuickLink invalidated; Connection cleanup pending",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid dashboard JWT, or identity no longer active",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardUnauthorizedError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The team or project cannot use these options",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "QuickLink or project unavailable to the caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`state_conflict`: the QuickLink can no longer be cancelled. `team_context_changed`: the selected team changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Regional QuickLink service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Safe explanation of the failure."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Stable failure code. Use this value for programmatic handling."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-audience": "console",
+        "x-dashboard-only": true,
+        "x-excluded-reason": "Native dashboard route for the signed-in member's own QuickLinks. API keys use /platform/quicklinks."
       }
     },
     "/platform/projects/{projectId}/events/stream": {
