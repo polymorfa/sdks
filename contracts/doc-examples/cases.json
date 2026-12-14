@@ -8681,7 +8681,7 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
   },
   {
     "id": "listCallOptOuts",
@@ -16600,43 +16600,6 @@
     "pages": ["messaging/media", "pt-br/messaging/media"]
   },
   {
-    "id": "sendMessage--a38cbd0ffc",
-    "operationId": "sendMessage",
-    "family": "messaging",
-    "method": "POST",
-    "path": "/messaging/{connection}/messages/send",
-    "summary": "Send a message",
-    "sdk": {
-      "typescript": "MessagingClient.messages.send",
-      "go": "MessagingClient.Messages.Send",
-      "python": "AsyncMessagingClient.messages.send",
-      "php": "MessagingClient::messages.send",
-      "dotnet": "MessagingClient.Messages.SendAsync",
-      "rust": "MessagingClient.messages.send"
-    },
-    "pathParams": { "connection": "{{connectionId}}" },
-    "query": {},
-    "body": {
-      "conversation": { "phoneNumber": "+15550001111" },
-      "content": {
-        "sticker": {
-          "url": "https://example.com/wave.png",
-          "accessibilityLabel": "A friendly wave"
-        }
-      }
-    },
-    "contentType": "application/json",
-    "acceptsIdempotencyKey": true,
-    "idempotencyKey": "{{sendKey}}",
-    "read": {
-      "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["id", "status", "type", "conversation.id", "timestamp"]
-    },
-    "pages": ["messaging/stickers"]
-  },
-  {
     "id": "listFlows--d820d7e81d",
     "operationId": "listFlows",
     "family": "platform",
@@ -16722,7 +16685,7 @@
     "pages": ["messaging/user-identities"]
   },
   {
-    "id": "createCampaign--c798e32547",
+    "id": "createCampaign--60032cccd2",
     "operationId": "createCampaign",
     "family": "messaging",
     "method": "POST",
@@ -16743,7 +16706,7 @@
       "templateId": "{{templateId}}",
       "recipients": [
         { "phone": "+14155550100", "variables": { "first_name": "Ada" } },
-        { "phone": "+442071838750", "variables": { "first_name": "Alan" } }
+        { "phone": "+442079460123", "variables": { "first_name": "Alan" } }
       ],
       "senderConfig": {
         "connectionIds": ["{{connectionId}}"],
@@ -17035,7 +16998,7 @@
     "pages": ["campaigns/send"]
   },
   {
-    "id": "createAudience--43038ed744",
+    "id": "createAudience--ce5ad3896b",
     "operationId": "createAudience",
     "family": "platform",
     "method": "POST",
@@ -17058,7 +17021,7 @@
           "phone": "+14155550100",
           "variables": { "first_name": "Ada", "plan": "pro" }
         },
-        { "phone": "+442071838750", "variables": { "first_name": "Alan" } }
+        { "phone": "+442079460123", "variables": { "first_name": "Alan" } }
       ]
     },
     "contentType": "application/json",
@@ -17417,7 +17380,7 @@
     "pages": ["campaigns/opt-outs"]
   },
   {
-    "id": "checkCall--673e6d5e7c",
+    "id": "checkCall--3d0398236f",
     "operationId": "checkCall",
     "family": "messaging",
     "method": "POST",
@@ -17433,7 +17396,7 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "connection": "support", "to": "+15550100" },
+    "body": { "connection": "support", "to": "+12025550123" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
@@ -17450,7 +17413,7 @@
     "pages": ["calls/server"]
   },
   {
-    "id": "voipPlaceCall--dbe1ed6bf0",
+    "id": "voipPlaceCall--78a246af5b",
     "operationId": "voipPlaceCall",
     "family": "messaging",
     "method": "POST",
@@ -17468,7 +17431,7 @@
     "query": {},
     "body": {
       "connection": "support",
-      "to": "+15550100",
+      "to": "+12025550123",
       "video": false,
       "exclusive": true,
       "participant": "agent-7"
@@ -18967,43 +18930,6 @@
     "pages": ["pt-br/connections/quicklink"]
   },
   {
-    "id": "sendMessage--8568973cd2",
-    "operationId": "sendMessage",
-    "family": "messaging",
-    "method": "POST",
-    "path": "/messaging/{connection}/messages/send",
-    "summary": "Send a message",
-    "sdk": {
-      "typescript": "MessagingClient.messages.send",
-      "go": "MessagingClient.Messages.Send",
-      "python": "AsyncMessagingClient.messages.send",
-      "php": "MessagingClient::messages.send",
-      "dotnet": "MessagingClient.Messages.SendAsync",
-      "rust": "MessagingClient.messages.send"
-    },
-    "pathParams": { "connection": "{{connectionId}}" },
-    "query": {},
-    "body": {
-      "conversation": { "phoneNumber": "+15550001111" },
-      "content": {
-        "sticker": {
-          "url": "https://example.com/wave.png",
-          "accessibilityLabel": "Uma pessoa acenando"
-        }
-      }
-    },
-    "contentType": "application/json",
-    "acceptsIdempotencyKey": true,
-    "idempotencyKey": "{{sendKey}}",
-    "read": {
-      "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["id", "status", "type", "conversation.id", "timestamp"]
-    },
-    "pages": ["pt-br/messaging/stickers"]
-  },
-  {
     "id": "pauseCampaign--8b3c2d2a5b",
     "operationId": "pauseCampaign",
     "family": "messaging",
@@ -19035,5 +18961,70 @@
       ]
     },
     "pages": ["pt-br/campaigns/send"]
+  },
+  {
+    "id": "getWhatsAppAnalytics--6e4133c05a",
+    "operationId": "getWhatsAppAnalytics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/analytics",
+    "summary": "Get WhatsApp connection analytics",
+    "sdk": {
+      "typescript": "Client.analytics.get",
+      "go": "TeamClient.Analytics.Get",
+      "python": "AsyncClient.analytics.get",
+      "php": "Client::analytics.get",
+      "dotnet": "TeamClient.Analytics.GetAsync",
+      "rust": "TeamClient.analytics.get"
+    },
+    "pathParams": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "start": 1790812800000,
+      "end": 1790985600000
+    },
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "enabled",
+        "summary.outgoingMessages",
+        "summary.incomingMessages",
+        "summary.sendFailureRate",
+        "summary.engagement.replyRate",
+        "summary.averageBusinessResponseMs"
+      ]
+    },
+    "pages": ["connections/analytics", "pt-br/connections/analytics"]
+  },
+  {
+    "id": "exportWhatsAppAnalyticsMetrics--1e903f579a",
+    "operationId": "exportWhatsAppAnalyticsMetrics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/analytics/metrics",
+    "summary": "Export analytics metrics",
+    "sdk": {
+      "typescript": "Client.analytics.metrics",
+      "go": "TeamClient.Analytics.Metrics",
+      "python": "AsyncClient.analytics.metrics",
+      "php": "Client::analytics.metrics",
+      "dotnet": "TeamClient.Analytics.MetricsAsync",
+      "rust": "TeamClient.analytics.metrics"
+    },
+    "pathParams": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "windowHours": 24,
+      "format": "openmetrics"
+    },
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "200", "kind": "text/plain" },
+    "pages": [
+      "connections/analytics/collectors",
+      "pt-br/connections/analytics/collectors"
+    ]
   }
 ]

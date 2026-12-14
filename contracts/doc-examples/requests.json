@@ -3598,7 +3598,11 @@
       "fields": ["key", "mode", "limit", "used", "unit", "overLimit"]
     }
   },
-  "listUsageMeters": {},
+  "listUsageMeters": {
+    "read": {
+      "kind": "object"
+    }
+  },
   "listUsageRecords": {
     "query": {
       "projectId": "{{projectId}}",

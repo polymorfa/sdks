@@ -220,25 +220,6 @@
     "pages": ["messaging/media", "pt-br/messaging/media"]
   },
   {
-    "operationId": "sendMessage",
-    "pathParams": {
-      "connection": "{{connectionId}}"
-    },
-    "body": {
-      "conversation": {
-        "phoneNumber": "+15550001111"
-      },
-      "content": {
-        "sticker": {
-          "url": "https://example.com/wave.png",
-          "accessibilityLabel": "A friendly wave"
-        }
-      }
-    },
-    "idempotencyKey": "{{sendKey}}",
-    "pages": ["messaging/stickers"]
-  },
-  {
     "operationId": "listFlows",
     "pathParams": {},
     "query": {
@@ -283,7 +264,7 @@
           }
         },
         {
-          "phone": "+442071838750",
+          "phone": "+442079460123",
           "variables": {
             "first_name": "Alan"
           }
@@ -417,7 +398,7 @@
           }
         },
         {
-          "phone": "+442071838750",
+          "phone": "+442079460123",
           "variables": {
             "first_name": "Alan"
           }
@@ -553,7 +534,7 @@
     "pathParams": {},
     "body": {
       "connection": "support",
-      "to": "+15550100"
+      "to": "+12025550123"
     },
     "pages": ["calls/server"]
   },
@@ -562,7 +543,7 @@
     "pathParams": {},
     "body": {
       "connection": "support",
-      "to": "+15550100",
+      "to": "+12025550123",
       "video": false,
       "exclusive": true,
       "participant": "agent-7"
@@ -1043,30 +1024,34 @@
     "pages": ["pt-br/connections/quicklink"]
   },
   {
-    "operationId": "sendMessage",
-    "pathParams": {
-      "connection": "{{connectionId}}"
-    },
-    "body": {
-      "conversation": {
-        "phoneNumber": "+15550001111"
-      },
-      "content": {
-        "sticker": {
-          "url": "https://example.com/wave.png",
-          "accessibilityLabel": "Uma pessoa acenando"
-        }
-      }
-    },
-    "idempotencyKey": "{{sendKey}}",
-    "pages": ["pt-br/messaging/stickers"]
-  },
-  {
     "operationId": "pauseCampaign",
     "pathParams": {
       "projectSlug": "{{projectSlug}}",
       "id": "{{campaignId}}"
     },
     "pages": ["pt-br/campaigns/send"]
+  },
+  {
+    "operationId": "getWhatsAppAnalytics",
+    "pathParams": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "start": 1790812800000,
+      "end": 1790985600000
+    },
+    "pages": ["connections/analytics", "pt-br/connections/analytics"]
+  },
+  {
+    "operationId": "exportWhatsAppAnalyticsMetrics",
+    "pathParams": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "windowHours": 24,
+      "format": "openmetrics"
+    },
+    "pages": [
+      "connections/analytics/collectors",
+      "pt-br/connections/analytics/collectors"
+    ]
   }
 ]
