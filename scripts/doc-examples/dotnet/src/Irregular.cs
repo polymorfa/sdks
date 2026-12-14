@@ -51,6 +51,9 @@ internal static class Irregular
             """,
     };
 
+    /// <summary>Operations that the cases call a list and that return one object. The contract does not describe their response.</summary>
+    public static readonly HashSet<string> Objects = ["listUsageMeters"];
+
     /// <summary>The first line the package looks for in a metrics export.</summary>
     public const string Metrics = "# TYPE polymorfa_analytics_enabled gauge\npolymorfa_analytics_enabled 1\n# EOF\n";
 }
