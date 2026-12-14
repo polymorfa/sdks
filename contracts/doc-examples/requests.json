@@ -1,0 +1,953 @@
+{
+  "acceptFeatureTerms": {
+    "body": {
+      "scope": { "kind": "team", "id": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+      "version": "example",
+      "textDigest": "example",
+      "locale": "en"
+    }
+  },
+  "acknowledgeProjectEventStream": {
+    "body": { "cursor": "example", "sequence": 1 }
+  },
+  "acknowledgeSecurityIncident": { "body": {} },
+  "addAudienceMembers": { "body": { "members": [{ "phone": "example" }] } },
+  "addCampaignRecipients": {
+    "body": { "recipients": [{ "phone": "example" }] }
+  },
+  "addGroupParticipants": { "body": { "participants": ["example"] } },
+  "addProjectCampaignRecipients": {
+    "body": { "recipients": [{ "phone": "example" }] }
+  },
+  "appealBusinessCollection": { "body": { "reason": "example" } },
+  "appealBusinessProduct": { "body": { "reason": "example" } },
+  "approveOfficialGroupJoinRequests": {
+    "body": { "joinRequestIds": ["example"] }
+  },
+  "approveProductionEnrollment": { "body": {} },
+  "archiveCampaign": { "body": {} },
+  "archiveChat": {},
+  "archiveCustomer": { "body": {} },
+  "blockContact": {},
+  "bootstrapRecentStickers": {},
+  "cancelAudienceProfileImport": {},
+  "cancelPlatformOperation": {},
+  "cancelProductionEnrollment": { "body": {} },
+  "cancelProjectOperation": {},
+  "cancelQuickLink": {},
+  "checkCall": { "body": { "connection": "example", "to": "example" } },
+  "checkContacts": { "query": { "phone": "example" } },
+  "completeVoiceAudioUpload": {},
+  "confirmPasskey": { "body": { "ticketId": "example" } },
+  "controlCallWaitingRoom": {
+    "body": {
+      "connectionId": "conn_0123456789",
+      "control": {
+        "type": "waiting_room_control",
+        "requestId": "conn_0123456789",
+        "operation": "toggle",
+        "enabled": true
+      }
+    }
+  },
+  "createAudience": { "body": { "name": "example" } },
+  "createAudienceFromCampaign": {
+    "body": {
+      "name": "example",
+      "campaignId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "outcome": "delivered"
+    }
+  },
+  "createAudienceProfileImport": {
+    "body": { "replayKey": "example", "csvBase64": "example" }
+  },
+  "createAudienceSegment": {
+    "body": {
+      "name": "example",
+      "rules": {
+        "match": "all",
+        "groups": [
+          {
+            "match": "all",
+            "conditions": [
+              { "field": "tag", "operator": "contains", "value": "example" }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "createAudienceUploadUrl": { "body": {} },
+  "createBanSafeIncident": { "body": { "connection": "example" } },
+  "createBusinessCatalog": {},
+  "createBusinessCollection": {
+    "body": { "name": "example", "productIds": ["example"] }
+  },
+  "createBusinessProduct": { "body": { "name": "example", "images": [{}] } },
+  "createBusinessQuickReply": {
+    "body": { "shortcut": "example", "message": "example" }
+  },
+  "createCallOptOut": { "body": "example" },
+  "createCampaign": { "body": { "name": "example" } },
+  "createCampaignReplyFlow": {
+    "body": {
+      "name": "example",
+      "definition": {
+        "entryNodeId": "example",
+        "nodes": [{ "id": "example", "edges": [] }]
+      }
+    }
+  },
+  "createChannel": { "body": { "name": "example" } },
+  "createCustomer": { "body": {} },
+  "createCustomerPairingLink": { "body": {} },
+  "createFlow": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "name": "example",
+      "definition": {}
+    }
+  },
+  "createFunction": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "name": "example"
+    }
+  },
+  "createFunctionDeployment": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "deploymentId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "source": "example",
+      "language": "javascript",
+      "region": "example",
+      "compatibilityDate": "example"
+    }
+  },
+  "createFunctionInvocation": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "request": {
+        "method": "GET",
+        "url": "https://example.com",
+        "headers": {},
+        "bodyBase64": "example"
+      }
+    }
+  },
+  "createFunctionSecret": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "name": "example",
+      "value": "example"
+    }
+  },
+  "createGroup": { "body": { "name": "example", "participants": ["example"] } },
+  "createLabel": { "body": { "name": "example" } },
+  "createMediaUploadGrant": {
+    "body": { "type": "image", "fileEncSha256": "example" }
+  },
+  "createMediaUploadUrl": { "body": {} },
+  "createOfficialGroup": { "body": { "subject": "example" } },
+  "createOptOut": { "body": {} },
+  "createOptOuts": { "body": {} },
+  "createPlatformCampaign": { "body": { "name": "example" } },
+  "createPlatformCampaignReplyFlow": {
+    "body": {
+      "name": "example",
+      "definition": {
+        "entryNodeId": "example",
+        "nodes": [{ "id": "example", "edges": [] }]
+      }
+    }
+  },
+  "createProject": { "body": { "name": "example" } },
+  "createProjectTemplate": { "body": { "name": "example", "definition": {} } },
+  "createProjectWebhook": {
+    "body": { "url": "https://example.com", "eventTypes": ["example"] }
+  },
+  "createQuickLink": { "body": {} },
+  "createSipTrunk": { "body": { "name": "example", "direction": "inbound" } },
+  "createTeamWebhook": {
+    "body": { "url": "https://example.com", "eventTypes": ["example"] }
+  },
+  "createTemplate": {
+    "body": {
+      "name": "example",
+      "language": "example",
+      "category": "UTILITY",
+      "components": ["example"]
+    }
+  },
+  "createTestingCloudDeliveryOverride": {
+    "body": { "to": "example", "outcome": "hold" }
+  },
+  "createTestingHistoryFixture": { "body": { "messages": [] } },
+  "createVoiceAudioUpload": {
+    "body": { "name": "example", "contentType": "audio/mpeg", "sizeBytes": 1 }
+  },
+  "createVoiceProviderCredential": {
+    "body": {
+      "provider": "elevenlabs",
+      "label": "example",
+      "apiKey": "example"
+    }
+  },
+  "createWebhook": { "body": { "url": "https://example.com" } },
+  "deleteAudience": {},
+  "deleteAudienceMember": {},
+  "deleteAudienceProfile": { "query": { "expectedRevision": "example" } },
+  "deleteAudienceSegment": { "query": { "expectedRevision": 1 } },
+  "deleteBusinessCollection": {},
+  "deleteBusinessCoverPhoto": {},
+  "deleteBusinessProduct": {},
+  "deleteBusinessQuickReply": {},
+  "deleteCallOptOut": {},
+  "deleteCampaign": {},
+  "deleteChannel": {},
+  "deleteClientRules": {},
+  "deleteConnections": { "body": { "connectionIds": ["example"] } },
+  "deleteFlow": { "query": { "projectId": "example" } },
+  "deleteFlowEndpoint": {
+    "query": { "projectId": "example", "connectionId": "example" }
+  },
+  "deleteFunction": {
+    "query": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "expectedRevision": 1
+    }
+  },
+  "deleteFunctionSecret": {
+    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "deleteGroup": {},
+  "deleteHistoryMedia": {
+    "body": { "directPath": "example", "fileEncSha256": "example" }
+  },
+  "deleteLabel": {},
+  "deleteMedia": {},
+  "deleteMessage": {},
+  "deleteOfficialGroup": {},
+  "deleteOptOut": {},
+  "deletePlatformConnection": {},
+  "deleteProfilePicture": {},
+  "deleteProjectTemplate": {},
+  "deleteProjectWebhook": {},
+  "deleteSipTrunk": {},
+  "deleteTeamWebhook": {},
+  "deleteTemplate": {},
+  "deleteTestingCloudDeliveryOverride": {},
+  "deleteVoiceAudio": {},
+  "deleteVoiceProviderCredential": {},
+  "deleteWebhook": {},
+  "demoteGroupAdmin": { "body": { "participants": ["example"] } },
+  "deprecateFlow": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "connectionId": "example"
+    }
+  },
+  "discardFlow": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "connectionId": "example"
+    }
+  },
+  "downloadAndSaveMedia": {},
+  "downloadMedia": {},
+  "duplicateCampaign": { "body": {} },
+  "editMessage": { "body": { "text": "example" } },
+  "editTemplate": { "body": { "components": ["example"] } },
+  "embeddedSignup": { "body": { "quicklinkId": "example" } },
+  "enableCustomers": {},
+  "enrollCampaignContact": { "body": { "phone": "example" } },
+  "enrollProjectCampaignContact": { "body": { "phone": "+5511999990000" } },
+  "exportCallRecords": {},
+  "exportCampaignRecipients": {},
+  "exportProjectCampaignRecipients": {},
+  "exportProjectWhatsAppAnalyticsMetrics": {},
+  "exportWhatsAppAnalyticsMetrics": {},
+  "followChannel": {},
+  "getAudience": {},
+  "getAudienceProfile": {},
+  "getAudienceProfileImport": {},
+  "getAudienceSegment": {},
+  "getBanSafeClaim": {},
+  "getBanSafeHealth": {},
+  "getBanSafeTelemetry": {},
+  "getBilling": {},
+  "getBillingLimits": {},
+  "getBillingPriorities": {},
+  "getBlocklist": {},
+  "getBridgeRoute": {},
+  "getBusinessCatalog": { "query": { "id": "example" } },
+  "getBusinessCollection": { "query": { "id": "example" } },
+  "getBusinessCollections": { "query": { "id": "example" } },
+  "getBusinessEligibility": {},
+  "getBusinessLinkedAccounts": {},
+  "getBusinessMerchantCompliance": {},
+  "getBusinessOrder": { "body": { "token": "example" } },
+  "getBusinessProduct": { "query": { "id": "example" } },
+  "getBusinessProfile": {},
+  "getCallPermission": {},
+  "getCallPolicy": {},
+  "getCallRecord": {},
+  "getCallRetention": {},
+  "getCallSettings": {},
+  "getCallStats": {},
+  "getCampaign": {},
+  "getCampaignAnalytics": {},
+  "getCampaignConversions": {},
+  "getCampaignFrequencyCap": {},
+  "getCampaignLinks": {},
+  "getCampaignReplyFlow": {},
+  "getCampaignSettings": {},
+  "getChannel": {},
+  "getChat": {},
+  "getChatLabels": {},
+  "getChatMessage": {},
+  "getChatMessageMedia": {},
+  "getChatPresence": {},
+  "getClientRules": {},
+  "getCloudCatalog": {},
+  "getCloudCredentialHealth": {},
+  "getConnection": {},
+  "getConnectionAccount": {},
+  "getConnectionCapabilities": {},
+  "getConnectionConfigurationDefaults": {},
+  "getConnectionObservationPolicy": {},
+  "getConnectionSafeMode": {},
+  "getConnectionTierChange": {},
+  "getContact": {},
+  "getContactPicture": {},
+  "getCustomer": { "query": { "projectId": "example" } },
+  "getCustomerServiceWindow": {},
+  "getCustomerSignalCustody": {},
+  "getCustomersStatus": {},
+  "getFlow": { "query": { "projectId": "example" } },
+  "getFlowEncryptionKey": {
+    "query": { "projectId": "example", "connectionId": "example" }
+  },
+  "getFlowEndpoint": {
+    "query": { "projectId": "example", "connectionId": "example" }
+  },
+  "getFunction": {
+    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "getFunctionDeployment": {
+    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "getFunctionInvocation": {
+    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "getGroup": {},
+  "getGroupCapabilities": {},
+  "getGroupInviteCode": {},
+  "getGroupJoinInfo": { "query": { "code": "example" } },
+  "getGroupParticipants": {},
+  "getHealth": {},
+  "getHybridLinkState": {},
+  "getHybridQuickLinkAvailability": {
+    "query": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "connection": "example"
+    }
+  },
+  "getHybridRoutingPolicy": { "query": { "scope": "team" } },
+  "getInsuranceEvidenceSettings": {},
+  "getMarketingMessagesStatus": {},
+  "getMediaInfo": {},
+  "getMediaUrl": {},
+  "getMessageOperation": {},
+  "getMetaPricingSummary": {},
+  "getOfficialGroup": {},
+  "getOfficialGroupInviteLink": {},
+  "getOptOutSettings": {},
+  "getOwnBusinessProfile": {},
+  "getPasskeyChallenge": {},
+  "getPasskeyConfirmation": {},
+  "getPlatformCampaign": {},
+  "getPlatformCampaignAnalytics": {},
+  "getPlatformCampaignReplyFlow": {},
+  "getPlatformConnectionSafeMode": {},
+  "getPlatformOperation": {},
+  "getPresence": {},
+  "getPrivacySettings": {},
+  "getProfile": {},
+  "getProjectCampaignLinks": {},
+  "getProjectEvent": {},
+  "getProjectHealthPolicy": {},
+  "getProjectHealthPolicySettings": {},
+  "getProjectInsuranceEvidence": {},
+  "getProjectObservationPolicy": {},
+  "getProjectOperation": {},
+  "getProjectSafeMode": {},
+  "getProjectSafeModeCeiling": {},
+  "getProjectSignalCustody": {},
+  "getProjectTemplate": {},
+  "getProjectWarmupPlan": {},
+  "getProjectWarmupPlanSettings": {},
+  "getProjectWebhook": {},
+  "getProjectWebhookDelivery": {},
+  "getProjectWebhookDeliveryAttempt": {},
+  "getProjectWhatsAppAnalytics": {},
+  "getQRCode": {},
+  "getQuickLink": {},
+  "getQuickLinkSettings": {},
+  "getResourceBillingControls": {},
+  "getSipEndpoint": {},
+  "getSipTrunk": {},
+  "getStatus": {},
+  "getStopConfirmationSettings": {},
+  "getStopConfirmationSummary": {},
+  "getTeam": {},
+  "getTeamEvent": {},
+  "getTeamWebhook": {},
+  "getTeamWebhookDelivery": {},
+  "getTeamWebhookDeliveryAttempt": {},
+  "getTemplate": {},
+  "getTestingCloud": {},
+  "getTestingCloudOutbound": {},
+  "getTestingConnection": {},
+  "getTestingPhone": {},
+  "getUsageSummary": {},
+  "getUserDevices": {},
+  "getUserInfo": {},
+  "getUserSecurityCode": {},
+  "getVersion": {},
+  "getVoiceAudio": {},
+  "getVoiceAudioPreview": {},
+  "getVoiceProviderCredential": {},
+  "getWebhook": {},
+  "getWhatsAppAnalytics": {},
+  "importCallOptOuts": { "body": { "entries": [{}] } },
+  "issuePasskeyChallenge": { "body": {} },
+  "joinGroup": { "body": { "code": "example" } },
+  "launchCampaign": { "body": {} },
+  "launchPlatformCampaign": { "body": {} },
+  "leaveGroup": {},
+  "listActiveConnectionBans": {},
+  "listAudienceMembers": {},
+  "listAudienceProfileConsent": {},
+  "listAudienceProfiles": {},
+  "listAudiences": {},
+  "listAudienceSegments": {},
+  "listAuditLogs": {},
+  "listBanSafeClaims": {},
+  "listBanSafeCollection": {},
+  "listBanSafeEnforcement": {},
+  "listBanSafeFindings": {},
+  "listBanSafeHealth": {},
+  "listBanSafeHealthActions": {},
+  "listBanSafeHealthHistory": {},
+  "listBanSafeIncidents": {},
+  "listBanSafeSignals": {},
+  "listBanSafeTelemetryHistory": {},
+  "listBillingTransactions": {},
+  "listBusinessQuickReplies": {},
+  "listCallOptOuts": {},
+  "listCallRecords": {},
+  "listCampaignEvents": {},
+  "listCampaignLaunchApprovals": {},
+  "listCampaignRecipients": {},
+  "listCampaigns": {},
+  "listChannelMessages": {},
+  "listChannelMessageUpdates": {},
+  "listChannels": {},
+  "listChatMessages": {},
+  "listChats": {},
+  "listCloudCatalogProducts": {},
+  "listCloudCatalogs": {},
+  "listConnectionBans": {},
+  "listConnectionCalls": {},
+  "listContacts": {},
+  "listCustomerConnections": { "query": { "projectId": "example" } },
+  "listCustomerEvents": { "query": { "projectId": "example" } },
+  "listCustomerPairingLinks": { "query": { "projectId": "example" } },
+  "listCustomers": { "query": { "projectId": "example" } },
+  "listFeatureTerms": {},
+  "listFlowEndpointReceipts": { "query": { "projectId": "example" } },
+  "listFlowOperations": { "query": { "projectId": "example" } },
+  "listFlows": { "query": { "projectId": "example" } },
+  "listFunctionDeployments": {
+    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "listFunctionInvocations": {
+    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "listFunctions": {
+    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "listFunctionSecrets": {
+    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "listGroups": {},
+  "listHybridMergeCandidates": {},
+  "listLabels": {},
+  "listMembers": {},
+  "listOfficialGroupJoinRequests": {},
+  "listOfficialGroups": {},
+  "listOptOuts": {},
+  "listPlatformCampaigns": { "query": { "projectId": "example" } },
+  "listPlatformConnections": {},
+  "listPlatformOperations": {},
+  "listPlatformOperationTransitions": {},
+  "listProjectCampaignRecipients": {},
+  "listProjectEvents": {},
+  "listProjectOperations": {},
+  "listProjectOperationTransitions": {},
+  "listProjectRequestLogs": {},
+  "listProjects": {},
+  "listProjectTemplates": {},
+  "listProjectWebhookDeliveries": {},
+  "listProjectWebhookDeliveryAttempts": {},
+  "listProjectWebhooks": {},
+  "listSecurityIncidents": {},
+  "listSipTrunks": {},
+  "listStoredStickers": {},
+  "listTeamEvents": {},
+  "listTeamWebhookDeliveries": {},
+  "listTeamWebhookDeliveryAttempts": {},
+  "listTeamWebhooks": {},
+  "listTemplates": {},
+  "listTestEventFixtures": {},
+  "listTestingCloudMessages": {},
+  "listTestingCloudOutbound": {},
+  "listTierPricing": {},
+  "listUsageGates": {},
+  "listUsageMeters": {},
+  "listUsageRecords": {},
+  "listVoiceAudio": {},
+  "listVoiceProviderCredentials": {},
+  "listWebhooks": {},
+  "logoutConnection": {},
+  "markChannelMessageViewed": {},
+  "mintClientToken": { "body": { "ephemeralId": "example" } },
+  "muteChannel": {},
+  "pauseCampaign": {},
+  "pausePlatformCampaign": { "body": {} },
+  "ping": {},
+  "pinOfficialGroupMessage": {
+    "body": {
+      "operation": "pin",
+      "messageId": "739182640518203",
+      "expirationDays": 1
+    }
+  },
+  "previewAudienceSegment": {},
+  "previewAudienceSegmentRules": {
+    "body": {
+      "rules": {
+        "match": "all",
+        "groups": [
+          {
+            "match": "all",
+            "conditions": [
+              { "field": "tag", "operator": "contains", "value": "example" }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "previewProjectTemplate": { "body": {} },
+  "promoteFunctionDeployment": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "expectedRevision": 1,
+      "deploymentId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35"
+    }
+  },
+  "promoteGroupAdmin": { "body": { "participants": ["example"] } },
+  "publishFlow": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "connectionId": "example"
+    }
+  },
+  "putAudienceProfile": { "body": { "tags": [], "attributes": {} } },
+  "quoteConnectionTierChange": { "body": { "tierOverride": "free" } },
+  "reactToChannelMessage": { "body": { "reaction": "example" } },
+  "reauthorizeCloudCredentials": {},
+  "recordCampaignConversion": {
+    "body": {
+      "recipientId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "eventId": "example",
+      "eventType": "purchase",
+      "occurredAt": "2027-01-15T09:00:00Z"
+    }
+  },
+  "rejectCall": { "body": { "from": "example" } },
+  "rejectOfficialGroupJoinRequests": {
+    "body": { "joinRequestIds": ["example"] }
+  },
+  "releaseConnectionInspectorClaim": { "body": {} },
+  "removeGroupParticipants": { "body": { "participants": ["example"] } },
+  "removeOfficialGroupParticipants": {
+    "body": { "participants": ["example"] }
+  },
+  "removeRecentSticker": {
+    "body": { "fileSha256": "example", "lastStickerSentTs": 0 }
+  },
+  "reorderBillingPriorities": {
+    "body": {
+      "scope": "resource",
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "resources": [],
+      "expectedRevision": 0
+    }
+  },
+  "reorderBusinessCollections": {
+    "body": {
+      "moves": [{ "collectionId": "example", "fromIndex": 0, "toIndex": 0 }]
+    }
+  },
+  "replayProjectEvent": {
+    "body": { "webhookId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "replayTeamEvent": {
+    "body": { "webhookId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "requestPairCode": { "body": { "phone": "example" } },
+  "requestProductionEnrollment": {
+    "body": {
+      "business": {
+        "name": "example",
+        "website": "https://example.com",
+        "supportEmail": "example"
+      }
+    }
+  },
+  "requestStickerReupload": { "body": { "fileSha256s": ["example"] } },
+  "requeueCampaign": { "body": {} },
+  "requeueFailedCampaign": { "body": {} },
+  "rescheduleCampaign": { "body": { "scheduledAt": 0 } },
+  "reschedulePlatformCampaign": { "body": { "scheduledAt": 1 } },
+  "resetOfficialGroupInviteLink": {},
+  "resolveIdentity": {},
+  "restartConnection": {},
+  "restoreCustomer": { "body": {} },
+  "resumeCampaign": {},
+  "resumePlatformCampaign": { "body": {} },
+  "retractBanSafeIncident": {},
+  "retryHistoryChunk": {
+    "body": { "syncType": "INITIAL_BOOTSTRAP", "chunkOrder": 0 }
+  },
+  "retryProjectWebhookDelivery": {},
+  "retryTeamWebhookDelivery": {},
+  "revokeCustomerPairingLink": { "query": { "projectId": "example" } },
+  "revokeGroupInviteCode": {},
+  "rotateFlowEncryptionKey": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "connectionId": "example"
+    }
+  },
+  "rotateProjectWebhookSecret": { "body": {} },
+  "rotateSipTrunkCredentials": {},
+  "rotateTeamWebhookSecret": { "body": {} },
+  "sendCallReaction": {
+    "body": { "connectionId": "conn_0123456789", "emoji": "" }
+  },
+  "sendMessage": {
+    "body": { "conversation": "example", "content": { "text": "example" } }
+  },
+  "sendReaction": {
+    "body": {
+      "conversation": "example",
+      "id": "739182640518203",
+      "reaction": "example"
+    }
+  },
+  "sendSeen": {
+    "body": { "conversation": "example", "id": "739182640518203" }
+  },
+  "sendTestingCloudInbound": {
+    "body": {
+      "from": "example",
+      "message": { "type": "text", "text": "example" }
+    }
+  },
+  "sendTestingPhoneMessage": { "body": { "to": "example", "text": "example" } },
+  "setBillingLimit": { "body": { "limitCredits": 0, "expectedRevision": 0 } },
+  "setBillingPriority": { "body": { "priority": 0, "expectedRevision": 0 } },
+  "setBusinessCartEnabled": { "body": { "enabled": true } },
+  "setBusinessCoverPhoto": { "body": {} },
+  "setBusinessMerchantCompliance": {
+    "body": {
+      "entityName": "example",
+      "entityType": "SOLE_PROPRIETORSHIP",
+      "isRegistered": true,
+      "entityTypeCustom": "example",
+      "customerCare": {
+        "email": "example",
+        "landlineNumber": "example",
+        "mobileNumber": "example"
+      },
+      "grievanceOfficer": {
+        "email": "example",
+        "landlineNumber": "example",
+        "mobileNumber": "example",
+        "name": "example"
+      }
+    }
+  },
+  "setBusinessProductVisibility": { "body": { "hidden": true } },
+  "setBusinessQuickReply": {
+    "body": { "shortcut": "example", "message": "example" }
+  },
+  "setCallHandRaised": {
+    "body": { "connectionId": "conn_0123456789", "raised": true }
+  },
+  "setCampaignReplyFlow": {
+    "body": { "replyFlowId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "setChatDisappearingTimer": { "body": { "durationSeconds": 0 } },
+  "setChatLabels": { "body": { "labels": [] } },
+  "setClientRules": { "body": { "recipientMode": "example", "enabled": true } },
+  "setConnectionTierOverride": {
+    "body": { "quoteId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "setDefaultDisappearingTimer": { "body": { "durationSeconds": 0 } },
+  "setFlowEndpoint": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "connectionId": "example",
+      "mode": "forward"
+    }
+  },
+  "setGroupDescription": { "body": { "value": "example" } },
+  "setGroupInfoEditing": { "body": { "adminsOnly": true } },
+  "setGroupJoinApproval": { "body": { "required": true } },
+  "setGroupMemberAddMode": { "body": { "mode": "admin_add" } },
+  "setGroupMessaging": { "body": { "adminsOnly": true } },
+  "setGroupPicture": { "body": {} },
+  "setGroupSubject": { "body": { "value": "example" } },
+  "setHybridLinkPaused": {
+    "body": {
+      "expectedRevision": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "paused": true
+    }
+  },
+  "setHybridRoutingPolicy": {
+    "query": { "scope": "team" },
+    "body": {
+      "expectedRevision": "default",
+      "prefer": "linked_devices",
+      "allowedTransports": []
+    }
+  },
+  "setOfficialGroupPicture": {},
+  "setPlatformCampaignReplyFlow": {
+    "body": { "replyFlowId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  },
+  "setPresence": { "body": { "presence": "available" } },
+  "setPrivacySetting": { "body": { "value": "all" } },
+  "setProfileName": { "body": { "name": "example" } },
+  "setProfilePicture": { "body": {} },
+  "setProfileStatus": { "body": { "status": "example" } },
+  "setResourceBillingControls": {
+    "body": {
+      "limitCredits": 0,
+      "priority": 0,
+      "expectedBudgetRevision": 0,
+      "expectedPriorityRevision": 0
+    }
+  },
+  "setStickerFavorite": {
+    "body": { "fileSha256": "example", "favorite": false }
+  },
+  "setTestingAccountMode": { "body": { "accountType": "whatsapp_app" } },
+  "setTestingCloudOutboundStatus": { "body": { "status": "delivered" } },
+  "setTyping": { "body": { "conversation": "example", "state": "typing" } },
+  "starMessage": {
+    "body": { "conversation": "example", "id": "739182640518203", "star": true }
+  },
+  "startPlatformConnection": { "body": {} },
+  "stopCampaign": {},
+  "stopConnections": { "body": { "connectionIds": ["example"] } },
+  "stopPlatformCampaign": { "body": {} },
+  "stopPlatformConnection": { "body": {} },
+  "streamProjectEvents": {},
+  "submitPasskeyAssertion": {
+    "body": {
+      "ticketId": "example",
+      "assertion": {
+        "id": "example",
+        "rawIdB64Url": "example",
+        "response": {
+          "authenticatorDataB64": "example",
+          "clientDataJSONB64": "example",
+          "signatureB64": "example"
+        }
+      }
+    }
+  },
+  "submitProjectTemplateToMeta": { "body": { "connection": "example" } },
+  "subscribeChannelLiveUpdates": {},
+  "subscribePresence": {},
+  "syncCloudCatalog": {},
+  "syncFlow": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "connectionId": "example"
+    }
+  },
+  "synthesizeVoiceAudio": {
+    "body": {
+      "name": "example",
+      "text": "example",
+      "provider": "elevenlabs",
+      "voiceId": "example"
+    }
+  },
+  "testProjectWebhook": { "body": {} },
+  "testSendCampaign": {
+    "body": {
+      "connectionId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "to": "+5511999990000"
+    }
+  },
+  "testSendPlatformCampaign": {
+    "body": {
+      "connectionId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "to": "+5511999990000"
+    }
+  },
+  "testTeamWebhook": { "body": {} },
+  "transferCustomerConnection": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "sourceCustomerId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "confirm": true
+    }
+  },
+  "triggerTestEvent": { "body": { "event": "message.received" } },
+  "unarchiveChat": {},
+  "unblockContact": {},
+  "unfollowChannel": {},
+  "unlinkTestingPhoneDevice": {},
+  "unmuteChannel": {},
+  "updateAudienceSegment": { "body": { "expectedRevision": 1 } },
+  "updateBusinessCollection": { "body": {} },
+  "updateBusinessProduct": { "body": { "name": "example", "images": [{}] } },
+  "updateBusinessProfile": { "body": {} },
+  "updateCallPolicy": { "body": { "blockedCountryCodes": [] } },
+  "updateCallRetention": { "body": { "policy": "short" } },
+  "updateCallSettings": { "body": {} },
+  "updateCampaign": { "body": {} },
+  "updateCampaignFrequencyCap": {
+    "body": { "maxPer24Hours": 1, "maxPer7Days": 1, "revision": 0 }
+  },
+  "updateConnection": { "body": { "configuration": {}, "revision": 0 } },
+  "updateConnectionConfigurationDefaults": {
+    "body": { "revision": 0, "configuration": {} }
+  },
+  "updateConnectionSafeMode": { "body": {} },
+  "updateCustomer": { "body": {} },
+  "updateCustomerSignalCustody": {
+    "body": { "expectedRevision": 0, "signalModeDefault": "standard" }
+  },
+  "updateFlow": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "expectedUpdatedAt": 0
+    }
+  },
+  "updateFunction": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "expectedRevision": 1
+    }
+  },
+  "updateInsuranceEvidenceSettings": { "body": { "enabled": true } },
+  "updateLabel": { "body": {} },
+  "updateOfficialGroup": { "body": {} },
+  "updateOptOutSettings": {
+    "body": {
+      "enabled": true,
+      "optOutKeywords": ["example"],
+      "optInKeywords": []
+    }
+  },
+  "updatePlatformConnectionSafeMode": { "body": {} },
+  "updateProjectCampaign": { "body": {} },
+  "updateProjectHealthPolicy": {
+    "body": {
+      "version": 0,
+      "enabled": true,
+      "threshold": 0,
+      "connectionAction": "none",
+      "slowDownMps": 0,
+      "emailNotification": true,
+      "webhookNotification": true
+    }
+  },
+  "updateProjectHealthPolicySettings": {
+    "body": {
+      "version": 0,
+      "enabled": true,
+      "threshold": 0,
+      "connectionAction": "none",
+      "slowDownMps": 0,
+      "emailNotification": true,
+      "webhookNotification": true
+    }
+  },
+  "updateProjectInsuranceEvidence": { "body": { "enabled": true } },
+  "updateProjectSafeMode": { "body": {} },
+  "updateProjectSafeModeCeiling": { "body": {} },
+  "updateProjectSignalCustody": {
+    "body": { "expectedRevision": 0, "signalModeDefault": "standard" }
+  },
+  "updateProjectTemplate": { "body": {} },
+  "updateProjectWarmupPlan": { "body": {} },
+  "updateProjectWarmupPlanSettings": { "body": {} },
+  "updateProjectWebhook": { "body": {} },
+  "updateQuickLinkSettings": { "body": {} },
+  "updateSipTrunk": { "body": {} },
+  "updateStopConfirmationSettings": {
+    "body": {
+      "teamId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "enabled": true,
+      "locale": "en",
+      "revision": 0
+    }
+  },
+  "updateTeamWebhook": { "body": {} },
+  "updateVoiceAudio": { "body": {} },
+  "updateWebhook": { "body": {} },
+  "uploadEncryptedMedia": {
+    "query": { "type": "image", "fileEncSha256": "example" }
+  },
+  "uploadFlow": {
+    "body": {
+      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "connectionId": "example"
+    }
+  },
+  "verifyVoiceProviderCredential": {},
+  "voipAcceptCall": { "body": {} },
+  "voipAddParticipant": { "body": { "to": "+15550100" } },
+  "voipCreateCallLink": { "body": { "connection": "example" } },
+  "voipLeaveCall": { "body": { "connectionId": "conn_0123456789" } },
+  "voipPlaceCall": { "body": "example" },
+  "voipPreviewCallLink": {
+    "body": { "connection": "example", "token": "example" }
+  },
+  "voipRejectCall": { "body": {} },
+  "voipReportCallDiagnostics": {
+    "body": {
+      "kind": "quality",
+      "connectionId": "conn_0123456789",
+      "quality": {}
+    }
+  },
+  "voipRingParticipant": { "body": { "to": "+15550100" } },
+  "voipTeardown": {},
+  "withdrawFeatureTerms": {
+    "body": {
+      "scope": { "kind": "team", "id": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    }
+  }
+}
