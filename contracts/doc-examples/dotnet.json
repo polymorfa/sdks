@@ -348,15 +348,15 @@
         }
       }
     },
-    "checkCall--673e6d5e7c": {
-      "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Calls.CheckAsync(new CheckCallRequest(\"support\", \"+15550100\"));\n    var callCheck = response.Data.Data;\n    var permission = callCheck.Permission;\n    Console.WriteLine($\"Allowed: {callCheck.Allowed}\");\n    Console.WriteLine($\"Refusal: {callCheck.Refusal}\");\n    Console.WriteLine($\"Permission status: {permission?.Status}\");\n    Console.WriteLine($\"Expires at: {permission?.ExpiresAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+    "checkCall--3d0398236f": {
+      "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Calls.CheckAsync(\n        new CheckCallRequest(\"support\", \"+12025550123\"));\n\n    var callCheck = response.Data.Data;\n    var permission = callCheck.Permission;\n    Console.WriteLine($\"Allowed: {callCheck.Allowed}\");\n    Console.WriteLine($\"Refusal: {callCheck.Refusal}\");\n    Console.WriteLine($\"Permission status: {permission?.Status}\");\n    Console.WriteLine($\"Expires at: {permission?.ExpiresAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/voip/calls/check",
         "query": {},
         "body": {
           "connection": "support",
-          "to": "+15550100"
+          "to": "+12025550123"
         }
       }
     },
@@ -449,8 +449,8 @@
         "idempotencyKey": true
       }
     },
-    "createAudience--43038ed744": {
-      "code": "using System.Text.Json;\nusing Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\nvar request = CreateAudienceRequest.FromMembers(\n    \"September launch\",\n    members: [\n        new CampaignRecipientInput(\n            \"+14155550100\",\n            new Dictionary<string, JsonElement>\n            {\n                [\"first_name\"] = JsonSerializer.SerializeToElement(\"Ada\"),\n                [\"plan\"] = JsonSerializer.SerializeToElement(\"pro\"),\n            }),\n        new CampaignRecipientInput(\n            \"+442071838750\",\n            new Dictionary<string, JsonElement>\n            {\n                [\"first_name\"] = JsonSerializer.SerializeToElement(\"Alan\"),\n            }),\n    ]);\n\ntry\n{\n    var response = await team.Audiences.CreateAsync(\n        request,\n        new RequestOptions { IdempotencyKey = Guid.NewGuid().ToString() });\n\n    var audience = response.Data.Data;\n    Console.WriteLine($\"Audience ID: {audience.Id}\");\n    Console.WriteLine($\"Name: {audience.Name}\");\n    Console.WriteLine($\"Recipient count: {audience.RecipientCount}\");\n    Console.WriteLine($\"Duplicate count: {audience.DuplicateCount}\");\n    Console.WriteLine($\"Invalid count: {audience.InvalidCount}\");\n    Console.WriteLine($\"Created at: {audience.CreatedAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+    "createAudience--ce5ad3896b": {
+      "code": "using System.Text.Json;\nusing Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\nvar request = CreateAudienceRequest.FromMembers(\n    \"September launch\",\n    members: [\n        new CampaignRecipientInput(\n            \"+14155550100\",\n            new Dictionary<string, JsonElement>\n            {\n                [\"first_name\"] = JsonSerializer.SerializeToElement(\"Ada\"),\n                [\"plan\"] = JsonSerializer.SerializeToElement(\"pro\"),\n            }),\n        new CampaignRecipientInput(\n            \"+442079460123\",\n            new Dictionary<string, JsonElement>\n            {\n                [\"first_name\"] = JsonSerializer.SerializeToElement(\"Alan\"),\n            }),\n    ]);\n\ntry\n{\n    var response = await team.Audiences.CreateAsync(\n        request,\n        new RequestOptions { IdempotencyKey = Guid.NewGuid().ToString() });\n\n    var audience = response.Data.Data;\n    Console.WriteLine($\"Audience ID: {audience.Id}\");\n    Console.WriteLine($\"Name: {audience.Name}\");\n    Console.WriteLine($\"Recipient count: {audience.RecipientCount}\");\n    Console.WriteLine($\"Duplicate count: {audience.DuplicateCount}\");\n    Console.WriteLine($\"Invalid count: {audience.InvalidCount}\");\n    Console.WriteLine($\"Created at: {audience.CreatedAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
         "method": "POST",
         "path": "/platform/audiences",
@@ -466,7 +466,7 @@
               }
             },
             {
-              "phone": "+442071838750",
+              "phone": "+442079460123",
               "variables": {
                 "first_name": "Alan"
               }
@@ -717,8 +717,8 @@
         "idempotencyKey": "spring-menu-launch-1"
       }
     },
-    "createCampaign--c798e32547": {
-      "code": "using System.Text.Json;\nusing Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\nvar request = new CreateCampaignRequest(\n    Name: \"September launch\",\n    TemplateId: \"{{templateId}}\",\n    SenderConfig: new Dictionary<string, JsonElement>\n    {\n        [\"connectionIds\"] = JsonSerializer.SerializeToElement(new[] { \"{{connectionId}}\" }),\n        [\"throughput\"] = JsonSerializer.SerializeToElement(new\n        {\n            ratePerMinute = 20,\n            perConnectionDailyCap = 500,\n        }),\n    },\n    Recipients: [\n        new CampaignRecipientInput(\n            \"+14155550100\",\n            new Dictionary<string, JsonElement>\n            {\n                [\"first_name\"] = JsonSerializer.SerializeToElement(\"Ada\"),\n            }),\n        new CampaignRecipientInput(\n            \"+442071838750\",\n            new Dictionary<string, JsonElement>\n            {\n                [\"first_name\"] = JsonSerializer.SerializeToElement(\"Alan\"),\n            }),\n    ]);\n\ntry\n{\n    var response = await messaging.Campaigns.CreateAsync(\n        \"{{projectSlug}}\",\n        request,\n        new RequestOptions { IdempotencyKey = \"september-launch-1\" });\n\n    var campaign = response.Data.Data;\n    Console.WriteLine($\"Campaign ID: {campaign.Id}\");\n    Console.WriteLine($\"Name: {campaign.Name}\");\n    Console.WriteLine($\"Status: {campaign.Status}\");\n    Console.WriteLine($\"Recipient count: {campaign.RecipientCount}\");\n    Console.WriteLine($\"Scheduled at: {campaign.ScheduledAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+    "createCampaign--60032cccd2": {
+      "code": "using System.Text.Json;\nusing Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\nvar request = new CreateCampaignRequest(\n    Name: \"September launch\",\n    TemplateId: \"{{templateId}}\",\n    SenderConfig: new Dictionary<string, JsonElement>\n    {\n        [\"connectionIds\"] = JsonSerializer.SerializeToElement(new[] { \"{{connectionId}}\" }),\n        [\"throughput\"] = JsonSerializer.SerializeToElement(new\n        {\n            ratePerMinute = 20,\n            perConnectionDailyCap = 500,\n        }),\n    },\n    Recipients: [\n        new CampaignRecipientInput(\n            \"+14155550100\",\n            new Dictionary<string, JsonElement>\n            {\n                [\"first_name\"] = JsonSerializer.SerializeToElement(\"Ada\"),\n            }),\n        new CampaignRecipientInput(\n            \"+442079460123\",\n            new Dictionary<string, JsonElement>\n            {\n                [\"first_name\"] = JsonSerializer.SerializeToElement(\"Alan\"),\n            }),\n    ]);\n\ntry\n{\n    var response = await messaging.Campaigns.CreateAsync(\n        \"{{projectSlug}}\",\n        request,\n        new RequestOptions { IdempotencyKey = \"september-launch-1\" });\n\n    var campaign = response.Data.Data;\n    Console.WriteLine($\"Campaign ID: {campaign.Id}\");\n    Console.WriteLine($\"Name: {campaign.Name}\");\n    Console.WriteLine($\"Status: {campaign.Status}\");\n    Console.WriteLine($\"Recipient count: {campaign.RecipientCount}\");\n    Console.WriteLine($\"Scheduled at: {campaign.ScheduledAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/campaigns",
@@ -741,7 +741,7 @@
               }
             },
             {
-              "phone": "+442071838750",
+              "phone": "+442079460123",
               "variables": {
                 "first_name": "Alan"
               }
@@ -2227,6 +2227,18 @@
         }
       }
     },
+    "exportWhatsAppAnalyticsMetrics--1e903f579a": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Analytics.MetricsAsync(\n        new AnalyticsMetricsParameters(\n            ProjectId: \"{{projectId}}\",\n            WindowHours: 24,\n            Format: \"openmetrics\"));\n\n    await File.WriteAllTextAsync(\"metrics.txt\", response.Data);\n    Console.WriteLine(\"Saved metrics.txt\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/analytics/metrics",
+        "query": {
+          "format": "openmetrics",
+          "projectId": "{{projectId}}",
+          "windowHours": 24
+        }
+      }
+    },
     "exportWhatsAppAnalyticsMetrics--connection": {
       "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Analytics.MetricsAsync(\n        new AnalyticsMetricsParameters(\n            ConnectionId: \"{{connectionId}}\",\n            WindowHours: 24,\n            Format: \"prometheus\"));\n\n    await File.WriteAllTextAsync(\"metrics.txt\", response.Data);\n    Console.WriteLine(\"Saved metrics.txt\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
@@ -3613,6 +3625,18 @@
           "end": 1804464000000,
           "projectId": "{{projectId}}",
           "start": 1803859200000
+        }
+      }
+    },
+    "getWhatsAppAnalytics--6e4133c05a": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Analytics.GetAsync(\n        new AnalyticsParameters(\n            ProjectId: \"{{projectId}}\",\n            Start: DateTimeOffset.Parse(\"2026-10-01T00:00:00Z\").ToUnixTimeMilliseconds(),\n            End: DateTimeOffset.Parse(\"2026-10-03T00:00:00Z\").ToUnixTimeMilliseconds()));\n\n    var summary = response.Data.Summary;\n    Console.WriteLine($\"Enabled: {response.Data.Enabled}\");\n    Console.WriteLine($\"Outgoing messages: {summary?.OutgoingMessages}\");\n    Console.WriteLine($\"Incoming messages: {summary?.IncomingMessages}\");\n    Console.WriteLine($\"Send failure rate: {summary?.SendFailureRate}\");\n    Console.WriteLine($\"Reply rate: {summary?.Engagement?.ReplyRate}\");\n    Console.WriteLine($\"Average business response (ms): {summary?.AverageBusinessResponseMs}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/analytics",
+        "query": {
+          "end": 1790985600000,
+          "projectId": "{{projectId}}",
+          "start": 1790812800000
         }
       }
     },
@@ -5599,26 +5623,6 @@
         "idempotencyKey": true
       }
     },
-    "sendMessage--8568973cd2": {
-      "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Messages.SendAsync(\n        \"{{connectionId}}\",\n        new SendMessageRequest(\n            new ConversationReference(PhoneNumber: \"+15550001111\"),\n            new StickerContent(\n                new StickerMessage(\n                    Url: \"https://example.com/wave.png\",\n                    AccessibilityLabel: \"Uma pessoa acenando\"))),\n        new RequestOptions { IdempotencyKey = \"{{sendKey}}\" });\n\n    var message = response.Data.Data;\n    Console.WriteLine($\"Message ID: {message.Id}\");\n    Console.WriteLine($\"Status: {message.Status}\");\n    Console.WriteLine($\"Type: {message.Type}\");\n    Console.WriteLine($\"Conversation ID: {message.Conversation.Id}\");\n    Console.WriteLine($\"Timestamp: {message.Timestamp}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/messaging/{{connectionId}}/messages/send",
-        "query": {},
-        "body": {
-          "conversation": {
-            "phoneNumber": "+15550001111"
-          },
-          "content": {
-            "sticker": {
-              "url": "https://example.com/wave.png",
-              "accessibilityLabel": "Uma pessoa acenando"
-            }
-          }
-        },
-        "idempotencyKey": "{{sendKey}}"
-      }
-    },
     "sendMessage--9a7ef66384": {
       "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Messages.SendAsync(\n        \"{{senderId}}\",\n        new SendMessageRequest(\n            new ConversationReference(PhoneNumber: \"{{recipientPhone}}\"),\n            new TextContent(\"Hello from Polymorfa\")),\n        new RequestOptions { IdempotencyKey = \"quickstart-message-1\" });\n\n    var message = response.Data.Data;\n    Console.WriteLine($\"Message ID: {message.Id}\");\n    Console.WriteLine($\"Status: {message.Status}\");\n    Console.WriteLine($\"Type: {message.Type}\");\n    Console.WriteLine($\"Conversation ID: {message.Conversation.Id}\");\n    Console.WriteLine($\"Timestamp: {message.Timestamp}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
@@ -5634,26 +5638,6 @@
           }
         },
         "idempotencyKey": "quickstart-message-1"
-      }
-    },
-    "sendMessage--a38cbd0ffc": {
-      "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Messages.SendAsync(\n        \"{{connectionId}}\",\n        new SendMessageRequest(\n            new ConversationReference(PhoneNumber: \"+15550001111\"),\n            new StickerContent(\n                new StickerMessage(\n                    Url: \"https://example.com/wave.png\",\n                    AccessibilityLabel: \"A friendly wave\"))),\n        new RequestOptions { IdempotencyKey = \"{{sendKey}}\" });\n\n    var message = response.Data.Data;\n    Console.WriteLine($\"Message ID: {message.Id}\");\n    Console.WriteLine($\"Status: {message.Status}\");\n    Console.WriteLine($\"Type: {message.Type}\");\n    Console.WriteLine($\"Conversation ID: {message.Conversation.Id}\");\n    Console.WriteLine($\"Timestamp: {message.Timestamp}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/messaging/{{connectionId}}/messages/send",
-        "query": {},
-        "body": {
-          "conversation": {
-            "phoneNumber": "+15550001111"
-          },
-          "content": {
-            "sticker": {
-              "url": "https://example.com/wave.png",
-              "accessibilityLabel": "A friendly wave"
-            }
-          }
-        },
-        "idempotencyKey": "{{sendKey}}"
       }
     },
     "sendMessage--b9f5ce4d2d": {
@@ -7431,15 +7415,15 @@
         }
       }
     },
-    "voipPlaceCall--dbe1ed6bf0": {
-      "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Calls.PlaceAsync(\n        new PlaceCallRequest(\n            Connection: \"support\",\n            To: \"+15550100\",\n            Video: false,\n            Exclusive: true,\n            Participant: \"agent-7\"),\n        new RequestOptions { IdempotencyKey = \"call-order-1042\" });\n\n    var call = response.Data.Data;\n    Console.WriteLine($\"Call ID: {call.CallId}\");\n    Console.WriteLine($\"Connection: {call.Connection}\");\n    Console.WriteLine($\"Video: {call.Video}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+    "voipPlaceCall--78a246af5b": {
+      "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Calls.PlaceAsync(\n        new PlaceCallRequest(\n            Connection: \"support\",\n            To: \"+12025550123\",\n            Video: false,\n            Exclusive: true,\n            Participant: \"agent-7\"),\n        new RequestOptions { IdempotencyKey = \"call-order-1042\" });\n\n    var call = response.Data.Data;\n    Console.WriteLine($\"Call ID: {call.CallId}\");\n    Console.WriteLine($\"Connection: {call.Connection}\");\n    Console.WriteLine($\"Video: {call.Video}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/voip/calls",
         "query": {},
         "body": {
           "connection": "support",
-          "to": "+15550100",
+          "to": "+12025550123",
           "video": false,
           "exclusive": true,
           "participant": "agent-7"

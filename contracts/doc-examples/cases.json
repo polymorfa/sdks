@@ -2219,7 +2219,7 @@
       "status": "200",
       "kind": "object",
       "at": "",
-      "fields": ["wsUrl", "region", "kind", "expiresAt"]
+      "fields": ["region", "kind", "expiresAt"]
     }
   },
   {

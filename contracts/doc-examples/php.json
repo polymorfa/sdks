@@ -354,15 +354,15 @@
                 }
             }
         },
-        "checkCall--673e6d5e7c": {
-            "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->voip->check(['connection' => 'support', 'to' => '+15550100']);\n\n    $call = $response->data['data'];\n    $permission = $call['permission'];\n    echo 'Allowed: ', $call['allowed'] ? 'yes' : 'no', \"\\n\";\n    echo 'Refusal: ', $call['refusal'] ?? 'none', \"\\n\";\n    if ($permission !== null) {\n        echo \"Status: {$permission['status']}\\n\";\n        echo 'Expires at: ', $permission['expiresAt'] ?? 'none', \"\\n\";\n    }\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+        "checkCall--3d0398236f": {
+            "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->voip->check([\n        'connection' => 'support',\n        'to' => '+12025550123',\n    ]);\n\n    $call = $response->data['data'];\n    $permission = $call['permission'];\n    echo 'Allowed: ', $call['allowed'] ? 'yes' : 'no', \"\\n\";\n    echo 'Refusal: ', $call['refusal'] ?? 'none', \"\\n\";\n    if ($permission !== null) {\n        echo \"Status: {$permission['status']}\\n\";\n        echo 'Expires at: ', $permission['expiresAt'] ?? 'none', \"\\n\";\n    }\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
             "request": {
                 "method": "POST",
                 "path": "/messaging/voip/calls/check",
                 "query": {},
                 "body": {
                     "connection": "support",
-                    "to": "+15550100"
+                    "to": "+12025550123"
                 }
             }
         },
@@ -458,8 +458,8 @@
                 "idempotencyKey": true
             }
         },
-        "createAudience--43038ed744": {
-            "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\nuse Polymorfa\\RequestOptions;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->audiences->create([\n        'name' => 'September launch',\n        'members' => [\n            [\n                'phone' => '+14155550100',\n                'variables' => ['first_name' => 'Ada', 'plan' => 'pro'],\n            ],\n            ['phone' => '+442071838750', 'variables' => ['first_name' => 'Alan']],\n        ],\n    ], new RequestOptions(idempotencyKey: bin2hex(random_bytes(16))));\n\n    $audience = $response->data['data'];\n    echo \"ID: {$audience['id']}\\n\";\n    echo \"Name: {$audience['name']}\\n\";\n    echo \"Recipient count: {$audience['recipientCount']}\\n\";\n    echo \"Duplicate count: {$audience['duplicateCount']}\\n\";\n    echo \"Invalid count: {$audience['invalidCount']}\\n\";\n    echo \"Created at: {$audience['createdAt']}\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+        "createAudience--ce5ad3896b": {
+            "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\nuse Polymorfa\\RequestOptions;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->audiences->create([\n        'name' => 'September launch',\n        'members' => [\n            [\n                'phone' => '+14155550100',\n                'variables' => ['first_name' => 'Ada', 'plan' => 'pro'],\n            ],\n            ['phone' => '+442079460123', 'variables' => ['first_name' => 'Alan']],\n        ],\n    ], new RequestOptions(idempotencyKey: bin2hex(random_bytes(16))));\n\n    $audience = $response->data['data'];\n    echo \"ID: {$audience['id']}\\n\";\n    echo \"Name: {$audience['name']}\\n\";\n    echo \"Recipient count: {$audience['recipientCount']}\\n\";\n    echo \"Duplicate count: {$audience['duplicateCount']}\\n\";\n    echo \"Invalid count: {$audience['invalidCount']}\\n\";\n    echo \"Created at: {$audience['createdAt']}\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
             "request": {
                 "method": "POST",
                 "path": "/platform/audiences",
@@ -475,7 +475,7 @@
                             }
                         },
                         {
-                            "phone": "+442071838750",
+                            "phone": "+442079460123",
                             "variables": {
                                 "first_name": "Alan"
                             }
@@ -740,8 +740,8 @@
                 "idempotencyKey": true
             }
         },
-        "createCampaign--c798e32547": {
-            "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\nuse Polymorfa\\RequestOptions;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->campaigns->create('{{projectSlug}}', [\n        'name' => 'September launch',\n        'templateId' => '{{templateId}}',\n        'recipients' => [\n            ['phone' => '+14155550100', 'variables' => ['first_name' => 'Ada']],\n            ['phone' => '+442071838750', 'variables' => ['first_name' => 'Alan']],\n        ],\n        'senderConfig' => [\n            'connectionIds' => ['{{connectionId}}'],\n            'throughput' => ['ratePerMinute' => 20, 'perConnectionDailyCap' => 500],\n        ],\n    ], new RequestOptions(idempotencyKey: 'september-launch-1'));\n\n    $campaign = $response->data['data'];\n    echo \"ID: {$campaign['id']}\\n\";\n    echo \"Name: {$campaign['name']}\\n\";\n    echo \"Status: {$campaign['status']}\\n\";\n    echo \"Recipient count: {$campaign['recipientCount']}\\n\";\n    echo 'Scheduled at: ', $campaign['scheduledAt'] ?? 'none', \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+        "createCampaign--60032cccd2": {
+            "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\nuse Polymorfa\\RequestOptions;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->campaigns->create('{{projectSlug}}', [\n        'name' => 'September launch',\n        'templateId' => '{{templateId}}',\n        'recipients' => [\n            ['phone' => '+14155550100', 'variables' => ['first_name' => 'Ada']],\n            ['phone' => '+442079460123', 'variables' => ['first_name' => 'Alan']],\n        ],\n        'senderConfig' => [\n            'connectionIds' => ['{{connectionId}}'],\n            'throughput' => ['ratePerMinute' => 20, 'perConnectionDailyCap' => 500],\n        ],\n    ], new RequestOptions(idempotencyKey: 'september-launch-1'));\n\n    $campaign = $response->data['data'];\n    echo \"ID: {$campaign['id']}\\n\";\n    echo \"Name: {$campaign['name']}\\n\";\n    echo \"Status: {$campaign['status']}\\n\";\n    echo \"Recipient count: {$campaign['recipientCount']}\\n\";\n    echo 'Scheduled at: ', $campaign['scheduledAt'] ?? 'none', \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
             "request": {
                 "method": "POST",
                 "path": "/messaging/projects/{{projectSlug}}/campaigns",
@@ -757,7 +757,7 @@
                             }
                         },
                         {
-                            "phone": "+442071838750",
+                            "phone": "+442079460123",
                             "variables": {
                                 "first_name": "Alan"
                             }
@@ -2315,6 +2315,18 @@
                 }
             }
         },
+        "exportWhatsAppAnalyticsMetrics--1e903f579a": {
+            "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->analytics->metrics([\n        'projectId' => '{{projectId}}',\n        'windowHours' => 24,\n        'format' => 'openmetrics',\n    ]);\n\n    echo $response->data;\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+            "request": {
+                "method": "GET",
+                "path": "/platform/analytics/metrics",
+                "query": {
+                    "projectId": "{{projectId}}",
+                    "windowHours": 24,
+                    "format": "openmetrics"
+                }
+            }
+        },
         "exportWhatsAppAnalyticsMetrics--connection": {
             "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->analytics->metrics([\n        'connectionId' => '{{connectionId}}',\n        'windowHours' => 24,\n        'format' => 'prometheus',\n    ]);\n\n    echo $response->data;\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
             "request": {
@@ -3701,6 +3713,18 @@
                     "projectId": "{{projectId}}",
                     "start": 1803859200000,
                     "end": 1804464000000
+                }
+            }
+        },
+        "getWhatsAppAnalytics--6e4133c05a": {
+            "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->analytics->get([\n        'projectId' => '{{projectId}}',\n        'start' => 1790812800000,\n        'end' => 1790985600000,\n    ]);\n\n    $whatsAppAnalytics = $response->data;\n    $summary = $whatsAppAnalytics['summary'];\n    echo 'Enabled: ', $whatsAppAnalytics['enabled'] ? 'yes' : 'no', \"\\n\";\n    if ($summary !== null) {\n        echo \"Outgoing messages: {$summary['outgoingMessages']}\\n\";\n        echo \"Incoming messages: {$summary['incomingMessages']}\\n\";\n        echo 'Send failure rate: ', $summary['sendFailureRate'] ?? 'none', \"\\n\";\n        echo 'Engagement reply rate: ', $summary['engagement']['replyRate'] ?? 'none', \"\\n\";\n        printf(\n            \"Average business response ms: %s\\n\",\n            $summary['averageBusinessResponseMs'] ?? 'none',\n        );\n    }\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+            "request": {
+                "method": "GET",
+                "path": "/platform/analytics",
+                "query": {
+                    "projectId": "{{projectId}}",
+                    "start": 1790812800000,
+                    "end": 1790985600000
                 }
             }
         },
@@ -5706,26 +5730,6 @@
                 "idempotencyKey": true
             }
         },
-        "sendMessage--8568973cd2": {
-            "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\nuse Polymorfa\\RequestOptions;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->messages->send('{{connectionId}}', [\n        'conversation' => ['phoneNumber' => '+15550001111'],\n        'content' => [\n            'sticker' => [\n                'url' => 'https://example.com/wave.png',\n                'accessibilityLabel' => 'Uma pessoa acenando',\n            ],\n        ],\n    ], new RequestOptions(idempotencyKey: '{{sendKey}}'));\n\n    $message = $response->data['data'];\n    if (isset($message['id'])) {\n        echo \"ID: {$message['id']}\\n\";\n        echo \"Status: {$message['status']}\\n\";\n        echo \"Type: {$message['type']}\\n\";\n        echo \"Conversation ID: {$message['conversation']['id']}\\n\";\n        echo \"Timestamp: {$message['timestamp']}\\n\";\n    } else {\n        echo \"Request ID: {$message['requestId']}\\n\";\n    }\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
-            "request": {
-                "method": "POST",
-                "path": "/messaging/{{connectionId}}/messages/send",
-                "query": {},
-                "body": {
-                    "conversation": {
-                        "phoneNumber": "+15550001111"
-                    },
-                    "content": {
-                        "sticker": {
-                            "url": "https://example.com/wave.png",
-                            "accessibilityLabel": "Uma pessoa acenando"
-                        }
-                    }
-                },
-                "idempotencyKey": true
-            }
-        },
         "sendMessage--9a7ef66384": {
             "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\nuse Polymorfa\\RequestOptions;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->messages->send('{{senderId}}', [\n        'conversation' => ['phoneNumber' => '{{recipientPhone}}'],\n        'content' => ['text' => 'Hello from Polymorfa'],\n    ], new RequestOptions(idempotencyKey: 'quickstart-message-1'));\n\n    $message = $response->data['data'];\n    if (isset($message['id'])) {\n        echo \"ID: {$message['id']}\\n\";\n        echo \"Status: {$message['status']}\\n\";\n        echo \"Type: {$message['type']}\\n\";\n        echo \"Conversation ID: {$message['conversation']['id']}\\n\";\n        echo \"Timestamp: {$message['timestamp']}\\n\";\n    } else {\n        echo \"Request ID: {$message['requestId']}\\n\";\n    }\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
             "request": {
@@ -5738,26 +5742,6 @@
                     },
                     "content": {
                         "text": "Hello from Polymorfa"
-                    }
-                },
-                "idempotencyKey": true
-            }
-        },
-        "sendMessage--a38cbd0ffc": {
-            "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\nuse Polymorfa\\RequestOptions;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->messages->send('{{connectionId}}', [\n        'conversation' => ['phoneNumber' => '+15550001111'],\n        'content' => [\n            'sticker' => [\n                'url' => 'https://example.com/wave.png',\n                'accessibilityLabel' => 'A friendly wave',\n            ],\n        ],\n    ], new RequestOptions(idempotencyKey: '{{sendKey}}'));\n\n    $message = $response->data['data'];\n    if (isset($message['id'])) {\n        echo \"ID: {$message['id']}\\n\";\n        echo \"Status: {$message['status']}\\n\";\n        echo \"Type: {$message['type']}\\n\";\n        echo \"Conversation ID: {$message['conversation']['id']}\\n\";\n        echo \"Timestamp: {$message['timestamp']}\\n\";\n    } else {\n        echo \"Request ID: {$message['requestId']}\\n\";\n    }\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
-            "request": {
-                "method": "POST",
-                "path": "/messaging/{{connectionId}}/messages/send",
-                "query": {},
-                "body": {
-                    "conversation": {
-                        "phoneNumber": "+15550001111"
-                    },
-                    "content": {
-                        "sticker": {
-                            "url": "https://example.com/wave.png",
-                            "accessibilityLabel": "A friendly wave"
-                        }
                     }
                 },
                 "idempotencyKey": true
@@ -7590,15 +7574,15 @@
                 }
             }
         },
-        "voipPlaceCall--dbe1ed6bf0": {
-            "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\nuse Polymorfa\\RequestOptions;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->voip->place([\n        'connection' => 'support',\n        'to' => '+15550100',\n        'video' => false,\n        'exclusive' => true,\n        'participant' => 'agent-7',\n    ], new RequestOptions(idempotencyKey: 'call-order-1042'));\n\n    $call = $response->data['data'];\n    echo \"Call ID: {$call['callId']}\\n\";\n    echo \"Connection: {$call['connection']}\\n\";\n    echo 'Video: ', $call['video'] ? 'yes' : 'no', \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+        "voipPlaceCall--78a246af5b": {
+            "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\nuse Polymorfa\\RequestOptions;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->voip->place([\n        'connection' => 'support',\n        'to' => '+12025550123',\n        'video' => false,\n        'exclusive' => true,\n        'participant' => 'agent-7',\n    ], new RequestOptions(idempotencyKey: 'call-order-1042'));\n\n    $call = $response->data['data'];\n    echo \"Call ID: {$call['callId']}\\n\";\n    echo \"Connection: {$call['connection']}\\n\";\n    echo 'Video: ', $call['video'] ? 'yes' : 'no', \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
             "request": {
                 "method": "POST",
                 "path": "/messaging/voip/calls",
                 "query": {},
                 "body": {
                     "connection": "support",
-                    "to": "+15550100",
+                    "to": "+12025550123",
                     "video": false,
                     "exclusive": true,
                     "participant": "agent-7"
