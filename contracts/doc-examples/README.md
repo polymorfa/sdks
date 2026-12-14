@@ -41,3 +41,35 @@ It installs the published `0.1.0` package from its public registry. Every progra
 compiles, or passes the strictest standard type checker for the language, and is
 then run against a local recording server. The recorded method, path, query, body
 and idempotency key equal the case.
+
+## Output format
+
+`contracts/doc-examples/<language>.json`:
+
+```json
+{
+  "language": "go",
+  "package": "github.com/polymorfa/sdks/packages/go",
+  "version": "0.1.0",
+  "install": "go get github.com/polymorfa/sdks/packages/go@v0.1.0",
+  "examples": {
+    "sendMessage": {
+      "code": "package main\n…",
+      "request": {
+        "method": "POST",
+        "path": "/messaging/{{connection}}/messages/send",
+        "query": {},
+        "body": {},
+        "idempotencyKey": true
+      }
+    }
+  },
+  "omitted": { "someOperation": "Why the published package cannot make this request." }
+}
+```
+
+`request` is what the recording server received, with placeholders decoded.
+`examples` and `omitted` together hold every case. Keys are sorted.
+`node scripts/doc-examples/<language>/generate.mjs` writes the file, `--check`
+fails when the committed file is stale, and `--verify` compiles and runs every
+program. `<language>` is `typescript`, `python`, `go`, `php`, `dotnet` or `rust`.
