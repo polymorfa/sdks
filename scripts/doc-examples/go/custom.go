@@ -95,7 +95,8 @@ func eventStream(p *program, in *inputs) error {
 	p.line("// Stop after three events. Remove the limit to keep listening.\nreceived := 0")
 	p.line("for item, err := range stream.Items(ctx) {")
 	p.check()
-	p.line(`fmt.Printf("Event ID: %%s, type: %%s, cursor: %%s\n", item.Event.ID, item.Event.Type, item.Cursor)
+	p.line(`fmt.Printf("Event ID: %%s, type: %%s, cursor: %%s\n",
+item.Event.ID, item.Event.Type, item.Cursor)
 received++
 if received == 3 {
 break

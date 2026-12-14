@@ -212,7 +212,7 @@ func printable(t types.Type) bool {
 
 func (p *program) object(base string, t types.Type) {
 	if _, ok := t.Underlying().(*types.Map); ok {
-		p.payload(base, "fmt.Printf(\"%s: %%s\\n\", %s[%q])\n")
+		p.payload(base)
 		return
 	}
 	fields := p.fields(t)
@@ -220,11 +220,7 @@ func (p *program) object(base string, t types.Type) {
 		fields, base = p.nested(base, t)
 	}
 	if len(fields) == 0 {
-		done := "Done"
-		if p.c.Method == "DELETE" {
-			done = "Deleted"
-		}
-		p.line("fmt.Println(\"%s. HTTP status:\", response.Metadata.Status)", done)
+		p.succeeded()
 		return
 	}
 	if len(fields) > 1 && strings.Contains(base, ".") {
@@ -259,18 +255,32 @@ func (p *program) nested(base string, t types.Type) ([]shown, string) {
 	return out[:min(len(out), 6)], base
 }
 
-// payload prints fields of a response the SDK types as an open JSON object.
-func (p *program) payload(base, format string) {
+// payload prints fields of a response the SDK types as an open JSON object. When
+// the API describes none, it can hold a signed URL, so nothing is printed.
+func (p *program) payload(base string) {
+	fields := slices.DeleteFunc(slices.Clone(p.c.Read.Fields), func(f string) bool {
+		return secret.MatchString(f) || strings.Contains(f, ".")
+	})
+	if len(fields) == 0 {
+		if p.c.Method == "GET" {
+			p.line("// %s holds each field as raw JSON.", base)
+		}
+		p.succeeded()
+		return
+	}
 	name := p.reserve("result")
 	p.line("%s := %s", name, base)
-	for _, f := range p.c.Read.Fields {
-		if !secret.MatchString(f) && !strings.Contains(f, ".") {
-			p.line("%s", strings.TrimSuffix(fmt.Sprintf(format, label(f, true), name, f), "\n"))
-		}
+	for _, f := range fields {
+		p.line("fmt.Printf(%q, %s[%q])", label(f, true)+": %s\n", name, f)
 	}
-	if len(p.c.Read.Fields) == 0 {
-		p.line("for field, value := range %s {\nfmt.Printf(\"%%s: %%s\\n\", field, value)\n}", name)
+}
+
+func (p *program) succeeded() {
+	text := "Request succeeded."
+	if p.c.Method == "DELETE" {
+		text = "Deleted."
 	}
+	p.line("fmt.Println(\"%s HTTP status:\", response.Metadata.Status)", text)
 }
 
 // printAll writes a labelled line for each field. Fields the API can leave out
@@ -301,7 +311,11 @@ func (p *program) printAll(base string, fields []shown, prefix string, first boo
 		if t.String() == "encoding/json.RawMessage" {
 			p.line("fmt.Printf(%q, %s)", text+" %s\n", expr)
 		} else {
-			p.line("fmt.Println(%q, %s)", text, expr)
+			gap := " "
+			if len(text)+len(expr) > 74 {
+				gap = "\n"
+			}
+			p.line("fmt.Println(%q,%s%s)", text, gap, expr)
 		}
 	}
 	if open != "" {
@@ -377,7 +391,7 @@ func (p *program) list(base string, t types.Type) error {
 		}
 		text := fmt.Sprintf("fmt.Printf(%q, %s)", strings.Join(verbs, ", ")+"\n", strings.Join(args, ", "))
 		if len(text) > 90 {
-			text = fmt.Sprintf("fmt.Printf(%q,\n%s)", strings.Join(verbs, ", ")+"\n", strings.Join(args, ", "))
+			text = fmt.Sprintf("fmt.Printf(%q,\n%s)", strings.Join(verbs, ", ")+"\n", wrap(args))
 		}
 		p.line("%s", text)
 	}
@@ -388,6 +402,26 @@ func (p *program) list(base string, t types.Type) error {
 	p.printAll(item, optional, prefix, prefix == "")
 	p.line("}")
 	return nil
+}
+
+// wrap breaks arguments inside a loop before they pass 100 columns.
+func wrap(args []string) string {
+	var b strings.Builder
+	used := 12
+	for i, arg := range args {
+		switch {
+		case i == 0:
+		case used+len(arg)+2 > 98:
+			b.WriteString(",\n")
+			used = 12
+		default:
+			b.WriteString(", ")
+			used += 2
+		}
+		b.WriteString(arg)
+		used += len(arg)
+	}
+	return b.String()
 }
 
 func verb(t types.Type) string {

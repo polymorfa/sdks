@@ -83,6 +83,18 @@ func (s *sampler) reply(c requestCase, request echo, lib *sdk, result types.Type
 		v := s.sample(root, child(media, "schema"), request, "", 0)
 		if undescribed(v) {
 			v = wire(lib, result, 0)
+			// An open JSON object in the SDK says nothing about the shape.
+			if o, ok := v.(*object); ok && strings.Contains(lib.typeName(result), "PlatformPayload") {
+				data := o.values["data"]
+				_, list := data.([]any)
+				switch {
+				case c.Read.Kind == "list" && c.Read.At == "data" && !list:
+					o.set("data", []any{data})
+				case c.OperationID == "getMediaUrl":
+					// The API returns the address itself.
+					o.set("data", "https://example.com/media")
+				}
+			}
 		}
 		r.Body = encodeJSON(v)
 		return r, nil

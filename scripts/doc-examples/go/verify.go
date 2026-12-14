@@ -206,6 +206,9 @@ func judge(routes router, c requestCase, o harness.Outcome) result {
 	if c.Key == "" && c.Accepts != (got.IdempotencyKey != "") {
 		return fail("idempotency key sent: %t, accepted: %t", got.IdempotencyKey != "", c.Accepts)
 	}
+	if strings.Contains(o.Failure, "returned invalid JSON") {
+		return fail("the SDK decodes data as a JSON object and the API returns another type, so the call always fails: %s", o.Failure)
+	}
 	if o.Failure != "" {
 		return fail("the program cannot read the documented response: %s", o.Failure)
 	}
