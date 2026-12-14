@@ -11,7 +11,8 @@ request the customer guides make. The docs site and the Console show them.
 | `<language>.json` | Generated programs, keyed by case `id`, with the request each one sent. |
 
 Rebuild with `node scripts/doc-examples-cases.mjs`, then run each language
-generator in `scripts/doc-examples/<language>/`.
+generator in `scripts/doc-examples/<language>/`. Check the requests with
+`node --test scripts/doc-examples-cases.test.mjs`.
 
 ## Writing a request
 
@@ -31,6 +32,8 @@ has these optional keys:
   valid value, so the script checks the rest of the request around it. Two IDs of
   the same kind are numbered: `{{productId1}}`, `{{productId2}}`.
 - A secret the customer supplies is a placeholder: `{{webhookSecret}}`.
+- An operation whose body is a file has no `body`. `contentType` in the case names
+  the format.
 - Phone numbers are in `+1 202 555 01xx`. Domains are `example.com`.
 
 ## What `read` means
@@ -43,7 +46,7 @@ when the response has fewer.
 | `status` | The success status.                                                                         |
 | `kind`   | `object`, `list`, `empty` for no body, or a content type for a response that is not JSON.   |
 | `at`     | Where the object or the array is, from the response root: `data`, `data.products` or `""`.  |
-| `fields` | Fields of the object, or of each list item. A list of plain values has no fields.           |
+| `fields` | Fields of the object, or of each list item. Empty when the contract does not describe any.  |
 | `next`   | Only on a list with more pages: where the next page's cursor is, such as `page.nextCursor`. |
 
 A field can be a dotted path when the value sits in a nested object, for example
@@ -51,10 +54,15 @@ A field can be a dotted path when the value sits in a nested object, for example
 absent in a real response, so a program guards each step. `next` is optional to
 use: a program may print it or page with it.
 
+The contract leaves some Platform responses untyped, such as the one from
+`listProjects`, and some lists hold plain values. Their `fields` is `[]`. A
+program loops over a list and prints each item. For an object it prints that the
+request succeeded, not the value, because an upload response holds a signed URL.
+
 `read` never holds a secret, token or key value. For an operation that creates
 one, it has the ID, prefix or expiry instead, and the program never prints the
-secret. A pairing or QR code is there to be shown to the person who links the
-phone, so a program may print it. The script rejects a field that is not in the
+secret. A pairing code, a QR code and an invitation URL are there to be given to
+the person who links the phone, so a program may print them. The script rejects a field that is not in the
 response schema or that looks like a secret.
 
 ## What a program looks like

@@ -15682,7 +15682,7 @@
     "pages": ["get-started/quickstart"]
   },
   {
-    "id": "getQuickLink--65a3716d31",
+    "id": "getQuickLink--398e98529f",
     "operationId": "getQuickLink",
     "family": "platform",
     "method": "GET",
@@ -15696,7 +15696,7 @@
       "dotnet": "MessagingClient.QuickLinks.RetrieveAsync",
       "rust": "MessagingClient.quick_links.retrieve"
     },
-    "pathParams": { "id": "ql_0c1d8f2a3b4c5d6e7f80" },
+    "pathParams": { "id": "{{quicklinkId}}" },
     "query": {},
     "acceptsIdempotencyKey": false,
     "read": {
@@ -15705,7 +15705,11 @@
       "at": "data",
       "fields": ["id", "status", "connection", "connectedAt", "errorCode"]
     },
-    "pages": ["get-started/quickstart"]
+    "pages": [
+      "connections/quicklink",
+      "get-started/quickstart",
+      "pt-br/connections/quicklink"
+    ]
   },
   {
     "id": "listPlatformConnections--4165ef16a9",
@@ -15731,7 +15735,11 @@
       "at": "data",
       "fields": ["connectionId", "name", "phone", "status", "lastActiveAt"]
     },
-    "pages": ["get-started/quickstart"]
+    "pages": [
+      "get-started/quickstart",
+      "pt-br/testing/test-connections",
+      "testing/test-connections"
+    ]
   },
   {
     "id": "createProjectWebhook--a3787acec9",
@@ -15805,7 +15813,7 @@
     "pages": ["get-started/quickstart"]
   },
   {
-    "id": "createQuickLink--b2e71a277c",
+    "id": "createQuickLink--457806f7ec",
     "operationId": "createQuickLink",
     "family": "platform",
     "method": "POST",
@@ -15822,7 +15830,7 @@
     "pathParams": {},
     "query": {},
     "body": {
-      "projectId": "00000000-0000-4000-8000-000000000001",
+      "projectId": "{{projectId}}",
       "externalId": "crm-account-42",
       "configuration": { "methods": ["qr", "pairing"] }
     },
@@ -15835,32 +15843,6 @@
       "fields": ["id", "url", "connection", "expiresAt"]
     },
     "pages": ["connections/quicklink"]
-  },
-  {
-    "id": "getQuickLink--398e98529f",
-    "operationId": "getQuickLink",
-    "family": "platform",
-    "method": "GET",
-    "path": "/platform/quicklinks/{id}",
-    "summary": "Read QuickLink status",
-    "sdk": {
-      "typescript": "MessagingClient.quickLinks.retrieve",
-      "go": "MessagingClient.QuickLinks.Retrieve",
-      "python": "AsyncMessagingClient.quick_links.retrieve",
-      "php": "MessagingClient::$quickLinks->retrieve",
-      "dotnet": "MessagingClient.QuickLinks.RetrieveAsync",
-      "rust": "MessagingClient.quick_links.retrieve"
-    },
-    "pathParams": { "id": "{{quicklinkId}}" },
-    "query": {},
-    "acceptsIdempotencyKey": false,
-    "read": {
-      "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["id", "status", "connection", "connectedAt", "errorCode"]
-    },
-    "pages": ["connections/quicklink", "pt-br/connections/quicklink"]
   },
   {
     "id": "cancelQuickLink--334730ae16",
@@ -16054,7 +16036,7 @@
     "pages": ["connections/new-chat-cap"]
   },
   {
-    "id": "getUserDevices--7eb1e57628",
+    "id": "getUserDevices--2c8ac77809",
     "operationId": "getUserDevices",
     "family": "messaging",
     "method": "GET",
@@ -16070,7 +16052,7 @@
     },
     "pathParams": {
       "connection": "{{connection}}",
-      "contactId": "5511999999999"
+      "contactId": "{{contactId}}"
     },
     "query": {},
     "acceptsIdempotencyKey": false,
@@ -16320,7 +16302,7 @@
     "pages": ["messaging/flows", "pt-br/messaging/flows"]
   },
   {
-    "id": "listChatMessages--e86f0b74ad",
+    "id": "listChatMessages--eb5a93c58b",
     "operationId": "listChatMessages",
     "family": "messaging",
     "method": "GET",
@@ -16336,7 +16318,7 @@
     },
     "pathParams": {
       "connection": "support-line",
-      "conversation": "739182640518203"
+      "conversation": "{{conversationId}}"
     },
     "query": { "limit": 50, "direction": "inbound", "types": "text,image" },
     "acceptsIdempotencyKey": false,
@@ -17041,7 +17023,7 @@
     "pages": ["campaigns/opt-outs", "pt-br/campaigns/opt-outs"]
   },
   {
-    "id": "updateStopConfirmationSettings--1591921cc1",
+    "id": "updateStopConfirmationSettings--a6b5f9e2b1",
     "operationId": "updateStopConfirmationSettings",
     "family": "platform",
     "method": "PUT",
@@ -17058,7 +17040,7 @@
     "pathParams": {},
     "query": {},
     "body": {
-      "teamId": "019d0000-0000-7000-8000-000000000002",
+      "teamId": "{{teamId}}",
       "revision": 0,
       "enabled": false,
       "locale": null
@@ -17789,7 +17771,7 @@
     "pages": ["customers/index"]
   },
   {
-    "id": "createCustomerPairingLink--fec70dad00",
+    "id": "createCustomerPairingLink--697bc3e6ba",
     "operationId": "createCustomerPairingLink",
     "family": "platform",
     "method": "POST",
@@ -17806,7 +17788,7 @@
     "pathParams": { "customerId": "{{customerId}}" },
     "query": {},
     "body": {
-      "projectId": "00000000-0000-4000-8000-000000000001",
+      "projectId": "{{projectId}}",
       "expectedPhone": "+15551234567",
       "methods": ["qr", "phone"]
     },
@@ -18017,32 +17999,6 @@
       "fields": ["id", "name", "priority"]
     },
     "pages": ["billing/spending-budgets"]
-  },
-  {
-    "id": "listPlatformConnections--4165ef16a9",
-    "operationId": "listPlatformConnections",
-    "family": "platform",
-    "method": "GET",
-    "path": "/platform/connections",
-    "summary": "List connections",
-    "sdk": {
-      "typescript": "Client.connections.list",
-      "go": "TeamClient.Connections.List",
-      "python": "AsyncClient.connections.list",
-      "php": "Client::connections.list",
-      "dotnet": "TeamClient.Connections.ListAsync",
-      "rust": "MessagingClient.connections.list"
-    },
-    "pathParams": {},
-    "query": { "projectId": "{{projectId}}" },
-    "acceptsIdempotencyKey": false,
-    "read": {
-      "status": "200",
-      "kind": "list",
-      "at": "data",
-      "fields": ["connectionId", "name", "phone", "status", "lastActiveAt"]
-    },
-    "pages": ["pt-br/testing/test-connections", "testing/test-connections"]
   },
   {
     "id": "startPlatformConnection--892f66b61f",
@@ -18622,7 +18578,7 @@
     "pages": ["development/operations"]
   },
   {
-    "id": "createQuickLink--9817153d04",
+    "id": "createQuickLink--186784a820",
     "operationId": "createQuickLink",
     "family": "platform",
     "method": "POST",
@@ -18638,7 +18594,7 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "projectId": "00000000-0000-4000-8000-000000000001" },
+    "body": { "projectId": "{{projectId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
     "read": {
