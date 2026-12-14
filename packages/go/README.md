@@ -65,7 +65,7 @@ events.
 | `NewProjectClient` | The same resources, limited to one project | Team API key or project token |
 | `NewCallsClient` | Live call audio and video | Team API key, project token or client token |
 | `NewTeamCallRetentionClient` | Call data retention | Team API key or project token |
-| `NewBridgeClient` | The Graph-compatible API | Project token |
+| `NewBridgeClient` | Finding the regional Bridge socket for a project | Project token |
 | `NewSystemClient` | Health and version checks | None |
 
 `team.Project(id)` returns a project client that shares the team client's
