@@ -8,6 +8,7 @@ const DIR = resolve(import.meta.dirname, "../contracts/doc-examples");
 const text = (name) => readFileSync(resolve(DIR, name), "utf8");
 const requests = JSON.parse(text("requests.json"));
 const guides = JSON.parse(text("guides.json"));
+const variants = JSON.parse(text("console.json"));
 const { cases, errors } = build();
 
 const PLACEHOLDER = /^\{\{[A-Za-z0-9_]+\}\}$/;
@@ -30,6 +31,7 @@ const inputs = ({ pathParams, query, body, idempotencyKey }) => ({
 });
 const all = [
   ...Object.entries(requests).map(([id, request]) => [id, request]),
+  ...variants.map((variant) => [variant.id, variant]),
   ...guides.map((guide) => [`guide ${guide.operationId}`, guide]),
 ];
 

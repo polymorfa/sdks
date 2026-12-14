@@ -7,6 +7,7 @@
 // Inputs, both edited by hand or by a sync:
 //   contracts/doc-examples/requests.json   one realistic request per operation
 //   contracts/doc-examples/guides.json     the requests the customer guides make
+//   contracts/doc-examples/console.json    requests the Console shows for one specific action
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
@@ -447,6 +448,7 @@ export function problems(entry, request) {
 export function build() {
   const requests = read(`${DIR}/requests.json`);
   const guides = read(`${DIR}/guides.json`);
+  const variants = read(`${DIR}/console.json`);
   const errors = [],
     cases = [];
   const add = (id, entry, source, extra = {}) => {
@@ -509,6 +511,11 @@ export function build() {
   for (const id of Object.keys(requests))
     if (!covered.some((entry) => entry.operationId === id))
       errors.push(`${id}: not a covered operation`);
+  for (const { id, operationId, ...request } of variants) {
+    const entry = covered.find((item) => item.operationId === operationId);
+    if (entry) add(id, entry, request);
+    else errors.push(`console ${id}: not a covered operation`);
+  }
   for (const guide of guides) {
     const entry = covered.find(
       (item) => item.operationId === guide.operationId,
