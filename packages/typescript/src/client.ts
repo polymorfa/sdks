@@ -32,6 +32,7 @@ import { CampaignsResource } from "./platform/campaigns.js";
 import { ProjectCampaignsResource } from "./platform/project-campaigns.js";
 import { AudienceProfilesResource } from "./platform/audience-profiles.js";
 import { FeatureTermsResource } from "./platform/feature-terms.js";
+import { DataRightsResource } from "./platform/data-rights.js";
 import { SignalCustodyResource } from "./platform/signal-custody.js";
 import { CustomersResource } from "./platform/customers.js";
 import {
@@ -101,6 +102,7 @@ export interface TeamControlPlaneResources {
   readonly customers: CustomersResource;
   /** Terms that some features require before they can be turned on. */
   readonly featureTerms: FeatureTermsResource;
+  readonly data: DataRightsResource;
   readonly members: MembersResource;
   readonly teams: TeamsResource;
   readonly media: MediaResource;
@@ -239,6 +241,7 @@ class ClientImplementation implements ClientBase<ClientOwner> {
         audienceSegments: new AudienceSegmentsResource(this.#transport),
         customers: new CustomersResource(this.#transport),
         featureTerms: new FeatureTermsResource(this.#transport),
+        data: new DataRightsResource(this.#transport),
         members: new MembersResource(this.#transport),
         teams: new TeamsResource(this.#transport),
         media: new MediaResource(this.#transport),

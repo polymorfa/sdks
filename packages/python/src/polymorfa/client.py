@@ -24,6 +24,7 @@ from .cloud_graph import CloudCatalogs, CloudMarketing, FlowEncryption
 from .customers import Customers
 from .direct_media import HistorySync, WhatsAppMedia
 from .errors import ConfigurationError
+from .data_rights import DataRights
 from .feature_terms import FeatureTerms
 from .flows import Flows
 from .functions import Functions
@@ -248,6 +249,7 @@ class AsyncClient:
     opt_outs: OptOuts
     customers: Customers
     feature_terms: FeatureTerms
+    data: DataRights
     teams: Teams
     members: Members
     api_keys: ApiKeys
@@ -311,6 +313,7 @@ class AsyncClient:
             ("audiences", Audiences),
             ("customers", Customers),
             ("feature_terms", FeatureTerms),
+            ("data", DataRights),
             ("call_retention", CallRetentions),
             ("call_policy", CallPolicies),
             ("call_opt_outs", CallOptOuts),

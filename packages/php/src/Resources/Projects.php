@@ -111,6 +111,12 @@ final class Projects extends Resource
         /** @var ApiResponse<array{data:CreatedProject}> */
         return $this->request('POST', '/platform/projects', $body, options:$options);
     }
+    /** @return ApiResponse<array{data:array<string,mixed>}> */
+    public function delete(string $projectId, ?RequestOptions $options = null): ApiResponse
+    {
+        /** @var ApiResponse<array{data:array<string,mixed>}> */
+        return $this->request('DELETE', self::path($projectId), options:$options);
+    }
     /** @return ApiResponse<array{data:list<MergeCandidate>}> */
     public function listHybridMergeCandidates(string $projectId, ?RequestOptions $options = null): ApiResponse
     {

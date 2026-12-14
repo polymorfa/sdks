@@ -12,7 +12,7 @@
     "platform": {
       "sourcePath": "apps/api/docs/openapi.management.json",
       "snapshotPath": "contracts/openapi.platform.json",
-      "sha256": "aa9c8dbee53e2bbc84ec934cb878e2a616efa0e7143bdc78a408761732f96048"
+      "sha256": "4db85910cd931f729d340c67b39966514363de3ad3dee3b864d22e61a09ad2b9"
     }
   }
 }
