@@ -1,0 +1,7 @@
+parameters:
+    level: max
+    phpVersion: 80200
+    paths:
+        - .work/programs
+    parallel:
+        maximumNumberOfProcesses: 4
