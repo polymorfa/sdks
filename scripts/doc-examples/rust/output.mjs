@@ -58,6 +58,17 @@ function printable(type, model) {
   return undefined;
 }
 
+/** The variants of a value that is one of several printable types, such as a unit. */
+function unionOf(type, model) {
+  const shape = type.kind === "path" ? model.shape(type) : undefined;
+  if (shape?.kind !== "enum" || !shape.container.untagged) return undefined;
+  const arms = shape.variants.map(({ name, style, fields }) => ({
+    name,
+    format: style === "tuple" ? printable(fields[0].type, model) : undefined,
+  }));
+  return arms.every(({ format }) => format) ? arms : undefined;
+}
+
 /** Find a JSON field in a struct, through flattened parts. */
 function field(type, wire, model) {
   const shape = type.kind === "path" ? model.shape(type) : undefined;
@@ -112,8 +123,9 @@ const scalars = (type, wanted, model) =>
     const { type: inner, optional } = unwrapOption(found.type);
     const format = printable(inner, model);
     const isFlag = inner.name === "bool";
-    if (!format || (SECRET.test(wire.split(".").at(-1)) && !isFlag)) return [];
-    return [{ ...found, wire: shortWire(wire), type: inner, optional, format }];
+    const union = format ? undefined : unionOf(inner, model);
+    if (!(format || union) || (SECRET.test(wire.split(".").at(-1)) && !isFlag)) return [];
+    return [{ ...found, wire: shortWire(wire), type: inner, optional, format, union }];
   });
 
 /** Fields to show when the case names none that the model has. */
@@ -159,6 +171,16 @@ function printObject(base, fields) {
         ...printObject(item.guard.name, same),
         "}",
       );
+    } else if (item.union) {
+      const value = variable(item.path);
+      const name = item.imports.type(item.type.id);
+      const arms = (on) =>
+        `match ${on} { ${item.union.map((arm) => `${name}::${arm.name}(${value}) => println!("${label(item.wire)}: ${arm.format === "{}" ? `{${value}}` : `{${value}:?}`}"),`).join("\n")} }`;
+      lines.push(
+        item.optional
+          ? `if let Some(${value}) = &${base}.${item.path} { ${arms(value)} }`
+          : arms(`&${base}.${item.path}`),
+      );
     } else if (!item.optional)
       lines.push(`println!("${name}: ${item.format}", ${base}.${item.path});`);
     else {
@@ -178,6 +200,7 @@ function printItem(base, fields) {
   const inline = fields.filter(
     (item) =>
       !item.guard &&
+      !item.union &&
       (!item.optional || (item.type.name === "String" && item.optional === 1)),
   );
   const rest = fields.filter((item) => !inline.includes(item));
@@ -291,7 +314,7 @@ export function show(value, depth = 0) {
     const name = nounFor(item.name ?? "", "item");
     if (printable(item, model))
       return [`for ${singular(name === "string" ? "item" : name)} in ${by}${base} {`, `println!("${printable(item, model)}", ${singular(name === "string" ? "item" : name)});`, "}"];
-    const chosen = pick(item, fields, model);
+    const chosen = pick(item, fields, model).map((one) => ({ ...one, imports }));
     if (model.shape(item)?.kind === "enum")
       return [`for ${name} in ${by}${base} {`, ...inside({ base: name, type: item, borrowed: true }), "}"];
     if (!chosen.length) {
@@ -316,7 +339,7 @@ export function show(value, depth = 0) {
   if (format) return [`println!("${format}", ${base});`];
   const shape = model.shape(type);
   if (shape?.kind === "enum") return matchVariants(value, shape, inside);
-  const chosen = pick(type, fields, model);
+  const chosen = pick(type, fields, model).map((one) => ({ ...one, imports }));
   if (chosen.length) return printObject(base, chosen);
   const inner = nested(type, model);
   if (inner && depth < 3)
