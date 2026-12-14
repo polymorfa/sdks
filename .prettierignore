@@ -1,4 +1,9 @@
 node_modules/
+scripts/doc-examples/**/.cache/
+scripts/doc-examples/**/.work/
+scripts/doc-examples/**/vendor/
+scripts/doc-examples/**/obj/
+scripts/doc-examples/**/bin/
 packages/*/dist/
 examples/calls-example/dist/
 coverage/

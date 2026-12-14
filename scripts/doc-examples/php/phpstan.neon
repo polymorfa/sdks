@@ -3,5 +3,9 @@ parameters:
     phpVersion: 80200
     paths:
         - .work/programs
+    excludePaths:
+        analyse:
+            - vendor
+            - .work/programs/vendor (?)
     parallel:
         maximumNumberOfProcesses: 4

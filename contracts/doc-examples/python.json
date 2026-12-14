@@ -298,13 +298,13 @@
         "body": { "connection": "support", "to": "+12025550123" }
       }
     },
-    "checkCall--673e6d5e7c": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.voip.check(\n                {\"connection\": \"support\", \"to\": \"+15550100\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        call = response.data[\"data\"]\n        permission = call[\"permission\"]\n        print(\"Allowed:\", call[\"allowed\"])\n        print(\"Refusal:\", call[\"refusal\"])\n        print(\"Permission status:\", permission[\"status\"] if permission else None)\n        print(\"Permission expires at:\", permission[\"expiresAt\"] if permission else None)\n\n\nasyncio.run(main())\n",
+    "checkCall--3d0398236f": {
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.voip.check(\n                {\"connection\": \"support\", \"to\": \"+12025550123\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        call = response.data[\"data\"]\n        permission = call[\"permission\"]\n        print(\"Allowed:\", call[\"allowed\"])\n        print(\"Refusal:\", call[\"refusal\"])\n        print(\"Permission status:\", permission[\"status\"] if permission else None)\n        print(\"Permission expires at:\", permission[\"expiresAt\"] if permission else None)\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/messaging/voip/calls/check",
         "query": {},
-        "body": { "connection": "support", "to": "+15550100" }
+        "body": { "connection": "support", "to": "+12025550123" }
       }
     },
     "checkCall--f1b93e4563": {
@@ -388,8 +388,8 @@
         "idempotencyKey": true
       }
     },
-    "createAudience--43038ed744": {
-      "code": "import asyncio\nimport sys\nfrom uuid import uuid4\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.audiences.create(\n                {\n                    \"name\": \"September launch\",\n                    \"members\": [\n                        {\n                            \"phone\": \"+14155550100\",\n                            \"variables\": {\"first_name\": \"Ada\", \"plan\": \"pro\"},\n                        },\n                        {\"phone\": \"+442071838750\", \"variables\": {\"first_name\": \"Alan\"}},\n                    ],\n                },\n                options=RequestOptions(idempotency_key=str(uuid4())),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        audience = response.data[\"data\"]\n        print(\"Audience ID:\", audience[\"id\"])\n        print(\"Name:\", audience[\"name\"])\n        print(\"Recipient count:\", audience[\"recipientCount\"])\n        print(\"Duplicate count:\", audience[\"duplicateCount\"])\n        print(\"Invalid count:\", audience[\"invalidCount\"])\n        print(\"Created at:\", audience[\"createdAt\"])\n\n\nasyncio.run(main())\n",
+    "createAudience--ce5ad3896b": {
+      "code": "import asyncio\nimport sys\nfrom uuid import uuid4\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.audiences.create(\n                {\n                    \"name\": \"September launch\",\n                    \"members\": [\n                        {\n                            \"phone\": \"+14155550100\",\n                            \"variables\": {\"first_name\": \"Ada\", \"plan\": \"pro\"},\n                        },\n                        {\"phone\": \"+442079460123\", \"variables\": {\"first_name\": \"Alan\"}},\n                    ],\n                },\n                options=RequestOptions(idempotency_key=str(uuid4())),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        audience = response.data[\"data\"]\n        print(\"Audience ID:\", audience[\"id\"])\n        print(\"Name:\", audience[\"name\"])\n        print(\"Recipient count:\", audience[\"recipientCount\"])\n        print(\"Duplicate count:\", audience[\"duplicateCount\"])\n        print(\"Invalid count:\", audience[\"invalidCount\"])\n        print(\"Created at:\", audience[\"createdAt\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/platform/audiences",
@@ -401,7 +401,7 @@
               "phone": "+14155550100",
               "variables": { "first_name": "Ada", "plan": "pro" }
             },
-            { "phone": "+442071838750", "variables": { "first_name": "Alan" } }
+            { "phone": "+442079460123", "variables": { "first_name": "Alan" } }
           ]
         },
         "idempotencyKey": true
@@ -631,8 +631,8 @@
         "idempotencyKey": "spring-menu-launch-1"
       }
     },
-    "createCampaign--c798e32547": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.campaigns.create(\n                \"{{projectSlug}}\",\n                {\n                    \"name\": \"September launch\",\n                    \"templateId\": \"{{templateId}}\",\n                    \"recipients\": [\n                        {\"phone\": \"+14155550100\", \"variables\": {\"first_name\": \"Ada\"}},\n                        {\"phone\": \"+442071838750\", \"variables\": {\"first_name\": \"Alan\"}},\n                    ],\n                    \"senderConfig\": {\n                        \"connectionIds\": [\"{{connectionId}}\"],\n                        \"throughput\": {\n                            \"ratePerMinute\": 20,\n                            \"perConnectionDailyCap\": 500,\n                        },\n                    },\n                },\n                options=RequestOptions(idempotency_key=\"september-launch-1\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        campaign = response.data[\"data\"]\n        print(\"Campaign ID:\", campaign[\"id\"])\n        print(\"Name:\", campaign[\"name\"])\n        print(\"Status:\", campaign[\"status\"])\n        print(\"Recipient count:\", campaign[\"recipientCount\"])\n        print(\"Scheduled at:\", campaign[\"scheduledAt\"])\n\n\nasyncio.run(main())\n",
+    "createCampaign--60032cccd2": {
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.campaigns.create(\n                \"{{projectSlug}}\",\n                {\n                    \"name\": \"September launch\",\n                    \"templateId\": \"{{templateId}}\",\n                    \"recipients\": [\n                        {\"phone\": \"+14155550100\", \"variables\": {\"first_name\": \"Ada\"}},\n                        {\"phone\": \"+442079460123\", \"variables\": {\"first_name\": \"Alan\"}},\n                    ],\n                    \"senderConfig\": {\n                        \"connectionIds\": [\"{{connectionId}}\"],\n                        \"throughput\": {\n                            \"ratePerMinute\": 20,\n                            \"perConnectionDailyCap\": 500,\n                        },\n                    },\n                },\n                options=RequestOptions(idempotency_key=\"september-launch-1\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        campaign = response.data[\"data\"]\n        print(\"Campaign ID:\", campaign[\"id\"])\n        print(\"Name:\", campaign[\"name\"])\n        print(\"Status:\", campaign[\"status\"])\n        print(\"Recipient count:\", campaign[\"recipientCount\"])\n        print(\"Scheduled at:\", campaign[\"scheduledAt\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/campaigns",
@@ -642,7 +642,7 @@
           "templateId": "{{templateId}}",
           "recipients": [
             { "phone": "+14155550100", "variables": { "first_name": "Ada" } },
-            { "phone": "+442071838750", "variables": { "first_name": "Alan" } }
+            { "phone": "+442079460123", "variables": { "first_name": "Alan" } }
           ],
           "senderConfig": {
             "connectionIds": ["{{connectionId}}"],
@@ -1989,6 +1989,18 @@
         }
       }
     },
+    "exportWhatsAppAnalyticsMetrics--1e903f579a": {
+      "code": "import asyncio\nimport sys\nfrom pathlib import Path\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.analytics.metrics(\n                {\n                    \"projectId\": \"{{projectId}}\",\n                    \"windowHours\": 24,\n                    \"format\": \"openmetrics\",\n                }\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        Path(\"metrics.txt\").write_text(response.data)\n        print(\"Saved metrics.txt\")\n\n\nasyncio.run(main())\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/analytics/metrics",
+        "query": {
+          "projectId": "{{projectId}}",
+          "windowHours": "24",
+          "format": "openmetrics"
+        }
+      }
+    },
     "exportWhatsAppAnalyticsMetrics--connection": {
       "code": "import asyncio\nimport sys\nfrom pathlib import Path\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.analytics.metrics(\n                {\n                    \"connectionId\": \"{{connectionId}}\",\n                    \"windowHours\": 24,\n                    \"format\": \"prometheus\",\n                }\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        Path(\"metrics.txt\").write_text(response.data)\n        print(\"Saved metrics.txt\")\n\n\nasyncio.run(main())\n",
       "request": {
@@ -2110,7 +2122,7 @@
       }
     },
     "getBridgeRoute": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncBridgeClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"project_token\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncBridgeClient(credential, region=\"eu\") as bridge:\n        try:\n            response = await bridge.routes.resolve()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        route = response.data\n        print(\"WS URL:\", route[\"wsUrl\"])\n        print(\"Region:\", route[\"region\"])\n        print(\"Kind:\", route[\"kind\"])\n        print(\"Expires at:\", route[\"expiresAt\"])\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncBridgeClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"project_token\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncBridgeClient(credential, region=\"eu\") as bridge:\n        try:\n            response = await bridge.routes.resolve()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        route = response.data\n        print(\"Region:\", route[\"region\"])\n        print(\"Kind:\", route[\"kind\"])\n        print(\"Expires at:\", route[\"expiresAt\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "GET",
         "path": "/messaging/bridge/route",
@@ -3283,6 +3295,18 @@
           "projectId": "{{projectId}}",
           "start": "1803859200000",
           "end": "1804464000000"
+        }
+      }
+    },
+    "getWhatsAppAnalytics--6e4133c05a": {
+      "code": "import asyncio\nimport sys\nfrom datetime import datetime, timezone\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.analytics.get(\n                {\n                    \"projectId\": \"{{projectId}}\",\n                    \"start\": int(\n                        datetime(2026, 10, 1, 0, 0, tzinfo=timezone.utc).timestamp()\n                        * 1000\n                    ),\n                    \"end\": int(\n                        datetime(2026, 10, 3, 0, 0, tzinfo=timezone.utc).timestamp()\n                        * 1000\n                    ),\n                }\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        analytics = response.data\n        summary = analytics[\"summary\"]\n        print(\"Enabled:\", analytics[\"enabled\"])\n        print(\n            \"Summary outgoing messages:\",\n            summary[\"outgoingMessages\"] if summary else None,\n        )\n        print(\n            \"Summary incoming messages:\",\n            summary[\"incomingMessages\"] if summary else None,\n        )\n        print(\n            \"Summary send failure rate:\",\n            summary[\"sendFailureRate\"] if summary else None,\n        )\n        print(\n            \"Engagement reply rate:\",\n            summary[\"engagement\"][\"replyRate\"] if summary else None,\n        )\n        print(\n            \"Summary average business response ms:\",\n            summary[\"averageBusinessResponseMs\"] if summary else None,\n        )\n\n\nasyncio.run(main())\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/analytics",
+        "query": {
+          "projectId": "{{projectId}}",
+          "start": "1790812800000",
+          "end": "1790985600000"
         }
       }
     },
@@ -5007,24 +5031,6 @@
         "idempotencyKey": true
       }
     },
-    "sendMessage--8568973cd2": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.messages.send(\n                \"{{connectionId}}\",\n                {\n                    \"conversation\": {\"phoneNumber\": \"+15550001111\"},\n                    \"content\": {\n                        \"sticker\": {\n                            \"url\": \"https://example.com/wave.png\",\n                            \"accessibilityLabel\": \"Uma pessoa acenando\",\n                        }\n                    },\n                },\n                options=RequestOptions(idempotency_key=\"{{sendKey}}\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        message = response.data[\"data\"]\n        print(\"Message ID:\", message[\"id\"])\n        print(\"Status:\", message[\"status\"])\n        print(\"Type:\", message[\"type\"])\n        print(\"Conversation ID:\", message[\"conversation\"][\"id\"])\n        print(\"Timestamp:\", message[\"timestamp\"])\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "POST",
-        "path": "/messaging/{{connectionId}}/messages/send",
-        "query": {},
-        "body": {
-          "conversation": { "phoneNumber": "+15550001111" },
-          "content": {
-            "sticker": {
-              "url": "https://example.com/wave.png",
-              "accessibilityLabel": "Uma pessoa acenando"
-            }
-          }
-        },
-        "idempotencyKey": "{{sendKey}}"
-      }
-    },
     "sendMessage--9a7ef66384": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.messages.send(\n                \"{{senderId}}\",\n                {\n                    \"conversation\": {\"phoneNumber\": \"{{recipientPhone}}\"},\n                    \"content\": {\"text\": \"Hello from Polymorfa\"},\n                },\n                options=RequestOptions(idempotency_key=\"quickstart-message-1\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        message = response.data[\"data\"]\n        print(\"Message ID:\", message[\"id\"])\n        print(\"Status:\", message[\"status\"])\n        print(\"Type:\", message[\"type\"])\n        print(\"Conversation ID:\", message[\"conversation\"][\"id\"])\n        print(\"Timestamp:\", message[\"timestamp\"])\n\n\nasyncio.run(main())\n",
       "request": {
@@ -5036,24 +5042,6 @@
           "content": { "text": "Hello from Polymorfa" }
         },
         "idempotencyKey": "quickstart-message-1"
-      }
-    },
-    "sendMessage--a38cbd0ffc": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.messages.send(\n                \"{{connectionId}}\",\n                {\n                    \"conversation\": {\"phoneNumber\": \"+15550001111\"},\n                    \"content\": {\n                        \"sticker\": {\n                            \"url\": \"https://example.com/wave.png\",\n                            \"accessibilityLabel\": \"A friendly wave\",\n                        }\n                    },\n                },\n                options=RequestOptions(idempotency_key=\"{{sendKey}}\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        message = response.data[\"data\"]\n        print(\"Message ID:\", message[\"id\"])\n        print(\"Status:\", message[\"status\"])\n        print(\"Type:\", message[\"type\"])\n        print(\"Conversation ID:\", message[\"conversation\"][\"id\"])\n        print(\"Timestamp:\", message[\"timestamp\"])\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "POST",
-        "path": "/messaging/{{connectionId}}/messages/send",
-        "query": {},
-        "body": {
-          "conversation": { "phoneNumber": "+15550001111" },
-          "content": {
-            "sticker": {
-              "url": "https://example.com/wave.png",
-              "accessibilityLabel": "A friendly wave"
-            }
-          }
-        },
-        "idempotencyKey": "{{sendKey}}"
       }
     },
     "sendMessage--b9f5ce4d2d": {
@@ -6618,15 +6606,15 @@
         }
       }
     },
-    "voipPlaceCall--dbe1ed6bf0": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.voip.place(\n                {\n                    \"connection\": \"support\",\n                    \"to\": \"+15550100\",\n                    \"video\": False,\n                    \"exclusive\": True,\n                    \"participant\": \"agent-7\",\n                },\n                options=RequestOptions(idempotency_key=\"call-order-1042\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        call = response.data[\"data\"]\n        print(\"Call ID:\", call[\"callId\"])\n        print(\"Connection:\", call[\"connection\"])\n        print(\"Video:\", call[\"video\"])\n\n\nasyncio.run(main())\n",
+    "voipPlaceCall--78a246af5b": {
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.voip.place(\n                {\n                    \"connection\": \"support\",\n                    \"to\": \"+12025550123\",\n                    \"video\": False,\n                    \"exclusive\": True,\n                    \"participant\": \"agent-7\",\n                },\n                options=RequestOptions(idempotency_key=\"call-order-1042\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        call = response.data[\"data\"]\n        print(\"Call ID:\", call[\"callId\"])\n        print(\"Connection:\", call[\"connection\"])\n        print(\"Video:\", call[\"video\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/messaging/voip/calls",
         "query": {},
         "body": {
           "connection": "support",
-          "to": "+15550100",
+          "to": "+12025550123",
           "video": false,
           "exclusive": true,
           "participant": "agent-7"

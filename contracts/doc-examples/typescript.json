@@ -298,13 +298,13 @@
         "body": { "connection": "support", "to": "+12025550123" }
       }
     },
-    "checkCall--673e6d5e7c": {
-      "code": "import { MessagingClient, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst messaging = new MessagingClient({\n  credential: { type: \"apiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await messaging.voip.check({\n    connection: \"support\",\n    to: \"+15550100\",\n  });\n  const call = response.data.data;\n  console.log(\"Allowed:\", call.allowed);\n  console.log(\"Refusal:\", call.refusal);\n  console.log(\"Permission status:\", call.permission?.status);\n  console.log(\"Permission expires at:\", call.permission?.expiresAt);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+    "checkCall--3d0398236f": {
+      "code": "import { MessagingClient, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst messaging = new MessagingClient({\n  credential: { type: \"apiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await messaging.voip.check({\n    connection: \"support\",\n    to: \"+12025550123\",\n  });\n  const call = response.data.data;\n  console.log(\"Allowed:\", call.allowed);\n  console.log(\"Refusal:\", call.refusal);\n  console.log(\"Permission status:\", call.permission?.status);\n  console.log(\"Permission expires at:\", call.permission?.expiresAt);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/voip/calls/check",
         "query": {},
-        "body": { "connection": "support", "to": "+15550100" }
+        "body": { "connection": "support", "to": "+12025550123" }
       }
     },
     "checkCall--f1b93e4563": {
@@ -388,8 +388,8 @@
         "idempotencyKey": true
       }
     },
-    "createAudience--43038ed744": {
-      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.audiences.create(\n    {\n      name: \"September launch\",\n      members: [\n        {\n          phone: \"+14155550100\",\n          variables: { first_name: \"Ada\", plan: \"pro\" },\n        },\n        { phone: \"+442071838750\", variables: { first_name: \"Alan\" } },\n      ],\n    },\n    { idempotencyKey: crypto.randomUUID() },\n  );\n  const audience = response.data.data;\n  console.log(\"Audience ID:\", audience.id);\n  console.log(\"Name:\", audience.name);\n  console.log(\"Recipient count:\", audience.recipientCount);\n  console.log(\"Duplicate count:\", audience.duplicateCount);\n  console.log(\"Invalid count:\", audience.invalidCount);\n  console.log(\"Created at:\", audience.createdAt);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+    "createAudience--ce5ad3896b": {
+      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.audiences.create(\n    {\n      name: \"September launch\",\n      members: [\n        {\n          phone: \"+14155550100\",\n          variables: { first_name: \"Ada\", plan: \"pro\" },\n        },\n        { phone: \"+442079460123\", variables: { first_name: \"Alan\" } },\n      ],\n    },\n    { idempotencyKey: crypto.randomUUID() },\n  );\n  const audience = response.data.data;\n  console.log(\"Audience ID:\", audience.id);\n  console.log(\"Name:\", audience.name);\n  console.log(\"Recipient count:\", audience.recipientCount);\n  console.log(\"Duplicate count:\", audience.duplicateCount);\n  console.log(\"Invalid count:\", audience.invalidCount);\n  console.log(\"Created at:\", audience.createdAt);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
         "method": "POST",
         "path": "/platform/audiences",
@@ -401,7 +401,7 @@
               "phone": "+14155550100",
               "variables": { "first_name": "Ada", "plan": "pro" }
             },
-            { "phone": "+442071838750", "variables": { "first_name": "Alan" } }
+            { "phone": "+442079460123", "variables": { "first_name": "Alan" } }
           ]
         },
         "idempotencyKey": true
@@ -631,8 +631,8 @@
         "idempotencyKey": "spring-menu-launch-1"
       }
     },
-    "createCampaign--c798e32547": {
-      "code": "import { MessagingClient, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst messaging = new MessagingClient({\n  credential: { type: \"apiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await messaging.campaigns.create(\n    \"{{projectSlug}}\",\n    {\n      name: \"September launch\",\n      templateId: \"{{templateId}}\",\n      recipients: [\n        { phone: \"+14155550100\", variables: { first_name: \"Ada\" } },\n        { phone: \"+442071838750\", variables: { first_name: \"Alan\" } },\n      ],\n      senderConfig: {\n        connectionIds: [\"{{connectionId}}\"],\n        throughput: { ratePerMinute: 20, perConnectionDailyCap: 500 },\n      },\n    },\n    { idempotencyKey: \"september-launch-1\" },\n  );\n  const campaign = response.data.data;\n  console.log(\"Campaign ID:\", campaign.id);\n  console.log(\"Name:\", campaign.name);\n  console.log(\"Status:\", campaign.status);\n  console.log(\"Recipient count:\", campaign.recipientCount);\n  console.log(\"Scheduled at:\", campaign.scheduledAt);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+    "createCampaign--60032cccd2": {
+      "code": "import { MessagingClient, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst messaging = new MessagingClient({\n  credential: { type: \"apiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await messaging.campaigns.create(\n    \"{{projectSlug}}\",\n    {\n      name: \"September launch\",\n      templateId: \"{{templateId}}\",\n      recipients: [\n        { phone: \"+14155550100\", variables: { first_name: \"Ada\" } },\n        { phone: \"+442079460123\", variables: { first_name: \"Alan\" } },\n      ],\n      senderConfig: {\n        connectionIds: [\"{{connectionId}}\"],\n        throughput: { ratePerMinute: 20, perConnectionDailyCap: 500 },\n      },\n    },\n    { idempotencyKey: \"september-launch-1\" },\n  );\n  const campaign = response.data.data;\n  console.log(\"Campaign ID:\", campaign.id);\n  console.log(\"Name:\", campaign.name);\n  console.log(\"Status:\", campaign.status);\n  console.log(\"Recipient count:\", campaign.recipientCount);\n  console.log(\"Scheduled at:\", campaign.scheduledAt);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/campaigns",
@@ -642,7 +642,7 @@
           "templateId": "{{templateId}}",
           "recipients": [
             { "phone": "+14155550100", "variables": { "first_name": "Ada" } },
-            { "phone": "+442071838750", "variables": { "first_name": "Alan" } }
+            { "phone": "+442079460123", "variables": { "first_name": "Alan" } }
           ],
           "senderConfig": {
             "connectionIds": ["{{connectionId}}"],
@@ -1989,6 +1989,18 @@
         }
       }
     },
+    "exportWhatsAppAnalyticsMetrics--1e903f579a": {
+      "code": "import { writeFile } from \"node:fs/promises\";\nimport { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.analytics.metrics({\n    projectId: \"{{projectId}}\",\n    windowHours: 24,\n    format: \"openmetrics\",\n  });\n  await writeFile(\"metrics.txt\", response.data);\n  console.log(\"Saved metrics.txt\");\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/analytics/metrics",
+        "query": {
+          "projectId": "{{projectId}}",
+          "windowHours": "24",
+          "format": "openmetrics"
+        }
+      }
+    },
     "exportWhatsAppAnalyticsMetrics--connection": {
       "code": "import { writeFile } from \"node:fs/promises\";\nimport { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.analytics.metrics({\n    connectionId: \"{{connectionId}}\",\n    windowHours: 24,\n    format: \"prometheus\",\n  });\n  await writeFile(\"metrics.txt\", response.data);\n  console.log(\"Saved metrics.txt\");\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
@@ -2110,7 +2122,7 @@
       }
     },
     "getBridgeRoute": {
-      "code": "import { BridgeClient, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst bridge = new BridgeClient({\n  credential: { type: \"projectToken\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await bridge.routes.resolve();\n  const route = response.data;\n  console.log(\"WS URL:\", route.wsUrl);\n  console.log(\"Region:\", route.region);\n  console.log(\"Kind:\", route.kind);\n  console.log(\"Expires at:\", route.expiresAt);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+      "code": "import { BridgeClient, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst bridge = new BridgeClient({\n  credential: { type: \"projectToken\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await bridge.routes.resolve();\n  const route = response.data;\n  console.log(\"Region:\", route.region);\n  console.log(\"Kind:\", route.kind);\n  console.log(\"Expires at:\", route.expiresAt);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
         "method": "GET",
         "path": "/messaging/bridge/route",
@@ -3283,6 +3295,18 @@
           "projectId": "{{projectId}}",
           "start": "1803859200000",
           "end": "1804464000000"
+        }
+      }
+    },
+    "getWhatsAppAnalytics--6e4133c05a": {
+      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.analytics.get({\n    projectId: \"{{projectId}}\",\n    start: Date.parse(\"2026-10-01T00:00:00Z\"),\n    end: Date.parse(\"2026-10-03T00:00:00Z\"),\n  });\n  const analytics = response.data;\n  console.log(\"Enabled:\", analytics.enabled);\n  console.log(\n    \"Summary outgoing messages:\",\n    analytics.summary?.outgoingMessages,\n  );\n  console.log(\n    \"Summary incoming messages:\",\n    analytics.summary?.incomingMessages,\n  );\n  console.log(\"Summary send failure rate:\", analytics.summary?.sendFailureRate);\n  console.log(\n    \"Engagement reply rate:\",\n    analytics.summary?.engagement.replyRate,\n  );\n  console.log(\n    \"Summary average business response ms:\",\n    analytics.summary?.averageBusinessResponseMs,\n  );\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/analytics",
+        "query": {
+          "projectId": "{{projectId}}",
+          "start": "1790812800000",
+          "end": "1790985600000"
         }
       }
     },
@@ -5007,24 +5031,6 @@
         "idempotencyKey": true
       }
     },
-    "sendMessage--8568973cd2": {
-      "code": "import { MessagingClient, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst messaging = new MessagingClient({\n  credential: { type: \"apiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await messaging.messages.send(\n    \"{{connectionId}}\",\n    {\n      conversation: { phoneNumber: \"+15550001111\" },\n      content: {\n        sticker: {\n          url: \"https://example.com/wave.png\",\n          accessibilityLabel: \"Uma pessoa acenando\",\n        },\n      },\n    },\n    { idempotencyKey: \"{{sendKey}}\" },\n  );\n  const message = response.data.data;\n  console.log(\"Message ID:\", message.id);\n  console.log(\"Status:\", message.status);\n  console.log(\"Type:\", message.type);\n  console.log(\"Conversation ID:\", message.conversation.id);\n  console.log(\"Timestamp:\", message.timestamp);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/messaging/{{connectionId}}/messages/send",
-        "query": {},
-        "body": {
-          "conversation": { "phoneNumber": "+15550001111" },
-          "content": {
-            "sticker": {
-              "url": "https://example.com/wave.png",
-              "accessibilityLabel": "Uma pessoa acenando"
-            }
-          }
-        },
-        "idempotencyKey": "{{sendKey}}"
-      }
-    },
     "sendMessage--9a7ef66384": {
       "code": "import { MessagingClient, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst messaging = new MessagingClient({\n  credential: { type: \"apiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await messaging.messages.send(\n    \"{{senderId}}\",\n    {\n      conversation: { phoneNumber: \"{{recipientPhone}}\" },\n      content: { text: \"Hello from Polymorfa\" },\n    },\n    { idempotencyKey: \"quickstart-message-1\" },\n  );\n  const message = response.data.data;\n  console.log(\"Message ID:\", message.id);\n  console.log(\"Status:\", message.status);\n  console.log(\"Type:\", message.type);\n  console.log(\"Conversation ID:\", message.conversation.id);\n  console.log(\"Timestamp:\", message.timestamp);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
@@ -5036,24 +5042,6 @@
           "content": { "text": "Hello from Polymorfa" }
         },
         "idempotencyKey": "quickstart-message-1"
-      }
-    },
-    "sendMessage--a38cbd0ffc": {
-      "code": "import { MessagingClient, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst messaging = new MessagingClient({\n  credential: { type: \"apiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await messaging.messages.send(\n    \"{{connectionId}}\",\n    {\n      conversation: { phoneNumber: \"+15550001111\" },\n      content: {\n        sticker: {\n          url: \"https://example.com/wave.png\",\n          accessibilityLabel: \"A friendly wave\",\n        },\n      },\n    },\n    { idempotencyKey: \"{{sendKey}}\" },\n  );\n  const message = response.data.data;\n  console.log(\"Message ID:\", message.id);\n  console.log(\"Status:\", message.status);\n  console.log(\"Type:\", message.type);\n  console.log(\"Conversation ID:\", message.conversation.id);\n  console.log(\"Timestamp:\", message.timestamp);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/messaging/{{connectionId}}/messages/send",
-        "query": {},
-        "body": {
-          "conversation": { "phoneNumber": "+15550001111" },
-          "content": {
-            "sticker": {
-              "url": "https://example.com/wave.png",
-              "accessibilityLabel": "A friendly wave"
-            }
-          }
-        },
-        "idempotencyKey": "{{sendKey}}"
       }
     },
     "sendMessage--b9f5ce4d2d": {
@@ -6618,15 +6606,15 @@
         }
       }
     },
-    "voipPlaceCall--dbe1ed6bf0": {
-      "code": "import { MessagingClient, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst messaging = new MessagingClient({\n  credential: { type: \"apiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await messaging.voip.place(\n    {\n      connection: \"support\",\n      to: \"+15550100\",\n      video: false,\n      exclusive: true,\n      participant: \"agent-7\",\n    },\n    { idempotencyKey: \"call-order-1042\" },\n  );\n  const call = response.data.data;\n  console.log(\"Call ID:\", call.callId);\n  console.log(\"Connection:\", call.connection);\n  console.log(\"Video:\", call.video);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+    "voipPlaceCall--78a246af5b": {
+      "code": "import { MessagingClient, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst messaging = new MessagingClient({\n  credential: { type: \"apiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await messaging.voip.place(\n    {\n      connection: \"support\",\n      to: \"+12025550123\",\n      video: false,\n      exclusive: true,\n      participant: \"agent-7\",\n    },\n    { idempotencyKey: \"call-order-1042\" },\n  );\n  const call = response.data.data;\n  console.log(\"Call ID:\", call.callId);\n  console.log(\"Connection:\", call.connection);\n  console.log(\"Video:\", call.video);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/voip/calls",
         "query": {},
         "body": {
           "connection": "support",
-          "to": "+15550100",
+          "to": "+12025550123",
           "video": false,
           "exclusive": true,
           "participant": "agent-7"

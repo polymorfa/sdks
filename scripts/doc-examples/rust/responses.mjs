@@ -77,12 +77,17 @@ export function sample(spec, schema, known, name = "", depth = 0) {
       branches.find((part) => {
         const { type, enum: values } = flatten(spec, part);
         return type !== "null" && !values?.every((value) => value === null);
-      }) ??
-      branches[0];
+      }) ?? branches[0];
     const value = sample(spec, branch, known, name, depth);
     if (!node.properties || typeof value !== "object") return value;
     return {
-      ...sample(spec, { ...node, oneOf: undefined, anyOf: undefined }, known, name, depth),
+      ...sample(
+        spec,
+        { ...node, oneOf: undefined, anyOf: undefined },
+        known,
+        name,
+        depth,
+      ),
       ...value,
     };
   }
@@ -120,7 +125,13 @@ export function sample(spec, schema, known, name = "", depth = 0) {
       return depth > 7 && !node.minItems
         ? []
         : Array.from({ length: Math.max(1, node.minItems ?? 1) }, () =>
-            sample(spec, node.items ?? {}, known, name.replace(/s$/, ""), depth + 1),
+            sample(
+              spec,
+              node.items ?? {},
+              known,
+              name.replace(/s$/, ""),
+              depth + 1,
+            ),
           );
     case "integer":
     case "number": {
@@ -181,7 +192,10 @@ function sampleOf(type, model, name = "", depth = 0) {
     const [variant] = shape.variants;
     const fields = Object.fromEntries(
       variant.style === "struct"
-        ? variant.fields.map((field) => [field.wire, next(field.type, field.wire)])
+        ? variant.fields.map((field) => [
+            field.wire,
+            next(field.type, field.wire),
+          ])
         : [],
     );
     if (variant.style === "tuple")
@@ -227,22 +241,34 @@ function complete(value, type, model) {
 function completeBody(body, output, model) {
   let type = output.args[0];
   if (type.name === "ApiResponse") type = type.args[0];
-  if (body === UNTYPED || !body || typeof body !== "object" || !("data" in body))
+  if (
+    body === UNTYPED ||
+    !body ||
+    typeof body !== "object" ||
+    !("data" in body)
+  )
     return complete(body, type, model);
   if (type.name === "CursorPage")
     return {
       ...body,
       data: body.data.map((item) => complete(item, type.args[0], model)),
     };
-  const whole = model.shape(type)?.fields?.some?.((field) => field.wire === "data");
+  const whole = model
+    .shape(type)
+    ?.fields?.some?.((field) => field.wire === "data");
   return whole
     ? complete(body, type, model)
-    : { ...complete({ ...body, data: null }, undefined, model), data: complete(body.data, type, model) };
+    : {
+        ...complete({ ...body, data: null }, undefined, model),
+        data: complete(body.data, type, model),
+      };
 }
 
 export function responseFor(spec, entry, known, output, model) {
   const operation = spec.paths[entry.path][entry.method.toLowerCase()];
-  const status = Object.keys(operation.responses).find((code) => /^2/.test(code));
+  const status = Object.keys(operation.responses).find((code) =>
+    /^2/.test(code),
+  );
   const content = deref(spec, operation.responses[status])?.content ?? {};
   const headers = { "x-request-id": "req_doc_example" };
   const type = Object.keys(content)[0];
@@ -258,7 +284,8 @@ export function responseFor(spec, entry, known, output, model) {
         ),
       ),
     };
-  if (!type && Number(status) === 204) return { status: 204, headers, body: "" };
+  if (!type && Number(status) === 204)
+    return { status: 204, headers, body: "" };
   if (type === "text/csv")
     return {
       status: 200,
@@ -275,7 +302,10 @@ export function responseFor(spec, entry, known, output, model) {
       status: 200,
       headers: {
         ...headers,
-        "content-type": entry.query.format === "openmetrics" ? "application/openmetrics-text" : "text/plain",
+        "content-type":
+          entry.query.format === "openmetrics"
+            ? "application/openmetrics-text"
+            : "text/plain",
       },
       body: "# TYPE polymorfa_analytics_enabled gauge\npolymorfa_analytics_enabled 1\n# EOF\n",
     };

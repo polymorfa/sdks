@@ -1,11 +1,6 @@
 // Compiles every program in one crate, runs each one against a recording server and compares the
 // request it sent with the case.
-import {
-  mkdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { createHash } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
@@ -65,8 +60,14 @@ function instrument(id, code, isPlaceholder) {
     id,
   );
   source = source
-    .replace('project_token("{{POLYMORFA_API_KEY}}")', "project_token(crate::PROJECT_TOKEN)")
-    .replace('team_api_key("{{POLYMORFA_API_KEY}}")', "team_api_key(crate::API_KEY)");
+    .replace(
+      'project_token("{{POLYMORFA_API_KEY}}")',
+      "project_token(crate::PROJECT_TOKEN)",
+    )
+    .replace(
+      'team_api_key("{{POLYMORFA_API_KEY}}")',
+      "team_api_key(crate::API_KEY)",
+    );
   return source.replace(PLACEHOLDER, (text, name) =>
     isPlaceholder.has(name) ? standIn(name) : text,
   );
@@ -110,11 +111,17 @@ async function record(entry, response) {
     outgoing.writeHead(status, headers).end(body);
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
-  return { server, requests, origin: `http://127.0.0.1:${server.address().port}` };
+  return {
+    server,
+    requests,
+    origin: `http://127.0.0.1:${server.address().port}`,
+  };
 }
 
 function received(request, placeholders) {
-  const back = new Map([...placeholders].map((name) => [standIn(name), `{{${name}}}`]));
+  const back = new Map(
+    [...placeholders].map((name) => [standIn(name), `{{${name}}}`]),
+  );
   const restore = (value) =>
     typeof value === "string"
       ? (back.get(value) ?? value)
@@ -187,16 +194,27 @@ function differences(entry, request, sent, code) {
   same(
     "path",
     request.path,
-    entry.path.replace(/\{([^{}]+)\}/g, (_, name) => String(entry.pathParams[name])),
+    entry.path.replace(/\{([^{}]+)\}/g, (_, name) =>
+      String(entry.pathParams[name]),
+    ),
   );
   // The API reads this hash in either base64 alphabet, with or without padding.
-  same("query", unpadded(asText(separate(request.query, entry.query))), unpadded(asText(entry.query)));
+  same(
+    "query",
+    unpadded(asText(separate(request.query, entry.query))),
+    unpadded(asText(entry.query)),
+  );
   // An optional body with no fields and no body at all are the same request.
   const empty = (body) =>
-    body && typeof body === "object" && !Object.keys(body).length ? undefined : body;
+    body && typeof body === "object" && !Object.keys(body).length
+      ? undefined
+      : body;
   same("body", unpadded(empty(request.body)), unpadded(empty(entry.body)));
   const type = sent.headers["content-type"]?.split(";")[0];
-  if (entry.contentType && (request.body !== undefined || !entry.contentType.includes("json")))
+  if (
+    entry.contentType &&
+    (request.body !== undefined || !entry.contentType.includes("json"))
+  )
     same("content type", type, entry.contentType);
   const key = sent.headers["idempotency-key"];
   const wanted = /idempotency_key: Some\("([^"]+)"/.exec(code)?.[1];
@@ -209,7 +227,8 @@ function differences(entry, request, sent, code) {
   else if (entry.acceptsIdempotencyKey) {
     if (!wanted) found.push("the program sets no idempotency key");
     same("idempotency key", key, wanted);
-  } else if (key) found.push("sends an idempotency key the operation does not take");
+  } else if (key)
+    found.push("sends an idempotency key the operation does not take");
   return found;
 }
 
@@ -245,7 +264,12 @@ export async function verify({ harness, root, programs, exceptions, model }) {
   };
   let started = performance.now();
   const cargo = (args, stdio) =>
-    execFileSync("cargo", args, { cwd: harness, env: environment, encoding: "utf8", stdio });
+    execFileSync("cargo", args, {
+      cwd: harness,
+      env: environment,
+      encoding: "utf8",
+      stdio,
+    });
   cargo(["build", "--locked", "--quiet"], ["ignore", "inherit", "inherit"]);
   const { target_directory: directory } = JSON.parse(
     cargo(
@@ -253,7 +277,9 @@ export async function verify({ harness, root, programs, exceptions, model }) {
       ["ignore", "pipe", "inherit"],
     ),
   );
-  console.log(`compiled in ${((performance.now() - started) / 1000).toFixed(1)} s`);
+  console.log(
+    `compiled in ${((performance.now() - started) / 1000).toFixed(1)} s`,
+  );
   started = performance.now();
 
   const specs = Object.fromEntries(
@@ -276,7 +302,9 @@ export async function verify({ harness, root, programs, exceptions, model }) {
     const placeholders = placeholdersIn(entry);
     const exception = exceptions[entry.operationId] ?? {};
     const known = {
-      projectId: /^\{\{|^$/.test(entry.query.projectId ?? entry.body?.projectId ?? "")
+      projectId: /^\{\{|^$/.test(
+        entry.query.projectId ?? entry.body?.projectId ?? "",
+      )
         ? standIn("projectId")
         : (entry.query.projectId ?? entry.body?.projectId),
     };
@@ -309,7 +337,8 @@ export async function verify({ harness, root, programs, exceptions, model }) {
     if (status !== 0)
       problems.push(`exit ${status}: ${errors.trim().slice(0, 600)}`);
     else if (!output.trim()) problems.push("printed nothing");
-    if (requests.length !== (exception.requests ?? 1)) problems.push(`sent ${requests.length} requests`);
+    if (requests.length !== (exception.requests ?? 1))
+      problems.push(`sent ${requests.length} requests`);
     if (requests.length) {
       const request = received(requests[0], placeholders);
       problems.push(...differences(entry, request, requests[0], code));
@@ -325,7 +354,7 @@ export async function verify({ harness, root, programs, exceptions, model }) {
   const queue = [...ids];
   await Promise.all(
     Array.from({ length: Math.min(12, availableParallelism()) }, async () => {
-      for (let id; (id = queue.shift()); ) await runOne(id);
+      for (let id; (id = queue.shift());) await runOne(id);
     }),
   );
   console.log(

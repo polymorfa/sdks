@@ -60,7 +60,10 @@ const saveCsv = (file, field) => ({
   },
 });
 const printMetrics = {
-  output: () => ({ binding: "response", lines: ['print!("{}", response.data);'] }),
+  output: () => ({
+    binding: "response",
+    lines: ['print!("{}", response.data);'],
+  }),
 };
 
 const PRIVACY = {
@@ -86,7 +89,10 @@ _ => println!("{region}: unknown status"),
 }
 }`;
 
-const STREAM = (call, params) => `async fn follow(client: &ProjectClient) -> Result<()> {
+const STREAM = (
+  call,
+  params,
+) => `async fn follow(client: &ProjectClient) -> Result<()> {
 let options = ${params};
 let mut events = ${call}?.into_stream().take(10);
 while let Some(item) = events.try_next().await? {
@@ -100,11 +106,17 @@ Ok(())
 // A reply flow needs two nodes with their own IDs.
 const replyFlow = {
   data: (body) => {
-    const node = (id, edges) => ({ id, send: { kind: "text", text: id }, edges });
+    const node = (id, edges) => ({
+      id,
+      send: { kind: "text", text: id },
+      edges,
+    });
     body.data.definition = {
       entryNodeId: "welcome",
       nodes: [
-        node("welcome", [{ match: { kind: "keyword", value: "menu" }, to: "menu" }]),
+        node("welcome", [
+          { match: { kind: "keyword", value: "menu" }, to: "menu" },
+        ]),
         node("menu", []),
       ],
     };
@@ -144,7 +156,9 @@ export const EXCEPTIONS = {
   updateConnectionConfigurationDefaults: {
     projectMethod: "ProjectClient.connection_configuration.update",
   },
-  getQuickLinkSettings: { projectMethod: "ProjectClient.quick_link_settings.retrieve" },
+  getQuickLinkSettings: {
+    projectMethod: "ProjectClient.quick_link_settings.retrieve",
+  },
   updateQuickLinkSettings: {
     projectMethod: "ProjectClient.quick_link_settings.update",
   },
@@ -187,7 +201,8 @@ export const EXCEPTIONS = {
         const [variant, values] = PRIVACY[request.takePath("setting")];
         const value = request.takeField("value");
         const name = imports.named("PrivacyMutation");
-        if (typeof values === "object") return `&${name}::${variant}(${values[value]})`;
+        if (typeof values === "object")
+          return `&${name}::${variant}(${values[value]})`;
         const audience = imports.named(values ?? "StandardPrivacyAudience");
         return `&${name}::${variant}(${audience}::${pascal(value)})`;
       },
@@ -301,7 +316,13 @@ export const EXCEPTIONS = {
           replayableUntil: null,
           metadataExpiresAt: "2027-02-15T09:00:00Z",
         };
-        const frame = { type: "event", event, cursor: `cursor-${index + 1}`, streamId: "stream-1", sequence: index + 1 };
+        const frame = {
+          type: "event",
+          event,
+          cursor: `cursor-${index + 1}`,
+          streamId: "stream-1",
+          sequence: index + 1,
+        };
         return `event: event\ndata: ${JSON.stringify(frame)}\n\n`;
       }).join(""),
       next: {
@@ -309,7 +330,12 @@ export const EXCEPTIONS = {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           success: true,
-          data: { streamId: "stream-1", acknowledgedCursor: "cursor-1", sequence: 1, replayed: false },
+          data: {
+            streamId: "stream-1",
+            acknowledgedCursor: "cursor-1",
+            sequence: 1,
+            replayed: false,
+          },
         }),
       },
     }),

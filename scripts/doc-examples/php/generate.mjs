@@ -9,7 +9,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../../..");
 const mode = process.argv[2] ?? "--write";
 if (!["--write", "--check", "--verify"].includes(mode)) {
-  console.error("Usage: node scripts/doc-examples/php/generate.mjs [--check | --verify]");
+  console.error(
+    "Usage: node scripts/doc-examples/php/generate.mjs [--check | --verify]",
+  );
   process.exit(2);
 }
 
@@ -26,17 +28,29 @@ if (mode !== "--check") {
 }
 const script = steps.join(" && ");
 
-const succeeds = (command, args) => spawnSync(command, args, { stdio: "ignore" }).status === 0;
+const succeeds = (command, args) =>
+  spawnSync(command, args, { stdio: "ignore" }).status === 0;
 const local =
-  succeeds("php", ["-r", "exit(PHP_VERSION_ID >= 80300 && extension_loaded('curl') ? 0 : 1);"]) &&
-  succeeds("composer", ["--version"]);
+  succeeds("php", [
+    "-r",
+    "exit(PHP_VERSION_ID >= 80300 && extension_loaded('curl') ? 0 : 1);",
+  ]) && succeeds("composer", ["--version"]);
 const [command, args] = local
   ? ["sh", ["-c", script]]
   : [
       "docker",
-      ["run", "--rm", "-v", `${root}:/repo`, "-w", "/repo/scripts/doc-examples/php"].concat(
+      [
+        "run",
+        "--rm",
+        "-v",
+        `${root}:/repo`,
+        "-w",
+        "/repo/scripts/doc-examples/php",
+      ].concat(
         // Keep the files owned by the caller on Linux.
-        process.getuid ? ["--user", `${process.getuid()}:${process.getgid()}`] : [],
+        process.getuid
+          ? ["--user", `${process.getuid()}:${process.getgid()}`]
+          : [],
         ["-e", "COMPOSER_HOME=/tmp/composer", "composer:2", "sh", "-c", script],
       ),
     ];

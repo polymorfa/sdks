@@ -50,10 +50,7 @@ export class Imports {
     for (const path of this.#paths.values()) {
       const at = path.lastIndexOf("::");
       const module = path.slice(0, at);
-      modules.set(module, [
-        ...(modules.get(module) ?? []),
-        path.slice(at + 2),
-      ]);
+      modules.set(module, [...(modules.get(module) ?? []), path.slice(at + 2)]);
     }
     const line = ([module, names]) =>
       `use ${module}::${names.length > 1 ? `{${names.toSorted().join(", ")}}` : names[0]};`;
@@ -269,7 +266,10 @@ export class Encoder {
       fail(`expected a whole number for ${name}`);
     const limit = { u8: 255, i8: 127, u16: 65535, i16: 32767 }[name];
     if (limit && value > limit) fail(`${value} does not fit ${name}`);
-    return String(value).replace(/(?<=\d)(?=(\d{3})+$)/g, value < 10_000 ? "" : "_");
+    return String(value).replace(
+      /(?<=\d)(?=(\d{3})+$)/g,
+      value < 10_000 ? "" : "_",
+    );
   }
 
   #shape(type, value, at, fail) {
@@ -293,7 +293,12 @@ export class Encoder {
     }
     if (shape.kind === "tuple") return fail(`${shape.name} has no constructor`);
     if (!isObject(value)) return fail(`expected an object for ${shape.name}`);
-    const { code, used } = this.#object(type, shape, special?.fields ?? value, at);
+    const { code, used } = this.#object(
+      type,
+      shape,
+      special?.fields ?? value,
+      at,
+    );
     this.#requireAll(special?.fields ?? value, used, shape.name, at);
     return code;
   }
@@ -369,11 +374,16 @@ export class Encoder {
         : item;
       if (field.flatten) {
         const rest = Object.fromEntries(
-          Object.entries(value).filter(([key]) =>
+          Object.entries(value).filter(
+            ([key]) =>
               !named.has(key) && !(isMap(field.type) && typed.has(key)),
           ),
         );
-        if (isMap(field.type) && shape.hasDefault && !Object.keys(rest).length) {
+        if (
+          isMap(field.type) &&
+          shape.hasDefault &&
+          !Object.keys(rest).length
+        ) {
           omitted.push({ ...field, optional: true });
           continue;
         }
@@ -395,13 +405,21 @@ export class Encoder {
       }
       if (!(field.wire in value)) {
         const isOption = field.type.name === "Option";
-        if (isOption && !field.skipsNone && shape.traits.includes("Serialize") && !shape.customSerialize)
+        if (
+          isOption &&
+          !field.skipsNone &&
+          shape.traits.includes("Serialize") &&
+          !shape.customSerialize
+        )
           throw new Mismatch(
             `${at}: ${shape.name} always sends ${field.wire}, as null when it is not set`,
           );
         omitted.push({
           ...field,
-          optional: isOption || (shape.hasDefault && (field.skipsNone || !shape.traits.includes("Serialize"))),
+          optional:
+            isOption ||
+            (shape.hasDefault &&
+              (field.skipsNone || !shape.traits.includes("Serialize"))),
         });
         continue;
       }
@@ -492,7 +510,9 @@ export class Encoder {
 
   #enum(type, shape, value, at, fail) {
     const name = () => this.imports.type(type.id);
-    const typed = shape.variants.filter((v) => !/^Un(recognized|known)$/.test(v.name));
+    const typed = shape.variants.filter(
+      (v) => !/^Un(recognized|known)$/.test(v.name),
+    );
     const tag = shape.container.tag;
     const reasons = [];
     const attempt = (variant, fields) => {
@@ -562,7 +582,12 @@ export class Encoder {
     if (!isObject(value))
       throw new Mismatch(`${at}: ${variant.name} needs an object`);
     const { written, used, omitted } = this.#fields(
-      { ...shape, hasDefault: false, name: `${shape.name}::${variant.name}`, fields: variant.fields },
+      {
+        ...shape,
+        hasDefault: false,
+        name: `${shape.name}::${variant.name}`,
+        fields: variant.fields,
+      },
       value,
       at,
     );

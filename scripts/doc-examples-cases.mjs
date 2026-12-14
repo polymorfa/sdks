@@ -87,7 +87,7 @@ function draftValue(spec, schema, depth = 0) {
 
 /** Values a program must not print, whatever the response calls them. */
 export const SECRET =
-  /secret|password|credential|signature|(^|[a-z])tokens?$|^ticket$|(private|media|api|encryption|signing|stream)key|uploadurl|base64|b64/i;
+  /secret|password|credential|signature|(^|[a-z])tokens?$|^ticket$|(private|media|api|encryption|signing|stream)key|uploadurl|^wsurl$|base64|b64/i;
 /** What is safe to read about a secret: which one it is and how long it lasts. */
 const ABOUT_SECRET =
   /\.(id|version|prefix|createdAt|expiresAt|previousValidUntil)$/;

@@ -140,7 +140,9 @@ export class SdkModel {
       return {
         kind: "impl",
         name: bound?.name,
-        args: [first ?? output].filter(Boolean).map((t) => this.type(t, generics)),
+        args: [first ?? output]
+          .filter(Boolean)
+          .map((t) => this.type(t, generics)),
       };
     }
     if (node.resolved_path) {
@@ -264,7 +266,9 @@ export class SdkModel {
     return undefined;
   }
   #implements(impls, trait) {
-    return impls.some((id) => this.index[id]?.inner.impl?.trait?.name === trait);
+    return impls.some(
+      (id) => this.index[id]?.inner.impl?.trait?.name === trait,
+    );
   }
   #customSerde(impls, trait) {
     return impls.some((id) => {

@@ -115,6 +115,8 @@ jobs:
           npm ci
           npm run build:workspaces
       - name: Compile and run every documentation example
+        # The programs use the published packages, so one runtime per language is enough.
+        if: contains(fromJSON('["1.25.x", "3.13", "8.4", "10.0.x", "stable"]'), matrix.runtime)
         env:
           SDK_LANGUAGE: ${{ matrix.language }}
           SDK_PYTHON_VERSION: ${{ matrix.runtime }}

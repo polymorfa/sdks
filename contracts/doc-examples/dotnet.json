@@ -2371,7 +2371,7 @@
       }
     },
     "getBridgeRoute": {
-      "code": "using Polymorfa.Sdk;\n\nusing var client = new BridgeClient(\n    Credential.ProjectToken(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await client.Routes.ResolveAsync();\n    Console.WriteLine($\"WebSocket URL: {response.Data.WsUrl}\");\n    Console.WriteLine($\"Region: {response.Data.Region}\");\n    Console.WriteLine($\"Kind: {response.Data.Kind}\");\n    Console.WriteLine($\"Expires at: {response.Data.ExpiresAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "code": "using Polymorfa.Sdk;\n\nusing var client = new BridgeClient(\n    Credential.ProjectToken(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await client.Routes.ResolveAsync();\n    Console.WriteLine($\"Region: {response.Data.Region}\");\n    Console.WriteLine($\"Kind: {response.Data.Kind}\");\n    Console.WriteLine($\"Expires at: {response.Data.ExpiresAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
         "method": "GET",
         "path": "/messaging/bridge/route",

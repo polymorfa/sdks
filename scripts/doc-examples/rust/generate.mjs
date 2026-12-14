@@ -50,7 +50,9 @@ function loadModel() {
     cargo(..."metadata --locked --no-deps --format-version 1".split(" ")),
   );
   const model = new SdkModel(
-    JSON.parse(readFileSync(resolve(directory, "doc/polymorfa_sdk.json"), "utf8")),
+    JSON.parse(
+      readFileSync(resolve(directory, "doc/polymorfa_sdk.json"), "utf8"),
+    ),
   );
   if (model.version !== VERSION)
     throw new Error(`The lock file has polymorfa-sdk ${model.version}`);
@@ -112,7 +114,9 @@ function renderAll(model) {
     try {
       const program = render(entry, model);
       if (program.untyped.length)
-        console.warn(`${entry.id}: untyped value: ${program.untyped.join("; ")}`);
+        console.warn(
+          `${entry.id}: untyped value: ${program.untyped.join("; ")}`,
+        );
       programs.set(entry.id, { entry, ...program });
     } catch (error) {
       if (error instanceof Mismatch) omitted[entry.id] = error.message;
@@ -151,11 +155,21 @@ if (mode === "--verify") {
       { entry: byId.get(id), code: example.code },
     ]),
   );
-  const requests = await verify({ harness, root, programs, exceptions: EXCEPTIONS, model });
+  const requests = await verify({
+    harness,
+    root,
+    programs,
+    exceptions: EXCEPTIONS,
+    model,
+  });
   for (const [id, request] of requests)
-    if (JSON.stringify(request) !== JSON.stringify(committed.examples[id].request))
+    if (
+      JSON.stringify(request) !== JSON.stringify(committed.examples[id].request)
+    )
       throw new Error(`${id}: the committed request differs from the one sent`);
-  console.log(`rust: ${programs.size} programs verified in ${seconds(started)}`);
+  console.log(
+    `rust: ${programs.size} programs verified in ${seconds(started)}`,
+  );
 } else {
   const { programs, omitted } = renderAll(model);
   if (mode === "--check") {
@@ -173,7 +187,13 @@ if (mode === "--verify") {
         "contracts/doc-examples/rust.json is stale. Run node scripts/doc-examples/rust/generate.mjs.",
       );
   } else {
-    const requests = await verify({ harness, root, programs, exceptions: EXCEPTIONS, model });
+    const requests = await verify({
+      harness,
+      root,
+      programs,
+      exceptions: EXCEPTIONS,
+      model,
+    });
     const examples = Object.fromEntries(
       [...programs].map(([id, program]) => [
         id,

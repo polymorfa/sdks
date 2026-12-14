@@ -85,7 +85,10 @@ function variableFor(typeName, isBody, operationId) {
   const created = /^Create([A-Z]\w*?)(Request|Body|Params|Parameters)?$/.exec(
     typeName,
   )?.[1];
-  if (created) return snake(created.replace(/^(Platform|Project|Cloud|Business)(?=[A-Z])/, ""));
+  if (created)
+    return snake(
+      created.replace(/^(Platform|Project|Cloud|Business)(?=[A-Z])/, ""),
+    );
   return "request";
 }
 
@@ -121,7 +124,8 @@ export function render(entry, model) {
   if (exception.omit) throw new Mismatch(exception.omit);
   const forProject = entry.query?.projectId ?? entry.body?.projectId;
   const method = model.resolve(
-    (forProject && exception.projectMethod) || (exception.method ?? entry.sdk.rust),
+    (forProject && exception.projectMethod) ||
+      (exception.method ?? entry.sdk.rust),
   );
   const imports = new Imports(model);
   const encoder = new Encoder(model, imports);
@@ -130,7 +134,15 @@ export function render(entry, model) {
     query: omitKeys(entry.query, exception.implied),
   });
   // `otherErrors` is set by an exception whose program can also fail outside the SDK.
-  const context = { entry, method, model, imports, encoder, request, otherErrors: false };
+  const context = {
+    entry,
+    method,
+    model,
+    imports,
+    encoder,
+    request,
+    otherErrors: false,
+  };
 
   const construct = client(method, request, imports);
   const lets = [];
@@ -162,7 +174,9 @@ export function render(entry, model) {
         request.takeField(`${wire}Id`) ??
         exception.given?.[name];
       if (value === undefined)
-        throw new Mismatch(`the SDK needs ${wire}, which the case does not have`);
+        throw new Mismatch(
+          `the SDK needs ${wire}, which the case does not have`,
+        );
       return encoder.encode(type, value, wire);
     }
     if (isStruct(type) || (isOptional(type) && isStruct(type.args[0]))) {
@@ -172,8 +186,7 @@ export function render(entry, model) {
         const code = encoder.encode(target, value, at);
         // rustfmt keeps a struct on one line up to 18 characters of fields.
         const fields = /\{ (.*) \}/s.exec(code)?.[1] ?? "";
-        if (code.length <= 60 && fields.length <= 18)
-          return `&${code}`;
+        if (code.length <= 60 && fields.length <= 18) return `&${code}`;
         const variable = variableFor(target.name, isBody, entry.operationId);
         lets.push(`let ${variable} = ${code};`);
         return `&${variable}`;
@@ -182,8 +195,7 @@ export function render(entry, model) {
       if (request.body !== undefined) {
         const whole = request.remainingBody();
         // `{ "rules": … }` is the argument `rules`.
-        const body =
-          Object.keys(whole).join() === wire ? whole[wire] : whole;
+        const body = Object.keys(whole).join() === wire ? whole[wire] : whole;
         const before = imports.snapshot();
         try {
           const code = typed(body, "body");
@@ -191,7 +203,10 @@ export function render(entry, model) {
           return wrap(code);
         } catch (error) {
           if (!(error instanceof Mismatch)) throw error;
-          if (!Object.keys(request.query).length && !/Param|Scope/.test(target.name))
+          if (
+            !Object.keys(request.query).length &&
+            !/Param|Scope/.test(target.name)
+          )
             throw error;
           imports.restore(before);
         }
@@ -202,11 +217,12 @@ export function render(entry, model) {
     if (type.kind === "ref" && ["slice"].includes(type.to.kind)) {
       const value = request.takeField(wire);
       if (value === undefined)
-        throw new Mismatch(`the SDK needs ${wire}, which the case does not have`);
+        throw new Mismatch(
+          `the SDK needs ${wire}, which the case does not have`,
+        );
       return encoder.encode(type, value, wire);
     }
-    const value =
-      request.takePath(wire) ?? request.takeField(wire);
+    const value = request.takePath(wire) ?? request.takeField(wire);
     if (value === undefined) {
       if (isOptional(type)) return "None";
       throw new Mismatch(`the SDK needs ${wire}, which the case does not have`);
@@ -221,7 +237,9 @@ export function render(entry, model) {
   const call = `client${accessors.join("")}.${method.name}(${method.parameters.map(bind).join(", ")})`;
   const unused = request.unused();
   if (unused.length)
-    throw new Mismatch(`${showType(method.output)} ${method.name} cannot send ${unused.join(", ")}`);
+    throw new Mismatch(
+      `${showType(method.output)} ${method.name} cannot send ${unused.join(", ")}`,
+    );
 
   const helper = exception.helper?.(context, call);
   const output = helper ?? exception.output?.(context) ?? readsOf(context);
@@ -338,11 +356,7 @@ export function placeJson(source, json) {
     .map((line) =>
       line.replace(/__json_(\d+)__+/g, (text, index) => {
         const indent = /^ */.exec(line)[0];
-        return laidOut(
-          json[index],
-          indent,
-          100 - (line.length - text.length),
-        );
+        return laidOut(json[index], indent, 100 - (line.length - text.length));
       }),
     )
     .join("\n");

@@ -3,19 +3,19 @@
 This directory records the API contract the SDKs implement. Every file is
 checked by `node scripts/sync-contract.mjs --check`.
 
-| File                          | Content                                                                        |
-| ----------------------------- | ------------------------------------------------------------------------------ |
-| `source.json`                 | The API commit and the hash of each specification                              |
-| `openapi.messaging.json`      | The Messaging API specification at that commit                                 |
-| `openapi.platform.json`       | The Platform API specification at that commit                                  |
-| `routes.json`                 | Routes the Platform API serves. The Messaging API serves every other route     |
-| `coverage.json`               | Each operation and the SDK method that calls it, in all six languages          |
-| `reconciliation.json`         | Hashes of the feature files below, checked against the pinned commit's history |
-| `fixtures/`                   | Wire fixtures shared by the language test suites                               |
-| `functions/`                  | The Functions operations, pinned separately. Run `npm run check:functions`     |
+| File                          | Content                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------- |
+| `source.json`                 | The API commit and the hash of each specification                               |
+| `openapi.messaging.json`      | The Messaging API specification at that commit                                  |
+| `openapi.platform.json`       | The Platform API specification at that commit                                   |
+| `routes.json`                 | Routes the Platform API serves. The Messaging API serves every other route      |
+| `coverage.json`               | Each operation and the SDK method that calls it, in all six languages           |
+| `reconciliation.json`         | Hashes of the feature files below, checked against the pinned commit's history  |
+| `fixtures/`                   | Wire fixtures shared by the language test suites                                |
+| `functions/`                  | The Functions operations, pinned separately. Run `npm run check:functions`      |
 | `doc-examples/`               | A checked program for every operation. See [its README](doc-examples/README.md) |
-| `machine-credentials.v1.json` | Credential fixtures from the API. Run `npm run check:machine-credentials`      |
-| Other `*.json` files          | Schemas and examples for one feature, read by that feature's tests             |
+| `machine-credentials.v1.json` | Credential fixtures from the API. Run `npm run check:machine-credentials`       |
+| Other `*.json` files          | Schemas and examples for one feature, read by that feature's tests              |
 
 `cloud-api-supplements.json` covers the typed Graph subset. Full Graph API
 coverage is outside the ledger.

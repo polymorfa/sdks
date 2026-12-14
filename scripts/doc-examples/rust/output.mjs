@@ -2,7 +2,8 @@
 import { identifier, showType } from "./sdk-model.mjs";
 import { Mismatch } from "./values.mjs";
 
-const SECRET = /secret|password|token|(api|hmac|private|signing|access)key|ticket|wsurl|uploadurl/i;
+const SECRET =
+  /secret|password|token|(api|hmac|private|signing|access)key|ticket|wsurl|uploadurl/i;
 const PREFERRED = [
   "id",
   "_id",
@@ -16,7 +17,23 @@ const PREFERRED = [
   "count",
   "enabled",
 ];
-const ACRONYMS = { id: "ID", url: "URL", urls: "URLs", ids: "IDs", uri: "URI", csv: "CSV", hms: "HMS", sip: "SIP", api: "API", sha256: "SHA-256", bsuid: "BSUID", waba: "WABA", qr: "QR", pbx: "PBX", tts: "TTS" };
+const ACRONYMS = {
+  id: "ID",
+  url: "URL",
+  urls: "URLs",
+  ids: "IDs",
+  uri: "URI",
+  csv: "CSV",
+  hms: "HMS",
+  sip: "SIP",
+  api: "API",
+  sha256: "SHA-256",
+  bsuid: "BSUID",
+  waba: "WABA",
+  qr: "QR",
+  pbx: "PBX",
+  tts: "TTS",
+};
 
 const unwrapOption = (type) => {
   let optional = 0;
@@ -34,16 +51,26 @@ export function label(wire, lower = false) {
     .replace(/(?<=[a-z0-9])(?=[A-Z])|(?<=[a-z])(?=\d)/g, " ")
     .replaceAll("_", " ")
     .split(" ")
-    .filter((word, at, words) => !(word.toLowerCase() === "ms" && at === words.length - 1 && at > 0))
+    .filter(
+      (word, at, words) =>
+        !(word.toLowerCase() === "ms" && at === words.length - 1 && at > 0),
+    )
     .map((word) => ACRONYMS[word.toLowerCase()] ?? word.toLowerCase());
-  const text = parts.join(" ") + (/(At|_at)(Ms|_ms)$/.test(wire) ? " (Unix ms)" : /(Ms|_ms)$/.test(wire) ? " (ms)" : "");
+  const text =
+    parts.join(" ") +
+    (/(At|_at)(Ms|_ms)$/.test(wire)
+      ? " (Unix ms)"
+      : /(Ms|_ms)$/.test(wire)
+        ? " (ms)"
+        : "");
   return lower ? text : text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 /** How a scalar prints: directly, or with Debug for an enum. */
 function printable(type, model) {
   if (type.kind === "primitive") return "{}";
-  if (["String", "Value", "Number", "DateTime"].includes(type.name)) return "{}";
+  if (["String", "Value", "Number", "DateTime"].includes(type.name))
+    return "{}";
   const shape = type.id !== undefined && model.shape(type);
   if (
     shape?.kind === "enum" &&
@@ -79,7 +106,8 @@ function field(type, wire, model) {
   for (const item of shape.fields)
     if (item.flatten && item.type.name !== "Option") {
       const inner = field(item.type, wire, model);
-      if (inner) return { steps: [item.name, ...inner.steps], type: inner.type };
+      if (inner)
+        return { steps: [item.name, ...inner.steps], type: inner.type };
     }
   return undefined;
 }
@@ -124,8 +152,11 @@ const scalars = (type, wanted, model) =>
     const format = printable(inner, model);
     const isFlag = inner.name === "bool";
     const union = format ? undefined : unionOf(inner, model);
-    if (!(format || union) || (SECRET.test(wire.split(".").at(-1)) && !isFlag)) return [];
-    return [{ ...found, wire: shortWire(wire), type: inner, optional, format, union }];
+    if (!(format || union) || (SECRET.test(wire.split(".").at(-1)) && !isFlag))
+      return [];
+    return [
+      { ...found, wire: shortWire(wire), type: inner, optional, format, union },
+    ];
   });
 
 /** Fields to show when the case names none that the model has. */
@@ -229,10 +260,30 @@ function printItem(base, fields) {
 }
 
 const singular = (name) =>
-  name.replace(/ies$/, "y").replace(/(ch|sh|x|ss)es$/, "$1").replace(/(?<!s|u)s$/, "");
-const KEYWORDS = new Set(["type", "match", "ref", "move", "use", "in", "box", "final", "error", "client", "response", "page", "options", "success"]);
+  name
+    .replace(/ies$/, "y")
+    .replace(/(ch|sh|x|ss)es$/, "$1")
+    .replace(/(?<!s|u)s$/, "");
+const KEYWORDS = new Set([
+  "type",
+  "match",
+  "ref",
+  "move",
+  "use",
+  "in",
+  "box",
+  "final",
+  "error",
+  "client",
+  "response",
+  "page",
+  "options",
+  "success",
+]);
 const PREFIXES = new Set(
-  "created platform business history messaging project testing test ban safe whats app accept place check resolve connection_start".split(" "),
+  "created platform business history messaging project testing test ban safe whats app accept place check resolve connection_start".split(
+    " ",
+  ),
 );
 const SUFFIX =
   /(WithStats|Response|Result|Receipt|Summary|Record|Detail|Details|Entry|Envelope|Output|View|State|Info|Data|Page|Created|Creation|Deleted|Deletion|Mutation|Remove|Accepted|Observed|Set|Paused|Start|Stop|Draft|Reference|Definition)+$/;
@@ -271,15 +322,24 @@ function locate(type, at, model) {
 }
 
 function cursorNear(type, model, depth = 0) {
-  for (const wire of ["nextCursor", "next_cursor", "nextPageToken", "nextOffset"]) {
+  for (const wire of [
+    "nextCursor",
+    "next_cursor",
+    "nextPageToken",
+    "nextOffset",
+  ]) {
     const found = field(type, wire, model);
-    if (found?.type.name === "Option" && unwrapOption(found.type).optional === 1)
+    if (
+      found?.type.name === "Option" &&
+      unwrapOption(found.type).optional === 1
+    )
       return found.steps.join(".");
   }
   if (depth) return undefined;
   const shape = type.kind === "path" ? model.shape(type) : undefined;
   for (const item of shape?.fields ?? []) {
-    if (item.flatten || !/^(page|pagination|paging|data)$/.test(item.wire)) continue;
+    if (item.flatten || !/^(page|pagination|paging|data)$/.test(item.wire))
+      continue;
     const { type: inner, optional } = unwrapOption(item.type);
     if (optional || inner.kind !== "path" || inner.name === "Vec") continue;
     const nested = cursorNear(inner, model, 1);
@@ -297,9 +357,9 @@ const done = (entry) => {
     .map((word) => (word === "url" ? "URL" : word));
   if (entry.method === "GET")
     return `println!("HTTP {}", response.metadata.status);`;
-  const past =
-    PAST[verb] ?? `${verb}${verb.endsWith("e") ? "d" : "ed"}`;
-  const bare = !/^(a|an|the|all|your)$/i.test(rest[0]) && !/[^s]s$/.test(rest.join(" "));
+  const past = PAST[verb] ?? `${verb}${verb.endsWith("e") ? "d" : "ed"}`;
+  const bare =
+    !/^(a|an|the|all|your)$/i.test(rest[0]) && !/[^s]s$/.test(rest.join(" "));
   return `println!("${past} ${bare ? "the " : ""}${rest.join(" ")}");`;
 };
 
@@ -313,27 +373,54 @@ export function show(value, depth = 0) {
     const item = type.args[0];
     const name = nounFor(item.name ?? "", "item");
     if (printable(item, model))
-      return [`for ${singular(name === "string" ? "item" : name)} in ${by}${base} {`, `println!("${printable(item, model)}", ${singular(name === "string" ? "item" : name)});`, "}"];
-    const chosen = pick(item, fields, model).map((one) => ({ ...one, imports }));
+      return [
+        `for ${singular(name === "string" ? "item" : name)} in ${by}${base} {`,
+        `println!("${printable(item, model)}", ${singular(name === "string" ? "item" : name)});`,
+        "}",
+      ];
+    const chosen = pick(item, fields, model).map((one) => ({
+      ...one,
+      imports,
+    }));
     if (model.shape(item)?.kind === "enum")
-      return [`for ${name} in ${by}${base} {`, ...inside({ base: name, type: item, borrowed: true }), "}"];
+      return [
+        `for ${name} in ${by}${base} {`,
+        ...inside({ base: name, type: item, borrowed: true }),
+        "}",
+      ];
     if (!chosen.length) {
       const inner = nested(item, model);
       if (inner && depth < 2)
-        return [`for ${name} in ${by}${base} {`, ...inside({ base: `${name}.${inner.path}`, type: inner.type }), "}"];
+        return [
+          `for ${name} in ${by}${base} {`,
+          ...inside({ base: `${name}.${inner.path}`, type: inner.type }),
+          "}",
+        ];
       throw new Error(`${entry.id}: nothing to print for ${showType(item)}`);
     }
     // An item that holds a part of the same name would read as `customer.customer`.
-    const each = chosen.some((one) => one.path.startsWith(`${name}.`)) ? "item" : name;
+    const each = chosen.some((one) => one.path.startsWith(`${name}.`))
+      ? "item"
+      : name;
     return [`for ${each} in ${by}${base} {`, ...printItem(each, chosen), "}"];
   }
   if (type.name === "BTreeMap" || type.name === "HashMap") {
     // The crate does not describe this object, so there is no field to name.
     if (type.args[1].name === "Value") return [done(entry)];
     const format = printable(type.args[1], model);
-    if (format) return [`for (name, value) in ${by}${base} {`, `println!("{name}: ${format === "{}" ? "{value}" : "{value:?}"}");`, "}"];
+    if (format)
+      return [
+        `for (name, value) in ${by}${base} {`,
+        `println!("{name}: ${format === "{}" ? "{value}" : "{value:?}"}");`,
+        "}",
+      ];
     const chosen = pick(type.args[1], fields, model);
-    return [`for (name, item) in ${by}${base} {`, `println!("Name: {name}");`, ...printItem("item", chosen), "}"];
+    return [
+      `for (name, item) in ${by}${base} {`,
+      `println!("Name: {name}");`,
+      ...printItem("item", chosen),
+      "}",
+    ];
   }
   const format = printable(type, model);
   if (format) return [`println!("${format}", ${base});`];
@@ -344,12 +431,20 @@ export function show(value, depth = 0) {
   const inner = nested(type, model);
   if (inner && depth < 3)
     return inner.optional
-      ? [`if let Some(${inner.name}) = &${base}.${inner.path} {`, ...inside({ base: inner.name, type: inner.type, borrowed: true }), "}"]
+      ? [
+          `if let Some(${inner.name}) = &${base}.${inner.path} {`,
+          ...inside({ base: inner.name, type: inner.type, borrowed: true }),
+          "}",
+        ]
       : inside({ base: `${base}.${inner.path}`, type: inner.type });
   throw new Error(`${entry.id}: nothing to print for ${showType(type)}`);
 }
 /** A response with several shapes: one arm for each. */
-function matchVariants({ base, type, fields, model, imports, borrowed }, shape, inside) {
+function matchVariants(
+  { base, type, fields, model, imports, borrowed },
+  shape,
+  inside,
+) {
   const name = imports.type(type.id);
   const arms = shape.variants
     .filter((variant) => !/^Un(recognized|known)$/.test(variant.name))
@@ -372,7 +467,15 @@ function matchVariants({ base, type, fields, model, imports, borrowed }, shape, 
         const { type: inner, optional } = unwrapOption(item.type);
         const format = printable(inner, model);
         return format && optional < 2
-          ? [{ wire: item.wire, path: item.name, type: inner, optional, format }]
+          ? [
+              {
+                wire: item.wire,
+                path: item.name,
+                type: inner,
+                optional,
+                format,
+              },
+            ]
           : [];
       });
       const chosen = holder.filter((item) => fields.includes(item.wire));
@@ -397,7 +500,9 @@ function matchVariants({ base, type, fields, model, imports, borrowed }, shape, 
         ...printed
           .filter((item) => !item.optional)
           .map((item) => `${label(item.wire)}: ${shown(item)}`),
-      ].map((part, i) => (i ? part.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) : part));
+      ].map((part, i) =>
+        i ? part.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) : part,
+      );
       const lines = [
         ...(parts.length ? [`println!("${parts.join(", ")}");`] : []),
         ...printed
@@ -461,23 +566,33 @@ export function readsOf({ entry, method, model, imports, lets }) {
   const rootPath = wrapped ? "response.data" : "response";
   const isMarker =
     root.kind === "path" && model.shape(root)?.fields?.length === 0;
-  if (root.kind === "unit" || isMarker) return { binding: "_", lines: [done(entry)] };
+  if (root.kind === "unit" || isMarker)
+    return { binding: "_", lines: [done(entry)] };
   // Some lists come back as a page type of their own with `items`.
   const items = field(root, "items", model);
-  if (!wrapped && entry.read.kind === "list" && items?.type.name === "Vec" && !field(root, "data", model))
+  if (
+    !wrapped &&
+    entry.read.kind === "list" &&
+    items?.type.name === "Vec" &&
+    !field(root, "data", model)
+  )
     return {
       binding: "page",
       lines: [
         ...show({ base: "page.items", type: items.type, ...rest }),
         ...(field(root, "nextCursor", model)
-          ? [`if let Some(cursor) = &page.next_cursor { println!("Next cursor: {cursor}"); }`]
+          ? [
+              `if let Some(cursor) = &page.next_cursor { println!("Next cursor: {cursor}"); }`,
+            ]
           : []),
       ],
     };
   const at = (entry.read.at ?? "").split(".").filter(Boolean);
-  const found =
-    locate(root, at, model) ??
-    (at.length ? locate(root, at.slice(1), model) : undefined) ?? { steps: [], type: root };
+  const found = locate(root, at, model) ??
+    (at.length ? locate(root, at.slice(1), model) : undefined) ?? {
+      steps: [],
+      type: root,
+    };
   if (entry.read.kind === "list" && found.type.name === "BTreeMap")
     throw new Mismatch(
       `${entry.sdk.rust} reads \`data\` as an object, but the API returns a list, so every successful response fails with invalid_response.`,
@@ -485,7 +600,9 @@ export function readsOf({ entry, method, model, imports, lets }) {
   const full = [rootPath, ...found.steps].join(".");
   const cursor = cursorNear(root, model);
   const cursorLines = cursor
-    ? [`if let Some(cursor) = &${rootPath}.${cursor} { println!("Next cursor: {cursor}"); }`]
+    ? [
+        `if let Some(cursor) = &${rootPath}.${cursor} { println!("Next cursor: {cursor}"); }`,
+      ]
     : [];
   if (found.optionalAt !== undefined) {
     if (found.optionalAt !== found.steps.length)
@@ -512,13 +629,21 @@ export function readsOf({ entry, method, model, imports, lets }) {
         binding: name,
         lines: show({ base: name, type: found.type, borrowed: true, ...rest }),
       };
-    const lines = show({ base: name, type: found.type, borrowed: true, ...rest });
+    const lines = show({
+      base: name,
+      type: found.type,
+      borrowed: true,
+      ...rest,
+    });
     // Every field can sit in one part of the response. Read from that part.
     const text = lines.join("\n");
-    const parts = [...text.matchAll(new RegExp(`\\b${name}\\.(\\w+)(\\.)?`, "g"))];
+    const parts = [
+      ...text.matchAll(new RegExp(`\\b${name}\\.(\\w+)(\\.)?`, "g")),
+    ];
     const [, part] = parts[0];
     const inOnePart = parts.every(([, step, dot]) => dot && step === part);
-    const isGeneric = /^(summary|state|settings|base|receipt|health|number)$/.test(part);
+    const isGeneric =
+      /^(summary|state|settings|base|receipt|health|number)$/.test(part);
     const from = inOnePart ? `${name}.${part}.` : undefined;
     const reader = inOnePart && !isGeneric ? part : name;
     return {
