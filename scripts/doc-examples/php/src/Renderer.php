@@ -43,8 +43,9 @@ final class Renderer
         $client = $found['client'];
         $variable = self::CLIENTS[$client];
         $this->uses = ['PolymorfaException'];
-        $special = self::SPECIAL[implode('.', [...$found['path'], $found['method']->getName()])] ?? ['json', ''];
-        $arguments = in_array($special[0], ['upload', 'grant'], true) ? [] : $this->sdk->arguments($found['method'], $case, $client === 'ProjectClient');
+        $accessor = implode('.', [...$found['path'], $found['method']->getName()]);
+        $special = self::SPECIAL[$accessor] ?? ['json', ''];
+        $arguments = in_array($special[0], ['upload', 'grant'], true) ? [] : $this->sdk->arguments($accessor, $found['method'], $case, $client === 'ProjectClient');
 
         $setup = $this->setup($client, $case);
         $target = $variable . implode('', array_map(static fn (string $part): string => "->{$part}", [...$found['path'], $found['method']->getName()]));
@@ -120,7 +121,7 @@ final class Renderer
                 || ($argument['optional'] && !$argument['value'] instanceof \stdClass);
             $prefix = $named ? "{$argument['name']}: " : '';
             $column = strlen($start) + 4 + array_sum(array_map('strlen', $written));
-            $written[] = $prefix . ($argument['value'] instanceof RawCode ? $argument['value']->code : Code::literal($argument['value'], 0, $column));
+            $written[] = $prefix . ($argument['value'] instanceof RawCode ? $argument['value']->code : Code::literal($argument['value'], $argument['type'], 0, $column));
         }
         if ($case->acceptsIdempotencyKey || isset($case->idempotencyKey)) {
             $this->uses[] = 'RequestOptions';
@@ -177,16 +178,22 @@ final class Renderer
             return [...$this->discard($target, $arguments, $case), '', 'echo "' . $this->done($case) . '\n";'];
         }
 
-        [$expression, $type] = $this->descend('$response->data', $data, $case->read->at ?? '');
+        [$expression, $type, $guard] = $this->descend('$response->data', $data, $case->read->at ?? '');
         $call = $this->call('$response', $target, $arguments, $case);
         $reader = new Reader($noun);
         $read = $reader->read($expression, $type, $fields);
         if ($read === null) {
             return [...$this->discard($target, $arguments, $case), '', 'echo "' . $this->done($case) . '\n";'];
         }
-        $cursor = $read['list'] ? $this->cursor($data) : null;
+        if ($guard) {
+            // PHPStan cannot keep `list<Label>|array{labels: list<Label>}` apart, so each step is checked.
+            $one = Code::singular($noun);
+            $row = str_replace("\n", "\n            ", $reader->row("\${$one}", array_merge(...array_column($type, 'item')), $fields));
+            $read['lines'] = ["\${$noun} = {$expression} ?? [];", "if (is_array(\${$noun})) {", "    foreach (\${$noun} as \${$one}) {", "        if (is_array(\${$one})) {", "            {$row}", '        }', '    }', '}'];
+        }
+        $cursor = isset($case->read->next) ? $this->cursor($data, $case->read->next) : null;
 
-        return [...$call, ...($read['block'] ? [''] : ['']), ...$read['lines'], ...($cursor === null ? [] : ['', ...$cursor])];
+        return [...$call, '', ...$read['lines'], ...($cursor === null ? [] : ['', ...$cursor])];
     }
 
     /**
@@ -213,10 +220,11 @@ final class Renderer
      * Follows `read.at`. Some SDK methods already unwrap the API's `data` envelope.
      *
      * @param  list<array<string, mixed>>                           $type
-     * @return array{string, list<array<string, mixed>>}
+     * @return array{string, list<array<string, mixed>>, bool} the last one says that the value needs a check
      */
     private function descend(string $expression, array $type, string $at): array
     {
+        $guard = false;
         foreach ($at === '' ? [] : explode('.', $at) as $index => $step) {
             $field = Types::field($type, $step);
             if ($field['presence'] === 'never') {
@@ -226,31 +234,30 @@ final class Renderer
                 break;
             }
             $expression .= "['{$step}']";
+            // The request decides whether the API sends a list or an object that holds it.
+            $guard = $guard || Types::has($type, 'list');
             $type = $field['type'];
         }
 
-        return [$expression, $type];
+        return [$expression, $type, $guard];
     }
 
     /**
      * @param  list<array<string, mixed>> $data
      * @return list<string>|null
      */
-    private function cursor(array $data): ?array
+    private function cursor(array $data, string $path): ?array
     {
-        foreach ([['nextCursor'], ['page', 'nextCursor'], ['data', 'nextCursor'], ['data', 'page', 'nextCursor'], ['nextOffset'], ['data', 'nextOffset'], ['paging', 'cursors', 'after'], ['data', 'paging', 'cursors', 'after'], ['data', 'paging', 'after'], ['data', 'after']] as $path) {
-            $type = $data;
-            foreach ($path as $step) {
-                $type = Types::field(Types::withoutNull($type), $step)['type'];
-            }
-            if ($type !== [] && Types::only(Types::withoutNull($type), 'string', 'int')) {
-                $expression = '$response->data' . implode('', array_map(static fn (string $step): string => "['{$step}']", $path));
-
-                return ["if (isset({$expression})) {", "    echo \"Next page cursor: {{$expression}}\\n\";", '}'];
+        if (Types::at($data, $path)['presence'] === 'never') {
+            // Some SDK methods already unwrap the API's `data` envelope.
+            $path = (string) preg_replace('/^data\./', '', $path);
+            if (Types::at($data, $path)['presence'] === 'never') {
+                return null;
             }
         }
+        $expression = Code::access('$response->data', $path);
 
-        return null;
+        return ["if (isset({$expression})) {", "    echo \"Next page cursor: {{$expression}}\\n\";", '}'];
     }
 
     /**
@@ -285,11 +292,15 @@ final class Renderer
      */
     private function stream(\stdClass $case, string $target, array $arguments): array
     {
+        $manual = in_array('manualAck', array_column($arguments, 'name'), true);
+        $acknowledge = str_replace('->stream', '->acknowledgeStream', $target);
+
         return [
             ...$this->call('$events', $target, $arguments, $case),
             '',
             'foreach ($events as $index => $item) {',
             '    echo "{$item[\'event\'][\'type\']}, cursor: {$item[\'cursor\']}\n";',
+            ...($manual ? ["    {$acknowledge}(\$item['streamId'], \$item['cursor'], \$item['sequence']);"] : []),
             '    // The stream stays open. This example stops after five events.',
             '    if ($index === 4) {',
             '        break;',

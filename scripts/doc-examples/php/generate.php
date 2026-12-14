@@ -28,11 +28,12 @@ if ($installed !== VERSION) {
 /** @var list<stdClass> $cases */
 $cases = json_decode((string) file_get_contents("{$contracts}/doc-examples/cases.json"), flags: JSON_THROW_ON_ERROR);
 $types = new Types();
-$renderer = new Renderer($types, new Sdk($types));
+$sdk = new Sdk($types);
+$renderer = new Renderer($types, $sdk);
 $programs = $omitted = [];
 foreach ($cases as $case) {
     try {
-        $programs[$case->id] = ['case' => $case, 'code' => $renderer->render($case)];
+        $programs[$case->id] = ['case' => $case, 'code' => $renderer->render($case), 'returns' => $types->returns($sdk->choose($case)['method'])];
     } catch (DomainException $error) {
         $omitted[$case->id] = $error->getMessage();
     }

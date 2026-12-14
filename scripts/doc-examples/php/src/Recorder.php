@@ -26,7 +26,7 @@ final class Recorder
     }
 
     /**
-     * @param  array<string, array{case: \stdClass, code: string}>                 $programs
+     * @param  array<string, array{case: \stdClass, code: string, returns: list<array<string, mixed>>}>                 $programs
      * @return array<string, array{request: ?\stdClass, errors: list<string>}>
      */
     public function run(array $programs, int $workers): array
@@ -114,7 +114,7 @@ final class Recorder
     }
 
     /**
-     * @param  array{case: \stdClass, code: string} $program
+     * @param  array{case: \stdClass, code: string, returns: list<array<string, mixed>>} $program
      * @return resource
      */
     private function start(string $directory, int $port, array $program)
@@ -125,7 +125,7 @@ final class Recorder
         }
         $code = (string) preg_replace_callback("/'\\{\\{(\\w+)\\}\\}'/", fn (array $match): string => "'" . $this->concrete($match[1], $program['code']) . "'", $code);
         file_put_contents("{$directory}/program.php", $code);
-        file_put_contents("{$directory}/response.json", (string) json_encode($this->sample->response($program['case']), JSON_THROW_ON_ERROR));
+        file_put_contents("{$directory}/response.json", (string) json_encode($this->sample->response($program['case'], $program['returns']), JSON_THROW_ON_ERROR));
         file_put_contents("{$directory}/requests.jsonl", '');
         $process = proc_open(
             [PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'log_errors=0', 'program.php'],
@@ -148,8 +148,11 @@ final class Recorder
         if (preg_match('/phone$|^to$/i', $name) === 1) {
             return '+1555' . substr((string) (1000000 + crc32($name) % 9000000), 0, 7);
         }
-        if ($name === 'offset') {
-            return (string) (crc32($name) % 100000);
+        if (preg_match('/^(?:offset|catalogId\d?|participantId)$/', $name) === 1) {
+            return (string) (100000 + crc32($name) % 900000);
+        }
+        if ($name === 'confirmationCode') {
+            return 'ABCD-EFGH';
         }
         $hash = md5($name);
 
@@ -167,7 +170,11 @@ final class Recorder
         if (trim((string) file_get_contents("{$directory}/stdout")) === '') {
             $errors[] = 'the program printed nothing';
         }
-        $recorded = array_filter(explode("\n", (string) file_get_contents("{$directory}/requests.jsonl")));
+        $recorded = array_values(array_filter(explode("\n", (string) file_get_contents("{$directory}/requests.jsonl"))));
+        if ($case->read->kind === 'text/event-stream') {
+            // Acknowledgements follow the stream request.
+            $recorded = array_filter($recorded, static fn (string $line): bool => !str_contains($line, '/ack"'));
+        }
         if (count($recorded) !== 1) {
             return ['request' => null, 'errors' => [...$errors, count($recorded) . ' requests were sent, expected 1']];
         }
@@ -177,7 +184,7 @@ final class Recorder
             $names[$this->concrete($name, '')] = "{{{$name}}}";
         }
         /** @var \stdClass $sent */
-        $sent = json_decode(strtr(array_values($recorded)[0], $names), flags: JSON_THROW_ON_ERROR);
+        $sent = json_decode(strtr($recorded[0], $names), flags: JSON_THROW_ON_ERROR);
 
         return ['request' => $sent, 'errors' => $errors];
     }

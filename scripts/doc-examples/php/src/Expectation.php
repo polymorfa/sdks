@@ -26,9 +26,10 @@ final class Expectation
         }
         $check('query', $query, self::parse($sent->query));
         if (($case->contentType ?? '') === 'multipart/form-data') {
-            $check('files', 1, count(get_object_vars((object) $sent->files)));
+            $check('files', 1, $sent->files);
         } else {
-            $check('body', $body, $sent->body ?? null);
+            // An empty object carries no field, so it means the same as no body.
+            $check('body', self::empty($body) ? null : $body, self::empty($sent->body ?? null) ? null : $sent->body);
         }
         if (isset($case->idempotencyKey)) {
             $check('idempotency key', $case->idempotencyKey, $sent->idempotencyKey);
@@ -49,6 +50,11 @@ final class Expectation
             'body' => $sent->body ?? null,
             'idempotencyKey' => $sent->idempotencyKey === null ? null : true,
         ], static fn (mixed $value): bool => $value !== null);
+    }
+
+    private static function empty(mixed $body): bool
+    {
+        return $body === null || ($body instanceof \stdClass && get_object_vars($body) === []);
     }
 
     private static function path(\stdClass $case): string

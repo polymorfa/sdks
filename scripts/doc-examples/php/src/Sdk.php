@@ -7,6 +7,15 @@ namespace DocExamples;
 /** Finds the SDK method for a case and maps the case's values to its parameters. */
 final class Sdk
 {
+    /** Query values the SDK method always sends itself, so its caller cannot and need not set them. */
+    private const IMPLIED = ['connections.qr' => ['format' => 'json']];
+
+    /** Query values the SDK method takes under another name: [parameter, value]. */
+    private const RENAMED = ['events.stream' => ['ack' => ['manual' => ['manualAck', true]]]];
+
+    /** String parameters that take raw bytes where the API takes base64. */
+    private const BINARY = ['historySync.deleteChunk' => ['fileEncSha256']];
+
     public function __construct(private readonly Types $types)
     {
     }
@@ -29,21 +38,35 @@ final class Sdk
 
     /**
      * The client the program uses. A route under one project belongs to the project view of the team
-     * client, when that view has the method.
+     * client, when that view has the method. So does a route
+     * with an optional project that the team client's method does not take.
      *
      * @return array{client: string, path: list<string>, method: \ReflectionMethod}
      */
     public function choose(\stdClass $case): array
     {
         $found = $this->locate($case->sdk->php);
-        if ($found['client'] !== 'Client' || !isset($case->pathParams->projectId)) {
+        if ($found['client'] !== 'Client' || !$this->hasProject($case)) {
             return $found;
+        }
+        if (!isset($case->pathParams->projectId)) {
+            foreach ($found['method']->getParameters() as $parameter) {
+                $type = $this->types->parameter($found['method'], $parameter->getName());
+                if ($parameter->getName() === 'projectId' || Types::field($type, 'projectId')['presence'] !== 'never') {
+                    return $found;
+                }
+            }
         }
         try {
             return $this->locate(implode('.', ['ProjectClient', ...$found['path'], $found['method']->getName()]));
         } catch (\ReflectionException) {
             return $found;
         }
+    }
+
+    private function hasProject(\stdClass $case): bool
+    {
+        return array_filter(self::values($case), static fn (array $values): bool => isset($values['projectId'])) !== [];
     }
 
     /** The project a case reads or changes, from its path, query or body. */
@@ -73,9 +96,21 @@ final class Sdk
      *
      * @return list<array{name: string, value: mixed, type: list<array<string, mixed>>, position: int, optional: bool}>
      */
-    public function arguments(\ReflectionMethod $method, \stdClass $case, bool $projectClient): array
+    public function arguments(string $accessor, \ReflectionMethod $method, \stdClass $case, bool $projectClient): array
     {
         [$path, $query, $body] = self::values($case);
+        foreach (self::IMPLIED[$accessor] ?? [] as $key => $value) {
+            if (($query[$key] ?? null) === $value) {
+                unset($query[$key]);
+            }
+        }
+        foreach (self::RENAMED[$accessor] ?? [] as $key => $values) {
+            if (isset($query[$key], $values[$query[$key]])) {
+                [$parameter, $value] = $values[$query[$key]];
+                unset($query[$key]);
+                $query[$parameter] = $value;
+            }
+        }
         if ($projectClient) {
             // `$client->project()` carries the project, wherever the route puts it.
             foreach ([&$path, &$query, &$body] as &$values) {
@@ -157,10 +192,41 @@ final class Sdk
         foreach ($method->getParameters() as $position => $parameter) {
             $name = $parameter->getName();
             if (array_key_exists($name, $values)) {
-                $arguments[] = ['name' => $name, 'value' => $values[$name], 'type' => $this->types->parameter($method, $name), 'position' => $position, 'optional' => $parameter->isOptional()];
+                $type = $this->types->parameter($method, $name);
+                $value = in_array($name, self::BINARY[$accessor] ?? [], true)
+                    ? new RawCode('(string) base64_decode(' . Code::string($values[$name]) . ')')
+                    : self::coerce($values[$name], $type);
+                $arguments[] = ['name' => $name, 'value' => $value, 'type' => $type, 'position' => $position, 'optional' => $parameter->isOptional()];
             }
         }
 
         return $arguments;
+    }
+
+    /**
+     * A URL carries only text. Gives path and query values the types the SDK takes.
+     *
+     * @param list<array<string, mixed>> $type
+     */
+    private static function coerce(mixed $value, array $type): mixed
+    {
+        if ($value instanceof \stdClass) {
+            $typed = new \stdClass();
+            foreach (get_object_vars($value) as $key => $item) {
+                $typed->{$key} = self::coerce($item, Types::field($type, (string) $key)['type']);
+            }
+
+            return $typed;
+        }
+        if (!is_string($value) || Types::has($type, 'string')) {
+            return $value;
+        }
+
+        return match (true) {
+            Types::has($type, 'bool') && in_array($value, ['true', 'false'], true) => $value === 'true',
+            Types::has($type, 'int') && ctype_digit($value) => (int) $value,
+            Types::has($type, 'list') => explode(',', $value),
+            default => $value,
+        };
     }
 }

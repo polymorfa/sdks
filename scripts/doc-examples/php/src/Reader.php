@@ -8,7 +8,7 @@ namespace DocExamples;
 final class Reader
 {
     /** Fields printed when the case names none that the type has. */
-    private const PREFERRED = ['id', 'name', 'status', 'state', 'url', 'operationId', 'createdAt', 'total', 'count', 'enabled'];
+    private const PREFERRED = ['id', 'name', 'status', 'state', 'operationId', 'createdAt', 'total', 'count', 'enabled'];
     private const SECRET = '/token$|secret|password|apikey|mediakey|privatekey/i';
 
     public function __construct(private readonly string $noun)
@@ -37,18 +37,23 @@ final class Reader
             return $this->nested($expression, $value);
         }
         if (count($fields) === 1 && count($value) === 1) {
-            $field = Types::field($value, $fields[0]);
+            $field = Types::at($value, $fields[0]);
 
-            return ['lines' => [self::line($fields[0], "{$expression}['{$fields[0]}']", $field['type'], $field['presence'])], 'list' => false, 'block' => false];
+            return ['lines' => [self::line($fields[0], Code::access($expression, $fields[0]), $field['type'], $field['presence'])], 'list' => false, 'block' => false];
         }
         $variable = '$' . $this->noun;
         $lines = ["{$variable} = {$expression};"];
+        if ($value !== $type) {
+            $inner = array_map(static fn (string $line): string => "    {$line}", self::lines($variable, $value, $fields));
+
+            return ['lines' => [...$lines, "if ({$variable} !== null) {", ...$inner, '} else {', '    echo "No ' . Code::label($this->noun, false) . ' found\n";', '}'], 'list' => false, 'block' => true];
+        }
         [$with, $without] = self::split($value, $fields);
         if ($without === []) {
             return ['lines' => [...$lines, ...self::lines($variable, $with, $fields)], 'list' => false, 'block' => true];
         }
         $inner = self::lines($variable, $with, $fields);
-        $lines = [...$lines, "if (isset({$variable}['{$fields[0]}'])) {", ...array_map(static fn (string $line): string => "    {$line}", $inner)];
+        $lines = [...$lines, 'if (isset(' . Code::access($variable, $fields[0]) . ')) {', ...array_map(static fn (string $line): string => "    {$line}", $inner)];
         $other = $this->fields($without, $wanted);
         if ($other !== []) {
             $lines = [...$lines, '} else {', ...array_map(static fn (string $line): string => "    {$line}", self::lines($variable, $without, $other))];
@@ -71,8 +76,8 @@ final class Reader
         }
         $parts = [];
         foreach ($this->fields($value, $wanted) as $name) {
-            $field = Types::field($value, $name);
-            $parts[] = ['label' => $name, 'expression' => "{$variable}['{$name}']", 'type' => $field['type'], 'presence' => $field['presence']];
+            $field = Types::at($value, $name);
+            $parts[] = ['label' => $name, 'expression' => Code::access($variable, $name), 'type' => $field['type'], 'presence' => $field['presence']];
         }
         if ($parts === []) {
             $parts = $this->inner($variable, $value);
@@ -199,7 +204,7 @@ final class Reader
     private function fields(array $type, array $wanted): array
     {
         $readable = static function (string $name) use ($type): bool {
-            $field = Types::field($type, $name);
+            $field = Types::at($type, $name);
 
             return $field['presence'] !== 'never' && preg_match(self::SECRET, $name) !== 1 && self::printable(Types::withoutNull($field['type']));
         };
@@ -211,7 +216,7 @@ final class Reader
         $required = array_filter($names, static fn (string $name): bool => Types::field($type, $name)['presence'] === 'always');
         $ordered = array_unique([...array_intersect(self::PREFERRED, $names), ...$required, ...$names]);
 
-        return array_slice(array_values(array_filter($ordered, $readable)), 0, 3);
+        return array_slice(array_values(array_filter($ordered, static fn (string $name): bool => $readable($name) && preg_match('/url$/i', $name) !== 1)), 0, 3);
     }
 
     /**
@@ -225,14 +230,14 @@ final class Reader
     {
         $with = $without = [];
         foreach ($type as $member) {
-            $presence = Types::field([$member], $fields[0])['presence'];
+            $presence = Types::at([$member], $fields[0])['presence'];
             if ($presence === 'never') {
                 $without[] = $member;
             } else {
                 $with[] = $member;
             }
         }
-        if ($without === [] || Types::field($with, $fields[0])['presence'] !== 'always' || Types::has(Types::field($with, $fields[0])['type'], 'null')) {
+        if ($without === [] || Types::at($with, $fields[0])['presence'] !== 'always' || Types::has(Types::at($with, $fields[0])['type'], 'null')) {
             return [$type, []];
         }
 
@@ -246,15 +251,36 @@ final class Reader
      */
     private static function lines(string $variable, array $type, array $fields): array
     {
-        $lines = [];
+        $lines = $groups = $objects = [];
         foreach ($fields as $name) {
-            $field = Types::field($type, $name);
-            if ($field['presence'] !== 'never') {
-                $lines[] = self::line($name, "{$variable}['{$name}']", $field['type'], $field['presence']);
+            $group = strstr($name, '.', true);
+            if ($group !== false) {
+                $groups[$group][] = substr($name, strlen($group) + 1);
+            }
+        }
+        foreach ($fields as $name) {
+            $field = Types::at($type, $name);
+            if ($field['presence'] === 'never') {
+                continue;
+            }
+            $group = strstr($name, '.', true);
+            $parent = $group === false ? null : Types::field($type, $group);
+            if ($parent === null || count($groups[$group] ?? []) === 1 || ($parent['presence'] === 'always' && !Types::has($parent['type'], 'null'))) {
+                $lines[] = self::line($name, Code::access($variable, $name), $field['type'], $field['presence']);
+                continue;
+            }
+            // Several fields of an object that can be missing: check the object once.
+            if (isset($groups[$group])) {
+                $inner = self::lines("\${$group}", Types::withoutNull($parent['type']), $groups[$group]);
+                $source = "{$variable}['{$group}']" . ($parent['presence'] === 'always' ? '' : ' ?? null');
+                // Read before any check on the parent: PHPStan forgets the fields of a very large type after one.
+                $objects[] = "\${$group} = {$source};";
+                $lines = [...$lines, "if (\${$group} !== null) {", ...array_map(static fn (string $line): string => $line === '' ? '' : "    {$line}", $inner), '}'];
+                unset($groups[$group]);
             }
         }
 
-        return $lines;
+        return [...$objects, ...$lines];
     }
 
     /** @param list<array<string, mixed>> $type */

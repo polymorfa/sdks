@@ -12,8 +12,12 @@ final class Code
     /** Words kept in capitals in printed labels. */
     private const ACRONYMS = ['id' => 'ID', 'ids' => 'IDs', 'url' => 'URL', 'qr' => 'QR', 'ip' => 'IP', 'sip' => 'SIP', 'waba' => 'WABA', 'mime' => 'MIME', 'whatsapp' => 'WhatsApp', 'api' => 'API', 'sha256' => 'SHA-256', 'ws' => 'WebSocket', 'uri' => 'URI', 'hms' => 'HMS'];
 
-    /** A PHP literal. Continuation lines are indented for a statement at $indent. */
-    public static function literal(mixed $value, int $indent, int $column): string
+    /**
+     * A PHP literal. Continuation lines are indented for a statement at $indent.
+     *
+     * @param list<array<string, mixed>> $type the SDK's type for the value
+     */
+    public static function literal(mixed $value, array $type, int $indent, int $column): string
     {
         if (is_string($value)) {
             return self::string($value);
@@ -26,13 +30,16 @@ final class Code
         }
         $items = $value instanceof \stdClass ? get_object_vars($value) : (array) $value;
         if ($items === []) {
-            return '[]';
+            // An empty array is sent as a JSON list where the SDK does not know that it is an object.
+            return $value instanceof \stdClass && !Types::has($type, 'shape') && !Types::has($type, 'map') ? 'new stdClass()' : '[]';
         }
         $list = is_array($value);
+        $types = array_map(static fn (int|string $key): array => $list ? array_merge(...array_column($type, 'item')) : (Types::field($type, (string) $key)['type'] ?: array_merge(...array_column($type, 'item'))), array_keys($items));
         $inline = '[' . implode(', ', array_map(
-            static fn (int|string $key, mixed $item): string => ($list ? '' : self::string((string) $key) . ' => ') . self::literal($item, 0, 0),
+            static fn (int|string $key, mixed $item, array $itemType): string => ($list ? '' : self::string((string) $key) . ' => ') . self::literal($item, $itemType, 0, 0),
             array_keys($items),
             $items,
+            $types,
         )) . ']';
         if (!str_contains($inline, "\n") && $column + strlen($inline) <= self::WIDTH - 10 && self::depth($items) <= 1 && ($list || count($items) <= 3)) {
             return $inline;
@@ -41,7 +48,7 @@ final class Code
         $lines = [];
         foreach ($items as $key => $item) {
             $prefix = $pad . ($list ? '' : self::string((string) $key) . ' => ');
-            $lines[] = $prefix . self::literal($item, $indent + 4, strlen($prefix)) . ',';
+            $lines[] = $prefix . self::literal($item, $types[count($lines)], $indent + 4, strlen($prefix)) . ',';
         }
 
         return "[\n" . implode("\n", $lines) . "\n" . str_repeat(' ', $indent) . ']';
@@ -56,10 +63,16 @@ final class Code
         return "'" . preg_replace("/\\\\(?=\\\\|'|$)|'/", '\\\\$0', $value) . "'";
     }
 
+    /** The array access for a field, or for a nested field written `a.b`. */
+    public static function access(string $expression, string $path): string
+    {
+        return $expression . implode('', array_map(static fn (string $step): string => "['{$step}']", explode('.', $path)));
+    }
+
     /** "phoneNumberId" becomes "Phone number ID", or "phone number ID" inside a sentence. */
     public static function label(string $name, bool $first = true): string
     {
-        $words = preg_split('/(?<=[a-z0-9])(?=[A-Z])|_/', ltrim($name, '_')) ?: [$name];
+        $words = preg_split('/(?<=[a-z0-9])(?=[A-Z])|[_.]/', ltrim($name, '_')) ?: [$name];
         $words = array_map(static fn (string $word): string => self::ACRONYMS[strtolower($word)] ?? strtolower($word), $words);
         $label = implode(' ', $words);
 

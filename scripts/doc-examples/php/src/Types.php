@@ -107,6 +107,30 @@ final class Types
         return ['presence' => $found === [] ? 'never' : ($missing ? 'maybe' : 'always'), 'type' => $found];
     }
 
+    /**
+     * A field, or a field of a nested object written `a.b`. Each step can be missing or null.
+     *
+     * @param  list<array<string, mixed>>                                          $type
+     * @return array{presence: 'always'|'maybe'|'never', type: list<array<string, mixed>>}
+     */
+    public static function at(array $type, string $path): array
+    {
+        $presence = 'always';
+        foreach (explode('.', $path) as $step) {
+            $objects = self::withoutNull($type);
+            $field = self::field($objects, $step);
+            if ($field['presence'] === 'never') {
+                return $field;
+            }
+            if ($field['presence'] === 'maybe' || $objects !== $type) {
+                $presence = 'maybe';
+            }
+            $type = $field['type'];
+        }
+
+        return ['presence' => $presence, 'type' => $type];
+    }
+
     /** @param list<array<string, mixed>> $type */
     public static function only(array $type, string ...$kinds): bool
     {
