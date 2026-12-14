@@ -639,6 +639,13 @@ def show_response(hint: Any, example: dict[str, Any], noun: str) -> list[str]:
         ]
     if lists:
         return [*loop(node, noun, wanted), *cursor] or status
+    if read["kind"] == "list" and model.is_mapping(node.type):
+        # The package describes this list as an object.
+        item = safe(singular(model.snake(noun)))
+        return [
+            f"data = {node.source}",
+            f"if isinstance(data, list):\n    for {item} in data:\n        print({item})",
+        ]
     if model.is_scalar(node.type) and not model.is_mapping(node.type):
         return [f"print({node.source})"]
     # WhatsApp accepts some requests first and answers later.
