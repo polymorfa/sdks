@@ -115,7 +115,8 @@ foreach ($omitted as $id => $reason) {
     echo "omitted {$id}: {$reason}\n";
 }
 if ($mode === '--verify') {
-    $current = $failed === [] && $encode($document) === (string) file_get_contents($output);
+    // The committed file is formatted by Prettier, so the values are compared.
+    $current = $failed === [] && $encode($document) === $encode($committed);
     echo $current ? "php.json matches\n" : "php.json does not match\n";
     exit($current ? 0 : 1);
 }
