@@ -1,9 +1,10 @@
 # Native SDK publication setup
 
 `.github/workflows/native-release.yml` prepares and publishes the native SDKs
-from `main` only, by manual dispatch. Nothing in this repository has been
-published by it yet. GitHub release environments and immutable Go tag protection
-are configured. Registry trust policies and account access remain prerequisites.
+from `main` only, by manual dispatch. It published Python, Go and PHP 0.1.0 from
+`23150658` in run 49269690449. The three Rust crates were uploaded by hand from
+the accepted artifacts of that run, because crates.io trusted publishing cannot
+create a crate. NuGet publication depends on the policy described below.
 
 ## Channels
 
@@ -87,14 +88,16 @@ does not grant registry ownership.
 3. **crates.io** (crate owner): crates.io trusted publishing cannot create a
    crate. Publish the first version of each of the three crates manually, in
    dependency order, using the accepted artifacts from a reviewed workflow run,
-   with a short-lived token scoped to `publish-new` and revoked afterwards. Then
+   with a short-lived token that can publish new crates, revoked afterwards. This
+   is done for the three current crates and applies again to any new crate. Then
    add a trusted publisher for each crate: repository `polymorfa/sdks`, workflow
    `native-release.yml`, environment `native-sdk-nightly` and, separately,
    `native-sdk-stable`.
 4. **NuGet** (nuget.org owner of the `Polymorfa.*` prefix): add a trusted
    publishing policy for owner `polymorfa`, repository `sdks`, workflow file
    `native-release.yml`, scoped to the ten package IDs including new-package
-   publication. Set repository variable `NUGET_USER` to the nuget.org profile
+   publication. A policy accepts one environment, so leave its environment
+   field empty or stable and nightly cannot both publish. Set repository variable `NUGET_USER` to the nuget.org profile
    name. Consider reserving the `Polymorfa.` ID prefix.
 5. **PyPI** (project owner): add a pending trusted publisher for project
    `polymorfa-sdk`, owner `polymorfa`, repository `sdks`, workflow
