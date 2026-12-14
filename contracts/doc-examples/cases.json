@@ -15848,6 +15848,170 @@
     }
   },
   {
+    "id": "getWhatsAppAnalytics--team",
+    "operationId": "getWhatsAppAnalytics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/analytics",
+    "summary": "Get WhatsApp connection analytics",
+    "sdk": {
+      "typescript": "Client.analytics.get",
+      "go": "TeamClient.Analytics.Get",
+      "python": "AsyncClient.analytics.get",
+      "php": "Client::analytics.get",
+      "dotnet": "TeamClient.Analytics.GetAsync",
+      "rust": "TeamClient.analytics.get"
+    },
+    "pathParams": {},
+    "query": { "start": 1803859200000, "end": 1804464000000 },
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "enabled",
+        "summary.outgoingMessages",
+        "summary.incomingMessages",
+        "summary.sendFailureRate",
+        "summary.engagement.replyRate",
+        "summary.averageBusinessResponseMs"
+      ]
+    }
+  },
+  {
+    "id": "getWhatsAppAnalytics--connection",
+    "operationId": "getWhatsAppAnalytics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/analytics",
+    "summary": "Get WhatsApp connection analytics",
+    "sdk": {
+      "typescript": "Client.analytics.get",
+      "go": "TeamClient.Analytics.Get",
+      "python": "AsyncClient.analytics.get",
+      "php": "Client::analytics.get",
+      "dotnet": "TeamClient.Analytics.GetAsync",
+      "rust": "TeamClient.analytics.get"
+    },
+    "pathParams": {},
+    "query": {
+      "connectionId": "{{connectionId}}",
+      "start": 1803859200000,
+      "end": 1804464000000
+    },
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "enabled",
+        "summary.outgoingMessages",
+        "summary.incomingMessages",
+        "summary.sendFailureRate",
+        "summary.engagement.replyRate",
+        "summary.averageBusinessResponseMs"
+      ]
+    }
+  },
+  {
+    "id": "exportWhatsAppAnalyticsMetrics--team",
+    "operationId": "exportWhatsAppAnalyticsMetrics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/analytics/metrics",
+    "summary": "Export analytics metrics",
+    "sdk": {
+      "typescript": "Client.analytics.metrics",
+      "go": "TeamClient.Analytics.Metrics",
+      "python": "AsyncClient.analytics.metrics",
+      "php": "Client::analytics.metrics",
+      "dotnet": "TeamClient.Analytics.MetricsAsync",
+      "rust": "TeamClient.analytics.metrics"
+    },
+    "pathParams": {},
+    "query": { "windowHours": 24, "format": "prometheus" },
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "200", "kind": "text/plain" }
+  },
+  {
+    "id": "exportWhatsAppAnalyticsMetrics--connection",
+    "operationId": "exportWhatsAppAnalyticsMetrics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/analytics/metrics",
+    "summary": "Export analytics metrics",
+    "sdk": {
+      "typescript": "Client.analytics.metrics",
+      "go": "TeamClient.Analytics.Metrics",
+      "python": "AsyncClient.analytics.metrics",
+      "php": "Client::analytics.metrics",
+      "dotnet": "TeamClient.Analytics.MetricsAsync",
+      "rust": "TeamClient.analytics.metrics"
+    },
+    "pathParams": {},
+    "query": {
+      "connectionId": "{{connectionId}}",
+      "windowHours": 24,
+      "format": "prometheus"
+    },
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "200", "kind": "text/plain" }
+  },
+  {
+    "id": "getProjectWhatsAppAnalytics--project",
+    "operationId": "getProjectWhatsAppAnalytics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/projects/{projectId}/analytics",
+    "summary": "Get WhatsApp connection analytics",
+    "sdk": {
+      "typescript": "Client.analytics.get",
+      "go": "ProjectClient.Analytics.Get",
+      "python": "AsyncProjectClient.analytics.get",
+      "php": "ProjectClient::analytics.get",
+      "dotnet": "ProjectClient.Analytics.GetAsync",
+      "rust": "ProjectClient.analytics.get"
+    },
+    "pathParams": { "projectId": "{{projectId}}" },
+    "query": { "start": 1803859200000, "end": 1804464000000 },
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "enabled",
+        "summary.outgoingMessages",
+        "summary.incomingMessages",
+        "summary.sendFailureRate",
+        "summary.engagement.replyRate",
+        "summary.averageBusinessResponseMs"
+      ]
+    }
+  },
+  {
+    "id": "exportProjectWhatsAppAnalyticsMetrics--project",
+    "operationId": "exportProjectWhatsAppAnalyticsMetrics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/projects/{projectId}/analytics/metrics",
+    "summary": "Export project analytics metrics",
+    "sdk": {
+      "typescript": "Client.analytics.metrics",
+      "go": "ProjectClient.Analytics.Metrics",
+      "python": "AsyncProjectClient.analytics.metrics",
+      "php": "ProjectClient::analytics.metrics",
+      "dotnet": "ProjectClient.Analytics.MetricsAsync",
+      "rust": "ProjectClient.analytics.metrics"
+    },
+    "pathParams": { "projectId": "{{projectId}}" },
+    "query": { "windowHours": 24, "format": "prometheus" },
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "200", "kind": "text/plain" }
+  },
+  {
     "id": "createQuickLink--0dd7e6b245",
     "operationId": "createQuickLink",
     "family": "platform",

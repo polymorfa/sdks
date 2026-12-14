@@ -45,5 +45,55 @@
       "privacyUrl": "https://example.com/privacy",
       "accent": "#7A4B2A"
     }
+  },
+  {
+    "id": "getWhatsAppAnalytics--team",
+    "operationId": "getWhatsAppAnalytics",
+    "query": {
+      "start": 1803859200000,
+      "end": 1804464000000
+    }
+  },
+  {
+    "id": "getWhatsAppAnalytics--connection",
+    "operationId": "getWhatsAppAnalytics",
+    "query": {
+      "connectionId": "{{connectionId}}",
+      "start": 1803859200000,
+      "end": 1804464000000
+    }
+  },
+  {
+    "id": "exportWhatsAppAnalyticsMetrics--team",
+    "operationId": "exportWhatsAppAnalyticsMetrics",
+    "query": {
+      "windowHours": 24,
+      "format": "prometheus"
+    }
+  },
+  {
+    "id": "exportWhatsAppAnalyticsMetrics--connection",
+    "operationId": "exportWhatsAppAnalyticsMetrics",
+    "query": {
+      "connectionId": "{{connectionId}}",
+      "windowHours": 24,
+      "format": "prometheus"
+    }
+  },
+  {
+    "id": "getProjectWhatsAppAnalytics--project",
+    "operationId": "getProjectWhatsAppAnalytics",
+    "query": {
+      "start": 1803859200000,
+      "end": 1804464000000
+    }
+  },
+  {
+    "id": "exportProjectWhatsAppAnalyticsMetrics--project",
+    "operationId": "exportProjectWhatsAppAnalyticsMetrics",
+    "query": {
+      "windowHours": 24,
+      "format": "prometheus"
+    }
   }
 ]
