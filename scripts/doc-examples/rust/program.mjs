@@ -119,7 +119,10 @@ const keyFor = (entry) =>
 export function render(entry, model) {
   const exception = EXCEPTIONS[entry.operationId] ?? {};
   if (exception.omit) throw new Mismatch(exception.omit);
-  const method = model.resolve(exception.method ?? entry.sdk.rust);
+  const forProject = entry.query?.projectId ?? entry.body?.projectId;
+  const method = model.resolve(
+    (forProject && exception.projectMethod) || (exception.method ?? entry.sdk.rust),
+  );
   const imports = new Imports(model);
   const encoder = new Encoder(model, imports);
   const request = new Request({

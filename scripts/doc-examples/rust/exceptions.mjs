@@ -139,14 +139,14 @@ export const EXCEPTIONS = {
   stopPlatformConnection: { method: "TeamClient.connections.stop" },
   // A project's own defaults are on the project client. The team client has the team's.
   getConnectionConfigurationDefaults: {
-    method: "ProjectClient.connection_configuration.retrieve",
+    projectMethod: "ProjectClient.connection_configuration.retrieve",
   },
   updateConnectionConfigurationDefaults: {
-    method: "ProjectClient.connection_configuration.update",
+    projectMethod: "ProjectClient.connection_configuration.update",
   },
-  getQuickLinkSettings: { method: "ProjectClient.quick_link_settings.retrieve" },
+  getQuickLinkSettings: { projectMethod: "ProjectClient.quick_link_settings.retrieve" },
   updateQuickLinkSettings: {
-    method: "ProjectClient.quick_link_settings.update",
+    projectMethod: "ProjectClient.quick_link_settings.update",
   },
   getQRCode: { implied: ["format"] },
   checkContacts: {

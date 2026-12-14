@@ -34,8 +34,9 @@ export function label(wire, lower = false) {
     .replace(/(?<=[a-z0-9])(?=[A-Z])|(?<=[a-z])(?=\d)/g, " ")
     .replaceAll("_", " ")
     .split(" ")
+    .filter((word, at, words) => !(word.toLowerCase() === "ms" && at === words.length - 1 && at > 0))
     .map((word) => ACRONYMS[word.toLowerCase()] ?? word.toLowerCase());
-  const text = parts.join(" ");
+  const text = parts.join(" ") + (/(At|_at)(Ms|_ms)$/.test(wire) ? " (Unix ms)" : /(Ms|_ms)$/.test(wire) ? " (ms)" : "");
   return lower ? text : text.charAt(0).toUpperCase() + text.slice(1);
 }
 
@@ -206,7 +207,7 @@ function printItem(base, fields) {
 
 const singular = (name) =>
   name.replace(/ies$/, "y").replace(/(ch|sh|x|ss)es$/, "$1").replace(/(?<!s|u)s$/, "");
-const KEYWORDS = new Set(["type", "match", "ref", "move", "use", "in", "box", "final", "error", "client", "response", "page", "options"]);
+const KEYWORDS = new Set(["type", "match", "ref", "move", "use", "in", "box", "final", "error", "client", "response", "page", "options", "success"]);
 const PREFIXES = new Set(
   "created platform business history messaging project testing test ban safe whats app accept place check resolve connection_start".split(" "),
 );
@@ -217,6 +218,7 @@ export function nounFor(typeName, fallbackName) {
   const full = typeName.replace(SUFFIX, "");
   let words = (full || typeName)
     .replace(/OptOut/, "Optout")
+    .replace(/QuickLink/, "Quicklink")
     .split(/(?<=[a-z0-9])(?=[A-Z])/)
     .map((word) => word.toLowerCase());
   while (words.length > 1 && PREFIXES.has(words[0])) words = words.slice(1);
@@ -266,12 +268,16 @@ function cursorNear(type, model, depth = 0) {
 const PAST = { Set: "Set", Retry: "Retried", Cancel: "Cancelled" };
 /** "Archive a campaign" as "Archived a campaign". */
 const done = (entry) => {
-  const [verb, ...rest] = entry.summary.split(" ");
+  const [verb, ...rest] = entry.summary
+    .replace(/ \(.*/, "")
+    .split(" ")
+    .map((word) => (word === "url" ? "URL" : word));
   if (entry.method === "GET")
     return `println!("HTTP {}", response.metadata.status);`;
   const past =
     PAST[verb] ?? `${verb}${verb.endsWith("e") ? "d" : "ed"}`;
-  return `println!("${past} ${rest.join(" ")}");`;
+  const bare = !/^(a|an|the|all|your)$/i.test(rest[0]) && !/[^s]s$/.test(rest.join(" "));
+  return `println!("${past} ${bare ? "the " : ""}${rest.join(" ")}");`;
 };
 
 /** The lines to print a located value, whatever its kind. */
@@ -294,7 +300,9 @@ export function show(value, depth = 0) {
         return [`for ${name} in ${by}${base} {`, ...inside({ base: `${name}.${inner.path}`, type: inner.type }), "}"];
       throw new Error(`${entry.id}: nothing to print for ${showType(item)}`);
     }
-    return [`for ${name} in ${by}${base} {`, ...printItem(name, chosen), "}"];
+    // An item that holds a part of the same name would read as `customer.customer`.
+    const each = chosen.some((one) => one.path.startsWith(`${name}.`)) ? "item" : name;
+    return [`for ${each} in ${by}${base} {`, ...printItem(each, chosen), "}"];
   }
   if (type.name === "BTreeMap" || type.name === "HashMap") {
     // The crate does not describe this object, so there is no field to name.
@@ -409,7 +417,7 @@ function pick(type, fields, model) {
 
 export function readsOf({ entry, method, model, imports, lets }) {
   const named = (type) => {
-    const name = nounFor(type.name ?? "", "data");
+    const name = nounFor(type.name ?? "", "result");
     if (!lets.some((line) => line.startsWith(`let ${name} =`))) return name;
     return name === "message" ? "sent" : "created";
   };
