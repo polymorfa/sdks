@@ -11,10 +11,7 @@
         "path": "/platform/feature-terms/ban-credit-evidence-v1/accept",
         "query": {},
         "body": {
-          "scope": {
-            "kind": "project",
-            "id": "{{projectId}}"
-          },
+          "scope": { "kind": "project", "id": "{{projectId}}" },
           "version": "{{termsVersion}}",
           "textDigest": "{{textDigest}}",
           "locale": "en"
@@ -27,10 +24,7 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/events/stream/{{streamId}}/ack",
         "query": {},
-        "body": {
-          "cursor": "{{cursor}}",
-          "sequence": 42
-        }
+        "body": { "cursor": "{{cursor}}", "sequence": 42 }
       }
     },
     "acknowledgeSecurityIncident": {
@@ -51,10 +45,7 @@
           "members": [
             {
               "phone": "+12025550161",
-              "variables": {
-                "first_name": "Mia",
-                "favorite_drink": "Cortado"
-              }
+              "variables": { "first_name": "Mia", "favorite_drink": "Cortado" }
             },
             {
               "phone": "+12025550162",
@@ -76,12 +67,7 @@
         "query": {},
         "body": {
           "members": [
-            {
-              "phone": "+14155550101",
-              "variables": {
-                "first_name": "Grace"
-              }
-            }
+            { "phone": "+14155550101", "variables": { "first_name": "Grace" } }
           ]
         },
         "idempotencyKey": true
@@ -96,18 +82,8 @@
         "body": {
           "projectId": "{{projectId}}",
           "recipients": [
-            {
-              "phone": "+12025550161",
-              "variables": {
-                "first_name": "Mia"
-              }
-            },
-            {
-              "phone": "+12025550162",
-              "variables": {
-                "first_name": "Noah"
-              }
-            }
+            { "phone": "+12025550161", "variables": { "first_name": "Mia" } },
+            { "phone": "+12025550162", "variables": { "first_name": "Noah" } }
           ]
         },
         "idempotencyKey": "spring-menu-launch-batch-2"
@@ -119,9 +95,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/participants/add",
         "query": {},
-        "body": {
-          "participants": ["{{participantId1}}", "{{participantId2}}"]
-        }
+        "body": { "participants": ["{{participantId1}}", "{{participantId2}}"] }
       }
     },
     "addProjectCampaignRecipients": {
@@ -132,18 +106,8 @@
         "query": {},
         "body": {
           "recipients": [
-            {
-              "phone": "+12025550161",
-              "variables": {
-                "first_name": "Mia"
-              }
-            },
-            {
-              "phone": "+12025550162",
-              "variables": {
-                "first_name": "Noah"
-              }
-            }
+            { "phone": "+12025550161", "variables": { "first_name": "Mia" } },
+            { "phone": "+12025550162", "variables": { "first_name": "Noah" } }
           ]
         },
         "idempotencyKey": "spring-menu-launch-batch-2"
@@ -157,12 +121,7 @@
         "query": {},
         "body": {
           "recipients": [
-            {
-              "phone": "+14155550101",
-              "variables": {
-                "first_name": "Grace"
-              }
-            }
+            { "phone": "+14155550101", "variables": { "first_name": "Grace" } }
           ]
         },
         "idempotencyKey": "september-launch-batch-2"
@@ -216,9 +175,7 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/archive",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}"
-        }
+        "body": { "projectId": "{{projectId}}" }
       }
     },
     "archiveChat": {
@@ -235,9 +192,7 @@
         "method": "POST",
         "path": "/platform/customers/{{customerId}}/archive",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}"
-        },
+        "body": { "projectId": "{{projectId}}" },
         "idempotencyKey": "archive-customer-store-12"
       }
     },
@@ -247,9 +202,7 @@
         "method": "POST",
         "path": "/platform/customers/{{customerId}}/archive",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}"
-        },
+        "body": { "projectId": "{{projectId}}" },
         "idempotencyKey": "archive-crm_123"
       }
     },
@@ -342,10 +295,7 @@
         "method": "POST",
         "path": "/messaging/voip/calls/check",
         "query": {},
-        "body": {
-          "connection": "support",
-          "to": "+12025550123"
-        }
+        "body": { "connection": "support", "to": "+12025550123" }
       }
     },
     "checkCall--3d0398236f": {
@@ -354,10 +304,7 @@
         "method": "POST",
         "path": "/messaging/voip/calls/check",
         "query": {},
-        "body": {
-          "connection": "support",
-          "to": "+12025550123"
-        }
+        "body": { "connection": "support", "to": "+12025550123" }
       }
     },
     "checkCall--f1b93e4563": {
@@ -366,10 +313,7 @@
         "method": "POST",
         "path": "/messaging/voip/calls/check",
         "query": {},
-        "body": {
-          "connection": "support",
-          "to": "+14155550123"
-        }
+        "body": { "connection": "support", "to": "+14155550123" }
       }
     },
     "checkContacts": {
@@ -377,9 +321,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/contacts/check",
-        "query": {
-          "phone": "+12025550123,+12025550147"
-        }
+        "query": { "phone": "+12025550123,+12025550147" }
       }
     },
     "completeVoiceAudioUpload": {
@@ -396,10 +338,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/passkey/confirmation",
         "query": {},
-        "body": {
-          "ticketId": "{{ticketId}}",
-          "code": "{{confirmationCode}}"
-        }
+        "body": { "ticketId": "{{ticketId}}", "code": "{{confirmationCode}}" }
       }
     },
     "controlCallWaitingRoom": {
@@ -460,17 +399,9 @@
           "members": [
             {
               "phone": "+14155550100",
-              "variables": {
-                "first_name": "Ada",
-                "plan": "pro"
-              }
+              "variables": { "first_name": "Ada", "plan": "pro" }
             },
-            {
-              "phone": "+442079460123",
-              "variables": {
-                "first_name": "Alan"
-              }
-            }
+            { "phone": "+442079460123", "variables": { "first_name": "Alan" } }
           ]
         },
         "idempotencyKey": true
@@ -552,11 +483,7 @@
                 "match": "any",
                 "negate": true,
                 "conditions": [
-                  {
-                    "field": "consent",
-                    "operator": "equals",
-                    "value": false
-                  }
+                  { "field": "consent", "operator": "equals", "value": false }
                 ]
               }
             ]
@@ -620,9 +547,7 @@
           "url": "https://example.com/products/ethiopia-yirgacheffe",
           "retailerId": "BEAN-ETH-250",
           "images": [
-            {
-              "url": "https://example.com/images/ethiopia-yirgacheffe.jpg"
-            }
+            { "url": "https://example.com/images/ethiopia-yirgacheffe.jpg" }
           ]
         }
       }
@@ -674,10 +599,7 @@
           "name": "Spring menu launch",
           "templateId": "{{templateId}}",
           "variableMapping": {
-            "first_name": {
-              "source": "first_name",
-              "fallback": "there"
-            }
+            "first_name": { "source": "first_name", "fallback": "there" }
           },
           "recipients": [
             {
@@ -697,21 +619,13 @@
           ],
           "senderConfig": {
             "connectionIds": ["{{connectionId}}"],
-            "throughput": {
-              "ratePerMinute": 20,
-              "perConnectionDailyCap": 500
-            }
+            "throughput": { "ratePerMinute": 20, "perConnectionDailyCap": 500 }
           },
           "scheduledAt": 1803996000000,
           "sendWindow": {
             "timeZone": "America/New_York",
             "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
-            "hours": [
-              {
-                "start": "09:00",
-                "end": "18:00"
-              }
-            ]
+            "hours": [{ "start": "09:00", "end": "18:00" }]
           }
         },
         "idempotencyKey": "spring-menu-launch-1"
@@ -727,25 +641,12 @@
           "name": "September launch",
           "templateId": "{{templateId}}",
           "recipients": [
-            {
-              "phone": "+14155550100",
-              "variables": {
-                "first_name": "Ada"
-              }
-            },
-            {
-              "phone": "+442079460123",
-              "variables": {
-                "first_name": "Alan"
-              }
-            }
+            { "phone": "+14155550100", "variables": { "first_name": "Ada" } },
+            { "phone": "+442079460123", "variables": { "first_name": "Alan" } }
           ],
           "senderConfig": {
             "connectionIds": ["{{connectionId}}"],
-            "throughput": {
-              "ratePerMinute": 20,
-              "perConnectionDailyCap": 500
-            }
+            "throughput": { "ratePerMinute": 20, "perConnectionDailyCap": 500 }
           }
         },
         "idempotencyKey": "september-launch-1"
@@ -766,10 +667,7 @@
                 "id": "start",
                 "edges": [
                   {
-                    "match": {
-                      "kind": "keyword",
-                      "value": "help"
-                    },
+                    "match": { "kind": "keyword", "value": "help" },
                     "to": "menu"
                   }
                 ]
@@ -780,14 +678,8 @@
                   "kind": "buttons",
                   "body": "What do you need help with?",
                   "buttons": [
-                    {
-                      "id": "track",
-                      "text": "Track order"
-                    },
-                    {
-                      "id": "change",
-                      "text": "Change pickup time"
-                    }
+                    { "id": "track", "text": "Track order" },
+                    { "id": "change", "text": "Change pickup time" }
                   ]
                 },
                 "edges": [
@@ -963,10 +855,7 @@
         "method": "POST",
         "path": "/platform/functions",
         "query": {},
-        "body": {
-          "name": "Order status lookup",
-          "projectId": "{{projectId}}"
-        }
+        "body": { "name": "Order status lookup", "projectId": "{{projectId}}" }
       }
     },
     "createFunctionDeployment": {
@@ -998,9 +887,7 @@
           "request": {
             "method": "POST",
             "url": "https://function.polymorfa.invalid/orders",
-            "headers": {
-              "content-type": "application/json"
-            },
+            "headers": { "content-type": "application/json" },
             "bodyBase64": "eyJvcmRlcklkIjoiQUMtMTA0MiJ9"
           },
           "trigger": "http",
@@ -1040,10 +927,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/labels",
         "query": {},
-        "body": {
-          "name": "Awaiting pickup",
-          "color": 4
-        }
+        "body": { "name": "Awaiting pickup", "color": 4 }
       }
     },
     "createMediaUploadUrl": {
@@ -1086,9 +970,7 @@
         "method": "POST",
         "path": "/platform/optouts/batch",
         "query": {},
-        "body": {
-          "phones": ["+12025550123", "+12025550147", "+12025550161"]
-        }
+        "body": { "phones": ["+12025550123", "+12025550147", "+12025550161"] }
       }
     },
     "createPlatformCampaign": {
@@ -1103,10 +985,7 @@
           "recipientListId": "{{listId}}",
           "senderConfig": {
             "connectionIds": ["{{connectionId}}"],
-            "throughput": {
-              "ratePerMinute": 20,
-              "perConnectionDailyCap": 500
-            }
+            "throughput": { "ratePerMinute": 20, "perConnectionDailyCap": 500 }
           },
           "messagesArray": [
             {
@@ -1122,21 +1001,13 @@
             }
           ],
           "variableMapping": {
-            "first_name": {
-              "source": "first_name",
-              "fallback": "there"
-            }
+            "first_name": { "source": "first_name", "fallback": "there" }
           },
           "scheduledAt": 1803996000000,
           "sendWindow": {
             "timeZone": "America/New_York",
             "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
-            "hours": [
-              {
-                "start": "09:00",
-                "end": "18:00"
-              }
-            ]
+            "hours": [{ "start": "09:00", "end": "18:00" }]
           }
         }
       }
@@ -1156,10 +1027,7 @@
                 "id": "start",
                 "edges": [
                   {
-                    "match": {
-                      "kind": "keyword",
-                      "value": "help"
-                    },
+                    "match": { "kind": "keyword", "value": "help" },
                     "to": "menu"
                   }
                 ]
@@ -1170,14 +1038,8 @@
                   "kind": "buttons",
                   "body": "What do you need help with?",
                   "buttons": [
-                    {
-                      "id": "track",
-                      "text": "Track order"
-                    },
-                    {
-                      "id": "change",
-                      "text": "Change pickup time"
-                    }
+                    { "id": "track", "text": "Track order" },
+                    { "id": "change", "text": "Change pickup time" }
                   ]
                 },
                 "edges": [
@@ -1227,10 +1089,7 @@
         "method": "POST",
         "path": "/platform/projects",
         "query": {},
-        "body": {
-          "name": "Order updates",
-          "defaultTier": "standard"
-        }
+        "body": { "name": "Order updates", "defaultTier": "standard" }
       }
     },
     "createProjectTemplate": {
@@ -1248,28 +1107,12 @@
             "language": "en_US",
             "body": "Hi {{name}}, your Aurora Coffee tasting is on {{date}} at {{time}}. Reply 1 to confirm or 2 to reschedule.",
             "variables": [
-              {
-                "name": "name",
-                "type": "text",
-                "example": "Ana"
-              },
-              {
-                "name": "date",
-                "type": "text",
-                "example": "March 5"
-              },
-              {
-                "name": "time",
-                "type": "text",
-                "example": "10:30"
-              }
+              { "name": "name", "type": "text", "example": "Ana" },
+              { "name": "date", "type": "text", "example": "March 5" },
+              { "name": "time", "type": "text", "example": "10:30" }
             ]
           },
-          "sampleValues": {
-            "name": "Ana",
-            "date": "March 5",
-            "time": "10:30"
-          }
+          "sampleValues": { "name": "Ana", "date": "March 5", "time": "10:30" }
         }
       }
     },
@@ -1287,13 +1130,7 @@
             "category": "UTILITY",
             "language": "en_US",
             "body": "Hello {{name}}, your order is ready.",
-            "variables": [
-              {
-                "name": "name",
-                "type": "text",
-                "example": "Ada"
-              }
-            ]
+            "variables": [{ "name": "name", "type": "text", "example": "Ada" }]
           }
         }
       }
@@ -1398,11 +1235,7 @@
         "query": {},
         "body": {
           "projectId": "{{projectId}}",
-          "configuration": {
-            "testing": {
-              "country": "US"
-            }
-          }
+          "configuration": { "testing": { "country": "US" } }
         },
         "idempotencyKey": true
       }
@@ -1413,9 +1246,7 @@
         "method": "POST",
         "path": "/platform/quicklinks",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}"
-        },
+        "body": { "projectId": "{{projectId}}" },
         "idempotencyKey": true
       }
     },
@@ -1428,9 +1259,7 @@
         "body": {
           "projectId": "{{projectId}}",
           "externalId": "crm-account-42",
-          "configuration": {
-            "methods": ["qr", "pairing"]
-          }
+          "configuration": { "methods": ["qr", "pairing"] }
         },
         "idempotencyKey": true
       }
@@ -1524,14 +1353,9 @@
             {
               "type": "BODY",
               "text": "Hi {{1}}, your Aurora Coffee order {{2}} is ready for pickup.",
-              "example": {
-                "body_text": [["Ana", "AC-1042"]]
-              }
+              "example": { "body_text": [["Ana", "AC-1042"]] }
             },
-            {
-              "type": "FOOTER",
-              "text": "Reply STOP to opt out."
-            },
+            { "type": "FOOTER", "text": "Reply STOP to opt out." },
             {
               "type": "BUTTONS",
               "buttons": [
@@ -1556,9 +1380,7 @@
         "body": {
           "to": "+12025550123",
           "outcome": "fail",
-          "error": {
-            "code": 131026
-          },
+          "error": { "code": 131026 },
           "expiresInSeconds": 600
         }
       }
@@ -1667,9 +1489,7 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/audience-profiles/+12025550123",
-        "query": {
-          "expectedRevision": "3"
-        }
+        "query": { "expectedRevision": "3" }
       }
     },
     "deleteAudienceSegment": {
@@ -1677,9 +1497,7 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/audience-segments/{{segmentId}}",
-        "query": {
-          "expectedRevision": "2"
-        }
+        "query": { "expectedRevision": "2" }
       }
     },
     "deleteBusinessCollection": {
@@ -1727,9 +1545,7 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/campaigns/{{campaignId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "deleteChannel": {
@@ -1765,9 +1581,7 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/flows/{{flowId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "deleteFlowEndpoint": {
@@ -1775,10 +1589,7 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/flows/{{flowId}}/endpoint",
-        "query": {
-          "connectionId": "orders",
-          "projectId": "{{projectId}}"
-        }
+        "query": { "connectionId": "orders", "projectId": "{{projectId}}" }
       }
     },
     "deleteFunction": {
@@ -1786,10 +1597,7 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/functions/{{functionId}}",
-        "query": {
-          "expectedRevision": "2",
-          "projectId": "{{projectId}}"
-        }
+        "query": { "expectedRevision": "2", "projectId": "{{projectId}}" }
       }
     },
     "deleteFunctionSecret": {
@@ -1797,9 +1605,7 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/functions/{{functionId}}/secrets/{{versionId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "deleteGroup": {
@@ -1843,9 +1649,7 @@
       "request": {
         "method": "DELETE",
         "path": "/messaging/{{connection}}/chats/{{conversationId}}/messages/{{messageId}}",
-        "query": {
-          "transport": "auto"
-        },
+        "query": { "transport": "auto" },
         "idempotencyKey": true
       }
     },
@@ -1971,9 +1775,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/admin/demote",
         "query": {},
-        "body": {
-          "participants": ["{{participantId}}"]
-        }
+        "body": { "participants": ["{{participantId}}"] }
       }
     },
     "deprecateFlow": {
@@ -1982,10 +1784,7 @@
         "method": "POST",
         "path": "/platform/flows/{{flowId}}/deprecate",
         "query": {},
-        "body": {
-          "connectionId": "orders",
-          "projectId": "{{projectId}}"
-        }
+        "body": { "connectionId": "orders", "projectId": "{{projectId}}" }
       }
     },
     "discardFlow": {
@@ -1994,10 +1793,7 @@
         "method": "POST",
         "path": "/platform/flows/{{flowId}}/discard",
         "query": {},
-        "body": {
-          "connectionId": "orders",
-          "projectId": "{{projectId}}"
-        }
+        "body": { "connectionId": "orders", "projectId": "{{projectId}}" }
       }
     },
     "downloadAndSaveMedia": {
@@ -2030,10 +1826,7 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/duplicate",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}",
-          "name": "Summer menu launch"
-        }
+        "body": { "projectId": "{{projectId}}", "name": "Summer menu launch" }
       }
     },
     "editMessage": {
@@ -2053,22 +1846,15 @@
       "request": {
         "method": "PATCH",
         "path": "/messaging/{{connection}}/templates/order_ready",
-        "query": {
-          "language": "en_US"
-        },
+        "query": { "language": "en_US" },
         "body": {
           "components": [
             {
               "type": "BODY",
               "text": "Hi {{1}}, order {{2}} is ready. We hold it at the counter until 18:00.",
-              "example": {
-                "body_text": [["Ana", "AC-1042"]]
-              }
+              "example": { "body_text": [["Ana", "AC-1042"]] }
             },
-            {
-              "type": "FOOTER",
-              "text": "Reply STOP to opt out."
-            }
+            { "type": "FOOTER", "text": "Reply STOP to opt out." }
           ]
         }
       }
@@ -2119,10 +1905,7 @@
         "body": {
           "projectId": "{{projectId}}",
           "phone": "+12025550123",
-          "variables": {
-            "first_name": "Ana",
-            "favorite_drink": "Flat white"
-          }
+          "variables": { "first_name": "Ana", "favorite_drink": "Flat white" }
         }
       }
     },
@@ -2134,10 +1917,7 @@
         "query": {},
         "body": {
           "phone": "+12025550123",
-          "variables": {
-            "first_name": "Ana",
-            "favorite_drink": "Flat white"
-          }
+          "variables": { "first_name": "Ana", "favorite_drink": "Flat white" }
         }
       }
     },
@@ -2173,10 +1953,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/recipients/export",
-        "query": {
-          "status": "failed",
-          "limit": "1000"
-        }
+        "query": { "status": "failed", "limit": "1000" }
       }
     },
     "exportProjectWhatsAppAnalyticsMetrics": {
@@ -2196,10 +1973,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/analytics/metrics",
-        "query": {
-          "windowHours": "24",
-          "format": "prometheus"
-        }
+        "query": { "windowHours": "24", "format": "prometheus" }
       }
     },
     "exportWhatsAppAnalyticsMetrics": {
@@ -2244,10 +2018,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/analytics/metrics",
-        "query": {
-          "windowHours": "24",
-          "format": "prometheus"
-        }
+        "query": { "windowHours": "24", "format": "prometheus" }
       }
     },
     "followChannel": {
@@ -2316,20 +2087,14 @@
     },
     "getBilling": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.billing.retrieve()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        balance = response.data[\"data\"]\n        print(\"Balance cents:\", balance[\"balanceCents\"])\n        print(\"Preferred currency:\", balance[\"preferredCurrency\"])\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/platform/billing",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/platform/billing", "query": {} }
     },
     "getBillingLimits": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.billing.get_limits({\"projectId\": \"{{projectId}}\"})\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for budget in response.data[\"data\"][\"budgets\"]:\n            print(\n                f\"Budget {budget['scope']}: \"\n                f\"name {budget['name']}, \"\n                f\"limit credits {budget['limitCredits']}, \"\n                f\"spent credits {budget['spentCredits']}, \"\n                f\"reserved credits {budget['reservedCredits']}, \"\n                f\"revision {budget['revision']}\"\n            )\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "GET",
         "path": "/platform/billing/limits",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getBillingPriorities": {
@@ -2337,9 +2102,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/billing/priorities",
-        "query": {
-          "scope": "project"
-        }
+        "query": { "scope": "project" }
       }
     },
     "getBillingPriorities--52a71d2b4b": {
@@ -2384,10 +2147,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/business/collections/{{collectionId}}",
-        "query": {
-          "id": "{{businessOwnerId}}",
-          "limit": "20"
-        }
+        "query": { "id": "{{businessOwnerId}}", "limit": "20" }
       }
     },
     "getBusinessCollections": {
@@ -2432,9 +2192,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/business/orders/{{orderId}}/lookup",
         "query": {},
-        "body": {
-          "token": "{{orderToken}}"
-        }
+        "body": { "token": "{{orderToken}}" }
       }
     },
     "getBusinessProduct": {
@@ -2442,9 +2200,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/business/products/{{productId}}",
-        "query": {
-          "id": "{{businessOwnerId}}"
-        }
+        "query": { "id": "{{businessOwnerId}}" }
       }
     },
     "getBusinessProfile": {
@@ -2484,9 +2240,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/calls/{{callId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getCallRetention": {
@@ -2562,9 +2316,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaigns/{{campaignId}}/conversions",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getCampaignFrequencyCap": {
@@ -2580,9 +2332,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaigns/{{campaignId}}/links",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getCampaignReplyFlow": {
@@ -2622,9 +2372,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/labels/chats/{{conversationId}}",
-        "query": {
-          "includeObservation": "true"
-        }
+        "query": { "includeObservation": "true" }
       }
     },
     "getChatMessage": {
@@ -2728,9 +2476,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/connection-configuration",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getConnectionObservationPolicy": {
@@ -2786,9 +2532,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers/{{customerId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getCustomerServiceWindow": {
@@ -2828,9 +2572,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/flows/{{flowId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getFlowEncryptionKey": {
@@ -2838,10 +2580,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/flow-encryption-keys",
-        "query": {
-          "connectionId": "orders",
-          "projectId": "{{projectId}}"
-        }
+        "query": { "connectionId": "orders", "projectId": "{{projectId}}" }
       }
     },
     "getFlowEndpoint": {
@@ -2849,10 +2588,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/flows/{{flowId}}/endpoint",
-        "query": {
-          "connectionId": "orders",
-          "projectId": "{{projectId}}"
-        }
+        "query": { "connectionId": "orders", "projectId": "{{projectId}}" }
       }
     },
     "getFunction": {
@@ -2860,9 +2596,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions/{{functionId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getFunctionDeployment": {
@@ -2870,9 +2604,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions/{{functionId}}/deployments/{{deploymentId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getFunctionInvocation": {
@@ -2880,9 +2612,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions/{{functionId}}/invocations/{{invocationId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getGroup": {
@@ -2914,9 +2644,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/groups/join-info",
-        "query": {
-          "code": "{{inviteCode}}"
-        }
+        "query": { "code": "{{inviteCode}}" }
       }
     },
     "getGroupParticipants": {
@@ -2929,11 +2657,7 @@
     },
     "getHealth": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncSystemClient, PolymorfaError\n\n\nasync def main() -> None:\n    async with AsyncSystemClient(region=\"eu\") as system:\n        try:\n            response = await system.health()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        print(\"Status:\", response.data[\"status\"])\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/health",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/health", "query": {} }
     },
     "getHybridLinkState": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.hybrid_link.state(\"{{connection}}\")\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for connection in response.data[\"data\"][\"connections\"]:\n            print(\n                f\"Connection {connection['kind']}: \"\n                f\"status {connection['status']}, \"\n                f\"enabled {connection['enabled']}\"\n            )\n\n\nasyncio.run(main())\n",
@@ -2948,10 +2672,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/quicklinks/availability",
-        "query": {
-          "projectId": "{{projectId}}",
-          "connection": "support"
-        }
+        "query": { "projectId": "{{projectId}}", "connection": "support" }
       }
     },
     "getHybridRoutingPolicy": {
@@ -2959,10 +2680,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/routing/hybrid",
-        "query": {
-          "scope": "project",
-          "projectId": "{{projectId}}"
-        }
+        "query": { "scope": "project", "projectId": "{{projectId}}" }
       }
     },
     "getInsuranceEvidenceSettings": {
@@ -3077,9 +2795,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaigns/{{campaignId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getPlatformCampaignAnalytics": {
@@ -3087,9 +2803,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaigns/{{campaignId}}/analytics",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getPlatformCampaignReplyFlow": {
@@ -3097,9 +2811,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaign-reply-flows/{{replyFlowId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getPlatformConnectionSafeMode": {
@@ -3115,10 +2827,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/operations/{{operationId}}",
-        "query": {
-          "projectId": "{{projectId}}",
-          "wait": "30"
-        }
+        "query": { "projectId": "{{projectId}}", "wait": "30" }
       }
     },
     "getPlatformOperation--7401fb3c9b": {
@@ -3126,9 +2835,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/operations/{{operationId}}",
-        "query": {
-          "wait": "30"
-        }
+        "query": { "wait": "30" }
       }
     },
     "getPresence": {
@@ -3176,9 +2883,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/events/{{eventId}}",
-        "query": {
-          "includePayload": "true"
-        }
+        "query": { "includePayload": "true" }
       }
     },
     "getProjectEvent--3fc1e6e649": {
@@ -3186,9 +2891,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/events/{{eventId}}",
-        "query": {
-          "includePayload": "true"
-        }
+        "query": { "includePayload": "true" }
       }
     },
     "getProjectHealthPolicy": {
@@ -3228,9 +2931,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/operations/{{operationId}}",
-        "query": {
-          "wait": "30"
-        }
+        "query": { "wait": "30" }
       }
     },
     "getProjectSafeMode": {
@@ -3322,10 +3023,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/analytics",
-        "query": {
-          "start": "1803859200000",
-          "end": "1804464000000"
-        }
+        "query": { "start": "1803859200000", "end": "1804464000000" }
       }
     },
     "getQRCode": {
@@ -3333,9 +3031,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/pair/qr",
-        "query": {
-          "format": "json"
-        }
+        "query": { "format": "json" }
       }
     },
     "getQuickLink": {
@@ -3359,18 +3055,12 @@
       "request": {
         "method": "GET",
         "path": "/platform/quicklink",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "getQuickLinkSettings--team": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.quick_link_settings.retrieve()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        quick_link_settings = response.data\n        if quick_link_settings:\n            print(\"Quick link settings ID:\", quick_link_settings[\"id\"])\n            print(\"Project ID:\", quick_link_settings[\"projectId\"])\n            print(\"Enabled:\", quick_link_settings[\"enabled\"])\n            print(\"Business name:\", quick_link_settings[\"businessName\"])\n            print(\"Allow phone change:\", quick_link_settings[\"allowPhoneChange\"])\n            print(\"Updated at:\", quick_link_settings[\"updatedAt\"])\n        else:\n            print(\"No quick link settings found\")\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/platform/quicklink",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/platform/quicklink", "query": {} }
     },
     "getResourceBillingControls": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.billing.get_resource_controls(\n                \"customer\", \"{{customerId}}\"\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        resource_controls = response.data[\"data\"]\n        print(\"Budget name:\", resource_controls[\"budget\"][\"name\"])\n        print(\"Budget limit credits:\", resource_controls[\"budget\"][\"limitCredits\"])\n        print(\"Budget spent credits:\", resource_controls[\"budget\"][\"spentCredits\"])\n        print(\"Budget revision:\", resource_controls[\"budget\"][\"revision\"])\n        print(\"Priority:\", resource_controls[\"priority\"])\n        print(\"Priority revision:\", resource_controls[\"priorityRevision\"])\n\n\nasyncio.run(main())\n",
@@ -3438,20 +3128,14 @@
     },
     "getTeam": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.teams.retrieve()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        team = response.data[\"data\"]\n        print(\"Team ID:\", team[\"id\"])\n        print(\"Name:\", team[\"name\"])\n        print(\"Status:\", team[\"status\"])\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/platform/team",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/platform/team", "query": {} }
     },
     "getTeamEvent": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.events.retrieve(\n                \"{{eventId}}\", params={\"includePayload\": True}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        event = response.data\n        print(\"Event ID:\", event[\"id\"])\n        print(\"Type:\", event[\"type\"])\n        print(\"Source:\", event[\"source\"])\n        print(\"Payload availability:\", event[\"payloadAvailability\"])\n        print(\"Created at:\", event[\"createdAt\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "GET",
         "path": "/platform/events/{{eventId}}",
-        "query": {
-          "includePayload": "true"
-        }
+        "query": { "includePayload": "true" }
       }
     },
     "getTeamWebhook": {
@@ -3483,9 +3167,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/templates/order_ready",
-        "query": {
-          "language": "en_US"
-        }
+        "query": { "language": "en_US" }
       }
     },
     "getTestingCloud": {
@@ -3645,10 +3327,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/analytics",
-        "query": {
-          "start": "1803859200000",
-          "end": "1804464000000"
-        }
+        "query": { "start": "1803859200000", "end": "1804464000000" }
       }
     },
     "importCallOptOuts": {
@@ -3659,10 +3338,7 @@
         "query": {},
         "body": {
           "entries": [
-            {
-              "phoneNumber": "+12025550147",
-              "note": "Asked not to be called"
-            },
+            { "phoneNumber": "+12025550147", "note": "Asked not to be called" },
             {
               "phoneNumber": "+12025550161",
               "note": "Opted out on the website"
@@ -3677,9 +3353,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/passkey/challenge",
         "query": {},
-        "body": {
-          "ttlSeconds": 300
-        }
+        "body": { "ttlSeconds": 300 }
       }
     },
     "joinGroup": {
@@ -3688,9 +3362,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/groups/join",
         "query": {},
-        "body": {
-          "code": "{{inviteCode}}"
-        }
+        "body": { "code": "{{inviteCode}}" }
       }
     },
     "launchCampaign": {
@@ -3699,10 +3371,7 @@
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/launch",
         "query": {},
-        "body": {
-          "scheduledAt": 1803996000000,
-          "skipMissingVariables": true
-        },
+        "body": { "scheduledAt": 1803996000000, "skipMissingVariables": true },
         "idempotencyKey": "spring-menu-launch-start-1"
       }
     },
@@ -3741,9 +3410,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/audiences/{{listId}}/members",
-        "query": {
-          "limit": "100"
-        }
+        "query": { "limit": "100" }
       }
     },
     "listAudienceMembers--f12221d804": {
@@ -3751,9 +3418,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/audiences/{{listId}}/members",
-        "query": {
-          "limit": "100"
-        }
+        "query": { "limit": "100" }
       }
     },
     "listAudienceProfileConsent": {
@@ -3761,9 +3426,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/audience-profiles/+12025550123/consent",
-        "query": {
-          "limit": "20"
-        }
+        "query": { "limit": "20" }
       }
     },
     "listAudienceProfiles": {
@@ -3771,11 +3434,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/audience-profiles",
-        "query": {
-          "tag": "loyalty",
-          "phonePrefix": "+1202",
-          "limit": "50"
-        }
+        "query": { "tag": "loyalty", "phonePrefix": "+1202", "limit": "50" }
       }
     },
     "listAudienceProfiles--66629b8334": {
@@ -3783,11 +3442,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/audience-profiles",
-        "query": {
-          "tag": "vip",
-          "phonePrefix": "+44",
-          "limit": "50"
-        }
+        "query": { "tag": "vip", "phonePrefix": "+44", "limit": "50" }
       }
     },
     "listAudienceSegments": {
@@ -3795,26 +3450,16 @@
       "request": {
         "method": "GET",
         "path": "/platform/audience-segments",
-        "query": {
-          "limit": "50"
-        }
+        "query": { "limit": "50" }
       }
     },
     "listAudiences": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.audiences.list()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        data = response.data[\"data\"]\n        if isinstance(data, list):\n            for audience in data:\n                print(audience)\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/platform/audiences",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/platform/audiences", "query": {} }
     },
     "listAuditLogs": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.audit_logs.list()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for audit_log in response.data[\"data\"]:\n            print(\n                f\"Audit log {audit_log['id']}: \"\n                f\"created at {audit_log['createdAt']}, \"\n                f\"actor email {audit_log['actorEmail']}\"\n            )\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/platform/audit",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/platform/audit", "query": {} }
     },
     "listBanSafeClaims": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.ban_safe.list_claims(\n                {\"projectId\": \"{{projectId}}\", \"status\": \"approved\", \"limit\": 25}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for claim in response.data[\"data\"]:\n            print(\n                f\"Claim {claim['id']}: \"\n                f\"status {claim['status']}, \"\n                f\"connection {claim['connection']}, \"\n                f\"verdict {claim['verdict']}, \"\n                f\"amount cents {claim['amountCents']}, \"\n                f\"created at {claim['createdAt']}\"\n            )\n        page = response.data.get(\"page\")\n        if page and page[\"nextCursor\"]:\n            print(\"Next cursor:\", page[\"nextCursor\"])\n\n\nasyncio.run(main())\n",
@@ -3833,10 +3478,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/bansafe/collection",
-        "query": {
-          "projectId": "{{projectId}}",
-          "limit": "50"
-        }
+        "query": { "projectId": "{{projectId}}", "limit": "50" }
       }
     },
     "listBanSafeEnforcement": {
@@ -3870,10 +3512,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/bansafe/health",
-        "query": {
-          "projectId": "{{projectId}}",
-          "limit": "50"
-        }
+        "query": { "projectId": "{{projectId}}", "limit": "50" }
       }
     },
     "listBanSafeHealthActions": {
@@ -3894,10 +3533,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/bansafe/health/{{connection}}/history",
-        "query": {
-          "since": "2027-03-01T00:00:00Z",
-          "limit": "168"
-        }
+        "query": { "since": "2027-03-01T00:00:00Z", "limit": "168" }
       }
     },
     "listBanSafeIncidents": {
@@ -3953,9 +3589,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/call-opt-outs",
-        "query": {
-          "limit": "100"
-        }
+        "query": { "limit": "100" }
       }
     },
     "listCallRecords": {
@@ -3979,9 +3613,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/calls",
-        "query": {
-          "outcome": "missed"
-        }
+        "query": { "outcome": "missed" }
       }
     },
     "listCampaignEvents": {
@@ -3989,9 +3621,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaigns/{{campaignId}}/events",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listCampaignLaunchApprovals": {
@@ -3999,9 +3629,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaigns/{{campaignId}}/approvals",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listCampaignRecipients": {
@@ -4030,9 +3658,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/channels/{{channelId}}/message-updates",
-        "query": {
-          "count": "50"
-        }
+        "query": { "count": "50" }
       }
     },
     "listChannelMessages": {
@@ -4040,9 +3666,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/channels/{{channelId}}/messages",
-        "query": {
-          "count": "25"
-        }
+        "query": { "count": "25" }
       }
     },
     "listChannels": {
@@ -4095,9 +3719,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/catalogs/{{catalogId}}/products",
-        "query": {
-          "limit": "50"
-        }
+        "query": { "limit": "50" }
       }
     },
     "listCloudCatalogs": {
@@ -4110,11 +3732,7 @@
     },
     "listConnectionBans": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.connection_bans.list()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for connection_ban in response.data[\"data\"]:\n            print(\n                f\"Connection ban {connection_ban['id']}: \"\n                f\"status {connection_ban['status']}, \"\n                f\"connection name {connection_ban['connectionName']}\"\n            )\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/platform/bans",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/platform/bans", "query": {} }
     },
     "listConnectionCalls": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.calls.list(\n                \"{{connection}}\",\n                {\n                    \"direction\": \"inbound\",\n                    \"outcome\": \"missed\",\n                    \"since\": \"2027-03-01T00:00:00Z\",\n                    \"limit\": 50,\n                },\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for call in response.data[\"data\"]:\n            peer = call[\"peer\"]\n            print(\n                f\"Call {call['callId']}: \"\n                f\"outcome {call['outcome']}, \"\n                f\"peer phone number {peer.get('phoneNumber') if peer else 'none'}, \"\n                f\"started at {call['startedAt']}, \"\n                f\"duration seconds {call['durationSeconds']}\"\n            )\n        if response.data[\"nextCursor\"]:\n            print(\"Next cursor:\", response.data[\"nextCursor\"])\n\n\nasyncio.run(main())\n",
@@ -4142,9 +3760,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers/{{customerId}}/connections",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listCustomerConnections--1fe3a7227f": {
@@ -4152,9 +3768,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers/{{customerId}}/connections",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listCustomerEvents": {
@@ -4162,10 +3776,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers/{{customerId}}/events",
-        "query": {
-          "projectId": "{{projectId}}",
-          "limit": "20"
-        }
+        "query": { "projectId": "{{projectId}}", "limit": "20" }
       }
     },
     "listCustomerEvents--ebdcb17ffe": {
@@ -4173,10 +3784,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers/{{customerId}}/events",
-        "query": {
-          "projectId": "{{projectId}}",
-          "limit": "20"
-        }
+        "query": { "projectId": "{{projectId}}", "limit": "20" }
       }
     },
     "listCustomerPairingLinks": {
@@ -4184,9 +3792,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers/{{customerId}}/pairing-links",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listCustomers": {
@@ -4207,10 +3813,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers",
-        "query": {
-          "projectId": "{{projectId}}",
-          "search": "Ada"
-        }
+        "query": { "projectId": "{{projectId}}", "search": "Ada" }
       }
     },
     "listFeatureTerms": {
@@ -4242,9 +3845,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/flows/{{flowId}}/receipts",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listFlows": {
@@ -4252,9 +3853,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/flows",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listFlows--d820d7e81d": {
@@ -4262,9 +3861,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/flows",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listFunctionDeployments": {
@@ -4272,10 +3869,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions/{{functionId}}/deployments",
-        "query": {
-          "limit": "20",
-          "projectId": "{{projectId}}"
-        }
+        "query": { "limit": "20", "projectId": "{{projectId}}" }
       }
     },
     "listFunctionInvocations": {
@@ -4283,10 +3877,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions/{{functionId}}/invocations",
-        "query": {
-          "limit": "50",
-          "projectId": "{{projectId}}"
-        }
+        "query": { "limit": "50", "projectId": "{{projectId}}" }
       }
     },
     "listFunctionSecrets": {
@@ -4294,10 +3885,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions/{{functionId}}/secrets",
-        "query": {
-          "limit": "50",
-          "projectId": "{{projectId}}"
-        }
+        "query": { "limit": "50", "projectId": "{{projectId}}" }
       }
     },
     "listFunctions": {
@@ -4305,10 +3893,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions",
-        "query": {
-          "limit": "50",
-          "projectId": "{{projectId}}"
-        }
+        "query": { "limit": "50", "projectId": "{{projectId}}" }
       }
     },
     "listGroups": {
@@ -4332,18 +3917,12 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/labels",
-        "query": {
-          "includeObservation": "true"
-        }
+        "query": { "includeObservation": "true" }
       }
     },
     "listMembers": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.members.list()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for member in response.data[\"data\"]:\n            print(\n                f\"Member {member['_id']}: name {member['name']}, status {member['status']}\"\n            )\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/platform/members",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/platform/members", "query": {} }
     },
     "listOfficialGroupJoinRequests": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.official_groups.list_join_requests(\n                \"{{connection}}\", \"{{groupId}}\"\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for join_request in response.data[\"data\"][\"items\"]:\n            print(\n                f\"Join request {join_request['joinRequestId']}: \"\n                f\"user ID {join_request['user'].get('id')}, \"\n                f\"user phone number {join_request['user'].get('phoneNumber')}, \"\n                f\"created at {join_request.get('createdAt')}\"\n            )\n        if response.data[\"data\"][\"cursors\"].get(\"after\"):\n            print(\"Next cursor:\", response.data[\"data\"][\"cursors\"].get(\"after\"))\n\n\nasyncio.run(main())\n",
@@ -4358,27 +3937,19 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/official-groups",
-        "query": {
-          "limit": "25"
-        }
+        "query": { "limit": "25" }
       }
     },
     "listOptOuts": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.opt_outs.list()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        data = response.data[\"data\"]\n        if isinstance(data, list):\n            for opt_out in data:\n                print(opt_out)\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/platform/optouts",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/platform/optouts", "query": {} }
     },
     "listPlatformCampaigns": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.list({\"projectId\": \"{{projectId}}\"})\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for campaign in response.data[\"data\"]:\n            print(\n                f\"Campaign {campaign.known['id']}: \"\n                f\"name {campaign.known['name']}, \"\n                f\"status {campaign.known['status']}, \"\n                f\"recipient count {campaign.known['recipientCount']}, \"\n                f\"delivered count {campaign.known['deliveredCount']}, \"\n                f\"scheduled at {campaign.known['scheduledAt']}\"\n            )\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "GET",
         "path": "/platform/campaigns",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listPlatformConnections": {
@@ -4386,9 +3957,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/connections",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listPlatformConnections--2f46de160d": {
@@ -4404,9 +3973,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/connections",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listPlatformOperationTransitions": {
@@ -4414,10 +3981,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/operations/{{operationId}}/transitions",
-        "query": {
-          "projectId": "{{projectId}}",
-          "limit": "50"
-        }
+        "query": { "projectId": "{{projectId}}", "limit": "50" }
       }
     },
     "listPlatformOperations": {
@@ -4450,10 +4014,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/recipients",
-        "query": {
-          "status": "failed",
-          "limit": "100"
-        }
+        "query": { "status": "failed", "limit": "100" }
       }
     },
     "listProjectCampaignRecipients--5a77e6a01a": {
@@ -4461,11 +4022,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/recipients",
-        "query": {
-          "status": "skipped",
-          "reason": "opted_out",
-          "limit": "100"
-        }
+        "query": { "status": "skipped", "reason": "opted_out", "limit": "100" }
       }
     },
     "listProjectEvents": {
@@ -4486,10 +4043,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/events",
-        "query": {
-          "afterOffset": "{{offset}}",
-          "limit": "100"
-        }
+        "query": { "afterOffset": "{{offset}}", "limit": "100" }
       }
     },
     "listProjectEvents--77a1c1569c": {
@@ -4497,10 +4051,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/events",
-        "query": {
-          "type": "message.received",
-          "limit": "100"
-        }
+        "query": { "type": "message.received", "limit": "100" }
       }
     },
     "listProjectOperationTransitions": {
@@ -4508,9 +4059,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/operations/{{operationId}}/transitions",
-        "query": {
-          "limit": "50"
-        }
+        "query": { "limit": "50" }
       }
     },
     "listProjectOperations": {
@@ -4574,9 +4123,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/webhook-deliveries/{{deliveryId}}/attempts",
-        "query": {
-          "limit": "20"
-        }
+        "query": { "limit": "20" }
       }
     },
     "listProjectWebhookDeliveryAttempts--66cfa8514e": {
@@ -4601,28 +4148,18 @@
     },
     "listProjects": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.projects.list()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for project in response.data[\"data\"]:\n            print(\n                f\"Project {project['_id']}: name {project['name']}, team ID {project['teamId']}\"\n            )\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/platform/projects",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/platform/projects", "query": {} }
     },
     "listSecurityIncidents": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.security_incidents.list()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for security_incident in response.data[\"data\"]:\n            print(\n                f\"Security incident {security_incident['id']}: \"\n                f\"created at {security_incident['createdAt']}, \"\n                f\"key ID {security_incident['keyId']}\"\n            )\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/platform/incidents",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/platform/incidents", "query": {} }
     },
     "listSipTrunks": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.sip_trunks.list(project_id=\"{{projectId}}\")\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for sip_trunk in response.data:\n            print(\n                f\"SIP trunk {sip_trunk['id']}: \"\n                f\"name {sip_trunk['name']}, \"\n                f\"enabled {sip_trunk['enabled']}, \"\n                f\"direction {sip_trunk['direction']}, \"\n                f\"max concurrent calls {sip_trunk['maxConcurrentCalls']}, \"\n                f\"revision {sip_trunk['revision']}\"\n            )\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "GET",
         "path": "/platform/sip-trunks",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listStoredStickers": {
@@ -4630,10 +4167,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/stickers",
-        "query": {
-          "collection": "favorite",
-          "limit": "50"
-        }
+        "query": { "collection": "favorite", "limit": "50" }
       }
     },
     "listTeamEvents": {
@@ -4667,9 +4201,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/webhook-deliveries",
-        "query": {
-          "status": "failed"
-        }
+        "query": { "status": "failed" }
       }
     },
     "listTeamWebhookDeliveryAttempts": {
@@ -4677,9 +4209,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/webhook-deliveries/{{deliveryId}}/attempts",
-        "query": {
-          "limit": "20"
-        }
+        "query": { "limit": "20" }
       }
     },
     "listTeamWebhooks": {
@@ -4715,10 +4245,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/testing/projects/{{projectId}}/connections/{{connection}}/cloud/messages",
-        "query": {
-          "customer": "+12025550123",
-          "limit": "20"
-        }
+        "query": { "customer": "+12025550123", "limit": "20" }
       }
     },
     "listTestingCloudOutbound": {
@@ -4726,9 +4253,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/testing/projects/{{projectId}}/connections/{{connection}}/cloud/outbound",
-        "query": {
-          "limit": "20"
-        }
+        "query": { "limit": "20" }
       }
     },
     "listTierPricing": {
@@ -4744,10 +4269,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/gates",
-        "query": {
-          "projectId": "{{projectId}}",
-          "connection": "support"
-        }
+        "query": { "projectId": "{{projectId}}", "connection": "support" }
       }
     },
     "listUsageMeters": {
@@ -4789,18 +4311,12 @@
       "request": {
         "method": "GET",
         "path": "/platform/voice/provider-credentials",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "listWebhooks": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.webhooks.list()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for webhook in response.data[\"data\"]:\n            print(\n                f\"Webhook {webhook['id']}: \"\n                f\"URL {webhook['url']}, \"\n                f\"connection {webhook.get('connection')}, \"\n                f\"enabled {webhook['enabled']}, \"\n                f\"created at {webhook['createdAt']}\"\n            )\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/messaging/webhooks",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/messaging/webhooks", "query": {} }
     },
     "logoutConnection": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.connections.logout(\"{{connectionId}}\")\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        connection = response.data\n        print(\"Message:\", connection[\"message\"])\n        print(\"Immediate:\", connection.get(\"immediate\"))\n\n\nasyncio.run(main())\n",
@@ -4880,9 +4396,7 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/pause",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}"
-        },
+        "body": { "projectId": "{{projectId}}" },
         "idempotencyKey": "spring-menu-launch-pause-1"
       }
     },
@@ -4902,11 +4416,7 @@
     },
     "ping": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncSystemClient, PolymorfaError\n\n\nasync def main() -> None:\n    async with AsyncSystemClient(region=\"eu\") as system:\n        try:\n            response = await system.ping()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        print(\"Status:\", response.data[\"status\"])\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "GET",
-        "path": "/ping",
-        "query": {}
-      }
+      "request": { "method": "GET", "path": "/ping", "query": {} }
     },
     "previewAudienceSegment": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.audience_segments.preview(\"{{segmentId}}\")\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        preview = response.data[\"data\"]\n        print(\"Matched count:\", preview[\"matchedCount\"])\n        print(\"Eligible count:\", preview[\"eligibleCount\"])\n        print(\"Opted out count:\", preview[\"optedOutCount\"])\n        print(\"Consent withheld count:\", preview[\"consentWithheldCount\"])\n        print(\"Evaluated at:\", preview[\"evaluatedAt\"])\n\n\nasyncio.run(main())\n",
@@ -4947,11 +4457,7 @@
                 "match": "any",
                 "negate": true,
                 "conditions": [
-                  {
-                    "field": "consent",
-                    "operator": "equals",
-                    "value": false
-                  }
+                  { "field": "consent", "operator": "equals", "value": false }
                 ]
               }
             ]
@@ -4966,11 +4472,7 @@
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}/preview",
         "query": {},
         "body": {
-          "values": {
-            "name": "Ana",
-            "date": "March 5",
-            "time": "10:30"
-          },
+          "values": { "name": "Ana", "date": "March 5", "time": "10:30" },
           "surface": "cloud"
         }
       }
@@ -4981,11 +4483,7 @@
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}/preview",
         "query": {},
-        "body": {
-          "values": {
-            "name": "Grace"
-          }
-        }
+        "body": { "values": { "name": "Grace" } }
       }
     },
     "promoteFunctionDeployment": {
@@ -5007,9 +4505,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/admin/promote",
         "query": {},
-        "body": {
-          "participants": ["{{participantId}}"]
-        }
+        "body": { "participants": ["{{participantId}}"] }
       }
     },
     "publishFlow": {
@@ -5018,10 +4514,7 @@
         "method": "POST",
         "path": "/platform/flows/{{flowId}}/publish",
         "query": {},
-        "body": {
-          "connectionId": "orders",
-          "projectId": "{{projectId}}"
-        }
+        "body": { "connectionId": "orders", "projectId": "{{projectId}}" }
       }
     },
     "putAudienceProfile": {
@@ -5038,10 +4531,7 @@
             "orders": 12,
             "last_order_at": "2027-02-26"
           },
-          "provenance": {
-            "source": "api",
-            "reference": "crm-customer-2041"
-          },
+          "provenance": { "source": "api", "reference": "crm-customer-2041" },
           "consent": {
             "purpose": "campaigns",
             "source": "form",
@@ -5060,13 +4550,8 @@
         "query": {},
         "body": {
           "tags": ["launch"],
-          "attributes": {
-            "first_name": "Ada"
-          },
-          "provenance": {
-            "source": "api",
-            "reference": "signup-42"
-          }
+          "attributes": { "first_name": "Ada" },
+          "provenance": { "source": "api", "reference": "signup-42" }
         }
       }
     },
@@ -5076,10 +4561,7 @@
         "method": "POST",
         "path": "/platform/connections/{{connectionId}}/tier-quotes",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}",
-          "tierOverride": "pro"
-        }
+        "body": { "projectId": "{{projectId}}", "tierOverride": "pro" }
       }
     },
     "quoteConnectionTierChange--5a4b9c83d5": {
@@ -5088,9 +4570,7 @@
         "method": "POST",
         "path": "/platform/connections/{{connectionId}}/tier-quotes",
         "query": {},
-        "body": {
-          "tierOverride": "pro"
-        }
+        "body": { "tierOverride": "pro" }
       }
     },
     "reactToChannelMessage": {
@@ -5099,9 +4579,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/channels/{{channelId}}/messages/{{messageId}}/reaction",
         "query": {},
-        "body": {
-          "reaction": "❤️"
-        },
+        "body": { "reaction": "❤️" },
         "idempotencyKey": true
       }
     },
@@ -5125,10 +4603,7 @@
           "eventId": "order-AC-1042",
           "eventType": "purchase",
           "occurredAt": "2027-03-03T10:15:00-05:00",
-          "value": {
-            "amountMinor": 1850,
-            "currency": "USD"
-          }
+          "value": { "amountMinor": 1850, "currency": "USD" }
         }
       }
     },
@@ -5138,9 +4613,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/calls/{{callId}}/reject",
         "query": {},
-        "body": {
-          "from": "{{callerId}}"
-        }
+        "body": { "from": "{{callerId}}" }
       }
     },
     "rejectOfficialGroupJoinRequests": {
@@ -5149,9 +4622,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/official-groups/{{groupId}}/join-requests/reject",
         "query": {},
-        "body": {
-          "joinRequestIds": ["{{joinRequestId}}"]
-        },
+        "body": { "joinRequestIds": ["{{joinRequestId}}"] },
         "idempotencyKey": "reject-coffee-club-batch-1"
       }
     },
@@ -5161,9 +4632,7 @@
         "method": "POST",
         "path": "/platform/connections/{{connectionId}}/inspector/claim/release",
         "query": {},
-        "body": {
-          "expectedClaimedAt": "2027-03-01T09:30:00.000Z"
-        }
+        "body": { "expectedClaimedAt": "2027-03-01T09:30:00.000Z" }
       }
     },
     "removeGroupParticipants": {
@@ -5172,9 +4641,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/participants/remove",
         "query": {},
-        "body": {
-          "participants": ["{{participantId}}"]
-        }
+        "body": { "participants": ["{{participantId}}"] }
       }
     },
     "removeOfficialGroupParticipants": {
@@ -5183,9 +4650,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/official-groups/{{groupId}}/participants/remove",
         "query": {},
-        "body": {
-          "participants": ["+12025550147"]
-        },
+        "body": { "participants": ["+12025550147"] },
         "idempotencyKey": "remove-coffee-club-member-1"
       }
     },
@@ -5235,11 +4700,7 @@
         "query": {},
         "body": {
           "moves": [
-            {
-              "collectionId": "{{collectionId}}",
-              "fromIndex": 3,
-              "toIndex": 0
-            }
+            { "collectionId": "{{collectionId}}", "fromIndex": 3, "toIndex": 0 }
           ]
         }
       }
@@ -5250,9 +4711,7 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/events/{{eventId}}/replays",
         "query": {},
-        "body": {
-          "webhookId": "{{webhookId}}"
-        },
+        "body": { "webhookId": "{{webhookId}}" },
         "idempotencyKey": "replay-project-event-1"
       }
     },
@@ -5262,9 +4721,7 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/events/{{eventId}}/replays",
         "query": {},
-        "body": {
-          "webhookId": "{{webhookId}}"
-        },
+        "body": { "webhookId": "{{webhookId}}" },
         "idempotencyKey": "{{idempotencyKey}}"
       }
     },
@@ -5274,9 +4731,7 @@
         "method": "POST",
         "path": "/platform/events/{{eventId}}/replays",
         "query": {},
-        "body": {
-          "webhookId": "{{webhookId}}"
-        },
+        "body": { "webhookId": "{{webhookId}}" },
         "idempotencyKey": "replay-team-event-1"
       }
     },
@@ -5286,9 +4741,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/pair/code",
         "query": {},
-        "body": {
-          "phone": "+12025550100"
-        }
+        "body": { "phone": "+12025550100" }
       }
     },
     "requestProductionEnrollment": {
@@ -5326,9 +4779,7 @@
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/requeue",
         "query": {},
-        "body": {
-          "includeSkippedError": true
-        }
+        "body": { "includeSkippedError": true }
       }
     },
     "requeueFailedCampaign": {
@@ -5337,10 +4788,7 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/requeue",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}",
-          "includeSkippedError": true
-        }
+        "body": { "projectId": "{{projectId}}", "includeSkippedError": true }
       }
     },
     "rescheduleCampaign": {
@@ -5349,9 +4797,7 @@
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/reschedule",
         "query": {},
-        "body": {
-          "scheduledAt": 1804168800000
-        },
+        "body": { "scheduledAt": 1804168800000 },
         "idempotencyKey": "spring-menu-launch-move-1"
       }
     },
@@ -5361,10 +4807,7 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/reschedule",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}",
-          "scheduledAt": 1804168800000
-        },
+        "body": { "projectId": "{{projectId}}", "scheduledAt": 1804168800000 },
         "idempotencyKey": "spring-menu-launch-move-1"
       }
     },
@@ -5382,9 +4825,7 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/identities/resolve",
-        "query": {
-          "phoneNumber": "+12025550123"
-        }
+        "query": { "phoneNumber": "+12025550123" }
       }
     },
     "restartConnection": {
@@ -5401,9 +4842,7 @@
         "method": "POST",
         "path": "/platform/customers/{{customerId}}/restore",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}"
-        },
+        "body": { "projectId": "{{projectId}}" },
         "idempotencyKey": "restore-customer-store-12"
       }
     },
@@ -5431,9 +4870,7 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/resume",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}"
-        },
+        "body": { "projectId": "{{projectId}}" },
         "idempotencyKey": "spring-menu-launch-resume-1"
       }
     },
@@ -5493,9 +4930,7 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/customers/{{customerId}}/pairing-links/{{pairingLinkId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        }
+        "query": { "projectId": "{{projectId}}" }
       }
     },
     "revokeGroupInviteCode": {
@@ -5512,10 +4947,7 @@
         "method": "POST",
         "path": "/platform/flow-encryption-keys/rotate",
         "query": {},
-        "body": {
-          "connectionId": "orders",
-          "projectId": "{{projectId}}"
-        }
+        "body": { "connectionId": "orders", "projectId": "{{projectId}}" }
       }
     },
     "rotateProjectWebhookSecret": {
@@ -5524,9 +4956,7 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/webhooks/{{webhookId}}/secret-rotations",
         "query": {},
-        "body": {
-          "overlapSeconds": 3600
-        },
+        "body": { "overlapSeconds": 3600 },
         "idempotencyKey": "rotate-orders-webhook-1"
       }
     },
@@ -5536,9 +4966,7 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/webhooks/{{webhookId}}/secret-rotations",
         "query": {},
-        "body": {
-          "overlapSeconds": 3600
-        },
+        "body": { "overlapSeconds": 3600 },
         "idempotencyKey": "{{idempotencyKey}}"
       }
     },
@@ -5556,9 +4984,7 @@
         "method": "POST",
         "path": "/platform/webhooks/{{webhookId}}/secret-rotations",
         "query": {},
-        "body": {
-          "overlapSeconds": 3600
-        },
+        "body": { "overlapSeconds": 3600 },
         "idempotencyKey": "rotate-team-webhook-1"
       }
     },
@@ -5582,12 +5008,8 @@
         "path": "/messaging/{{connection}}/messages/send",
         "query": {},
         "body": {
-          "conversation": {
-            "phoneNumber": "+12025550123"
-          },
-          "content": {
-            "text": "Hi Ana, order AC-1042 is ready for pickup."
-          }
+          "conversation": { "phoneNumber": "+12025550123" },
+          "content": { "text": "Hi Ana, order AC-1042 is ready for pickup." }
         },
         "idempotencyKey": "order-1042-ready"
       }
@@ -5599,9 +5021,7 @@
         "path": "/messaging/support/messages/send",
         "query": {},
         "body": {
-          "conversation": {
-            "phoneNumber": "+14155550123"
-          },
+          "conversation": { "phoneNumber": "+14155550123" },
           "content": {
             "callPermissionRequest": {
               "body": "Can we call you about order 1522?"
@@ -5618,12 +5038,8 @@
         "path": "/messaging/{{senderId}}/messages/send",
         "query": {},
         "body": {
-          "conversation": {
-            "phoneNumber": "{{recipientPhone}}"
-          },
-          "content": {
-            "text": "Hello from Polymorfa"
-          }
+          "conversation": { "phoneNumber": "{{recipientPhone}}" },
+          "content": { "text": "Hello from Polymorfa" }
         },
         "idempotencyKey": "quickstart-message-1"
       }
@@ -5635,12 +5051,8 @@
         "path": "/messaging/support/messages/send",
         "query": {},
         "body": {
-          "conversation": {
-            "phoneNumber": "+15550001111"
-          },
-          "content": {
-            "text": "Your order shipped."
-          }
+          "conversation": { "phoneNumber": "+15550001111" },
+          "content": { "text": "Your order shipped." }
         },
         "idempotencyKey": "order-1042-shipped"
       }
@@ -5652,12 +5064,8 @@
         "path": "/messaging/{{connection}}/messages/send",
         "query": {},
         "body": {
-          "conversation": {
-            "phoneNumber": "+15550001111"
-          },
-          "content": {
-            "text": "Your order has shipped."
-          }
+          "conversation": { "phoneNumber": "+15550001111" },
+          "content": { "text": "Your order has shipped." }
         },
         "idempotencyKey": "5f0c2b8e-4f7a-4f5e-9d1b-1c2d3e4f5a6b"
       }
@@ -5669,9 +5077,7 @@
         "path": "/messaging/{{connection}}/messages/react",
         "query": {},
         "body": {
-          "conversation": {
-            "id": "{{conversationId}}"
-          },
+          "conversation": { "id": "{{conversationId}}" },
           "id": "{{messageId}}",
           "reaction": "👍"
         },
@@ -5685,9 +5091,7 @@
         "path": "/messaging/{{connection}}/messages/seen",
         "query": {},
         "body": {
-          "conversation": {
-            "id": "{{conversationId}}"
-          },
+          "conversation": { "id": "{{conversationId}}" },
           "id": "{{messageId}}"
         }
       }
@@ -5699,10 +5103,7 @@
         "path": "/messaging/testing/projects/{{projectId}}/connections/{{connection}}/cloud/inbound",
         "query": {},
         "body": {
-          "message": {
-            "type": "text",
-            "text": "Is my order AC-1042 ready?"
-          },
+          "message": { "type": "text", "text": "Is my order AC-1042 ready?" },
           "from": "+12025550123"
         },
         "idempotencyKey": "inbound-order-question-1"
@@ -5726,10 +5127,7 @@
         "method": "PUT",
         "path": "/platform/billing/limits/project/{{projectId}}",
         "query": {},
-        "body": {
-          "limitCredits": 2000,
-          "expectedRevision": 1
-        }
+        "body": { "limitCredits": 2000, "expectedRevision": 1 }
       }
     },
     "setBillingPriority": {
@@ -5738,10 +5136,7 @@
         "method": "PUT",
         "path": "/platform/billing/priorities/project/{{projectId}}",
         "query": {},
-        "body": {
-          "priority": 100,
-          "expectedRevision": 5
-        }
+        "body": { "priority": 100, "expectedRevision": 5 }
       }
     },
     "setBusinessCartEnabled": {
@@ -5750,9 +5145,7 @@
         "method": "PATCH",
         "path": "/messaging/{{connection}}/business/catalog/cart",
         "query": {},
-        "body": {
-          "enabled": true
-        }
+        "body": { "enabled": true }
       }
     },
     "setBusinessCoverPhoto": {
@@ -5761,9 +5154,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/business/profile/cover-photo",
         "query": {},
-        "body": {
-          "url": "https://example.com/images/aurora-storefront.jpg"
-        }
+        "body": { "url": "https://example.com/images/aurora-storefront.jpg" }
       }
     },
     "setBusinessMerchantCompliance": {
@@ -5797,9 +5188,7 @@
         "method": "PATCH",
         "path": "/messaging/{{connection}}/business/products/{{productId}}/visibility",
         "query": {},
-        "body": {
-          "hidden": true
-        }
+        "body": { "hidden": true }
       }
     },
     "setBusinessQuickReply": {
@@ -5834,9 +5223,7 @@
         "method": "PUT",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/reply-flow",
         "query": {},
-        "body": {
-          "replyFlowId": "{{replyFlowId}}"
-        }
+        "body": { "replyFlowId": "{{replyFlowId}}" }
       }
     },
     "setChatDisappearingTimer": {
@@ -5845,9 +5232,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/chats/{{conversationId}}/disappearing",
         "query": {},
-        "body": {
-          "durationSeconds": 604800
-        }
+        "body": { "durationSeconds": 604800 }
       }
     },
     "setChatLabels": {
@@ -5856,9 +5241,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/labels/chats/{{conversationId}}",
         "query": {},
-        "body": {
-          "labels": ["{{labelId}}"]
-        }
+        "body": { "labels": ["{{labelId}}"] }
       }
     },
     "setClientRules": {
@@ -5884,10 +5267,7 @@
         "method": "PATCH",
         "path": "/platform/connections/{{connectionId}}",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}",
-          "quoteId": "{{quoteId}}"
-        }
+        "body": { "projectId": "{{projectId}}", "quoteId": "{{quoteId}}" }
       }
     },
     "setConnectionTierOverride--ee28894637": {
@@ -5896,9 +5276,7 @@
         "method": "PATCH",
         "path": "/platform/connections/{{connectionId}}",
         "query": {},
-        "body": {
-          "quoteId": "{{quoteId}}"
-        }
+        "body": { "quoteId": "{{quoteId}}" }
       }
     },
     "setDefaultDisappearingTimer": {
@@ -5907,9 +5285,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/privacy/disappearing/default",
         "query": {},
-        "body": {
-          "durationSeconds": 7776000
-        }
+        "body": { "durationSeconds": 7776000 }
       }
     },
     "setFlowEndpoint": {
@@ -5944,9 +5320,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/settings/info-edit",
         "query": {},
-        "body": {
-          "adminsOnly": true
-        }
+        "body": { "adminsOnly": true }
       }
     },
     "setGroupJoinApproval": {
@@ -5955,9 +5329,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/settings/join-approval",
         "query": {},
-        "body": {
-          "required": true
-        }
+        "body": { "required": true }
       }
     },
     "setGroupMemberAddMode": {
@@ -5966,9 +5338,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/settings/member-add",
         "query": {},
-        "body": {
-          "mode": "admin_add"
-        }
+        "body": { "mode": "admin_add" }
       }
     },
     "setGroupMessaging": {
@@ -5977,9 +5347,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/settings/messages",
         "query": {},
-        "body": {
-          "adminsOnly": true
-        }
+        "body": { "adminsOnly": true }
       }
     },
     "setGroupPicture": {
@@ -5988,9 +5356,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/picture",
         "query": {},
-        "body": {
-          "url": "https://example.com/images/downtown-store.jpg"
-        }
+        "body": { "url": "https://example.com/images/downtown-store.jpg" }
       }
     },
     "setGroupSubject": {
@@ -5999,9 +5365,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/subject",
         "query": {},
-        "body": {
-          "value": "Aurora Coffee: Downtown store"
-        }
+        "body": { "value": "Aurora Coffee: Downtown store" }
       }
     },
     "setHybridLinkPaused": {
@@ -6010,10 +5374,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/hybrid-link",
         "query": {},
-        "body": {
-          "expectedRevision": "{{revision}}",
-          "paused": true
-        }
+        "body": { "expectedRevision": "{{revision}}", "paused": true }
       }
     },
     "setHybridRoutingPolicy": {
@@ -6021,10 +5382,7 @@
       "request": {
         "method": "PUT",
         "path": "/messaging/routing/hybrid",
-        "query": {
-          "scope": "project",
-          "projectId": "{{projectId}}"
-        },
+        "query": { "scope": "project", "projectId": "{{projectId}}" },
         "body": {
           "expectedRevision": "default",
           "prefer": "official_api",
@@ -6058,9 +5416,7 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/presence",
         "query": {},
-        "body": {
-          "presence": "available"
-        }
+        "body": { "presence": "available" }
       }
     },
     "setPrivacySetting": {
@@ -6069,9 +5425,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/privacy/groupadd",
         "query": {},
-        "body": {
-          "value": "contacts"
-        }
+        "body": { "value": "contacts" }
       }
     },
     "setProfileName": {
@@ -6080,9 +5434,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/profile/name",
         "query": {},
-        "body": {
-          "name": "Aurora Coffee"
-        }
+        "body": { "name": "Aurora Coffee" }
       }
     },
     "setProfilePicture": {
@@ -6091,9 +5443,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/profile/picture",
         "query": {},
-        "body": {
-          "url": "https://example.com/images/aurora-logo.jpg"
-        }
+        "body": { "url": "https://example.com/images/aurora-logo.jpg" }
       }
     },
     "setProfileStatus": {
@@ -6139,10 +5489,7 @@
         "method": "PUT",
         "path": "/messaging/testing/projects/{{projectId}}/connections/{{connection}}/phone/account-mode",
         "query": {},
-        "body": {
-          "accountType": "business_app",
-          "primaryPlatform": "ios"
-        }
+        "body": { "accountType": "business_app", "primaryPlatform": "ios" }
       }
     },
     "setTestingCloudOutboundStatus": {
@@ -6151,9 +5498,7 @@
         "method": "POST",
         "path": "/messaging/testing/projects/{{projectId}}/connections/{{connection}}/cloud/outbound/{{messageId}}/status",
         "query": {},
-        "body": {
-          "status": "read"
-        }
+        "body": { "status": "read" }
       }
     },
     "setTyping": {
@@ -6163,9 +5508,7 @@
         "path": "/messaging/{{connection}}/messages/typing",
         "query": {},
         "body": {
-          "conversation": {
-            "id": "{{conversationId}}"
-          },
+          "conversation": { "id": "{{conversationId}}" },
           "state": "typing",
           "id": "{{messageId}}"
         }
@@ -6178,9 +5521,7 @@
         "path": "/messaging/{{connection}}/messages/star",
         "query": {},
         "body": {
-          "conversation": {
-            "id": "{{conversationId}}"
-          },
+          "conversation": { "id": "{{conversationId}}" },
           "id": "{{messageId}}",
           "star": true
         }
@@ -6192,9 +5533,7 @@
         "method": "POST",
         "path": "/platform/connections/{{connectionId}}/start",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}"
-        }
+        "body": { "projectId": "{{projectId}}" }
       }
     },
     "startPlatformConnection--892f66b61f": {
@@ -6242,9 +5581,7 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/stop",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}"
-        },
+        "body": { "projectId": "{{projectId}}" },
         "idempotencyKey": "spring-menu-launch-stop-1"
       }
     },
@@ -6254,9 +5591,7 @@
         "method": "POST",
         "path": "/platform/connections/{{connectionId}}/stop",
         "query": {},
-        "body": {
-          "projectId": "{{projectId}}"
-        }
+        "body": { "projectId": "{{projectId}}" }
       }
     },
     "stopPlatformConnection--c3655fdd2c": {
@@ -6273,10 +5608,7 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/events/stream",
-        "query": {
-          "types": "message.*,connection.status",
-          "ack": "manual"
-        }
+        "query": { "types": "message.*,connection.status", "ack": "manual" }
       }
     },
     "submitPasskeyAssertion": {
@@ -6306,9 +5638,7 @@
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}/submit",
         "query": {},
-        "body": {
-          "connection": "{{connectionId}}"
-        }
+        "body": { "connection": "{{connectionId}}" }
       }
     },
     "submitProjectTemplateToMeta--c76514b8e2": {
@@ -6317,9 +5647,7 @@
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}/submit",
         "query": {},
-        "body": {
-          "connection": "{{connectionId}}"
-        }
+        "body": { "connection": "{{connectionId}}" }
       }
     },
     "subscribeChannelLiveUpdates": {
@@ -6352,10 +5680,7 @@
         "method": "POST",
         "path": "/platform/flows/{{flowId}}/sync",
         "query": {},
-        "body": {
-          "connectionId": "orders",
-          "projectId": "{{projectId}}"
-        }
+        "body": { "connectionId": "orders", "projectId": "{{projectId}}" }
       }
     },
     "synthesizeVoiceAudio": {
@@ -6381,9 +5706,7 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/webhooks/{{webhookId}}/tests",
         "query": {},
-        "body": {
-          "eventType": "message.received"
-        },
+        "body": { "eventType": "message.received" },
         "idempotencyKey": "test-orders-webhook-1"
       }
     },
@@ -6403,9 +5726,7 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/webhooks/{{webhookId}}/tests",
         "query": {},
-        "body": {
-          "eventType": "message.received"
-        },
+        "body": { "eventType": "message.received" },
         "idempotencyKey": "{{idempotencyKey}}"
       }
     },
@@ -6418,9 +5739,7 @@
         "body": {
           "connectionId": "{{connectionId}}",
           "to": "+12025550199",
-          "variables": {
-            "first_name": "Ana"
-          }
+          "variables": { "first_name": "Ana" }
         },
         "idempotencyKey": "spring-menu-launch-test-1"
       }
@@ -6434,9 +5753,7 @@
         "body": {
           "connectionId": "{{connectionId}}",
           "to": "+12025550199",
-          "variables": {
-            "first_name": "Ana"
-          },
+          "variables": { "first_name": "Ana" },
           "projectId": "{{projectId}}"
         },
         "idempotencyKey": "spring-menu-launch-test-1"
@@ -6448,9 +5765,7 @@
         "method": "POST",
         "path": "/platform/webhooks/{{webhookId}}/tests",
         "query": {},
-        "body": {
-          "eventType": "customer.created"
-        },
+        "body": { "eventType": "customer.created" },
         "idempotencyKey": "test-team-webhook-1"
       }
     },
@@ -6572,10 +5887,7 @@
         "method": "PATCH",
         "path": "/messaging/{{connection}}/business/collections/{{collectionId}}",
         "query": {},
-        "body": {
-          "name": "Winter roasts",
-          "addProductIds": ["{{productId}}"]
-        }
+        "body": { "name": "Winter roasts", "addProductIds": ["{{productId}}"] }
       }
     },
     "updateBusinessProduct": {
@@ -6593,9 +5905,7 @@
           "url": "https://example.com/products/ethiopia-yirgacheffe",
           "retailerId": "BEAN-ETH-250",
           "images": [
-            {
-              "url": "https://example.com/images/ethiopia-yirgacheffe.jpg"
-            }
+            { "url": "https://example.com/images/ethiopia-yirgacheffe.jpg" }
           ]
         }
       }
@@ -6634,10 +5944,7 @@
         "method": "PUT",
         "path": "/platform/call-policy",
         "query": {},
-        "body": {
-          "blockedCountryCodes": ["44", "1876"],
-          "expectedRevision": 2
-        }
+        "body": { "blockedCountryCodes": ["44", "1876"], "expectedRevision": 2 }
       }
     },
     "updateCallPolicy--118ce827ff": {
@@ -6646,10 +5953,7 @@
         "method": "PUT",
         "path": "/platform/call-policy",
         "query": {},
-        "body": {
-          "blockedCountryCodes": ["44", "1876"],
-          "expectedRevision": 0
-        }
+        "body": { "blockedCountryCodes": ["44", "1876"], "expectedRevision": 0 }
       }
     },
     "updateCallRetention": {
@@ -6684,10 +5988,7 @@
         "method": "PUT",
         "path": "/platform/connections/{{connection}}/call-settings",
         "query": {},
-        "body": {
-          "conferenceMode": true,
-          "expectedRevision": 1
-        }
+        "body": { "conferenceMode": true, "expectedRevision": 1 }
       }
     },
     "updateCallSettings--a817410e47": {
@@ -6696,10 +5997,7 @@
         "method": "PUT",
         "path": "/platform/connections/support/call-settings",
         "query": {},
-        "body": {
-          "conferenceMode": false,
-          "expectedRevision": 0
-        }
+        "body": { "conferenceMode": false, "expectedRevision": 0 }
       }
     },
     "updateCampaign": {
@@ -6707,20 +6005,13 @@
       "request": {
         "method": "PATCH",
         "path": "/platform/campaigns/{{campaignId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        },
+        "query": { "projectId": "{{projectId}}" },
         "body": {
           "name": "Spring menu launch (weekdays)",
           "sendWindow": {
             "timeZone": "America/New_York",
             "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
-            "hours": [
-              {
-                "start": "10:00",
-                "end": "16:00"
-              }
-            ]
+            "hours": [{ "start": "10:00", "end": "16:00" }]
           }
         }
       }
@@ -6730,19 +6021,12 @@
       "request": {
         "method": "PATCH",
         "path": "/platform/campaigns/{{campaignId}}",
-        "query": {
-          "projectId": "{{projectId}}"
-        },
+        "query": { "projectId": "{{projectId}}" },
         "body": {
           "templateId": "{{templateId}}",
           "variableMapping": {
-            "first_name": {
-              "source": "FirstName",
-              "fallback": "there"
-            },
-            "coupon": {
-              "source": "Coupon"
-            }
+            "first_name": { "source": "FirstName", "fallback": "there" },
+            "coupon": { "source": "Coupon" }
           }
         }
       }
@@ -6753,11 +6037,7 @@
         "method": "PUT",
         "path": "/platform/campaign-settings/frequency-cap",
         "query": {},
-        "body": {
-          "maxPer24Hours": 1,
-          "maxPer7Days": 3,
-          "revision": 2
-        }
+        "body": { "maxPer24Hours": 1, "maxPer7Days": 3, "revision": 2 }
       }
     },
     "updateConnection": {
@@ -6805,10 +6085,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/safe-mode",
         "query": {},
-        "body": {
-          "typing": "before_text",
-          "pacing": "conversation"
-        }
+        "body": { "typing": "before_text", "pacing": "conversation" }
       }
     },
     "updateCustomer": {
@@ -6829,10 +6106,7 @@
         "method": "PUT",
         "path": "/platform/projects/{{projectId}}/customers/{{customerId}}/signal-custody",
         "query": {},
-        "body": {
-          "expectedRevision": 1,
-          "signalModeDefault": "zero_knowledge"
-        }
+        "body": { "expectedRevision": 1, "signalModeDefault": "zero_knowledge" }
       }
     },
     "updateFlow": {
@@ -6881,9 +6155,7 @@
         "method": "PUT",
         "path": "/platform/projects/{{projectId}}/insurance-evidence",
         "query": {},
-        "body": {
-          "enabled": true
-        }
+        "body": { "enabled": true }
       }
     },
     "updateLabel": {
@@ -6892,10 +6164,7 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/labels/{{labelId}}",
         "query": {},
-        "body": {
-          "name": "Picked up",
-          "color": 7
-        }
+        "body": { "name": "Picked up", "color": 7 }
       }
     },
     "updateOfficialGroup": {
@@ -6942,10 +6211,7 @@
         "method": "PUT",
         "path": "/platform/connections/{{connectionId}}/safe-mode",
         "query": {},
-        "body": {
-          "typing": "before_text",
-          "pacing": "conversation"
-        }
+        "body": { "typing": "before_text", "pacing": "conversation" }
       }
     },
     "updatePlatformConnectionSafeMode--86ba5520c9": {
@@ -6954,10 +6220,7 @@
         "method": "PUT",
         "path": "/platform/connections/sales-1/safe-mode",
         "query": {},
-        "body": {
-          "typing": "inherit",
-          "reads": "off"
-        }
+        "body": { "typing": "inherit", "reads": "off" }
       }
     },
     "updateProjectCampaign": {
@@ -6971,12 +6234,7 @@
           "sendWindow": {
             "timeZone": "America/New_York",
             "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
-            "hours": [
-              {
-                "start": "10:00",
-                "end": "16:00"
-              }
-            ]
+            "hours": [{ "start": "10:00", "end": "16:00" }]
           }
         }
       }
@@ -6989,9 +6247,7 @@
         "query": {},
         "body": {
           "name": "September launch (EU)",
-          "senderConfig": {
-            "connectionIds": ["{{connectionId}}"]
-          }
+          "senderConfig": { "connectionIds": ["{{connectionId}}"] }
         }
       }
     },
@@ -7003,10 +6259,7 @@
         "query": {},
         "body": {
           "trackedLinks": [
-            {
-              "key": "offer",
-              "url": "https://example.com/spring-sale"
-            }
+            { "key": "offer", "url": "https://example.com/spring-sale" }
           ]
         }
       }
@@ -7051,9 +6304,7 @@
         "method": "PUT",
         "path": "/messaging/projects/{{projectId}}/insurance-evidence",
         "query": {},
-        "body": {
-          "enabled": true
-        }
+        "body": { "enabled": true }
       }
     },
     "updateProjectSafeMode": {
@@ -7076,10 +6327,7 @@
         "method": "PUT",
         "path": "/platform/projects/{{projectId}}/safe-mode",
         "query": {},
-        "body": {
-          "typing": "before_text",
-          "pacing": "jittered"
-        }
+        "body": { "typing": "before_text", "pacing": "jittered" }
       }
     },
     "updateProjectSignalCustody": {
@@ -7088,10 +6336,7 @@
         "method": "PUT",
         "path": "/platform/projects/{{projectId}}/signal-custody",
         "query": {},
-        "body": {
-          "expectedRevision": 1,
-          "signalModeDefault": "standard"
-        }
+        "body": { "expectedRevision": 1, "signalModeDefault": "standard" }
       }
     },
     "updateProjectTemplate": {
@@ -7101,11 +6346,7 @@
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}",
         "query": {},
         "body": {
-          "sampleValues": {
-            "name": "Leo",
-            "date": "March 12",
-            "time": "16:00"
-          }
+          "sampleValues": { "name": "Leo", "date": "March 12", "time": "16:00" }
         }
       }
     },
@@ -7115,11 +6356,7 @@
         "method": "PUT",
         "path": "/messaging/projects/{{projectId}}/warmup-plan",
         "query": {},
-        "body": {
-          "enabled": true,
-          "warmupDays": 14,
-          "dailyStart": 20
-        }
+        "body": { "enabled": true, "warmupDays": 14, "dailyStart": 20 }
       }
     },
     "updateProjectWarmupPlanSettings": {
@@ -7128,11 +6365,7 @@
         "method": "PUT",
         "path": "/platform/projects/{{projectId}}/warmup-plan",
         "query": {},
-        "body": {
-          "enabled": true,
-          "warmupDays": 14,
-          "dailyStart": 20
-        }
+        "body": { "enabled": true, "warmupDays": 14, "dailyStart": 20 }
       }
     },
     "updateProjectWebhook": {
@@ -7159,9 +6392,7 @@
         "method": "PATCH",
         "path": "/platform/projects/{{projectId}}/webhooks/{{webhookId}}",
         "query": {},
-        "body": {
-          "enabled": false
-        },
+        "body": { "enabled": false },
         "idempotencyKey": true
       }
     },
@@ -7204,10 +6435,7 @@
         "method": "PATCH",
         "path": "/platform/sip-trunks/{{trunkId}}",
         "query": {},
-        "body": {
-          "expectedRevision": 2,
-          "maxConcurrentCalls": 20
-        }
+        "body": { "expectedRevision": 2, "maxConcurrentCalls": 20 }
       }
     },
     "updateSipTrunk--disable": {
@@ -7216,10 +6444,7 @@
         "method": "PATCH",
         "path": "/platform/sip-trunks/{{trunkId}}",
         "query": {},
-        "body": {
-          "expectedRevision": 2,
-          "enabled": false
-        }
+        "body": { "expectedRevision": 2, "enabled": false }
       }
     },
     "updateStopConfirmationSettings": {
@@ -7272,9 +6497,7 @@
         "method": "PATCH",
         "path": "/platform/webhooks/{{webhookId}}",
         "query": {},
-        "body": {
-          "enabled": false
-        },
+        "body": { "enabled": false },
         "idempotencyKey": true
       }
     },
@@ -7335,11 +6558,7 @@
         "method": "POST",
         "path": "/messaging/voip/calls/{{callId}}/accept",
         "query": {},
-        "body": {
-          "video": false,
-          "exclusive": true,
-          "participant": "agent-7"
-        }
+        "body": { "video": false, "exclusive": true, "participant": "agent-7" }
       }
     },
     "voipAddParticipant": {
@@ -7348,9 +6567,7 @@
         "method": "POST",
         "path": "/messaging/voip/calls/{{callId}}/participants",
         "query": {},
-        "body": {
-          "to": "+12025550147"
-        }
+        "body": { "to": "+12025550147" }
       }
     },
     "voipCreateCallLink": {
@@ -7359,10 +6576,7 @@
         "method": "POST",
         "path": "/messaging/voip/call-links",
         "query": {},
-        "body": {
-          "connection": "support",
-          "video": true
-        }
+        "body": { "connection": "support", "video": true }
       }
     },
     "voipLeaveCall": {
@@ -7427,9 +6641,7 @@
         "method": "POST",
         "path": "/messaging/voip/calls/{{callId}}/reject",
         "query": {},
-        "body": {
-          "participant": "agent-7"
-        }
+        "body": { "participant": "agent-7" }
       }
     },
     "voipReportCallDiagnostics": {
@@ -7465,9 +6677,7 @@
         "method": "POST",
         "path": "/messaging/voip/calls/{{callId}}/participants/ring",
         "query": {},
-        "body": {
-          "to": "+12025550147"
-        }
+        "body": { "to": "+12025550147" }
       }
     },
     "voipTeardown": {
@@ -7484,26 +6694,21 @@
         "method": "POST",
         "path": "/platform/feature-terms/ban-credit-evidence-v1/withdraw",
         "query": {},
-        "body": {
-          "scope": {
-            "kind": "project",
-            "id": "{{projectId}}"
-          }
-        }
+        "body": { "scope": { "kind": "project", "id": "{{projectId}}" } }
       }
     }
   },
   "omitted": {
     "createMediaUploadGrant": "whatsapp_media.upload encrypts the file with a new random key and computes fileEncSha256 itself, so a program cannot send the value in this request.",
-    "createTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "createTeamDataRightsRequest": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "deleteProject": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "downloadTeamDataExportPart": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "getTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "getTeamDataInventory": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "issueTeamDataExportDownloadLink": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "listTeamDataExports": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "listTeamDataRightsRequests": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "createTeamDataExport": "AsyncClient.data.create_export is not in the package.",
+    "createTeamDataRightsRequest": "AsyncClient.data.create_request is not in the package.",
+    "deleteProject": "AsyncClient.projects.delete is not in the package.",
+    "downloadTeamDataExportPart": "AsyncClient.data.download_part is not in the package.",
+    "getTeamDataExport": "AsyncClient.data.get_export is not in the package.",
+    "getTeamDataInventory": "AsyncClient.data.get_inventory is not in the package.",
+    "issueTeamDataExportDownloadLink": "AsyncClient.data.issue_download_link is not in the package.",
+    "listTeamDataExports": "AsyncClient.data.list_exports is not in the package.",
+    "listTeamDataRightsRequests": "AsyncClient.data.list_requests is not in the package.",
     "uploadEncryptedMedia": "whatsapp_media.upload encrypts the file with a new random key and computes fileEncSha256 itself, so a program cannot send the value in this request."
   }
 }

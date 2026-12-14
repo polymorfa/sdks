@@ -7506,14 +7506,14 @@
   },
   "omitted": {
     "createMediaUploadGrant": "createUploadGrant() always sends fileEncSha256 as unpadded base64url, and the case has padded standard base64. The API accepts both.",
-    "createTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "createTeamDataRightsRequest": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "deleteProject": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "downloadTeamDataExportPart": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "getTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "getTeamDataInventory": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "issueTeamDataExportDownloadLink": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "listTeamDataExports": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "listTeamDataRightsRequests": "Added in PMFA-756; example programs regenerate after this SDK release is published."
+    "createTeamDataExport": "Property Polymorfa\\Client::$data does not exist",
+    "createTeamDataRightsRequest": "Property Polymorfa\\Client::$data does not exist",
+    "deleteProject": "Method Polymorfa\\Resources\\Projects::delete() does not exist",
+    "downloadTeamDataExportPart": "Property Polymorfa\\Client::$data does not exist",
+    "getTeamDataExport": "Property Polymorfa\\Client::$data does not exist",
+    "getTeamDataInventory": "Property Polymorfa\\Client::$data does not exist",
+    "issueTeamDataExportDownloadLink": "Property Polymorfa\\Client::$data does not exist",
+    "listTeamDataExports": "Property Polymorfa\\Client::$data does not exist",
+    "listTeamDataRightsRequests": "Property Polymorfa\\Client::$data does not exist"
   }
 }

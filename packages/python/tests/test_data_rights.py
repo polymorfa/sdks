@@ -14,15 +14,41 @@ def test_data_rights_and_project_delete():
 async def _run_data_rights_and_project_delete():
     seen: list[tuple[str, str]] = []
     replies = [
-        httpx.Response(200, json={"success": True, "data": {"scope": "team", "locale": "pt-BR", "activeRegions": ["platform", "br"]}}),
+        httpx.Response(
+            200,
+            json={
+                "success": True,
+                "data": {"scope": "team", "locale": "pt-BR", "activeRegions": ["platform", "br"]},
+            },
+        ),
         httpx.Response(200, json={"success": True, "data": {"items": []}}),
         httpx.Response(202, json={"success": True, "data": {"id": "exp-1", "status": "queued"}}),
         httpx.Response(200, json={"success": True, "data": {"id": "exp-1", "status": "ready"}}),
-        httpx.Response(200, json={"success": True, "data": {"downloadUrl": "/platform/data/exports/exp-1/parts/part-1/download?token=tok", "singleUse": True}}),
+        httpx.Response(
+            200,
+            json={
+                "success": True,
+                "data": {
+                    "downloadUrl": "/platform/data/exports/exp-1/parts/part-1/download?token=tok",
+                    "singleUse": True,
+                },
+            },
+        ),
         httpx.Response(200, content=b"PK\x03\x04", headers={"content-type": "application/zip"}),
         httpx.Response(200, json={"success": True, "data": {"items": []}}),
         httpx.Response(201, json={"success": True, "data": {"id": "req-1", "status": "open"}}),
-        httpx.Response(202, json={"success": True, "data": {"commandId": "cmd-1", "operationId": "op-1", "status": "deleting", "connectionsQueued": 1}}),
+        httpx.Response(
+            202,
+            json={
+                "success": True,
+                "data": {
+                    "commandId": "cmd-1",
+                    "operationId": "op-1",
+                    "status": "deleting",
+                    "connectionsQueued": 1,
+                },
+            },
+        ),
     ]
 
     def handler(request: httpx.Request) -> httpx.Response:

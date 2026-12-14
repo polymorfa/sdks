@@ -53,9 +53,7 @@ class DataRights(PlatformResource):
             options=options,
         )
 
-    async def list_exports(
-        self, *, options: RequestOptions = O
-    ) -> ApiResponse[dict[str, Any]]:
+    async def list_exports(self, *, options: RequestOptions = O) -> ApiResponse[dict[str, Any]]:
         return await self._unwrapped("GET", "/platform/data/exports", options=options)
 
     async def create_export(
@@ -65,9 +63,7 @@ class DataRights(PlatformResource):
         options: RequestOptions = O,
     ) -> ApiResponse[dict[str, Any]]:
         body = {"locale": locale} if locale is not None else {}
-        return await self._unwrapped(
-            "POST", "/platform/data/exports", body=body, options=options
-        )
+        return await self._unwrapped("POST", "/platform/data/exports", body=body, options=options)
 
     async def get_export(
         self, export_id: str, *, options: RequestOptions = O
@@ -107,14 +103,10 @@ class DataRights(PlatformResource):
             await response.aclose()
         return ApiResponse(data=data, metadata=metadata)
 
-    async def list_requests(
-        self, *, options: RequestOptions = O
-    ) -> ApiResponse[dict[str, Any]]:
+    async def list_requests(self, *, options: RequestOptions = O) -> ApiResponse[dict[str, Any]]:
         return await self._unwrapped("GET", "/platform/data/requests", options=options)
 
     async def create_request(
         self, body: CreateDataRightsRequest, *, options: RequestOptions = O
     ) -> ApiResponse[dict[str, Any]]:
-        return await self._unwrapped(
-            "POST", "/platform/data/requests", body=body, options=options
-        )
+        return await self._unwrapped("POST", "/platform/data/requests", body=body, options=options)

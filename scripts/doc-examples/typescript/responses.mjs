@@ -164,12 +164,11 @@ export function responseFor(sdk, example, isProject) {
   const type = Object.keys(content)[0];
   if (!type) return { status: Number(status), type: null, body: "" };
   if (type.includes("json")) {
-    const { result } = sdk.method(names.typescript, isProject);
-    const value = described(
-      sdk,
-      sample(document, content[type].schema),
-      sdk.property(result, "data"),
-    );
+    const methodInfo = sdk.method(names.typescript, isProject);
+    const rawSample = sample(document, content[type].schema);
+    const value = methodInfo
+      ? described(sdk, rawSample, sdk.property(methodInfo.result, "data"))
+      : rawSample;
     // The spec leaves the items of some lists undescribed.
     if (
       read.kind === "list" &&
