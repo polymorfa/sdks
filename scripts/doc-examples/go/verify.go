@@ -197,7 +197,8 @@ func judge(routes router, c requestCase, o harness.Outcome) result {
 			o.values["fileEncSha256"] = child(sent, "fileEncSha256")
 			body = o
 		}
-	} else if len(got.Body) > 0 && !isBinary(c.ContentType) {
+	} else if len(got.Body) > 0 && string(got.Body) != "{}" && !isBinary(c.ContentType) {
+		// The API reads an empty object as no body.
 		return fail("the SDK sends the body %s and the case has none", got.Body)
 	}
 	if c.Key != "" && got.IdempotencyKey != fill(c.Key, c) {
