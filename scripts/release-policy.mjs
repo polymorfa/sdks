@@ -18,6 +18,11 @@ export function validateReleaseVersion(channel, version) {
   );
   return version;
 }
+/** The stable version named by a release tag ref, or undefined for another ref. */
+export const tagVersion = (ref) =>
+  /^refs\/tags\/v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))$/.exec(
+    ref ?? "",
+  )?.[1];
 export const pythonVersion = (version) => version.replace(/-nightly\./, ".dev");
 
 export function validateAcceptance(receipt, expected) {
@@ -75,13 +80,16 @@ export function validateUnverified(unverified) {
     assert.match(apiSource.contracts[family].sha256, /^[a-f0-9]{64}$/);
   }
   assert.ok(
-    ["schedule", "workflow_dispatch"].includes(authorization?.eventName),
-    "Publication runs only on schedule or by manual dispatch",
+    ["push", "schedule", "workflow_dispatch"].includes(
+      authorization?.eventName,
+    ),
+    "Publication runs only for a version tag, on schedule or by manual dispatch",
   );
-  assert.equal(
-    authorization.ref,
-    "refs/heads/main",
-    "Publication runs only from main",
+  assert.ok(
+    authorization.eventName === "push"
+      ? tagVersion(authorization.ref)
+      : authorization.ref === "refs/heads/main",
+    "Publication runs only from main or a version tag",
   );
   assert.match(
     authorization.runUrl,
@@ -165,15 +173,23 @@ export function validateReleaseAuthorization(provenance) {
     assert.equal(provenance.packageVersion, version);
   if (provenance.acceptance === null) {
     validateUnverified(provenance.unverified);
+    if (provenance.channel === "nightly")
+      assert.notEqual(
+        provenance.unverified.authorization.eventName,
+        "push",
+        "A version tag publishes a stable release",
+      );
     if (provenance.channel === "stable") {
       assert.ok(
         unverifiedStableVersions.includes(version),
         `Stable ${version} requires a production API acceptance receipt`,
       );
-      assert.equal(
-        provenance.unverified.authorization.eventName,
-        "workflow_dispatch",
-        "A stable release requires manual dispatch",
+      const { eventName, ref } = provenance.unverified.authorization;
+      assert.ok(
+        eventName === "push"
+          ? tagVersion(ref) === version
+          : eventName === "workflow_dispatch",
+        `Stable ${version} requires the tag v${version} or a manual native release`,
       );
       for (const { incomplete } of Object.values(
         provenance.unverified.coverage.languages,

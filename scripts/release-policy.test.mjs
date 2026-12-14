@@ -15,6 +15,7 @@ import { pathToFileURL } from "node:url";
 import { unverifiedProvenance, releaseVersion } from "./release-gate.mjs";
 import {
   releaseTag,
+  tagVersion,
   unverifiedStableVersions,
   validateReleaseAuthorization,
 } from "./release-policy.mjs";
@@ -78,6 +79,14 @@ test("an unverified release cannot claim acceptance or run from another branch",
       r.unverified.authorization.ref = "refs/heads/feature";
     },
     (r) => {
+      r.unverified.authorization.eventName = "push";
+    },
+    (r) => {
+      // A version tag publishes stable, never a nightly.
+      r.unverified.authorization.eventName = "push";
+      r.unverified.authorization.ref = "refs/tags/v0.1.0";
+    },
+    (r) => {
       r.unverified.apiSource.contracts.messaging.sha256 = "invalid";
     },
     (r) => {
@@ -115,6 +124,19 @@ test("only the named first stable version may ship without a production receipt"
     return receipt;
   };
   validateReleaseAuthorization(stable());
+  const tagged = (ref) => {
+    const receipt = stable();
+    receipt.unverified.authorization.eventName = "push";
+    receipt.unverified.authorization.ref = ref;
+    return receipt;
+  };
+  validateReleaseAuthorization(tagged("refs/tags/v0.1.0"));
+  for (const ref of [
+    "refs/tags/v0.1.1",
+    "refs/tags/packages/go/v0.1.0",
+    "refs/heads/main",
+  ])
+    assert.throws(() => validateReleaseAuthorization(tagged(ref)));
   for (const version of ["0.1.1", "0.2.0", "1.0.0"])
     assert.throws(
       () =>
@@ -125,7 +147,7 @@ test("only the named first stable version may ship without a production receipt"
   scheduled.unverified.authorization.eventName = "schedule";
   assert.throws(
     () => validateReleaseAuthorization(scheduled),
-    /manual dispatch/,
+    /requires the tag v0\.1\.0/,
   );
   const incomplete = stable();
   incomplete.unverified.coverage.languages.go.counts.covered -= 1;
@@ -137,6 +159,20 @@ test("only the named first stable version may ship without a production receipt"
     () => validateReleaseAuthorization(incomplete),
     /complete coverage/,
   );
+});
+test("only an exact version tag names a stable release", () => {
+  assert.equal(tagVersion("refs/tags/v1.20.3"), "1.20.3");
+  for (const ref of [
+    undefined,
+    "refs/heads/main",
+    "refs/heads/v0.1.0",
+    "refs/tags/0.1.0",
+    "refs/tags/v0.1",
+    "refs/tags/v01.0.0",
+    "refs/tags/v0.1.0-nightly.20261214000000",
+    "refs/tags/packages/go/v0.1.0",
+  ])
+    assert.equal(tagVersion(ref), undefined);
 });
 test("release source refuses a dirty, mismatched or unmerged revision", async () => {
   const parent = join(homedir(), ".polymorfa-agent-work/sdk-release-tests");
@@ -177,6 +213,8 @@ test("release source refuses a dirty, mismatched or unmerged revision", async ()
     pathToFileURL(join(dir, "scripts/release-gate.mjs")).href
   );
   assert.equal(releaseSource({ ...manual, GITHUB_SHA: sha }), sha);
+  const tag = { ...manual, GITHUB_REF: "refs/tags/v0.1.0" };
+  assert.equal(releaseSource({ ...tag, GITHUB_SHA: sha }), sha);
   assert.throws(
     () => releaseSource({ ...manual, GITHUB_SHA: "b".repeat(40) }),
     /workflow revision/,
@@ -201,6 +239,10 @@ test("release source refuses a dirty, mismatched or unmerged revision", async ()
     "Synthetic unmerged source",
   );
   const unmerged = git("rev-parse", "HEAD");
+  assert.throws(
+    () => releaseSource({ ...tag, GITHUB_SHA: unmerged }),
+    /must be merged/,
+  );
   assert.throws(
     () => releaseSource({ ...manual, GITHUB_SHA: unmerged }),
     /must be merged/,

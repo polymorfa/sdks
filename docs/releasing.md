@@ -4,13 +4,33 @@
 reviewed work merges. GitHub therefore holds every accepted commit, and npm holds
 two kinds of release built from it:
 
-| Channel   | npm tag   | Version                          | Trigger                                      |
-| --------- | --------- | -------------------------------- | -------------------------------------------- |
-| `nightly` | `nightly` | `x.y.z-nightly.<YYYYMMDDHHmmss>` | Daily at 02:00 UTC, or manual dispatch       |
-| `stable`  | `latest`  | `x.y.z`                          | Manual dispatch and approval in `npm-stable` |
+| Channel   | npm tag   | Version                          | Trigger                                |
+| --------- | --------- | -------------------------------- | -------------------------------------- |
+| `nightly` | `nightly` | `x.y.z-nightly.<YYYYMMDDHHmmss>` | Daily at 02:00 UTC, or manual dispatch |
+| `stable`  | `latest`  | `x.y.z`                          | Pushing the tag `vx.y.z`               |
 
 There is no `dev` or `preview` channel. A nightly is skipped when the same source
 is already published.
+
+## Release a stable version
+
+1. On `main`, the version in `packages/typescript/package.json`, without its
+   `-dev` suffix, must be the one to release.
+2. Tag a commit that is already merged, and push the tag:
+
+   ```shell
+   git fetch origin
+   git tag -a v0.2.0 origin/main -m "v0.2.0"
+   git push origin v0.2.0
+   ```
+
+3. `publish.yml` checks, packs and publishes that commit. Nobody has to start or
+   approve it, so push a tag only when the release is meant to go out.
+4. Raise the package versions, so later nightlies sort after the release.
+
+The workflow stops before publishing when the commit is not in `main` or the tag
+differs from the package version. If a run fails partway, re-run its failed jobs.
+Do not move or reuse a tag. Go module tags (`packages/go/v…`) do not start it.
 
 ## Release gates
 
@@ -85,8 +105,9 @@ compatible with the published UI Kit.
 
 ## Operator configuration
 
-- `npm-stable` allows only `main` and requires an owner's approval for each
-  release. Add it to every package's trusted publisher. An `NPM_TOKEN` fallback is optional.
+- `npm-stable` allows only `v*` tags and `npm-nightly` allows only `main`. Neither
+  asks for approval. Anyone who can push a `v*` tag can release. An `NPM_TOKEN`
+  fallback is optional.
 - The existing SDK coverage GitHub App needs Contents and Actions read access
   to `polymorfa/polymorfa` for private acceptance artifacts. Set its existing
   `SDK_COVERAGE_CLIENT_ID` and `SDK_COVERAGE_APP_PRIVATE_KEY` in the SDK repo.
