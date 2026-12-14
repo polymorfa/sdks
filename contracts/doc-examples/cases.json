@@ -4378,17 +4378,7 @@
     "query": {},
     "body": {
       "conversation": { "phoneNumber": "+12025550123" },
-      "content": {
-        "buttons": {
-          "title": "Order AC-1042",
-          "body": "Hi Ana, your flat white and almond croissant are ready. Pick up today?",
-          "footer": "Aurora Coffee, Downtown",
-          "buttons": [
-            { "type": "reply", "text": "On my way", "id": "pickup_now" },
-            { "type": "reply", "text": "Hold for later", "id": "pickup_later" }
-          ]
-        }
-      }
+      "content": { "text": "Hi Ana, order AC-1042 is ready for pickup." }
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
@@ -15649,6 +15639,377 @@
         "updatedAt"
       ]
     }
+  },
+  {
+    "id": "updateTeamWebhook--disable",
+    "operationId": "updateTeamWebhook",
+    "family": "platform",
+    "method": "PATCH",
+    "path": "/platform/webhooks/{webhookId}",
+    "summary": "Update a team webhook",
+    "sdk": {
+      "typescript": "Client.webhooks.update",
+      "go": "TeamClient.Webhooks.Update",
+      "python": "AsyncClient.webhooks.update",
+      "php": "Client::$webhooks->update",
+      "dotnet": "TeamClient.Webhooks.UpdateAsync",
+      "rust": "TeamClient.webhooks.update"
+    },
+    "pathParams": { "webhookId": "{{webhookId}}" },
+    "query": {},
+    "body": { "enabled": false },
+    "contentType": "application/json",
+    "acceptsIdempotencyKey": true,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.updatedAt"
+      ]
+    }
+  },
+  {
+    "id": "updateProjectWebhook--disable",
+    "operationId": "updateProjectWebhook",
+    "family": "platform",
+    "method": "PATCH",
+    "path": "/platform/projects/{projectId}/webhooks/{webhookId}",
+    "summary": "Update a project webhook",
+    "sdk": {
+      "typescript": "Client.project(projectId).webhooks.update",
+      "go": "ProjectClient.Webhooks.Update",
+      "python": "AsyncProjectClient.webhooks.update",
+      "php": "ProjectClient::$webhooks->update",
+      "dotnet": "ProjectClient.Webhooks.UpdateAsync",
+      "rust": "ProjectClient.webhooks.update"
+    },
+    "pathParams": {
+      "projectId": "{{projectId}}",
+      "webhookId": "{{webhookId}}"
+    },
+    "query": {},
+    "body": { "enabled": false },
+    "contentType": "application/json",
+    "acceptsIdempotencyKey": true,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.updatedAt"
+      ]
+    }
+  },
+  {
+    "id": "updateSipTrunk--disable",
+    "operationId": "updateSipTrunk",
+    "family": "platform",
+    "method": "PATCH",
+    "path": "/platform/sip-trunks/{trunkId}",
+    "summary": "Update a SIP trunk",
+    "sdk": {
+      "typescript": "Client.sipTrunks.update",
+      "go": "TeamClient.SIPTrunks.Update",
+      "python": "AsyncClient.sip_trunks.update",
+      "php": "Client::sipTrunks.update",
+      "dotnet": "TeamClient.SipTrunks.UpdateAsync",
+      "rust": "TeamClient.sip_trunks.update"
+    },
+    "pathParams": { "trunkId": "{{trunkId}}" },
+    "query": {},
+    "body": { "expectedRevision": 2, "enabled": false },
+    "contentType": "application/json",
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "id",
+        "name",
+        "enabled",
+        "direction",
+        "maxConcurrentCalls",
+        "revision"
+      ]
+    }
+  },
+  {
+    "id": "updateFlow--rename",
+    "operationId": "updateFlow",
+    "family": "platform",
+    "method": "PATCH",
+    "path": "/platform/flows/{flowId}",
+    "summary": "Update a Flow draft",
+    "sdk": {
+      "typescript": "Client.project(projectId).flows.update",
+      "go": "ProjectClient.Flows.Update",
+      "python": "AsyncProjectClient.flows.update",
+      "php": "ProjectClient::flows.update",
+      "dotnet": "ProjectClient.Flows.UpdateAsync",
+      "rust": "ProjectClient.flows.update"
+    },
+    "pathParams": { "flowId": "{{flowId}}" },
+    "query": {},
+    "body": {
+      "projectId": "{{projectId}}",
+      "expectedUpdatedAt": 1803481200000,
+      "name": "Weekend tasting booking"
+    },
+    "contentType": "application/json",
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": ["id", "name", "status", "screenCount", "updatedAt"]
+    }
+  },
+  {
+    "id": "getQuickLinkSettings--team",
+    "operationId": "getQuickLinkSettings",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/quicklink",
+    "summary": "Read QuickLink settings",
+    "sdk": {
+      "typescript": "Client.quickLinkSettings.retrieve",
+      "go": "TeamClient.QuickLinkSettings.Retrieve",
+      "python": "AsyncClient.quick_link_settings.retrieve",
+      "php": "Client::quickLinkSettings.retrieve",
+      "dotnet": "ProjectClient.QuickLinkSettings.RetrieveAsync",
+      "rust": "TeamClient.quick_link_settings.retrieve"
+    },
+    "pathParams": {},
+    "query": {},
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "id",
+        "projectId",
+        "enabled",
+        "businessName",
+        "allowPhoneChange",
+        "updatedAt"
+      ]
+    }
+  },
+  {
+    "id": "updateQuickLinkSettings--team",
+    "operationId": "updateQuickLinkSettings",
+    "family": "platform",
+    "method": "PUT",
+    "path": "/platform/quicklink",
+    "summary": "Update QuickLink settings",
+    "sdk": {
+      "typescript": "Client.quickLinkSettings.update",
+      "go": "TeamClient.QuickLinkSettings.Update",
+      "python": "AsyncClient.quick_link_settings.update",
+      "php": "Client::quickLinkSettings.update",
+      "dotnet": "ProjectClient.QuickLinkSettings.UpdateAsync",
+      "rust": "TeamClient.quick_link_settings.update"
+    },
+    "pathParams": {},
+    "query": {},
+    "body": {
+      "enabled": true,
+      "businessName": "Aurora Coffee",
+      "headline": "Connect your store's WhatsApp",
+      "supportUrl": "https://example.com/help",
+      "privacyUrl": "https://example.com/privacy",
+      "accent": "#7A4B2A"
+    },
+    "contentType": "application/json",
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "id",
+        "projectId",
+        "enabled",
+        "businessName",
+        "allowPhoneChange",
+        "updatedAt"
+      ]
+    }
+  },
+  {
+    "id": "getWhatsAppAnalytics--team",
+    "operationId": "getWhatsAppAnalytics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/analytics",
+    "summary": "Get WhatsApp connection analytics",
+    "sdk": {
+      "typescript": "Client.analytics.get",
+      "go": "TeamClient.Analytics.Get",
+      "python": "AsyncClient.analytics.get",
+      "php": "Client::analytics.get",
+      "dotnet": "TeamClient.Analytics.GetAsync",
+      "rust": "TeamClient.analytics.get"
+    },
+    "pathParams": {},
+    "query": { "start": 1803859200000, "end": 1804464000000 },
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "enabled",
+        "summary.outgoingMessages",
+        "summary.incomingMessages",
+        "summary.sendFailureRate",
+        "summary.engagement.replyRate",
+        "summary.averageBusinessResponseMs"
+      ]
+    }
+  },
+  {
+    "id": "getWhatsAppAnalytics--connection",
+    "operationId": "getWhatsAppAnalytics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/analytics",
+    "summary": "Get WhatsApp connection analytics",
+    "sdk": {
+      "typescript": "Client.analytics.get",
+      "go": "TeamClient.Analytics.Get",
+      "python": "AsyncClient.analytics.get",
+      "php": "Client::analytics.get",
+      "dotnet": "TeamClient.Analytics.GetAsync",
+      "rust": "TeamClient.analytics.get"
+    },
+    "pathParams": {},
+    "query": {
+      "connectionId": "{{connectionId}}",
+      "start": 1803859200000,
+      "end": 1804464000000
+    },
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "enabled",
+        "summary.outgoingMessages",
+        "summary.incomingMessages",
+        "summary.sendFailureRate",
+        "summary.engagement.replyRate",
+        "summary.averageBusinessResponseMs"
+      ]
+    }
+  },
+  {
+    "id": "exportWhatsAppAnalyticsMetrics--team",
+    "operationId": "exportWhatsAppAnalyticsMetrics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/analytics/metrics",
+    "summary": "Export analytics metrics",
+    "sdk": {
+      "typescript": "Client.analytics.metrics",
+      "go": "TeamClient.Analytics.Metrics",
+      "python": "AsyncClient.analytics.metrics",
+      "php": "Client::analytics.metrics",
+      "dotnet": "TeamClient.Analytics.MetricsAsync",
+      "rust": "TeamClient.analytics.metrics"
+    },
+    "pathParams": {},
+    "query": { "windowHours": 24, "format": "prometheus" },
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "200", "kind": "text/plain" }
+  },
+  {
+    "id": "exportWhatsAppAnalyticsMetrics--connection",
+    "operationId": "exportWhatsAppAnalyticsMetrics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/analytics/metrics",
+    "summary": "Export analytics metrics",
+    "sdk": {
+      "typescript": "Client.analytics.metrics",
+      "go": "TeamClient.Analytics.Metrics",
+      "python": "AsyncClient.analytics.metrics",
+      "php": "Client::analytics.metrics",
+      "dotnet": "TeamClient.Analytics.MetricsAsync",
+      "rust": "TeamClient.analytics.metrics"
+    },
+    "pathParams": {},
+    "query": {
+      "connectionId": "{{connectionId}}",
+      "windowHours": 24,
+      "format": "prometheus"
+    },
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "200", "kind": "text/plain" }
+  },
+  {
+    "id": "getProjectWhatsAppAnalytics--project",
+    "operationId": "getProjectWhatsAppAnalytics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/projects/{projectId}/analytics",
+    "summary": "Get WhatsApp connection analytics",
+    "sdk": {
+      "typescript": "Client.analytics.get",
+      "go": "ProjectClient.Analytics.Get",
+      "python": "AsyncProjectClient.analytics.get",
+      "php": "ProjectClient::analytics.get",
+      "dotnet": "ProjectClient.Analytics.GetAsync",
+      "rust": "ProjectClient.analytics.get"
+    },
+    "pathParams": { "projectId": "{{projectId}}" },
+    "query": { "start": 1803859200000, "end": 1804464000000 },
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "enabled",
+        "summary.outgoingMessages",
+        "summary.incomingMessages",
+        "summary.sendFailureRate",
+        "summary.engagement.replyRate",
+        "summary.averageBusinessResponseMs"
+      ]
+    }
+  },
+  {
+    "id": "exportProjectWhatsAppAnalyticsMetrics--project",
+    "operationId": "exportProjectWhatsAppAnalyticsMetrics",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/projects/{projectId}/analytics/metrics",
+    "summary": "Export project analytics metrics",
+    "sdk": {
+      "typescript": "Client.analytics.metrics",
+      "go": "ProjectClient.Analytics.Metrics",
+      "python": "AsyncProjectClient.analytics.metrics",
+      "php": "ProjectClient::analytics.metrics",
+      "dotnet": "ProjectClient.Analytics.MetricsAsync",
+      "rust": "ProjectClient.analytics.metrics"
+    },
+    "pathParams": { "projectId": "{{projectId}}" },
+    "query": { "windowHours": 24, "format": "prometheus" },
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "200", "kind": "text/plain" }
   },
   {
     "id": "createQuickLink--0dd7e6b245",
