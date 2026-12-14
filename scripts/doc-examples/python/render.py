@@ -12,13 +12,7 @@ import model
 
 PLACEHOLDER = re.compile(r"\{\{\w+\}\}")
 # Names the program already uses.
-TAKEN = {
-    "credential",
-    "response",
-    "error",
-    "main",
-    *(name for name, _ in model.CLIENTS.values()),
-}
+TAKEN = {"credential", "response", "error", "main", "messaging", "platform", "system"}
 
 # Two operations sit behind one method that encrypts the file with a new random
 # key, so the ciphertext hash in the request is different on every run.
