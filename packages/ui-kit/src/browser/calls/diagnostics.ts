@@ -7,7 +7,7 @@ import {
 } from "@polymorfa/sdk/calls/internal";
 
 /** Package version sent with reports from `@polymorfa/ui-kit`. */
-export const BROWSER_SDK_VERSION = "0.1.0-dev.0";
+export const BROWSER_SDK_VERSION = "0.2.0-dev.0";
 
 export const BROWSER_REPORT_CLIENT: CallReportClient = Object.freeze({
   sdk: "@polymorfa/ui-kit",

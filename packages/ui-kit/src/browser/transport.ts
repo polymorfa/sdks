@@ -261,7 +261,7 @@ export class BrowserTransport {
     }
     headers.set("accept", "application/json");
     headers.set("authorization", `Bearer ${token}`);
-    headers.set("x-polymorfa-client", "browser/0.1.0-dev.0");
+    headers.set("x-polymorfa-client", "browser/0.2.0-dev.0");
     if (request.idempotencyKey !== undefined)
       headers.set("idempotency-key", request.idempotencyKey);
     const body =
