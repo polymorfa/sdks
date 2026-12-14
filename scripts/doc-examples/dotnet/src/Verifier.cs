@@ -163,6 +163,7 @@ internal sealed class Verifier : IAsyncDisposable
         if (result.Errors.Length > 0) return new(item.Id, null, result.Output, [.. problems, .. result.Errors], null);
         if (result.Failure is { } failure) problems.Add($"failed: {failure}");
         if (result.Error.Length > 0) problems.Add($"reported an error: {result.Error.Trim().Split('\n')[0]} {result.ServerError ?? Models.Mismatch(item, responses)}");
+        if (item.Read.Kind == "list" && !Irregular.Objects.Contains(item.OperationId) && !code.Contains("foreach (")) problems.Add("does not loop over the list");
         if (result.Output.Trim().Length == 0) problems.Add("printed nothing");
         if (Regex.IsMatch(result.Output, @"Polymorfa\.Sdk|System\.|\{ \w+ = ")) problems.Add($"printed an object: {result.Output.Trim()}");
         SentRequest? sent = null;

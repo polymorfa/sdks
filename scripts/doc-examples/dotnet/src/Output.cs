@@ -60,6 +60,8 @@ internal sealed class Output(Case item, Programs program, HashSet<string> used)
             place = next;
             parents.Add(place);
         }
+        // A page type of the package holds its entries in Items.
+        if (item.Read.Kind == "list" && !place.IsJson && Values.ListElement(place.Type) is null && Property(place, "items") is { } items) { place = items; parents.Add(place); }
         return (place, parents);
     }
 
