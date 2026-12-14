@@ -1,0 +1,13 @@
+# How the generated programs and the files in this folder are formatted and
+# checked. `python -m mypy` and `python -m ruff` read it.
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+cache-dir = ".cache/ruff"
+
+[tool.ruff.lint]
+select = ["A", "B", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
