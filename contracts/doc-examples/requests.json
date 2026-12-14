@@ -15,40 +15,86 @@
   "addCampaignRecipients": {
     "body": { "recipients": [{ "phone": "example" }] }
   },
-  "addGroupParticipants": { "body": { "participants": ["example"] } },
-  "addProjectCampaignRecipients": {
-    "body": { "recipients": [{ "phone": "example" }] }
+  "addGroupParticipants": {
+    "body": { "participants": ["{{participantId1}}", "{{participantId2}}"] },
+    "read": { "fields": ["success", "message"] }
   },
-  "appealBusinessCollection": { "body": { "reason": "example" } },
-  "appealBusinessProduct": { "body": { "reason": "example" } },
+  "addProjectCampaignRecipients": {
+    "body": {
+      "recipients": [
+        { "phone": "+12025550161", "variables": { "first_name": "Mia" } },
+        { "phone": "+12025550162", "variables": { "first_name": "Noah" } }
+      ]
+    },
+    "idempotencyKey": "spring-menu-launch-batch-2",
+    "read": {
+      "fields": [
+        "campaignId",
+        "added",
+        "recipientCount",
+        "duplicateCount",
+        "invalidCount"
+      ]
+    }
+  },
+  "appealBusinessCollection": {
+    "body": {
+      "reason": "Every item in this collection is packaged coffee that we roast and label ourselves."
+    }
+  },
+  "appealBusinessProduct": {
+    "body": {
+      "reason": "This is roasted coffee sold in sealed 250 g bags. It contains no restricted ingredients."
+    }
+  },
   "approveOfficialGroupJoinRequests": {
-    "body": { "joinRequestIds": ["example"] }
+    "body": { "joinRequestIds": ["{{joinRequestId1}}", "{{joinRequestId2}}"] },
+    "idempotencyKey": "approve-coffee-club-batch-1",
+    "read": { "kind": "list", "at": "data.failed", "fields": ["joinRequestId"] }
   },
   "approveProductionEnrollment": { "body": {} },
   "archiveCampaign": { "body": {} },
-  "archiveChat": {},
+  "archiveChat": { "read": { "fields": ["success", "message"] } },
   "archiveCustomer": { "body": {} },
-  "blockContact": {},
-  "bootstrapRecentStickers": {},
+  "blockContact": { "read": { "fields": ["success", "message"] } },
+  "bootstrapRecentStickers": { "read": { "fields": ["requestId", "status"] } },
   "cancelAudienceProfileImport": {},
   "cancelPlatformOperation": {},
   "cancelProductionEnrollment": { "body": {} },
   "cancelProjectOperation": {},
   "cancelQuickLink": {},
-  "checkCall": { "body": { "connection": "example", "to": "example" } },
-  "checkContacts": { "query": { "phone": "example" } },
+  "checkCall": {
+    "body": { "connection": "support", "to": "+12025550123" },
+    "read": {
+      "fields": [
+        "allowed",
+        "refusal",
+        "permission.status",
+        "permission.expiresAt"
+      ]
+    }
+  },
+  "checkContacts": {
+    "query": { "phone": ["+12025550123", "+12025550147"] },
+    "read": { "fields": ["phoneNumber", "exists", "id"] }
+  },
   "completeVoiceAudioUpload": {},
-  "confirmPasskey": { "body": { "ticketId": "example" } },
+  "confirmPasskey": {
+    "body": { "ticketId": "{{ticketId}}", "code": "{{confirmationCode}}" },
+    "read": { "fields": ["status", "skipHandoffUX", "error"] }
+  },
   "controlCallWaitingRoom": {
     "body": {
-      "connectionId": "conn_0123456789",
+      "connectionId": "{{mediaConnectionId}}",
+      "participant": "agent-7",
       "control": {
         "type": "waiting_room_control",
-        "requestId": "conn_0123456789",
-        "operation": "toggle",
-        "enabled": true
+        "requestId": "admit-guest-0001",
+        "operation": "admit",
+        "participantId": "{{participantId}}"
       }
-    }
+    },
+    "read": { "fields": ["requestId", "ok", "code"] }
   },
   "createAudience": { "body": { "name": "example" } },
   "createAudienceFromCampaign": {
@@ -81,24 +127,138 @@
   "createBanSafeIncident": { "body": { "connection": "example" } },
   "createBusinessCatalog": {},
   "createBusinessCollection": {
-    "body": { "name": "example", "productIds": ["example"] }
-  },
-  "createBusinessProduct": { "body": { "name": "example", "images": [{}] } },
-  "createBusinessQuickReply": {
-    "body": { "shortcut": "example", "message": "example" }
-  },
-  "createCallOptOut": { "body": "example" },
-  "createCampaign": { "body": { "name": "example" } },
-  "createCampaignReplyFlow": {
     "body": {
-      "name": "example",
-      "definition": {
-        "entryNodeId": "example",
-        "nodes": [{ "id": "example", "edges": [] }]
-      }
+      "name": "Single-origin beans",
+      "productIds": ["{{productId1}}", "{{productId2}}"]
     }
   },
-  "createChannel": { "body": { "name": "example" } },
+  "createBusinessProduct": {
+    "body": {
+      "name": "Ethiopia Yirgacheffe, 250 g",
+      "description": "Light roast with notes of jasmine and citrus.",
+      "currency": "USD",
+      "price": "18500",
+      "url": "https://example.com/products/ethiopia-yirgacheffe",
+      "retailerId": "BEAN-ETH-250",
+      "images": [
+        { "url": "https://example.com/images/ethiopia-yirgacheffe.jpg" }
+      ]
+    },
+    "read": {
+      "fields": ["id", "name", "price", "currency", "availability", "hidden"]
+    }
+  },
+  "createBusinessQuickReply": {
+    "body": {
+      "shortcut": "hours",
+      "message": "We are open Monday to Friday from 7:00 to 18:00 and Saturday from 8:00 to 16:00.",
+      "keywords": ["open", "hours"]
+    },
+    "read": { "fields": ["id", "shortcut", "message"] }
+  },
+  "createCallOptOut": { "body": "example" },
+  "createCampaign": {
+    "body": {
+      "name": "Spring menu launch",
+      "templateId": "{{templateId}}",
+      "variableMapping": {
+        "first_name": { "source": "first_name", "fallback": "there" }
+      },
+      "recipients": [
+        {
+          "phone": "+12025550123",
+          "variables": { "first_name": "Ana", "timeZone": "America/New_York" }
+        },
+        {
+          "phone": "+12025550147",
+          "variables": { "first_name": "Leo", "timeZone": "America/Chicago" }
+        }
+      ],
+      "senderConfig": {
+        "connectionIds": ["{{connectionId}}"],
+        "throughput": { "ratePerMinute": 20, "perConnectionDailyCap": 500 }
+      },
+      "scheduledAt": 1803996000000,
+      "sendWindow": {
+        "timeZone": "America/New_York",
+        "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+        "hours": [{ "start": "09:00", "end": "18:00" }]
+      }
+    },
+    "idempotencyKey": "spring-menu-launch-1",
+    "read": {
+      "fields": ["id", "name", "status", "recipientCount", "scheduledAt"]
+    }
+  },
+  "createCampaignReplyFlow": {
+    "body": {
+      "name": "Order help",
+      "definition": {
+        "entryNodeId": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "edges": [
+              { "match": { "kind": "keyword", "value": "help" }, "to": "menu" }
+            ]
+          },
+          {
+            "id": "menu",
+            "send": {
+              "kind": "buttons",
+              "body": "What do you need help with?",
+              "buttons": [
+                { "id": "track", "text": "Track order" },
+                { "id": "change", "text": "Change pickup time" }
+              ]
+            },
+            "edges": [
+              {
+                "match": {
+                  "kind": "choice",
+                  "replyKind": "button",
+                  "id": "track"
+                },
+                "to": "track"
+              },
+              {
+                "match": {
+                  "kind": "choice",
+                  "replyKind": "button",
+                  "id": "change"
+                },
+                "to": "change"
+              }
+            ]
+          },
+          {
+            "id": "track",
+            "send": {
+              "kind": "text",
+              "text": "Reply with your order number, for instance AC-1042."
+            },
+            "edges": []
+          },
+          {
+            "id": "change",
+            "send": {
+              "kind": "text",
+              "text": "Reply with the new pickup time and we will confirm it."
+            },
+            "edges": []
+          }
+        ]
+      }
+    },
+    "read": { "fields": ["id", "flowKey", "revision", "name", "createdAt"] }
+  },
+  "createChannel": {
+    "body": {
+      "name": "Aurora Coffee News",
+      "description": "New roasts, seasonal drinks and opening hours."
+    },
+    "read": { "fields": ["id", "name", "description", "profileUrl"] }
+  },
   "createCustomer": { "body": {} },
   "createCustomerPairingLink": { "body": {} },
   "createFlow": {
@@ -142,13 +302,33 @@
       "value": "example"
     }
   },
-  "createGroup": { "body": { "name": "example", "participants": ["example"] } },
-  "createLabel": { "body": { "name": "example" } },
+  "createGroup": {
+    "body": {
+      "name": "Downtown store team",
+      "participants": ["{{managerId}}", "{{baristaId}}"]
+    },
+    "read": { "fields": ["id", "name", "ownerId", "createdAt"] }
+  },
+  "createLabel": {
+    "body": { "name": "Awaiting pickup", "color": 4 },
+    "read": { "fields": ["id", "name", "color"] }
+  },
   "createMediaUploadGrant": {
-    "body": { "type": "image", "fileEncSha256": "example" }
+    "body": {
+      "type": "image",
+      "fileEncSha256": "zAupuguaX0AgKh3euldg5hFk0DcsRxPwmCmw3zMxvNo="
+    },
+    "read": { "fields": ["host", "expiresAt"] }
   },
   "createMediaUploadUrl": { "body": {} },
-  "createOfficialGroup": { "body": { "subject": "example" } },
+  "createOfficialGroup": {
+    "body": {
+      "subject": "Aurora Coffee Club",
+      "description": "Tasting dates, member offers and new roasts.",
+      "joinApprovalRequired": true
+    },
+    "idempotencyKey": "create-coffee-club-1"
+  },
   "createOptOut": { "body": {} },
   "createOptOuts": { "body": {} },
   "createPlatformCampaign": { "body": { "name": "example" } },
@@ -162,7 +342,25 @@
     }
   },
   "createProject": { "body": { "name": "example" } },
-  "createProjectTemplate": { "body": { "name": "example", "definition": {} } },
+  "createProjectTemplate": {
+    "body": {
+      "name": "appointment_reminder",
+      "definition": {
+        "version": 1,
+        "kind": "standard",
+        "category": "UTILITY",
+        "language": "en_US",
+        "body": "Hi {{name}}, your Aurora Coffee tasting is on {{date}} at {{time}}. Reply 1 to confirm or 2 to reschedule.",
+        "variables": [
+          { "name": "name", "type": "text", "example": "Ana" },
+          { "name": "date", "type": "text", "example": "March 5" },
+          { "name": "time", "type": "text", "example": "10:30" }
+        ]
+      },
+      "sampleValues": { "name": "Ana", "date": "March 5", "time": "10:30" }
+    },
+    "read": { "fields": ["id", "name", "category", "language", "status"] }
+  },
   "createProjectWebhook": {
     "body": { "url": "https://example.com", "eventTypes": ["example"] }
   },
@@ -173,16 +371,60 @@
   },
   "createTemplate": {
     "body": {
-      "name": "example",
-      "language": "example",
+      "name": "order_ready",
+      "language": "en_US",
       "category": "UTILITY",
-      "components": ["example"]
-    }
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Hi {{1}}, your Aurora Coffee order {{2}} is ready for pickup.",
+          "example": { "body_text": [["Ana", "AC-1042"]] }
+        },
+        { "type": "FOOTER", "text": "Reply STOP to opt out." },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "View order",
+              "url": "https://example.com/orders"
+            }
+          ]
+        }
+      ]
+    },
+    "idempotencyKey": "create-order-ready-1",
+    "read": { "fields": ["id", "name", "language", "status", "createdAt"] }
   },
   "createTestingCloudDeliveryOverride": {
-    "body": { "to": "example", "outcome": "hold" }
+    "body": {
+      "to": "+12025550123",
+      "outcome": "fail",
+      "error": { "code": 131026 },
+      "expiresInSeconds": 600
+    },
+    "read": { "fields": ["overrideId", "to", "outcome", "expiresAt"] }
   },
-  "createTestingHistoryFixture": { "body": { "messages": [] } },
+  "createTestingHistoryFixture": {
+    "body": {
+      "messages": [
+        {
+          "id": "m1",
+          "senderPhone": "+12025550123",
+          "text": "Is my order on its way?",
+          "timestamp": 1760000000,
+          "fromMe": false
+        },
+        {
+          "id": "m2",
+          "senderPhone": "+12025550100",
+          "text": "Yes, it ships today.",
+          "timestamp": 1760000060,
+          "fromMe": true
+        }
+      ]
+    }
+  },
   "createVoiceAudioUpload": {
     "body": { "name": "example", "contentType": "audio/mpeg", "sizeBytes": 1 }
   },
@@ -193,7 +435,17 @@
       "apiKey": "example"
     }
   },
-  "createWebhook": { "body": { "url": "https://example.com" } },
+  "createWebhook": {
+    "body": {
+      "connection": "support",
+      "url": "https://example.com/polymorfa/webhook",
+      "events": ["message.received", "message.ack", "connection.status"],
+      "hmacKey": "{{webhookSecret}}",
+      "retries": { "attempts": 5, "delaySeconds": 10, "policy": "exponential" },
+      "format": "native"
+    },
+    "read": { "fields": ["id", "url", "enabled", "format", "createdAt"] }
+  },
   "deleteAudience": {},
   "deleteAudienceMember": {},
   "deleteAudienceProfile": { "query": { "expectedRevision": "example" } },
@@ -220,27 +472,40 @@
   "deleteFunctionSecret": {
     "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
   },
-  "deleteGroup": {},
+  "deleteGroup": { "read": { "fields": ["success", "message"] } },
   "deleteHistoryMedia": {
-    "body": { "directPath": "example", "fileEncSha256": "example" }
+    "body": {
+      "directPath": "/v/t62.7119-24/history-chunk-3.enc",
+      "fileEncSha256": "6GlP9IzMIrmbE59Wip/Y5aLkUuAL9ft74asYnbF+WfE="
+    }
   },
-  "deleteLabel": {},
+  "deleteLabel": { "read": { "fields": ["success", "message"] } },
   "deleteMedia": {},
-  "deleteMessage": {},
-  "deleteOfficialGroup": {},
+  "deleteMessage": {
+    "query": { "transport": "auto" },
+    "read": { "fields": ["success", "message"] }
+  },
+  "deleteOfficialGroup": { "idempotencyKey": "delete-group-{{groupId}}" },
   "deleteOptOut": {},
   "deletePlatformConnection": {},
-  "deleteProfilePicture": {},
-  "deleteProjectTemplate": {},
+  "deleteProfilePicture": { "read": { "fields": ["success", "message"] } },
+  "deleteProjectTemplate": { "read": { "fields": ["success", "message"] } },
   "deleteProjectWebhook": {},
   "deleteSipTrunk": {},
   "deleteTeamWebhook": {},
-  "deleteTemplate": {},
+  "deleteTemplate": {
+    "pathParams": { "name": "order_ready" },
+    "idempotencyKey": "delete-order-ready-1",
+    "read": { "fields": ["success", "message"] }
+  },
   "deleteTestingCloudDeliveryOverride": {},
   "deleteVoiceAudio": {},
   "deleteVoiceProviderCredential": {},
-  "deleteWebhook": {},
-  "demoteGroupAdmin": { "body": { "participants": ["example"] } },
+  "deleteWebhook": { "read": { "fields": ["success", "message"] } },
+  "demoteGroupAdmin": {
+    "body": { "participants": ["{{participantId}}"] },
+    "read": { "fields": ["success", "message"] }
+  },
   "deprecateFlow": {
     "body": {
       "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
@@ -253,21 +518,62 @@
       "connectionId": "example"
     }
   },
-  "downloadAndSaveMedia": {},
+  "downloadAndSaveMedia": { "read": { "fields": ["success", "message"] } },
   "downloadMedia": {},
   "duplicateCampaign": { "body": {} },
-  "editMessage": { "body": { "text": "example" } },
-  "editTemplate": { "body": { "components": ["example"] } },
-  "embeddedSignup": { "body": { "quicklinkId": "example" } },
+  "editMessage": {
+    "body": {
+      "text": "Correction: your order AC-1042 will be ready at 16:30."
+    },
+    "read": { "fields": ["success", "message"] }
+  },
+  "editTemplate": {
+    "pathParams": { "name": "order_ready" },
+    "query": { "language": "en_US" },
+    "body": {
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Hi {{1}}, order {{2}} is ready. We hold it at the counter until 18:00.",
+          "example": { "body_text": [["Ana", "AC-1042"]] }
+        },
+        { "type": "FOOTER", "text": "Reply STOP to opt out." }
+      ]
+    },
+    "read": { "fields": ["accepted", "name", "language"] }
+  },
+  "embeddedSignup": {
+    "body": {
+      "quicklinkId": "{{quicklinkId}}",
+      "projectId": "{{projectId}}",
+      "result": {
+        "code": "{{embeddedSignupCode}}",
+        "wabaId": "{{wabaId}}",
+        "phoneNumberId": "{{phoneNumberId}}",
+        "coexistence": true,
+        "historySync": true
+      }
+    }
+  },
   "enableCustomers": {},
   "enrollCampaignContact": { "body": { "phone": "example" } },
-  "enrollProjectCampaignContact": { "body": { "phone": "+5511999990000" } },
+  "enrollProjectCampaignContact": {
+    "body": {
+      "phone": "+12025550123",
+      "variables": { "first_name": "Ana", "favorite_drink": "Flat white" }
+    },
+    "read": {
+      "fields": ["recipientId", "phone", "created", "status", "enrolledAt"]
+    }
+  },
   "exportCallRecords": {},
   "exportCampaignRecipients": {},
-  "exportProjectCampaignRecipients": {},
+  "exportProjectCampaignRecipients": {
+    "query": { "status": "failed", "limit": 1000 }
+  },
   "exportProjectWhatsAppAnalyticsMetrics": {},
   "exportWhatsAppAnalyticsMetrics": {},
-  "followChannel": {},
+  "followChannel": { "read": { "fields": ["success", "message"] } },
   "getAudience": {},
   "getAudienceProfile": {},
   "getAudienceProfileImport": {},
@@ -278,50 +584,245 @@
   "getBilling": {},
   "getBillingLimits": {},
   "getBillingPriorities": {},
-  "getBlocklist": {},
-  "getBridgeRoute": {},
-  "getBusinessCatalog": { "query": { "id": "example" } },
-  "getBusinessCollection": { "query": { "id": "example" } },
-  "getBusinessCollections": { "query": { "id": "example" } },
-  "getBusinessEligibility": {},
-  "getBusinessLinkedAccounts": {},
-  "getBusinessMerchantCompliance": {},
-  "getBusinessOrder": { "body": { "token": "example" } },
-  "getBusinessProduct": { "query": { "id": "example" } },
-  "getBusinessProfile": {},
-  "getCallPermission": {},
+  "getBlocklist": {
+    "read": {
+      "kind": "list",
+      "at": "data.contacts",
+      "fields": ["id", "phoneNumber", "username"]
+    }
+  },
+  "getBridgeRoute": {
+    "read": { "fields": ["wsUrl", "region", "kind", "expiresAt"] }
+  },
+  "getBusinessCatalog": {
+    "query": {
+      "id": "{{businessOwnerId}}",
+      "limit": 20,
+      "width": 600,
+      "height": 600
+    },
+    "read": {
+      "kind": "list",
+      "at": "data.products",
+      "fields": ["id", "name", "price", "currency", "availability"],
+      "next": "data.next"
+    }
+  },
+  "getBusinessCollection": {
+    "query": { "id": "{{businessOwnerId}}", "limit": 20 },
+    "read": {
+      "kind": "object",
+      "at": "data",
+      "fields": ["id", "name", "status.status", "status.canAppeal"]
+    }
+  },
+  "getBusinessCollections": {
+    "query": {
+      "id": "{{businessOwnerId}}",
+      "collectionLimit": 10,
+      "itemLimit": 20
+    },
+    "read": {
+      "kind": "list",
+      "at": "data.collections",
+      "fields": ["id", "name", "status.status"],
+      "next": "data.next"
+    }
+  },
+  "getBusinessEligibility": {
+    "read": { "fields": ["feature", "status", "expiration"] }
+  },
+  "getBusinessLinkedAccounts": {
+    "read": {
+      "fields": [
+        "facebookPage.displayName",
+        "facebookBusiness.displayName",
+        "facebookBusiness.catalogId",
+        "instagramProfessional.handle"
+      ]
+    }
+  },
+  "getBusinessMerchantCompliance": {
+    "read": {
+      "fields": [
+        "entityName",
+        "entityType",
+        "isRegistered",
+        "customerCare.email"
+      ]
+    }
+  },
+  "getBusinessOrder": {
+    "body": { "token": "{{orderToken}}" },
+    "read": { "fields": ["id", "createdAt", "price.total", "price.currency"] }
+  },
+  "getBusinessProduct": {
+    "query": { "id": "{{businessOwnerId}}" },
+    "read": {
+      "fields": ["id", "name", "price", "currency", "availability", "hidden"]
+    }
+  },
+  "getBusinessProfile": {
+    "read": {
+      "fields": ["id", "phoneNumber", "description", "email", "address"]
+    }
+  },
+  "getCallPermission": {
+    "pathParams": { "to": "+12025550123" },
+    "read": {
+      "fields": [
+        "status",
+        "expiresAt",
+        "actions.startCall.allowed",
+        "actions.requestPermission.allowed",
+        "checkedAt"
+      ]
+    }
+  },
   "getCallPolicy": {},
   "getCallRecord": {},
   "getCallRetention": {},
   "getCallSettings": {},
   "getCallStats": {},
-  "getCampaign": {},
-  "getCampaignAnalytics": {},
+  "getCampaign": {
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "recipientCount",
+        "sentCount",
+        "deliveredCount"
+      ]
+    }
+  },
+  "getCampaignAnalytics": {
+    "read": {
+      "fields": [
+        "recipientCount",
+        "sentCount",
+        "deliveredCount",
+        "readCount",
+        "respondedCount",
+        "failedCount"
+      ]
+    }
+  },
   "getCampaignConversions": {},
   "getCampaignFrequencyCap": {},
   "getCampaignLinks": {},
-  "getCampaignReplyFlow": {},
+  "getCampaignReplyFlow": {
+    "read": { "fields": ["id", "flowKey", "revision", "name", "createdAt"] }
+  },
   "getCampaignSettings": {},
-  "getChannel": {},
-  "getChat": {},
-  "getChatLabels": {},
-  "getChatMessage": {},
+  "getChannel": {
+    "read": { "fields": ["id", "name", "description", "followers", "muted"] }
+  },
+  "getChat": {
+    "read": {
+      "fields": [
+        "conversation.id",
+        "conversation.phoneNumber",
+        "kind",
+        "lastActivityAt",
+        "lastMessage.id"
+      ]
+    }
+  },
+  "getChatLabels": {
+    "query": { "includeObservation": "true" },
+    "read": {
+      "kind": "list",
+      "at": "data.labels",
+      "fields": ["id", "name", "color"]
+    }
+  },
+  "getChatMessage": {
+    "read": {
+      "fields": [
+        "id",
+        "type",
+        "direction",
+        "text",
+        "conversation.phoneNumber",
+        "timestamp"
+      ]
+    }
+  },
   "getChatMessageMedia": {},
-  "getChatPresence": {},
+  "getChatPresence": {
+    "read": {
+      "fields": [
+        "status",
+        "available",
+        "lastSeen",
+        "chatState.state",
+        "observedAt"
+      ]
+    }
+  },
   "getClientRules": {},
-  "getCloudCatalog": {},
-  "getCloudCredentialHealth": {},
+  "getCloudCatalog": {
+    "read": {
+      "fields": [
+        "catalogId",
+        "productCount",
+        "syncedAt",
+        "stale",
+        "lastAttempt.outcome"
+      ]
+    }
+  },
+  "getCloudCredentialHealth": {
+    "read": {
+      "fields": [
+        "status",
+        "token.status",
+        "token.expiresAt",
+        "phoneRegistration",
+        "webhookSubscription",
+        "failureCode"
+      ]
+    }
+  },
   "getConnection": {},
   "getConnectionAccount": {},
   "getConnectionCapabilities": {},
   "getConnectionConfigurationDefaults": {},
-  "getConnectionObservationPolicy": {},
-  "getConnectionSafeMode": {},
+  "getConnectionObservationPolicy": {
+    "read": {
+      "fields": [
+        "connectionName",
+        "effective.presenceMode",
+        "effective.typingMode",
+        "effective.labelMode",
+        "effective.quickReplyMode"
+      ]
+    }
+  },
+  "getConnectionSafeMode": {
+    "read": {
+      "fields": [
+        "connection",
+        "effective.presence",
+        "effective.typing",
+        "effective.reads",
+        "effective.pacing",
+        "mismatch"
+      ]
+    }
+  },
   "getConnectionTierChange": {},
-  "getContact": {},
+  "getContact": {
+    "read": {
+      "fields": ["id", "name", "phoneNumber", "username", "businessName"]
+    }
+  },
   "getContactPicture": {},
   "getCustomer": { "query": { "projectId": "example" } },
-  "getCustomerServiceWindow": {},
+  "getCustomerServiceWindow": {
+    "read": { "fields": ["state", "reason", "openedAt", "expiresAt"] }
+  },
   "getCustomerSignalCustody": {},
   "getCustomersStatus": {},
   "getFlow": { "query": { "projectId": "example" } },
@@ -340,64 +841,208 @@
   "getFunctionInvocation": {
     "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
   },
-  "getGroup": {},
-  "getGroupCapabilities": {},
+  "getGroup": {
+    "read": { "fields": ["id", "name", "description", "ownerId", "createdAt"] }
+  },
+  "getGroupCapabilities": {
+    "read": {
+      "kind": "list",
+      "at": "data.capabilities",
+      "fields": ["key", "kind", "value", "source"]
+    }
+  },
   "getGroupInviteCode": {},
-  "getGroupJoinInfo": { "query": { "code": "example" } },
-  "getGroupParticipants": {},
+  "getGroupJoinInfo": {
+    "query": { "code": "{{inviteCode}}" },
+    "read": { "fields": ["id", "subject", "size", "creatorId", "createdAt"] }
+  },
+  "getGroupParticipants": {
+    "read": { "fields": ["id", "phoneNumber", "username", "isAdmin"] }
+  },
   "getHealth": {},
-  "getHybridLinkState": {},
+  "getHybridLinkState": {
+    "read": {
+      "kind": "list",
+      "at": "data.connections",
+      "fields": ["kind", "status", "enabled"]
+    }
+  },
   "getHybridQuickLinkAvailability": {
     "query": {
       "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
       "connection": "example"
     }
   },
-  "getHybridRoutingPolicy": { "query": { "scope": "team" } },
+  "getHybridRoutingPolicy": {
+    "query": { "scope": "project", "projectId": "{{projectId}}" },
+    "read": { "fields": ["scope", "prefer", "revision"] }
+  },
   "getInsuranceEvidenceSettings": {},
-  "getMarketingMessagesStatus": {},
-  "getMediaInfo": {},
+  "getMarketingMessagesStatus": {
+    "read": {
+      "fields": [
+        "wabaId",
+        "onboarding.status",
+        "terms.status",
+        "nextAction",
+        "observedAt"
+      ]
+    }
+  },
+  "getMediaInfo": {
+    "read": {
+      "fields": ["id", "messageId", "mimeType", "fileLength", "persisted"]
+    }
+  },
   "getMediaUrl": {},
-  "getMessageOperation": {},
-  "getMetaPricingSummary": {},
-  "getOfficialGroup": {},
+  "getMessageOperation": {
+    "read": {
+      "fields": ["operationId", "status", "transport", "rejectionCode"]
+    }
+  },
+  "getMetaPricingSummary": {
+    "query": {
+      "since": "2027-02-01T00:00:00Z",
+      "until": "2027-03-01T00:00:00Z"
+    },
+    "read": {
+      "kind": "list",
+      "at": "data.groups",
+      "fields": ["category", "pricingModel", "billable", "messages"]
+    }
+  },
+  "getOfficialGroup": {
+    "read": {
+      "fields": [
+        "id",
+        "subject",
+        "participantCount",
+        "joinApprovalRequired",
+        "suspended",
+        "createdAt"
+      ]
+    }
+  },
   "getOfficialGroupInviteLink": {},
   "getOptOutSettings": {},
-  "getOwnBusinessProfile": {},
-  "getPasskeyChallenge": {},
-  "getPasskeyConfirmation": {},
+  "getOwnBusinessProfile": {
+    "read": {
+      "fields": [
+        "id",
+        "phoneNumber",
+        "email",
+        "address",
+        "description",
+        "hoursTimeZone"
+      ]
+    }
+  },
+  "getPasskeyChallenge": {
+    "read": {
+      "fields": ["connection", "rpId", "userVerification", "expiresAt"]
+    }
+  },
+  "getPasskeyConfirmation": {
+    "read": { "fields": ["status", "code", "skipHandoffUX", "error"] }
+  },
   "getPlatformCampaign": {},
   "getPlatformCampaignAnalytics": {},
   "getPlatformCampaignReplyFlow": {},
   "getPlatformConnectionSafeMode": {},
   "getPlatformOperation": {},
-  "getPresence": {},
-  "getPrivacySettings": {},
-  "getProfile": {},
-  "getProjectCampaignLinks": {},
+  "getPresence": {
+    "read": { "fields": ["desired", "desiredAt", "lastSent", "lastSentAt"] }
+  },
+  "getPrivacySettings": {
+    "read": {
+      "fields": [
+        "lastSeen",
+        "online",
+        "profile",
+        "status",
+        "readReceipts",
+        "groupAdd"
+      ]
+    }
+  },
+  "getProfile": {
+    "read": { "fields": ["name", "status", "accountType", "phonePlatform"] }
+  },
+  "getProjectCampaignLinks": {
+    "read": { "fields": ["key", "url", "uniqueOpens", "totalOpens"] }
+  },
   "getProjectEvent": {},
-  "getProjectHealthPolicy": {},
+  "getProjectHealthPolicy": {
+    "read": {
+      "fields": [
+        "enabled",
+        "threshold",
+        "connectionAction",
+        "slowDownMps",
+        "version"
+      ]
+    }
+  },
   "getProjectHealthPolicySettings": {},
-  "getProjectInsuranceEvidence": {},
-  "getProjectObservationPolicy": {},
+  "getProjectInsuranceEvidence": {
+    "read": { "fields": ["projectId", "enabled", "banInsuranceIncluded"] }
+  },
+  "getProjectObservationPolicy": {
+    "read": {
+      "fields": [
+        "projectId",
+        "presenceMode",
+        "typingMode",
+        "labelMode",
+        "quickReplyMode"
+      ]
+    }
+  },
   "getProjectOperation": {},
-  "getProjectSafeMode": {},
+  "getProjectSafeMode": {
+    "read": {
+      "fields": [
+        "ceiling.presence",
+        "ceiling.typing",
+        "ceiling.reads",
+        "ceiling.pacing",
+        "entitled"
+      ]
+    }
+  },
   "getProjectSafeModeCeiling": {},
   "getProjectSignalCustody": {},
-  "getProjectTemplate": {},
-  "getProjectWarmupPlan": {},
+  "getProjectTemplate": {
+    "read": {
+      "fields": ["id", "name", "category", "language", "status", "updatedAt"]
+    }
+  },
+  "getProjectWarmupPlan": {
+    "read": {
+      "fields": [
+        "plan.enabled",
+        "plan.warmupDays",
+        "plan.dailyStart",
+        "ceiling",
+        "entitled"
+      ]
+    }
+  },
   "getProjectWarmupPlanSettings": {},
   "getProjectWebhook": {},
   "getProjectWebhookDelivery": {},
   "getProjectWebhookDeliveryAttempt": {},
   "getProjectWhatsAppAnalytics": {},
-  "getQRCode": {},
+  "getQRCode": {
+    "query": { "format": "json" },
+    "read": { "fields": ["qr", "event"] }
+  },
   "getQuickLink": {},
   "getQuickLinkSettings": {},
   "getResourceBillingControls": {},
   "getSipEndpoint": {},
   "getSipTrunk": {},
-  "getStatus": {},
+  "getStatus": { "read": { "fields": ["status", "version", "env", "uptime"] } },
   "getStopConfirmationSettings": {},
   "getStopConfirmationSummary": {},
   "getTeam": {},
@@ -405,27 +1050,89 @@
   "getTeamWebhook": {},
   "getTeamWebhookDelivery": {},
   "getTeamWebhookDeliveryAttempt": {},
-  "getTemplate": {},
-  "getTestingCloud": {},
-  "getTestingCloudOutbound": {},
-  "getTestingConnection": {},
-  "getTestingPhone": {},
+  "getTemplate": {
+    "pathParams": { "name": "order_ready" },
+    "query": { "language": "en_US" },
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "language",
+        "category",
+        "status",
+        "rejectionReason"
+      ]
+    }
+  },
+  "getTestingCloud": {
+    "read": {
+      "kind": "list",
+      "at": "messages",
+      "fields": ["messageId", "to", "type", "status", "createdAt"]
+    }
+  },
+  "getTestingCloudOutbound": {
+    "read": { "fields": ["messageId", "to", "type", "status", "updatedAt"] }
+  },
+  "getTestingConnection": {
+    "read": { "fields": ["connection", "method", "tier"] }
+  },
+  "getTestingPhone": {
+    "read": {
+      "kind": "object",
+      "at": "",
+      "fields": ["connection", "phone", "online"]
+    }
+  },
   "getUsageSummary": {},
-  "getUserDevices": {},
-  "getUserInfo": {},
-  "getUserSecurityCode": {},
-  "getVersion": {},
+  "getUserDevices": { "read": { "fields": ["id", "phoneNumber", "device"] } },
+  "getUserInfo": {
+    "read": {
+      "fields": ["id", "phoneNumber", "status", "verifiedName", "pictureId"]
+    }
+  },
+  "getUserSecurityCode": {
+    "read": { "fields": ["id", "phoneNumber", "numericCode"] }
+  },
+  "getVersion": {
+    "read": {
+      "fields": ["version", "apiVersion", "minSupportedVersion", "buildTime"]
+    }
+  },
   "getVoiceAudio": {},
   "getVoiceAudioPreview": {},
   "getVoiceProviderCredential": {},
-  "getWebhook": {},
+  "getWebhook": {
+    "read": {
+      "fields": [
+        "id",
+        "url",
+        "enabled",
+        "format",
+        "retries.attempts",
+        "createdAt"
+      ]
+    }
+  },
   "getWhatsAppAnalytics": {},
   "importCallOptOuts": { "body": { "entries": [{}] } },
-  "issuePasskeyChallenge": { "body": {} },
-  "joinGroup": { "body": { "code": "example" } },
-  "launchCampaign": { "body": {} },
+  "issuePasskeyChallenge": {
+    "body": { "ttlSeconds": 300 },
+    "read": {
+      "fields": ["connection", "rpId", "userVerification", "expiresAt"]
+    }
+  },
+  "joinGroup": {
+    "body": { "code": "{{inviteCode}}" },
+    "read": { "fields": ["success", "message"] }
+  },
+  "launchCampaign": {
+    "body": { "scheduledAt": 1803996000000, "skipMissingVariables": true },
+    "idempotencyKey": "spring-menu-launch-start-1",
+    "read": { "fields": ["id", "name", "status", "scheduledAt", "operationId"] }
+  },
   "launchPlatformCampaign": { "body": {} },
-  "leaveGroup": {},
+  "leaveGroup": { "read": { "fields": ["success", "message"] } },
   "listActiveConnectionBans": {},
   "listAudienceMembers": {},
   "listAudienceProfileConsent": {},
@@ -444,23 +1151,96 @@
   "listBanSafeSignals": {},
   "listBanSafeTelemetryHistory": {},
   "listBillingTransactions": {},
-  "listBusinessQuickReplies": {},
+  "listBusinessQuickReplies": {
+    "read": { "fields": ["id", "shortcut", "message", "count"] }
+  },
   "listCallOptOuts": {},
   "listCallRecords": {},
   "listCampaignEvents": {},
   "listCampaignLaunchApprovals": {},
   "listCampaignRecipients": {},
-  "listCampaigns": {},
-  "listChannelMessages": {},
-  "listChannelMessageUpdates": {},
-  "listChannels": {},
-  "listChatMessages": {},
-  "listChats": {},
-  "listCloudCatalogProducts": {},
-  "listCloudCatalogs": {},
+  "listCampaigns": {
+    "read": {
+      "fields": ["id", "name", "status", "recipientCount", "createdAt"]
+    }
+  },
+  "listChannelMessages": {
+    "query": { "count": 25 },
+    "read": {
+      "fields": ["id", "position", "type", "text", "views", "timestamp"]
+    }
+  },
+  "listChannelMessageUpdates": {
+    "query": { "count": 50 },
+    "read": { "fields": ["id", "position", "views", "forwards", "timestamp"] }
+  },
+  "listChannels": {
+    "read": { "fields": ["id", "name", "followers", "muted"] }
+  },
+  "listChatMessages": {
+    "query": {
+      "direction": "inbound",
+      "types": "text,image",
+      "since": "2027-03-01T00:00:00Z",
+      "limit": 50
+    },
+    "read": { "fields": ["id", "type", "text", "pushName", "timestamp"] }
+  },
+  "listChats": {
+    "query": {
+      "kind": "direct",
+      "activeSince": "2027-03-01T00:00:00Z",
+      "limit": 50
+    },
+    "read": {
+      "fields": [
+        "conversation.id",
+        "conversation.phoneNumber",
+        "kind",
+        "lastActivityAt",
+        "lastMessage.type"
+      ]
+    }
+  },
+  "listCloudCatalogProducts": {
+    "query": { "limit": 50 },
+    "read": {
+      "fields": [
+        "id",
+        "retailerId",
+        "name",
+        "price",
+        "currency",
+        "availability"
+      ]
+    }
+  },
+  "listCloudCatalogs": {
+    "read": { "fields": ["catalogId", "productCount", "syncedAt", "stale"] }
+  },
   "listConnectionBans": {},
-  "listConnectionCalls": {},
-  "listContacts": {},
+  "listConnectionCalls": {
+    "query": {
+      "direction": "inbound",
+      "outcome": "missed",
+      "since": "2027-03-01T00:00:00Z",
+      "limit": "50"
+    },
+    "read": {
+      "fields": [
+        "callId",
+        "outcome",
+        "peer.phoneNumber",
+        "startedAt",
+        "durationSeconds"
+      ]
+    }
+  },
+  "listContacts": {
+    "read": {
+      "fields": ["id", "name", "phoneNumber", "pushName", "businessName"]
+    }
+  },
   "listCustomerConnections": { "query": { "projectId": "example" } },
   "listCustomerEvents": { "query": { "projectId": "example" } },
   "listCustomerPairingLinks": { "query": { "projectId": "example" } },
@@ -481,58 +1261,131 @@
   "listFunctionSecrets": {
     "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
   },
-  "listGroups": {},
+  "listGroups": {
+    "read": { "fields": ["id", "name", "ownerId", "createdAt"] }
+  },
   "listHybridMergeCandidates": {},
-  "listLabels": {},
+  "listLabels": {
+    "query": { "includeObservation": "true" },
+    "read": {
+      "kind": "list",
+      "at": "data.labels",
+      "fields": ["id", "name", "color", "chatCount"]
+    }
+  },
   "listMembers": {},
-  "listOfficialGroupJoinRequests": {},
-  "listOfficialGroups": {},
+  "listOfficialGroupJoinRequests": {
+    "read": {
+      "fields": ["joinRequestId", "user.id", "user.phoneNumber", "createdAt"]
+    }
+  },
+  "listOfficialGroups": {
+    "query": { "limit": 25 },
+    "read": { "fields": ["id", "subject", "createdAt"] }
+  },
   "listOptOuts": {},
   "listPlatformCampaigns": { "query": { "projectId": "example" } },
   "listPlatformConnections": {},
   "listPlatformOperations": {},
   "listPlatformOperationTransitions": {},
-  "listProjectCampaignRecipients": {},
+  "listProjectCampaignRecipients": {
+    "query": { "status": "failed", "limit": 100 },
+    "read": {
+      "fields": [
+        "id",
+        "phone",
+        "status",
+        "failureReason",
+        "attempts",
+        "failedAt"
+      ]
+    }
+  },
   "listProjectEvents": {},
   "listProjectOperations": {},
   "listProjectOperationTransitions": {},
   "listProjectRequestLogs": {},
   "listProjects": {},
-  "listProjectTemplates": {},
+  "listProjectTemplates": {
+    "read": { "fields": ["id", "name", "category", "language", "status"] }
+  },
   "listProjectWebhookDeliveries": {},
   "listProjectWebhookDeliveryAttempts": {},
   "listProjectWebhooks": {},
   "listSecurityIncidents": {},
   "listSipTrunks": {},
-  "listStoredStickers": {},
+  "listStoredStickers": {
+    "query": { "collection": "favorite", "limit": 50 },
+    "read": {
+      "fields": [
+        "fileSha256",
+        "favorite",
+        "stickerType",
+        "accessibilityLabel",
+        "lastStickerSentTs"
+      ]
+    }
+  },
   "listTeamEvents": {},
   "listTeamWebhookDeliveries": {},
   "listTeamWebhookDeliveryAttempts": {},
   "listTeamWebhooks": {},
-  "listTemplates": {},
-  "listTestEventFixtures": {},
-  "listTestingCloudMessages": {},
-  "listTestingCloudOutbound": {},
+  "listTemplates": {
+    "read": { "fields": ["id", "name", "language", "category", "status"] }
+  },
+  "listTestEventFixtures": { "read": { "fields": ["name", "description"] } },
+  "listTestingCloudMessages": {
+    "query": { "customer": "+12025550123", "limit": 20 },
+    "read": {
+      "fields": [
+        "messageId",
+        "direction",
+        "type",
+        "text",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "listTestingCloudOutbound": {
+    "query": { "limit": 20 },
+    "read": { "fields": ["messageId", "to", "type", "status", "updatedAt"] }
+  },
   "listTierPricing": {},
   "listUsageGates": {},
   "listUsageMeters": {},
   "listUsageRecords": {},
   "listVoiceAudio": {},
   "listVoiceProviderCredentials": {},
-  "listWebhooks": {},
+  "listWebhooks": {
+    "read": { "fields": ["id", "url", "connection", "enabled", "createdAt"] }
+  },
   "logoutConnection": {},
-  "markChannelMessageViewed": {},
+  "markChannelMessageViewed": { "read": { "fields": ["success", "message"] } },
   "mintClientToken": { "body": { "ephemeralId": "example" } },
-  "muteChannel": {},
-  "pauseCampaign": {},
+  "muteChannel": { "read": { "fields": ["success", "message"] } },
+  "pauseCampaign": {
+    "idempotencyKey": "spring-menu-launch-pause-1",
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "recipientCount",
+        "sentCount",
+        "operationId"
+      ]
+    }
+  },
   "pausePlatformCampaign": { "body": {} },
   "ping": {},
   "pinOfficialGroupMessage": {
     "body": {
       "operation": "pin",
-      "messageId": "739182640518203",
-      "expirationDays": 1
-    }
+      "messageId": "{{messageId}}",
+      "expirationDays": 7
+    },
+    "idempotencyKey": "pin-tasting-date-1"
   },
   "previewAudienceSegment": {},
   "previewAudienceSegmentRules": {
@@ -550,7 +1403,12 @@
       }
     }
   },
-  "previewProjectTemplate": { "body": {} },
+  "previewProjectTemplate": {
+    "body": {
+      "values": { "name": "Ana", "date": "March 5", "time": "10:30" },
+      "surface": "cloud"
+    }
+  },
   "promoteFunctionDeployment": {
     "body": {
       "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
@@ -558,7 +1416,10 @@
       "deploymentId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35"
     }
   },
-  "promoteGroupAdmin": { "body": { "participants": ["example"] } },
+  "promoteGroupAdmin": {
+    "body": { "participants": ["{{participantId}}"] },
+    "read": { "fields": ["success", "message"] }
+  },
   "publishFlow": {
     "body": {
       "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
@@ -567,8 +1428,13 @@
   },
   "putAudienceProfile": { "body": { "tags": [], "attributes": {} } },
   "quoteConnectionTierChange": { "body": { "tierOverride": "free" } },
-  "reactToChannelMessage": { "body": { "reaction": "example" } },
-  "reauthorizeCloudCredentials": {},
+  "reactToChannelMessage": {
+    "body": { "reaction": "❤️" },
+    "read": { "fields": ["success", "message"] }
+  },
+  "reauthorizeCloudCredentials": {
+    "read": { "fields": ["quicklinkId", "url", "connection"] }
+  },
   "recordCampaignConversion": {
     "body": {
       "recipientId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
@@ -577,17 +1443,29 @@
       "occurredAt": "2027-01-15T09:00:00Z"
     }
   },
-  "rejectCall": { "body": { "from": "example" } },
+  "rejectCall": {
+    "body": { "from": "{{callerId}}" },
+    "read": { "fields": ["success", "message"] }
+  },
   "rejectOfficialGroupJoinRequests": {
-    "body": { "joinRequestIds": ["example"] }
+    "body": { "joinRequestIds": ["{{joinRequestId}}"] },
+    "idempotencyKey": "reject-coffee-club-batch-1",
+    "read": { "kind": "list", "at": "data.failed", "fields": ["joinRequestId"] }
   },
   "releaseConnectionInspectorClaim": { "body": {} },
-  "removeGroupParticipants": { "body": { "participants": ["example"] } },
+  "removeGroupParticipants": {
+    "body": { "participants": ["{{participantId}}"] },
+    "read": { "fields": ["success", "message"] }
+  },
   "removeOfficialGroupParticipants": {
-    "body": { "participants": ["example"] }
+    "body": { "participants": ["+12025550147"] },
+    "idempotencyKey": "remove-coffee-club-member-1"
   },
   "removeRecentSticker": {
-    "body": { "fileSha256": "example", "lastStickerSentTs": 0 }
+    "body": {
+      "fileSha256": "cn8DvbmGwEBStwCOAtHcaPvE99/qYFW4YjBI+oxF930=",
+      "lastStickerSentTs": 1803650700000
+    }
   },
   "reorderBillingPriorities": {
     "body": {
@@ -599,7 +1477,9 @@
   },
   "reorderBusinessCollections": {
     "body": {
-      "moves": [{ "collectionId": "example", "fromIndex": 0, "toIndex": 0 }]
+      "moves": [
+        { "collectionId": "{{collectionId}}", "fromIndex": 3, "toIndex": 0 }
+      ]
     }
   },
   "replayProjectEvent": {
@@ -608,7 +1488,7 @@
   "replayTeamEvent": {
     "body": { "webhookId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
   },
-  "requestPairCode": { "body": { "phone": "example" } },
+  "requestPairCode": { "body": { "phone": "+12025550100" } },
   "requestProductionEnrollment": {
     "body": {
       "business": {
@@ -618,20 +1498,53 @@
       }
     }
   },
-  "requestStickerReupload": { "body": { "fileSha256s": ["example"] } },
-  "requeueCampaign": { "body": {} },
+  "requestStickerReupload": {
+    "body": {
+      "fileSha256s": [
+        "cn8DvbmGwEBStwCOAtHcaPvE99/qYFW4YjBI+oxF930=",
+        "m4q6yF5TAx0nOcKMDhbQEz5G1QwKBw0PoMGOa6NwHEU="
+      ]
+    },
+    "read": { "fields": ["requestId", "status"] }
+  },
+  "requeueCampaign": { "body": { "includeSkippedError": true } },
   "requeueFailedCampaign": { "body": {} },
-  "rescheduleCampaign": { "body": { "scheduledAt": 0 } },
+  "rescheduleCampaign": {
+    "body": { "scheduledAt": 1804168800000 },
+    "idempotencyKey": "spring-menu-launch-move-1",
+    "read": { "fields": ["id", "name", "status", "scheduledAt", "operationId"] }
+  },
   "reschedulePlatformCampaign": { "body": { "scheduledAt": 1 } },
-  "resetOfficialGroupInviteLink": {},
-  "resolveIdentity": {},
+  "resetOfficialGroupInviteLink": {
+    "idempotencyKey": "reset-coffee-club-invite-1"
+  },
+  "resolveIdentity": {
+    "query": { "phoneNumber": "+12025550123" },
+    "read": { "fields": ["id", "phoneNumber", "username", "keyRequired"] }
+  },
   "restartConnection": {},
   "restoreCustomer": { "body": {} },
-  "resumeCampaign": {},
+  "resumeCampaign": {
+    "idempotencyKey": "spring-menu-launch-resume-1",
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "recipientCount",
+        "sentCount",
+        "operationId"
+      ]
+    }
+  },
   "resumePlatformCampaign": { "body": {} },
   "retractBanSafeIncident": {},
   "retryHistoryChunk": {
-    "body": { "syncType": "INITIAL_BOOTSTRAP", "chunkOrder": 0 }
+    "body": {
+      "syncType": "RECENT",
+      "chunkOrder": 3,
+      "chunkMessageId": "{{chunkMessageId}}"
+    }
   },
   "retryProjectWebhookDelivery": {},
   "retryTeamWebhookDelivery": {},
@@ -647,68 +1560,130 @@
   "rotateSipTrunkCredentials": {},
   "rotateTeamWebhookSecret": { "body": {} },
   "sendCallReaction": {
-    "body": { "connectionId": "conn_0123456789", "emoji": "" }
+    "body": {
+      "connectionId": "{{mediaConnectionId}}",
+      "participant": "agent-7",
+      "emoji": "👍"
+    },
+    "read": { "fields": ["success", "message"] }
   },
   "sendMessage": {
-    "body": { "conversation": "example", "content": { "text": "example" } }
+    "body": {
+      "conversation": { "phoneNumber": "+12025550123" },
+      "content": {
+        "buttons": {
+          "title": "Order AC-1042",
+          "body": "Hi Ana, your flat white and almond croissant are ready. Pick up today?",
+          "footer": "Aurora Coffee, Downtown",
+          "buttons": [
+            { "type": "reply", "text": "On my way", "id": "pickup_now" },
+            { "type": "reply", "text": "Hold for later", "id": "pickup_later" }
+          ]
+        }
+      }
+    },
+    "idempotencyKey": "order-1042-ready",
+    "read": {
+      "fields": ["id", "status", "type", "conversation.id", "timestamp"]
+    }
   },
   "sendReaction": {
     "body": {
-      "conversation": "example",
-      "id": "739182640518203",
-      "reaction": "example"
-    }
+      "conversation": { "id": "{{conversationId}}" },
+      "id": "{{messageId}}",
+      "reaction": "👍"
+    },
+    "idempotencyKey": "react-{{messageId}}",
+    "read": { "fields": ["id", "status", "conversation.id", "timestamp"] }
   },
   "sendSeen": {
-    "body": { "conversation": "example", "id": "739182640518203" }
+    "body": {
+      "conversation": { "id": "{{conversationId}}" },
+      "id": "{{messageId}}"
+    }
   },
   "sendTestingCloudInbound": {
     "body": {
-      "from": "example",
-      "message": { "type": "text", "text": "example" }
-    }
+      "from": "+12025550123",
+      "message": { "type": "text", "text": "Is my order AC-1042 ready?" }
+    },
+    "idempotencyKey": "inbound-order-question-1",
+    "read": { "fields": ["messageId", "acceptedAt"] }
   },
-  "sendTestingPhoneMessage": { "body": { "to": "example", "text": "example" } },
+  "sendTestingPhoneMessage": {
+    "body": {
+      "to": "+12025550147",
+      "text": "Can I change my pickup time to 16:30?"
+    },
+    "read": { "fields": ["messageId", "connection", "to"] }
+  },
   "setBillingLimit": { "body": { "limitCredits": 0, "expectedRevision": 0 } },
   "setBillingPriority": { "body": { "priority": 0, "expectedRevision": 0 } },
   "setBusinessCartEnabled": { "body": { "enabled": true } },
-  "setBusinessCoverPhoto": { "body": {} },
+  "setBusinessCoverPhoto": {
+    "body": { "url": "https://example.com/images/aurora-storefront.jpg" }
+  },
   "setBusinessMerchantCompliance": {
     "body": {
-      "entityName": "example",
-      "entityType": "SOLE_PROPRIETORSHIP",
+      "entityName": "Aurora Coffee LLC",
+      "entityType": "PRIVATE_COMPANY",
       "isRegistered": true,
-      "entityTypeCustom": "example",
+      "entityTypeCustom": "",
       "customerCare": {
-        "email": "example",
-        "landlineNumber": "example",
-        "mobileNumber": "example"
+        "email": "support@example.com",
+        "landlineNumber": "",
+        "mobileNumber": "+12025550100"
       },
       "grievanceOfficer": {
-        "email": "example",
-        "landlineNumber": "example",
-        "mobileNumber": "example",
-        "name": "example"
+        "name": "Customer care lead",
+        "email": "grievances@example.com",
+        "landlineNumber": "",
+        "mobileNumber": "+12025550101"
       }
+    },
+    "read": {
+      "fields": [
+        "entityName",
+        "entityType",
+        "isRegistered",
+        "customerCare.email"
+      ]
     }
   },
   "setBusinessProductVisibility": { "body": { "hidden": true } },
   "setBusinessQuickReply": {
-    "body": { "shortcut": "example", "message": "example" }
+    "body": {
+      "shortcut": "hours",
+      "message": "Holiday hours: we are open every day from 8:00 to 14:00 until January 2.",
+      "keywords": ["open", "hours", "holiday"]
+    },
+    "read": { "fields": ["id", "shortcut", "message"] }
   },
   "setCallHandRaised": {
-    "body": { "connectionId": "conn_0123456789", "raised": true }
+    "body": {
+      "connectionId": "{{mediaConnectionId}}",
+      "participant": "agent-7",
+      "raised": true
+    },
+    "read": { "fields": ["success", "message"] }
   },
-  "setCampaignReplyFlow": {
-    "body": { "replyFlowId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+  "setCampaignReplyFlow": { "body": { "replyFlowId": "{{replyFlowId}}" } },
+  "setChatDisappearingTimer": {
+    "body": { "durationSeconds": 604800 },
+    "read": { "fields": ["success", "message"] }
   },
-  "setChatDisappearingTimer": { "body": { "durationSeconds": 0 } },
-  "setChatLabels": { "body": { "labels": [] } },
+  "setChatLabels": {
+    "body": { "labels": ["{{labelId}}"] },
+    "read": { "fields": ["success", "message"] }
+  },
   "setClientRules": { "body": { "recipientMode": "example", "enabled": true } },
   "setConnectionTierOverride": {
     "body": { "quoteId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
   },
-  "setDefaultDisappearingTimer": { "body": { "durationSeconds": 0 } },
+  "setDefaultDisappearingTimer": {
+    "body": { "durationSeconds": 7776000 },
+    "read": { "fields": ["success", "message"] }
+  },
   "setFlowEndpoint": {
     "body": {
       "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
@@ -716,36 +1691,75 @@
       "mode": "forward"
     }
   },
-  "setGroupDescription": { "body": { "value": "example" } },
-  "setGroupInfoEditing": { "body": { "adminsOnly": true } },
-  "setGroupJoinApproval": { "body": { "required": true } },
-  "setGroupMemberAddMode": { "body": { "mode": "admin_add" } },
-  "setGroupMessaging": { "body": { "adminsOnly": true } },
-  "setGroupPicture": { "body": {} },
-  "setGroupSubject": { "body": { "value": "example" } },
-  "setHybridLinkPaused": {
+  "setGroupDescription": {
     "body": {
-      "expectedRevision": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "paused": true
-    }
+      "value": "Shift changes, stock alerts and daily specials for the downtown store."
+    },
+    "read": { "fields": ["success", "message"] }
+  },
+  "setGroupInfoEditing": {
+    "body": { "adminsOnly": true },
+    "read": { "fields": ["success", "message"] }
+  },
+  "setGroupJoinApproval": {
+    "body": { "required": true },
+    "read": { "fields": ["success", "message"] }
+  },
+  "setGroupMemberAddMode": {
+    "body": { "mode": "admin_add" },
+    "read": { "fields": ["success", "message"] }
+  },
+  "setGroupMessaging": {
+    "body": { "adminsOnly": true },
+    "read": { "fields": ["success", "message"] }
+  },
+  "setGroupPicture": {
+    "body": { "url": "https://example.com/images/downtown-store.jpg" },
+    "read": { "fields": ["success", "message"] }
+  },
+  "setGroupSubject": {
+    "body": { "value": "Aurora Coffee: Downtown store" },
+    "read": { "fields": ["success", "message"] }
+  },
+  "setHybridLinkPaused": {
+    "body": { "expectedRevision": "{{revision}}", "paused": true }
   },
   "setHybridRoutingPolicy": {
-    "query": { "scope": "team" },
+    "query": { "scope": "project", "projectId": "{{projectId}}" },
     "body": {
       "expectedRevision": "default",
-      "prefer": "linked_devices",
-      "allowedTransports": []
-    }
+      "prefer": "official_api",
+      "allowedTransports": ["official_api", "linked_devices"]
+    },
+    "read": { "fields": ["scope", "prefer", "revision"] }
   },
   "setOfficialGroupPicture": {},
   "setPlatformCampaignReplyFlow": {
     "body": { "replyFlowId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
   },
-  "setPresence": { "body": { "presence": "available" } },
-  "setPrivacySetting": { "body": { "value": "all" } },
-  "setProfileName": { "body": { "name": "example" } },
-  "setProfilePicture": { "body": {} },
-  "setProfileStatus": { "body": { "status": "example" } },
+  "setPresence": {
+    "body": { "presence": "available" },
+    "read": { "fields": ["success", "message"] }
+  },
+  "setPrivacySetting": {
+    "pathParams": { "setting": "groupadd" },
+    "body": { "value": "contacts" },
+    "read": { "fields": ["groupAdd", "lastSeen", "profile", "readReceipts"] }
+  },
+  "setProfileName": {
+    "body": { "name": "Aurora Coffee" },
+    "read": { "fields": ["success", "message"] }
+  },
+  "setProfilePicture": {
+    "body": { "url": "https://example.com/images/aurora-logo.jpg" },
+    "read": { "fields": ["success", "message"] }
+  },
+  "setProfileStatus": {
+    "body": {
+      "status": "Order ahead and skip the line. Open daily from 7:00."
+    },
+    "read": { "fields": ["success", "message"] }
+  },
   "setResourceBillingControls": {
     "body": {
       "limitCredits": 0,
@@ -755,38 +1769,88 @@
     }
   },
   "setStickerFavorite": {
-    "body": { "fileSha256": "example", "favorite": false }
+    "body": {
+      "fileSha256": "cn8DvbmGwEBStwCOAtHcaPvE99/qYFW4YjBI+oxF930=",
+      "favorite": false
+    }
   },
-  "setTestingAccountMode": { "body": { "accountType": "whatsapp_app" } },
-  "setTestingCloudOutboundStatus": { "body": { "status": "delivered" } },
-  "setTyping": { "body": { "conversation": "example", "state": "typing" } },
+  "setTestingAccountMode": {
+    "body": { "accountType": "business_app", "primaryPlatform": "ios" },
+    "read": {
+      "fields": ["connection", "accountType", "primaryPlatform", "changed"]
+    }
+  },
+  "setTestingCloudOutboundStatus": {
+    "body": { "status": "read" },
+    "read": { "fields": ["messageId", "to", "status", "updatedAt"] }
+  },
+  "setTyping": {
+    "body": {
+      "conversation": { "id": "{{conversationId}}" },
+      "state": "typing",
+      "id": "{{messageId}}"
+    }
+  },
   "starMessage": {
-    "body": { "conversation": "example", "id": "739182640518203", "star": true }
+    "body": {
+      "conversation": { "id": "{{conversationId}}" },
+      "id": "{{messageId}}",
+      "star": true
+    }
   },
   "startPlatformConnection": { "body": {} },
-  "stopCampaign": {},
+  "stopCampaign": {
+    "idempotencyKey": "spring-menu-launch-stop-1",
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "recipientCount",
+        "sentCount",
+        "operationId"
+      ]
+    }
+  },
   "stopConnections": { "body": { "connectionIds": ["example"] } },
   "stopPlatformCampaign": { "body": {} },
   "stopPlatformConnection": { "body": {} },
   "streamProjectEvents": {},
   "submitPasskeyAssertion": {
     "body": {
-      "ticketId": "example",
+      "ticketId": "{{ticketId}}",
       "assertion": {
-        "id": "example",
-        "rawIdB64Url": "example",
+        "id": "{{credentialId}}",
+        "rawIdB64Url": "{{rawCredentialId}}",
         "response": {
-          "authenticatorDataB64": "example",
-          "clientDataJSONB64": "example",
-          "signatureB64": "example"
+          "authenticatorDataB64": "{{authenticatorData}}",
+          "clientDataJSONB64": "{{clientDataJson}}",
+          "signatureB64": "{{assertionSignature}}",
+          "userHandleB64": "{{userHandle}}"
         }
       }
+    },
+    "read": { "fields": ["ok", "connection"] }
+  },
+  "submitProjectTemplateToMeta": {
+    "body": { "connection": "{{connectionId}}" },
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "submission.status",
+        "submission.autoApproved",
+        "submission.metaTemplateId"
+      ]
     }
   },
-  "submitProjectTemplateToMeta": { "body": { "connection": "example" } },
   "subscribeChannelLiveUpdates": {},
   "subscribePresence": {},
-  "syncCloudCatalog": {},
+  "syncCloudCatalog": {
+    "read": {
+      "fields": ["catalogId", "productCount", "syncedAt", "lastAttempt.outcome"]
+    }
+  },
   "syncFlow": {
     "body": {
       "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
@@ -804,9 +1868,12 @@
   "testProjectWebhook": { "body": {} },
   "testSendCampaign": {
     "body": {
-      "connectionId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "to": "+5511999990000"
-    }
+      "connectionId": "{{connectionId}}",
+      "to": "+12025550199",
+      "variables": { "first_name": "Ana" }
+    },
+    "idempotencyKey": "spring-menu-launch-test-1",
+    "read": { "fields": ["id", "status", "to", "messageId", "createdAt"] }
   },
   "testSendPlatformCampaign": {
     "body": {
@@ -822,16 +1889,66 @@
       "confirm": true
     }
   },
-  "triggerTestEvent": { "body": { "event": "message.received" } },
-  "unarchiveChat": {},
-  "unblockContact": {},
-  "unfollowChannel": {},
-  "unlinkTestingPhoneDevice": {},
-  "unmuteChannel": {},
+  "triggerTestEvent": {
+    "body": {
+      "event": "message.received",
+      "overrides": {
+        "from": "+12025550123",
+        "pushName": "Ana",
+        "text": "Is my order AC-1042 ready?"
+      }
+    },
+    "idempotencyKey": "test-message-received-1",
+    "read": { "fields": ["eventId", "event", "connection", "delivery"] }
+  },
+  "unarchiveChat": { "read": { "fields": ["success", "message"] } },
+  "unblockContact": { "read": { "fields": ["success", "message"] } },
+  "unfollowChannel": { "read": { "fields": ["success", "message"] } },
+  "unlinkTestingPhoneDevice": { "pathParams": { "deviceId": "74" } },
+  "unmuteChannel": { "read": { "fields": ["success", "message"] } },
   "updateAudienceSegment": { "body": { "expectedRevision": 1 } },
-  "updateBusinessCollection": { "body": {} },
-  "updateBusinessProduct": { "body": { "name": "example", "images": [{}] } },
-  "updateBusinessProfile": { "body": {} },
+  "updateBusinessCollection": {
+    "body": { "name": "Winter roasts", "addProductIds": ["{{productId}}"] }
+  },
+  "updateBusinessProduct": {
+    "body": {
+      "name": "Ethiopia Yirgacheffe, 250 g",
+      "description": "Light roast with notes of jasmine and citrus.",
+      "currency": "USD",
+      "price": "18500",
+      "salePrice": "15500",
+      "url": "https://example.com/products/ethiopia-yirgacheffe",
+      "retailerId": "BEAN-ETH-250",
+      "images": [
+        { "url": "https://example.com/images/ethiopia-yirgacheffe.jpg" }
+      ]
+    },
+    "read": {
+      "fields": ["id", "name", "price", "salePrice.price", "currency", "hidden"]
+    }
+  },
+  "updateBusinessProfile": {
+    "body": {
+      "description": "Specialty coffee, roasted every morning. Order ahead and pick up in 15 minutes.",
+      "hours": {
+        "timeZone": "America/New_York",
+        "days": [
+          {
+            "dayOfWeek": "mon",
+            "mode": "specific_hours",
+            "openTime": 420,
+            "closeTime": 1080
+          },
+          {
+            "dayOfWeek": "sat",
+            "mode": "specific_hours",
+            "openTime": 480,
+            "closeTime": 960
+          }
+        ]
+      }
+    }
+  },
   "updateCallPolicy": { "body": { "blockedCountryCodes": [] } },
   "updateCallRetention": { "body": { "policy": "short" } },
   "updateCallSettings": { "body": {} },
@@ -843,7 +1960,18 @@
   "updateConnectionConfigurationDefaults": {
     "body": { "revision": 0, "configuration": {} }
   },
-  "updateConnectionSafeMode": { "body": {} },
+  "updateConnectionSafeMode": {
+    "body": { "typing": "before_text", "pacing": "conversation" },
+    "read": {
+      "fields": [
+        "connection",
+        "effective.presence",
+        "effective.typing",
+        "effective.reads",
+        "effective.pacing"
+      ]
+    }
+  },
   "updateCustomer": { "body": {} },
   "updateCustomerSignalCustody": {
     "body": { "expectedRevision": 0, "signalModeDefault": "standard" }
@@ -861,8 +1989,16 @@
     }
   },
   "updateInsuranceEvidenceSettings": { "body": { "enabled": true } },
-  "updateLabel": { "body": {} },
-  "updateOfficialGroup": { "body": {} },
+  "updateLabel": {
+    "body": { "name": "Picked up", "color": 7 },
+    "read": { "fields": ["success", "message"] }
+  },
+  "updateOfficialGroup": {
+    "body": {
+      "description": "Tasting dates, member offers and new roasts. Reply here with questions."
+    },
+    "idempotencyKey": "coffee-club-description-2"
+  },
   "updateOptOutSettings": {
     "body": {
       "enabled": true,
@@ -871,16 +2007,37 @@
     }
   },
   "updatePlatformConnectionSafeMode": { "body": {} },
-  "updateProjectCampaign": { "body": {} },
+  "updateProjectCampaign": {
+    "body": {
+      "name": "Spring menu launch (weekdays)",
+      "sendWindow": {
+        "timeZone": "America/New_York",
+        "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+        "hours": [{ "start": "10:00", "end": "16:00" }]
+      }
+    },
+    "read": {
+      "fields": ["id", "name", "status", "recipientCount", "updatedAt"]
+    }
+  },
   "updateProjectHealthPolicy": {
     "body": {
-      "version": 0,
+      "version": 4,
       "enabled": true,
-      "threshold": 0,
-      "connectionAction": "none",
-      "slowDownMps": 0,
+      "threshold": 60,
+      "connectionAction": "slow_down",
+      "slowDownMps": 1,
       "emailNotification": true,
       "webhookNotification": true
+    },
+    "read": {
+      "fields": [
+        "enabled",
+        "threshold",
+        "connectionAction",
+        "slowDownMps",
+        "version"
+      ]
     }
   },
   "updateProjectHealthPolicySettings": {
@@ -894,14 +2051,48 @@
       "webhookNotification": true
     }
   },
-  "updateProjectInsuranceEvidence": { "body": { "enabled": true } },
-  "updateProjectSafeMode": { "body": {} },
+  "updateProjectInsuranceEvidence": {
+    "body": { "enabled": true },
+    "read": { "fields": ["projectId", "enabled", "banInsuranceIncluded"] }
+  },
+  "updateProjectSafeMode": {
+    "body": {
+      "presence": "online_hours",
+      "typing": "before_text",
+      "onlineStart": 7,
+      "onlineEnd": 18
+    },
+    "read": {
+      "fields": [
+        "ceiling.presence",
+        "ceiling.typing",
+        "ceiling.onlineStart",
+        "ceiling.onlineEnd",
+        "entitled"
+      ]
+    }
+  },
   "updateProjectSafeModeCeiling": { "body": {} },
   "updateProjectSignalCustody": {
     "body": { "expectedRevision": 0, "signalModeDefault": "standard" }
   },
-  "updateProjectTemplate": { "body": {} },
-  "updateProjectWarmupPlan": { "body": {} },
+  "updateProjectTemplate": {
+    "body": {
+      "sampleValues": { "name": "Leo", "date": "March 12", "time": "16:00" }
+    },
+    "read": { "fields": ["id", "name", "status", "updatedAt"] }
+  },
+  "updateProjectWarmupPlan": {
+    "body": { "enabled": true, "warmupDays": 14, "dailyStart": 20 },
+    "read": {
+      "fields": [
+        "plan.enabled",
+        "plan.warmupDays",
+        "plan.dailyStart",
+        "ceiling"
+      ]
+    }
+  },
   "updateProjectWarmupPlanSettings": { "body": {} },
   "updateProjectWebhook": { "body": {} },
   "updateQuickLinkSettings": { "body": {} },
@@ -916,9 +2107,24 @@
   },
   "updateTeamWebhook": { "body": {} },
   "updateVoiceAudio": { "body": {} },
-  "updateWebhook": { "body": {} },
+  "updateWebhook": {
+    "body": {
+      "events": [
+        "message.received",
+        "message.ack",
+        "message.failed",
+        "connection.status"
+      ],
+      "enabled": true
+    },
+    "read": { "fields": ["id", "url", "enabled", "format"] }
+  },
   "uploadEncryptedMedia": {
-    "query": { "type": "image", "fileEncSha256": "example" }
+    "query": {
+      "type": "image",
+      "fileEncSha256": "zAupuguaX0AgKh3euldg5hFk0DcsRxPwmCmw3zMxvNo="
+    },
+    "read": { "fields": ["url", "directPath", "handle", "size"] }
   },
   "uploadFlow": {
     "body": {
@@ -927,24 +2133,81 @@
     }
   },
   "verifyVoiceProviderCredential": {},
-  "voipAcceptCall": { "body": {} },
-  "voipAddParticipant": { "body": { "to": "+15550100" } },
-  "voipCreateCallLink": { "body": { "connection": "example" } },
-  "voipLeaveCall": { "body": { "connectionId": "conn_0123456789" } },
-  "voipPlaceCall": { "body": "example" },
-  "voipPreviewCallLink": {
-    "body": { "connection": "example", "token": "example" }
+  "voipAcceptCall": {
+    "body": { "video": false, "exclusive": true, "participant": "agent-7" }
   },
-  "voipRejectCall": { "body": {} },
+  "voipAddParticipant": {
+    "body": { "to": "+12025550147" },
+    "read": { "fields": ["id", "phoneNumber", "state", "audioMuted", "video"] }
+  },
+  "voipCreateCallLink": {
+    "body": { "connection": "support", "video": true },
+    "read": { "fields": ["connection", "url", "video"] }
+  },
+  "voipLeaveCall": {
+    "body": {
+      "connectionId": "{{mediaConnectionId}}",
+      "participant": "agent-7"
+    },
+    "read": { "fields": ["success", "message"] }
+  },
+  "voipPlaceCall": {
+    "body": {
+      "connection": "support",
+      "to": "+12025550123",
+      "video": false,
+      "exclusive": true,
+      "participant": "agent-7"
+    },
+    "read": { "fields": ["callId", "connection", "video"] }
+  },
+  "voipPreviewCallLink": {
+    "body": {
+      "connection": "support",
+      "token": "{{callLinkToken}}",
+      "video": true
+    },
+    "read": {
+      "fields": [
+        "connection",
+        "video",
+        "approvalRequired",
+        "isAdmin",
+        "creator.phoneNumber"
+      ]
+    }
+  },
+  "voipRejectCall": {
+    "body": { "participant": "agent-7" },
+    "read": { "fields": ["success", "message"] }
+  },
   "voipReportCallDiagnostics": {
     "body": {
       "kind": "quality",
-      "connectionId": "conn_0123456789",
-      "quality": {}
-    }
+      "connectionId": "{{mediaConnectionId}}",
+      "participant": "agent-7",
+      "client": {
+        "sdk": "@polymorfa/sdk",
+        "version": "0.1.0",
+        "platform": "browser"
+      },
+      "quality": {
+        "rttMs": 84,
+        "jitterMs": 6,
+        "packetsLost": 12,
+        "packetsReceived": 4810,
+        "audioCodec": "audio/opus",
+        "candidateType": "srflx",
+        "reconnects": 0
+      }
+    },
+    "read": { "fields": ["success", "message"] }
   },
-  "voipRingParticipant": { "body": { "to": "+15550100" } },
-  "voipTeardown": {},
+  "voipRingParticipant": {
+    "body": { "to": "+12025550147" },
+    "read": { "fields": ["success", "message"] }
+  },
+  "voipTeardown": { "read": { "fields": ["success", "message"] } },
   "withdrawFeatureTerms": {
     "body": {
       "scope": { "kind": "team", "id": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }

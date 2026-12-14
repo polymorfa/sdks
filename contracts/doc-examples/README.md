@@ -13,6 +13,50 @@ request the customer guides make. The docs site and the Console show them.
 Rebuild with `node scripts/doc-examples-cases.mjs`, then run each language
 generator in `scripts/doc-examples/<language>/`.
 
+## Writing a request
+
+Every request belongs to one fictional business, Aurora Coffee, which sends order
+updates, appointment reminders and support replies. An entry in `requests.json`
+has these optional keys:
+
+| Key              | Contents                                                                                                                                      |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pathParams`     | Values the customer chooses, such as a template name. Any other path parameter becomes a placeholder named after the thing: `{{campaignId}}`. |
+| `query`          | The filters and page size a customer would send.                                                                                              |
+| `body`           | The fields that make the example useful. Leave out rare and deprecated ones.                                                                  |
+| `idempotencyKey` | A key named after the business action, only when the operation accepts one.                                                                   |
+| `read`           | What to change in the detected `read`. Usually only `fields`.                                                                                 |
+
+- An ID from an earlier call is a placeholder: `{{messageId}}`. It stands for a
+  valid value, so the script checks the rest of the request around it. Two IDs of
+  the same kind are numbered: `{{productId1}}`, `{{productId2}}`.
+- A secret the customer supplies is a placeholder: `{{webhookSecret}}`.
+- Phone numbers are in `+1 202 555 01xx`. Domains are `example.com`.
+
+## What `read` means
+
+`read` lists two to six response fields that a developer needs next, or fewer
+when the response has fewer.
+
+| Key      | Contents                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------- |
+| `status` | The success status.                                                                         |
+| `kind`   | `object`, `list`, `empty` for no body, or a content type for a response that is not JSON.   |
+| `at`     | Where the object or the array is, from the response root: `data`, `data.products` or `""`.  |
+| `fields` | Fields of the object, or of each list item. A list of plain values has no fields.           |
+| `next`   | Only on a list with more pages: where the next page's cursor is, such as `page.nextCursor`. |
+
+A field can be a dotted path when the value sits in a nested object, for example
+`conversation.id` or `effective.presence`. Any part of the path can be null or
+absent in a real response, so a program guards each step. `next` is optional to
+use: a program may print it or page with it.
+
+`read` never holds a secret, token or key value. For an operation that creates
+one, it has the ID, prefix or expiry instead, and the program never prints the
+secret. A pairing or QR code is there to be shown to the person who links the
+phone, so a program may print it. The script rejects a field that is not in the
+response schema or that looks like a secret.
+
 ## What a program looks like
 
 - A complete file that a reader can save and run: imports, client, call, output.
@@ -64,7 +108,9 @@ and idempotency key equal the case.
       }
     }
   },
-  "omitted": { "someOperation": "Why the published package cannot make this request." }
+  "omitted": {
+    "someOperation": "Why the published package cannot make this request."
+  }
 }
 ```
 

@@ -84,75 +84,171 @@ function draftValue(spec, schema, depth = 0) {
   return "example";
 }
 
-/** Response fields worth printing: what the reader needs next, from the success schema. */
-function readable(entry) {
+/** Values a program must not print, whatever the response calls them. */
+export const SECRET =
+  /secret|password|credential|signature|(^|[a-z])tokens?$|^ticket$|(private|media|api|encryption|signing|stream)key|uploadurl|base64|b64/i;
+const PREFERRED = [
+  "id",
+  "name",
+  "subject",
+  "status",
+  "state",
+  "url",
+  "phoneNumber",
+  "phone",
+  "connection",
+  "type",
+  "kind",
+  "category",
+  "enabled",
+  "revision",
+  "version",
+  "operationId",
+  "total",
+  "count",
+  "createdAt",
+  "expiresAt",
+  "updatedAt",
+];
+const PAGING =
+  /^(next|previous|prev)?_?cursor$|^has(More|Next)|^success$|^total$|^limit$/i;
+const typesOf = (node) => [node.type].flat();
+const isScalar = (node) =>
+  !node.oneOf &&
+  (node.enum !== undefined ||
+    node.const !== undefined ||
+    typesOf(node).some((type) =>
+      ["string", "integer", "number", "boolean"].includes(type),
+    ));
+const isArray = (node) => typesOf(node).includes("array");
+const propertiesOf = (spec, node) =>
+  Object.entries(node?.properties ?? {}).map(([name, value]) => [
+    name,
+    flatten(spec, value),
+  ]);
+
+/** Up to four scalar fields: the preferred names first, then the required ones. */
+function scalars(spec, node) {
+  const fields = propertiesOf(spec, node)
+    .filter(
+      ([name, value]) =>
+        isScalar(value) && !value.deprecated && !SECRET.test(name),
+    )
+    .map(([name]) => name)
+    .filter((name, _, all) => name !== "success" || all.length <= 2);
+  return [
+    ...PREFERRED.filter((name) => fields.includes(name)),
+    ...fields.filter(
+      (name) =>
+        !PREFERRED.includes(name) && (node.required ?? []).includes(name),
+    ),
+    ...fields.filter(
+      (name) =>
+        !PREFERRED.includes(name) && !(node.required ?? []).includes(name),
+    ),
+  ].slice(0, 4);
+}
+/** The schema a dotted path names, starting at the response root. */
+function schemaAt(spec, root, path) {
+  return path
+    .split(".")
+    .filter(Boolean)
+    .reduce((node, name) => {
+      for (const part of [node, ...(node?.oneOf ?? []), ...(node?.anyOf ?? [])])
+        if (flatten(spec, part).properties?.[name])
+          return flatten(spec, flatten(spec, part).properties[name]);
+      return undefined;
+    }, root);
+}
+/** Where the next page's cursor is, from the response root. */
+function cursorAt(spec, envelope, at) {
+  const places = ["", "page", "pagination", at.split(".")[0]];
+  for (const place of [...new Set(places)])
+    for (const name of ["nextCursor", "next", "cursors.after"]) {
+      const path = [place, name].filter(Boolean).join(".");
+      const found = schemaAt(spec, envelope, path);
+      if (found && isScalar(found)) return path;
+    }
+  return undefined;
+}
+function responseOf(entry) {
   const spec = specs[entry.family];
   const responses = operationOf(entry).responses;
   const status = Object.keys(responses).find((code) => /^2/.test(code));
   const content = deref(spec, responses[status])?.content ?? {};
-  const schema = content["application/json"]?.schema;
+  return {
+    spec,
+    status,
+    content,
+    schema: content["application/json"]?.schema,
+  };
+}
+
+/** Response fields worth printing: what the reader needs next, from the success schema. */
+function readable(entry) {
+  const { spec, status, content, schema } = responseOf(entry);
   if (!schema) return { status, kind: Object.keys(content)[0] ?? "empty" };
   const envelope = flatten(spec, schema);
-  const PREFERRED = [
-    "id",
-    "name",
-    "status",
-    "state",
-    "url",
-    "token",
-    "operationId",
-    "createdAt",
-    "total",
-    "count",
-    "enabled",
-  ];
-  const scalars = (node) => {
-    const fields = Object.entries(node.properties ?? {})
-      .filter(([, value]) => {
-        const resolved = flatten(spec, value);
-        const types = [resolved.type].flat();
-        return (
-          !resolved.oneOf &&
-          types.some((t) =>
-            ["string", "integer", "number", "boolean"].includes(t),
-          )
-        );
-      })
-      .map(([name]) => name);
-    return [
-      ...PREFERRED.filter((name) => fields.includes(name)),
-      ...fields.filter(
-        (name) =>
-          !PREFERRED.includes(name) && (node.required ?? []).includes(name),
-      ),
-    ].slice(0, 3);
+  const list = (at, node) => {
+    const next = cursorAt(spec, envelope, at);
+    return {
+      status,
+      kind: "list",
+      at,
+      fields: scalars(spec, flatten(spec, node.items)),
+      ...(next ? { next } : {}),
+    };
   };
   const base = envelope.properties?.data ? "data" : "";
   const data = base ? flatten(spec, envelope.properties.data) : envelope;
-  if ([data.type].flat().includes("array"))
-    return {
-      status,
-      kind: "list",
-      at: base,
-      fields: scalars(flatten(spec, data.items)),
-    };
-  const listed = Object.entries(data.properties ?? {}).find(
+  if (isArray(data)) return list(base, data);
+  // A list is an object whose only purpose is to carry one array of records: the
+  // operation says so, or nothing but paging fields stands beside the array.
+  const arrays = propertiesOf(spec, data).filter(
     ([, value]) =>
-      [flatten(spec, value).type].flat().includes("array") &&
-      flatten(spec, flatten(spec, value).items).properties,
+      isArray(value) && flatten(spec, flatten(spec, value).items).properties,
+  );
+  const beside = propertiesOf(spec, data).filter(
+    ([name, value]) => isScalar(value) && !PAGING.test(name),
   );
   if (
-    listed &&
-    (data.required ?? []).includes(listed[0]) &&
-    scalars(data).length < 2
+    arrays.length &&
+    (/^(list|search)[A-Z]/.test(entry.operationId) || !beside.length)
   )
-    return {
-      status,
-      kind: "list",
-      at: [base, listed[0]].filter(Boolean).join("."),
-      fields: scalars(flatten(spec, flatten(spec, listed[1]).items)),
-    };
-  return { status, kind: "object", at: base, fields: scalars(data) };
+    return list([base, arrays[0][0]].filter(Boolean).join("."), arrays[0][1]);
+  return { status, kind: "object", at: base, fields: scalars(spec, data) };
+}
+/** The detected fields with the request's own choices on top, checked against the schema. */
+function readOf(entry, override, report) {
+  const result = { ...readable(entry), ...override };
+  if (result.next === null) delete result.next;
+  if (!("fields" in result)) return result;
+  const { spec, schema } = responseOf(entry);
+  const root = flatten(spec, schema);
+  const found = schemaAt(spec, root, result.at);
+  const node =
+    result.kind === "list" ? flatten(spec, found?.items ?? {}) : found;
+  if (result.kind === "list" && !(found && isArray(found)))
+    report(`read: ${result.at || "the response"} is not a list`);
+  for (const field of result.fields) {
+    const value = schemaAt(spec, node, field);
+    if (!value) report(`read: the response has no field ${field}`);
+    else if (!isScalar(value)) report(`read: ${field} is not a single value`);
+    if (SECRET.test(field)) report(`read: ${field} looks like a secret`);
+  }
+  if (result.next && !schemaAt(spec, root, result.next))
+    report(`read: the response has no field ${result.next}`);
+  return result;
+}
+/** `{id}` after `/campaigns/` is a campaign ID, so the placeholder says so. */
+function placeholderName(path, name) {
+  if (name === "group") return "groupId";
+  if (name === "conversation") return "conversationId";
+  if (name !== "id") return name;
+  const parts = path.split("/");
+  const owner = parts[parts.indexOf("{id}") - 1];
+  const singular = owner.replace(/s$/, "");
+  return `${singular.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase())}Id`;
 }
 
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -192,12 +288,27 @@ const components = Object.fromEntries(
     convert(spec.components),
   ]),
 );
+/** Values that fit the patterns the contract puts on IDs, names and hashes. */
+const SAMPLES = [
+  "739182640518203",
+  "+12025550123",
+  "ql_0c1d8f2a3b4c5d6e7f80",
+  "order_ready",
+  "ORDER_READY",
+  `${"A".repeat(43)}=`,
+  "a".repeat(64),
+  "WXYZ-2345",
+];
 const PLACEHOLDER = /^\{\{[A-Za-z0-9_]+\}\}$/;
 /** A placeholder stands for a value the reader supplies, so it is checked as a valid value of its schema. */
 const concrete = (spec, schema, value) => {
-  if (typeof value === "string" && PLACEHOLDER.test(value))
-    return draftValue(spec, schema ?? {});
   const node = flatten(spec, schema ?? {});
+  if (typeof value === "string" && PLACEHOLDER.test(value))
+    return (
+      (node.pattern &&
+        SAMPLES.find((sample) => new RegExp(node.pattern, "u").test(sample))) ||
+      draftValue(spec, node)
+    );
   if (Array.isArray(value))
     return value.map((item) => concrete(spec, node.items, item));
   if (value && typeof value === "object")
@@ -275,6 +386,22 @@ export function problems(entry, request) {
       found.push(`${label}: ${ajv.errorsText(errors).slice(0, 400)}`);
   };
   const parameters = parametersOf(entry);
+  for (const [name, value] of Object.entries(request.pathParams ?? {})) {
+    const parameter = parameters.find(
+      (item) => item.in === "path" && item.name === name,
+    );
+    if (!parameter) found.push(`unknown path parameter ${name}`);
+    // A value with a placeholder inside it is only complete once the reader fills it in.
+    else if (!String(value).includes("{{"))
+      check(
+        parameter.schema,
+        /^\d+$/.test(value) &&
+          typesOf(flatten(spec, parameter.schema)).includes("integer")
+          ? Number(value)
+          : value,
+        `path ${name}`,
+      );
+  }
   for (const parameter of parameters.filter((item) => item.in === "query")) {
     if (parameter.required && !(parameter.name in (request.query ?? {})))
       found.push(`missing query ${parameter.name}`);
@@ -296,7 +423,7 @@ export function problems(entry, request) {
   return found;
 }
 
-function build() {
+export function build() {
   const requests = read(`${DIR}/requests.json`);
   const guides = read(`${DIR}/guides.json`);
   const errors = [],
@@ -331,7 +458,8 @@ function build() {
       pathParams: Object.fromEntries(
         names.map((name) => [
           name,
-          request.pathParams?.[name] ?? `{{${name}}}`,
+          request.pathParams?.[name] ??
+            `{{${placeholderName(entry.path, name)}}}`,
         ]),
       ),
       query: request.query ?? {},
@@ -341,7 +469,11 @@ function build() {
       ...(request.idempotencyKey
         ? { idempotencyKey: request.idempotencyKey }
         : {}),
-      read: request.read ?? readable(entry),
+      read: readOf(
+        entry,
+        request.read ?? requests[entry.operationId]?.read,
+        (problem) => errors.push(`${id}: ${problem}`),
+      ),
       ...extra,
     });
   };
