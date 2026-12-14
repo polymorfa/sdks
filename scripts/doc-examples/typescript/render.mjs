@@ -40,13 +40,22 @@ export class Unsupported extends Error {}
 
 /** A timestamp in a number is unreadable, so write the date it stands for. */
 function timestamp(name, value) {
-  if (!/(At|Ts|After|Before|timestamp)$/.test(name)) return undefined;
+  if (!/(At|Ts|After|Before|timestamp|^start|^end)$/.test(name))
+    return undefined;
   const isSeconds = value > 1e9 && value < 1e10;
   if (!isSeconds && !(value > 1e12 && value < 1e13)) return undefined;
   const date = new Date(isSeconds ? value * 1000 : value);
   if (date.getUTCMilliseconds()) return undefined;
   const text = `Date.parse("${date.toISOString().replace(".000Z", "Z")}")`;
   return isSeconds ? `${text} / 1000` : text;
+}
+
+/** Text of several lines is written as lines. */
+function quoted(text) {
+  const lines = text.split("\n");
+  return lines.length > 2
+    ? `[${lines.map((line) => JSON.stringify(line)).join(", ")}].join("\\n")`
+    : JSON.stringify(text);
 }
 
 /** Base64 of readable text is written as that text. */
@@ -56,19 +65,14 @@ function encodedText(name, value) {
   const readable = text && /^[\x20-\x7e\n\r\t]+$/.test(text);
   if (!readable || Buffer.from(text).toString("base64") !== value)
     return undefined;
-  const lines = text.match(/[^\n]*\n|[^\n]+$/g);
-  const source =
-    lines.length > 1
-      ? `[${[...text.replace(/\n$/, "").split("\n"), ...(text.endsWith("\n") ? [""] : [])].map((line) => JSON.stringify(line)).join(", ")}].join("\\n")`
-      : JSON.stringify(text);
-  return `Buffer.from(${source}).toString("base64")`;
+  return `Buffer.from(${quoted(text)}).toString("base64")`;
 }
 
 export function literal(value, name = "") {
   if (typeof value === "number")
     return timestamp(name, value) ?? JSON.stringify(value);
   if (typeof value === "string")
-    return encodedText(name, value) ?? JSON.stringify(value);
+    return encodedText(name, value) ?? quoted(value);
   if (Array.isArray(value))
     return `[${value.map((item) => literal(item, name)).join(", ")}]`;
   if (value && typeof value === "object")
@@ -371,8 +375,13 @@ function printItem(sdk, item, type, wanted) {
   if (sdk.isScalar(type)) return `console.log(${item});`;
   const fields = readable(sdk, { source: item, type }, wanted);
   if (!fields.length) return undefined;
-  const [first, ...rest] = fields;
-  const heading = `${title(words(item))} \${${first.source}}`;
+  // A yes or no value does not identify an item.
+  const isNamed = !(
+    sdk.isBoolean(fields[0].type) && !sdk.isString(fields[0].type)
+  );
+  const rest = isNamed ? fields.slice(1) : fields;
+  const heading =
+    title(words(item)) + (isNamed ? ` \${${fields[0].source}}` : "");
   if (!rest.length) return `console.log(\`${heading}\`);`;
   const details = rest.map(
     ({ path, source, isOptional }) =>
@@ -437,10 +446,8 @@ function printResponse(sdk, method, example, noun) {
     ];
   }
 
-  let node =
-    locate(sdk, root, read.at ?? "") ??
-    (read.kind === "list" ? follow(sdk, root, "items") : undefined) ??
-    root;
+  const items = read.kind === "list" && follow(sdk, root, "items");
+  let node = items || (locate(sdk, root, read.at ?? "") ?? root);
   if (sdk.element(node.type)) {
     const statement = loop(sdk, node, noun, wanted);
     return statement ? [statement, ...showCursor] : status;
@@ -493,12 +500,9 @@ function printResponse(sdk, method, example, noun) {
   const name = isSummary ? "result" : variable(noun);
   const isNullable = sdk.isNullable(node.type);
   const lines = [];
-  // `success: true` says nothing that the call did not already say.
   const isMessage = fields.every(({ path }) =>
     /^(success|message)$/.test(path),
   );
-  if (isMessage && fields.length > 1)
-    fields = fields.filter(({ path }) => path === "message");
   if (
     (fields.length > 1 && !isMessage && node.source !== "response") ||
     isNullable
@@ -512,8 +516,9 @@ function printResponse(sdk, method, example, noun) {
     }));
     node = { source: name, type };
   }
+  const hasOwnId = fields.some(({ path }) => path === `${noun}Id`);
   const prints = fields.map(({ path, source }) => {
-    const text = title(label(path === "id" ? `${noun}Id` : path));
+    const text = title(label(path === "id" && !hasOwnId ? `${noun}Id` : path));
     return `console.log(${JSON.stringify(`${text}:`)}, ${source});`;
   });
   const secret = [node, root]

@@ -6,6 +6,7 @@ const VERBS =
 
 // The resource name is not always the thing it returns.
 const RESOURCES = {
+  audio: "asset",
   voip: "call",
   media: "media",
   billing: "billing",
@@ -36,11 +37,16 @@ const METHODS = {
   "channels.reactToMessage": "reaction",
   "cloudOnboarding.advance": "signup",
   "connectionBans.listActive": "connectionBan",
+  "hybridLink.setPaused": "hybridLink",
   "connections.deleteMany": "result",
   "connections.qr": "qrCode",
   "connections.stopMany": "result",
   "events.acknowledgeStream": "receipt",
   "events.replay": "receipt",
+  "flows.endpoint": "endpointState",
+  "flows.setEndpoint": "endpointState",
+  "groups.getJoinInfo": "group",
+  "contacts.info": "user",
   "functions.deployments.promote": "function",
   "hybridLink.state": "hybridLink",
   "labels.replaceForChat": "label",
@@ -96,10 +102,11 @@ export const words = (name) =>
   name
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2")
+    .replace(/(per)(\d)/g, "$1 $2")
     .split(/[\s_]+/)
     .filter(Boolean)
     .map((word) =>
-      /^(id|url|qr|sip|api|jid|csv|lid|pin|otp|sha|bsuid|waba|iso|eu|br|ux|ok|utc|ip|e2ee|dtmf|tts|ai|ws)$/i.test(
+      /^(id|url|qr|sip|api|jid|csv|lid|pin|otp|sha|bsuid|waba|iso|eu|br|ux|ok|utc|ip|e2ee|dtmf|tts|ai|ws|uri|mime|rp)$/i.test(
         word,
       )
         ? word.toUpperCase()

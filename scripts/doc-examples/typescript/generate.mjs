@@ -6,34 +6,9 @@
 //
 // The published package is installed from the lockfile in this folder into
 // .cache/, never into the repository's node_modules.
-import { execFileSync } from "node:child_process";
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  writeFileSync,
-} from "node:fs";
-import { resolve } from "node:path";
+import { install } from "./install.mjs";
 
-const here = import.meta.dirname;
-const cache = resolve(here, ".cache");
-
-function install() {
-  const lock = readFileSync(resolve(here, "package-lock.json"), "utf8");
-  const stamp = resolve(cache, "installed-lock.json");
-  if (existsSync(stamp) && readFileSync(stamp, "utf8") === lock) return;
-  mkdirSync(cache, { recursive: true });
-  for (const name of ["package.json", "package-lock.json"])
-    copyFileSync(resolve(here, name), resolve(cache, name));
-  execFileSync("npm", ["ci", "--ignore-scripts", "--no-audit", "--no-fund"], {
-    cwd: cache,
-    stdio: ["ignore", "ignore", "inherit"],
-  });
-  writeFileSync(stamp, lock);
-}
-
-install();
+const cache = install();
 const { contractText, finish, readCases } = await import("./cases.mjs");
 const { Unsupported, render } = await import("./render.mjs");
 const { loadSdk } = await import("./sdk.mjs");
