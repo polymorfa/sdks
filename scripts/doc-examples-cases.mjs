@@ -87,6 +87,11 @@ function draftValue(spec, schema, depth = 0) {
 /** Values a program must not print, whatever the response calls them. */
 export const SECRET =
   /secret|password|credential|signature|(^|[a-z])tokens?$|^ticket$|(private|media|api|encryption|signing|stream)key|uploadurl|base64|b64/i;
+/** What is safe to read about a secret: which one it is and how long it lasts. */
+const ABOUT_SECRET =
+  /\.(id|version|prefix|createdAt|expiresAt|previousValidUntil)$/;
+export const isSecret = (field) =>
+  SECRET.test(field) && !ABOUT_SECRET.test(field);
 const PREFERRED = [
   "id",
   "name",
@@ -121,6 +126,13 @@ const isScalar = (node) =>
       ["string", "integer", "number", "boolean"].includes(type),
     ));
 const isArray = (node) => typesOf(node).includes("array");
+/** The contract names the value but says nothing about its type or its fields. */
+const isUntyped = (node) =>
+  node &&
+  !typesOf(node).some(Boolean) &&
+  !["properties", "items", "oneOf", "anyOf", "enum", "const"].some(
+    (key) => key in node,
+  );
 const propertiesOf = (spec, node) =>
   Object.entries(node?.properties ?? {}).map(([name, value]) => [
     name,
@@ -202,6 +214,9 @@ function readable(entry) {
   const base = envelope.properties?.data ? "data" : "";
   const data = base ? flatten(spec, envelope.properties.data) : envelope;
   if (isArray(data)) return list(base, data);
+  // Some Platform lists only say that `data` holds a value.
+  if (isUntyped(data) && /^list[A-Z]/.test(entry.operationId))
+    return list(base, {});
   // A list is an object whose only purpose is to carry one array of records: the
   // operation says so, or nothing but paging fields stands beside the array.
   const arrays = propertiesOf(spec, data).filter(
@@ -228,13 +243,16 @@ function readOf(entry, override, report) {
   const found = schemaAt(spec, root, result.at);
   const node =
     result.kind === "list" ? flatten(spec, found?.items ?? {}) : found;
-  if (result.kind === "list" && !(found && isArray(found)))
+  if (
+    result.kind === "list" &&
+    !(found && (isArray(found) || isUntyped(found)))
+  )
     report(`read: ${result.at || "the response"} is not a list`);
   for (const field of result.fields) {
     const value = schemaAt(spec, node, field);
     if (!value) report(`read: the response has no field ${field}`);
     else if (!isScalar(value)) report(`read: ${field} is not a single value`);
-    if (SECRET.test(field)) report(`read: ${field} looks like a secret`);
+    if (isSecret(field)) report(`read: ${field} looks like a secret`);
   }
   if (result.next && !schemaAt(spec, root, result.next))
     report(`read: the response has no field ${result.next}`);
@@ -304,7 +322,10 @@ const PLACEHOLDER = /^\{\{[A-Za-z0-9_]+\}\}$/;
 const concrete = (spec, schema, value) => {
   const node = flatten(spec, schema ?? {});
   if (typeof value === "string" && PLACEHOLDER.test(value))
+    // Two placeholders are two IDs, so a list of distinct IDs stays distinct.
     return (
+      (node.format === "uuid" &&
+        `00000000-0000-4000-8000-${createHash("sha256").update(value).digest("hex").slice(0, 12)}`) ||
       (node.pattern &&
         SAMPLES.find((sample) => new RegExp(node.pattern, "u").test(sample))) ||
       draftValue(spec, node)

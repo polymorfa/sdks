@@ -7212,7 +7212,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "state", "createdAt", "updatedAt"]
+      "fields": [
+        "id",
+        "state",
+        "totalValid",
+        "processedValid",
+        "invalidCount",
+        "completedAt"
+      ]
     }
   },
   {
@@ -7230,14 +7237,14 @@
       "dotnet": "TeamClient.AudienceProfiles.DeleteAsync",
       "rust": "TeamClient.audience_profiles.delete"
     },
-    "pathParams": { "phone": "{{phone}}" },
-    "query": { "expectedRevision": "example" },
+    "pathParams": { "phone": "+12025550123" },
+    "query": { "expectedRevision": "3" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["phone", "revision", "deleted"]
+      "fields": ["phone", "deleted", "revision"]
     }
   },
   {
@@ -7256,7 +7263,7 @@
       "rust": "TeamClient.audience_segments().delete"
     },
     "pathParams": { "segmentId": "{{segmentId}}" },
-    "query": { "expectedRevision": 1 },
+    "query": { "expectedRevision": 2 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
@@ -7300,14 +7307,14 @@
       "dotnet": "TeamClient.Audiences.DeleteMemberAsync",
       "rust": "TeamClient.audiences.delete_member"
     },
-    "pathParams": { "listId": "{{listId}}", "phone": "{{phone}}" },
+    "pathParams": { "listId": "{{listId}}", "phone": "+12025550123" },
     "query": {},
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["phone", "removed", "listId", "recipientCount"]
+      "fields": ["listId", "phone", "removed", "recipientCount"]
     }
   },
   {
@@ -7351,7 +7358,7 @@
       "rust": "TeamClient.campaigns.delete"
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
@@ -7407,7 +7414,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["removed", "connectionId"]
+      "fields": ["connectionId", "removed"]
     }
   },
   {
@@ -7429,13 +7436,13 @@
       "customerId": "{{customerId}}",
       "pairingLinkId": "{{pairingLinkId}}"
     },
-    "query": { "projectId": "example" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "createdAt", "expiresAt"]
+      "fields": ["id", "status", "revokedAt"]
     }
   },
   {
@@ -7454,7 +7461,7 @@
       "rust": "ProjectClient.flows.delete"
     },
     "pathParams": { "flowId": "{{flowId}}" },
-    "query": { "projectId": "example" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
@@ -7479,7 +7486,7 @@
       "rust": "ProjectClient.flows.delete_endpoint"
     },
     "pathParams": { "flowId": "{{flowId}}" },
-    "query": { "projectId": "example", "connectionId": "example" },
+    "query": { "projectId": "{{projectId}}", "connectionId": "orders" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
@@ -7504,10 +7511,7 @@
       "rust": "ProjectClient.functions.delete"
     },
     "pathParams": { "functionId": "{{functionId}}" },
-    "query": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "expectedRevision": 1
-    },
+    "query": { "projectId": "{{projectId}}", "expectedRevision": 2 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
@@ -7535,7 +7539,7 @@
       "functionId": "{{functionId}}",
       "versionId": "{{versionId}}"
     },
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
@@ -7579,7 +7583,7 @@
       "dotnet": "TeamClient.OptOuts.DeleteAsync",
       "rust": "TeamClient.opt_outs.delete"
     },
-    "pathParams": { "phone": "{{phone}}" },
+    "pathParams": { "phone": "+12025550123" },
     "query": {},
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
@@ -7605,11 +7609,12 @@
     },
     "query": {},
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "delete-orders-webhook-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId", "webhookId", "deleted"]
+      "fields": ["webhookId", "deleted"]
     }
   },
   {
@@ -7730,11 +7735,12 @@
     "pathParams": { "webhookId": "{{webhookId}}" },
     "query": {},
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "delete-team-webhook-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId", "webhookId", "deleted"]
+      "fields": ["webhookId", "deleted"]
     }
   },
   {
@@ -7753,13 +7759,24 @@
       "rust": "TeamClient.analytics.get"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "start": 1803859200000,
+      "end": 1804464000000
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled"]
+      "fields": [
+        "enabled",
+        "summary.outgoingMessages",
+        "summary.incomingMessages",
+        "summary.sendFailureRate",
+        "summary.engagement.replyRate",
+        "summary.averageBusinessResponseMs"
+      ]
     }
   },
   {
@@ -7778,7 +7795,12 @@
       "rust": "TeamClient.analytics.metrics"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "windowHours": 24,
+      "segments": "true",
+      "format": "openmetrics"
+    },
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "text/plain" }
   },
@@ -7804,7 +7826,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "state", "createdAt", "updatedAt"]
+      "fields": [
+        "id",
+        "state",
+        "totalValid",
+        "processedValid",
+        "invalidCount",
+        "completedAt"
+      ]
     }
   },
   {
@@ -7823,13 +7852,13 @@
       "rust": "TeamClient.audience_profiles.list"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "tag": "loyalty", "phonePrefix": "+1202", "limit": 50 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "phone", "revision", "createdAt"],
+      "fields": ["id", "phone", "revision", "updatedAt"],
       "next": "page.nextCursor"
     }
   },
@@ -7848,14 +7877,14 @@
       "dotnet": "TeamClient.AudienceProfiles.RetrieveAsync",
       "rust": "TeamClient.audience_profiles.retrieve"
     },
-    "pathParams": { "phone": "{{phone}}" },
+    "pathParams": { "phone": "+12025550123" },
     "query": {},
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "phone", "revision", "createdAt"]
+      "fields": ["id", "phone", "revision", "updatedAt"]
     }
   },
   {
@@ -7873,14 +7902,14 @@
       "dotnet": "TeamClient.AudienceProfiles.ListConsentAsync",
       "rust": "TeamClient.audience_profiles.list_consent"
     },
-    "pathParams": { "phone": "{{phone}}" },
-    "query": {},
+    "pathParams": { "phone": "+12025550123" },
+    "query": { "limit": 20 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "createdAt", "profileRevision", "purpose"],
+      "fields": ["id", "allowed", "source", "reference", "assertedAt"],
       "next": "page.nextCursor"
     }
   },
@@ -7900,13 +7929,13 @@
       "rust": "TeamClient.audience_segments().list"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "limit": 50 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "name", "revision", "createdAt"],
+      "fields": ["id", "name", "revision", "rules.match", "updatedAt"],
       "next": "page.nextCursor"
     }
   },
@@ -7932,7 +7961,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "revision", "createdAt"]
+      "fields": ["id", "name", "revision", "rules.match", "updatedAt"]
     }
   },
   {
@@ -7958,10 +7987,11 @@
       "kind": "object",
       "at": "data",
       "fields": [
-        "revision",
         "matchedCount",
+        "eligibleCount",
         "optedOutCount",
-        "consentWithheldCount"
+        "consentWithheldCount",
+        "evaluatedAt"
       ]
     }
   },
@@ -7983,7 +8013,7 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
   },
   {
     "id": "getAudience",
@@ -8021,7 +8051,7 @@
       "rust": "TeamClient.audiences.list_members"
     },
     "pathParams": { "listId": "{{listId}}" },
-    "query": {},
+    "query": { "limit": 100 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
@@ -8049,7 +8079,7 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
   },
   {
     "id": "listConnectionBans",
@@ -8069,7 +8099,7 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
   },
   {
     "id": "listActiveConnectionBans",
@@ -8089,7 +8119,7 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
   },
   {
     "id": "listBanSafeClaims",
@@ -8107,13 +8137,24 @@
       "rust": "TeamClient.ban_safe.list_claims"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "status": "approved",
+      "limit": 25
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "phoneNumber", "connection"],
+      "fields": [
+        "id",
+        "status",
+        "connection",
+        "verdict",
+        "amountCents",
+        "createdAt"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -8139,7 +8180,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "phoneNumber", "connection"]
+      "fields": [
+        "id",
+        "status",
+        "connection",
+        "verdict",
+        "amountCents",
+        "createdAt"
+      ]
     }
   },
   {
@@ -8158,13 +8206,19 @@
       "rust": "TeamClient.ban_safe.list_collection"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "projectId": "{{projectId}}", "limit": 50 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["connection", "connectionId", "projectId"],
+      "fields": [
+        "connection",
+        "collection.state",
+        "collection.latestReceivedAt",
+        "collection.freshUntil",
+        "collection.partial"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -8184,13 +8238,20 @@
       "rust": "TeamClient.ban_safe.list_enforcement"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "projectId": "{{projectId}}", "rung": "throttle", "limit": 50 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["state", "phoneNumber", "connection", "connectionId"],
+      "fields": [
+        "connection",
+        "rung",
+        "reason",
+        "throughputPerMinute",
+        "eligibleLiftAt",
+        "liftRequires"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -8210,13 +8271,19 @@
       "rust": "TeamClient.ban_safe.list_findings"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "connection": "support",
+      "status": "open",
+      "severity": "critical",
+      "limit": 25
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "phoneNumber", "connection"],
+      "fields": ["id", "title", "severity", "status", "fix", "lastSeenAt"],
       "next": "page.nextCursor"
     }
   },
@@ -8236,13 +8303,20 @@
       "rust": "TeamClient.ban_safe.list_health"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "projectId": "{{projectId}}", "limit": 50 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["phoneNumber", "connection", "connectionId", "projectId"],
+      "fields": [
+        "connection",
+        "health",
+        "band",
+        "mostLikelyHealthState",
+        "enforcement.rung",
+        "healthEvaluatedAt"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -8262,13 +8336,18 @@
       "rust": "TeamClient.ban_safe.list_health_actions"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "connection": "support",
+      "status": "succeeded",
+      "limit": 25
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "connection", "createdAt"],
+      "fields": ["id", "action", "status", "health", "threshold", "createdAt"],
       "next": "page.nextCursor"
     }
   },
@@ -8294,7 +8373,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["health", "band", "healthSource", "healthEstimatorVersion"]
+      "fields": [
+        "health",
+        "band",
+        "mostLikelyHealthState",
+        "warmup.sentToday",
+        "warmup.allowance",
+        "liftRequires"
+      ]
     }
   },
   {
@@ -8313,13 +8399,13 @@
       "rust": "TeamClient.ban_safe.list_health_history"
     },
     "pathParams": { "connection": "{{connection}}" },
-    "query": {},
+    "query": { "since": "2027-03-01T00:00:00Z", "limit": 168 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data.points",
-      "fields": ["health", "band", "healthSource", "healthEstimatorVersion"]
+      "fields": ["health", "band", "mostLikelyHealthState", "healthEvaluatedAt"]
     }
   },
   {
@@ -8338,13 +8424,17 @@
       "rust": "TeamClient.ban_safe.list_incidents"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "connection": "support",
+      "limit": 25
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "phoneNumber", "connection", "kind"],
+      "fields": ["id", "kind", "resolution", "startedAt", "endsAt", "claimId"],
       "next": "page.nextCursor"
     }
   },
@@ -8370,7 +8460,7 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["kind", "key", "label", "group"]
+      "fields": ["key", "label", "group", "unit", "description"]
     }
   },
   {
@@ -8395,7 +8485,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["connection", "connectionId", "projectId"]
+      "fields": [
+        "connection",
+        "collection.state",
+        "collection.latestReceivedAt",
+        "snapshot.bucketStart",
+        "snapshot.partial"
+      ]
     }
   },
   {
@@ -8414,13 +8510,17 @@
       "rust": "TeamClient.ban_safe.list_telemetry_history"
     },
     "pathParams": { "connection": "{{connection}}" },
-    "query": {},
+    "query": {
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "limit": 20
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["bucketStart", "flushedAt", "receivedAt", "partial"],
+      "fields": ["bucketStart", "receivedAt", "partial", "recordVersion"],
       "next": "page.nextCursor"
     }
   },
@@ -8459,14 +8559,21 @@
       "dotnet": "TeamClient.Billing.GetResourceControlsAsync",
       "rust": "TeamClient.billing.get_resource_controls"
     },
-    "pathParams": { "scope": "{{scope}}", "resourceId": "{{resourceId}}" },
+    "pathParams": { "scope": "customer", "resourceId": "{{customerId}}" },
     "query": {},
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["priority", "priorityRevision"]
+      "fields": [
+        "budget.name",
+        "budget.limitCredits",
+        "budget.spentCredits",
+        "budget.revision",
+        "priority",
+        "priorityRevision"
+      ]
     }
   },
   {
@@ -8485,13 +8592,20 @@
       "rust": "TeamClient.billing.get_limits"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["checkedAt", "periodStart", "periodEnd", "todayCredits"]
+      "kind": "list",
+      "at": "data.budgets",
+      "fields": [
+        "scope",
+        "name",
+        "limitCredits",
+        "spentCredits",
+        "reservedCredits",
+        "revision"
+      ]
     }
   },
   {
@@ -8512,7 +8626,7 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
   },
   {
     "id": "getBillingPriorities",
@@ -8530,13 +8644,13 @@
       "rust": "TeamClient.billing.get_priorities"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "scope": "project" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["revision"]
+      "kind": "list",
+      "at": "data.projects",
+      "fields": ["id", "name", "priority"]
     }
   },
   {
@@ -8557,7 +8671,7 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
   },
   {
     "id": "listUsageMeters",
@@ -8577,7 +8691,7 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
   },
   {
     "id": "listCallOptOuts",
@@ -8595,13 +8709,13 @@
       "rust": "TeamClient.call_opt_outs.list"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "limit": 100 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "phoneNumber", "createdAt", "bsuid"],
+      "fields": ["id", "phoneNumber", "bsuid", "note", "source", "createdAt"],
       "next": "page.nextCursor"
     }
   },
@@ -8627,7 +8741,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "updatedAt", "optOutCount"]
+      "fields": ["optOutCount", "revision", "updatedAt"]
     }
   },
   {
@@ -8652,7 +8766,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "updatedAt", "policy", "retentionDays"]
+      "fields": ["policy", "retentionDays", "revision", "updatedAt"]
     }
   },
   {
@@ -8671,13 +8785,27 @@
       "rust": "TeamClient.calls.list"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "connectionId": "support",
+      "direction": "inbound",
+      "outcome": "missed",
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "limit": 50
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["state", "callId", "projectId", "connectionId"],
+      "fields": [
+        "callId",
+        "direction",
+        "outcome",
+        "startedAt",
+        "durationSeconds"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -8697,13 +8825,20 @@
       "rust": "TeamClient.calls.retrieve"
     },
     "pathParams": { "callId": "{{callId}}" },
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
-      "kind": "list",
-      "at": "data.participants",
-      "fields": ["id", "state", "updatedAt", "firstSeenAt"]
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "call.callId",
+        "call.direction",
+        "call.state",
+        "call.startedAt",
+        "call.durationSeconds",
+        "telemetry.status"
+      ]
     }
   },
   {
@@ -8722,7 +8857,14 @@
       "rust": "TeamClient.calls.export"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "connectionId": "support",
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "format": "csv",
+      "limit": 1000
+    },
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "text/csv" }
   },
@@ -8742,13 +8884,26 @@
       "rust": "TeamClient.calls.stats"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "direction": "inbound",
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "groupBy": "day",
+      "timezone": "America/New_York"
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["since", "until", "timezone", "groupBy"]
+      "fields": [
+        "totals.calls",
+        "totals.answered",
+        "totals.missed",
+        "totals.answerRate",
+        "totals.averageDurationSeconds"
+      ]
     }
   },
   {
@@ -8767,13 +8922,13 @@
       "rust": "TeamClient.campaigns.get_reply_flow"
     },
     "pathParams": { "replyFlowId": "{{replyFlowId}}" },
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "revision", "createdAt"]
+      "fields": ["id", "flowKey", "name", "revision", "createdAt"]
     }
   },
   {
@@ -8794,7 +8949,12 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": ["launchApproval.recipientThreshold"]
+    }
   },
   {
     "id": "getCampaignFrequencyCap",
@@ -8818,7 +8978,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "updatedAt", "teamId", "maxPer24Hours"]
+      "fields": ["maxPer24Hours", "maxPer7Days", "revision", "updatedAt"]
     }
   },
   {
@@ -8837,13 +8997,20 @@
       "rust": "TeamClient.campaigns.list"
     },
     "pathParams": {},
-    "query": { "projectId": "example" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "recipientCount",
+        "deliveredCount",
+        "scheduledAt"
+      ]
     }
   },
   {
@@ -8862,13 +9029,20 @@
       "rust": "TeamClient.campaigns.retrieve"
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "recipientCount",
+        "deliveredCount",
+        "failedCount"
+      ]
     }
   },
   {
@@ -8887,13 +9061,20 @@
       "rust": "TeamClient.campaigns.analytics"
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["campaignId", "recipientCount", "sentCount", "deliveredCount"]
+      "fields": [
+        "sentCount",
+        "deliveredCount",
+        "readCount",
+        "respondedCount",
+        "responseRate",
+        "failedCount"
+      ]
     }
   },
   {
@@ -8912,13 +9093,20 @@
       "rust": "TeamClient.campaigns.list_launch_approvals"
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "operationId", "expiresAt"]
+      "fields": [
+        "id",
+        "action",
+        "status",
+        "recipientCount",
+        "requestedAt",
+        "expiresAt"
+      ]
     }
   },
   {
@@ -8937,7 +9125,7 @@
       "rust": "TeamClient.campaigns.conversions"
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
@@ -8945,7 +9133,8 @@
       "at": "data",
       "fields": [
         "campaignId",
-        "sentCount",
+        "conversions.total",
+        "conversions.attributed",
         "convertedRecipients",
         "conversionRate"
       ]
@@ -8967,9 +9156,9 @@
       "rust": "TeamClient.campaigns.events"
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
   },
   {
     "id": "getCampaignLinks",
@@ -8987,13 +9176,13 @@
       "rust": "TeamClient.campaigns.links"
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["url", "key", "uniqueOpens", "totalOpens"]
+      "fields": ["key", "url", "uniqueOpens", "totalOpens"]
     }
   },
   {
@@ -9012,13 +9201,18 @@
       "rust": "TeamClient.campaigns.recipients"
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "status": "skipped",
+      "reason": "opted_out",
+      "limit": 100
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "phone", "variantKey"],
+      "fields": ["id", "phone", "status", "failureReason", "attempts"],
       "next": "page.nextCursor"
     }
   },
@@ -9038,7 +9232,11 @@
       "rust": "TeamClient.campaigns.export_recipients"
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "status": "failed",
+      "limit": 1000
+    },
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "text/csv" }
   },
@@ -9058,13 +9256,19 @@
       "rust": "TeamClient.connection_configuration.retrieve"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["historyConsent"]
+      "fields": [
+        "effective.observation.presenceMode",
+        "effective.observation.typingMode",
+        "effective.historySync.mode",
+        "revisions.team",
+        "revisions.project"
+      ]
     }
   },
   {
@@ -9083,13 +9287,13 @@
       "rust": "MessagingClient.connections.list"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["name", "status", "phone", "_id"]
+      "fields": ["connectionId", "name", "phone", "status", "lastActiveAt"]
     }
   },
   {
@@ -9114,7 +9318,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "updatedAt", "callsEnabled", "conferenceMode"]
+      "fields": [
+        "callsEnabled",
+        "conferenceMode",
+        "inboundRoute",
+        "simultaneousCalls",
+        "revision"
+      ]
     }
   },
   {
@@ -9139,7 +9349,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled", "recipientMode", "allowedActions", "rateLimit"]
+      "fields": [
+        "enabled",
+        "recipientMode",
+        "allowedActions",
+        "rateLimit",
+        "maxDaily"
+      ]
     }
   },
   {
@@ -9164,7 +9380,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["name", "status", "type", "createdAt"]
+      "fields": ["connectionId", "name", "method", "status", "createdAt"]
     }
   },
   {
@@ -9187,9 +9403,9 @@
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["status", "connection", "projectId", "syncedAt"]
+      "kind": "list",
+      "at": "data.capabilities",
+      "fields": ["key", "kind", "unit", "source"]
     }
   },
   {
@@ -9214,7 +9430,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "phoneNumber", "pushName", "bsuid"]
+      "fields": [
+        "phoneNumber",
+        "pushName",
+        "businessName",
+        "accountType",
+        "phonePlatform"
+      ]
     }
   },
   {
@@ -9239,7 +9461,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["connection", "projectId", "mismatch", "entitled"]
+      "fields": [
+        "connection",
+        "effective.presence",
+        "effective.typing",
+        "effective.reads",
+        "effective.pacing",
+        "mismatch"
+      ]
     }
   },
   {
@@ -9267,7 +9496,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "failureReason", "expiresAtMs"]
+      "fields": [
+        "id",
+        "status",
+        "quote.tier",
+        "quote.amountCents",
+        "quote.effectiveAtMs",
+        "expiresAtMs"
+      ]
     }
   },
   {
@@ -9286,13 +9522,25 @@
       "rust": "TeamClient.customers.list"
     },
     "pathParams": {},
-    "query": { "projectId": "example" },
+    "query": {
+      "projectId": "{{projectId}}",
+      "status": "active",
+      "hasConnections": true,
+      "limit": 50
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"],
+      "fields": [
+        "id",
+        "name",
+        "externalCustomerId",
+        "status",
+        "connectedConnectionCount",
+        "needsAttention"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -9312,13 +9560,13 @@
       "rust": "TeamClient.customers.retrieve"
     },
     "pathParams": { "customerId": "{{customerId}}" },
-    "query": { "projectId": "example" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "name", "externalCustomerId", "status", "updatedAt"]
     }
   },
   {
@@ -9337,13 +9585,13 @@
       "rust": "TeamClient.customers.list_connections"
     },
     "pathParams": { "customerId": "{{customerId}}" },
-    "query": { "projectId": "example" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "connectionId", "name", "phoneMasked", "status"]
     }
   },
   {
@@ -9362,13 +9610,13 @@
       "rust": "TeamClient.customers.list_events"
     },
     "pathParams": { "customerId": "{{customerId}}" },
-    "query": { "projectId": "example" },
+    "query": { "projectId": "{{projectId}}", "limit": 20 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "action", "fromStatus", "toStatus"]
+      "fields": ["id", "action", "fromStatus", "toStatus", "occurredAt"]
     }
   },
   {
@@ -9387,13 +9635,19 @@
       "rust": "TeamClient.customers.list_pairing_links"
     },
     "pathParams": { "customerId": "{{customerId}}" },
-    "query": { "projectId": "example" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "createdAt", "expiresAt"]
+      "fields": [
+        "id",
+        "status",
+        "expectedPhoneMasked",
+        "attemptCount",
+        "expiresAt"
+      ]
     }
   },
   {
@@ -9412,13 +9666,18 @@
       "rust": "TeamClient.events.list"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "type": "customer.created",
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "limit": 50
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "type", "createdAt", "teamId"],
+      "fields": ["id", "type", "source", "payloadAvailability", "createdAt"],
       "next": "page.nextCursor"
     }
   },
@@ -9438,13 +9697,13 @@
       "rust": "TeamClient.events.retrieve_with_payload"
     },
     "pathParams": { "eventId": "{{eventId}}" },
-    "query": {},
+    "query": { "includePayload": true },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "type", "createdAt", "teamId"]
+      "fields": ["id", "type", "source", "payloadAvailability", "createdAt"]
     }
   },
   {
@@ -9463,13 +9722,24 @@
       "rust": "TeamClient.feature_terms.list"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "scopeKind": "project",
+      "scopeId": "{{projectId}}",
+      "locale": "en"
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data.items",
-      "fields": ["key", "title", "termsUrl", "publication"]
+      "fields": [
+        "key",
+        "title",
+        "publication",
+        "current.version",
+        "accepted",
+        "acceptance.acceptedAt"
+      ]
     }
   },
   {
@@ -9488,7 +9758,7 @@
       "rust": "ProjectClient.flows.encryption_key"
     },
     "pathParams": {},
-    "query": { "projectId": "example", "connectionId": "example" },
+    "query": { "projectId": "{{projectId}}", "connectionId": "orders" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
@@ -9513,13 +9783,13 @@
       "rust": "ProjectClient.flows.list"
     },
     "pathParams": {},
-    "query": { "projectId": "example" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "name", "status", "version"]
+      "fields": ["id", "name", "status", "screenCount", "updatedAt"]
     }
   },
   {
@@ -9538,13 +9808,13 @@
       "rust": "ProjectClient.flows.retrieve"
     },
     "pathParams": { "flowId": "{{flowId}}" },
-    "query": { "projectId": "example" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "version"]
+      "fields": ["id", "name", "status", "screenCount", "updatedAt"]
     }
   },
   {
@@ -9563,9 +9833,21 @@
       "rust": "ProjectClient.flows.endpoint"
     },
     "pathParams": { "flowId": "{{flowId}}" },
-    "query": { "projectId": "example", "connectionId": "example" },
+    "query": { "projectId": "{{projectId}}", "connectionId": "orders" },
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "endpoint.id",
+        "endpoint.mode",
+        "endpoint.endpointUri",
+        "endpoint.enabled",
+        "endpoint.revision",
+        "encryption.custody"
+      ]
+    }
   },
   {
     "id": "listFlowEndpointReceipts",
@@ -9583,13 +9865,24 @@
       "rust": "ProjectClient.flows.endpoint_receipts"
     },
     "pathParams": { "flowId": "{{flowId}}" },
-    "query": { "projectId": "example" },
+    "query": {
+      "projectId": "{{projectId}}",
+      "connectionId": "orders",
+      "limit": 50
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "createdAt", "flowId", "endpointId"]
+      "fields": [
+        "id",
+        "action",
+        "outcome",
+        "httpStatus",
+        "durationMs",
+        "createdAt"
+      ]
     }
   },
   {
@@ -9608,13 +9901,20 @@
       "rust": "ProjectClient.flows.receipts"
     },
     "pathParams": { "flowId": "{{flowId}}" },
-    "query": { "projectId": "example" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "state", "connection", "createdAt"]
+      "fields": [
+        "id",
+        "action",
+        "state",
+        "connection",
+        "metaFlowId",
+        "completedAt"
+      ]
     }
   },
   {
@@ -9633,13 +9933,13 @@
       "rust": "ProjectClient.functions.list"
     },
     "pathParams": {},
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+    "query": { "projectId": "{{projectId}}", "limit": 50 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data.items",
-      "fields": ["id", "name", "enabled", "revision"],
+      "fields": ["id", "name", "enabled", "revision", "activeDeploymentId"],
       "next": "data.nextCursor"
     }
   },
@@ -9659,13 +9959,13 @@
       "rust": "ProjectClient.functions.retrieve"
     },
     "pathParams": { "functionId": "{{functionId}}" },
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "enabled", "revision"]
+      "fields": ["id", "name", "enabled", "revision", "activeDeploymentId"]
     }
   },
   {
@@ -9684,13 +9984,13 @@
       "rust": "ProjectClient.functions.deployments.list"
     },
     "pathParams": { "functionId": "{{functionId}}" },
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+    "query": { "projectId": "{{projectId}}", "limit": 20 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data.items",
-      "fields": ["id", "createdAt", "functionId", "language"],
+      "fields": ["id", "language", "region", "compatibilityDate", "createdAt"],
       "next": "data.nextCursor"
     }
   },
@@ -9713,13 +10013,13 @@
       "functionId": "{{functionId}}",
       "deploymentId": "{{deploymentId}}"
     },
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "createdAt", "functionId", "language"]
+      "fields": ["id", "language", "region", "compatibilityDate", "createdAt"]
     }
   },
   {
@@ -9738,13 +10038,20 @@
       "rust": "ProjectClient.functions.invocations.list"
     },
     "pathParams": { "functionId": "{{functionId}}" },
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+    "query": { "projectId": "{{projectId}}", "limit": 50 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data.items",
-      "fields": ["id", "createdAt", "functionId", "deploymentId"],
+      "fields": [
+        "id",
+        "outcome",
+        "trigger",
+        "durationMs",
+        "errorCode",
+        "createdAt"
+      ],
       "next": "data.nextCursor"
     }
   },
@@ -9767,13 +10074,20 @@
       "functionId": "{{functionId}}",
       "invocationId": "{{invocationId}}"
     },
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "createdAt", "functionId", "deploymentId"]
+      "fields": [
+        "id",
+        "outcome",
+        "trigger",
+        "durationMs",
+        "errorCode",
+        "createdAt"
+      ]
     }
   },
   {
@@ -9792,7 +10106,7 @@
       "rust": "ProjectClient.functions.secrets.list"
     },
     "pathParams": { "functionId": "{{functionId}}" },
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+    "query": { "projectId": "{{projectId}}", "limit": 50 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
@@ -9818,13 +10132,13 @@
       "rust": "TeamClient.usage.list_gates"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "projectId": "{{projectId}}", "connection": "support" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data.gates",
-      "fields": ["subject", "kind", "key", "mode"]
+      "fields": ["key", "mode", "limit", "used", "unit", "overLimit"]
     }
   },
   {
@@ -9845,7 +10159,7 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
   },
   {
     "id": "getMediaUrl",
@@ -9885,7 +10199,7 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
   },
   {
     "id": "listPlatformOperations",
@@ -9903,13 +10217,25 @@
       "rust": "TeamClient.operations.list"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "kind": "campaign",
+      "status": "running",
+      "limit": 25
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "kind", "createdAt"],
+      "fields": [
+        "id",
+        "kind",
+        "status",
+        "progress.current",
+        "progress.total",
+        "completedAt"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -9929,13 +10255,20 @@
       "rust": "TeamClient.operations.get"
     },
     "pathParams": { "operationId": "{{operationId}}" },
-    "query": {},
+    "query": { "projectId": "{{projectId}}", "wait": 30 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "kind", "createdAt"]
+      "fields": [
+        "id",
+        "kind",
+        "status",
+        "progress.current",
+        "progress.total",
+        "completedAt"
+      ]
     }
   },
   {
@@ -9954,13 +10287,19 @@
       "rust": "TeamClient.operations.list_transitions"
     },
     "pathParams": { "operationId": "{{operationId}}" },
-    "query": {},
+    "query": { "projectId": "{{projectId}}", "limit": 50 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["operationId", "sequence", "fromStatus", "toStatus"],
+      "fields": [
+        "sequence",
+        "fromStatus",
+        "toStatus",
+        "reasonCode",
+        "occurredAt"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -9982,7 +10321,7 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
   },
   {
     "id": "getStopConfirmationSettings",
@@ -10006,7 +10345,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled", "revision", "updatedAt", "teamId"]
+      "fields": ["teamId", "enabled", "locale", "acknowledgement", "revision"]
     }
   },
   {
@@ -10031,7 +10370,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled"]
+      "fields": [
+        "enabled",
+        "counts.queued",
+        "counts.completed",
+        "counts.failed",
+        "counts.unknown"
+      ]
     }
   },
   {
@@ -10077,7 +10422,7 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": { "status": "200", "kind": "list", "at": "data", "fields": [] }
   },
   {
     "id": "getProjectWhatsAppAnalytics",
@@ -10095,13 +10440,24 @@
       "rust": "ProjectClient.analytics.get"
     },
     "pathParams": { "projectId": "{{projectId}}" },
-    "query": {},
+    "query": {
+      "connectionId": "{{connectionId}}",
+      "start": 1803859200000,
+      "end": 1804464000000
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled"]
+      "fields": [
+        "enabled",
+        "summary.outgoingMessages",
+        "summary.incomingMessages",
+        "summary.sendFailureRate",
+        "summary.engagement.replyRate",
+        "summary.averageBusinessResponseMs"
+      ]
     }
   },
   {
@@ -10120,7 +10476,11 @@
       "rust": "ProjectClient.analytics.metrics"
     },
     "pathParams": { "projectId": "{{projectId}}" },
-    "query": {},
+    "query": {
+      "connectionId": "{{connectionId}}",
+      "windowHours": 24,
+      "format": "prometheus"
+    },
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "text/plain" }
   },
@@ -10149,7 +10509,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "signalModeDefault", "effectiveSignalMode"]
+      "fields": ["signalModeDefault", "effectiveSignalMode", "revision"]
     }
   },
   {
@@ -10174,7 +10534,12 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled", "enabledAt", "enabledBy"]
+      "fields": [
+        "enabled",
+        "enabledAt",
+        "defaultCustomer.id",
+        "defaultCustomer.name"
+      ]
     }
   },
   {
@@ -10193,13 +10558,18 @@
       "rust": "ProjectClient.events.list"
     },
     "pathParams": { "projectId": "{{projectId}}" },
-    "query": {},
+    "query": {
+      "type": "message.received",
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "limit": 50
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "type", "createdAt", "teamId"],
+      "fields": ["id", "type", "source", "payloadAvailability", "createdAt"],
       "next": "page.nextCursor"
     }
   },
@@ -10219,13 +10589,13 @@
       "rust": "ProjectClient.events.retrieve_with_payload"
     },
     "pathParams": { "projectId": "{{projectId}}", "eventId": "{{eventId}}" },
-    "query": {},
+    "query": { "includePayload": true },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "type", "createdAt", "teamId"]
+      "fields": ["id", "type", "source", "payloadAvailability", "createdAt"]
     }
   },
   {
@@ -10244,7 +10614,7 @@
       "rust": "ProjectClient.events.stream"
     },
     "pathParams": { "projectId": "{{projectId}}" },
-    "query": {},
+    "query": { "types": "message.*,connection.status", "ack": "manual" },
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "text/event-stream" }
   },
@@ -10270,7 +10640,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled", "version", "projectId", "threshold"]
+      "fields": [
+        "version",
+        "enabled",
+        "threshold",
+        "connectionAction",
+        "slowDownMps"
+      ]
     }
   },
   {
@@ -10320,7 +10696,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled", "projectId", "banInsuranceIncluded"]
+      "fields": ["projectId", "enabled", "banInsuranceIncluded"]
     }
   },
   {
@@ -10339,13 +10715,26 @@
       "rust": "ProjectClient.operations.list"
     },
     "pathParams": { "projectId": "{{projectId}}" },
-    "query": {},
+    "query": {
+      "kind": "webhook_redrive",
+      "status": "failed",
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "limit": 25
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "kind", "createdAt"],
+      "fields": [
+        "id",
+        "kind",
+        "status",
+        "progress.current",
+        "progress.total",
+        "completedAt"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -10368,13 +10757,20 @@
       "projectId": "{{projectId}}",
       "operationId": "{{operationId}}"
     },
-    "query": {},
+    "query": { "wait": 30 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "kind", "createdAt"]
+      "fields": [
+        "id",
+        "kind",
+        "status",
+        "progress.current",
+        "progress.total",
+        "completedAt"
+      ]
     }
   },
   {
@@ -10396,13 +10792,19 @@
       "projectId": "{{projectId}}",
       "operationId": "{{operationId}}"
     },
-    "query": {},
+    "query": { "limit": 50 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["operationId", "sequence", "fromStatus", "toStatus"],
+      "fields": [
+        "sequence",
+        "fromStatus",
+        "toStatus",
+        "reasonCode",
+        "occurredAt"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -10422,13 +10824,25 @@
       "rust": "ProjectClient.request_logs.list"
     },
     "pathParams": { "projectId": "{{projectId}}" },
-    "query": {},
+    "query": {
+      "status": "4xx,5xx",
+      "method": "POST",
+      "since": "2027-03-01T00:00:00Z",
+      "limit": 50
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "createdAt", "projectId"],
+      "fields": [
+        "createdAt",
+        "method",
+        "route",
+        "status",
+        "errorCode",
+        "requestId"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -10454,7 +10868,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["projectId", "entitled", "entitlementReason"]
+      "fields": [
+        "ceiling.presence",
+        "ceiling.typing",
+        "ceiling.reads",
+        "ceiling.pacing",
+        "entitled"
+      ]
     }
   },
   {
@@ -10479,7 +10899,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "signalModeDefault", "effectiveSignalMode"]
+      "fields": ["signalModeDefault", "effectiveSignalMode", "revision"]
     }
   },
   {
@@ -10504,7 +10924,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["projectId", "ceiling", "entitled", "entitlementReason"]
+      "fields": [
+        "plan.enabled",
+        "plan.warmupDays",
+        "plan.dailyStart",
+        "ceiling",
+        "entitled"
+      ]
     }
   },
   {
@@ -10523,13 +10949,25 @@
       "rust": "ProjectClient.webhook_deliveries.list"
     },
     "pathParams": { "projectId": "{{projectId}}" },
-    "query": {},
+    "query": {
+      "webhookId": "{{webhookId}}",
+      "status": "failed",
+      "since": "2027-03-01T00:00:00Z",
+      "limit": 50
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "createdAt", "updatedAt"],
+      "fields": [
+        "id",
+        "status",
+        "attemptCount",
+        "lastOutcome.statusCode",
+        "nextAttemptAt",
+        "createdAt"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -10558,7 +10996,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "createdAt", "updatedAt"]
+      "fields": [
+        "id",
+        "status",
+        "attemptCount",
+        "lastOutcome.statusCode",
+        "nextAttemptAt",
+        "createdAt"
+      ]
     }
   },
   {
@@ -10580,13 +11025,20 @@
       "projectId": "{{projectId}}",
       "deliveryId": "{{deliveryId}}"
     },
-    "query": {},
+    "query": { "limit": 20 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "teamId", "projectId"],
+      "fields": [
+        "id",
+        "number",
+        "status",
+        "statusCode",
+        "durationMs",
+        "errorCode"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -10616,7 +11068,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "teamId", "projectId"]
+      "fields": [
+        "id",
+        "number",
+        "status",
+        "statusCode",
+        "durationMs",
+        "errorCode"
+      ]
     }
   },
   {
@@ -10635,13 +11094,13 @@
       "rust": "ProjectClient.webhooks.list"
     },
     "pathParams": { "projectId": "{{projectId}}" },
-    "query": {},
+    "query": { "eventType": "message.received", "enabled": true, "limit": 25 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "url", "enabled", "createdAt"],
+      "fields": ["id", "url", "enabled", "format", "createdAt"],
       "next": "page.nextCursor"
     }
   },
@@ -10670,7 +11129,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "url", "enabled", "createdAt"]
+      "fields": ["id", "url", "enabled", "format", "createdAt"]
     }
   },
   {
@@ -10689,13 +11148,20 @@
       "rust": "TeamClient.quick_link_settings.retrieve"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "enabled", "createdAt", "updatedAt"]
+      "fields": [
+        "id",
+        "projectId",
+        "enabled",
+        "businessName",
+        "allowPhoneChange",
+        "updatedAt"
+      ]
     }
   },
   {
@@ -10720,7 +11186,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "connection", "expiresAt"]
+      "fields": ["id", "status", "connection", "connectedAt", "errorCode"]
     }
   },
   {
@@ -10739,16 +11205,13 @@
       "rust": "MessagingClient.quick_links.availability"
     },
     "pathParams": {},
-    "query": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connection": "example"
-    },
+    "query": { "projectId": "{{projectId}}", "connection": "support" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["resumeQuickLinkId", "allowed", "addMethod"]
+      "fields": ["allowed", "addMethod", "resumeQuickLinkId"]
     }
   },
   {
@@ -10767,13 +11230,20 @@
       "rust": "TeamClient.sip_trunks.list"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "name", "enabled", "revision"]
+      "fields": [
+        "id",
+        "name",
+        "enabled",
+        "direction",
+        "maxConcurrentCalls",
+        "revision"
+      ]
     }
   },
   {
@@ -10798,7 +11268,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "enabled", "revision"]
+      "fields": [
+        "id",
+        "name",
+        "enabled",
+        "direction",
+        "maxConcurrentCalls",
+        "revision"
+      ]
     }
   },
   {
@@ -10819,7 +11296,12 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": ["eu.status", "eu.host", "br.status", "br.host"]
+    }
   },
   {
     "id": "getTeam",
@@ -10857,13 +11339,17 @@
       "rust": "TeamClient.usage.summary"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "connection": "support",
+      "period": "2027-03"
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["connection", "period", "start", "end"]
+      "kind": "list",
+      "at": "data.meters",
+      "fields": ["meter", "quantity", "unit", "records"]
     }
   },
   {
@@ -10882,13 +11368,19 @@
       "rust": "TeamClient.usage.list_records"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "connection": "support",
+      "meter": "call.duration",
+      "period": "2027-03",
+      "limit": 50
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data.records",
-      "fields": ["id", "connection", "revision", "meter"],
+      "fields": ["id", "meter", "quantity", "unit", "sourceId", "occurredAt"],
       "next": "data.nextCursor"
     }
   },
@@ -10908,13 +11400,20 @@
       "rust": "TeamClient.voice.audio.list"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "projectId": "{{projectId}}", "status": "ready", "limit": 50 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "name", "status", "revision"],
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "durationMs",
+        "failureReason",
+        "createdAt"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -10940,7 +11439,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "revision"]
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "durationMs",
+        "failureReason",
+        "createdAt"
+      ]
     }
   },
   {
@@ -10965,7 +11471,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["url", "expiresAt", "contentType"]
+      "fields": ["url", "contentType", "expiresAt"]
     }
   },
   {
@@ -10984,13 +11490,13 @@
       "rust": "TeamClient.voice.provider_credentials"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "projectId": "{{projectId}}" },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "revision", "createdAt"]
+      "fields": ["id", "provider", "label", "status", "verifiedAt"]
     }
   },
   {
@@ -11015,7 +11521,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "revision", "createdAt"]
+      "fields": ["id", "provider", "label", "status", "verifiedAt"]
     }
   },
   {
@@ -11034,13 +11540,25 @@
       "rust": "TeamClient.webhook_deliveries.list"
     },
     "pathParams": {},
-    "query": {},
+    "query": {
+      "webhookId": "{{webhookId}}",
+      "status": "failed",
+      "since": "2027-03-01T00:00:00Z",
+      "limit": 50
+    },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "createdAt", "updatedAt"],
+      "fields": [
+        "id",
+        "status",
+        "attemptCount",
+        "lastOutcome.statusCode",
+        "nextAttemptAt",
+        "createdAt"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -11066,7 +11584,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "createdAt", "updatedAt"]
+      "fields": [
+        "id",
+        "status",
+        "attemptCount",
+        "lastOutcome.statusCode",
+        "nextAttemptAt",
+        "createdAt"
+      ]
     }
   },
   {
@@ -11085,13 +11610,20 @@
       "rust": "TeamClient.webhook_deliveries.list_attempts"
     },
     "pathParams": { "deliveryId": "{{deliveryId}}" },
-    "query": {},
+    "query": { "limit": 20 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "teamId", "projectId"],
+      "fields": [
+        "id",
+        "number",
+        "status",
+        "statusCode",
+        "durationMs",
+        "errorCode"
+      ],
       "next": "page.nextCursor"
     }
   },
@@ -11120,7 +11652,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "teamId", "projectId"]
+      "fields": [
+        "id",
+        "number",
+        "status",
+        "statusCode",
+        "durationMs",
+        "errorCode"
+      ]
     }
   },
   {
@@ -11139,13 +11678,13 @@
       "rust": "TeamClient.webhooks.list"
     },
     "pathParams": {},
-    "query": {},
+    "query": { "eventType": "customer.created", "enabled": true, "limit": 25 },
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "url", "enabled", "createdAt"],
+      "fields": ["id", "url", "enabled", "format", "createdAt"],
       "next": "page.nextCursor"
     }
   },
@@ -11171,7 +11710,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "url", "enabled", "createdAt"]
+      "fields": ["id", "url", "enabled", "format", "createdAt"]
     }
   },
   {
@@ -11191,14 +11730,32 @@
     },
     "pathParams": { "segmentId": "{{segmentId}}" },
     "query": {},
-    "body": { "expectedRevision": 1 },
+    "body": {
+      "expectedRevision": 2,
+      "name": "Loyalty members",
+      "rules": {
+        "match": "all",
+        "groups": [
+          {
+            "match": "any",
+            "conditions": [
+              {
+                "field": "tag",
+                "operator": "in",
+                "values": ["loyalty", "wholesale"]
+              }
+            ]
+          }
+        ]
+      }
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "revision", "createdAt"]
+      "fields": ["id", "name", "revision", "rules.match", "updatedAt"]
     }
   },
   {
@@ -11217,15 +11774,22 @@
       "rust": "TeamClient.campaigns.update"
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
-    "query": {},
-    "body": {},
+    "query": { "projectId": "{{projectId}}" },
+    "body": {
+      "name": "Spring menu launch (weekdays)",
+      "sendWindow": {
+        "timeZone": "America/New_York",
+        "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+        "hours": [{ "start": "10:00", "end": "16:00" }]
+      }
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "name", "status", "scheduledAt", "updatedAt"]
     }
   },
   {
@@ -11245,14 +11809,21 @@
     },
     "pathParams": { "connectionId": "{{connectionId}}" },
     "query": {},
-    "body": { "quoteId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+    "body": { "projectId": "{{projectId}}", "quoteId": "{{quoteId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "failureReason", "expiresAtMs"]
+      "fields": [
+        "id",
+        "status",
+        "quote.tier",
+        "quote.amountCents",
+        "quote.effectiveAtMs",
+        "expiresAtMs"
+      ]
     }
   },
   {
@@ -11272,14 +11843,17 @@
     },
     "pathParams": { "customerId": "{{customerId}}" },
     "query": {},
-    "body": {},
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Aurora Coffee, Georgetown Waterfront"
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "name", "externalCustomerId", "status", "updatedAt"]
     }
   },
   {
@@ -11300,8 +11874,10 @@
     "pathParams": { "flowId": "{{flowId}}" },
     "query": {},
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "expectedUpdatedAt": 0
+      "projectId": "{{projectId}}",
+      "expectedUpdatedAt": 1803481200000,
+      "name": "Weekend tasting booking",
+      "status": "ready"
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -11309,7 +11885,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "version"]
+      "fields": ["id", "name", "status", "screenCount", "updatedAt"]
     }
   },
   {
@@ -11330,8 +11906,9 @@
     "pathParams": { "functionId": "{{functionId}}" },
     "query": {},
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "expectedRevision": 1
+      "projectId": "{{projectId}}",
+      "expectedRevision": 2,
+      "enabled": false
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -11339,7 +11916,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "enabled", "revision"]
+      "fields": ["id", "name", "enabled", "revision", "activeDeploymentId"]
     }
   },
   {
@@ -11362,14 +11939,29 @@
       "webhookId": "{{webhookId}}"
     },
     "query": {},
-    "body": {},
+    "body": {
+      "eventTypes": [
+        "message.received",
+        "message.ack",
+        "message.failed",
+        "connection.status"
+      ],
+      "enabled": true
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "update-orders-webhook-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId"]
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.updatedAt"
+      ]
     }
   },
   {
@@ -11389,14 +11981,21 @@
     },
     "pathParams": { "trunkId": "{{trunkId}}" },
     "query": {},
-    "body": {},
+    "body": { "expectedRevision": 2, "maxConcurrentCalls": 20 },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "enabled", "revision"]
+      "fields": [
+        "id",
+        "name",
+        "enabled",
+        "direction",
+        "maxConcurrentCalls",
+        "revision"
+      ]
     }
   },
   {
@@ -11416,14 +12015,18 @@
     },
     "pathParams": { "assetId": "{{assetId}}" },
     "query": {},
-    "body": {},
+    "body": {
+      "expectedRevision": 2,
+      "name": "Pickup reminder (spring)",
+      "retentionDays": 90
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "revision"]
+      "fields": ["id", "name", "retentionDays", "expiresAt", "revision"]
     }
   },
   {
@@ -11443,14 +12046,27 @@
     },
     "pathParams": { "webhookId": "{{webhookId}}" },
     "query": {},
-    "body": {},
+    "body": {
+      "retryPolicy": {
+        "maximumAttempts": 8,
+        "backoff": "exponential",
+        "initialDelaySeconds": 30
+      }
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "update-team-webhook-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId"]
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.updatedAt"
+      ]
     }
   },
   {
@@ -11470,14 +12086,29 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "replayKey": "example", "csvBase64": "example" },
+    "body": {
+      "replayKey": "loyalty-members-2027-03-01",
+      "csvBase64": "cGhvbmUsdGFncyxhdHRyaWJ1dGVzCisxMjAyNTU1MDEyMywiWyIibG95YWx0eSIiXSIsInsiImZpcnN0X25hbWUiIjoiIkFuYSIiLCIib3JkZXJzIiI6MTJ9IgorMTIwMjU1NTAxNDcsIlsiImxveWFsdHkiIiwiIndob2xlc2FsZSIiXSIsInsiImZpcnN0X25hbWUiIjoiIkxlbyIiLCIib3JkZXJzIiI6N30iCg==",
+      "mapping": {
+        "phone": "phone",
+        "tags": "tags",
+        "attributes": "attributes"
+      }
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "state", "createdAt", "updatedAt"]
+      "fields": [
+        "id",
+        "state",
+        "totalValid",
+        "processedValid",
+        "invalidCount",
+        "completedAt"
+      ]
     }
   },
   {
@@ -11498,14 +12129,32 @@
     "pathParams": {},
     "query": {},
     "body": {
-      "name": "example",
+      "name": "Frequent buyers",
       "rules": {
         "match": "all",
         "groups": [
           {
             "match": "all",
             "conditions": [
-              { "field": "tag", "operator": "contains", "value": "example" }
+              {
+                "field": "attribute",
+                "name": "orders",
+                "operator": "greater_than",
+                "value": 5
+              },
+              {
+                "field": "attribute",
+                "name": "last_order_at",
+                "operator": "after",
+                "value": "2027-01-01"
+              }
+            ]
+          },
+          {
+            "match": "any",
+            "negate": true,
+            "conditions": [
+              { "field": "consent", "operator": "equals", "value": false }
             ]
           }
         ]
@@ -11517,7 +12166,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "revision", "createdAt"]
+      "fields": ["id", "name", "revision", "rules.match", "updatedAt"]
     }
   },
   {
@@ -11544,7 +12193,25 @@
           {
             "match": "all",
             "conditions": [
-              { "field": "tag", "operator": "contains", "value": "example" }
+              {
+                "field": "attribute",
+                "name": "orders",
+                "operator": "greater_than",
+                "value": 5
+              },
+              {
+                "field": "attribute",
+                "name": "last_order_at",
+                "operator": "after",
+                "value": "2027-01-01"
+              }
+            ]
+          },
+          {
+            "match": "any",
+            "negate": true,
+            "conditions": [
+              { "field": "consent", "operator": "equals", "value": false }
             ]
           }
         ]
@@ -11558,9 +12225,10 @@
       "at": "data",
       "fields": [
         "matchedCount",
+        "eligibleCount",
         "optedOutCount",
         "consentWithheldCount",
-        "eligibleCount"
+        "evaluatedAt"
       ]
     }
   },
@@ -11581,14 +12249,34 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "name": "example" },
+    "body": {
+      "name": "Spring menu launch",
+      "source": "api",
+      "members": [
+        {
+          "phone": "+12025550123",
+          "variables": { "first_name": "Ana", "favorite_drink": "Flat white" }
+        },
+        {
+          "phone": "+12025550147",
+          "variables": { "first_name": "Leo", "favorite_drink": "Cold brew" }
+        }
+      ]
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "createdAt", "updatedAt"]
+      "fields": [
+        "id",
+        "name",
+        "recipientCount",
+        "duplicateCount",
+        "invalidCount",
+        "createdAt"
+      ]
     }
   },
   {
@@ -11608,14 +12296,32 @@
     },
     "pathParams": { "listId": "{{listId}}" },
     "query": {},
-    "body": { "members": [{ "phone": "example" }] },
+    "body": {
+      "members": [
+        {
+          "phone": "+12025550161",
+          "variables": { "first_name": "Mia", "favorite_drink": "Cortado" }
+        },
+        {
+          "phone": "+12025550162",
+          "variables": { "first_name": "Noah", "favorite_drink": "Espresso" }
+        }
+      ]
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "spring-menu-audience-batch-2",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["listId", "added", "recipientCount", "duplicateCount"]
+      "fields": [
+        "listId",
+        "added",
+        "recipientCount",
+        "duplicateCount",
+        "invalidCount"
+      ]
     }
   },
   {
@@ -11636,9 +12342,10 @@
     "pathParams": {},
     "query": {},
     "body": {
-      "name": "example",
-      "campaignId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "outcome": "delivered"
+      "name": "Spring menu launch: no reply",
+      "campaignId": "{{campaignId}}",
+      "projectId": "{{projectId}}",
+      "outcome": "not_replied"
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -11646,7 +12353,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "createdAt", "updatedAt"]
+      "fields": [
+        "id",
+        "name",
+        "recipientCount",
+        "matchedCount",
+        "optedOutCount",
+        "createdAt"
+      ]
     }
   },
   {
@@ -11666,7 +12380,6 @@
     },
     "pathParams": {},
     "query": {},
-    "body": {},
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
@@ -11688,14 +12401,19 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "connection": "example" },
+    "body": {
+      "connection": "support",
+      "occurredAt": "2027-03-05T16:20:00Z",
+      "note": "WhatsApp logged the phone out and showed a ban notice."
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "support-ban-2027-03-05",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["connection", "incidentId", "created", "connectionId"]
+      "fields": ["incidentId", "connection", "created", "occurredAt"]
     }
   },
   {
@@ -11720,7 +12438,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "phoneNumber", "connection", "kind"]
+      "fields": ["id", "kind", "resolution", "startedAt", "closedAt"]
     }
   },
   {
@@ -11740,14 +12458,17 @@
     },
     "pathParams": {},
     "query": {},
-    "body": "example",
+    "body": {
+      "phoneNumber": "+12025550123",
+      "note": "Asked for messages instead of calls"
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "phoneNumber", "createdAt", "bsuid"]
+      "fields": ["id", "phoneNumber", "note", "source", "createdAt"]
     }
   },
   {
@@ -11767,7 +12488,12 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "entries": [{}] },
+    "body": {
+      "entries": [
+        { "phoneNumber": "+12025550147", "note": "Asked not to be called" },
+        { "phoneNumber": "+12025550161", "note": "Opted out on the website" }
+      ]
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
@@ -11795,10 +12521,63 @@
     "pathParams": {},
     "query": {},
     "body": {
-      "name": "example",
+      "projectId": "{{projectId}}",
+      "name": "Order help",
       "definition": {
-        "entryNodeId": "example",
-        "nodes": [{ "id": "example", "edges": [] }]
+        "entryNodeId": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "edges": [
+              { "match": { "kind": "keyword", "value": "help" }, "to": "menu" }
+            ]
+          },
+          {
+            "id": "menu",
+            "send": {
+              "kind": "buttons",
+              "body": "What do you need help with?",
+              "buttons": [
+                { "id": "track", "text": "Track order" },
+                { "id": "change", "text": "Change pickup time" }
+              ]
+            },
+            "edges": [
+              {
+                "match": {
+                  "kind": "choice",
+                  "replyKind": "button",
+                  "id": "track"
+                },
+                "to": "track"
+              },
+              {
+                "match": {
+                  "kind": "choice",
+                  "replyKind": "button",
+                  "id": "change"
+                },
+                "to": "change"
+              }
+            ]
+          },
+          {
+            "id": "track",
+            "send": {
+              "kind": "text",
+              "text": "Reply with your order number, such as AC-1042."
+            },
+            "edges": []
+          },
+          {
+            "id": "change",
+            "send": {
+              "kind": "text",
+              "text": "Choose a new pickup time at https://example.com/orders."
+            },
+            "edges": []
+          }
+        ]
       }
     },
     "contentType": "application/json",
@@ -11807,7 +12586,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "revision", "createdAt"]
+      "fields": ["id", "flowKey", "name", "revision", "createdAt"]
     }
   },
   {
@@ -11827,14 +12606,44 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "name": "example" },
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Spring menu launch",
+      "recipientListId": "{{listId}}",
+      "senderConfig": {
+        "connectionIds": ["{{connectionId}}"],
+        "throughput": { "ratePerMinute": 20, "perConnectionDailyCap": 500 }
+      },
+      "messagesArray": [
+        {
+          "version": 2,
+          "source": "Hi {{first_name | there}}, our spring menu is here. Try the lavender latte this week."
+        },
+        {
+          "version": 2,
+          "source": "Order ahead at https://example.com/menu and skip the line.",
+          "delayAfterSec": 3600,
+          "delayUnit": "hours",
+          "footer": "Reply STOP to opt out."
+        }
+      ],
+      "variableMapping": {
+        "first_name": { "source": "first_name", "fallback": "there" }
+      },
+      "scheduledAt": 1803996000000,
+      "sendWindow": {
+        "timeZone": "America/New_York",
+        "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+        "hours": [{ "start": "09:00", "end": "18:00" }]
+      }
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "name", "status", "recipientCount", "scheduledAt"]
     }
   },
   {
@@ -11854,7 +12663,7 @@
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
-    "body": {},
+    "body": { "projectId": "{{projectId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
@@ -11877,10 +12686,12 @@
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
     "body": {
-      "recipientId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "eventId": "example",
+      "projectId": "{{projectId}}",
+      "recipientId": "{{recipientId}}",
+      "eventId": "order-AC-1042",
       "eventType": "purchase",
-      "occurredAt": "2027-01-15T09:00:00Z"
+      "occurredAt": "2027-03-03T10:15:00-05:00",
+      "value": { "amountMinor": 1850, "currency": "USD" }
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -11888,7 +12699,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "campaignId", "recipientId", "eventType"]
+      "fields": [
+        "id",
+        "eventType",
+        "attribution.outcome",
+        "attribution.touchAt",
+        "recordedAt",
+        "replayed"
+      ]
     }
   },
   {
@@ -11908,14 +12726,14 @@
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
-    "body": {},
+    "body": { "projectId": "{{projectId}}", "name": "Summer menu launch" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "name", "status", "recipientCount", "createdAt"]
     }
   },
   {
@@ -11935,14 +12753,18 @@
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
-    "body": { "phone": "example" },
+    "body": {
+      "projectId": "{{projectId}}",
+      "phone": "+12025550123",
+      "variables": { "first_name": "Ana", "favorite_drink": "Flat white" }
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["status", "phone", "campaignId", "recipientId"]
+      "fields": ["recipientId", "phone", "created", "status", "enrolledAt"]
     }
   },
   {
@@ -11962,9 +12784,14 @@
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
-    "body": {},
+    "body": {
+      "projectId": "{{projectId}}",
+      "scheduledAt": 1803996000000,
+      "skipMissingVariables": true
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "spring-menu-launch-start-1",
     "read": {
       "status": "200",
       "kind": "object",
@@ -11989,9 +12816,10 @@
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
-    "body": {},
+    "body": { "projectId": "{{projectId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "spring-menu-launch-pause-1",
     "read": {
       "status": "200",
       "kind": "object",
@@ -12016,14 +12844,27 @@
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
-    "body": { "recipients": [{ "phone": "example" }] },
+    "body": {
+      "projectId": "{{projectId}}",
+      "recipients": [
+        { "phone": "+12025550161", "variables": { "first_name": "Mia" } },
+        { "phone": "+12025550162", "variables": { "first_name": "Noah" } }
+      ]
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "spring-menu-launch-batch-2",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["campaignId", "added", "recipientCount", "duplicateCount"]
+      "fields": [
+        "campaignId",
+        "added",
+        "recipientCount",
+        "duplicateCount",
+        "invalidCount"
+      ]
     }
   },
   {
@@ -12043,7 +12884,7 @@
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
-    "body": {},
+    "body": { "projectId": "{{projectId}}", "includeSkippedError": true },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
@@ -12065,9 +12906,10 @@
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
-    "body": { "scheduledAt": 1 },
+    "body": { "projectId": "{{projectId}}", "scheduledAt": 1804168800000 },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "spring-menu-launch-move-1",
     "read": {
       "status": "200",
       "kind": "object",
@@ -12092,9 +12934,10 @@
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
-    "body": {},
+    "body": { "projectId": "{{projectId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "spring-menu-launch-resume-1",
     "read": {
       "status": "200",
       "kind": "object",
@@ -12119,9 +12962,10 @@
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
-    "body": {},
+    "body": { "projectId": "{{projectId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "spring-menu-launch-stop-1",
     "read": {
       "status": "200",
       "kind": "object",
@@ -12147,16 +12991,19 @@
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
     "body": {
-      "connectionId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "to": "+5511999990000"
+      "projectId": "{{projectId}}",
+      "connectionId": "{{connectionId}}",
+      "to": "+12025550199",
+      "variables": { "first_name": "Ana" }
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "spring-menu-launch-test-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "createdAt", "campaignId"]
+      "fields": ["id", "status", "to", "messageId", "createdAt"]
     }
   },
   {
@@ -12176,7 +13023,11 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "ephemeralId": "example" },
+    "body": {
+      "connection": "support",
+      "ephemeralId": "web-visitor-2041",
+      "ttlSeconds": 900
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
@@ -12203,7 +13054,7 @@
     },
     "pathParams": { "connectionId": "{{connectionId}}" },
     "query": {},
-    "body": {},
+    "body": { "expectedClaimedAt": "2027-03-01T09:30:00.000Z" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
@@ -12280,14 +13131,14 @@
     },
     "pathParams": { "connectionId": "{{connectionId}}" },
     "query": {},
-    "body": {},
+    "body": { "projectId": "{{projectId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["starting", "connectionId"]
+      "fields": ["connectionId", "starting"]
     }
   },
   {
@@ -12307,14 +13158,14 @@
     },
     "pathParams": { "connectionId": "{{connectionId}}" },
     "query": {},
-    "body": {},
+    "body": { "projectId": "{{projectId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["stopping", "connectionId"]
+      "fields": ["connectionId", "stopping"]
     }
   },
   {
@@ -12334,14 +13185,21 @@
     },
     "pathParams": { "connectionId": "{{connectionId}}" },
     "query": {},
-    "body": { "tierOverride": "free" },
+    "body": { "projectId": "{{projectId}}", "tierOverride": "pro" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "failureReason", "expiresAtMs"]
+      "fields": [
+        "id",
+        "status",
+        "quote.tier",
+        "quote.amountCents",
+        "quote.effectiveAtMs",
+        "expiresAtMs"
+      ]
     }
   },
   {
@@ -12361,7 +13219,10 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "connectionIds": ["example"] },
+    "body": {
+      "projectId": "{{projectId}}",
+      "connectionIds": ["support-test", "orders-test"]
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
@@ -12388,7 +13249,10 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "connectionIds": ["example"] },
+    "body": {
+      "projectId": "{{projectId}}",
+      "connectionIds": ["support", "orders"]
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
@@ -12415,14 +13279,19 @@
     },
     "pathParams": {},
     "query": {},
-    "body": {},
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Aurora Coffee, Georgetown",
+      "externalCustomerId": "store-12"
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "create-customer-store-12",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "name", "externalCustomerId", "status", "createdAt"]
     }
   },
   {
@@ -12442,14 +13311,15 @@
     },
     "pathParams": { "customerId": "{{customerId}}" },
     "query": {},
-    "body": {},
+    "body": { "projectId": "{{projectId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "archive-customer-store-12",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "name", "status", "archivedAt"]
     }
   },
   {
@@ -12473,17 +13343,18 @@
     },
     "query": {},
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "sourceCustomerId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "projectId": "{{projectId}}",
+      "sourceCustomerId": "{{sourceCustomerId}}",
       "confirm": true
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "transfer-support-to-store-12",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "connectionId", "customerId", "status"]
     }
   },
   {
@@ -12503,14 +13374,20 @@
     },
     "pathParams": { "customerId": "{{customerId}}" },
     "query": {},
-    "body": {},
+    "body": {
+      "projectId": "{{projectId}}",
+      "expectedPhone": "+12025550100",
+      "methods": ["qr", "phone"],
+      "expiresInSeconds": 86400
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "pairing-store-12-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "url", "createdAt"]
+      "fields": ["id", "url", "status", "expectedPhoneMasked", "expiresAt"]
     }
   },
   {
@@ -12530,14 +13407,15 @@
     },
     "pathParams": { "customerId": "{{customerId}}" },
     "query": {},
-    "body": {},
+    "body": { "projectId": "{{projectId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "restore-customer-store-12",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "name", "status", "updatedAt"]
     }
   },
   {
@@ -12557,9 +13435,10 @@
     },
     "pathParams": { "eventId": "{{eventId}}" },
     "query": {},
-    "body": { "webhookId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+    "body": { "webhookId": "{{webhookId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "replay-team-event-1",
     "read": {
       "status": "200",
       "kind": "object",
@@ -12582,12 +13461,12 @@
       "dotnet": "TeamClient.FeatureTerms.AcceptAsync",
       "rust": "TeamClient.feature_terms.accept"
     },
-    "pathParams": { "key": "{{key}}" },
+    "pathParams": { "key": "ban-credit-evidence-v1" },
     "query": {},
     "body": {
-      "scope": { "kind": "team", "id": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
-      "version": "example",
-      "textDigest": "example",
+      "scope": { "kind": "project", "id": "{{projectId}}" },
+      "version": "{{termsVersion}}",
+      "textDigest": "{{textDigest}}",
       "locale": "en"
     },
     "contentType": "application/json",
@@ -12596,7 +13475,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "version", "action", "acceptedAt"]
+      "fields": ["id", "action", "version", "acceptedAt", "withdrawnAt"]
     }
   },
   {
@@ -12614,18 +13493,16 @@
       "dotnet": "TeamClient.FeatureTerms.WithdrawAsync",
       "rust": "TeamClient.feature_terms.withdraw"
     },
-    "pathParams": { "key": "{{key}}" },
+    "pathParams": { "key": "ban-credit-evidence-v1" },
     "query": {},
-    "body": {
-      "scope": { "kind": "team", "id": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
-    },
+    "body": { "scope": { "kind": "project", "id": "{{projectId}}" } },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "version", "action", "acceptedAt"]
+      "fields": ["id", "action", "version", "acceptedAt", "withdrawnAt"]
     }
   },
   {
@@ -12645,17 +13522,14 @@
     },
     "pathParams": {},
     "query": {},
-    "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example"
-    },
+    "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["custody", "activeKeyId"]
+      "fields": ["custody", "activeKeyId", "key.state", "key.activatedAt"]
     }
   },
   {
@@ -12676,9 +13550,54 @@
     "pathParams": {},
     "query": {},
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "name": "example",
-      "definition": {}
+      "projectId": "{{projectId}}",
+      "name": "Coffee tasting booking",
+      "definition": {
+        "version": "7.0",
+        "screens": [
+          {
+            "id": "BOOK",
+            "title": "Book a tasting",
+            "terminal": true,
+            "data": {},
+            "layout": {
+              "type": "SingleColumnLayout",
+              "children": [
+                {
+                  "type": "Form",
+                  "name": "booking",
+                  "children": [
+                    {
+                      "type": "TextInput",
+                      "label": "Your name",
+                      "name": "name",
+                      "input-type": "text",
+                      "required": true
+                    },
+                    {
+                      "type": "DatePicker",
+                      "label": "Date",
+                      "name": "date",
+                      "required": true
+                    },
+                    {
+                      "type": "Footer",
+                      "label": "Request booking",
+                      "on-click-action": {
+                        "name": "complete",
+                        "payload": {
+                          "name": "${form.name}",
+                          "date": "${form.date}"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -12686,7 +13605,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "version"]
+      "fields": ["id", "name", "status", "screenCount", "createdAt"]
     }
   },
   {
@@ -12706,13 +13625,21 @@
     },
     "pathParams": { "flowId": "{{flowId}}" },
     "query": {},
-    "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example"
-    },
+    "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "operation.id",
+        "operation.action",
+        "operation.state",
+        "operation.metaFlowId",
+        "operation.errorCode"
+      ]
+    }
   },
   {
     "id": "discardFlow",
@@ -12731,13 +13658,21 @@
     },
     "pathParams": { "flowId": "{{flowId}}" },
     "query": {},
-    "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example"
-    },
+    "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "operation.id",
+        "operation.action",
+        "operation.state",
+        "flow.id",
+        "flow.status"
+      ]
+    }
   },
   {
     "id": "publishFlow",
@@ -12756,13 +13691,21 @@
     },
     "pathParams": { "flowId": "{{flowId}}" },
     "query": {},
-    "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example"
-    },
+    "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "operation.id",
+        "operation.action",
+        "operation.state",
+        "operation.metaFlowId",
+        "operation.errorCode"
+      ]
+    }
   },
   {
     "id": "syncFlow",
@@ -12781,13 +13724,21 @@
     },
     "pathParams": { "flowId": "{{flowId}}" },
     "query": {},
-    "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example"
-    },
+    "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "operation.id",
+        "operation.action",
+        "operation.state",
+        "operation.metaFlowId",
+        "operation.errorCode"
+      ]
+    }
   },
   {
     "id": "uploadFlow",
@@ -12807,12 +13758,24 @@
     "pathParams": { "flowId": "{{flowId}}" },
     "query": {},
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example"
+      "projectId": "{{projectId}}",
+      "connectionId": "orders",
+      "categories": ["APPOINTMENT_BOOKING"]
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "operation.id",
+        "operation.action",
+        "operation.state",
+        "operation.metaFlowId",
+        "operation.errorCode"
+      ]
+    }
   },
   {
     "id": "createFunction",
@@ -12831,17 +13794,14 @@
     },
     "pathParams": {},
     "query": {},
-    "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "name": "example"
-    },
+    "body": { "projectId": "{{projectId}}", "name": "Order status lookup" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "enabled", "revision"]
+      "fields": ["id", "name", "enabled", "revision", "activeDeploymentId"]
     }
   },
   {
@@ -12862,12 +13822,14 @@
     "pathParams": { "functionId": "{{functionId}}" },
     "query": {},
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "deploymentId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "source": "example",
+      "projectId": "{{projectId}}",
+      "deploymentId": "{{deploymentId}}",
+      "source": "import { defineFunction } from \"@polymorfa/functions\";\n\nexport default defineFunction({\n  async handler(request, event, ctx) {\n    const { orderId } = await request.json();\n    const order = await fetch(`https://api.example.com/orders/${orderId}`, {\n      headers: { Authorization: `Bearer ${ctx.env.ORDERS_API_KEY}` },\n      signal: ctx.signal,\n    });\n    return Response.json({ status: (await order.json()).status });\n  },\n});\n",
       "language": "javascript",
-      "region": "example",
-      "compatibilityDate": "example"
+      "region": "eu",
+      "compatibilityDate": "2026-09-22",
+      "secretVersionIds": ["{{versionId}}"],
+      "egressOrigins": ["https://api.example.com"]
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -12875,7 +13837,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "createdAt", "functionId", "language"]
+      "fields": ["id", "language", "region", "compatibilityDate", "createdAt"]
     }
   },
   {
@@ -12896,21 +13858,31 @@
     "pathParams": { "functionId": "{{functionId}}" },
     "query": {},
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "projectId": "{{projectId}}",
+      "deploymentId": "{{deploymentId}}",
       "request": {
-        "method": "GET",
-        "url": "https://example.com",
-        "headers": {},
-        "bodyBase64": "example"
-      }
+        "method": "POST",
+        "url": "https://function.polymorfa.invalid/orders",
+        "headers": { "content-type": "application/json" },
+        "bodyBase64": "eyJvcmRlcklkIjoiQUMtMTA0MiJ9"
+      },
+      "trigger": "http"
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "order-1042-status-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["replayed", "responseRetained", "retryable"]
+      "fields": [
+        "receipt.id",
+        "receipt.outcome",
+        "receipt.durationMs",
+        "receipt.errorCode",
+        "response.status",
+        "replayed"
+      ]
     }
   },
   {
@@ -12931,9 +13903,9 @@
     "pathParams": { "functionId": "{{functionId}}" },
     "query": {},
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "name": "example",
-      "value": "example"
+      "projectId": "{{projectId}}",
+      "name": "ORDERS_API_KEY",
+      "value": "{{ordersApiKey}}"
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -12941,7 +13913,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "createdAt", "revokedAt"]
+      "fields": ["id", "name", "createdAt"]
     }
   },
   {
@@ -12961,7 +13933,6 @@
     },
     "pathParams": { "incidentId": "{{incidentId}}" },
     "query": {},
-    "body": {},
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
@@ -12983,7 +13954,6 @@
     },
     "pathParams": {},
     "query": {},
-    "body": {},
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
@@ -13006,11 +13976,17 @@
     "pathParams": { "operationId": "{{operationId}}" },
     "query": {},
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "cancel-spring-menu-launch-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId"]
+      "fields": [
+        "operationId",
+        "operation.kind",
+        "operation.status",
+        "operation.updatedAt"
+      ]
     }
   },
   {
@@ -13030,7 +14006,10 @@
     },
     "pathParams": {},
     "query": {},
-    "body": {},
+    "body": {
+      "phone": "+12025550123",
+      "note": "Asked in store to stop receiving offers"
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
@@ -13052,7 +14031,7 @@
     },
     "pathParams": {},
     "query": {},
-    "body": {},
+    "body": { "phones": ["+12025550123", "+12025550147", "+12025550161"] },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
@@ -13074,14 +14053,14 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "name": "example" },
+    "body": { "name": "Order updates", "defaultTier": "standard" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "teamId", "slug"]
+      "fields": ["id", "name", "slug", "defaultTier", "stage"]
     }
   },
   {
@@ -13102,11 +14081,18 @@
     "pathParams": { "projectId": "{{projectId}}" },
     "query": {},
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "enable-customers-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled", "enabledAt", "enabledBy", "migratedConnectionCount"]
+      "fields": [
+        "enabled",
+        "enabledAt",
+        "defaultCustomer.id",
+        "defaultCustomer.name",
+        "migratedConnectionCount"
+      ]
     }
   },
   {
@@ -13126,9 +14112,10 @@
     },
     "pathParams": { "projectId": "{{projectId}}", "eventId": "{{eventId}}" },
     "query": {},
-    "body": { "webhookId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+    "body": { "webhookId": "{{webhookId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "replay-project-event-1",
     "read": {
       "status": "200",
       "kind": "object",
@@ -13153,14 +14140,14 @@
     },
     "pathParams": { "projectId": "{{projectId}}", "streamId": "{{streamId}}" },
     "query": {},
-    "body": { "cursor": "example", "sequence": 1 },
+    "body": { "cursor": "{{cursor}}", "sequence": 42 },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["streamId", "acknowledgedCursor", "sequence", "replayed"]
+      "fields": ["streamId", "sequence", "replayed"]
     }
   },
   {
@@ -13184,11 +14171,17 @@
     },
     "query": {},
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "cancel-project-operation-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId"]
+      "fields": [
+        "operationId",
+        "operation.kind",
+        "operation.status",
+        "operation.updatedAt"
+      ]
     }
   },
   {
@@ -13211,7 +14204,6 @@
       "operationId": "{{operationId}}"
     },
     "query": {},
-    "body": {},
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
@@ -13241,7 +14233,6 @@
       "operationId": "{{operationId}}"
     },
     "query": {},
-    "body": {},
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
@@ -13270,9 +14261,9 @@
     "query": {},
     "body": {
       "business": {
-        "name": "example",
+        "name": "Aurora Coffee",
         "website": "https://example.com",
-        "supportEmail": "example"
+        "supportEmail": "support@example.com"
       }
     },
     "contentType": "application/json",
@@ -13281,7 +14272,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "operationId", "teamId"]
+      "fields": ["id", "name", "stage", "enrollmentStatus", "operationId"]
     }
   },
   {
@@ -13305,6 +14296,7 @@
     },
     "query": {},
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "retry-orders-delivery-1",
     "read": {
       "status": "200",
       "kind": "object",
@@ -13329,14 +14321,30 @@
     },
     "pathParams": { "projectId": "{{projectId}}" },
     "query": {},
-    "body": { "url": "https://example.com", "eventTypes": ["example"] },
+    "body": {
+      "url": "https://example.com/polymorfa/webhook",
+      "eventTypes": ["message.received", "message.ack", "connection.status"],
+      "format": "native",
+      "retryPolicy": {
+        "maximumAttempts": 5,
+        "backoff": "exponential",
+        "initialDelaySeconds": 10
+      }
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "create-orders-webhook-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId"]
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.createdAt"
+      ]
     }
   },
   {
@@ -13359,14 +14367,20 @@
       "webhookId": "{{webhookId}}"
     },
     "query": {},
-    "body": {},
+    "body": { "overlapSeconds": 3600 },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "rotate-orders-webhook-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId", "webhookId"]
+      "fields": [
+        "webhookId",
+        "secretMetadata.version",
+        "secretMetadata.createdAt",
+        "secretMetadata.previousValidUntil"
+      ]
     }
   },
   {
@@ -13389,9 +14403,10 @@
       "webhookId": "{{webhookId}}"
     },
     "query": {},
-    "body": {},
+    "body": { "eventType": "message.received" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "test-orders-webhook-1",
     "read": {
       "status": "200",
       "kind": "object",
@@ -13416,9 +14431,19 @@
     },
     "pathParams": {},
     "query": {},
-    "body": {},
+    "body": {
+      "projectId": "{{projectId}}",
+      "purpose": "initial",
+      "connectionGoal": "single",
+      "externalId": "store-12",
+      "configuration": {
+        "methods": ["qr", "pairing"],
+        "prefillPhone": "+12025550100"
+      }
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "quicklink-store-12-1",
     "read": {
       "status": "201",
       "kind": "object",
@@ -13443,10 +14468,39 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "name": "example", "direction": "inbound" },
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Roastery PBX",
+      "direction": "both",
+      "outbound": {
+        "targetUri": "sip:whatsapp@pbx.example.com:5061",
+        "transport": "tls",
+        "authUsername": "polymorfa",
+        "authPassword": "{{pbxPassword}}"
+      },
+      "inbound": {
+        "connection": "support",
+        "allowedAddresses": ["203.0.113.10", "198.51.100.0/28"],
+        "allowedDestinations": ["+1202"]
+      },
+      "codecs": ["PCMU", "opus"],
+      "maxConcurrentCalls": 10
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
-    "read": { "status": "201", "kind": "object", "at": "data", "fields": [] }
+    "read": {
+      "status": "201",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "trunk.id",
+        "trunk.name",
+        "trunk.enabled",
+        "trunk.direction",
+        "trunk.inbound.realm",
+        "trunk.revision"
+      ]
+    }
   },
   {
     "id": "rotateSipTrunkCredentials",
@@ -13490,10 +14544,27 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "name": "example", "contentType": "audio/mpeg", "sizeBytes": 1 },
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Pickup reminder",
+      "contentType": "audio/mpeg",
+      "sizeBytes": 245760,
+      "retentionDays": 365
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
-    "read": { "status": "201", "kind": "object", "at": "data", "fields": [] }
+    "read": {
+      "status": "201",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "asset.id",
+        "asset.status",
+        "upload.method",
+        "upload.maxBytes",
+        "upload.expiresAt"
+      ]
+    }
   },
   {
     "id": "completeVoiceAudioUpload",
@@ -13517,7 +14588,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "revision"]
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "durationMs",
+        "failureReason",
+        "createdAt"
+      ]
     }
   },
   {
@@ -13538,10 +14616,13 @@
     "pathParams": {},
     "query": {},
     "body": {
-      "name": "example",
-      "text": "example",
-      "provider": "elevenlabs",
-      "voiceId": "example"
+      "projectId": "{{projectId}}",
+      "name": "Order ready call",
+      "text": "Hi, this is Aurora Coffee. Your order is ready for pickup until six this evening.",
+      "provider": "openai",
+      "voiceId": "alloy",
+      "model": "gpt-4o-mini-tts",
+      "retentionDays": 365
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -13549,7 +14630,14 @@
       "status": "201",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "revision"]
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "durationMs",
+        "failureReason",
+        "createdAt"
+      ]
     }
   },
   {
@@ -13570,9 +14658,10 @@
     "pathParams": {},
     "query": {},
     "body": {
-      "provider": "elevenlabs",
-      "label": "example",
-      "apiKey": "example"
+      "provider": "openai",
+      "label": "Aurora Coffee production",
+      "apiKey": "{{openaiApiKey}}",
+      "projectId": "{{projectId}}"
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -13580,7 +14669,7 @@
       "status": "201",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "revision", "createdAt"]
+      "fields": ["id", "provider", "label", "status", "verifiedAt"]
     }
   },
   {
@@ -13605,7 +14694,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "revision", "createdAt"]
+      "fields": ["id", "status", "verifiedAt", "lastError"]
     }
   },
   {
@@ -13626,6 +14715,7 @@
     "pathParams": { "deliveryId": "{{deliveryId}}" },
     "query": {},
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "retry-team-delivery-1",
     "read": {
       "status": "200",
       "kind": "object",
@@ -13650,14 +14740,34 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "url": "https://example.com", "eventTypes": ["example"] },
+    "body": {
+      "url": "https://example.com/polymorfa/team-webhook",
+      "eventTypes": [
+        "customer.created",
+        "customer.updated",
+        "customer.archived"
+      ],
+      "format": "native",
+      "retryPolicy": {
+        "maximumAttempts": 5,
+        "backoff": "exponential",
+        "initialDelaySeconds": 10
+      }
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "create-team-webhook-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId"]
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.createdAt"
+      ]
     }
   },
   {
@@ -13677,14 +14787,20 @@
     },
     "pathParams": { "webhookId": "{{webhookId}}" },
     "query": {},
-    "body": {},
+    "body": { "overlapSeconds": 3600 },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "rotate-team-webhook-1",
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId", "webhookId"]
+      "fields": [
+        "webhookId",
+        "secretMetadata.version",
+        "secretMetadata.createdAt",
+        "secretMetadata.previousValidUntil"
+      ]
     }
   },
   {
@@ -13704,9 +14820,10 @@
     },
     "pathParams": { "webhookId": "{{webhookId}}" },
     "query": {},
-    "body": {},
+    "body": { "eventType": "customer.created" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
+    "idempotencyKey": "test-team-webhook-1",
     "read": {
       "status": "200",
       "kind": "object",
@@ -13729,16 +14846,32 @@
       "dotnet": "TeamClient.AudienceProfiles.PutAsync",
       "rust": "TeamClient.audience_profiles.put"
     },
-    "pathParams": { "phone": "{{phone}}" },
+    "pathParams": { "phone": "+12025550123" },
     "query": {},
-    "body": { "tags": [], "attributes": {} },
+    "body": {
+      "expectedRevision": 3,
+      "tags": ["loyalty", "wholesale"],
+      "attributes": {
+        "first_name": "Ana",
+        "orders": 12,
+        "last_order_at": "2027-02-26"
+      },
+      "provenance": { "source": "api", "reference": "crm-customer-2041" },
+      "consent": {
+        "purpose": "campaigns",
+        "source": "form",
+        "reference": "newsletter-signup-2041",
+        "allowed": true,
+        "assertedAt": 1803137400000
+      }
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "phone", "revision", "createdAt"]
+      "fields": ["id", "phone", "revision", "updatedAt"]
     }
   },
   {
@@ -13756,13 +14889,13 @@
       "dotnet": "TeamClient.Billing.SetResourceControlsAsync",
       "rust": "TeamClient.billing.set_resource_controls"
     },
-    "pathParams": { "scope": "{{scope}}", "resourceId": "{{resourceId}}" },
+    "pathParams": { "scope": "customer", "resourceId": "{{customerId}}" },
     "query": {},
     "body": {
-      "limitCredits": 0,
-      "priority": 0,
-      "expectedBudgetRevision": 0,
-      "expectedPriorityRevision": 0
+      "limitCredits": 500,
+      "priority": 10,
+      "expectedBudgetRevision": 2,
+      "expectedPriorityRevision": 5
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -13770,7 +14903,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["priority", "priorityRevision"]
+      "fields": [
+        "budget.name",
+        "budget.limitCredits",
+        "budget.spentCredits",
+        "budget.revision",
+        "priority",
+        "priorityRevision"
+      ]
     }
   },
   {
@@ -13788,9 +14928,9 @@
       "dotnet": "TeamClient.Billing.SetLimitAsync",
       "rust": "TeamClient.billing.set_limit"
     },
-    "pathParams": { "scope": "{{scope}}", "resourceId": "{{resourceId}}" },
+    "pathParams": { "scope": "project", "resourceId": "{{projectId}}" },
     "query": {},
-    "body": { "limitCredits": 0, "expectedRevision": 0 },
+    "body": { "limitCredits": 2000, "expectedRevision": 1 },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
@@ -13818,18 +14958,17 @@
     "pathParams": {},
     "query": {},
     "body": {
-      "scope": "resource",
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "resources": [],
-      "expectedRevision": 0
+      "scope": "project",
+      "resourceIds": ["{{projectId1}}", "{{projectId2}}"],
+      "expectedRevision": 5
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["revision"]
+      "kind": "list",
+      "at": "data.projects",
+      "fields": ["id", "name", "priority"]
     }
   },
   {
@@ -13847,16 +14986,16 @@
       "dotnet": "TeamClient.Billing.SetPriorityAsync",
       "rust": "TeamClient.billing.set_priority"
     },
-    "pathParams": { "scope": "{{scope}}", "resourceId": "{{resourceId}}" },
+    "pathParams": { "scope": "project", "resourceId": "{{projectId}}" },
     "query": {},
-    "body": { "priority": 0, "expectedRevision": 0 },
+    "body": { "priority": 100, "expectedRevision": 5 },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["revision"]
+      "kind": "list",
+      "at": "data.projects",
+      "fields": ["id", "name", "priority"]
     }
   },
   {
@@ -13876,14 +15015,14 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "blockedCountryCodes": [] },
+    "body": { "blockedCountryCodes": ["44", "1876"], "expectedRevision": 2 },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "updatedAt", "optOutCount"]
+      "fields": ["optOutCount", "revision", "updatedAt"]
     }
   },
   {
@@ -13903,14 +15042,14 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "policy": "short" },
+    "body": { "policy": "custom", "retentionDays": 180, "expectedRevision": 1 },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "updatedAt", "policy", "retentionDays"]
+      "fields": ["policy", "retentionDays", "revision", "updatedAt"]
     }
   },
   {
@@ -13930,14 +15069,14 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "maxPer24Hours": 1, "maxPer7Days": 1, "revision": 0 },
+    "body": { "maxPer24Hours": 1, "maxPer7Days": 3, "revision": 2 },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "updatedAt", "teamId", "maxPer24Hours"]
+      "fields": ["maxPer24Hours", "maxPer7Days", "revision", "updatedAt"]
     }
   },
   {
@@ -13957,7 +15096,7 @@
     },
     "pathParams": { "campaignId": "{{campaignId}}" },
     "query": {},
-    "body": { "replyFlowId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
+    "body": { "replyFlowId": "{{replyFlowId}}", "projectId": "{{projectId}}" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
@@ -13984,14 +15123,28 @@
     },
     "pathParams": {},
     "query": {},
-    "body": { "revision": 0, "configuration": {} },
+    "body": {
+      "projectId": "{{projectId}}",
+      "revision": 4,
+      "configuration": {
+        "set": {
+          "observation": { "presenceMode": "events", "typingMode": "events" }
+        }
+      }
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["historyConsent"]
+      "fields": [
+        "effective.observation.presenceMode",
+        "effective.observation.typingMode",
+        "effective.historySync.mode",
+        "revisions.team",
+        "revisions.project"
+      ]
     }
   },
   {
@@ -14011,14 +15164,20 @@
     },
     "pathParams": { "connection": "{{connection}}" },
     "query": {},
-    "body": {},
+    "body": { "conferenceMode": true, "expectedRevision": 1 },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "updatedAt", "callsEnabled", "conferenceMode"]
+      "fields": [
+        "callsEnabled",
+        "conferenceMode",
+        "inboundRoute",
+        "simultaneousCalls",
+        "revision"
+      ]
     }
   },
   {
@@ -14038,7 +15197,15 @@
     },
     "pathParams": { "connection": "{{connection}}" },
     "query": {},
-    "body": { "recipientMode": "example", "enabled": true },
+    "body": {
+      "recipientMode": "conversation",
+      "allowedActions": "send_message,send_seen,send_typing",
+      "rateLimit": 30,
+      "maxDaily": 500,
+      "allowedOrigins": "https://app.example.com",
+      "conversationTtlSeconds": 86400,
+      "enabled": true
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
@@ -14065,14 +15232,21 @@
     },
     "pathParams": { "connectionId": "{{connectionId}}" },
     "query": {},
-    "body": { "configuration": {}, "revision": 0 },
+    "body": {
+      "revision": 4,
+      "configuration": {
+        "set": {
+          "observation": { "labelMode": "events", "quickReplyMode": "cache" }
+        }
+      }
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["name", "status", "type", "createdAt"]
+      "fields": ["connectionId", "name", "method", "status", "createdAt"]
     }
   },
   {
@@ -14092,14 +15266,21 @@
     },
     "pathParams": { "connectionId": "{{connectionId}}" },
     "query": {},
-    "body": {},
+    "body": { "typing": "before_text", "pacing": "conversation" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["connection", "projectId", "mismatch", "entitled"]
+      "fields": [
+        "connection",
+        "effective.presence",
+        "effective.typing",
+        "effective.reads",
+        "effective.pacing",
+        "mismatch"
+      ]
     }
   },
   {
@@ -14120,13 +15301,27 @@
     "pathParams": { "flowId": "{{flowId}}" },
     "query": {},
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example",
-      "mode": "forward"
+      "projectId": "{{projectId}}",
+      "connectionId": "orders",
+      "mode": "forward",
+      "url": "https://example.com/polymorfa/flows/booking",
+      "enabled": true
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "endpoint.id",
+        "endpoint.mode",
+        "endpoint.endpointUri",
+        "endpoint.enabled",
+        "endpoint.revision",
+        "encryption.custody"
+      ]
+    }
   },
   {
     "id": "promoteFunctionDeployment",
@@ -14146,9 +15341,9 @@
     "pathParams": { "functionId": "{{functionId}}" },
     "query": {},
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "expectedRevision": 1,
-      "deploymentId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35"
+      "projectId": "{{projectId}}",
+      "expectedRevision": 2,
+      "deploymentId": "{{deploymentId}}"
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -14156,7 +15351,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "enabled", "revision"]
+      "fields": ["id", "name", "enabled", "revision", "activeDeploymentId"]
     }
   },
   {
@@ -14177,10 +15372,10 @@
     "pathParams": {},
     "query": {},
     "body": {
-      "teamId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "teamId": "{{teamId}}",
       "enabled": true,
       "locale": "en",
-      "revision": 0
+      "revision": 1
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -14188,7 +15383,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled", "revision", "updatedAt", "teamId"]
+      "fields": ["teamId", "enabled", "locale", "acknowledgement", "revision"]
     }
   },
   {
@@ -14210,8 +15405,8 @@
     "query": {},
     "body": {
       "enabled": true,
-      "optOutKeywords": ["example"],
-      "optInKeywords": []
+      "optOutKeywords": ["STOP", "UNSUBSCRIBE", "CANCEL"],
+      "optInKeywords": ["START", "SUBSCRIBE"]
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
@@ -14242,14 +15437,14 @@
       "customerId": "{{customerId}}"
     },
     "query": {},
-    "body": { "expectedRevision": 0, "signalModeDefault": "standard" },
+    "body": { "expectedRevision": 1, "signalModeDefault": "zero_knowledge" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "signalModeDefault", "effectiveSignalMode"]
+      "fields": ["signalModeDefault", "effectiveSignalMode", "revision"]
     }
   },
   {
@@ -14270,11 +15465,11 @@
     "pathParams": { "projectId": "{{projectId}}" },
     "query": {},
     "body": {
-      "version": 0,
+      "version": 3,
       "enabled": true,
-      "threshold": 0,
-      "connectionAction": "none",
-      "slowDownMps": 0,
+      "threshold": 40,
+      "connectionAction": "slow_down",
+      "slowDownMps": 1,
       "emailNotification": true,
       "webhookNotification": true
     },
@@ -14284,7 +15479,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled", "version", "projectId", "threshold"]
+      "fields": [
+        "version",
+        "enabled",
+        "threshold",
+        "connectionAction",
+        "slowDownMps"
+      ]
     }
   },
   {
@@ -14311,7 +15512,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled", "projectId", "banInsuranceIncluded"]
+      "fields": ["projectId", "enabled", "banInsuranceIncluded"]
     }
   },
   {
@@ -14331,14 +15532,20 @@
     },
     "pathParams": { "projectId": "{{projectId}}" },
     "query": {},
-    "body": {},
+    "body": { "typing": "before_text", "pacing": "jittered" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["projectId", "entitled", "entitlementReason"]
+      "fields": [
+        "ceiling.presence",
+        "ceiling.typing",
+        "ceiling.reads",
+        "ceiling.pacing",
+        "entitled"
+      ]
     }
   },
   {
@@ -14358,14 +15565,14 @@
     },
     "pathParams": { "projectId": "{{projectId}}" },
     "query": {},
-    "body": { "expectedRevision": 0, "signalModeDefault": "standard" },
+    "body": { "expectedRevision": 1, "signalModeDefault": "standard" },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "signalModeDefault", "effectiveSignalMode"]
+      "fields": ["signalModeDefault", "effectiveSignalMode", "revision"]
     }
   },
   {
@@ -14385,14 +15592,20 @@
     },
     "pathParams": { "projectId": "{{projectId}}" },
     "query": {},
-    "body": {},
+    "body": { "enabled": true, "warmupDays": 14, "dailyStart": 20 },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["projectId", "ceiling", "entitled", "entitlementReason"]
+      "fields": [
+        "plan.enabled",
+        "plan.warmupDays",
+        "plan.dailyStart",
+        "ceiling",
+        "entitled"
+      ]
     }
   },
   {
@@ -14412,14 +15625,29 @@
     },
     "pathParams": {},
     "query": {},
-    "body": {},
+    "body": {
+      "projectId": "{{projectId}}",
+      "enabled": true,
+      "businessName": "Aurora Coffee",
+      "headline": "Connect your store's WhatsApp",
+      "supportUrl": "https://example.com/help",
+      "privacyUrl": "https://example.com/privacy",
+      "accent": "#7A4B2A"
+    },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "enabled", "createdAt", "updatedAt"]
+      "fields": [
+        "id",
+        "projectId",
+        "enabled",
+        "businessName",
+        "allowPhoneChange",
+        "updatedAt"
+      ]
     }
   },
   {
@@ -14475,7 +15703,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "connection", "expiresAt"]
+      "fields": ["id", "status", "connection", "connectedAt", "errorCode"]
     },
     "pages": ["get-started/quickstart"]
   },
@@ -14501,7 +15729,7 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["name", "status", "phone", "_id"]
+      "fields": ["connectionId", "name", "phone", "status", "lastActiveAt"]
     },
     "pages": ["get-started/quickstart"]
   },
@@ -14534,7 +15762,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId"]
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.createdAt"
+      ]
     },
     "pages": ["get-started/quickstart"]
   },
@@ -14624,7 +15858,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "connection", "expiresAt"]
+      "fields": ["id", "status", "connection", "connectedAt", "errorCode"]
     },
     "pages": ["connections/quicklink", "pt-br/connections/quicklink"]
   },
@@ -14676,7 +15910,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["name", "status", "type", "createdAt"]
+      "fields": ["connectionId", "name", "method", "status", "createdAt"]
     },
     "pages": ["connections/manage"]
   },
@@ -14703,7 +15937,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["stopping", "connectionId"]
+      "fields": ["connectionId", "stopping"]
     },
     "pages": [
       "connections/manage",
@@ -14759,7 +15993,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["removed", "connectionId"]
+      "fields": ["connectionId", "removed"]
     },
     "pages": [
       "connections/manage",
@@ -14787,9 +16021,9 @@
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["status", "connection", "projectId", "syncedAt"]
+      "kind": "list",
+      "at": "data.capabilities",
+      "fields": ["key", "kind", "unit", "source"]
     },
     "pages": ["connections/capabilities", "pt-br/connections/capabilities"]
   },
@@ -14815,7 +16049,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["name", "status", "type", "createdAt"]
+      "fields": ["connectionId", "name", "method", "status", "createdAt"]
     },
     "pages": ["connections/new-chat-cap"]
   },
@@ -15081,7 +16315,7 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "name", "status", "version"]
+      "fields": ["id", "name", "status", "screenCount", "updatedAt"]
     },
     "pages": ["messaging/flows", "pt-br/messaging/flows"]
   },
@@ -15284,7 +16518,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "name", "status", "scheduledAt", "updatedAt"]
     },
     "pages": ["campaigns/send", "pt-br/campaigns/send"]
   },
@@ -15490,7 +16724,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "createdAt", "updatedAt"]
+      "fields": [
+        "id",
+        "name",
+        "recipientCount",
+        "duplicateCount",
+        "invalidCount",
+        "createdAt"
+      ]
     },
     "pages": ["campaigns/audiences", "pt-br/campaigns/audiences"]
   },
@@ -15522,7 +16763,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["listId", "added", "recipientCount", "duplicateCount"]
+      "fields": [
+        "listId",
+        "added",
+        "recipientCount",
+        "duplicateCount",
+        "invalidCount"
+      ]
     },
     "pages": ["campaigns/audiences", "pt-br/campaigns/audiences"]
   },
@@ -15575,7 +16822,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["phone", "removed", "listId", "recipientCount"]
+      "fields": ["listId", "phone", "removed", "recipientCount"]
     },
     "pages": ["campaigns/audiences", "pt-br/campaigns/audiences"]
   },
@@ -15607,7 +16854,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "createdAt", "updatedAt"]
+      "fields": [
+        "id",
+        "name",
+        "recipientCount",
+        "matchedCount",
+        "optedOutCount",
+        "createdAt"
+      ]
     },
     "pages": ["campaigns/audiences", "pt-br/campaigns/audiences"]
   },
@@ -15633,7 +16887,7 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "phone", "revision", "createdAt"],
+      "fields": ["id", "phone", "revision", "updatedAt"],
       "next": "page.nextCursor"
     },
     "pages": ["campaigns/audience-profiles"]
@@ -15666,7 +16920,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "phone", "revision", "createdAt"]
+      "fields": ["id", "phone", "revision", "updatedAt"]
     },
     "pages": ["campaigns/audience-profiles"]
   },
@@ -15815,7 +17069,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled", "revision", "updatedAt", "teamId"]
+      "fields": ["teamId", "enabled", "locale", "acknowledgement", "revision"]
     },
     "pages": ["campaigns/opt-outs"]
   },
@@ -15911,7 +17165,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "updatedAt", "callsEnabled", "conferenceMode"]
+      "fields": [
+        "callsEnabled",
+        "conferenceMode",
+        "inboundRoute",
+        "simultaneousCalls",
+        "revision"
+      ]
     },
     "pages": ["calls/server"]
   },
@@ -16037,7 +17297,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "phoneNumber", "createdAt", "bsuid"]
+      "fields": ["id", "phoneNumber", "note", "source", "createdAt"]
     },
     "pages": ["calls/permissions"]
   },
@@ -16065,7 +17325,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "updatedAt", "optOutCount"]
+      "fields": ["optOutCount", "revision", "updatedAt"]
     },
     "pages": ["calls/permissions"]
   },
@@ -16087,7 +17347,12 @@
     "pathParams": {},
     "query": {},
     "acceptsIdempotencyKey": false,
-    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] },
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": ["eu.status", "eu.host", "br.status", "br.host"]
+    },
     "pages": ["calls/sip-trunks", "pt-br/calls/sip-trunks"]
   },
   {
@@ -16127,7 +17392,19 @@
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": false,
-    "read": { "status": "201", "kind": "object", "at": "data", "fields": [] },
+    "read": {
+      "status": "201",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "trunk.id",
+        "trunk.name",
+        "trunk.enabled",
+        "trunk.direction",
+        "trunk.inbound.realm",
+        "trunk.revision"
+      ]
+    },
     "pages": ["calls/sip-trunks", "pt-br/calls/sip-trunks"]
   },
   {
@@ -16157,7 +17434,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["since", "until", "timezone", "groupBy"]
+      "fields": [
+        "totals.calls",
+        "totals.answered",
+        "totals.missed",
+        "totals.answerRate",
+        "totals.averageDurationSeconds"
+      ]
     },
     "pages": ["calls/records"]
   },
@@ -16183,7 +17466,13 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["state", "callId", "projectId", "connectionId"],
+      "fields": [
+        "callId",
+        "direction",
+        "outcome",
+        "startedAt",
+        "durationSeconds"
+      ],
       "next": "page.nextCursor"
     },
     "pages": ["calls/records"]
@@ -16212,7 +17501,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["revision", "updatedAt", "policy", "retentionDays"]
+      "fields": ["policy", "retentionDays", "revision", "updatedAt"]
     },
     "pages": ["calls/records"]
   },
@@ -16240,7 +17529,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["connection", "projectId", "mismatch", "entitled"]
+      "fields": [
+        "connection",
+        "effective.presence",
+        "effective.typing",
+        "effective.reads",
+        "effective.pacing",
+        "mismatch"
+      ]
     },
     "pages": ["safety/safe-mode"]
   },
@@ -16266,7 +17562,12 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled", "enabledAt", "enabledBy"]
+      "fields": [
+        "enabled",
+        "enabledAt",
+        "defaultCustomer.id",
+        "defaultCustomer.name"
+      ]
     },
     "pages": ["customers/index"]
   },
@@ -16293,7 +17594,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["enabled", "enabledAt", "enabledBy", "migratedConnectionCount"]
+      "fields": [
+        "enabled",
+        "enabledAt",
+        "defaultCustomer.id",
+        "defaultCustomer.name",
+        "migratedConnectionCount"
+      ]
     },
     "pages": ["customers/index"]
   },
@@ -16326,7 +17633,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "name", "externalCustomerId", "status", "createdAt"]
     },
     "pages": ["customers/index"]
   },
@@ -16352,7 +17659,14 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"],
+      "fields": [
+        "id",
+        "name",
+        "externalCustomerId",
+        "status",
+        "connectedConnectionCount",
+        "needsAttention"
+      ],
       "next": "page.nextCursor"
     },
     "pages": ["customers/index"]
@@ -16379,7 +17693,7 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "connectionId", "name", "phoneMasked", "status"]
     },
     "pages": ["customers/index"]
   },
@@ -16405,7 +17719,7 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "action", "fromStatus", "toStatus"]
+      "fields": ["id", "action", "fromStatus", "toStatus", "occurredAt"]
     },
     "pages": ["customers/index"]
   },
@@ -16441,7 +17755,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "connectionId", "customerId", "status"]
     },
     "pages": ["customers/index"]
   },
@@ -16470,7 +17784,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "status", "createdAt"]
+      "fields": ["id", "name", "status", "archivedAt"]
     },
     "pages": ["customers/index"]
   },
@@ -16503,7 +17817,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "url", "createdAt"]
+      "fields": ["id", "url", "status", "expectedPhoneMasked", "expiresAt"]
     },
     "pages": ["customers/pairing-links", "pt-br/customers/pairing-links"]
   },
@@ -16531,7 +17845,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "failureReason", "expiresAtMs"]
+      "fields": [
+        "id",
+        "status",
+        "quote.tier",
+        "quote.amountCents",
+        "quote.effectiveAtMs",
+        "expiresAtMs"
+      ]
     },
     "pages": ["billing/connection-tiers"]
   },
@@ -16559,7 +17880,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "failureReason", "expiresAtMs"]
+      "fields": [
+        "id",
+        "status",
+        "quote.tier",
+        "quote.amountCents",
+        "quote.effectiveAtMs",
+        "expiresAtMs"
+      ]
     },
     "pages": ["billing/connection-tiers"]
   },
@@ -16588,7 +17916,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "failureReason", "expiresAtMs"]
+      "fields": [
+        "id",
+        "status",
+        "quote.tier",
+        "quote.amountCents",
+        "quote.effectiveAtMs",
+        "expiresAtMs"
+      ]
     },
     "pages": ["billing/connection-tiers"]
   },
@@ -16614,7 +17949,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["priority", "priorityRevision"]
+      "fields": [
+        "budget.name",
+        "budget.limitCredits",
+        "budget.spentCredits",
+        "budget.revision",
+        "priority",
+        "priorityRevision"
+      ]
     },
     "pages": ["billing/spending-budgets"]
   },
@@ -16638,9 +17980,9 @@
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["revision"]
+      "kind": "list",
+      "at": "data.projects",
+      "fields": ["id", "name", "priority"]
     },
     "pages": ["billing/spending-budgets"]
   },
@@ -16670,9 +18012,9 @@
     "acceptsIdempotencyKey": false,
     "read": {
       "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["revision"]
+      "kind": "list",
+      "at": "data.projects",
+      "fields": ["id", "name", "priority"]
     },
     "pages": ["billing/spending-budgets"]
   },
@@ -16698,7 +18040,7 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["name", "status", "phone", "_id"]
+      "fields": ["connectionId", "name", "phone", "status", "lastActiveAt"]
     },
     "pages": ["pt-br/testing/test-connections", "testing/test-connections"]
   },
@@ -16725,7 +18067,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["starting", "connectionId"]
+      "fields": ["connectionId", "starting"]
     },
     "pages": ["pt-br/testing/test-connections", "testing/test-connections"]
   },
@@ -16751,7 +18093,7 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["name", "status", "phone", "_id"]
+      "fields": ["connectionId", "name", "phone", "status", "lastActiveAt"]
     },
     "pages": ["development/upgrades"]
   },
@@ -16783,7 +18125,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId"]
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.createdAt"
+      ]
     },
     "pages": ["development/webhooks/quickstart"]
   },
@@ -16843,7 +18191,14 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "teamId", "projectId"],
+      "fields": [
+        "id",
+        "number",
+        "status",
+        "statusCode",
+        "durationMs",
+        "errorCode"
+      ],
       "next": "page.nextCursor"
     },
     "pages": ["development/webhooks/quickstart"]
@@ -16882,7 +18237,13 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId"]
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.createdAt"
+      ]
     },
     "pages": ["development/webhooks"]
   },
@@ -16914,7 +18275,12 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId", "webhookId"]
+      "fields": [
+        "webhookId",
+        "secretMetadata.version",
+        "secretMetadata.createdAt",
+        "secretMetadata.previousValidUntil"
+      ]
     },
     "pages": ["development/webhooks"]
   },
@@ -16972,7 +18338,14 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "createdAt", "updatedAt"],
+      "fields": [
+        "id",
+        "status",
+        "attemptCount",
+        "lastOutcome.statusCode",
+        "nextAttemptAt",
+        "createdAt"
+      ],
       "next": "page.nextCursor"
     },
     "pages": ["development/webhooks"]
@@ -17026,7 +18399,7 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "type", "createdAt", "teamId"],
+      "fields": ["id", "type", "source", "payloadAvailability", "createdAt"],
       "next": "page.nextCursor"
     },
     "pages": ["development/events"]
@@ -17053,7 +18426,7 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "type", "createdAt", "teamId"],
+      "fields": ["id", "type", "source", "payloadAvailability", "createdAt"],
       "next": "page.nextCursor"
     },
     "pages": ["development/events"]
@@ -17080,7 +18453,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "type", "createdAt", "teamId"]
+      "fields": ["id", "type", "source", "payloadAvailability", "createdAt"]
     },
     "pages": ["development/events"]
   },
@@ -17171,7 +18544,14 @@
       "status": "200",
       "kind": "list",
       "at": "data",
-      "fields": ["id", "status", "kind", "createdAt"],
+      "fields": [
+        "id",
+        "kind",
+        "status",
+        "progress.current",
+        "progress.total",
+        "completedAt"
+      ],
       "next": "page.nextCursor"
     },
     "pages": ["development/operations"]
@@ -17198,7 +18578,14 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "status", "kind", "createdAt"]
+      "fields": [
+        "id",
+        "kind",
+        "status",
+        "progress.current",
+        "progress.total",
+        "completedAt"
+      ]
     },
     "pages": ["development/operations"]
   },
@@ -17225,7 +18612,12 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["operationId"]
+      "fields": [
+        "operationId",
+        "operation.kind",
+        "operation.status",
+        "operation.updatedAt"
+      ]
     },
     "pages": ["development/operations"]
   },

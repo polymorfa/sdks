@@ -1,19 +1,63 @@
 {
   "acceptFeatureTerms": {
+    "pathParams": { "key": "ban-credit-evidence-v1" },
     "body": {
-      "scope": { "kind": "team", "id": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" },
-      "version": "example",
-      "textDigest": "example",
+      "scope": { "kind": "project", "id": "{{projectId}}" },
+      "version": "{{termsVersion}}",
+      "textDigest": "{{textDigest}}",
       "locale": "en"
+    },
+    "read": {
+      "fields": ["id", "action", "version", "acceptedAt", "withdrawnAt"]
     }
   },
   "acknowledgeProjectEventStream": {
-    "body": { "cursor": "example", "sequence": 1 }
+    "body": { "cursor": "{{cursor}}", "sequence": 42 },
+    "read": { "fields": ["streamId", "sequence", "replayed"] }
   },
-  "acknowledgeSecurityIncident": { "body": {} },
-  "addAudienceMembers": { "body": { "members": [{ "phone": "example" }] } },
+  "acknowledgeSecurityIncident": {},
+  "addAudienceMembers": {
+    "body": {
+      "members": [
+        {
+          "phone": "+12025550161",
+          "variables": { "first_name": "Mia", "favorite_drink": "Cortado" }
+        },
+        {
+          "phone": "+12025550162",
+          "variables": { "first_name": "Noah", "favorite_drink": "Espresso" }
+        }
+      ]
+    },
+    "idempotencyKey": "spring-menu-audience-batch-2",
+    "read": {
+      "fields": [
+        "listId",
+        "added",
+        "recipientCount",
+        "duplicateCount",
+        "invalidCount"
+      ]
+    }
+  },
   "addCampaignRecipients": {
-    "body": { "recipients": [{ "phone": "example" }] }
+    "body": {
+      "projectId": "{{projectId}}",
+      "recipients": [
+        { "phone": "+12025550161", "variables": { "first_name": "Mia" } },
+        { "phone": "+12025550162", "variables": { "first_name": "Noah" } }
+      ]
+    },
+    "idempotencyKey": "spring-menu-launch-batch-2",
+    "read": {
+      "fields": [
+        "campaignId",
+        "added",
+        "recipientCount",
+        "duplicateCount",
+        "invalidCount"
+      ]
+    }
   },
   "addGroupParticipants": {
     "body": { "participants": ["{{participantId1}}", "{{participantId2}}"] },
@@ -52,17 +96,56 @@
     "idempotencyKey": "approve-coffee-club-batch-1",
     "read": { "kind": "list", "at": "data.failed", "fields": ["joinRequestId"] }
   },
-  "approveProductionEnrollment": { "body": {} },
-  "archiveCampaign": { "body": {} },
+  "approveProductionEnrollment": {
+    "read": { "fields": ["operationId", "action", "accepted"] }
+  },
+  "archiveCampaign": { "body": { "projectId": "{{projectId}}" } },
   "archiveChat": { "read": { "fields": ["success", "message"] } },
-  "archiveCustomer": { "body": {} },
+  "archiveCustomer": {
+    "body": { "projectId": "{{projectId}}" },
+    "idempotencyKey": "archive-customer-store-12",
+    "read": { "fields": ["id", "name", "status", "archivedAt"] }
+  },
   "blockContact": { "read": { "fields": ["success", "message"] } },
   "bootstrapRecentStickers": { "read": { "fields": ["requestId", "status"] } },
-  "cancelAudienceProfileImport": {},
-  "cancelPlatformOperation": {},
-  "cancelProductionEnrollment": { "body": {} },
-  "cancelProjectOperation": {},
-  "cancelQuickLink": {},
+  "cancelAudienceProfileImport": {
+    "read": {
+      "fields": [
+        "id",
+        "state",
+        "totalValid",
+        "processedValid",
+        "invalidCount",
+        "completedAt"
+      ]
+    }
+  },
+  "cancelPlatformOperation": {
+    "idempotencyKey": "cancel-spring-menu-launch-1",
+    "read": {
+      "fields": [
+        "operationId",
+        "operation.kind",
+        "operation.status",
+        "operation.updatedAt"
+      ]
+    }
+  },
+  "cancelProductionEnrollment": {
+    "read": { "fields": ["operationId", "action", "accepted"] }
+  },
+  "cancelProjectOperation": {
+    "idempotencyKey": "cancel-project-operation-1",
+    "read": {
+      "fields": [
+        "operationId",
+        "operation.kind",
+        "operation.status",
+        "operation.updatedAt"
+      ]
+    }
+  },
+  "cancelQuickLink": { "read": { "fields": ["success", "message"] } },
   "checkCall": {
     "body": { "connection": "support", "to": "+12025550123" },
     "read": {
@@ -78,7 +161,18 @@
     "query": { "phone": ["+12025550123", "+12025550147"] },
     "read": { "fields": ["phoneNumber", "exists", "id"] }
   },
-  "completeVoiceAudioUpload": {},
+  "completeVoiceAudioUpload": {
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "durationMs",
+        "failureReason",
+        "createdAt"
+      ]
+    }
+  },
   "confirmPasskey": {
     "body": { "ticketId": "{{ticketId}}", "code": "{{confirmationCode}}" },
     "read": { "fields": ["status", "skipHandoffUX", "error"] }
@@ -96,35 +190,116 @@
     },
     "read": { "fields": ["requestId", "ok", "code"] }
   },
-  "createAudience": { "body": { "name": "example" } },
+  "createAudience": {
+    "body": {
+      "name": "Spring menu launch",
+      "source": "api",
+      "members": [
+        {
+          "phone": "+12025550123",
+          "variables": { "first_name": "Ana", "favorite_drink": "Flat white" }
+        },
+        {
+          "phone": "+12025550147",
+          "variables": { "first_name": "Leo", "favorite_drink": "Cold brew" }
+        }
+      ]
+    },
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "recipientCount",
+        "duplicateCount",
+        "invalidCount",
+        "createdAt"
+      ]
+    }
+  },
   "createAudienceFromCampaign": {
     "body": {
-      "name": "example",
-      "campaignId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "outcome": "delivered"
+      "name": "Spring menu launch: no reply",
+      "campaignId": "{{campaignId}}",
+      "projectId": "{{projectId}}",
+      "outcome": "not_replied"
+    },
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "recipientCount",
+        "matchedCount",
+        "optedOutCount",
+        "createdAt"
+      ]
     }
   },
   "createAudienceProfileImport": {
-    "body": { "replayKey": "example", "csvBase64": "example" }
+    "body": {
+      "replayKey": "loyalty-members-2027-03-01",
+      "csvBase64": "cGhvbmUsdGFncyxhdHRyaWJ1dGVzCisxMjAyNTU1MDEyMywiWyIibG95YWx0eSIiXSIsInsiImZpcnN0X25hbWUiIjoiIkFuYSIiLCIib3JkZXJzIiI6MTJ9IgorMTIwMjU1NTAxNDcsIlsiImxveWFsdHkiIiwiIndob2xlc2FsZSIiXSIsInsiImZpcnN0X25hbWUiIjoiIkxlbyIiLCIib3JkZXJzIiI6N30iCg==",
+      "mapping": {
+        "phone": "phone",
+        "tags": "tags",
+        "attributes": "attributes"
+      }
+    },
+    "read": {
+      "fields": [
+        "id",
+        "state",
+        "totalValid",
+        "processedValid",
+        "invalidCount",
+        "completedAt"
+      ]
+    }
   },
   "createAudienceSegment": {
     "body": {
-      "name": "example",
+      "name": "Frequent buyers",
       "rules": {
         "match": "all",
         "groups": [
           {
             "match": "all",
             "conditions": [
-              { "field": "tag", "operator": "contains", "value": "example" }
+              {
+                "field": "attribute",
+                "name": "orders",
+                "operator": "greater_than",
+                "value": 5
+              },
+              {
+                "field": "attribute",
+                "name": "last_order_at",
+                "operator": "after",
+                "value": "2027-01-01"
+              }
+            ]
+          },
+          {
+            "match": "any",
+            "negate": true,
+            "conditions": [
+              { "field": "consent", "operator": "equals", "value": false }
             ]
           }
         ]
       }
-    }
+    },
+    "read": { "fields": ["id", "name", "revision", "rules.match", "updatedAt"] }
   },
-  "createAudienceUploadUrl": { "body": {} },
-  "createBanSafeIncident": { "body": { "connection": "example" } },
+  "createAudienceUploadUrl": {},
+  "createBanSafeIncident": {
+    "body": {
+      "connection": "support",
+      "occurredAt": "2027-03-05T16:20:00Z",
+      "note": "WhatsApp logged the phone out and showed a ban notice."
+    },
+    "idempotencyKey": "support-ban-2027-03-05",
+    "read": { "fields": ["incidentId", "connection", "created", "occurredAt"] }
+  },
   "createBusinessCatalog": {},
   "createBusinessCollection": {
     "body": {
@@ -156,7 +331,13 @@
     },
     "read": { "fields": ["id", "shortcut", "message"] }
   },
-  "createCallOptOut": { "body": "example" },
+  "createCallOptOut": {
+    "body": {
+      "phoneNumber": "+12025550123",
+      "note": "Asked for messages instead of calls"
+    },
+    "read": { "fields": ["id", "phoneNumber", "note", "source", "createdAt"] }
+  },
   "createCampaign": {
     "body": {
       "name": "Spring menu launch",
@@ -259,48 +440,134 @@
     },
     "read": { "fields": ["id", "name", "description", "profileUrl"] }
   },
-  "createCustomer": { "body": {} },
-  "createCustomerPairingLink": { "body": {} },
-  "createFlow": {
+  "createCustomer": {
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "name": "example",
-      "definition": {}
+      "projectId": "{{projectId}}",
+      "name": "Aurora Coffee, Georgetown",
+      "externalCustomerId": "store-12"
+    },
+    "idempotencyKey": "create-customer-store-12",
+    "read": {
+      "fields": ["id", "name", "externalCustomerId", "status", "createdAt"]
     }
   },
-  "createFunction": {
+  "createCustomerPairingLink": {
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "name": "example"
+      "projectId": "{{projectId}}",
+      "expectedPhone": "+12025550100",
+      "methods": ["qr", "phone"],
+      "expiresInSeconds": 86400
+    },
+    "idempotencyKey": "pairing-store-12-1",
+    "read": {
+      "fields": ["id", "url", "status", "expectedPhoneMasked", "expiresAt"]
+    }
+  },
+  "createFlow": {
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Coffee tasting booking",
+      "definition": {
+        "version": "7.0",
+        "screens": [
+          {
+            "id": "BOOK",
+            "title": "Book a tasting",
+            "terminal": true,
+            "data": {},
+            "layout": {
+              "type": "SingleColumnLayout",
+              "children": [
+                {
+                  "type": "Form",
+                  "name": "booking",
+                  "children": [
+                    {
+                      "type": "TextInput",
+                      "label": "Your name",
+                      "name": "name",
+                      "input-type": "text",
+                      "required": true
+                    },
+                    {
+                      "type": "DatePicker",
+                      "label": "Date",
+                      "name": "date",
+                      "required": true
+                    },
+                    {
+                      "type": "Footer",
+                      "label": "Request booking",
+                      "on-click-action": {
+                        "name": "complete",
+                        "payload": {
+                          "name": "${form.name}",
+                          "date": "${form.date}"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "read": { "fields": ["id", "name", "status", "screenCount", "createdAt"] }
+  },
+  "createFunction": {
+    "body": { "projectId": "{{projectId}}", "name": "Order status lookup" },
+    "read": {
+      "fields": ["id", "name", "enabled", "revision", "activeDeploymentId"]
     }
   },
   "createFunctionDeployment": {
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "deploymentId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "source": "example",
+      "projectId": "{{projectId}}",
+      "deploymentId": "{{deploymentId}}",
+      "source": "import { defineFunction } from \"@polymorfa/functions\";\n\nexport default defineFunction({\n  async handler(request, event, ctx) {\n    const { orderId } = await request.json();\n    const order = await fetch(`https://api.example.com/orders/${orderId}`, {\n      headers: { Authorization: `Bearer ${ctx.env.ORDERS_API_KEY}` },\n      signal: ctx.signal,\n    });\n    return Response.json({ status: (await order.json()).status });\n  },\n});\n",
       "language": "javascript",
-      "region": "example",
-      "compatibilityDate": "example"
+      "region": "eu",
+      "compatibilityDate": "2026-09-22",
+      "secretVersionIds": ["{{versionId}}"],
+      "egressOrigins": ["https://api.example.com"]
+    },
+    "read": {
+      "fields": ["id", "language", "region", "compatibilityDate", "createdAt"]
     }
   },
   "createFunctionInvocation": {
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "projectId": "{{projectId}}",
+      "deploymentId": "{{deploymentId}}",
       "request": {
-        "method": "GET",
-        "url": "https://example.com",
-        "headers": {},
-        "bodyBase64": "example"
-      }
+        "method": "POST",
+        "url": "https://function.polymorfa.invalid/orders",
+        "headers": { "content-type": "application/json" },
+        "bodyBase64": "eyJvcmRlcklkIjoiQUMtMTA0MiJ9"
+      },
+      "trigger": "http"
+    },
+    "idempotencyKey": "order-1042-status-1",
+    "read": {
+      "fields": [
+        "receipt.id",
+        "receipt.outcome",
+        "receipt.durationMs",
+        "receipt.errorCode",
+        "response.status",
+        "replayed"
+      ]
     }
   },
   "createFunctionSecret": {
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "name": "example",
-      "value": "example"
-    }
+      "projectId": "{{projectId}}",
+      "name": "ORDERS_API_KEY",
+      "value": "{{ordersApiKey}}"
+    },
+    "read": { "fields": ["id", "name", "createdAt"] }
   },
   "createGroup": {
     "body": {
@@ -320,7 +587,7 @@
     },
     "read": { "fields": ["host", "expiresAt"] }
   },
-  "createMediaUploadUrl": { "body": {} },
+  "createMediaUploadUrl": {},
   "createOfficialGroup": {
     "body": {
       "subject": "Aurora Coffee Club",
@@ -329,19 +596,118 @@
     },
     "idempotencyKey": "create-coffee-club-1"
   },
-  "createOptOut": { "body": {} },
-  "createOptOuts": { "body": {} },
-  "createPlatformCampaign": { "body": { "name": "example" } },
-  "createPlatformCampaignReplyFlow": {
+  "createOptOut": {
     "body": {
-      "name": "example",
-      "definition": {
-        "entryNodeId": "example",
-        "nodes": [{ "id": "example", "edges": [] }]
-      }
+      "phone": "+12025550123",
+      "note": "Asked in store to stop receiving offers"
     }
   },
-  "createProject": { "body": { "name": "example" } },
+  "createOptOuts": {
+    "body": { "phones": ["+12025550123", "+12025550147", "+12025550161"] }
+  },
+  "createPlatformCampaign": {
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Spring menu launch",
+      "recipientListId": "{{listId}}",
+      "senderConfig": {
+        "connectionIds": ["{{connectionId}}"],
+        "throughput": { "ratePerMinute": 20, "perConnectionDailyCap": 500 }
+      },
+      "messagesArray": [
+        {
+          "version": 2,
+          "source": "Hi {{first_name | there}}, our spring menu is here. Try the lavender latte this week."
+        },
+        {
+          "version": 2,
+          "source": "Order ahead at https://example.com/menu and skip the line.",
+          "delayAfterSec": 3600,
+          "delayUnit": "hours",
+          "footer": "Reply STOP to opt out."
+        }
+      ],
+      "variableMapping": {
+        "first_name": { "source": "first_name", "fallback": "there" }
+      },
+      "scheduledAt": 1803996000000,
+      "sendWindow": {
+        "timeZone": "America/New_York",
+        "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+        "hours": [{ "start": "09:00", "end": "18:00" }]
+      }
+    },
+    "read": {
+      "fields": ["id", "name", "status", "recipientCount", "scheduledAt"]
+    }
+  },
+  "createPlatformCampaignReplyFlow": {
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Order help",
+      "definition": {
+        "entryNodeId": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "edges": [
+              { "match": { "kind": "keyword", "value": "help" }, "to": "menu" }
+            ]
+          },
+          {
+            "id": "menu",
+            "send": {
+              "kind": "buttons",
+              "body": "What do you need help with?",
+              "buttons": [
+                { "id": "track", "text": "Track order" },
+                { "id": "change", "text": "Change pickup time" }
+              ]
+            },
+            "edges": [
+              {
+                "match": {
+                  "kind": "choice",
+                  "replyKind": "button",
+                  "id": "track"
+                },
+                "to": "track"
+              },
+              {
+                "match": {
+                  "kind": "choice",
+                  "replyKind": "button",
+                  "id": "change"
+                },
+                "to": "change"
+              }
+            ]
+          },
+          {
+            "id": "track",
+            "send": {
+              "kind": "text",
+              "text": "Reply with your order number, such as AC-1042."
+            },
+            "edges": []
+          },
+          {
+            "id": "change",
+            "send": {
+              "kind": "text",
+              "text": "Choose a new pickup time at https://example.com/orders."
+            },
+            "edges": []
+          }
+        ]
+      }
+    },
+    "read": { "fields": ["id", "flowKey", "name", "revision", "createdAt"] }
+  },
+  "createProject": {
+    "body": { "name": "Order updates", "defaultTier": "standard" },
+    "read": { "fields": ["id", "name", "slug", "defaultTier", "stage"] }
+  },
   "createProjectTemplate": {
     "body": {
       "name": "appointment_reminder",
@@ -362,12 +728,96 @@
     "read": { "fields": ["id", "name", "category", "language", "status"] }
   },
   "createProjectWebhook": {
-    "body": { "url": "https://example.com", "eventTypes": ["example"] }
+    "body": {
+      "url": "https://example.com/polymorfa/webhook",
+      "eventTypes": ["message.received", "message.ack", "connection.status"],
+      "format": "native",
+      "retryPolicy": {
+        "maximumAttempts": 5,
+        "backoff": "exponential",
+        "initialDelaySeconds": 10
+      }
+    },
+    "idempotencyKey": "create-orders-webhook-1",
+    "read": {
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.createdAt"
+      ]
+    }
   },
-  "createQuickLink": { "body": {} },
-  "createSipTrunk": { "body": { "name": "example", "direction": "inbound" } },
+  "createQuickLink": {
+    "body": {
+      "projectId": "{{projectId}}",
+      "purpose": "initial",
+      "connectionGoal": "single",
+      "externalId": "store-12",
+      "configuration": {
+        "methods": ["qr", "pairing"],
+        "prefillPhone": "+12025550100"
+      }
+    },
+    "idempotencyKey": "quicklink-store-12-1",
+    "read": { "fields": ["id", "url", "connection", "expiresAt"] }
+  },
+  "createSipTrunk": {
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Roastery PBX",
+      "direction": "both",
+      "outbound": {
+        "targetUri": "sip:whatsapp@pbx.example.com:5061",
+        "transport": "tls",
+        "authUsername": "polymorfa",
+        "authPassword": "{{pbxPassword}}"
+      },
+      "inbound": {
+        "connection": "support",
+        "allowedAddresses": ["203.0.113.10", "198.51.100.0/28"],
+        "allowedDestinations": ["+1202"]
+      },
+      "codecs": ["PCMU", "opus"],
+      "maxConcurrentCalls": 10
+    },
+    "read": {
+      "fields": [
+        "trunk.id",
+        "trunk.name",
+        "trunk.enabled",
+        "trunk.direction",
+        "trunk.inbound.realm",
+        "trunk.revision"
+      ]
+    }
+  },
   "createTeamWebhook": {
-    "body": { "url": "https://example.com", "eventTypes": ["example"] }
+    "body": {
+      "url": "https://example.com/polymorfa/team-webhook",
+      "eventTypes": [
+        "customer.created",
+        "customer.updated",
+        "customer.archived"
+      ],
+      "format": "native",
+      "retryPolicy": {
+        "maximumAttempts": 5,
+        "backoff": "exponential",
+        "initialDelaySeconds": 10
+      }
+    },
+    "idempotencyKey": "create-team-webhook-1",
+    "read": {
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.createdAt"
+      ]
+    }
   },
   "createTemplate": {
     "body": {
@@ -426,14 +876,31 @@
     }
   },
   "createVoiceAudioUpload": {
-    "body": { "name": "example", "contentType": "audio/mpeg", "sizeBytes": 1 }
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Pickup reminder",
+      "contentType": "audio/mpeg",
+      "sizeBytes": 245760,
+      "retentionDays": 365
+    },
+    "read": {
+      "fields": [
+        "asset.id",
+        "asset.status",
+        "upload.method",
+        "upload.maxBytes",
+        "upload.expiresAt"
+      ]
+    }
   },
   "createVoiceProviderCredential": {
     "body": {
-      "provider": "elevenlabs",
-      "label": "example",
-      "apiKey": "example"
-    }
+      "provider": "openai",
+      "label": "Aurora Coffee production",
+      "apiKey": "{{openaiApiKey}}",
+      "projectId": "{{projectId}}"
+    },
+    "read": { "fields": ["id", "provider", "label", "status", "verifiedAt"] }
   },
   "createWebhook": {
     "body": {
@@ -447,30 +914,52 @@
     "read": { "fields": ["id", "url", "enabled", "format", "createdAt"] }
   },
   "deleteAudience": {},
-  "deleteAudienceMember": {},
-  "deleteAudienceProfile": { "query": { "expectedRevision": "example" } },
-  "deleteAudienceSegment": { "query": { "expectedRevision": 1 } },
+  "deleteAudienceMember": {
+    "pathParams": { "phone": "+12025550123" },
+    "read": { "fields": ["listId", "phone", "removed", "recipientCount"] }
+  },
+  "deleteAudienceProfile": {
+    "pathParams": { "phone": "+12025550123" },
+    "query": { "expectedRevision": "3" },
+    "read": { "fields": ["phone", "deleted", "revision"] }
+  },
+  "deleteAudienceSegment": {
+    "query": { "expectedRevision": 2 },
+    "read": { "fields": ["id", "deleted"] }
+  },
   "deleteBusinessCollection": {},
   "deleteBusinessCoverPhoto": {},
   "deleteBusinessProduct": {},
   "deleteBusinessQuickReply": {},
-  "deleteCallOptOut": {},
-  "deleteCampaign": {},
+  "deleteCallOptOut": { "read": { "fields": ["id", "deleted"] } },
+  "deleteCampaign": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": { "fields": ["removed"] }
+  },
   "deleteChannel": {},
-  "deleteClientRules": {},
-  "deleteConnections": { "body": { "connectionIds": ["example"] } },
-  "deleteFlow": { "query": { "projectId": "example" } },
+  "deleteClientRules": { "read": { "fields": ["success", "message"] } },
+  "deleteConnections": {
+    "body": {
+      "projectId": "{{projectId}}",
+      "connectionIds": ["support-test", "orders-test"]
+    },
+    "read": { "fields": ["removed"] }
+  },
+  "deleteFlow": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": { "fields": ["ok"] }
+  },
   "deleteFlowEndpoint": {
-    "query": { "projectId": "example", "connectionId": "example" }
+    "query": { "projectId": "{{projectId}}", "connectionId": "orders" },
+    "read": { "fields": ["ok"] }
   },
   "deleteFunction": {
-    "query": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "expectedRevision": 1
-    }
+    "query": { "projectId": "{{projectId}}", "expectedRevision": 2 },
+    "read": { "fields": ["ok"] }
   },
   "deleteFunctionSecret": {
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "query": { "projectId": "{{projectId}}" },
+    "read": { "fields": ["ok"] }
   },
   "deleteGroup": { "read": { "fields": ["success", "message"] } },
   "deleteHistoryMedia": {
@@ -486,41 +975,66 @@
     "read": { "fields": ["success", "message"] }
   },
   "deleteOfficialGroup": { "idempotencyKey": "delete-group-{{groupId}}" },
-  "deleteOptOut": {},
-  "deletePlatformConnection": {},
+  "deleteOptOut": { "pathParams": { "phone": "+12025550123" } },
+  "deletePlatformConnection": {
+    "read": { "fields": ["connectionId", "removed"] }
+  },
   "deleteProfilePicture": { "read": { "fields": ["success", "message"] } },
   "deleteProjectTemplate": { "read": { "fields": ["success", "message"] } },
-  "deleteProjectWebhook": {},
-  "deleteSipTrunk": {},
-  "deleteTeamWebhook": {},
+  "deleteProjectWebhook": {
+    "idempotencyKey": "delete-orders-webhook-1",
+    "read": { "fields": ["webhookId", "deleted"] }
+  },
+  "deleteSipTrunk": { "read": { "fields": ["id", "deleted"] } },
+  "deleteTeamWebhook": {
+    "idempotencyKey": "delete-team-webhook-1",
+    "read": { "fields": ["webhookId", "deleted"] }
+  },
   "deleteTemplate": {
     "pathParams": { "name": "order_ready" },
     "idempotencyKey": "delete-order-ready-1",
     "read": { "fields": ["success", "message"] }
   },
   "deleteTestingCloudDeliveryOverride": {},
-  "deleteVoiceAudio": {},
-  "deleteVoiceProviderCredential": {},
+  "deleteVoiceAudio": { "read": { "fields": ["id", "deleted"] } },
+  "deleteVoiceProviderCredential": { "read": { "fields": ["id", "deleted"] } },
   "deleteWebhook": { "read": { "fields": ["success", "message"] } },
   "demoteGroupAdmin": {
     "body": { "participants": ["{{participantId}}"] },
     "read": { "fields": ["success", "message"] }
   },
   "deprecateFlow": {
-    "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example"
+    "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
+    "read": {
+      "fields": [
+        "operation.id",
+        "operation.action",
+        "operation.state",
+        "operation.metaFlowId",
+        "operation.errorCode"
+      ]
     }
   },
   "discardFlow": {
-    "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example"
+    "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
+    "read": {
+      "fields": [
+        "operation.id",
+        "operation.action",
+        "operation.state",
+        "flow.id",
+        "flow.status"
+      ]
     }
   },
   "downloadAndSaveMedia": { "read": { "fields": ["success", "message"] } },
   "downloadMedia": {},
-  "duplicateCampaign": { "body": {} },
+  "duplicateCampaign": {
+    "body": { "projectId": "{{projectId}}", "name": "Summer menu launch" },
+    "read": {
+      "fields": ["id", "name", "status", "recipientCount", "createdAt"]
+    }
+  },
   "editMessage": {
     "body": {
       "text": "Correction: your order AC-1042 will be ready at 16:30."
@@ -555,8 +1069,28 @@
       }
     }
   },
-  "enableCustomers": {},
-  "enrollCampaignContact": { "body": { "phone": "example" } },
+  "enableCustomers": {
+    "idempotencyKey": "enable-customers-1",
+    "read": {
+      "fields": [
+        "enabled",
+        "enabledAt",
+        "defaultCustomer.id",
+        "defaultCustomer.name",
+        "migratedConnectionCount"
+      ]
+    }
+  },
+  "enrollCampaignContact": {
+    "body": {
+      "projectId": "{{projectId}}",
+      "phone": "+12025550123",
+      "variables": { "first_name": "Ana", "favorite_drink": "Flat white" }
+    },
+    "read": {
+      "fields": ["recipientId", "phone", "created", "status", "enrolledAt"]
+    }
+  },
   "enrollProjectCampaignContact": {
     "body": {
       "phone": "+12025550123",
@@ -566,24 +1100,123 @@
       "fields": ["recipientId", "phone", "created", "status", "enrolledAt"]
     }
   },
-  "exportCallRecords": {},
-  "exportCampaignRecipients": {},
+  "exportCallRecords": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "connectionId": "support",
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "format": "csv",
+      "limit": 1000
+    }
+  },
+  "exportCampaignRecipients": {
+    "query": { "projectId": "{{projectId}}", "status": "failed", "limit": 1000 }
+  },
   "exportProjectCampaignRecipients": {
     "query": { "status": "failed", "limit": 1000 }
   },
-  "exportProjectWhatsAppAnalyticsMetrics": {},
-  "exportWhatsAppAnalyticsMetrics": {},
+  "exportProjectWhatsAppAnalyticsMetrics": {
+    "query": {
+      "connectionId": "{{connectionId}}",
+      "windowHours": 24,
+      "format": "prometheus"
+    }
+  },
+  "exportWhatsAppAnalyticsMetrics": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "windowHours": 24,
+      "segments": "true",
+      "format": "openmetrics"
+    }
+  },
   "followChannel": { "read": { "fields": ["success", "message"] } },
   "getAudience": {},
-  "getAudienceProfile": {},
-  "getAudienceProfileImport": {},
-  "getAudienceSegment": {},
-  "getBanSafeClaim": {},
-  "getBanSafeHealth": {},
-  "getBanSafeTelemetry": {},
+  "getAudienceProfile": {
+    "pathParams": { "phone": "+12025550123" },
+    "read": { "fields": ["id", "phone", "revision", "updatedAt"] }
+  },
+  "getAudienceProfileImport": {
+    "read": {
+      "fields": [
+        "id",
+        "state",
+        "totalValid",
+        "processedValid",
+        "invalidCount",
+        "completedAt"
+      ]
+    }
+  },
+  "getAudienceSegment": {
+    "read": { "fields": ["id", "name", "revision", "rules.match", "updatedAt"] }
+  },
+  "getBanSafeClaim": {
+    "read": {
+      "fields": [
+        "id",
+        "status",
+        "connection",
+        "verdict",
+        "amountCents",
+        "createdAt"
+      ]
+    }
+  },
+  "getBanSafeHealth": {
+    "read": {
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "health",
+        "band",
+        "mostLikelyHealthState",
+        "warmup.sentToday",
+        "warmup.allowance",
+        "liftRequires"
+      ],
+      "next": null
+    }
+  },
+  "getBanSafeTelemetry": {
+    "read": {
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "connection",
+        "collection.state",
+        "collection.latestReceivedAt",
+        "snapshot.bucketStart",
+        "snapshot.partial"
+      ],
+      "next": null
+    }
+  },
   "getBilling": {},
-  "getBillingLimits": {},
-  "getBillingPriorities": {},
+  "getBillingLimits": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "kind": "list",
+      "at": "data.budgets",
+      "fields": [
+        "scope",
+        "name",
+        "limitCredits",
+        "spentCredits",
+        "reservedCredits",
+        "revision"
+      ]
+    }
+  },
+  "getBillingPriorities": {
+    "query": { "scope": "project" },
+    "read": {
+      "kind": "list",
+      "at": "data.projects",
+      "fields": ["id", "name", "priority"]
+    }
+  },
   "getBlocklist": {
     "read": {
       "kind": "list",
@@ -679,11 +1312,61 @@
       ]
     }
   },
-  "getCallPolicy": {},
-  "getCallRecord": {},
-  "getCallRetention": {},
-  "getCallSettings": {},
-  "getCallStats": {},
+  "getCallPolicy": {
+    "read": { "fields": ["optOutCount", "revision", "updatedAt"] }
+  },
+  "getCallRecord": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "call.callId",
+        "call.direction",
+        "call.state",
+        "call.startedAt",
+        "call.durationSeconds",
+        "telemetry.status"
+      ],
+      "next": null
+    }
+  },
+  "getCallRetention": {
+    "read": { "fields": ["policy", "retentionDays", "revision", "updatedAt"] }
+  },
+  "getCallSettings": {
+    "read": {
+      "fields": [
+        "callsEnabled",
+        "conferenceMode",
+        "inboundRoute",
+        "simultaneousCalls",
+        "revision"
+      ]
+    }
+  },
+  "getCallStats": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "direction": "inbound",
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "groupBy": "day",
+      "timezone": "America/New_York"
+    },
+    "read": {
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "totals.calls",
+        "totals.answered",
+        "totals.missed",
+        "totals.answerRate",
+        "totals.averageDurationSeconds"
+      ],
+      "next": null
+    }
+  },
   "getCampaign": {
     "read": {
       "fields": [
@@ -708,13 +1391,33 @@
       ]
     }
   },
-  "getCampaignConversions": {},
-  "getCampaignFrequencyCap": {},
-  "getCampaignLinks": {},
+  "getCampaignConversions": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": [
+        "campaignId",
+        "conversions.total",
+        "conversions.attributed",
+        "convertedRecipients",
+        "conversionRate"
+      ]
+    }
+  },
+  "getCampaignFrequencyCap": {
+    "read": {
+      "fields": ["maxPer24Hours", "maxPer7Days", "revision", "updatedAt"]
+    }
+  },
+  "getCampaignLinks": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": { "fields": ["key", "url", "uniqueOpens", "totalOpens"] }
+  },
   "getCampaignReplyFlow": {
     "read": { "fields": ["id", "flowKey", "revision", "name", "createdAt"] }
   },
-  "getCampaignSettings": {},
+  "getCampaignSettings": {
+    "read": { "fields": ["launchApproval.recipientThreshold"] }
+  },
   "getChannel": {
     "read": { "fields": ["id", "name", "description", "followers", "muted"] }
   },
@@ -761,7 +1464,17 @@
       ]
     }
   },
-  "getClientRules": {},
+  "getClientRules": {
+    "read": {
+      "fields": [
+        "enabled",
+        "recipientMode",
+        "allowedActions",
+        "rateLimit",
+        "maxDaily"
+      ]
+    }
+  },
   "getCloudCatalog": {
     "read": {
       "fields": [
@@ -785,10 +1498,41 @@
       ]
     }
   },
-  "getConnection": {},
-  "getConnectionAccount": {},
-  "getConnectionCapabilities": {},
-  "getConnectionConfigurationDefaults": {},
+  "getConnection": {
+    "read": {
+      "fields": ["connectionId", "name", "method", "status", "createdAt"]
+    }
+  },
+  "getConnectionAccount": {
+    "read": {
+      "fields": [
+        "phoneNumber",
+        "pushName",
+        "businessName",
+        "accountType",
+        "phonePlatform"
+      ]
+    }
+  },
+  "getConnectionCapabilities": {
+    "read": {
+      "kind": "list",
+      "at": "data.capabilities",
+      "fields": ["key", "kind", "unit", "source"]
+    }
+  },
+  "getConnectionConfigurationDefaults": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": [
+        "effective.observation.presenceMode",
+        "effective.observation.typingMode",
+        "effective.historySync.mode",
+        "revisions.team",
+        "revisions.project"
+      ]
+    }
+  },
   "getConnectionObservationPolicy": {
     "read": {
       "fields": [
@@ -812,34 +1556,93 @@
       ]
     }
   },
-  "getConnectionTierChange": {},
+  "getConnectionTierChange": {
+    "read": {
+      "fields": [
+        "id",
+        "status",
+        "quote.tier",
+        "quote.amountCents",
+        "quote.effectiveAtMs",
+        "expiresAtMs"
+      ]
+    }
+  },
   "getContact": {
     "read": {
       "fields": ["id", "name", "phoneNumber", "username", "businessName"]
     }
   },
   "getContactPicture": {},
-  "getCustomer": { "query": { "projectId": "example" } },
+  "getCustomer": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": ["id", "name", "externalCustomerId", "status", "updatedAt"]
+    }
+  },
   "getCustomerServiceWindow": {
     "read": { "fields": ["state", "reason", "openedAt", "expiresAt"] }
   },
-  "getCustomerSignalCustody": {},
-  "getCustomersStatus": {},
-  "getFlow": { "query": { "projectId": "example" } },
+  "getCustomerSignalCustody": {
+    "read": {
+      "fields": ["signalModeDefault", "effectiveSignalMode", "revision"]
+    }
+  },
+  "getCustomersStatus": {
+    "read": {
+      "fields": [
+        "enabled",
+        "enabledAt",
+        "defaultCustomer.id",
+        "defaultCustomer.name"
+      ]
+    }
+  },
+  "getFlow": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": { "fields": ["id", "name", "status", "screenCount", "updatedAt"] }
+  },
   "getFlowEncryptionKey": {
-    "query": { "projectId": "example", "connectionId": "example" }
+    "query": { "projectId": "{{projectId}}", "connectionId": "orders" },
+    "read": { "fields": ["custody", "activeKeyId"] }
   },
   "getFlowEndpoint": {
-    "query": { "projectId": "example", "connectionId": "example" }
+    "query": { "projectId": "{{projectId}}", "connectionId": "orders" },
+    "read": {
+      "fields": [
+        "endpoint.id",
+        "endpoint.mode",
+        "endpoint.endpointUri",
+        "endpoint.enabled",
+        "endpoint.revision",
+        "encryption.custody"
+      ]
+    }
   },
   "getFunction": {
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": ["id", "name", "enabled", "revision", "activeDeploymentId"]
+    }
   },
   "getFunctionDeployment": {
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": ["id", "language", "region", "compatibilityDate", "createdAt"]
+    }
   },
   "getFunctionInvocation": {
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": [
+        "id",
+        "outcome",
+        "trigger",
+        "durationMs",
+        "errorCode",
+        "createdAt"
+      ]
+    }
   },
   "getGroup": {
     "read": { "fields": ["id", "name", "description", "ownerId", "createdAt"] }
@@ -868,16 +1671,16 @@
     }
   },
   "getHybridQuickLinkAvailability": {
-    "query": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connection": "example"
-    }
+    "query": { "projectId": "{{projectId}}", "connection": "support" },
+    "read": { "fields": ["allowed", "addMethod", "resumeQuickLinkId"] }
   },
   "getHybridRoutingPolicy": {
     "query": { "scope": "project", "projectId": "{{projectId}}" },
     "read": { "fields": ["scope", "prefer", "revision"] }
   },
-  "getInsuranceEvidenceSettings": {},
+  "getInsuranceEvidenceSettings": {
+    "read": { "fields": ["projectId", "enabled", "banInsuranceIncluded"] }
+  },
   "getMarketingMessagesStatus": {
     "read": {
       "fields": [
@@ -924,7 +1727,7 @@
     }
   },
   "getOfficialGroupInviteLink": {},
-  "getOptOutSettings": {},
+  "getOptOutSettings": { "read": { "fields": ["enabled", "updatedAt"] } },
   "getOwnBusinessProfile": {
     "read": {
       "fields": [
@@ -945,11 +1748,61 @@
   "getPasskeyConfirmation": {
     "read": { "fields": ["status", "code", "skipHandoffUX", "error"] }
   },
-  "getPlatformCampaign": {},
-  "getPlatformCampaignAnalytics": {},
-  "getPlatformCampaignReplyFlow": {},
-  "getPlatformConnectionSafeMode": {},
-  "getPlatformOperation": {},
+  "getPlatformCampaign": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "recipientCount",
+        "deliveredCount",
+        "failedCount"
+      ]
+    }
+  },
+  "getPlatformCampaignAnalytics": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": [
+        "sentCount",
+        "deliveredCount",
+        "readCount",
+        "respondedCount",
+        "responseRate",
+        "failedCount"
+      ]
+    }
+  },
+  "getPlatformCampaignReplyFlow": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": { "fields": ["id", "flowKey", "name", "revision", "createdAt"] }
+  },
+  "getPlatformConnectionSafeMode": {
+    "read": {
+      "fields": [
+        "connection",
+        "effective.presence",
+        "effective.typing",
+        "effective.reads",
+        "effective.pacing",
+        "mismatch"
+      ]
+    }
+  },
+  "getPlatformOperation": {
+    "query": { "projectId": "{{projectId}}", "wait": 30 },
+    "read": {
+      "fields": [
+        "id",
+        "kind",
+        "status",
+        "progress.current",
+        "progress.total",
+        "completedAt"
+      ]
+    }
+  },
   "getPresence": {
     "read": { "fields": ["desired", "desiredAt", "lastSent", "lastSentAt"] }
   },
@@ -971,7 +1824,12 @@
   "getProjectCampaignLinks": {
     "read": { "fields": ["key", "url", "uniqueOpens", "totalOpens"] }
   },
-  "getProjectEvent": {},
+  "getProjectEvent": {
+    "query": { "includePayload": true },
+    "read": {
+      "fields": ["id", "type", "source", "payloadAvailability", "createdAt"]
+    }
+  },
   "getProjectHealthPolicy": {
     "read": {
       "fields": [
@@ -983,7 +1841,17 @@
       ]
     }
   },
-  "getProjectHealthPolicySettings": {},
+  "getProjectHealthPolicySettings": {
+    "read": {
+      "fields": [
+        "version",
+        "enabled",
+        "threshold",
+        "connectionAction",
+        "slowDownMps"
+      ]
+    }
+  },
   "getProjectInsuranceEvidence": {
     "read": { "fields": ["projectId", "enabled", "banInsuranceIncluded"] }
   },
@@ -998,7 +1866,19 @@
       ]
     }
   },
-  "getProjectOperation": {},
+  "getProjectOperation": {
+    "query": { "wait": 30 },
+    "read": {
+      "fields": [
+        "id",
+        "kind",
+        "status",
+        "progress.current",
+        "progress.total",
+        "completedAt"
+      ]
+    }
+  },
   "getProjectSafeMode": {
     "read": {
       "fields": [
@@ -1010,8 +1890,22 @@
       ]
     }
   },
-  "getProjectSafeModeCeiling": {},
-  "getProjectSignalCustody": {},
+  "getProjectSafeModeCeiling": {
+    "read": {
+      "fields": [
+        "ceiling.presence",
+        "ceiling.typing",
+        "ceiling.reads",
+        "ceiling.pacing",
+        "entitled"
+      ]
+    }
+  },
+  "getProjectSignalCustody": {
+    "read": {
+      "fields": ["signalModeDefault", "effectiveSignalMode", "revision"]
+    }
+  },
   "getProjectTemplate": {
     "read": {
       "fields": ["id", "name", "category", "language", "status", "updatedAt"]
@@ -1028,28 +1922,165 @@
       ]
     }
   },
-  "getProjectWarmupPlanSettings": {},
-  "getProjectWebhook": {},
-  "getProjectWebhookDelivery": {},
-  "getProjectWebhookDeliveryAttempt": {},
-  "getProjectWhatsAppAnalytics": {},
+  "getProjectWarmupPlanSettings": {
+    "read": {
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "plan.enabled",
+        "plan.warmupDays",
+        "plan.dailyStart",
+        "ceiling",
+        "entitled"
+      ],
+      "next": null
+    }
+  },
+  "getProjectWebhook": {
+    "read": { "fields": ["id", "url", "enabled", "format", "createdAt"] }
+  },
+  "getProjectWebhookDelivery": {
+    "read": {
+      "fields": [
+        "id",
+        "status",
+        "attemptCount",
+        "lastOutcome.statusCode",
+        "nextAttemptAt",
+        "createdAt"
+      ]
+    }
+  },
+  "getProjectWebhookDeliveryAttempt": {
+    "read": {
+      "fields": [
+        "id",
+        "number",
+        "status",
+        "statusCode",
+        "durationMs",
+        "errorCode"
+      ]
+    }
+  },
+  "getProjectWhatsAppAnalytics": {
+    "query": {
+      "connectionId": "{{connectionId}}",
+      "start": 1803859200000,
+      "end": 1804464000000
+    },
+    "read": {
+      "fields": [
+        "enabled",
+        "summary.outgoingMessages",
+        "summary.incomingMessages",
+        "summary.sendFailureRate",
+        "summary.engagement.replyRate",
+        "summary.averageBusinessResponseMs"
+      ]
+    }
+  },
   "getQRCode": {
     "query": { "format": "json" },
     "read": { "fields": ["qr", "event"] }
   },
-  "getQuickLink": {},
-  "getQuickLinkSettings": {},
-  "getResourceBillingControls": {},
-  "getSipEndpoint": {},
-  "getSipTrunk": {},
+  "getQuickLink": {
+    "read": {
+      "fields": ["id", "status", "connection", "connectedAt", "errorCode"]
+    }
+  },
+  "getQuickLinkSettings": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": [
+        "id",
+        "projectId",
+        "enabled",
+        "businessName",
+        "allowPhoneChange",
+        "updatedAt"
+      ]
+    }
+  },
+  "getResourceBillingControls": {
+    "pathParams": { "scope": "customer", "resourceId": "{{customerId}}" },
+    "read": {
+      "fields": [
+        "budget.name",
+        "budget.limitCredits",
+        "budget.spentCredits",
+        "budget.revision",
+        "priority",
+        "priorityRevision"
+      ]
+    }
+  },
+  "getSipEndpoint": {
+    "read": { "fields": ["eu.status", "eu.host", "br.status", "br.host"] }
+  },
+  "getSipTrunk": {
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "enabled",
+        "direction",
+        "maxConcurrentCalls",
+        "revision"
+      ]
+    }
+  },
   "getStatus": { "read": { "fields": ["status", "version", "env", "uptime"] } },
-  "getStopConfirmationSettings": {},
-  "getStopConfirmationSummary": {},
+  "getStopConfirmationSettings": {
+    "read": {
+      "fields": ["teamId", "enabled", "locale", "acknowledgement", "revision"]
+    }
+  },
+  "getStopConfirmationSummary": {
+    "read": {
+      "fields": [
+        "enabled",
+        "counts.queued",
+        "counts.completed",
+        "counts.failed",
+        "counts.unknown"
+      ]
+    }
+  },
   "getTeam": {},
-  "getTeamEvent": {},
-  "getTeamWebhook": {},
-  "getTeamWebhookDelivery": {},
-  "getTeamWebhookDeliveryAttempt": {},
+  "getTeamEvent": {
+    "query": { "includePayload": true },
+    "read": {
+      "fields": ["id", "type", "source", "payloadAvailability", "createdAt"]
+    }
+  },
+  "getTeamWebhook": {
+    "read": { "fields": ["id", "url", "enabled", "format", "createdAt"] }
+  },
+  "getTeamWebhookDelivery": {
+    "read": {
+      "fields": [
+        "id",
+        "status",
+        "attemptCount",
+        "lastOutcome.statusCode",
+        "nextAttemptAt",
+        "createdAt"
+      ]
+    }
+  },
+  "getTeamWebhookDeliveryAttempt": {
+    "read": {
+      "fields": [
+        "id",
+        "number",
+        "status",
+        "statusCode",
+        "durationMs",
+        "errorCode"
+      ]
+    }
+  },
   "getTemplate": {
     "pathParams": { "name": "order_ready" },
     "query": { "language": "en_US" },
@@ -1084,7 +2115,18 @@
       "fields": ["connection", "phone", "online"]
     }
   },
-  "getUsageSummary": {},
+  "getUsageSummary": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "connection": "support",
+      "period": "2027-03"
+    },
+    "read": {
+      "kind": "list",
+      "at": "data.meters",
+      "fields": ["meter", "quantity", "unit", "records"]
+    }
+  },
   "getUserDevices": { "read": { "fields": ["id", "phoneNumber", "device"] } },
   "getUserInfo": {
     "read": {
@@ -1099,9 +2141,24 @@
       "fields": ["version", "apiVersion", "minSupportedVersion", "buildTime"]
     }
   },
-  "getVoiceAudio": {},
-  "getVoiceAudioPreview": {},
-  "getVoiceProviderCredential": {},
+  "getVoiceAudio": {
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "durationMs",
+        "failureReason",
+        "createdAt"
+      ]
+    }
+  },
+  "getVoiceAudioPreview": {
+    "read": { "fields": ["url", "contentType", "expiresAt"] }
+  },
+  "getVoiceProviderCredential": {
+    "read": { "fields": ["id", "provider", "label", "status", "verifiedAt"] }
+  },
   "getWebhook": {
     "read": {
       "fields": [
@@ -1114,8 +2171,32 @@
       ]
     }
   },
-  "getWhatsAppAnalytics": {},
-  "importCallOptOuts": { "body": { "entries": [{}] } },
+  "getWhatsAppAnalytics": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "start": 1803859200000,
+      "end": 1804464000000
+    },
+    "read": {
+      "fields": [
+        "enabled",
+        "summary.outgoingMessages",
+        "summary.incomingMessages",
+        "summary.sendFailureRate",
+        "summary.engagement.replyRate",
+        "summary.averageBusinessResponseMs"
+      ]
+    }
+  },
+  "importCallOptOuts": {
+    "body": {
+      "entries": [
+        { "phoneNumber": "+12025550147", "note": "Asked not to be called" },
+        { "phoneNumber": "+12025550161", "note": "Opted out on the website" }
+      ]
+    },
+    "read": { "fields": ["added", "existing"] }
+  },
   "issuePasskeyChallenge": {
     "body": { "ttlSeconds": 300 },
     "read": {
@@ -1131,34 +2212,196 @@
     "idempotencyKey": "spring-menu-launch-start-1",
     "read": { "fields": ["id", "name", "status", "scheduledAt", "operationId"] }
   },
-  "launchPlatformCampaign": { "body": {} },
+  "launchPlatformCampaign": {
+    "body": {
+      "projectId": "{{projectId}}",
+      "scheduledAt": 1803996000000,
+      "skipMissingVariables": true
+    },
+    "idempotencyKey": "spring-menu-launch-start-1",
+    "read": { "fields": ["id", "status", "operationId"] }
+  },
   "leaveGroup": { "read": { "fields": ["success", "message"] } },
   "listActiveConnectionBans": {},
-  "listAudienceMembers": {},
-  "listAudienceProfileConsent": {},
-  "listAudienceProfiles": {},
+  "listAudienceMembers": {
+    "query": { "limit": 100 },
+    "read": { "fields": ["id", "phone", "createdAt"] }
+  },
+  "listAudienceProfileConsent": {
+    "pathParams": { "phone": "+12025550123" },
+    "query": { "limit": 20 },
+    "read": { "fields": ["id", "allowed", "source", "reference", "assertedAt"] }
+  },
+  "listAudienceProfiles": {
+    "query": { "tag": "loyalty", "phonePrefix": "+1202", "limit": 50 },
+    "read": { "fields": ["id", "phone", "revision", "updatedAt"] }
+  },
   "listAudiences": {},
-  "listAudienceSegments": {},
+  "listAudienceSegments": {
+    "query": { "limit": 50 },
+    "read": { "fields": ["id", "name", "revision", "rules.match", "updatedAt"] }
+  },
   "listAuditLogs": {},
-  "listBanSafeClaims": {},
-  "listBanSafeCollection": {},
-  "listBanSafeEnforcement": {},
-  "listBanSafeFindings": {},
-  "listBanSafeHealth": {},
-  "listBanSafeHealthActions": {},
-  "listBanSafeHealthHistory": {},
-  "listBanSafeIncidents": {},
-  "listBanSafeSignals": {},
-  "listBanSafeTelemetryHistory": {},
+  "listBanSafeClaims": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "status": "approved",
+      "limit": 25
+    },
+    "read": {
+      "fields": [
+        "id",
+        "status",
+        "connection",
+        "verdict",
+        "amountCents",
+        "createdAt"
+      ]
+    }
+  },
+  "listBanSafeCollection": {
+    "query": { "projectId": "{{projectId}}", "limit": 50 },
+    "read": {
+      "fields": [
+        "connection",
+        "collection.state",
+        "collection.latestReceivedAt",
+        "collection.freshUntil",
+        "collection.partial"
+      ]
+    }
+  },
+  "listBanSafeEnforcement": {
+    "query": { "projectId": "{{projectId}}", "rung": "throttle", "limit": 50 },
+    "read": {
+      "fields": [
+        "connection",
+        "rung",
+        "reason",
+        "throughputPerMinute",
+        "eligibleLiftAt",
+        "liftRequires"
+      ]
+    }
+  },
+  "listBanSafeFindings": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "connection": "support",
+      "status": "open",
+      "severity": "critical",
+      "limit": 25
+    },
+    "read": {
+      "fields": ["id", "title", "severity", "status", "fix", "lastSeenAt"]
+    }
+  },
+  "listBanSafeHealth": {
+    "query": { "projectId": "{{projectId}}", "limit": 50 },
+    "read": {
+      "fields": [
+        "connection",
+        "health",
+        "band",
+        "mostLikelyHealthState",
+        "enforcement.rung",
+        "healthEvaluatedAt"
+      ]
+    }
+  },
+  "listBanSafeHealthActions": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "connection": "support",
+      "status": "succeeded",
+      "limit": 25
+    },
+    "read": {
+      "fields": ["id", "action", "status", "health", "threshold", "createdAt"]
+    }
+  },
+  "listBanSafeHealthHistory": {
+    "query": { "since": "2027-03-01T00:00:00Z", "limit": 168 },
+    "read": {
+      "fields": ["health", "band", "mostLikelyHealthState", "healthEvaluatedAt"]
+    }
+  },
+  "listBanSafeIncidents": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "connection": "support",
+      "limit": 25
+    },
+    "read": {
+      "fields": ["id", "kind", "resolution", "startedAt", "endsAt", "claimId"]
+    }
+  },
+  "listBanSafeSignals": {
+    "read": { "fields": ["key", "label", "group", "unit", "description"] }
+  },
+  "listBanSafeTelemetryHistory": {
+    "query": {
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "limit": 20
+    },
+    "read": {
+      "fields": ["bucketStart", "receivedAt", "partial", "recordVersion"]
+    }
+  },
   "listBillingTransactions": {},
   "listBusinessQuickReplies": {
     "read": { "fields": ["id", "shortcut", "message", "count"] }
   },
-  "listCallOptOuts": {},
-  "listCallRecords": {},
-  "listCampaignEvents": {},
-  "listCampaignLaunchApprovals": {},
-  "listCampaignRecipients": {},
+  "listCallOptOuts": {
+    "query": { "limit": 100 },
+    "read": {
+      "fields": ["id", "phoneNumber", "bsuid", "note", "source", "createdAt"]
+    }
+  },
+  "listCallRecords": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "connectionId": "support",
+      "direction": "inbound",
+      "outcome": "missed",
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "limit": 50
+    },
+    "read": {
+      "fields": [
+        "callId",
+        "direction",
+        "outcome",
+        "startedAt",
+        "durationSeconds"
+      ]
+    }
+  },
+  "listCampaignEvents": { "query": { "projectId": "{{projectId}}" } },
+  "listCampaignLaunchApprovals": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": [
+        "id",
+        "action",
+        "status",
+        "recipientCount",
+        "requestedAt",
+        "expiresAt"
+      ]
+    }
+  },
+  "listCampaignRecipients": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "status": "skipped",
+      "reason": "opted_out",
+      "limit": 100
+    },
+    "read": { "fields": ["id", "phone", "status", "failureReason", "attempts"] }
+  },
   "listCampaigns": {
     "read": {
       "fields": ["id", "name", "status", "recipientCount", "createdAt"]
@@ -1241,30 +2484,134 @@
       "fields": ["id", "name", "phoneNumber", "pushName", "businessName"]
     }
   },
-  "listCustomerConnections": { "query": { "projectId": "example" } },
-  "listCustomerEvents": { "query": { "projectId": "example" } },
-  "listCustomerPairingLinks": { "query": { "projectId": "example" } },
-  "listCustomers": { "query": { "projectId": "example" } },
-  "listFeatureTerms": {},
-  "listFlowEndpointReceipts": { "query": { "projectId": "example" } },
-  "listFlowOperations": { "query": { "projectId": "example" } },
-  "listFlows": { "query": { "projectId": "example" } },
+  "listCustomerConnections": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": ["id", "connectionId", "name", "phoneMasked", "status"]
+    }
+  },
+  "listCustomerEvents": {
+    "query": { "projectId": "{{projectId}}", "limit": 20 },
+    "read": {
+      "fields": ["id", "action", "fromStatus", "toStatus", "occurredAt"]
+    }
+  },
+  "listCustomerPairingLinks": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": [
+        "id",
+        "status",
+        "expectedPhoneMasked",
+        "attemptCount",
+        "expiresAt"
+      ]
+    }
+  },
+  "listCustomers": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "status": "active",
+      "hasConnections": true,
+      "limit": 50
+    },
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "externalCustomerId",
+        "status",
+        "connectedConnectionCount",
+        "needsAttention"
+      ]
+    }
+  },
+  "listFeatureTerms": {
+    "query": {
+      "scopeKind": "project",
+      "scopeId": "{{projectId}}",
+      "locale": "en"
+    },
+    "read": {
+      "fields": [
+        "key",
+        "title",
+        "publication",
+        "current.version",
+        "accepted",
+        "acceptance.acceptedAt"
+      ]
+    }
+  },
+  "listFlowEndpointReceipts": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "connectionId": "orders",
+      "limit": 50
+    },
+    "read": {
+      "fields": [
+        "id",
+        "action",
+        "outcome",
+        "httpStatus",
+        "durationMs",
+        "createdAt"
+      ]
+    }
+  },
+  "listFlowOperations": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": [
+        "id",
+        "action",
+        "state",
+        "connection",
+        "metaFlowId",
+        "completedAt"
+      ]
+    }
+  },
+  "listFlows": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": { "fields": ["id", "name", "status", "screenCount", "updatedAt"] }
+  },
   "listFunctionDeployments": {
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "query": { "projectId": "{{projectId}}", "limit": 20 },
+    "read": {
+      "fields": ["id", "language", "region", "compatibilityDate", "createdAt"]
+    }
   },
   "listFunctionInvocations": {
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "query": { "projectId": "{{projectId}}", "limit": 50 },
+    "read": {
+      "fields": [
+        "id",
+        "outcome",
+        "trigger",
+        "durationMs",
+        "errorCode",
+        "createdAt"
+      ]
+    }
   },
   "listFunctions": {
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "query": { "projectId": "{{projectId}}", "limit": 50 },
+    "read": {
+      "fields": ["id", "name", "enabled", "revision", "activeDeploymentId"]
+    }
   },
   "listFunctionSecrets": {
-    "query": { "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "query": { "projectId": "{{projectId}}", "limit": 50 },
+    "read": { "fields": ["id", "name", "createdAt", "revokedAt"] }
   },
   "listGroups": {
     "read": { "fields": ["id", "name", "ownerId", "createdAt"] }
   },
-  "listHybridMergeCandidates": {},
+  "listHybridMergeCandidates": {
+    "read": { "fields": ["eligible", "ineligibleReason"] }
+  },
   "listLabels": {
     "query": { "includeObservation": "true" },
     "read": {
@@ -1284,10 +2631,55 @@
     "read": { "fields": ["id", "subject", "createdAt"] }
   },
   "listOptOuts": {},
-  "listPlatformCampaigns": { "query": { "projectId": "example" } },
-  "listPlatformConnections": {},
-  "listPlatformOperations": {},
-  "listPlatformOperationTransitions": {},
+  "listPlatformCampaigns": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "recipientCount",
+        "deliveredCount",
+        "scheduledAt"
+      ]
+    }
+  },
+  "listPlatformConnections": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": ["connectionId", "name", "phone", "status", "lastActiveAt"]
+    }
+  },
+  "listPlatformOperations": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "kind": "campaign",
+      "status": "running",
+      "limit": 25
+    },
+    "read": {
+      "fields": [
+        "id",
+        "kind",
+        "status",
+        "progress.current",
+        "progress.total",
+        "completedAt"
+      ]
+    }
+  },
+  "listPlatformOperationTransitions": {
+    "query": { "projectId": "{{projectId}}", "limit": 50 },
+    "read": {
+      "fields": [
+        "sequence",
+        "fromStatus",
+        "toStatus",
+        "reasonCode",
+        "occurredAt"
+      ]
+    }
+  },
   "listProjectCampaignRecipients": {
     "query": { "status": "failed", "limit": 100 },
     "read": {
@@ -1301,19 +2693,119 @@
       ]
     }
   },
-  "listProjectEvents": {},
-  "listProjectOperations": {},
-  "listProjectOperationTransitions": {},
-  "listProjectRequestLogs": {},
+  "listProjectEvents": {
+    "query": {
+      "type": "message.received",
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "limit": 50
+    },
+    "read": {
+      "fields": ["id", "type", "source", "payloadAvailability", "createdAt"]
+    }
+  },
+  "listProjectOperations": {
+    "query": {
+      "kind": "webhook_redrive",
+      "status": "failed",
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "limit": 25
+    },
+    "read": {
+      "fields": [
+        "id",
+        "kind",
+        "status",
+        "progress.current",
+        "progress.total",
+        "completedAt"
+      ]
+    }
+  },
+  "listProjectOperationTransitions": {
+    "query": { "limit": 50 },
+    "read": {
+      "fields": [
+        "sequence",
+        "fromStatus",
+        "toStatus",
+        "reasonCode",
+        "occurredAt"
+      ]
+    }
+  },
+  "listProjectRequestLogs": {
+    "query": {
+      "status": "4xx,5xx",
+      "method": "POST",
+      "since": "2027-03-01T00:00:00Z",
+      "limit": 50
+    },
+    "read": {
+      "fields": [
+        "createdAt",
+        "method",
+        "route",
+        "status",
+        "errorCode",
+        "requestId"
+      ]
+    }
+  },
   "listProjects": {},
   "listProjectTemplates": {
     "read": { "fields": ["id", "name", "category", "language", "status"] }
   },
-  "listProjectWebhookDeliveries": {},
-  "listProjectWebhookDeliveryAttempts": {},
-  "listProjectWebhooks": {},
+  "listProjectWebhookDeliveries": {
+    "query": {
+      "webhookId": "{{webhookId}}",
+      "status": "failed",
+      "since": "2027-03-01T00:00:00Z",
+      "limit": 50
+    },
+    "read": {
+      "fields": [
+        "id",
+        "status",
+        "attemptCount",
+        "lastOutcome.statusCode",
+        "nextAttemptAt",
+        "createdAt"
+      ]
+    }
+  },
+  "listProjectWebhookDeliveryAttempts": {
+    "query": { "limit": 20 },
+    "read": {
+      "fields": [
+        "id",
+        "number",
+        "status",
+        "statusCode",
+        "durationMs",
+        "errorCode"
+      ]
+    }
+  },
+  "listProjectWebhooks": {
+    "query": { "eventType": "message.received", "enabled": true, "limit": 25 },
+    "read": { "fields": ["id", "url", "enabled", "format", "createdAt"] }
+  },
   "listSecurityIncidents": {},
-  "listSipTrunks": {},
+  "listSipTrunks": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "enabled",
+        "direction",
+        "maxConcurrentCalls",
+        "revision"
+      ]
+    }
+  },
   "listStoredStickers": {
     "query": { "collection": "favorite", "limit": 50 },
     "read": {
@@ -1326,10 +2818,52 @@
       ]
     }
   },
-  "listTeamEvents": {},
-  "listTeamWebhookDeliveries": {},
-  "listTeamWebhookDeliveryAttempts": {},
-  "listTeamWebhooks": {},
+  "listTeamEvents": {
+    "query": {
+      "type": "customer.created",
+      "since": "2027-03-01T00:00:00Z",
+      "until": "2027-03-08T00:00:00Z",
+      "limit": 50
+    },
+    "read": {
+      "fields": ["id", "type", "source", "payloadAvailability", "createdAt"]
+    }
+  },
+  "listTeamWebhookDeliveries": {
+    "query": {
+      "webhookId": "{{webhookId}}",
+      "status": "failed",
+      "since": "2027-03-01T00:00:00Z",
+      "limit": 50
+    },
+    "read": {
+      "fields": [
+        "id",
+        "status",
+        "attemptCount",
+        "lastOutcome.statusCode",
+        "nextAttemptAt",
+        "createdAt"
+      ]
+    }
+  },
+  "listTeamWebhookDeliveryAttempts": {
+    "query": { "limit": 20 },
+    "read": {
+      "fields": [
+        "id",
+        "number",
+        "status",
+        "statusCode",
+        "durationMs",
+        "errorCode"
+      ]
+    }
+  },
+  "listTeamWebhooks": {
+    "query": { "eventType": "customer.created", "enabled": true, "limit": 25 },
+    "read": { "fields": ["id", "url", "enabled", "format", "createdAt"] }
+  },
   "listTemplates": {
     "read": { "fields": ["id", "name", "language", "category", "status"] }
   },
@@ -1352,17 +2886,53 @@
     "read": { "fields": ["messageId", "to", "type", "status", "updatedAt"] }
   },
   "listTierPricing": {},
-  "listUsageGates": {},
+  "listUsageGates": {
+    "query": { "projectId": "{{projectId}}", "connection": "support" },
+    "read": { "fields": ["key", "mode", "limit", "used", "unit", "overLimit"] }
+  },
   "listUsageMeters": {},
-  "listUsageRecords": {},
-  "listVoiceAudio": {},
-  "listVoiceProviderCredentials": {},
+  "listUsageRecords": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "connection": "support",
+      "meter": "call.duration",
+      "period": "2027-03",
+      "limit": 50
+    },
+    "read": {
+      "fields": ["id", "meter", "quantity", "unit", "sourceId", "occurredAt"]
+    }
+  },
+  "listVoiceAudio": {
+    "query": { "projectId": "{{projectId}}", "status": "ready", "limit": 50 },
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "durationMs",
+        "failureReason",
+        "createdAt"
+      ]
+    }
+  },
+  "listVoiceProviderCredentials": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": { "fields": ["id", "provider", "label", "status", "verifiedAt"] }
+  },
   "listWebhooks": {
     "read": { "fields": ["id", "url", "connection", "enabled", "createdAt"] }
   },
-  "logoutConnection": {},
+  "logoutConnection": { "read": { "fields": ["message", "immediate"] } },
   "markChannelMessageViewed": { "read": { "fields": ["success", "message"] } },
-  "mintClientToken": { "body": { "ephemeralId": "example" } },
+  "mintClientToken": {
+    "body": {
+      "connection": "support",
+      "ephemeralId": "web-visitor-2041",
+      "ttlSeconds": 900
+    },
+    "read": { "fields": ["expiresAt"] }
+  },
   "muteChannel": { "read": { "fields": ["success", "message"] } },
   "pauseCampaign": {
     "idempotencyKey": "spring-menu-launch-pause-1",
@@ -1377,7 +2947,11 @@
       ]
     }
   },
-  "pausePlatformCampaign": { "body": {} },
+  "pausePlatformCampaign": {
+    "body": { "projectId": "{{projectId}}" },
+    "idempotencyKey": "spring-menu-launch-pause-1",
+    "read": { "fields": ["id", "status", "operationId"] }
+  },
   "ping": {},
   "pinOfficialGroupMessage": {
     "body": {
@@ -1387,7 +2961,17 @@
     },
     "idempotencyKey": "pin-tasting-date-1"
   },
-  "previewAudienceSegment": {},
+  "previewAudienceSegment": {
+    "read": {
+      "fields": [
+        "matchedCount",
+        "eligibleCount",
+        "optedOutCount",
+        "consentWithheldCount",
+        "evaluatedAt"
+      ]
+    }
+  },
   "previewAudienceSegmentRules": {
     "body": {
       "rules": {
@@ -1396,11 +2980,38 @@
           {
             "match": "all",
             "conditions": [
-              { "field": "tag", "operator": "contains", "value": "example" }
+              {
+                "field": "attribute",
+                "name": "orders",
+                "operator": "greater_than",
+                "value": 5
+              },
+              {
+                "field": "attribute",
+                "name": "last_order_at",
+                "operator": "after",
+                "value": "2027-01-01"
+              }
+            ]
+          },
+          {
+            "match": "any",
+            "negate": true,
+            "conditions": [
+              { "field": "consent", "operator": "equals", "value": false }
             ]
           }
         ]
       }
+    },
+    "read": {
+      "fields": [
+        "matchedCount",
+        "eligibleCount",
+        "optedOutCount",
+        "consentWithheldCount",
+        "evaluatedAt"
+      ]
     }
   },
   "previewProjectTemplate": {
@@ -1411,9 +3022,12 @@
   },
   "promoteFunctionDeployment": {
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "expectedRevision": 1,
-      "deploymentId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35"
+      "projectId": "{{projectId}}",
+      "expectedRevision": 2,
+      "deploymentId": "{{deploymentId}}"
+    },
+    "read": {
+      "fields": ["id", "name", "enabled", "revision", "activeDeploymentId"]
     }
   },
   "promoteGroupAdmin": {
@@ -1421,13 +3035,51 @@
     "read": { "fields": ["success", "message"] }
   },
   "publishFlow": {
-    "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example"
+    "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
+    "read": {
+      "fields": [
+        "operation.id",
+        "operation.action",
+        "operation.state",
+        "operation.metaFlowId",
+        "operation.errorCode"
+      ]
     }
   },
-  "putAudienceProfile": { "body": { "tags": [], "attributes": {} } },
-  "quoteConnectionTierChange": { "body": { "tierOverride": "free" } },
+  "putAudienceProfile": {
+    "pathParams": { "phone": "+12025550123" },
+    "body": {
+      "expectedRevision": 3,
+      "tags": ["loyalty", "wholesale"],
+      "attributes": {
+        "first_name": "Ana",
+        "orders": 12,
+        "last_order_at": "2027-02-26"
+      },
+      "provenance": { "source": "api", "reference": "crm-customer-2041" },
+      "consent": {
+        "purpose": "campaigns",
+        "source": "form",
+        "reference": "newsletter-signup-2041",
+        "allowed": true,
+        "assertedAt": 1803137400000
+      }
+    },
+    "read": { "fields": ["id", "phone", "revision", "updatedAt"] }
+  },
+  "quoteConnectionTierChange": {
+    "body": { "projectId": "{{projectId}}", "tierOverride": "pro" },
+    "read": {
+      "fields": [
+        "id",
+        "status",
+        "quote.tier",
+        "quote.amountCents",
+        "quote.effectiveAtMs",
+        "expiresAtMs"
+      ]
+    }
+  },
   "reactToChannelMessage": {
     "body": { "reaction": "❤️" },
     "read": { "fields": ["success", "message"] }
@@ -1437,10 +3089,22 @@
   },
   "recordCampaignConversion": {
     "body": {
-      "recipientId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "eventId": "example",
+      "projectId": "{{projectId}}",
+      "recipientId": "{{recipientId}}",
+      "eventId": "order-AC-1042",
       "eventType": "purchase",
-      "occurredAt": "2027-01-15T09:00:00Z"
+      "occurredAt": "2027-03-03T10:15:00-05:00",
+      "value": { "amountMinor": 1850, "currency": "USD" }
+    },
+    "read": {
+      "fields": [
+        "id",
+        "eventType",
+        "attribution.outcome",
+        "attribution.touchAt",
+        "recordedAt",
+        "replayed"
+      ]
     }
   },
   "rejectCall": {
@@ -1452,7 +3116,10 @@
     "idempotencyKey": "reject-coffee-club-batch-1",
     "read": { "kind": "list", "at": "data.failed", "fields": ["joinRequestId"] }
   },
-  "releaseConnectionInspectorClaim": { "body": {} },
+  "releaseConnectionInspectorClaim": {
+    "body": { "expectedClaimedAt": "2027-03-01T09:30:00.000Z" },
+    "read": { "fields": ["released"] }
+  },
   "removeGroupParticipants": {
     "body": { "participants": ["{{participantId}}"] },
     "read": { "fields": ["success", "message"] }
@@ -1469,10 +3136,14 @@
   },
   "reorderBillingPriorities": {
     "body": {
-      "scope": "resource",
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "resources": [],
-      "expectedRevision": 0
+      "scope": "project",
+      "resourceIds": ["{{projectId1}}", "{{projectId2}}"],
+      "expectedRevision": 5
+    },
+    "read": {
+      "kind": "list",
+      "at": "data.projects",
+      "fields": ["id", "name", "priority"]
     }
   },
   "reorderBusinessCollections": {
@@ -1483,19 +3154,26 @@
     }
   },
   "replayProjectEvent": {
-    "body": { "webhookId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "body": { "webhookId": "{{webhookId}}" },
+    "idempotencyKey": "replay-project-event-1",
+    "read": { "fields": ["operationId", "eventId", "deliveryId"] }
   },
   "replayTeamEvent": {
-    "body": { "webhookId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "body": { "webhookId": "{{webhookId}}" },
+    "idempotencyKey": "replay-team-event-1",
+    "read": { "fields": ["operationId", "eventId", "deliveryId"] }
   },
   "requestPairCode": { "body": { "phone": "+12025550100" } },
   "requestProductionEnrollment": {
     "body": {
       "business": {
-        "name": "example",
+        "name": "Aurora Coffee",
         "website": "https://example.com",
-        "supportEmail": "example"
+        "supportEmail": "support@example.com"
       }
+    },
+    "read": {
+      "fields": ["id", "name", "stage", "enrollmentStatus", "operationId"]
     }
   },
   "requestStickerReupload": {
@@ -1508,13 +3186,19 @@
     "read": { "fields": ["requestId", "status"] }
   },
   "requeueCampaign": { "body": { "includeSkippedError": true } },
-  "requeueFailedCampaign": { "body": {} },
+  "requeueFailedCampaign": {
+    "body": { "projectId": "{{projectId}}", "includeSkippedError": true }
+  },
   "rescheduleCampaign": {
     "body": { "scheduledAt": 1804168800000 },
     "idempotencyKey": "spring-menu-launch-move-1",
     "read": { "fields": ["id", "name", "status", "scheduledAt", "operationId"] }
   },
-  "reschedulePlatformCampaign": { "body": { "scheduledAt": 1 } },
+  "reschedulePlatformCampaign": {
+    "body": { "projectId": "{{projectId}}", "scheduledAt": 1804168800000 },
+    "idempotencyKey": "spring-menu-launch-move-1",
+    "read": { "fields": ["id", "status", "operationId"] }
+  },
   "resetOfficialGroupInviteLink": {
     "idempotencyKey": "reset-coffee-club-invite-1"
   },
@@ -1522,8 +3206,12 @@
     "query": { "phoneNumber": "+12025550123" },
     "read": { "fields": ["id", "phoneNumber", "username", "keyRequired"] }
   },
-  "restartConnection": {},
-  "restoreCustomer": { "body": {} },
+  "restartConnection": { "read": { "fields": ["message", "immediate"] } },
+  "restoreCustomer": {
+    "body": { "projectId": "{{projectId}}" },
+    "idempotencyKey": "restore-customer-store-12",
+    "read": { "fields": ["id", "name", "status", "updatedAt"] }
+  },
   "resumeCampaign": {
     "idempotencyKey": "spring-menu-launch-resume-1",
     "read": {
@@ -1537,8 +3225,14 @@
       ]
     }
   },
-  "resumePlatformCampaign": { "body": {} },
-  "retractBanSafeIncident": {},
+  "resumePlatformCampaign": {
+    "body": { "projectId": "{{projectId}}" },
+    "idempotencyKey": "spring-menu-launch-resume-1",
+    "read": { "fields": ["id", "status", "operationId"] }
+  },
+  "retractBanSafeIncident": {
+    "read": { "fields": ["id", "kind", "resolution", "startedAt", "closedAt"] }
+  },
   "retryHistoryChunk": {
     "body": {
       "syncType": "RECENT",
@@ -1546,19 +3240,50 @@
       "chunkMessageId": "{{chunkMessageId}}"
     }
   },
-  "retryProjectWebhookDelivery": {},
-  "retryTeamWebhookDelivery": {},
-  "revokeCustomerPairingLink": { "query": { "projectId": "example" } },
+  "retryProjectWebhookDelivery": {
+    "idempotencyKey": "retry-orders-delivery-1",
+    "read": { "fields": ["operationId", "deliveryId", "attemptId"] }
+  },
+  "retryTeamWebhookDelivery": {
+    "idempotencyKey": "retry-team-delivery-1",
+    "read": { "fields": ["operationId", "deliveryId", "attemptId"] }
+  },
+  "revokeCustomerPairingLink": {
+    "query": { "projectId": "{{projectId}}" },
+    "read": { "fields": ["id", "status", "revokedAt"] }
+  },
   "revokeGroupInviteCode": {},
   "rotateFlowEncryptionKey": {
-    "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example"
+    "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
+    "read": {
+      "fields": ["custody", "activeKeyId", "key.state", "key.activatedAt"]
     }
   },
-  "rotateProjectWebhookSecret": { "body": {} },
-  "rotateSipTrunkCredentials": {},
-  "rotateTeamWebhookSecret": { "body": {} },
+  "rotateProjectWebhookSecret": {
+    "body": { "overlapSeconds": 3600 },
+    "idempotencyKey": "rotate-orders-webhook-1",
+    "read": {
+      "fields": [
+        "webhookId",
+        "secretMetadata.version",
+        "secretMetadata.createdAt",
+        "secretMetadata.previousValidUntil"
+      ]
+    }
+  },
+  "rotateSipTrunkCredentials": { "read": { "fields": ["username", "realm"] } },
+  "rotateTeamWebhookSecret": {
+    "body": { "overlapSeconds": 3600 },
+    "idempotencyKey": "rotate-team-webhook-1",
+    "read": {
+      "fields": [
+        "webhookId",
+        "secretMetadata.version",
+        "secretMetadata.createdAt",
+        "secretMetadata.previousValidUntil"
+      ]
+    }
+  },
   "sendCallReaction": {
     "body": {
       "connectionId": "{{mediaConnectionId}}",
@@ -1617,8 +3342,20 @@
     },
     "read": { "fields": ["messageId", "connection", "to"] }
   },
-  "setBillingLimit": { "body": { "limitCredits": 0, "expectedRevision": 0 } },
-  "setBillingPriority": { "body": { "priority": 0, "expectedRevision": 0 } },
+  "setBillingLimit": {
+    "pathParams": { "scope": "project", "resourceId": "{{projectId}}" },
+    "body": { "limitCredits": 2000, "expectedRevision": 1 },
+    "read": { "fields": ["saved"] }
+  },
+  "setBillingPriority": {
+    "pathParams": { "scope": "project", "resourceId": "{{projectId}}" },
+    "body": { "priority": 100, "expectedRevision": 5 },
+    "read": {
+      "kind": "list",
+      "at": "data.projects",
+      "fields": ["id", "name", "priority"]
+    }
+  },
   "setBusinessCartEnabled": { "body": { "enabled": true } },
   "setBusinessCoverPhoto": {
     "body": { "url": "https://example.com/images/aurora-storefront.jpg" }
@@ -1676,9 +3413,30 @@
     "body": { "labels": ["{{labelId}}"] },
     "read": { "fields": ["success", "message"] }
   },
-  "setClientRules": { "body": { "recipientMode": "example", "enabled": true } },
+  "setClientRules": {
+    "body": {
+      "recipientMode": "conversation",
+      "allowedActions": "send_message,send_seen,send_typing",
+      "rateLimit": 30,
+      "maxDaily": 500,
+      "allowedOrigins": "https://app.example.com",
+      "conversationTtlSeconds": 86400,
+      "enabled": true
+    },
+    "read": { "fields": ["success", "message"] }
+  },
   "setConnectionTierOverride": {
-    "body": { "quoteId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "body": { "projectId": "{{projectId}}", "quoteId": "{{quoteId}}" },
+    "read": {
+      "fields": [
+        "id",
+        "status",
+        "quote.tier",
+        "quote.amountCents",
+        "quote.effectiveAtMs",
+        "expiresAtMs"
+      ]
+    }
   },
   "setDefaultDisappearingTimer": {
     "body": { "durationSeconds": 7776000 },
@@ -1686,9 +3444,21 @@
   },
   "setFlowEndpoint": {
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example",
-      "mode": "forward"
+      "projectId": "{{projectId}}",
+      "connectionId": "orders",
+      "mode": "forward",
+      "url": "https://example.com/polymorfa/flows/booking",
+      "enabled": true
+    },
+    "read": {
+      "fields": [
+        "endpoint.id",
+        "endpoint.mode",
+        "endpoint.endpointUri",
+        "endpoint.enabled",
+        "endpoint.revision",
+        "encryption.custody"
+      ]
     }
   },
   "setGroupDescription": {
@@ -1735,7 +3505,8 @@
   },
   "setOfficialGroupPicture": {},
   "setPlatformCampaignReplyFlow": {
-    "body": { "replyFlowId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "body": { "replyFlowId": "{{replyFlowId}}", "projectId": "{{projectId}}" },
+    "read": { "fields": ["campaignId", "replyFlowId"] }
   },
   "setPresence": {
     "body": { "presence": "available" },
@@ -1761,11 +3532,22 @@
     "read": { "fields": ["success", "message"] }
   },
   "setResourceBillingControls": {
+    "pathParams": { "scope": "customer", "resourceId": "{{customerId}}" },
     "body": {
-      "limitCredits": 0,
-      "priority": 0,
-      "expectedBudgetRevision": 0,
-      "expectedPriorityRevision": 0
+      "limitCredits": 500,
+      "priority": 10,
+      "expectedBudgetRevision": 2,
+      "expectedPriorityRevision": 5
+    },
+    "read": {
+      "fields": [
+        "budget.name",
+        "budget.limitCredits",
+        "budget.spentCredits",
+        "budget.revision",
+        "priority",
+        "priorityRevision"
+      ]
     }
   },
   "setStickerFavorite": {
@@ -1798,7 +3580,10 @@
       "star": true
     }
   },
-  "startPlatformConnection": { "body": {} },
+  "startPlatformConnection": {
+    "body": { "projectId": "{{projectId}}" },
+    "read": { "fields": ["connectionId", "starting"] }
+  },
   "stopCampaign": {
     "idempotencyKey": "spring-menu-launch-stop-1",
     "read": {
@@ -1812,10 +3597,25 @@
       ]
     }
   },
-  "stopConnections": { "body": { "connectionIds": ["example"] } },
-  "stopPlatformCampaign": { "body": {} },
-  "stopPlatformConnection": { "body": {} },
-  "streamProjectEvents": {},
+  "stopConnections": {
+    "body": {
+      "projectId": "{{projectId}}",
+      "connectionIds": ["support", "orders"]
+    },
+    "read": { "fields": ["stopping"] }
+  },
+  "stopPlatformCampaign": {
+    "body": { "projectId": "{{projectId}}" },
+    "idempotencyKey": "spring-menu-launch-stop-1",
+    "read": { "fields": ["id", "status", "operationId"] }
+  },
+  "stopPlatformConnection": {
+    "body": { "projectId": "{{projectId}}" },
+    "read": { "fields": ["connectionId", "stopping"] }
+  },
+  "streamProjectEvents": {
+    "query": { "types": "message.*,connection.status", "ack": "manual" }
+  },
   "submitPasskeyAssertion": {
     "body": {
       "ticketId": "{{ticketId}}",
@@ -1852,20 +3652,43 @@
     }
   },
   "syncFlow": {
-    "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example"
+    "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
+    "read": {
+      "fields": [
+        "operation.id",
+        "operation.action",
+        "operation.state",
+        "operation.metaFlowId",
+        "operation.errorCode"
+      ]
     }
   },
   "synthesizeVoiceAudio": {
     "body": {
-      "name": "example",
-      "text": "example",
-      "provider": "elevenlabs",
-      "voiceId": "example"
+      "projectId": "{{projectId}}",
+      "name": "Order ready call",
+      "text": "Hi, this is Aurora Coffee. Your order is ready for pickup until six this evening.",
+      "provider": "openai",
+      "voiceId": "alloy",
+      "model": "gpt-4o-mini-tts",
+      "retentionDays": 365
+    },
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "durationMs",
+        "failureReason",
+        "createdAt"
+      ]
     }
   },
-  "testProjectWebhook": { "body": {} },
+  "testProjectWebhook": {
+    "body": { "eventType": "message.received" },
+    "idempotencyKey": "test-orders-webhook-1",
+    "read": { "fields": ["operationId", "eventId", "deliveryId"] }
+  },
   "testSendCampaign": {
     "body": {
       "connectionId": "{{connectionId}}",
@@ -1877,17 +3700,27 @@
   },
   "testSendPlatformCampaign": {
     "body": {
-      "connectionId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "to": "+5511999990000"
-    }
+      "projectId": "{{projectId}}",
+      "connectionId": "{{connectionId}}",
+      "to": "+12025550199",
+      "variables": { "first_name": "Ana" }
+    },
+    "idempotencyKey": "spring-menu-launch-test-1",
+    "read": { "fields": ["id", "status", "to", "messageId", "createdAt"] }
   },
-  "testTeamWebhook": { "body": {} },
+  "testTeamWebhook": {
+    "body": { "eventType": "customer.created" },
+    "idempotencyKey": "test-team-webhook-1",
+    "read": { "fields": ["operationId", "eventId", "deliveryId"] }
+  },
   "transferCustomerConnection": {
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "sourceCustomerId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
+      "projectId": "{{projectId}}",
+      "sourceCustomerId": "{{sourceCustomerId}}",
       "confirm": true
-    }
+    },
+    "idempotencyKey": "transfer-support-to-store-12",
+    "read": { "fields": ["id", "connectionId", "customerId", "status"] }
   },
   "triggerTestEvent": {
     "body": {
@@ -1906,7 +3739,28 @@
   "unfollowChannel": { "read": { "fields": ["success", "message"] } },
   "unlinkTestingPhoneDevice": { "pathParams": { "deviceId": "74" } },
   "unmuteChannel": { "read": { "fields": ["success", "message"] } },
-  "updateAudienceSegment": { "body": { "expectedRevision": 1 } },
+  "updateAudienceSegment": {
+    "body": {
+      "expectedRevision": 2,
+      "name": "Loyalty members",
+      "rules": {
+        "match": "all",
+        "groups": [
+          {
+            "match": "any",
+            "conditions": [
+              {
+                "field": "tag",
+                "operator": "in",
+                "values": ["loyalty", "wholesale"]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "read": { "fields": ["id", "name", "revision", "rules.match", "updatedAt"] }
+  },
   "updateBusinessCollection": {
     "body": { "name": "Winter roasts", "addProductIds": ["{{productId}}"] }
   },
@@ -1949,16 +3803,76 @@
       }
     }
   },
-  "updateCallPolicy": { "body": { "blockedCountryCodes": [] } },
-  "updateCallRetention": { "body": { "policy": "short" } },
-  "updateCallSettings": { "body": {} },
-  "updateCampaign": { "body": {} },
-  "updateCampaignFrequencyCap": {
-    "body": { "maxPer24Hours": 1, "maxPer7Days": 1, "revision": 0 }
+  "updateCallPolicy": {
+    "body": { "blockedCountryCodes": ["44", "1876"], "expectedRevision": 2 },
+    "read": { "fields": ["optOutCount", "revision", "updatedAt"] }
   },
-  "updateConnection": { "body": { "configuration": {}, "revision": 0 } },
+  "updateCallRetention": {
+    "body": { "policy": "custom", "retentionDays": 180, "expectedRevision": 1 },
+    "read": { "fields": ["policy", "retentionDays", "revision", "updatedAt"] }
+  },
+  "updateCallSettings": {
+    "body": { "conferenceMode": true, "expectedRevision": 1 },
+    "read": {
+      "fields": [
+        "callsEnabled",
+        "conferenceMode",
+        "inboundRoute",
+        "simultaneousCalls",
+        "revision"
+      ]
+    }
+  },
+  "updateCampaign": {
+    "query": { "projectId": "{{projectId}}" },
+    "body": {
+      "name": "Spring menu launch (weekdays)",
+      "sendWindow": {
+        "timeZone": "America/New_York",
+        "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+        "hours": [{ "start": "10:00", "end": "16:00" }]
+      }
+    },
+    "read": { "fields": ["id", "name", "status", "scheduledAt", "updatedAt"] }
+  },
+  "updateCampaignFrequencyCap": {
+    "body": { "maxPer24Hours": 1, "maxPer7Days": 3, "revision": 2 },
+    "read": {
+      "fields": ["maxPer24Hours", "maxPer7Days", "revision", "updatedAt"]
+    }
+  },
+  "updateConnection": {
+    "body": {
+      "revision": 4,
+      "configuration": {
+        "set": {
+          "observation": { "labelMode": "events", "quickReplyMode": "cache" }
+        }
+      }
+    },
+    "read": {
+      "fields": ["connectionId", "name", "method", "status", "createdAt"]
+    }
+  },
   "updateConnectionConfigurationDefaults": {
-    "body": { "revision": 0, "configuration": {} }
+    "body": {
+      "projectId": "{{projectId}}",
+      "revision": 4,
+      "configuration": {
+        "set": {
+          "observation": { "presenceMode": "events", "typingMode": "events" }
+        }
+      }
+    },
+    "read": {
+      "fields": [
+        "effective.observation.presenceMode",
+        "effective.observation.typingMode",
+        "effective.historySync.mode",
+        "revisions.team",
+        "revisions.project"
+      ]
+    }
   },
   "updateConnectionSafeMode": {
     "body": { "typing": "before_text", "pacing": "conversation" },
@@ -1972,23 +3886,44 @@
       ]
     }
   },
-  "updateCustomer": { "body": {} },
+  "updateCustomer": {
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Aurora Coffee, Georgetown Waterfront"
+    },
+    "read": {
+      "fields": ["id", "name", "externalCustomerId", "status", "updatedAt"]
+    }
+  },
   "updateCustomerSignalCustody": {
-    "body": { "expectedRevision": 0, "signalModeDefault": "standard" }
+    "body": { "expectedRevision": 1, "signalModeDefault": "zero_knowledge" },
+    "read": {
+      "fields": ["signalModeDefault", "effectiveSignalMode", "revision"]
+    }
   },
   "updateFlow": {
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "expectedUpdatedAt": 0
-    }
+      "projectId": "{{projectId}}",
+      "expectedUpdatedAt": 1803481200000,
+      "name": "Weekend tasting booking",
+      "status": "ready"
+    },
+    "read": { "fields": ["id", "name", "status", "screenCount", "updatedAt"] }
   },
   "updateFunction": {
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "expectedRevision": 1
+      "projectId": "{{projectId}}",
+      "expectedRevision": 2,
+      "enabled": false
+    },
+    "read": {
+      "fields": ["id", "name", "enabled", "revision", "activeDeploymentId"]
     }
   },
-  "updateInsuranceEvidenceSettings": { "body": { "enabled": true } },
+  "updateInsuranceEvidenceSettings": {
+    "body": { "enabled": true },
+    "read": { "fields": ["projectId", "enabled", "banInsuranceIncluded"] }
+  },
   "updateLabel": {
     "body": { "name": "Picked up", "color": 7 },
     "read": { "fields": ["success", "message"] }
@@ -2002,11 +3937,24 @@
   "updateOptOutSettings": {
     "body": {
       "enabled": true,
-      "optOutKeywords": ["example"],
-      "optInKeywords": []
+      "optOutKeywords": ["STOP", "UNSUBSCRIBE", "CANCEL"],
+      "optInKeywords": ["START", "SUBSCRIBE"]
+    },
+    "read": { "fields": ["enabled", "updatedAt"] }
+  },
+  "updatePlatformConnectionSafeMode": {
+    "body": { "typing": "before_text", "pacing": "conversation" },
+    "read": {
+      "fields": [
+        "connection",
+        "effective.presence",
+        "effective.typing",
+        "effective.reads",
+        "effective.pacing",
+        "mismatch"
+      ]
     }
   },
-  "updatePlatformConnectionSafeMode": { "body": {} },
   "updateProjectCampaign": {
     "body": {
       "name": "Spring menu launch (weekdays)",
@@ -2042,13 +3990,22 @@
   },
   "updateProjectHealthPolicySettings": {
     "body": {
-      "version": 0,
+      "version": 3,
       "enabled": true,
-      "threshold": 0,
-      "connectionAction": "none",
-      "slowDownMps": 0,
+      "threshold": 40,
+      "connectionAction": "slow_down",
+      "slowDownMps": 1,
       "emailNotification": true,
       "webhookNotification": true
+    },
+    "read": {
+      "fields": [
+        "version",
+        "enabled",
+        "threshold",
+        "connectionAction",
+        "slowDownMps"
+      ]
     }
   },
   "updateProjectInsuranceEvidence": {
@@ -2072,9 +4029,23 @@
       ]
     }
   },
-  "updateProjectSafeModeCeiling": { "body": {} },
+  "updateProjectSafeModeCeiling": {
+    "body": { "typing": "before_text", "pacing": "jittered" },
+    "read": {
+      "fields": [
+        "ceiling.presence",
+        "ceiling.typing",
+        "ceiling.reads",
+        "ceiling.pacing",
+        "entitled"
+      ]
+    }
+  },
   "updateProjectSignalCustody": {
-    "body": { "expectedRevision": 0, "signalModeDefault": "standard" }
+    "body": { "expectedRevision": 1, "signalModeDefault": "standard" },
+    "read": {
+      "fields": ["signalModeDefault", "effectiveSignalMode", "revision"]
+    }
   },
   "updateProjectTemplate": {
     "body": {
@@ -2093,20 +4064,116 @@
       ]
     }
   },
-  "updateProjectWarmupPlanSettings": { "body": {} },
-  "updateProjectWebhook": { "body": {} },
-  "updateQuickLinkSettings": { "body": {} },
-  "updateSipTrunk": { "body": {} },
-  "updateStopConfirmationSettings": {
-    "body": {
-      "teamId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "enabled": true,
-      "locale": "en",
-      "revision": 0
+  "updateProjectWarmupPlanSettings": {
+    "body": { "enabled": true, "warmupDays": 14, "dailyStart": 20 },
+    "read": {
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "plan.enabled",
+        "plan.warmupDays",
+        "plan.dailyStart",
+        "ceiling",
+        "entitled"
+      ],
+      "next": null
     }
   },
-  "updateTeamWebhook": { "body": {} },
-  "updateVoiceAudio": { "body": {} },
+  "updateProjectWebhook": {
+    "body": {
+      "eventTypes": [
+        "message.received",
+        "message.ack",
+        "message.failed",
+        "connection.status"
+      ],
+      "enabled": true
+    },
+    "idempotencyKey": "update-orders-webhook-1",
+    "read": {
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.updatedAt"
+      ]
+    }
+  },
+  "updateQuickLinkSettings": {
+    "body": {
+      "projectId": "{{projectId}}",
+      "enabled": true,
+      "businessName": "Aurora Coffee",
+      "headline": "Connect your store's WhatsApp",
+      "supportUrl": "https://example.com/help",
+      "privacyUrl": "https://example.com/privacy",
+      "accent": "#7A4B2A"
+    },
+    "read": {
+      "fields": [
+        "id",
+        "projectId",
+        "enabled",
+        "businessName",
+        "allowPhoneChange",
+        "updatedAt"
+      ]
+    }
+  },
+  "updateSipTrunk": {
+    "body": { "expectedRevision": 2, "maxConcurrentCalls": 20 },
+    "read": {
+      "fields": [
+        "id",
+        "name",
+        "enabled",
+        "direction",
+        "maxConcurrentCalls",
+        "revision"
+      ]
+    }
+  },
+  "updateStopConfirmationSettings": {
+    "body": {
+      "teamId": "{{teamId}}",
+      "enabled": true,
+      "locale": "en",
+      "revision": 1
+    },
+    "read": {
+      "fields": ["teamId", "enabled", "locale", "acknowledgement", "revision"]
+    }
+  },
+  "updateTeamWebhook": {
+    "body": {
+      "retryPolicy": {
+        "maximumAttempts": 8,
+        "backoff": "exponential",
+        "initialDelaySeconds": 30
+      }
+    },
+    "idempotencyKey": "update-team-webhook-1",
+    "read": {
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.updatedAt"
+      ]
+    }
+  },
+  "updateVoiceAudio": {
+    "body": {
+      "expectedRevision": 2,
+      "name": "Pickup reminder (spring)",
+      "retentionDays": 90
+    },
+    "read": {
+      "fields": ["id", "name", "retentionDays", "expiresAt", "revision"]
+    }
+  },
   "updateWebhook": {
     "body": {
       "events": [
@@ -2128,11 +4195,23 @@
   },
   "uploadFlow": {
     "body": {
-      "projectId": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35",
-      "connectionId": "example"
+      "projectId": "{{projectId}}",
+      "connectionId": "orders",
+      "categories": ["APPOINTMENT_BOOKING"]
+    },
+    "read": {
+      "fields": [
+        "operation.id",
+        "operation.action",
+        "operation.state",
+        "operation.metaFlowId",
+        "operation.errorCode"
+      ]
     }
   },
-  "verifyVoiceProviderCredential": {},
+  "verifyVoiceProviderCredential": {
+    "read": { "fields": ["id", "status", "verifiedAt", "lastError"] }
+  },
   "voipAcceptCall": {
     "body": { "video": false, "exclusive": true, "participant": "agent-7" }
   },
@@ -2209,8 +4288,10 @@
   },
   "voipTeardown": { "read": { "fields": ["success", "message"] } },
   "withdrawFeatureTerms": {
-    "body": {
-      "scope": { "kind": "team", "id": "3f2b6c1e-8d47-4a52-9c0b-6f1e2d7a9b35" }
+    "pathParams": { "key": "ban-credit-evidence-v1" },
+    "body": { "scope": { "kind": "project", "id": "{{projectId}}" } },
+    "read": {
+      "fields": ["id", "action", "version", "acceptedAt", "withdrawnAt"]
     }
   }
 }
