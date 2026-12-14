@@ -1,7 +1,7 @@
 // Requests come from the pinned OpenAPI and existing native wire fixtures.
 // Calls are handwritten in the language modules. Never derive arguments from
 // contracts/coverage.json's display-only method names.
-export const sourceCommit = "557adc79c262f37951206e01931673c86aa3d88c";
+export const sourceCommit = "1b9d9155daa2a031c7a659916eb4595a36302ae8";
 export const apiVersion = "2026-09-22";
 export const languages = [
   "typescript",
@@ -12,7 +12,7 @@ export const languages = [
   "rust",
 ];
 export const packages = {
-  typescript: { name: "@polymorfa/sdk", version: "0.1.0-dev.0" },
+  typescript: { name: "@polymorfa/sdk", version: "0.2.0-dev.0" },
   go: { name: "github.com/polymorfa/sdks/packages/go", version: "0.1.0-dev.0" },
   python: { name: "polymorfa-sdk", version: "0.1.0.dev0" },
   php: { name: "polymorfa/sdk", version: "0.1.0-dev.0" },
