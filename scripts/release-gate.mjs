@@ -9,6 +9,7 @@ import { assertReconciled, supplementFiles } from "./sync-contract.mjs";
 import {
   releaseChannels,
   releaseTag,
+  tagVersion,
   validateAcceptance,
   validateReleaseAuthorization,
   validateUnverified,
@@ -189,10 +190,9 @@ export function verifySourceProvenance(provenance) {
   return provenance;
 }
 export function releaseSource(env = process.env) {
-  assert.equal(
-    env.GITHUB_REF,
-    "refs/heads/main",
-    "SDK publication runs only from main",
+  assert.ok(
+    env.GITHUB_REF === "refs/heads/main" || tagVersion(env.GITHUB_REF),
+    "SDK publication runs only from main or a version tag",
   );
   const sha = sourceRevision();
   assert.equal(
@@ -373,9 +373,15 @@ async function prepare() {
   const base = JSON.parse(
     readFileSync(join(root, "packages/typescript/package.json")),
   ).version.split("-")[0];
+  if (channel === "stable")
+    assert.equal(
+      tagVersion(process.env.GITHUB_REF),
+      base,
+      `packages/typescript/package.json is at ${base}, so the release tag must be v${base}`,
+    );
   const version = releaseVersion(
     channel,
-    process.env.RELEASE_VERSION || undefined,
+    tagVersion(process.env.GITHUB_REF),
     base,
   );
   if (channel === "stable" && previous?.packageVersion === version)

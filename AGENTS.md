@@ -66,6 +66,9 @@ Never publish or claim installability from a local package build alone.
 from `main`: `latest` for stable versions and `nightly` for daily builds. Do not
 add a `dev` branch, or a `dev` or `preview` channel.
 
+Pushing a tag `vx.y.z` on a merged commit publishes that stable version without
+further approval. Push one only when the owner has asked for that release.
+
 A nightly may publish without a staging API acceptance receipt. A stable version
 needs a production receipt, except `0.1.0`, which the owner chose to release
 before production existed. Do not add a version to that exception without a new
