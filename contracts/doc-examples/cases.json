@@ -4378,17 +4378,7 @@
     "query": {},
     "body": {
       "conversation": { "phoneNumber": "+12025550123" },
-      "content": {
-        "buttons": {
-          "title": "Order AC-1042",
-          "body": "Hi Ana, your flat white and almond croissant are ready. Pick up today?",
-          "footer": "Aurora Coffee, Downtown",
-          "buttons": [
-            { "type": "reply", "text": "On my way", "id": "pickup_now" },
-            { "type": "reply", "text": "Hold for later", "id": "pickup_later" }
-          ]
-        }
-      }
+      "content": { "text": "Hi Ana, order AC-1042 is ready for pickup." }
     },
     "contentType": "application/json",
     "acceptsIdempotencyKey": true,
