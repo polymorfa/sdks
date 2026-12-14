@@ -4,7 +4,6 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
@@ -34,23 +33,11 @@ import {
   usePolymorfa,
 } from "./context.js";
 import { Avatar } from "./dropin.js";
-import { useController, useOwnedController } from "./hooks.js";
-
-const NO_SUBSCRIPTION = () => () => undefined;
-const NO_SNAPSHOT = () => undefined;
-
-/** `useController` for a controller that may be absent. */
-function useOptionalController<T>(
-  controller:
-    | { getSnapshot(): T; subscribe(listener: () => void): () => void }
-    | undefined,
-): T | undefined {
-  return useSyncExternalStore(
-    controller?.subscribe ?? NO_SUBSCRIPTION,
-    controller?.getSnapshot ?? NO_SNAPSHOT,
-    controller?.getSnapshot ?? NO_SNAPSHOT,
-  );
-}
+import {
+  useController,
+  useOptionalController,
+  useOwnedController,
+} from "./hooks.js";
 
 type Configuration = ReturnType<typeof usePolymorfa>;
 
