@@ -78,10 +78,10 @@ const omitKeys = (value, names = []) =>
   );
 
 /** The variable that holds a request, named for what it is. */
-function variableFor(typeName, isBody) {
+function variableFor(typeName, isBody, operationId) {
   if (typeName === "SendMessageRequest") return "message";
   if (!isBody) return "params";
-  if (/^(Update|Edit)/.test(typeName)) return "changes";
+  if (/^(update|edit)/i.test(operationId)) return "changes";
   const created = /^Create([A-Z]\w*?)(Request|Body|Params|Parameters)?$/.exec(
     typeName,
   )?.[1];
@@ -167,10 +167,11 @@ export function render(entry, model) {
       const typed = (value, at) => {
         const isBody = at === "body";
         const code = encoder.encode(target, value, at);
-        // A struct with one short field reads well inside the call.
-        if (code.length <= 60 || !code.includes("{"))
+        // rustfmt keeps a struct on one line up to 18 characters of fields.
+        const fields = /\{ (.*) \}/s.exec(code)?.[1] ?? "";
+        if (code.length <= 60 && fields.length <= 18)
           return `&${code}`;
-        const variable = variableFor(target.name, isBody);
+        const variable = variableFor(target.name, isBody, entry.operationId);
         lets.push(`let ${variable} = ${code};`);
         return `&${variable}`;
       };
@@ -238,7 +239,8 @@ export function render(entry, model) {
   ];
   const opening = [
     `let client = ${construct};`,
-    ...(lets.length ? ["", ...lets, ""] : []),
+    "",
+    ...(lets.length ? [...lets, ""] : []),
   ];
   const main = helper
     ? [
@@ -295,7 +297,10 @@ function liftJson(source) {
     }
     const text = source.slice(start, end - 1);
     json.push(JSON.parse(text));
-    code += `${source.slice(from, at)}json!(__json_${json.length - 1}__)`;
+    // As wide as the JSON, so rustfmt breaks the line where the JSON would not fit.
+    const name = `__json_${json.length - 1}__`;
+    const width = Math.min(spaced(json.at(-1)).length, 40);
+    code += `${source.slice(from, at)}json!(${name.padEnd(width, "_")})`;
     from = end;
   }
 }
@@ -328,7 +333,7 @@ export function placeJson(source, json) {
   return source
     .split("\n")
     .map((line) =>
-      line.replace(/__json_(\d+)__/g, (text, index) => {
+      line.replace(/__json_(\d+)__+/g, (text, index) => {
         const indent = /^ */.exec(line)[0];
         return laidOut(
           json[index],

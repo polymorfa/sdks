@@ -140,6 +140,14 @@ const CONSTRUCTORS = {
         : only(value, "bsuid")
           ? `${name()}::bsuid(${quote(value.bsuid)})`
           : undefined,
+  // A text message. Other fields keep the constructor's values.
+  SendMessageRequest: (value, name, encode) => {
+    const { conversation, content, ...rest } = value;
+    if (!content || !only(content, "text") || Object.keys(rest).length)
+      return undefined;
+    const to = encode("ConversationReference", conversation);
+    return `${name()}::text(${to}, ${quote(content.text)})`;
+  },
   MediaContent: (value, name) =>
     only(value, "url")
       ? `${name()}::url(${quote(value.url)})`
@@ -261,7 +269,7 @@ export class Encoder {
       fail(`expected a whole number for ${name}`);
     const limit = { u8: 255, i8: 127, u16: 65535, i16: 32767 }[name];
     if (limit && value > limit) fail(`${value} does not fit ${name}`);
-    return String(value);
+    return String(value).replace(/(?<=\d)(?=(\d{3})+$)/g, value < 10_000 ? "" : "_");
   }
 
   #shape(type, value, at, fail) {
@@ -379,9 +387,10 @@ export class Encoder {
           at,
         );
         inner.used.forEach((key) => used.add(key));
-        written.push(
-          `${field.name}: ${field.type.name === "Option" ? `Some(${inner.code})` : inner.code}`,
-        );
+        written.push({
+          key: [...inner.used][0] ?? "",
+          code: `${field.name}: ${field.type.name === "Option" ? `Some(${inner.code})` : inner.code}`,
+        });
         continue;
       }
       if (!(field.wire in value)) {
@@ -411,9 +420,14 @@ export class Encoder {
         given === null && field.type.args?.[0]?.name === "Option"
           ? "Some(None)"
           : this.encode(field.type, given, `${at}.${field.wire}`);
-      written.push(`${field.name}: ${code}`);
+      written.push({ key: field.wire, code: `${field.name}: ${code}` });
     }
-    return { written, used, omitted };
+    // Keep the order of the request, which puts a name first.
+    const order = Object.keys(value);
+    const ordered = written
+      .toSorted((a, b) => order.indexOf(a.key) - order.indexOf(b.key))
+      .map((item) => item.code);
+    return { written: ordered, used, omitted };
   }
 
   /** Query structs group shared filters in a field of their own. */

@@ -31,7 +31,7 @@ const unwrapOption = (type) => {
 export function label(wire, lower = false) {
   const parts = wire
     .replace(/^_/, "")
-    .replace(/(?<=[a-z0-9])(?=[A-Z])/g, " ")
+    .replace(/(?<=[a-z0-9])(?=[A-Z])|(?<=[a-z])(?=\d)/g, " ")
     .replaceAll("_", " ")
     .split(" ")
     .map((word) => ACRONYMS[word.toLowerCase()] ?? word.toLowerCase());
@@ -98,7 +98,8 @@ function follow(type, wire, model) {
 const shortWire = (wire) => {
   const [parent, last] = wire.split(".").slice(-2);
   if (!last) return wire;
-  return last.toLowerCase().startsWith(parent.toLowerCase())
+  return last.toLowerCase().startsWith(parent.toLowerCase()) ||
+    /^(summary|totals|counts)$/.test(parent)
     ? last
     : `${parent}_${last}`;
 };
@@ -179,33 +180,47 @@ function printItem(base, fields) {
       (!item.optional || (item.type.name === "String" && item.optional === 1)),
   );
   const rest = fields.filter((item) => !inline.includes(item));
-  const text = inline
-    .map((item, i) => `${label(item.wire, i > 0)}: ${item.format}`)
-    .join(", ");
-  const values = inline.map((item) =>
-    item.optional
-      ? `${base}.${item.path}.as_deref().unwrap_or("none")`
-      : `${base}.${item.path}`,
-  );
-  return [
-    ...(inline.length ? [`println!("${text}", ${values.join(", ")});`] : []),
-    ...printObject(base, rest),
-  ];
+  const lines = [[]];
+  for (const item of inline) {
+    const width = [...lines.at(-1), item]
+      .map(({ wire }) => label(wire).length + 6)
+      .reduce((sum, length) => sum + length, 0);
+    if (lines.at(-1).length && width > 70) lines.push([]);
+    lines.at(-1).push(item);
+  }
+  const printed = lines
+    .filter((items) => items.length)
+    .map((items) => {
+      const text = items
+        .map((item, i) => `${label(item.wire, i > 0)}: ${item.format}`)
+        .join(", ");
+      const values = items.map((item) =>
+        item.optional
+          ? `${base}.${item.path}.as_deref().unwrap_or("none")`
+          : `${base}.${item.path}`,
+      );
+      return `println!("${text}", ${values.join(", ")});`;
+    });
+  return [...printed, ...printObject(base, rest)];
 }
 
 const singular = (name) =>
   name.replace(/ies$/, "y").replace(/(ch|sh|x|ss)es$/, "$1").replace(/(?<!s|u)s$/, "");
 const KEYWORDS = new Set(["type", "match", "ref", "move", "use", "in", "box", "final", "error", "client", "response", "page", "options"]);
+const PREFIXES = new Set(
+  "created platform business history messaging project testing test ban safe whats app accept place check resolve connection_start".split(" "),
+);
+const SUFFIX =
+  /(WithStats|Response|Result|Receipt|Summary|Record|Detail|Details|Entry|Envelope|Output|View|State|Info|Data|Page|Created|Creation|Deleted|Deletion|Mutation|Remove|Accepted|Observed|Set|Paused|Start|Stop|Draft|Reference|Definition)+$/;
 /** A variable for a model: `BusinessProductDeleteResult` reads as `product`. */
 export function nounFor(typeName, fallbackName) {
-  let words = typeName
-    .replace(/(WithStats|Response|Result|Receipt|Summary|Record|Detail|Details|Entry|Envelope|Output|View|State|Info|Data|Page)+$/, "")
+  const full = typeName.replace(SUFFIX, "");
+  let words = (full || typeName)
+    .replace(/OptOut/, "Optout")
     .split(/(?<=[a-z0-9])(?=[A-Z])/)
     .map((word) => word.toLowerCase());
-  if (words.length > 1 && ["created", "platform", "business", "testing", "test", "ban", "whats"].includes(words[0]))
-    words = words.slice(1);
-  words = words.slice(-2);
-  const name = words.join("_");
+  while (words.length > 1 && PREFIXES.has(words[0])) words = words.slice(1);
+  const name = words.slice(-2).join("_").replace("optout", "opt_out");
   return !name || KEYWORDS.has(name) ? fallbackName : name;
 }
 
@@ -321,34 +336,56 @@ function matchVariants({ base, type, fields, model, imports, borrowed }, shape, 
         const bound = data ? "result" : noun;
         return `${path}(${bound}) => { ${inside({ base: data ? `${bound}.data` : bound, type: data?.type ?? inner, borrowed: !data }).join("\n")} }`;
       }
-      const holder = variant.fields
-        .filter((item) => !item.flatten)
-        .flatMap((item) => {
-          const { type: inner, optional } = unwrapOption(item.type);
-          const format = printable(inner, model);
-          return format && !optional && !SECRET.test(item.wire)
-            ? [{ wire: item.wire, path: item.name, format }]
-            : [];
-        });
+      const holder = variant.fields.flatMap((item) => {
+        if (item.flatten || SECRET.test(item.wire)) return [];
+        const { type: inner, optional } = unwrapOption(item.type);
+        const format = printable(inner, model);
+        return format && optional < 2
+          ? [{ wire: item.wire, path: item.name, type: inner, optional, format }]
+          : [];
+      });
       const chosen = holder.filter((item) => fields.includes(item.wire));
-      const printed = (chosen.length ? chosen : holder).slice(0, 3);
+      const printed = chosen.length
+        ? chosen
+        : holder.filter((item) => !item.optional).slice(0, 3);
       if (!printed.length) {
-        const part = variant.fields.find((item) => item.type.kind === "path" && model.shape(item.type));
-        if (!part) return `${path} { .. } => println!("${label(variant.wire)}"),`;
+        const part = variant.fields.find(
+          (item) => item.type.kind === "path" && model.shape(item.type),
+        );
+        if (!part)
+          return `${path} { .. } => println!("${label(variant.wire)}"),`;
         const rest = variant.fields.length > 1 ? ", .." : "";
         return `${path} { ${part.name}${rest} } => { ${inside({ base: part.name, type: part.type, borrowed: true }).join("\n")} }`;
       }
       const rest = printed.length < variant.fields.length ? ", .." : "";
-      const text = printed
-        .map((item, i) => `${label(item.wire, i > 0)}: ${item.format === "{}" ? `{${item.path}}` : `{${item.path}:?}`}`)
-        .join(", ");
-      return `${path} { ${printed.map((item) => item.path).join(", ")}${rest} } => println!("${text}"),`;
+      const shown = (item) =>
+        item.format === "{}" ? `{${item.path}}` : `{${item.path}:?}`;
+      const { tag } = shape.container;
+      const parts = [
+        ...(fields.includes(tag) ? [`${label(tag)}: ${variant.wire}`] : []),
+        ...printed
+          .filter((item) => !item.optional)
+          .map((item) => `${label(item.wire)}: ${shown(item)}`),
+      ].map((part, i) => (i ? part.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) : part));
+      const lines = [
+        ...(parts.length ? [`println!("${parts.join(", ")}");`] : []),
+        ...printed
+          .filter((item) => item.optional)
+          .map(
+            (item) =>
+              `if let Some(${item.path}) = ${item.path} { println!("${label(item.wire)}: ${shown(item)}"); }`,
+          ),
+      ];
+      const pattern = `${path} { ${printed.map((item) => item.path).join(", ")}${rest} }`;
+      return lines.length === 1
+        ? `${pattern} => ${lines[0].replace(/;$/, "")},`
+        : `${pattern} => { ${lines.join("\n")} }`;
     });
   const others = shape.nonExhaustive || arms.length < shape.variants.length;
   return [
     `match ${borrowed ? "" : "&"}${base} {`,
     ...arms,
-    ...(others ? [`_ => println!("This version of the SDK does not know the value"),`] : []),
+    ...(others ? [`_ => println!("Not supported by this SDK version"),`] : []),
     "}",
   ];
 }
@@ -370,7 +407,12 @@ function pick(type, fields, model) {
   return chosen.length ? chosen : fallback(type, model);
 }
 
-export function readsOf({ entry, method, model, imports }) {
+export function readsOf({ entry, method, model, imports, lets }) {
+  const named = (type) => {
+    const name = nounFor(type.name ?? "", "data");
+    if (!lets.some((line) => line.startsWith(`let ${name} =`))) return name;
+    return name === "message" ? "sent" : "created";
+  };
   const rest = { fields: entry.read.fields ?? [], model, entry, imports };
   const output = method.output.args[0];
   if (output.name === "CursorPage") {
@@ -389,6 +431,18 @@ export function readsOf({ entry, method, model, imports }) {
   const isMarker =
     root.kind === "path" && model.shape(root)?.fields?.length === 0;
   if (root.kind === "unit" || isMarker) return { binding: "_", lines: [done(entry)] };
+  // Some lists come back as a page type of their own with `items`.
+  const items = field(root, "items", model);
+  if (!wrapped && entry.read.kind === "list" && items?.type.name === "Vec" && !field(root, "data", model))
+    return {
+      binding: "page",
+      lines: [
+        ...show({ base: "page.items", type: items.type, ...rest }),
+        ...(field(root, "nextCursor", model)
+          ? [`if let Some(cursor) = &page.next_cursor { println!("Next cursor: {cursor}"); }`]
+          : []),
+      ],
+    };
   const at = (entry.read.at ?? "").split(".").filter(Boolean);
   const found =
     locate(root, at, model) ??
@@ -405,7 +459,7 @@ export function readsOf({ entry, method, model, imports }) {
   if (found.optionalAt !== undefined) {
     if (found.optionalAt !== found.steps.length)
       throw new Error(`${entry.id}: optional parent on ${full}`);
-    const name = nounFor(found.type.name, "data");
+    const name = named(found.type);
     return {
       binding: "response",
       lines: [
@@ -421,12 +475,26 @@ export function readsOf({ entry, method, model, imports }) {
   const uses = direct.join("\n").split(`${full}.`).length - 1;
   const isList = found.type.name === "Vec";
   if (!isList && uses > 1) {
-    const name = nounFor(found.type.name ?? "", "data");
+    const name = named(found.type);
+    if (full === "response" && !cursorLines.length)
+      return {
+        binding: name,
+        lines: show({ base: name, type: found.type, borrowed: true, ...rest }),
+      };
+    const lines = show({ base: name, type: found.type, borrowed: true, ...rest });
+    // Every field can sit in one part of the response. Read from that part.
+    const text = lines.join("\n");
+    const parts = [...text.matchAll(new RegExp(`\\b${name}\\.(\\w+)(\\.)?`, "g"))];
+    const [, part] = parts[0];
+    const inOnePart = parts.every(([, step, dot]) => dot && step === part);
+    const isGeneric = /^(summary|state|settings|base|receipt|health|number)$/.test(part);
+    const from = inOnePart ? `${name}.${part}.` : undefined;
+    const reader = inOnePart && !isGeneric ? part : name;
     return {
       binding: "response",
       lines: [
-        `let ${name} = &${full};`,
-        ...show({ base: name, type: found.type, borrowed: true, ...rest }),
+        `let ${reader} = &${full}${inOnePart ? `.${part}` : ""};`,
+        ...(from ? text.replaceAll(from, `${reader}.`).split("\n") : lines),
         ...cursorLines,
       ],
     };
