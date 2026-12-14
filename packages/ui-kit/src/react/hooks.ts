@@ -48,6 +48,23 @@ export function useController<TSnapshot>(
   );
 }
 
+/** A subscription to nothing, for a store that is absent. @internal */
+export const NO_SUBSCRIPTION = () => () => undefined;
+const NO_SNAPSHOT = () => undefined;
+
+/** `useController` for a controller that may be absent. @internal */
+export function useOptionalController<T>(
+  controller:
+    | { getSnapshot(): T; subscribe(listener: () => void): () => void }
+    | undefined,
+): T | undefined {
+  return useSyncExternalStore(
+    controller === undefined ? NO_SUBSCRIPTION : safeSubscribe(controller),
+    controller?.getSnapshot ?? NO_SNAPSHOT,
+    controller?.getSnapshot ?? NO_SNAPSHOT,
+  );
+}
+
 /**
  * The passed `controller`, or one made by `create` that this component owns
  * and disposes. Safe under StrictMode and `<Activity>`: when an effect

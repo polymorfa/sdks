@@ -4,7 +4,7 @@
 from `main` only, by manual dispatch. It published Python, Go and PHP 0.1.0 from
 `23150658` in run 49269690449. The three Rust crates were uploaded by hand from
 the accepted artifacts of that run, because crates.io trusted publishing cannot
-create a crate. NuGet publication depends on the policy described below.
+create a crate. NuGet is finished from the same run's packages with `resume_run`.
 
 ## Channels
 
@@ -41,6 +41,12 @@ branch.
 | PyPI      | `polymorfa-sdk` wheel and sdist                                                                                                                 | Trusted publishing (`pypa/gh-action-pypi-publish`), `id-token: write`     |
 | Go        | `github.com/polymorfa/sdks/packages/go` tag `packages/go/v<version>`                                                                            | `GITHUB_TOKEN` with `contents: write` in that job only                    |
 | Packagist | `polymorfa/sdk` from a dedicated mirror repository                                                                                              | GitHub App token for the mirror repository only                           |
+
+nuget.org scans each package before it serves it, which can take more than ten
+minutes. The NuGet job uploads all packages first and confirms them at the end. If
+it stops part way and rerunning it cannot help, dispatch the workflow from `main`
+with the same channel and `resume_run` set to the original run ID. It publishes
+that run's accepted packages with the current scripts and builds nothing.
 
 Internal packages build with one accepted version. Rust requirements are
 `=<version>` with no path; NuGet sibling dependencies are emitted as

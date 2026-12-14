@@ -3,6 +3,12 @@
 This file covers every SDK in this repository. A version applies to all
 packages unless an entry names one.
 
+## Unreleased
+
+- `@polymorfa/ui-kit`: `GroupDetails` no longer fails with
+  "ContactDirectoryController is disposed." when it gets a `contacts` source
+  under React `StrictMode` in development.
+
 ## 0.1.0
 
 The first stable release of the Polymorfa SDKs for TypeScript, Go, Python, PHP,
