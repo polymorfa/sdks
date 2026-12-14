@@ -21,7 +21,7 @@ assert.equal(provenance.sourceSha, process.env.GITHUB_SHA);
 assert.equal(provenance.sourceSha, releaseSource());
 assert.equal(provenance.repository, "polymorfa/sdks");
 const environment =
-  channel === "preview"
+  provenance.acceptance === null
     ? "unverified"
     : channel === "stable"
       ? "production"

@@ -8,10 +8,10 @@ on:
       channel:
         description: Package release channel from main
         type: choice
-        options: [preview, nightly, stable]
+        options: [nightly, stable]
         default: nightly
       version:
-        description: Exact stable or preview version; leave empty to generate a prerelease
+        description: Exact stable version; leave empty for a nightly
         type: string
 
 permissions: {}
@@ -40,7 +40,6 @@ jobs:
           node-version: 24
           cache: npm
       - name: Read exact API acceptance authority
-        if: inputs.channel != 'preview'
         id: acceptance-token
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
         with:
@@ -72,7 +71,7 @@ jobs:
         name: Pack matching packages with contract provenance
         env:
           VERSION: ${{ steps.gate.outputs.version }}
-        run: node scripts/dev-release.mjs pack --version "$VERSION" --out "$RELEASE_OUTPUT" --provenance "$RELEASE_OUTPUT/release-contract.json"
+        run: node scripts/pack-npm-release.mjs pack --version "$VERSION" --out "$RELEASE_OUTPUT" --provenance "$RELEASE_OUTPUT/release-contract.json"
       - if: steps.gate.outputs.publish == 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -85,7 +84,7 @@ jobs:
     needs: build
     if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
-    environment: ${{ inputs.channel == 'stable' && 'npm-stable' || 'npm-dev' }}
+    environment: ${{ inputs.channel == 'stable' && 'npm-stable' || 'npm-nightly' }}
     permissions:
       contents: read
       id-token: write

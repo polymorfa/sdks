@@ -1,49 +1,36 @@
 # Package releases from main
 
-SDK PRs target `main`. The preserved SDK `dev` branch is no longer a publication
-trigger.
+`main` is the only branch. Every pull request targets it, and only tested,
+reviewed work merges. GitHub therefore holds every accepted commit, and npm holds
+two kinds of release built from it:
 
-The daily nightly runs at 02:00 UTC and publishes under npm's `dev` tag. It
-skips a source fingerprint already published on that channel. Stable releases
-use manual dispatch with an explicit `x.y.z` and the protected `npm-stable`
-environment. The workflow filename remains `publish-dev.yml` to preserve the
-existing trusted-publisher binding.
+| Channel   | npm tag   | Version                          | Trigger                                      |
+| --------- | --------- | -------------------------------- | -------------------------------------------- |
+| `nightly` | `nightly` | `x.y.z-nightly.<YYYYMMDDHHmmss>` | Daily at 02:00 UTC, or manual dispatch       |
+| `stable`  | `latest`  | `x.y.z`                          | Manual dispatch and approval in `npm-stable` |
 
-## Acceptance gates
+There is no `dev` or `preview` channel. A nightly is skipped when the same source
+is already published.
 
-Before packing, the workflow checks `contracts/source.json`, both local spec
-hashes and `NATIVE_API_VERSION` against an API acceptance artifact from
-`polymorfa/polymorfa`'s `api-contract-acceptance.yml` workflow. Nightlies require
-staging acceptance; stable releases require production acceptance. Both run from
-monorepo `main`. A merged PR, passing build or healthy container
-cannot substitute for authenticated route acceptance.
+## Release gates
 
-The artifact must bind the exact API commit, contract date, hashes, successful
-scenarios, deployed commit and trusted workflow run. Missing, expired or
-mismatched evidence blocks publication. A historical source pin without this
-evidence stays blocked until the contract is deliberately reconciled and
-accepted. Repinning alone does not establish SDK coverage. Feature contract pins, including
-`contracts/analytics-device-signals.json`, must match the global release source
-and Platform hash before publication. A newer intermediate feature pin blocks
-a nightly against an older acceptance record.
+Before packing, the workflow checks that the source is clean, merged into `main`
+and reconciled with the pinned API contract in `contracts/source.json`. It then
+runs the test suite. Stable also needs complete coverage in all six languages.
 
-## Preview publication
+The workflow looks for an API acceptance receipt from `polymorfa/polymorfa`'s
+`api-contract-acceptance.yml` that matches the exact API commit, contract date
+and specification hashes: staging for a nightly, production for stable.
 
-Manual dispatch also offers `channel: preview`. It publishes source-verified
-prereleases without deployed API acceptance. The gate still verifies the baseline
-spec hashes and coverage inventory. It records each feature contract's original
-source and hold metadata, lists incomplete operations in all six SDK languages,
-and writes `acceptance: null` with `apiAcceptance: not-verified`. Guest-call
-acceptance is not a prerequisite for this channel. Preview publication does not
-enable an API feature or establish its deployed availability.
+- A nightly publishes with or without a receipt.
+- A stable release needs a production receipt. The one exception is `0.1.0`,
+  which the owner chose to release before production existed. It is listed in
+  `unverifiedStableVersions` in `scripts/release-policy.mjs`.
 
-Preview versions use `<base>-preview.<UTC YYYYMMDDHHmmss>` and npm's `preview`
-tag. Supply the same explicit preview version to the npm and native dispatches
-when publishing one coordinated release; leaving the version empty generates it.
-The workflow accepts previews only through manual dispatch from merged `main`.
-Nightly and stable acceptance rules remain unchanged, including guest-call holds.
-Preview provenance cannot authorize either accepted channel, and preview
-publication emits no accepted-feature rollout events.
+A package without a receipt says so: its `release-contract.json` has
+`acceptance: null` and an `unverified` record naming the API commit, the coverage
+counts and the workflow run. A receipt that exists but does not match, or a lookup
+that fails, still stops the release. Never write a receipt by hand.
 
 `Polymorfa-Version` advances for each published API contract batch. Nightly
 package timestamps do not change that date. Compatibility notes, upgrade
@@ -57,17 +44,16 @@ Public workspaces publish in dependency order at one exact version. Private
 package dependencies and peer dependencies pin the same exact version.
 
 Every tarball contains `dist/release-contract.json` with the SDK source commit,
-source fingerprint and either the matching API acceptance receipt or explicit
-preview limitations. The CLI uses this file
+source fingerprint and either the matching API acceptance receipt or the
+unverified record. The CLI uses this file
 to pin an accepted SDK version. A retry verifies registry integrity before
 accepting an existing version; conflicting contents fail. Publication receipts
 also include feature-to-Linear stage events for a later posting bot. The bot
 must deduplicate event IDs and must not infer production availability from a
 nightly or source merge.
 
-Nightlies use `<base>-dev.<UTC YYYYMMDDHHmmss>`; stable packages use the requested
-`x.y.z`. Install `@polymorfa/sdk@dev` for the latest accepted nightly or pin an
-exact version for reproducible builds. Stable packages use `latest`.
+Install `@polymorfa/sdk` for the latest stable version or `@polymorfa/sdk@nightly`
+for the latest nightly. Pin an exact version for reproducible builds.
 
 ## First publication and readiness
 
@@ -77,11 +63,12 @@ that is still missing. It changes nothing.
 
 Trusted publishing cannot create an npm package. `publish-release.mjs` checks
 that every package exists before the first upload and stops without publishing
-when one is missing. To create a package, publish one prerelease of it from an
-owner account.
+when one is missing. To create a package, download the `release-sdk-packs`
+artifact from that run and publish its tarball from an owner account. Then re-run
+the failed job, which skips it.
 
 Each npm package then needs two trusted publishers, both for repository
-`polymorfa/sdks` and workflow `publish-dev.yml`: one with environment `npm-dev`
+`polymorfa/sdks` and workflow `publish.yml`: one with environment `npm-nightly`
 and one with `npm-stable`. Allow `npm publish` on both; new configurations allow
 only staged publishing by default. A new configuration
 expires after two days without a successful publish. Delete an expired one and
@@ -98,7 +85,6 @@ compatible with the published UI Kit.
 
 ## Operator configuration
 
-- Keep the existing `npm-dev` trusted publishers for `publish-dev.yml`.
 - `npm-stable` allows only `main` and requires an owner's approval for each
   release. Add it to every package's trusted publisher. An `NPM_TOKEN` fallback is optional.
 - The existing SDK coverage GitHub App needs Contents and Actions read access

@@ -32,7 +32,7 @@ if (language === "go") {
   replace("calls_diagnostics.go", /Version: "[^"]+"/, "Version: Version");
 } else if (language === "python") {
   const pep440 = provenance.versions.python;
-  assert.match(pep440, /^\d+\.\d+\.\d+(?:a0)?(?:\.dev\d{14})?$/);
+  assert.match(pep440, /^\d+\.\d+\.\d+(?:\.dev\d{14})?$/);
   replace("pyproject.toml", /^version = "[^"]+"/m, `version = "${pep440}"`);
   replace(
     "src/polymorfa/transport.py",

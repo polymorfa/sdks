@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-// Prepares and packs npm dev prereleases for the public workspace packages.
+// Prepares and packs npm releases for the public workspace packages.
 //
-//   node scripts/dev-release.mjs version                 # print the next dev version
-//   node scripts/dev-release.mjs pack --version V --out DIR
+//   node scripts/pack-npm-release.mjs pack --version V --out DIR
 //
 // `pack` rewrites every public package version to V, sets internal dependency
 // and peer ranges to exactly V for a prerelease or to ^V for a stable release,
@@ -63,7 +62,7 @@ function distFiles(dir) {
 }
 
 // Matches a version as a whole token, so 0.1.0 does not match inside
-// 10.1.0, 0.1.0.1 or an already-suffixed 0.1.0-dev.N.
+// 10.1.0, 0.1.0.1 or an already-suffixed 0.1.0-nightly.N.
 function versionToken(version) {
   const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(`(?<![\\w.-])${escaped}(?![\\w.-])`, "g");
@@ -144,23 +143,6 @@ function publishOrder(pub, pubNames) {
     order.push(...remaining.splice(index, 1));
   }
   return order;
-}
-
-function baseVersion() {
-  const sdk = JSON.parse(
-    readFileSync(join(root, "packages/typescript/package.json"), "utf8"),
-  );
-  const match = /^(\d+\.\d+\.\d+)(?:-.*)?$/.exec(sdk.version);
-  if (!match) fail(`cannot parse @polymorfa/sdk version ${sdk.version}`);
-  return match[1];
-}
-
-// 0.1.0-dev.<UTC YYYYMMDDHHmmss>. A single numeric identifier compares
-// numerically under semver, so later runs always sort higher, independent
-// of workflow run numbers, reruns, or renames.
-function nextVersion(date = new Date()) {
-  const stamp = date.toISOString().replace(/\D/g, "").slice(0, 14);
-  return `${baseVersion()}-dev.${stamp}`;
 }
 
 function pack(version, out) {
@@ -312,13 +294,11 @@ function pack(version, out) {
 }
 
 const command = process.argv[2];
-if (command === "version") {
-  console.log(nextVersion());
-} else if (command === "pack") {
+if (command === "pack") {
   const version = arg("version");
   const out = arg("out");
   if (!version || !out) fail("pack requires --version and --out");
   pack(version, resolve(out));
 } else {
-  fail("usage: dev-release.mjs version | pack --version V --out DIR");
+  fail("usage: pack-npm-release.mjs pack --version V --out DIR");
 }

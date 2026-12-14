@@ -18,7 +18,7 @@ import {
   verifyPlan,
 } from "./native-publish.mjs";
 import { nativePackages } from "./native-packages.mjs";
-import { previewProvenance } from "./release-gate.mjs";
+import { unverifiedProvenance } from "./release-gate.mjs";
 
 const scratchRoot = join(
   homedir(),
@@ -26,7 +26,7 @@ const scratchRoot = join(
 );
 mkdirSync(scratchRoot, { recursive: true });
 const sha256 = (b) => createHash("sha256").update(b).digest("hex");
-const semver = "0.1.0-dev.20261017120000";
+const semver = "0.1.0-nightly.20261017120000";
 function receipt(overrides = {}) {
   return {
     schemaVersion: 1,
@@ -108,12 +108,11 @@ test("plan orders every public package after its dependencies and binds hashes",
   verifyPlan(plan, dir, receipt());
 });
 
-test("native preview plans bind distinct versions without an accepted API receipt", () => {
-  const version = "0.1.0-preview.20261116120000";
+test("native nightly plans bind their version without an accepted API receipt", () => {
+  const version = "0.1.0-nightly.20261116120000";
   const value = receipt({
-    channel: "preview",
     acceptance: null,
-    preview: previewProvenance({
+    unverified: unverifiedProvenance({
       GITHUB_EVENT_NAME: "workflow_dispatch",
       GITHUB_REF: "refs/heads/main",
       GITHUB_RUN_ID: "123",
@@ -121,7 +120,7 @@ test("native preview plans bind distinct versions without an accepted API receip
     }),
     versions: {
       semver: version,
-      python: "0.1.0a0.dev20261116120000",
+      python: "0.1.0.dev20261116120000",
       goTag: `packages/go/v${version}`,
     },
   });
@@ -131,12 +130,12 @@ test("native preview plans bind distinct versions without an accepted API receip
   assert.ok(
     plan.steps.every(
       (step) =>
-        step.version.includes("preview") || step.version.includes("a0.dev"),
+        step.version.includes("nightly") || step.version.includes(".dev"),
     ),
   );
   assert.throws(
     () => verifyPlan(plan, dir, { ...value, acceptance: receipt().acceptance }),
-    /must not carry/,
+    /both accepted and unverified/,
   );
   assert.throws(
     () =>
