@@ -10,7 +10,7 @@ final class Code
     public const WIDTH = 100;
 
     /** Words kept in capitals in printed labels. */
-    private const ACRONYMS = ['id' => 'ID', 'ids' => 'IDs', 'url' => 'URL', 'qr' => 'QR', 'ip' => 'IP', 'sip' => 'SIP', 'waba' => 'WABA', 'mime' => 'MIME', 'whatsapp' => 'WhatsApp', 'api' => 'API', 'sha256' => 'SHA-256', 'ws' => 'WebSocket', 'uri' => 'URI', 'hms' => 'HMS'];
+    private const ACRONYMS = ['id' => 'ID', 'ids' => 'IDs', 'url' => 'URL', 'qr' => 'QR', 'ip' => 'IP', 'sip' => 'SIP', 'waba' => 'WABA', 'mime' => 'MIME', 'whatsapp' => 'WhatsApp', 'api' => 'API', 'sha256' => 'SHA-256', 'ws' => 'WebSocket', 'uri' => 'URI', 'hms' => 'HMS', 'mps' => 'MPS'];
 
     /**
      * A PHP literal. Continuation lines are indented for a statement at $indent.
@@ -20,7 +20,7 @@ final class Code
     public static function literal(mixed $value, array $type, int $indent, int $column): string
     {
         if (is_string($value)) {
-            return self::string($value);
+            return substr_count($value, "\n") > 1 ? self::nowdoc($value, $indent + 4) : self::string($value);
         }
         if ($value === null || is_bool($value)) {
             return $value === null ? 'null' : ($value ? 'true' : 'false');
@@ -63,6 +63,15 @@ final class Code
         return "'" . preg_replace("/\\\\(?=\\\\|'|$)|'/", '\\\\$0', $value) . "'";
     }
 
+    /** A text of several lines, such as source code, written as it is. */
+    private static function nowdoc(string $value, int $indent): string
+    {
+        $pad = str_repeat(' ', $indent);
+        $lines = array_map(static fn (string $line): string => $line === '' ? '' : $pad . $line, explode("\n", $value));
+
+        return "<<<'TEXT'\n" . implode("\n", $lines) . "\n{$pad}TEXT";
+    }
+
     /** The array access for a field, or for a nested field written `a.b`. */
     public static function access(string $expression, string $path): string
     {
@@ -72,9 +81,11 @@ final class Code
     /** "phoneNumberId" becomes "Phone number ID", or "phone number ID" inside a sentence. */
     public static function label(string $name, bool $first = true): string
     {
+        // "totals.missed" reads better as "Missed".
+        $name = (string) preg_replace('/^(?:totals|summary|effective)\.(?=.)/', '', $name);
         $words = preg_split('/(?<=[a-z0-9])(?=[A-Z])|[_.]/', ltrim($name, '_')) ?: [$name];
         $words = array_map(static fn (string $word): string => self::ACRONYMS[strtolower($word)] ?? strtolower($word), $words);
-        $label = implode(' ', $words);
+        $label = (string) preg_replace('/\bopt (?=(?:in|out)s?\b)/', 'opt-', implode(' ', $words));
 
         return $first ? ucfirst($label) : $label;
     }

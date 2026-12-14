@@ -28,7 +28,7 @@ final class Renderer
     /** Operation name prefixes that say what the call does, not what it returns. */
     private const VERBS = 'get|list|create|update|delete|check|resolve|download|export|set|edit|appeal|reorder|reject|sync|follow|subscribe|react|mark|mute|unfollow|unmute|archive|unarchive|reauthorize|unblock|block|demote|promote|revoke|leave|add|remove|join|retry|upload|send|star|reset|approve|pin|request|submit|issue|confirm|bootstrap|enroll|launch|pause|requeue|reschedule|resume|stop|test|preview|trigger|unlink|control|cancel|stream|retract|import|record|duplicate|mint|release|logout|restart|start|quote|transfer|restore|replay|accept|withdraw|rotate|deprecate|discard|publish|acknowledge|enable|complete|synthesize|verify|put|place|ring|report';
 
-    private const SECRET = '/token$|secret|password|apikey|mediakey|privatekey/i';
+    private const SECRET = '/token$|secret(?!Metadata)|password|apikey|mediakey|privatekey/i';
 
     /** @var list<string> */
     private array $uses = [];
@@ -67,7 +67,7 @@ final class Renderer
         }
         $lines = [...$lines, '', "require __DIR__ . '/vendor/autoload.php';", '', ...$setup, '', 'try {'];
         foreach ($body as $line) {
-            $lines[] = $line === '' ? '' : '    ' . str_replace("\n", "\n    ", $line);
+            $lines[] = $line === '' ? '' : (string) preg_replace('/^ +$/m', '', '    ' . str_replace("\n", "\n    ", $line));
         }
         $lines = [...$lines,
             '} catch (PolymorfaException $error) {',
@@ -130,7 +130,8 @@ final class Renderer
         }
         $inline = $start . implode(', ', $written) . ');';
         $multiline = array_filter($written, static fn (string $argument): bool => str_contains($argument, "\n"));
-        $widest = max(array_map('strlen', explode("\n", $inline)));
+        // A long single string cannot be broken, so it does not count.
+        $widest = max(array_map(static fn (string $line): int => preg_match('/^ +(?:\'[^\']+\' => )?\'[^\']*\',$/', $line) === 1 ? 0 : strlen($line), explode("\n", $inline)));
         if ($widest <= Code::WIDTH - 4 && count($multiline) <= 1) {
             return [$inline];
         }
@@ -182,13 +183,18 @@ final class Renderer
         $call = $this->call('$response', $target, $arguments, $case);
         $reader = new Reader($noun);
         $read = $reader->read($expression, $type, $fields);
+        if ($read === null && $case->read->kind === 'list' && Types::only($type, 'map')) {
+            // The SDK has no model for the items, so each one is printed as JSON.
+            $one = Code::singular($noun);
+            $read = ['lines' => ["foreach ({$expression} as \${$one}) {", "    echo json_encode(\${$one}), \"\\n\";", '}']];
+        }
         if ($read === null) {
             return [...$this->discard($target, $arguments, $case), '', 'echo "' . $this->done($case) . '\n";'];
         }
         if ($guard) {
             // PHPStan cannot keep `list<Label>|array{labels: list<Label>}` apart, so each step is checked.
             $one = Code::singular($noun);
-            $row = str_replace("\n", "\n            ", $reader->row("\${$one}", array_merge(...array_column($type, 'item')), $fields));
+            $row = str_replace("\n", "\n            ", $reader->row("\${$one}", array_merge(...array_column($type, 'item')), $fields, 16));
             $read['lines'] = ["\${$noun} = {$expression} ?? [];", "if (is_array(\${$noun})) {", "    foreach (\${$noun} as \${$one}) {", "        if (is_array(\${$one})) {", "            {$row}", '        }', '    }', '}'];
         }
         $cursor = isset($case->read->next) ? $this->cursor($data, $case->read->next) : null;
@@ -280,9 +286,9 @@ final class Renderer
         return [
             '// A square JPEG, at least 192 pixels wide and up to 5 MB.',
             "\$picture = (string) file_get_contents('{$file}');",
-            ...$this->discard($target, $arguments, $case),
+            ...$this->call('$response', $target, $arguments, $case),
             '',
-            'echo "Group picture updated\n";',
+            "echo 'Accepted: ', var_export(\$response->data['data']['accepted'], true), \"\\n\";",
         ];
     }
 
@@ -346,11 +352,12 @@ final class Renderer
     {
         $rest = (string) preg_replace('/^voip/', '', $operation);
         $rest = lcfirst($rest);
-        $rest = (string) preg_replace('/^(?:' . self::VERBS . ')(?=[A-Z])/', '', $rest);
+        $rest = (string) preg_replace('/^(?:downloadAndSave|reactTo|' . self::VERBS . ')(?=[A-Z])/', '', $rest);
         $rest = (string) preg_replace('/^(?:Platform|Project|Team|Testing|Own|Stored)(?=[A-Z])/', '', $rest);
         $rest = (string) preg_replace('/(?<=[a-z])(?:FromCampaign|ToMeta)$/', '', $rest);
 
-        return lcfirst($rest);
+        // "QRCode" becomes "qrCode".
+        return lcfirst((string) preg_replace_callback('/^[A-Z]{2,}(?=[A-Z][a-z])/', static fn (array $match): string => strtolower($match[0]), $rest));
     }
 
     /** "Label deleted", for a call that returns nothing to read. */

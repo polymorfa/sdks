@@ -9,7 +9,7 @@ final class Reader
 {
     /** Fields printed when the case names none that the type has. */
     private const PREFERRED = ['id', 'name', 'status', 'state', 'operationId', 'createdAt', 'total', 'count', 'enabled'];
-    private const SECRET = '/token$|secret|password|apikey|mediakey|privatekey/i';
+    private const SECRET = '/token$|secret(?!Metadata)|password|apikey|mediakey|privatekey/i';
 
     public function __construct(private readonly string $noun)
     {
@@ -44,7 +44,7 @@ final class Reader
         $variable = '$' . $this->noun;
         $lines = ["{$variable} = {$expression};"];
         if ($value !== $type) {
-            $inner = array_map(static fn (string $line): string => "    {$line}", self::lines($variable, $value, $fields));
+            $inner = array_map(static fn (string $line): string => '    ' . str_replace("\n", "\n    ", $line), self::lines($variable, $value, $fields));
 
             return ['lines' => [...$lines, "if ({$variable} !== null) {", ...$inner, '} else {', '    echo "No ' . Code::label($this->noun, false) . ' found\n";', '}'], 'list' => false, 'block' => true];
         }
@@ -53,10 +53,10 @@ final class Reader
             return ['lines' => [...$lines, ...self::lines($variable, $with, $fields)], 'list' => false, 'block' => true];
         }
         $inner = self::lines($variable, $with, $fields);
-        $lines = [...$lines, 'if (isset(' . Code::access($variable, $fields[0]) . ')) {', ...array_map(static fn (string $line): string => "    {$line}", $inner)];
+        $lines = [...$lines, 'if (isset(' . Code::access($variable, $fields[0]) . ')) {', ...array_map(static fn (string $line): string => '    ' . str_replace("\n", "\n    ", $line), $inner)];
         $other = $this->fields($without, $wanted);
         if ($other !== []) {
-            $lines = [...$lines, '} else {', ...array_map(static fn (string $line): string => "    {$line}", self::lines($variable, $without, $other))];
+            $lines = [...$lines, '} else {', ...array_map(static fn (string $line): string => '    ' . str_replace("\n", "\n    ", $line), self::lines($variable, $without, $other))];
         }
 
         return ['lines' => [...$lines, '}'], 'list' => false, 'block' => true];
@@ -68,7 +68,7 @@ final class Reader
      * @param list<array<string, mixed>> $type
      * @param list<string>               $wanted
      */
-    public function row(string $variable, array $type, array $wanted): string
+    public function row(string $variable, array $type, array $wanted, int $indent = 8): string
     {
         $value = Types::withoutNull($type);
         if (!Types::only($value, 'shape')) {
@@ -89,7 +89,7 @@ final class Reader
         $plain = array_filter($parts, static fn (array $part): bool => !self::interpolates($part['type'], $part['presence'])) === [];
         if ($plain) {
             $line = 'echo "' . implode(', ', array_map(static fn (array $part, string $label): string => "{$label}: {{$part['expression']}}", $parts, $labels)) . '\n";';
-            if (strlen($line) <= Code::WIDTH - 8) {
+            if (strlen($line) <= Code::WIDTH - $indent) {
                 return $line;
             }
         }
@@ -100,7 +100,7 @@ final class Reader
         $values = array_map(static fn (array $part): string => self::value($part['expression'], $part['type'], $part['presence']), $parts);
         $line = "printf({$format}, " . implode(', ', $values) . ');';
 
-        return strlen($line) <= Code::WIDTH - 8 ? $line : "printf(\n    {$format},\n    " . implode(",\n    ", $values) . ",\n);";
+        return strlen($line) <= Code::WIDTH - $indent ? $line : "printf(\n    {$format},\n    " . implode(",\n    ", $values) . ",\n);";
     }
 
     /**
@@ -275,7 +275,10 @@ final class Reader
                 $source = "{$variable}['{$group}']" . ($parent['presence'] === 'always' ? '' : ' ?? null');
                 // Read before any check on the parent: PHPStan forgets the fields of a very large type after one.
                 $objects[] = "\${$group} = {$source};";
-                $lines = [...$lines, "if (\${$group} !== null) {", ...array_map(static fn (string $line): string => $line === '' ? '' : "    {$line}", $inner), '}'];
+                $lines = [...$lines, "if (\${$group} !== null) {", ...array_map(static fn (string $line): string => '    ' . str_replace("\n", "\n    ", $line), $inner), '}'];
+                if (count($groups[$group]) === count($fields)) {
+                    array_splice($lines, -1, 1, ['} else {', '    echo "No ' . Code::label($group, false) . ' found\n";', '}']);
+                }
                 unset($groups[$group]);
             }
         }
@@ -288,9 +291,13 @@ final class Reader
     {
         $label = Code::label($name);
 
-        return self::interpolates($type, $presence)
-            ? "echo \"{$label}: {{$expression}}\\n\";"
-            : "echo '{$label}: ', " . self::value($expression, $type, $presence) . ', "\n";';
+        if (self::interpolates($type, $presence) && strlen($label . $expression) < Code::WIDTH - 24) {
+            return "echo \"{$label}: {{$expression}}\\n\";";
+        }
+        $value = self::value($expression, $type, $presence);
+        $line = "echo '{$label}: ', {$value}, \"\\n\";";
+
+        return strlen($line) <= Code::WIDTH - 8 ? $line : "printf(\n    \"{$label}: %s\\n\",\n    {$value},\n);";
     }
 
     /** @param list<array<string, mixed>> $type */

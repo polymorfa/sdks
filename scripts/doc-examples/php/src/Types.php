@@ -16,6 +16,7 @@ use PHPStan\PhpDocParser\Ast\Type\ArrayTypeNode;
 use PHPStan\PhpDocParser\Ast\Type\ConstTypeNode;
 use PHPStan\PhpDocParser\Ast\Type\GenericTypeNode;
 use PHPStan\PhpDocParser\Ast\Type\IdentifierTypeNode;
+use PHPStan\PhpDocParser\Ast\Type\IntersectionTypeNode;
 use PHPStan\PhpDocParser\Ast\Type\NullableTypeNode;
 use PHPStan\PhpDocParser\Ast\Type\TypeNode;
 use PHPStan\PhpDocParser\Ast\Type\UnionTypeNode;
@@ -200,6 +201,11 @@ final class Types
         }
         if ($node instanceof UnionTypeNode) {
             return array_merge(...array_map(fn (TypeNode $type): array => $this->resolve($type, $scope, $open), $node->types));
+        }
+        if ($node instanceof IntersectionTypeNode) {
+            // PHPStan keeps only the last shape of `Identity & array{keyRequired?: bool}`, so a typed
+            // program can read only that one.
+            return $this->resolve($node->types[count($node->types) - 1], $scope, $open);
         }
         if ($node instanceof ArrayShapeNode) {
             $fields = [];
