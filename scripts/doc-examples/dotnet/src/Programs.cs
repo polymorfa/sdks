@@ -36,6 +36,13 @@ internal sealed class Programs(Case request)
             clientType = typeof(ProjectClient);
             method = Models.Method(item);
         }
+        // A request for the whole team goes through the team's client, which has the same resources.
+        if (clientType == typeof(ProjectClient) && !HasProject() && !item.PathParams.ContainsKey(ProjectId) && typeof(TeamClient).GetProperty(segments[1]) is { } resource && resource.PropertyType == typeof(ProjectClient).GetProperty(segments[1])?.PropertyType)
+        {
+            segments[0] = nameof(TeamClient);
+            item = item with { Sdk = new() { ["dotnet"] = string.Join('.', segments) } };
+            clientType = typeof(TeamClient);
+        }
         // Offsets and cursors are separate lists.
         if (item.Query.Keys.Select(field => Irregular.Siblings.GetValueOrDefault((field, segments[^1]))).FirstOrDefault(name => name is not null) is { } sibling)
         {
@@ -282,7 +289,7 @@ internal static class Names
         ["BusinessQuickReply"] = "quickReply", ["BusinessQuickReplyObserved"] = "quickReply", ["DeletedBusinessQuickReply"] = "quickReply", ["BusinessProduct"] = "product", ["BusinessOrder"] = "order",
         ["CampaignOperation"] = "operation", ["PlatformCampaignOperation"] = "operation", ["ManagementOperation"] = "operation", ["MessageOperation"] = "operation", ["OperationTransition"] = "transition",
         ["CampaignRecipient"] = "recipient", ["CampaignTestSend"] = "test", ["CampaignConversion"] = "conversion", ["CampaignAnalytics"] = "analytics", ["PlatformCampaignAnalytics"] = "analytics", ["CampaignEnrollment"] = "enrollment",
-        ["SignalCustodyDefault"] = "custody", ["CustomersEnablement"] = "enablement", ["ConnectionBan"] = "ban", ["ConnectionCapability"] = "capability", ["GroupCapability"] = "capability", ["CampaignTrackedLinkReport"] = "link", ["ProjectWarmupPlan"] = "warmup", ["MessageResponse"] = "message", ["FlowDraft"] = "flow", ["BusinessProfile"] = "profile", ["BusinessCollection"] = "collection", ["PrivacySettings"] = "settings", ["PasskeyConfirmation"] = "confirmation", ["BillingUsage"] = "usage", ["CheckContactResult"] = "contact", ["ContactUserInfo"] = "user", ["ContactDevice"] = "device", ["ConversationReference"] = "conversation", ["HistoryChat"] = "chat", ["HistoryMessage"] = "message", ["MessageReceipt"] = "message",
+        ["SignalCustodyDefault"] = "custody", ["CustomersEnablement"] = "enablement", ["ConnectionBan"] = "ban", ["ConnectionCapability"] = "capability", ["GroupCapability"] = "capability", ["CampaignTrackedLinkReport"] = "link", ["ProjectWarmupPlan"] = "warmup", ["MessageResponse"] = "message", ["FlowDraft"] = "flow", ["BusinessProfile"] = "profile", ["BusinessCollection"] = "collection", ["PrivacySettings"] = "settings", ["QuickLinkSettings"] = "settings", ["PasskeyConfirmation"] = "confirmation", ["BillingUsage"] = "usage", ["CheckContactResult"] = "contact", ["ContactUserInfo"] = "user", ["ContactDevice"] = "device", ["ConversationReference"] = "conversation", ["HistoryChat"] = "chat", ["HistoryMessage"] = "message", ["MessageReceipt"] = "message",
         ["FunctionDefinition"] = "function", ["FunctionDeployment"] = "deployment", ["FunctionDeploymentSummary"] = "deployment", ["FunctionInvocation"] = "invocation", ["FunctionSecretVersion"] = "secret",
         ["GroupInviteInfo"] = "invite", ["GroupParticipant"] = "participant", ["CallParticipant"] = "participant", ["HybridLinkPaused"] = "link", ["ResolveIdentityResult"] = "identity", ["VoiceAudioAsset"] = "audio",
         ["ProjectTemplate"] = "template", ["SubmittedProjectTemplate"] = "template", ["CloudTemplate"] = "template", ["WebhookDelivery"] = "delivery", ["CustomerConnection"] = "connection",

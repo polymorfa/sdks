@@ -2203,6 +2203,17 @@
         }
       }
     },
+    "exportProjectWhatsAppAnalyticsMetrics--project": {
+      "code": "using Polymorfa.Sdk;\n\nusing var project = new ProjectClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    \"{{projectId}}\",\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await project.Analytics.MetricsAsync(\n        new AnalyticsMetricsParameters(WindowHours: 24, Format: \"prometheus\"));\n\n    await File.WriteAllTextAsync(\"metrics.txt\", response.Data);\n    Console.WriteLine(\"Saved metrics.txt\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/projects/{{projectId}}/analytics/metrics",
+        "query": {
+          "format": "prometheus",
+          "windowHours": 24
+        }
+      }
+    },
     "exportWhatsAppAnalyticsMetrics": {
       "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Analytics.MetricsAsync(\n        new AnalyticsMetricsParameters(\n            ProjectId: \"{{projectId}}\",\n            WindowHours: 24,\n            Segments: true,\n            Format: \"openmetrics\"));\n\n    await File.WriteAllTextAsync(\"metrics.txt\", response.Data);\n    Console.WriteLine(\"Saved metrics.txt\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
@@ -2212,6 +2223,29 @@
           "format": "openmetrics",
           "projectId": "{{projectId}}",
           "segments": "true",
+          "windowHours": 24
+        }
+      }
+    },
+    "exportWhatsAppAnalyticsMetrics--connection": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Analytics.MetricsAsync(\n        new AnalyticsMetricsParameters(\n            ConnectionId: \"{{connectionId}}\",\n            WindowHours: 24,\n            Format: \"prometheus\"));\n\n    await File.WriteAllTextAsync(\"metrics.txt\", response.Data);\n    Console.WriteLine(\"Saved metrics.txt\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/analytics/metrics",
+        "query": {
+          "connectionId": "{{connectionId}}",
+          "format": "prometheus",
+          "windowHours": 24
+        }
+      }
+    },
+    "exportWhatsAppAnalyticsMetrics--team": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Analytics.MetricsAsync(\n        new AnalyticsMetricsParameters(WindowHours: 24, Format: \"prometheus\"));\n\n    await File.WriteAllTextAsync(\"metrics.txt\", response.Data);\n    Console.WriteLine(\"Saved metrics.txt\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/analytics/metrics",
+        "query": {
+          "format": "prometheus",
           "windowHours": 24
         }
       }
@@ -3283,6 +3317,17 @@
         }
       }
     },
+    "getProjectWhatsAppAnalytics--project": {
+      "code": "using Polymorfa.Sdk;\n\nusing var project = new ProjectClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    \"{{projectId}}\",\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await project.Analytics.GetAsync(\n        new AnalyticsParameters(\n            Start: DateTimeOffset.Parse(\"2027-03-01T00:00:00Z\").ToUnixTimeMilliseconds(),\n            End: DateTimeOffset.Parse(\"2027-03-08T00:00:00Z\").ToUnixTimeMilliseconds()));\n\n    var summary = response.Data.Summary;\n    Console.WriteLine($\"Enabled: {response.Data.Enabled}\");\n    Console.WriteLine($\"Outgoing messages: {summary?.OutgoingMessages}\");\n    Console.WriteLine($\"Incoming messages: {summary?.IncomingMessages}\");\n    Console.WriteLine($\"Send failure rate: {summary?.SendFailureRate}\");\n    Console.WriteLine($\"Reply rate: {summary?.Engagement?.ReplyRate}\");\n    Console.WriteLine($\"Average business response (ms): {summary?.AverageBusinessResponseMs}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/projects/{{projectId}}/analytics",
+        "query": {
+          "end": 1804464000000,
+          "start": 1803859200000
+        }
+      }
+    },
     "getQRCode": {
       "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Connections.QrAsync(\"{{connection}}\");\n    var qrCode = response.Data.Data;\n    Console.WriteLine($\"QR: {qrCode.Qr}\");\n    Console.WriteLine($\"Event: {qrCode.Event}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
@@ -3310,13 +3355,21 @@
       }
     },
     "getQuickLinkSettings": {
-      "code": "using Polymorfa.Sdk;\n\nusing var project = new ProjectClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    \"{{projectId}}\",\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await project.QuickLinkSettings.RetrieveAsync();\n    if (response.Data is { } quickLinkSettings)\n    {\n        Console.WriteLine($\"ID: {quickLinkSettings.Id}\");\n        Console.WriteLine($\"Project ID: {quickLinkSettings.ProjectId}\");\n        Console.WriteLine($\"Enabled: {quickLinkSettings.Enabled}\");\n        Console.WriteLine($\"Business name: {quickLinkSettings.BusinessName}\");\n        Console.WriteLine($\"Allow phone change: {quickLinkSettings.AllowPhoneChange}\");\n        Console.WriteLine($\"Updated at: {quickLinkSettings.UpdatedAt}\");\n    }\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "code": "using Polymorfa.Sdk;\n\nusing var project = new ProjectClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    \"{{projectId}}\",\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await project.QuickLinkSettings.RetrieveAsync();\n    if (response.Data is { } settings)\n    {\n        Console.WriteLine($\"Settings ID: {settings.Id}\");\n        Console.WriteLine($\"Project ID: {settings.ProjectId}\");\n        Console.WriteLine($\"Enabled: {settings.Enabled}\");\n        Console.WriteLine($\"Business name: {settings.BusinessName}\");\n        Console.WriteLine($\"Allow phone change: {settings.AllowPhoneChange}\");\n        Console.WriteLine($\"Updated at: {settings.UpdatedAt}\");\n    }\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
         "method": "GET",
         "path": "/platform/quicklink",
         "query": {
           "projectId": "{{projectId}}"
         }
+      }
+    },
+    "getQuickLinkSettings--team": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.QuickLinkSettings.RetrieveAsync();\n    if (response.Data is { } settings)\n    {\n        Console.WriteLine($\"Settings ID: {settings.Id}\");\n        Console.WriteLine($\"Project ID: {settings.ProjectId}\");\n        Console.WriteLine($\"Enabled: {settings.Enabled}\");\n        Console.WriteLine($\"Business name: {settings.BusinessName}\");\n        Console.WriteLine($\"Allow phone change: {settings.AllowPhoneChange}\");\n        Console.WriteLine($\"Updated at: {settings.UpdatedAt}\");\n    }\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/quicklink",
+        "query": {}
       }
     },
     "getResourceBillingControls": {
@@ -3559,6 +3612,29 @@
         "query": {
           "end": 1804464000000,
           "projectId": "{{projectId}}",
+          "start": 1803859200000
+        }
+      }
+    },
+    "getWhatsAppAnalytics--connection": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Analytics.GetAsync(\n        new AnalyticsParameters(\n            ConnectionId: \"{{connectionId}}\",\n            Start: DateTimeOffset.Parse(\"2027-03-01T00:00:00Z\").ToUnixTimeMilliseconds(),\n            End: DateTimeOffset.Parse(\"2027-03-08T00:00:00Z\").ToUnixTimeMilliseconds()));\n\n    var summary = response.Data.Summary;\n    Console.WriteLine($\"Enabled: {response.Data.Enabled}\");\n    Console.WriteLine($\"Outgoing messages: {summary?.OutgoingMessages}\");\n    Console.WriteLine($\"Incoming messages: {summary?.IncomingMessages}\");\n    Console.WriteLine($\"Send failure rate: {summary?.SendFailureRate}\");\n    Console.WriteLine($\"Reply rate: {summary?.Engagement?.ReplyRate}\");\n    Console.WriteLine($\"Average business response (ms): {summary?.AverageBusinessResponseMs}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/analytics",
+        "query": {
+          "connectionId": "{{connectionId}}",
+          "end": 1804464000000,
+          "start": 1803859200000
+        }
+      }
+    },
+    "getWhatsAppAnalytics--team": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Analytics.GetAsync(\n        new AnalyticsParameters(\n            Start: DateTimeOffset.Parse(\"2027-03-01T00:00:00Z\").ToUnixTimeMilliseconds(),\n            End: DateTimeOffset.Parse(\"2027-03-08T00:00:00Z\").ToUnixTimeMilliseconds()));\n\n    var summary = response.Data.Summary;\n    Console.WriteLine($\"Enabled: {response.Data.Enabled}\");\n    Console.WriteLine($\"Outgoing messages: {summary?.OutgoingMessages}\");\n    Console.WriteLine($\"Incoming messages: {summary?.IncomingMessages}\");\n    Console.WriteLine($\"Send failure rate: {summary?.SendFailureRate}\");\n    Console.WriteLine($\"Reply rate: {summary?.Engagement?.ReplyRate}\");\n    Console.WriteLine($\"Average business response (ms): {summary?.AverageBusinessResponseMs}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/analytics",
+        "query": {
+          "end": 1804464000000,
           "start": 1803859200000
         }
       }
@@ -6801,6 +6877,19 @@
         }
       }
     },
+    "updateFlow--rename": {
+      "code": "using Polymorfa.Sdk;\n\nusing var project = new ProjectClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    \"{{projectId}}\",\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await project.Flows.UpdateAsync(\n        \"{{flowId}}\",\n        new UpdateFlowRequest(ExpectedUpdatedAt: 1803481200000, Name: \"Weekend tasting booking\"));\n\n    Console.WriteLine($\"Flow ID: {response.Data.Id}\");\n    Console.WriteLine($\"Name: {response.Data.Name}\");\n    Console.WriteLine($\"Status: {response.Data.Status}\");\n    Console.WriteLine($\"Screen count: {response.Data.ScreenCount}\");\n    Console.WriteLine($\"Updated at: {response.Data.UpdatedAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "PATCH",
+        "path": "/platform/flows/{{flowId}}",
+        "query": {},
+        "body": {
+          "expectedUpdatedAt": 1803481200000,
+          "name": "Weekend tasting booking",
+          "projectId": "{{projectId}}"
+        }
+      }
+    },
     "updateFunction": {
       "code": "using Polymorfa.Sdk;\n\nusing var project = new ProjectClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    \"{{projectId}}\",\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await project.Functions.UpdateAsync(\n        \"{{functionId}}\",\n        new UpdateFunctionInput(ExpectedRevision: 2, Enabled: false));\n\n    Console.WriteLine($\"Function ID: {response.Data.Id}\");\n    Console.WriteLine($\"Name: {response.Data.Name}\");\n    Console.WriteLine($\"Enabled: {response.Data.Enabled}\");\n    Console.WriteLine($\"Revision: {response.Data.Revision}\");\n    Console.WriteLine($\"Active deployment ID: {response.Data.ActiveDeploymentId}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
@@ -7092,8 +7181,20 @@
         "idempotencyKey": "update-orders-webhook-1"
       }
     },
+    "updateProjectWebhook--disable": {
+      "code": "using Polymorfa.Sdk;\n\nusing var project = new ProjectClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    \"{{projectId}}\",\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await project.Webhooks.UpdateAsync(\n        \"{{webhookId}}\",\n        new UpdatePlatformWebhookInput(Enabled: false),\n        new RequestOptions { IdempotencyKey = Guid.NewGuid().ToString() });\n\n    var webhook = response.Data.Webhook;\n    Console.WriteLine($\"Webhook ID: {webhook.Id}\");\n    Console.WriteLine($\"Webhook URL: {webhook.Url}\");\n    Console.WriteLine($\"Webhook enabled: {webhook.Enabled}\");\n    Console.WriteLine($\"Webhook format: {webhook.Format}\");\n    Console.WriteLine($\"Updated at: {webhook.UpdatedAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "PATCH",
+        "path": "/platform/projects/{{projectId}}/webhooks/{{webhookId}}",
+        "query": {},
+        "body": {
+          "enabled": false
+        },
+        "idempotencyKey": true
+      }
+    },
     "updateQuickLinkSettings": {
-      "code": "using Polymorfa.Sdk;\n\nusing var project = new ProjectClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    \"{{projectId}}\",\n    new ClientOptions { Region = MessagingRegions.Eu });\n\nvar request = new UpdateQuickLinkSettingsRequest\n{\n    Enabled = true,\n    BusinessName = \"Aurora Coffee\",\n    Headline = \"Connect your store's WhatsApp\",\n    SupportUrl = \"https://example.com/help\",\n    PrivacyUrl = \"https://example.com/privacy\",\n    Accent = \"#7A4B2A\",\n};\n\ntry\n{\n    var response = await project.QuickLinkSettings.UpdateAsync(request);\n    Console.WriteLine($\"ID: {response.Data.Id}\");\n    Console.WriteLine($\"Project ID: {response.Data.ProjectId}\");\n    Console.WriteLine($\"Enabled: {response.Data.Enabled}\");\n    Console.WriteLine($\"Business name: {response.Data.BusinessName}\");\n    Console.WriteLine($\"Allow phone change: {response.Data.AllowPhoneChange}\");\n    Console.WriteLine($\"Updated at: {response.Data.UpdatedAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "code": "using Polymorfa.Sdk;\n\nusing var project = new ProjectClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    \"{{projectId}}\",\n    new ClientOptions { Region = MessagingRegions.Eu });\n\nvar request = new UpdateQuickLinkSettingsRequest\n{\n    Enabled = true,\n    BusinessName = \"Aurora Coffee\",\n    Headline = \"Connect your store's WhatsApp\",\n    SupportUrl = \"https://example.com/help\",\n    PrivacyUrl = \"https://example.com/privacy\",\n    Accent = \"#7A4B2A\",\n};\n\ntry\n{\n    var response = await project.QuickLinkSettings.UpdateAsync(request);\n    Console.WriteLine($\"Settings ID: {response.Data.Id}\");\n    Console.WriteLine($\"Project ID: {response.Data.ProjectId}\");\n    Console.WriteLine($\"Enabled: {response.Data.Enabled}\");\n    Console.WriteLine($\"Business name: {response.Data.BusinessName}\");\n    Console.WriteLine($\"Allow phone change: {response.Data.AllowPhoneChange}\");\n    Console.WriteLine($\"Updated at: {response.Data.UpdatedAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
         "method": "PUT",
         "path": "/platform/quicklink",
@@ -7109,6 +7210,22 @@
         }
       }
     },
+    "updateQuickLinkSettings--team": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\nvar request = new UpdateQuickLinkSettingsRequest\n{\n    Enabled = true,\n    BusinessName = \"Aurora Coffee\",\n    Headline = \"Connect your store's WhatsApp\",\n    SupportUrl = \"https://example.com/help\",\n    PrivacyUrl = \"https://example.com/privacy\",\n    Accent = \"#7A4B2A\",\n};\n\ntry\n{\n    var response = await team.QuickLinkSettings.UpdateAsync(request);\n    Console.WriteLine($\"Settings ID: {response.Data.Id}\");\n    Console.WriteLine($\"Project ID: {response.Data.ProjectId}\");\n    Console.WriteLine($\"Enabled: {response.Data.Enabled}\");\n    Console.WriteLine($\"Business name: {response.Data.BusinessName}\");\n    Console.WriteLine($\"Allow phone change: {response.Data.AllowPhoneChange}\");\n    Console.WriteLine($\"Updated at: {response.Data.UpdatedAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "PUT",
+        "path": "/platform/quicklink",
+        "query": {},
+        "body": {
+          "enabled": true,
+          "businessName": "Aurora Coffee",
+          "headline": "Connect your store's WhatsApp",
+          "supportUrl": "https://example.com/help",
+          "privacyUrl": "https://example.com/privacy",
+          "accent": "#7A4B2A"
+        }
+      }
+    },
     "updateSipTrunk": {
       "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.SipTrunks.UpdateAsync(\n        \"{{trunkId}}\",\n        new UpdateSipTrunkRequest(ExpectedRevision: 2, MaxConcurrentCalls: 20));\n\n    Console.WriteLine($\"SIP trunk ID: {response.Data.Id}\");\n    Console.WriteLine($\"Name: {response.Data.Name}\");\n    Console.WriteLine($\"Enabled: {response.Data.Enabled}\");\n    Console.WriteLine($\"Direction: {response.Data.Direction}\");\n    Console.WriteLine($\"Max concurrent calls: {response.Data.MaxConcurrentCalls}\");\n    Console.WriteLine($\"Revision: {response.Data.Revision}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
@@ -7118,6 +7235,18 @@
         "body": {
           "expectedRevision": 2,
           "maxConcurrentCalls": 20
+        }
+      }
+    },
+    "updateSipTrunk--disable": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.SipTrunks.UpdateAsync(\n        \"{{trunkId}}\",\n        new UpdateSipTrunkRequest(ExpectedRevision: 2, Enabled: false));\n\n    Console.WriteLine($\"SIP trunk ID: {response.Data.Id}\");\n    Console.WriteLine($\"Name: {response.Data.Name}\");\n    Console.WriteLine($\"Enabled: {response.Data.Enabled}\");\n    Console.WriteLine($\"Direction: {response.Data.Direction}\");\n    Console.WriteLine($\"Max concurrent calls: {response.Data.MaxConcurrentCalls}\");\n    Console.WriteLine($\"Revision: {response.Data.Revision}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "PATCH",
+        "path": "/platform/sip-trunks/{{trunkId}}",
+        "query": {},
+        "body": {
+          "expectedRevision": 2,
+          "enabled": false
         }
       }
     },
@@ -7163,6 +7292,18 @@
           }
         },
         "idempotencyKey": "update-team-webhook-1"
+      }
+    },
+    "updateTeamWebhook--disable": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Webhooks.UpdateAsync(\n        \"{{webhookId}}\",\n        new UpdatePlatformWebhookInput(Enabled: false),\n        new RequestOptions { IdempotencyKey = Guid.NewGuid().ToString() });\n\n    var webhook = response.Data.Webhook;\n    Console.WriteLine($\"Webhook ID: {webhook.Id}\");\n    Console.WriteLine($\"Webhook URL: {webhook.Url}\");\n    Console.WriteLine($\"Webhook enabled: {webhook.Enabled}\");\n    Console.WriteLine($\"Webhook format: {webhook.Format}\");\n    Console.WriteLine($\"Updated at: {webhook.UpdatedAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "PATCH",
+        "path": "/platform/webhooks/{{webhookId}}",
+        "query": {},
+        "body": {
+          "enabled": false
+        },
+        "idempotencyKey": true
       }
     },
     "updateVoiceAudio": {
