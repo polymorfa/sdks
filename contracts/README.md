@@ -41,10 +41,10 @@ call it, or when another operation replaces it.
 
 ## Release rules
 
-Preview packages may contain gaps, and their provenance lists them. Nightly and
-stable packages need a contract from the API's `main` branch and an acceptance
-receipt for the same commit. Stable packages also need complete coverage in all
-six languages. See [releasing](../docs/releasing.md).
+Every release needs a contract from the API's `main` branch. A nightly may contain
+gaps, and its provenance lists them. A stable release needs complete coverage in
+all six languages and a production acceptance receipt for the same commit. See
+[releasing](../docs/releasing.md) for the one exception.
 
 Coverage is a mapping to a tested method. It does not show that a feature is
 available in an environment or enabled for a team.

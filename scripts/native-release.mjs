@@ -7,7 +7,7 @@ import {
   expectedContract,
   publicationFingerprint,
   releaseVersion,
-  previewProvenance,
+  unverifiedProvenance,
   releaseSource,
 } from "./release-gate.mjs";
 import {
@@ -118,15 +118,13 @@ export async function prepareNativeRelease() {
         ),
       ),
     ),
-    { allowIncomplete: channel === "preview" },
+    { allowIncomplete: channel === "nightly" },
   );
   const expected = {
     ...expectedContract(channel),
     environment: channel === "stable" ? "production" : "staging",
   };
-  const acceptance =
-    channel === "preview" ? null : await acceptedContract(expected, output);
-  const preview = channel === "preview" ? previewProvenance() : undefined;
+  const acceptance = await acceptedContract(expected, output);
   const version = versions(channel, process.env.RELEASE_VERSION || undefined);
   const provenance = {
     schemaVersion: 1,
@@ -137,7 +135,7 @@ export async function prepareNativeRelease() {
     versions: version,
     sourceSdkCommit: manifests.go.sourceSdkCommit,
     acceptance,
-    ...(preview ? { preview } : {}),
+    ...(acceptance ? {} : { unverified: unverifiedProvenance() }),
   };
   validateReleaseAuthorization(provenance);
   writeFileSync(

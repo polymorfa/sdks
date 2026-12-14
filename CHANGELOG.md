@@ -16,6 +16,11 @@ here.
 These changes apply to `@polymorfa/sdk`, `@polymorfa/ui-kit` and
 `@polymorfa/nextjs`.
 
+**Install tags**
+
+- `@polymorfa/sdk` installs the latest stable version. Use the `nightly` tag for
+  nightly builds. The `dev` and `preview` tags no longer receive releases.
+
 **Hosts**
 
 - Clients use regional hosts. Set `region: "br"` for Connections in Brazil. The

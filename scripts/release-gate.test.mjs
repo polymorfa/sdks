@@ -78,7 +78,7 @@ test("nightly timestamp changes package version without changing API contract da
       "0.1.0",
       new Date("2026-10-04T02:00:00Z"),
     ),
-    "0.1.0-dev.20261004020000",
+    "0.1.0-nightly.20261004020000",
   );
   assert.equal(receipt.apiVersion, "2026-09-22");
   assert.equal(releaseVersion("stable", "0.1.0", "0.1.0"), "0.1.0");
@@ -108,7 +108,7 @@ test("stable refuses incomplete coverage in any language and names the gap", () 
     );
 });
 
-test("preview records an unreconciled source while nightly and stable refuse it", async (t) => {
+test("nightly and stable refuse an unreconciled source", async (t) => {
   const parent = join(
     homedir(),
     ".polymorfa-agent-work",
@@ -154,11 +154,10 @@ test("preview records an unreconciled source while nightly and stable refuse it"
   const gate = await import(
     pathToFileURL(join(fixture, "scripts/release-gate.mjs")).href
   );
-  for (const channel of ["preview", "nightly", "stable"])
+  for (const channel of ["nightly", "stable"])
     assert.equal(gate.expectedContract(channel).sourceSha, source.commit);
 
   const refuses = (channels, pattern) => {
-    assert.equal(gate.expectedContract("preview").sourceSha, source.commit);
     for (const channel of channels)
       assert.throws(() => gate.expectedContract(channel), pattern);
     reset();
@@ -189,7 +188,7 @@ test("published npm provenance leaves the release output untouched", async (t) =
   mkdirSync(output);
   mkdirSync(join(fixture, "package", "dist"), { recursive: true });
   const provenance = {
-    packageVersion: "0.1.0-preview.20261116213644",
+    packageVersion: "0.1.0-nightly.20261116213644",
     repository: "polymorfa/sdks",
   };
   writeFileSync(
@@ -198,7 +197,7 @@ test("published npm provenance leaves the release output untouched", async (t) =
   );
   const archive = execFileSync("tar", ["-czf", "-", "-C", fixture, "package"]);
   const tarball = "https://registry.npmjs.org/@polymorfa/sdk/-/sdk.tgz";
-  const metadata = "https://registry.npmjs.org/@polymorfa%2fsdk/preview";
+  const metadata = "https://registry.npmjs.org/@polymorfa%2fsdk/nightly";
   t.mock.method(globalThis, "fetch", async (url) => {
     if (String(url) === tarball) return new Response(archive);
     assert.equal(String(url), metadata);
@@ -211,6 +210,6 @@ test("published npm provenance leaves the release output untouched", async (t) =
     });
   });
 
-  assert.deepEqual(await publishedProvenance("preview", output), provenance);
+  assert.deepEqual(await publishedProvenance("nightly", output), provenance);
   assert.deepEqual(readdirSync(output), []);
 });
