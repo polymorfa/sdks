@@ -1,7 +1,7 @@
 // Requests come from the pinned OpenAPI and existing native wire fixtures.
 // Calls are handwritten in the language modules. Never derive arguments from
 // contracts/coverage.json's display-only method names.
-export const sourceCommit = "1b9d9155daa2a031c7a659916eb4595a36302ae8";
+export const sourceCommit = "cff7f50dec8c5a3cad3dfc819fde60c8d0706d25";
 export const apiVersion = "2026-09-22";
 export const languages = [
   "typescript",

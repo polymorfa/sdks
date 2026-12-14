@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "1b9d9155daa2a031c7a659916eb4595a36302ae8",
-  "sourceFilesSha256": "c5d543c4f6bb65799a366c7783473a36cb5b63156dab3e05c4abf81a9ef0cc0c",
+  "sourceCommit": "cff7f50dec8c5a3cad3dfc819fde60c8d0706d25",
+  "sourceFilesSha256": "becb80b48ed8d6487689c2b3c88157ec6db0057def15d3c6c550b28c0524f8ff",
   "apiVersion": "2026-09-22",
   "apiSourceCommit": "2281ae27351ec86d3f63be13851bee9815bf0296",
   "specs": {
