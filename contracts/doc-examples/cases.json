@@ -15641,6 +15641,213 @@
     }
   },
   {
+    "id": "updateTeamWebhook--disable",
+    "operationId": "updateTeamWebhook",
+    "family": "platform",
+    "method": "PATCH",
+    "path": "/platform/webhooks/{webhookId}",
+    "summary": "Update a team webhook",
+    "sdk": {
+      "typescript": "Client.webhooks.update",
+      "go": "TeamClient.Webhooks.Update",
+      "python": "AsyncClient.webhooks.update",
+      "php": "Client::$webhooks->update",
+      "dotnet": "TeamClient.Webhooks.UpdateAsync",
+      "rust": "TeamClient.webhooks.update"
+    },
+    "pathParams": { "webhookId": "{{webhookId}}" },
+    "query": {},
+    "body": { "enabled": false },
+    "contentType": "application/json",
+    "acceptsIdempotencyKey": true,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.updatedAt"
+      ]
+    }
+  },
+  {
+    "id": "updateProjectWebhook--disable",
+    "operationId": "updateProjectWebhook",
+    "family": "platform",
+    "method": "PATCH",
+    "path": "/platform/projects/{projectId}/webhooks/{webhookId}",
+    "summary": "Update a project webhook",
+    "sdk": {
+      "typescript": "Client.project(projectId).webhooks.update",
+      "go": "ProjectClient.Webhooks.Update",
+      "python": "AsyncProjectClient.webhooks.update",
+      "php": "ProjectClient::$webhooks->update",
+      "dotnet": "ProjectClient.Webhooks.UpdateAsync",
+      "rust": "ProjectClient.webhooks.update"
+    },
+    "pathParams": {
+      "projectId": "{{projectId}}",
+      "webhookId": "{{webhookId}}"
+    },
+    "query": {},
+    "body": { "enabled": false },
+    "contentType": "application/json",
+    "acceptsIdempotencyKey": true,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "webhook.id",
+        "webhook.url",
+        "webhook.enabled",
+        "webhook.format",
+        "webhook.updatedAt"
+      ]
+    }
+  },
+  {
+    "id": "updateSipTrunk--disable",
+    "operationId": "updateSipTrunk",
+    "family": "platform",
+    "method": "PATCH",
+    "path": "/platform/sip-trunks/{trunkId}",
+    "summary": "Update a SIP trunk",
+    "sdk": {
+      "typescript": "Client.sipTrunks.update",
+      "go": "TeamClient.SIPTrunks.Update",
+      "python": "AsyncClient.sip_trunks.update",
+      "php": "Client::sipTrunks.update",
+      "dotnet": "TeamClient.SipTrunks.UpdateAsync",
+      "rust": "TeamClient.sip_trunks.update"
+    },
+    "pathParams": { "trunkId": "{{trunkId}}" },
+    "query": {},
+    "body": { "expectedRevision": 2, "enabled": false },
+    "contentType": "application/json",
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "id",
+        "name",
+        "enabled",
+        "direction",
+        "maxConcurrentCalls",
+        "revision"
+      ]
+    }
+  },
+  {
+    "id": "updateFlow--rename",
+    "operationId": "updateFlow",
+    "family": "platform",
+    "method": "PATCH",
+    "path": "/platform/flows/{flowId}",
+    "summary": "Update a Flow draft",
+    "sdk": {
+      "typescript": "Client.project(projectId).flows.update",
+      "go": "ProjectClient.Flows.Update",
+      "python": "AsyncProjectClient.flows.update",
+      "php": "ProjectClient::flows.update",
+      "dotnet": "ProjectClient.Flows.UpdateAsync",
+      "rust": "ProjectClient.flows.update"
+    },
+    "pathParams": { "flowId": "{{flowId}}" },
+    "query": {},
+    "body": {
+      "projectId": "{{projectId}}",
+      "expectedUpdatedAt": 1803481200000,
+      "name": "Weekend tasting booking"
+    },
+    "contentType": "application/json",
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": ["id", "name", "status", "screenCount", "updatedAt"]
+    }
+  },
+  {
+    "id": "getQuickLinkSettings--team",
+    "operationId": "getQuickLinkSettings",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/quicklink",
+    "summary": "Read QuickLink settings",
+    "sdk": {
+      "typescript": "Client.quickLinkSettings.retrieve",
+      "go": "TeamClient.QuickLinkSettings.Retrieve",
+      "python": "AsyncClient.quick_link_settings.retrieve",
+      "php": "Client::quickLinkSettings.retrieve",
+      "dotnet": "ProjectClient.QuickLinkSettings.RetrieveAsync",
+      "rust": "TeamClient.quick_link_settings.retrieve"
+    },
+    "pathParams": {},
+    "query": {},
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "id",
+        "projectId",
+        "enabled",
+        "businessName",
+        "allowPhoneChange",
+        "updatedAt"
+      ]
+    }
+  },
+  {
+    "id": "updateQuickLinkSettings--team",
+    "operationId": "updateQuickLinkSettings",
+    "family": "platform",
+    "method": "PUT",
+    "path": "/platform/quicklink",
+    "summary": "Update QuickLink settings",
+    "sdk": {
+      "typescript": "Client.quickLinkSettings.update",
+      "go": "TeamClient.QuickLinkSettings.Update",
+      "python": "AsyncClient.quick_link_settings.update",
+      "php": "Client::quickLinkSettings.update",
+      "dotnet": "ProjectClient.QuickLinkSettings.UpdateAsync",
+      "rust": "TeamClient.quick_link_settings.update"
+    },
+    "pathParams": {},
+    "query": {},
+    "body": {
+      "enabled": true,
+      "businessName": "Aurora Coffee",
+      "headline": "Connect your store's WhatsApp",
+      "supportUrl": "https://example.com/help",
+      "privacyUrl": "https://example.com/privacy",
+      "accent": "#7A4B2A"
+    },
+    "contentType": "application/json",
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": [
+        "id",
+        "projectId",
+        "enabled",
+        "businessName",
+        "allowPhoneChange",
+        "updatedAt"
+      ]
+    }
+  },
+  {
     "id": "createQuickLink--0dd7e6b245",
     "operationId": "createQuickLink",
     "family": "platform",

@@ -7,6 +7,7 @@ request the customer guides make. The docs site and the Console show them.
 | ----------------- | ----------------------------------------------------------------------- |
 | `requests.json`   | One realistic request for each operation. Edit by hand.                 |
 | `guides.json`     | The requests in the customer guides, taken from their cURL blocks.      |
+| `console.json`    | Requests the Console shows for one action, such as disabling a webhook. |
 | `cases.json`      | Generated from both. Each language generator reads only this file.      |
 | `<language>.json` | Generated programs, keyed by case `id`, with the request each one sent. |
 
