@@ -12,6 +12,7 @@ import {
   cratesAdapter,
   crateUploadBody,
   executeSteps,
+  acceptedSource,
   nugetAdapter,
   planNativeRelease,
   pypiAdapter,
@@ -420,17 +421,16 @@ test("NuGet adapter pushes the exact package and treats a re-signed copy as iden
   const file = join(dir, "dotnet", `Polymorfa.Sdk.${semver}.nupkg`);
   const contents = join(dir, "contents");
   mkdirSync(contents);
-  writeFileSync(join(contents, "Polymorfa.Sdk.nuspec"), "<package/>");
-  execFileSync("zip", ["-q", "-X", file, "Polymorfa.Sdk.nuspec"], {
-    cwd: contents,
-  });
+  // Every real package has this entry, and unzip reads its name as a pattern.
+  const entries = ["Polymorfa.Sdk.nuspec", "[Content_Types].xml"];
+  for (const entry of entries)
+    writeFileSync(join(contents, entry), "<package/>");
+  execFileSync("zip", ["-q", "-X", file, ...entries], { cwd: contents });
   const signed = join(dir, "signed.nupkg");
   writeFileSync(join(contents, ".signature.p7s"), "repository signature");
-  execFileSync(
-    "zip",
-    ["-q", "-X", signed, "Polymorfa.Sdk.nuspec", ".signature.p7s"],
-    { cwd: contents },
-  );
+  execFileSync("zip", ["-q", "-X", signed, ...entries, ".signature.p7s"], {
+    cwd: contents,
+  });
   const step = {
     id: "nuget:Polymorfa.Sdk",
     package: "Polymorfa.Sdk",
@@ -551,4 +551,53 @@ test("PyPI digests refuse different existing files and confirm uploads", async (
   } finally {
     registry.close();
   }
+});
+
+test("NuGet uploads every package before waiting for nuget.org to serve them", async () => {
+  const steps = ["Sdk", "Storage.Sql"].map((name, index) => ({
+    id: name,
+    version: semver,
+    dependsOn: index ? ["Sdk"] : [],
+  }));
+  const calls = [];
+  const adapter = {
+    verifyLast: true,
+    existing: async () => "absent",
+    publish: async (step) => calls.push(`publish ${step.id}`),
+    verify: async (step) => {
+      calls.push(`verify ${step.id}`);
+      return step.id !== "Storage.Sql";
+    },
+  };
+  await assert.rejects(
+    executeSteps(steps, adapter, { log: () => {} }),
+    /Storage.Sql could not be verified/,
+  );
+  assert.deepEqual(calls, [
+    "publish Sdk",
+    "publish Storage.Sql",
+    "verify Sdk",
+    "verify Storage.Sql",
+  ]);
+});
+
+test("a resumed release accepts only a commit already in the current history", () => {
+  const git = (...args) =>
+    execFileSync("git", args, { encoding: "utf8" }).trim();
+  const head = git("rev-parse", "HEAD");
+  assert.equal(acceptedSource(head, undefined), head);
+  assert.equal(acceptedSource(head, head), head);
+  const tree = git("rev-parse", "HEAD^{tree}");
+  const unrelated = git(
+    "-c",
+    "user.name=test",
+    "-c",
+    "user.email=test@example.com",
+    "commit-tree",
+    tree,
+    "-m",
+    "unrelated",
+  );
+  assert.throws(() => acceptedSource(head, unrelated), /not merged/);
+  assert.throws(() => acceptedSource(head, "main"), /must be a commit/);
 });
