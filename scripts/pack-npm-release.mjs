@@ -90,7 +90,7 @@ function internalRange(version) {
 }
 
 function fail(message) {
-  console.error(`dev-release: ${message}`);
+  console.error(`pack-npm-release: ${message}`);
   process.exit(1);
 }
 
