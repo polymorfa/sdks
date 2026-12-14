@@ -46,7 +46,13 @@ impl DataRightsResource<'_> {
             .map(|value| vec![("locale", value.to_string())])
             .unwrap_or_default();
         self.0
-            .request::<_, ()>(Method::GET, "/platform/data/inventory", &query, None, options)
+            .request::<_, ()>(
+                Method::GET,
+                "/platform/data/inventory",
+                &query,
+                None,
+                options,
+            )
             .await
     }
 
@@ -63,7 +69,13 @@ impl DataRightsResource<'_> {
         options: RequestOptions,
     ) -> Result<ApiResponse<DataEnvelope<Value>>> {
         self.0
-            .request(Method::POST, "/platform/data/exports", &[], Some(body), options)
+            .request(
+                Method::POST,
+                "/platform/data/exports",
+                &[],
+                Some(body),
+                options,
+            )
             .await
     }
 
@@ -142,7 +154,13 @@ impl DataRightsResource<'_> {
         options: RequestOptions,
     ) -> Result<ApiResponse<DataEnvelope<Value>>> {
         self.0
-            .request(Method::POST, "/platform/data/requests", &[], Some(body), options)
+            .request(
+                Method::POST,
+                "/platform/data/requests",
+                &[],
+                Some(body),
+                options,
+            )
             .await
     }
 }

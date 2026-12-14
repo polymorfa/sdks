@@ -22,9 +22,9 @@ from .channels import Channels
 from .client_tokens import ClientTokens
 from .cloud_graph import CloudCatalogs, CloudMarketing, FlowEncryption
 from .customers import Customers
+from .data_rights import DataRights
 from .direct_media import HistorySync, WhatsAppMedia
 from .errors import ConfigurationError
-from .data_rights import DataRights
 from .feature_terms import FeatureTerms
 from .flows import Flows
 from .functions import Functions
