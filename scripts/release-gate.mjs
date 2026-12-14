@@ -98,7 +98,6 @@ export function unverifiedProvenance(env = process.env) {
       (file) =>
         file.endsWith(".json") &&
         !file.startsWith("openapi.") &&
-        !file.startsWith("doc-snippets") &&
         ![
           "source.json",
           "coverage.json",

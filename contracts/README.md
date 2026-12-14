@@ -13,7 +13,7 @@ checked by `node scripts/sync-contract.mjs --check`.
 | `reconciliation.json`         | Hashes of the feature files below, checked against the pinned commit's history |
 | `fixtures/`                   | Wire fixtures shared by the language test suites                               |
 | `functions/`                  | The Functions operations, pinned separately. Run `npm run check:functions`     |
-| `doc-snippets.json`           | Checked example programs. See [their contract](doc-snippets.md)                |
+| `doc-examples/`               | A checked program for every operation. See [its README](doc-examples/README.md) |
 | `machine-credentials.v1.json` | Credential fixtures from the API. Run `npm run check:machine-credentials`      |
 | Other `*.json` files          | Schemas and examples for one feature, read by that feature's tests             |
 

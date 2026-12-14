@@ -76,11 +76,12 @@ owner decision. A package without a receipt must record that its API is
 unverified, and it does not establish that an API feature is deployed. Never
 fabricate an acceptance receipt. See [releasing](docs/releasing.md).
 
-## Documentation snippet maintenance
+## Documentation examples
 
-Public signature, request, export, package or coverage changes must revisit
-`contracts/doc-snippets.json` and its explicit recipes. Follow
-`contracts/doc-snippets.md`: bind the exact SDK source and API/spec inputs,
-regenerate, check every emitted program with its actual native checker, and
-retain cURL fallback for missing or mismatched entries. Source/package builds
-are not registry publication or API acceptance evidence.
+`contracts/doc-examples/` holds a complete program for every operation and guide
+request, in all six languages. The docs site and the Console copy them. Follow
+[its README](contracts/doc-examples/README.md). When an operation, a request or a
+released SDK method changes, edit `requests.json`, rebuild `cases.json`, run each
+language's generator and commit the result. The programs use the published
+packages, so an operation that no release covers yet goes in `omitted`. Tell the
+docs owner to run `sync-sdk-examples.mjs` after the merge.

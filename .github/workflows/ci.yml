@@ -37,9 +37,8 @@ jobs:
       - run: python3 scripts/inspect-native-artifacts.test.py
       - run: python3 scripts/prepare-php-mirror.test.py
       - run: npm run build
-      - run: npm run check:doc-snippets
-      - run: npm run test:doc-snippets
-      - run: npm run verify:doc-snippets -- typescript --negative-test
+      - run: npm run test:doc-examples
+      - run: node scripts/doc-examples/typescript/generate.mjs --verify
       - run: npm run check:machine-credentials
       - run: npm run check:coverage
       - run: node scripts/sync-contract.mjs --check

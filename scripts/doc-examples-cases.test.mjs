@@ -167,3 +167,12 @@ test("a program reads a few fields and never a secret", () => {
     assert.deepEqual((read.fields ?? []).filter(isSecret), [], id);
   }
 });
+
+test("every language has a program or a reason for each case", () => {
+  const ids = cases.map(({ id }) => id).sort();
+  for (const language of ["typescript", "python", "go", "php", "dotnet", "rust"]) {
+    const { examples, omitted } = JSON.parse(text(`${language}.json`));
+    const listed = [...Object.keys(examples), ...Object.keys(omitted)].sort();
+    assert.deepEqual(listed, ids, language);
+  }
+});
