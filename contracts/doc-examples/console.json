@@ -1,0 +1,99 @@
+[
+  {
+    "id": "updateTeamWebhook--disable",
+    "operationId": "updateTeamWebhook",
+    "body": {
+      "enabled": false
+    }
+  },
+  {
+    "id": "updateProjectWebhook--disable",
+    "operationId": "updateProjectWebhook",
+    "body": {
+      "enabled": false
+    }
+  },
+  {
+    "id": "updateSipTrunk--disable",
+    "operationId": "updateSipTrunk",
+    "body": {
+      "expectedRevision": 2,
+      "enabled": false
+    }
+  },
+  {
+    "id": "updateFlow--rename",
+    "operationId": "updateFlow",
+    "body": {
+      "projectId": "{{projectId}}",
+      "expectedUpdatedAt": 1803481200000,
+      "name": "Weekend tasting booking"
+    }
+  },
+  {
+    "id": "getQuickLinkSettings--team",
+    "operationId": "getQuickLinkSettings"
+  },
+  {
+    "id": "updateQuickLinkSettings--team",
+    "operationId": "updateQuickLinkSettings",
+    "body": {
+      "enabled": true,
+      "businessName": "Aurora Coffee",
+      "headline": "Connect your store's WhatsApp",
+      "supportUrl": "https://example.com/help",
+      "privacyUrl": "https://example.com/privacy",
+      "accent": "#7A4B2A"
+    }
+  },
+  {
+    "id": "getWhatsAppAnalytics--team",
+    "operationId": "getWhatsAppAnalytics",
+    "query": {
+      "start": 1803859200000,
+      "end": 1804464000000
+    }
+  },
+  {
+    "id": "getWhatsAppAnalytics--connection",
+    "operationId": "getWhatsAppAnalytics",
+    "query": {
+      "connectionId": "{{connectionId}}",
+      "start": 1803859200000,
+      "end": 1804464000000
+    }
+  },
+  {
+    "id": "exportWhatsAppAnalyticsMetrics--team",
+    "operationId": "exportWhatsAppAnalyticsMetrics",
+    "query": {
+      "windowHours": 24,
+      "format": "prometheus"
+    }
+  },
+  {
+    "id": "exportWhatsAppAnalyticsMetrics--connection",
+    "operationId": "exportWhatsAppAnalyticsMetrics",
+    "query": {
+      "connectionId": "{{connectionId}}",
+      "windowHours": 24,
+      "format": "prometheus"
+    }
+  },
+  {
+    "id": "getProjectWhatsAppAnalytics--project",
+    "operationId": "getProjectWhatsAppAnalytics",
+    "query": {
+      "start": 1803859200000,
+      "end": 1804464000000
+    }
+  },
+  {
+    "id": "exportProjectWhatsAppAnalyticsMetrics--project",
+    "operationId": "exportProjectWhatsAppAnalyticsMetrics",
+    "query": {
+      "windowHours": 24,
+      "format": "prometheus"
+    }
+  }
+]

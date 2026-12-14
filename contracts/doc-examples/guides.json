@@ -15,9 +15,13 @@
   {
     "operationId": "getQuickLink",
     "pathParams": {
-      "id": "ql_0c1d8f2a3b4c5d6e7f80"
+      "id": "{{quicklinkId}}"
     },
-    "pages": ["get-started/quickstart"]
+    "pages": [
+      "connections/quicklink",
+      "get-started/quickstart",
+      "pt-br/connections/quicklink"
+    ]
   },
   {
     "operationId": "listPlatformConnections",
@@ -25,7 +29,11 @@
     "query": {
       "projectId": "{{projectId}}"
     },
-    "pages": ["get-started/quickstart"]
+    "pages": [
+      "get-started/quickstart",
+      "pt-br/testing/test-connections",
+      "testing/test-connections"
+    ]
   },
   {
     "operationId": "createProjectWebhook",
@@ -60,20 +68,13 @@
     "operationId": "createQuickLink",
     "pathParams": {},
     "body": {
-      "projectId": "00000000-0000-4000-8000-000000000001",
+      "projectId": "{{projectId}}",
       "externalId": "crm-account-42",
       "configuration": {
         "methods": ["qr", "pairing"]
       }
     },
     "pages": ["connections/quicklink"]
-  },
-  {
-    "operationId": "getQuickLink",
-    "pathParams": {
-      "id": "{{quicklinkId}}"
-    },
-    "pages": ["connections/quicklink", "pt-br/connections/quicklink"]
   },
   {
     "operationId": "cancelQuickLink",
@@ -136,7 +137,7 @@
     "operationId": "getUserDevices",
     "pathParams": {
       "connection": "{{connection}}",
-      "contactId": "5511999999999"
+      "contactId": "{{contactId}}"
     },
     "pages": ["connections/analytics", "pt-br/connections/analytics"]
   },
@@ -249,7 +250,7 @@
     "operationId": "listChatMessages",
     "pathParams": {
       "connection": "support-line",
-      "conversation": "739182640518203"
+      "conversation": "{{conversationId}}"
     },
     "query": {
       "limit": "50",
@@ -540,7 +541,7 @@
     "operationId": "updateStopConfirmationSettings",
     "pathParams": {},
     "body": {
-      "teamId": "019d0000-0000-7000-8000-000000000002",
+      "teamId": "{{teamId}}",
       "revision": 0,
       "enabled": false,
       "locale": null
@@ -787,7 +788,7 @@
       "customerId": "{{customerId}}"
     },
     "body": {
-      "projectId": "00000000-0000-4000-8000-000000000001",
+      "projectId": "{{projectId}}",
       "expectedPhone": "+15551234567",
       "methods": ["qr", "phone"]
     },
@@ -844,14 +845,6 @@
       "expectedRevision": 5
     },
     "pages": ["billing/spending-budgets"]
-  },
-  {
-    "operationId": "listPlatformConnections",
-    "pathParams": {},
-    "query": {
-      "projectId": "{{projectId}}"
-    },
-    "pages": ["pt-br/testing/test-connections", "testing/test-connections"]
   },
   {
     "operationId": "startPlatformConnection",
@@ -1045,7 +1038,7 @@
     "operationId": "createQuickLink",
     "pathParams": {},
     "body": {
-      "projectId": "00000000-0000-4000-8000-000000000001"
+      "projectId": "{{projectId}}"
     },
     "pages": ["pt-br/connections/quicklink"]
   },
