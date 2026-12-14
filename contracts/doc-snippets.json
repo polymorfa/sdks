@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "557adc79c262f37951206e01931673c86aa3d88c",
-  "sourceFilesSha256": "31f42f72208be14971f6f38e7314d951a090823f77eae3e9f1fe611a1b41548a",
+  "sourceCommit": "1b9d9155daa2a031c7a659916eb4595a36302ae8",
+  "sourceFilesSha256": "c5d543c4f6bb65799a366c7783473a36cb5b63156dab3e05c4abf81a9ef0cc0c",
   "apiVersion": "2026-09-22",
   "apiSourceCommit": "2281ae27351ec86d3f63be13851bee9815bf0296",
   "specs": {
@@ -10,7 +10,7 @@
   },
   "releaseStatus": "source-only",
   "packages": {
-    "typescript": { "name": "@polymorfa/sdk", "version": "0.1.0-dev.0" },
+    "typescript": { "name": "@polymorfa/sdk", "version": "0.2.0-dev.0" },
     "go": {
       "name": "github.com/polymorfa/sdks/packages/go",
       "version": "0.1.0-dev.0"

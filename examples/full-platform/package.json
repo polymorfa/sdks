@@ -1,6 +1,6 @@
 {
   "name": "@polymorfa/example-full-platform",
-  "version": "0.1.0-dev.0",
+  "version": "0.2.0-dev.0",
   "private": true,
   "description": "Acme Support: a Next.js App Router app that uses every Polymorfa SDK surface",
   "type": "module",
