@@ -11,7 +11,10 @@
         "path": "/platform/feature-terms/ban-credit-evidence-v1/accept",
         "query": {},
         "body": {
-          "scope": { "kind": "project", "id": "{{projectId}}" },
+          "scope": {
+            "kind": "project",
+            "id": "{{projectId}}"
+          },
           "version": "{{termsVersion}}",
           "textDigest": "{{textDigest}}",
           "locale": "en"
@@ -25,7 +28,10 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/events/stream/{{streamId}}/ack",
         "query": {},
-        "body": { "cursor": "{{cursor}}", "sequence": 42 },
+        "body": {
+          "cursor": "{{cursor}}",
+          "sequence": 42
+        },
         "idempotencyKey": false
       }
     },
@@ -48,7 +54,10 @@
           "members": [
             {
               "phone": "+12025550161",
-              "variables": { "first_name": "Mia", "favorite_drink": "Cortado" }
+              "variables": {
+                "first_name": "Mia",
+                "favorite_drink": "Cortado"
+              }
             },
             {
               "phone": "+12025550162",
@@ -70,7 +79,12 @@
         "query": {},
         "body": {
           "members": [
-            { "phone": "+14155550101", "variables": { "first_name": "Grace" } }
+            {
+              "phone": "+14155550101",
+              "variables": {
+                "first_name": "Grace"
+              }
+            }
           ]
         },
         "idempotencyKey": true
@@ -85,8 +99,18 @@
         "body": {
           "projectId": "{{projectId}}",
           "recipients": [
-            { "phone": "+12025550161", "variables": { "first_name": "Mia" } },
-            { "phone": "+12025550162", "variables": { "first_name": "Noah" } }
+            {
+              "phone": "+12025550161",
+              "variables": {
+                "first_name": "Mia"
+              }
+            },
+            {
+              "phone": "+12025550162",
+              "variables": {
+                "first_name": "Noah"
+              }
+            }
           ]
         },
         "idempotencyKey": true
@@ -112,8 +136,18 @@
         "query": {},
         "body": {
           "recipients": [
-            { "phone": "+12025550161", "variables": { "first_name": "Mia" } },
-            { "phone": "+12025550162", "variables": { "first_name": "Noah" } }
+            {
+              "phone": "+12025550161",
+              "variables": {
+                "first_name": "Mia"
+              }
+            },
+            {
+              "phone": "+12025550162",
+              "variables": {
+                "first_name": "Noah"
+              }
+            }
           ]
         },
         "idempotencyKey": true
@@ -127,7 +161,12 @@
         "query": {},
         "body": {
           "recipients": [
-            { "phone": "+14155550101", "variables": { "first_name": "Grace" } }
+            {
+              "phone": "+14155550101",
+              "variables": {
+                "first_name": "Grace"
+              }
+            }
           ]
         },
         "idempotencyKey": true
@@ -184,7 +223,9 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/archive",
         "query": {},
-        "body": { "projectId": "{{projectId}}" },
+        "body": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -203,7 +244,9 @@
         "method": "POST",
         "path": "/platform/customers/{{customerId}}/archive",
         "query": {},
-        "body": { "projectId": "{{projectId}}" },
+        "body": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": true
       }
     },
@@ -213,7 +256,9 @@
         "method": "POST",
         "path": "/platform/customers/{{customerId}}/archive",
         "query": {},
-        "body": { "projectId": "{{projectId}}" },
+        "body": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": true
       }
     },
@@ -313,7 +358,10 @@
         "method": "POST",
         "path": "/messaging/voip/calls/check",
         "query": {},
-        "body": { "connection": "support", "to": "+12025550123" },
+        "body": {
+          "connection": "support",
+          "to": "+12025550123"
+        },
         "idempotencyKey": false
       }
     },
@@ -323,7 +371,10 @@
         "method": "POST",
         "path": "/messaging/voip/calls/check",
         "query": {},
-        "body": { "connection": "support", "to": "+12025550123" },
+        "body": {
+          "connection": "support",
+          "to": "+12025550123"
+        },
         "idempotencyKey": false
       }
     },
@@ -333,7 +384,10 @@
         "method": "POST",
         "path": "/messaging/voip/calls/check",
         "query": {},
-        "body": { "connection": "support", "to": "+14155550123" },
+        "body": {
+          "connection": "support",
+          "to": "+14155550123"
+        },
         "idempotencyKey": false
       }
     },
@@ -342,7 +396,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/contacts/check",
-        "query": { "phone": ["+12025550123", "+12025550147"] },
+        "query": {
+          "phone": ["+12025550123", "+12025550147"]
+        },
         "idempotencyKey": false
       }
     },
@@ -361,7 +417,10 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/passkey/confirmation",
         "query": {},
-        "body": { "ticketId": "{{ticketId}}", "code": "{{confirmationCode}}" },
+        "body": {
+          "ticketId": "{{ticketId}}",
+          "code": "{{confirmationCode}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -424,9 +483,17 @@
           "members": [
             {
               "phone": "+14155550100",
-              "variables": { "first_name": "Ada", "plan": "pro" }
+              "variables": {
+                "first_name": "Ada",
+                "plan": "pro"
+              }
             },
-            { "phone": "+442079460123", "variables": { "first_name": "Alan" } }
+            {
+              "phone": "+442079460123",
+              "variables": {
+                "first_name": "Alan"
+              }
+            }
           ]
         },
         "idempotencyKey": true
@@ -511,7 +578,11 @@
                 "match": "any",
                 "negate": true,
                 "conditions": [
-                  { "field": "consent", "operator": "equals", "value": false }
+                  {
+                    "field": "consent",
+                    "operator": "equals",
+                    "value": false
+                  }
                 ]
               }
             ]
@@ -570,7 +641,9 @@
           "url": "https://example.com/products/ethiopia-yirgacheffe",
           "retailerId": "BEAN-ETH-250",
           "images": [
-            { "url": "https://example.com/images/ethiopia-yirgacheffe.jpg" }
+            {
+              "url": "https://example.com/images/ethiopia-yirgacheffe.jpg"
+            }
           ]
         },
         "idempotencyKey": false
@@ -626,7 +699,10 @@
           "name": "Spring menu launch",
           "templateId": "{{templateId}}",
           "variableMapping": {
-            "first_name": { "source": "first_name", "fallback": "there" }
+            "first_name": {
+              "source": "first_name",
+              "fallback": "there"
+            }
           },
           "recipients": [
             {
@@ -646,13 +722,21 @@
           ],
           "senderConfig": {
             "connectionIds": ["{{connectionId}}"],
-            "throughput": { "ratePerMinute": 20, "perConnectionDailyCap": 500 }
+            "throughput": {
+              "ratePerMinute": 20,
+              "perConnectionDailyCap": 500
+            }
           },
           "scheduledAt": 1803996000000,
           "sendWindow": {
             "timeZone": "America/New_York",
             "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
-            "hours": [{ "start": "09:00", "end": "18:00" }]
+            "hours": [
+              {
+                "start": "09:00",
+                "end": "18:00"
+              }
+            ]
           }
         },
         "idempotencyKey": true
@@ -668,12 +752,25 @@
           "name": "September launch",
           "templateId": "{{templateId}}",
           "recipients": [
-            { "phone": "+14155550100", "variables": { "first_name": "Ada" } },
-            { "phone": "+442079460123", "variables": { "first_name": "Alan" } }
+            {
+              "phone": "+14155550100",
+              "variables": {
+                "first_name": "Ada"
+              }
+            },
+            {
+              "phone": "+442079460123",
+              "variables": {
+                "first_name": "Alan"
+              }
+            }
           ],
           "senderConfig": {
             "connectionIds": ["{{connectionId}}"],
-            "throughput": { "ratePerMinute": 20, "perConnectionDailyCap": 500 }
+            "throughput": {
+              "ratePerMinute": 20,
+              "perConnectionDailyCap": 500
+            }
           }
         },
         "idempotencyKey": true
@@ -694,7 +791,10 @@
                 "id": "start",
                 "edges": [
                   {
-                    "match": { "kind": "keyword", "value": "help" },
+                    "match": {
+                      "kind": "keyword",
+                      "value": "help"
+                    },
                     "to": "menu"
                   }
                 ]
@@ -705,8 +805,14 @@
                   "kind": "buttons",
                   "body": "What do you need help with?",
                   "buttons": [
-                    { "id": "track", "text": "Track order" },
-                    { "id": "change", "text": "Change pickup time" }
+                    {
+                      "id": "track",
+                      "text": "Track order"
+                    },
+                    {
+                      "id": "change",
+                      "text": "Change pickup time"
+                    }
                   ]
                 },
                 "edges": [
@@ -885,7 +991,10 @@
         "method": "POST",
         "path": "/platform/functions",
         "query": {},
-        "body": { "projectId": "{{projectId}}", "name": "Order status lookup" },
+        "body": {
+          "projectId": "{{projectId}}",
+          "name": "Order status lookup"
+        },
         "idempotencyKey": false
       }
     },
@@ -920,7 +1029,9 @@
           "request": {
             "method": "POST",
             "url": "https://function.polymorfa.invalid/orders",
-            "headers": { "content-type": "application/json" },
+            "headers": {
+              "content-type": "application/json"
+            },
             "bodyBase64": "eyJvcmRlcklkIjoiQUMtMTA0MiJ9"
           },
           "trigger": "http"
@@ -961,7 +1072,10 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/labels",
         "query": {},
-        "body": { "name": "Awaiting pickup", "color": 4 },
+        "body": {
+          "name": "Awaiting pickup",
+          "color": 4
+        },
         "idempotencyKey": false
       }
     },
@@ -1020,7 +1134,9 @@
         "method": "POST",
         "path": "/platform/optouts/batch",
         "query": {},
-        "body": { "phones": ["+12025550123", "+12025550147", "+12025550161"] },
+        "body": {
+          "phones": ["+12025550123", "+12025550147", "+12025550161"]
+        },
         "idempotencyKey": false
       }
     },
@@ -1036,7 +1152,10 @@
           "recipientListId": "{{listId}}",
           "senderConfig": {
             "connectionIds": ["{{connectionId}}"],
-            "throughput": { "ratePerMinute": 20, "perConnectionDailyCap": 500 }
+            "throughput": {
+              "ratePerMinute": 20,
+              "perConnectionDailyCap": 500
+            }
           },
           "messagesArray": [
             {
@@ -1052,13 +1171,21 @@
             }
           ],
           "variableMapping": {
-            "first_name": { "source": "first_name", "fallback": "there" }
+            "first_name": {
+              "source": "first_name",
+              "fallback": "there"
+            }
           },
           "scheduledAt": 1803996000000,
           "sendWindow": {
             "timeZone": "America/New_York",
             "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
-            "hours": [{ "start": "09:00", "end": "18:00" }]
+            "hours": [
+              {
+                "start": "09:00",
+                "end": "18:00"
+              }
+            ]
           }
         },
         "idempotencyKey": false
@@ -1080,7 +1207,10 @@
                 "id": "start",
                 "edges": [
                   {
-                    "match": { "kind": "keyword", "value": "help" },
+                    "match": {
+                      "kind": "keyword",
+                      "value": "help"
+                    },
                     "to": "menu"
                   }
                 ]
@@ -1091,8 +1221,14 @@
                   "kind": "buttons",
                   "body": "What do you need help with?",
                   "buttons": [
-                    { "id": "track", "text": "Track order" },
-                    { "id": "change", "text": "Change pickup time" }
+                    {
+                      "id": "track",
+                      "text": "Track order"
+                    },
+                    {
+                      "id": "change",
+                      "text": "Change pickup time"
+                    }
                   ]
                 },
                 "edges": [
@@ -1142,7 +1278,10 @@
         "method": "POST",
         "path": "/platform/projects",
         "query": {},
-        "body": { "name": "Order updates", "defaultTier": "standard" },
+        "body": {
+          "name": "Order updates",
+          "defaultTier": "standard"
+        },
         "idempotencyKey": false
       }
     },
@@ -1161,12 +1300,28 @@
             "language": "en_US",
             "body": "Hi {{name}}, your Aurora Coffee tasting is on {{date}} at {{time}}. Reply 1 to confirm or 2 to reschedule.",
             "variables": [
-              { "name": "name", "type": "text", "example": "Ana" },
-              { "name": "date", "type": "text", "example": "March 5" },
-              { "name": "time", "type": "text", "example": "10:30" }
+              {
+                "name": "name",
+                "type": "text",
+                "example": "Ana"
+              },
+              {
+                "name": "date",
+                "type": "text",
+                "example": "March 5"
+              },
+              {
+                "name": "time",
+                "type": "text",
+                "example": "10:30"
+              }
             ]
           },
-          "sampleValues": { "name": "Ana", "date": "March 5", "time": "10:30" }
+          "sampleValues": {
+            "name": "Ana",
+            "date": "March 5",
+            "time": "10:30"
+          }
         },
         "idempotencyKey": false
       }
@@ -1185,7 +1340,13 @@
             "category": "UTILITY",
             "language": "en_US",
             "body": "Hello {{name}}, your order is ready.",
-            "variables": [{ "name": "name", "type": "text", "example": "Ada" }]
+            "variables": [
+              {
+                "name": "name",
+                "type": "text",
+                "example": "Ada"
+              }
+            ]
           }
         },
         "idempotencyKey": false
@@ -1291,7 +1452,11 @@
         "query": {},
         "body": {
           "projectId": "{{projectId}}",
-          "configuration": { "testing": { "country": "US" } }
+          "configuration": {
+            "testing": {
+              "country": "US"
+            }
+          }
         },
         "idempotencyKey": true
       }
@@ -1302,7 +1467,9 @@
         "method": "POST",
         "path": "/platform/quicklinks",
         "query": {},
-        "body": { "projectId": "{{projectId}}" },
+        "body": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": true
       }
     },
@@ -1315,7 +1482,9 @@
         "body": {
           "projectId": "{{projectId}}",
           "externalId": "crm-account-42",
-          "configuration": { "methods": ["qr", "pairing"] }
+          "configuration": {
+            "methods": ["qr", "pairing"]
+          }
         },
         "idempotencyKey": true
       }
@@ -1411,9 +1580,14 @@
             {
               "type": "BODY",
               "text": "Hi {{1}}, your Aurora Coffee order {{2}} is ready for pickup.",
-              "example": { "body_text": [["Ana", "AC-1042"]] }
+              "example": {
+                "body_text": [["Ana", "AC-1042"]]
+              }
             },
-            { "type": "FOOTER", "text": "Reply STOP to opt out." },
+            {
+              "type": "FOOTER",
+              "text": "Reply STOP to opt out."
+            },
             {
               "type": "BUTTONS",
               "buttons": [
@@ -1438,7 +1612,9 @@
         "body": {
           "to": "+12025550123",
           "outcome": "fail",
-          "error": { "code": 131026 },
+          "error": {
+            "code": 131026
+          },
           "expiresInSeconds": 600
         },
         "idempotencyKey": false
@@ -1555,7 +1731,9 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/audience-profiles/+12025550123",
-        "query": { "expectedRevision": "3" },
+        "query": {
+          "expectedRevision": "3"
+        },
         "idempotencyKey": false
       }
     },
@@ -1564,7 +1742,9 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/audience-segments/{{segmentId}}",
-        "query": { "expectedRevision": 2 },
+        "query": {
+          "expectedRevision": 2
+        },
         "idempotencyKey": false
       }
     },
@@ -1618,7 +1798,9 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/campaigns/{{campaignId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -1658,7 +1840,9 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/flows/{{flowId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -1667,7 +1851,10 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/flows/{{flowId}}/endpoint",
-        "query": { "projectId": "{{projectId}}", "connectionId": "orders" },
+        "query": {
+          "projectId": "{{projectId}}",
+          "connectionId": "orders"
+        },
         "idempotencyKey": false
       }
     },
@@ -1676,7 +1863,10 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/functions/{{functionId}}",
-        "query": { "projectId": "{{projectId}}", "expectedRevision": 2 },
+        "query": {
+          "projectId": "{{projectId}}",
+          "expectedRevision": 2
+        },
         "idempotencyKey": false
       }
     },
@@ -1685,7 +1875,9 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/functions/{{functionId}}/secrets/{{versionId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -1734,7 +1926,9 @@
       "request": {
         "method": "DELETE",
         "path": "/messaging/{{connection}}/chats/{{conversationId}}/messages/{{messageId}}",
-        "query": { "transport": "auto" },
+        "query": {
+          "transport": "auto"
+        },
         "idempotencyKey": true
       }
     },
@@ -1870,7 +2064,9 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/admin/demote",
         "query": {},
-        "body": { "participants": ["{{participantId}}"] },
+        "body": {
+          "participants": ["{{participantId}}"]
+        },
         "idempotencyKey": false
       }
     },
@@ -1880,7 +2076,10 @@
         "method": "POST",
         "path": "/platform/flows/{{flowId}}/deprecate",
         "query": {},
-        "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
+        "body": {
+          "projectId": "{{projectId}}",
+          "connectionId": "orders"
+        },
         "idempotencyKey": false
       }
     },
@@ -1890,7 +2089,10 @@
         "method": "POST",
         "path": "/platform/flows/{{flowId}}/discard",
         "query": {},
-        "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
+        "body": {
+          "projectId": "{{projectId}}",
+          "connectionId": "orders"
+        },
         "idempotencyKey": false
       }
     },
@@ -1927,7 +2129,10 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/duplicate",
         "query": {},
-        "body": { "projectId": "{{projectId}}", "name": "Summer menu launch" },
+        "body": {
+          "projectId": "{{projectId}}",
+          "name": "Summer menu launch"
+        },
         "idempotencyKey": false
       }
     },
@@ -1948,15 +2153,22 @@
       "request": {
         "method": "PATCH",
         "path": "/messaging/{{connection}}/templates/order_ready",
-        "query": { "language": "en_US" },
+        "query": {
+          "language": "en_US"
+        },
         "body": {
           "components": [
             {
               "type": "BODY",
               "text": "Hi {{1}}, order {{2}} is ready. We hold it at the counter until 18:00.",
-              "example": { "body_text": [["Ana", "AC-1042"]] }
+              "example": {
+                "body_text": [["Ana", "AC-1042"]]
+              }
             },
-            { "type": "FOOTER", "text": "Reply STOP to opt out." }
+            {
+              "type": "FOOTER",
+              "text": "Reply STOP to opt out."
+            }
           ]
         },
         "idempotencyKey": false
@@ -2009,7 +2221,10 @@
         "body": {
           "projectId": "{{projectId}}",
           "phone": "+12025550123",
-          "variables": { "first_name": "Ana", "favorite_drink": "Flat white" }
+          "variables": {
+            "first_name": "Ana",
+            "favorite_drink": "Flat white"
+          }
         },
         "idempotencyKey": false
       }
@@ -2022,7 +2237,10 @@
         "query": {},
         "body": {
           "phone": "+12025550123",
-          "variables": { "first_name": "Ana", "favorite_drink": "Flat white" }
+          "variables": {
+            "first_name": "Ana",
+            "favorite_drink": "Flat white"
+          }
         },
         "idempotencyKey": false
       }
@@ -2061,7 +2279,10 @@
       "request": {
         "method": "GET",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/recipients/export",
-        "query": { "status": "failed", "limit": 1000 },
+        "query": {
+          "status": "failed",
+          "limit": 1000
+        },
         "idempotencyKey": false
       }
     },
@@ -2083,7 +2304,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/analytics/metrics",
-        "query": { "windowHours": 24, "format": "prometheus" },
+        "query": {
+          "windowHours": 24,
+          "format": "prometheus"
+        },
         "idempotencyKey": false
       }
     },
@@ -2132,7 +2356,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/analytics/metrics",
-        "query": { "windowHours": 24, "format": "prometheus" },
+        "query": {
+          "windowHours": 24,
+          "format": "prometheus"
+        },
         "idempotencyKey": false
       }
     },
@@ -2222,7 +2449,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/billing/limits",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2231,7 +2460,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/billing/priorities",
-        "query": { "scope": "project" },
+        "query": {
+          "scope": "project"
+        },
         "idempotencyKey": false
       }
     },
@@ -2281,7 +2512,10 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/business/collections/{{collectionId}}",
-        "query": { "id": "{{businessOwnerId}}", "limit": 20 },
+        "query": {
+          "id": "{{businessOwnerId}}",
+          "limit": 20
+        },
         "idempotencyKey": false
       }
     },
@@ -2331,7 +2565,9 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/business/orders/{{orderId}}/lookup",
         "query": {},
-        "body": { "token": "{{orderToken}}" },
+        "body": {
+          "token": "{{orderToken}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2340,7 +2576,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/business/products/{{productId}}",
-        "query": { "id": "{{businessOwnerId}}" },
+        "query": {
+          "id": "{{businessOwnerId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2385,7 +2623,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/calls/{{callId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2469,7 +2709,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaigns/{{campaignId}}/conversions",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2487,7 +2729,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaigns/{{campaignId}}/links",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2532,7 +2776,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/labels/chats/{{conversationId}}",
-        "query": { "includeObservation": "true" },
+        "query": {
+          "includeObservation": "true"
+        },
         "idempotencyKey": false
       }
     },
@@ -2649,7 +2895,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/connection-configuration",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2712,7 +2960,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers/{{customerId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2757,7 +3007,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/flows/{{flowId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2766,7 +3018,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/flow-encryption-keys",
-        "query": { "projectId": "{{projectId}}", "connectionId": "orders" },
+        "query": {
+          "projectId": "{{projectId}}",
+          "connectionId": "orders"
+        },
         "idempotencyKey": false
       }
     },
@@ -2775,7 +3030,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/flows/{{flowId}}/endpoint",
-        "query": { "projectId": "{{projectId}}", "connectionId": "orders" },
+        "query": {
+          "projectId": "{{projectId}}",
+          "connectionId": "orders"
+        },
         "idempotencyKey": false
       }
     },
@@ -2784,7 +3042,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions/{{functionId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2793,7 +3053,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions/{{functionId}}/deployments/{{deploymentId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2802,7 +3064,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions/{{functionId}}/invocations/{{invocationId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2838,7 +3102,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/groups/join-info",
-        "query": { "code": "{{inviteCode}}" },
+        "query": {
+          "code": "{{inviteCode}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -2874,7 +3140,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/quicklinks/availability",
-        "query": { "projectId": "{{projectId}}", "connection": "support" },
+        "query": {
+          "projectId": "{{projectId}}",
+          "connection": "support"
+        },
         "idempotencyKey": false
       }
     },
@@ -2883,7 +3152,10 @@
       "request": {
         "method": "GET",
         "path": "/messaging/routing/hybrid",
-        "query": { "scope": "project", "projectId": "{{projectId}}" },
+        "query": {
+          "scope": "project",
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -3003,7 +3275,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaigns/{{campaignId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -3012,7 +3286,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaigns/{{campaignId}}/analytics",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -3021,7 +3297,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaign-reply-flows/{{replyFlowId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -3039,7 +3317,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/operations/{{operationId}}",
-        "query": { "projectId": "{{projectId}}", "wait": 30 },
+        "query": {
+          "projectId": "{{projectId}}",
+          "wait": 30
+        },
         "idempotencyKey": false
       }
     },
@@ -3048,7 +3329,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/operations/{{operationId}}",
-        "query": { "wait": 30 },
+        "query": {
+          "wait": 30
+        },
         "idempotencyKey": false
       }
     },
@@ -3102,7 +3385,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/events/{{eventId}}",
-        "query": { "includePayload": true },
+        "query": {
+          "includePayload": true
+        },
         "idempotencyKey": false
       }
     },
@@ -3111,7 +3396,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/events/{{eventId}}",
-        "query": { "includePayload": true },
+        "query": {
+          "includePayload": true
+        },
         "idempotencyKey": false
       }
     },
@@ -3156,7 +3443,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/operations/{{operationId}}",
-        "query": { "wait": 30 },
+        "query": {
+          "wait": 30
+        },
         "idempotencyKey": false
       }
     },
@@ -3259,7 +3548,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/analytics",
-        "query": { "start": 1803859200000, "end": 1804464000000 },
+        "query": {
+          "start": 1803859200000,
+          "end": 1804464000000
+        },
         "idempotencyKey": false
       }
     },
@@ -3268,7 +3560,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/pair/qr",
-        "query": { "format": "json" },
+        "query": {
+          "format": "json"
+        },
         "idempotencyKey": false
       }
     },
@@ -3295,7 +3589,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/quicklink",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -3394,7 +3690,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/events/{{eventId}}",
-        "query": { "includePayload": true },
+        "query": {
+          "includePayload": true
+        },
         "idempotencyKey": false
       }
     },
@@ -3430,7 +3728,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/templates/order_ready",
-        "query": { "language": "en_US" },
+        "query": {
+          "language": "en_US"
+        },
         "idempotencyKey": false
       }
     },
@@ -3608,7 +3908,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/analytics",
-        "query": { "start": 1803859200000, "end": 1804464000000 },
+        "query": {
+          "start": 1803859200000,
+          "end": 1804464000000
+        },
         "idempotencyKey": false
       }
     },
@@ -3620,7 +3923,10 @@
         "query": {},
         "body": {
           "entries": [
-            { "phoneNumber": "+12025550147", "note": "Asked not to be called" },
+            {
+              "phoneNumber": "+12025550147",
+              "note": "Asked not to be called"
+            },
             {
               "phoneNumber": "+12025550161",
               "note": "Opted out on the website"
@@ -3636,7 +3942,9 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/passkey/challenge",
         "query": {},
-        "body": { "ttlSeconds": 300 },
+        "body": {
+          "ttlSeconds": 300
+        },
         "idempotencyKey": false
       }
     },
@@ -3646,7 +3954,9 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/groups/join",
         "query": {},
-        "body": { "code": "{{inviteCode}}" },
+        "body": {
+          "code": "{{inviteCode}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -3656,7 +3966,10 @@
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/launch",
         "query": {},
-        "body": { "scheduledAt": 1803996000000, "skipMissingVariables": true },
+        "body": {
+          "scheduledAt": 1803996000000,
+          "skipMissingVariables": true
+        },
         "idempotencyKey": true
       }
     },
@@ -3697,7 +4010,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/audiences/{{listId}}/members",
-        "query": { "limit": 100 },
+        "query": {
+          "limit": 100
+        },
         "idempotencyKey": false
       }
     },
@@ -3706,7 +4021,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/audiences/{{listId}}/members",
-        "query": { "limit": 100 },
+        "query": {
+          "limit": 100
+        },
         "idempotencyKey": false
       }
     },
@@ -3715,7 +4032,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/audience-profiles/+12025550123/consent",
-        "query": { "limit": 20 },
+        "query": {
+          "limit": 20
+        },
         "idempotencyKey": false
       }
     },
@@ -3724,7 +4043,11 @@
       "request": {
         "method": "GET",
         "path": "/platform/audience-profiles",
-        "query": { "tag": "loyalty", "phonePrefix": "+1202", "limit": 50 },
+        "query": {
+          "tag": "loyalty",
+          "phonePrefix": "+1202",
+          "limit": 50
+        },
         "idempotencyKey": false
       }
     },
@@ -3733,7 +4056,11 @@
       "request": {
         "method": "GET",
         "path": "/platform/audience-profiles",
-        "query": { "tag": "vip", "phonePrefix": "+44", "limit": 50 },
+        "query": {
+          "tag": "vip",
+          "phonePrefix": "+44",
+          "limit": 50
+        },
         "idempotencyKey": false
       }
     },
@@ -3742,7 +4069,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/audience-segments",
-        "query": { "limit": 50 },
+        "query": {
+          "limit": 50
+        },
         "idempotencyKey": false
       }
     },
@@ -3773,7 +4102,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/bansafe/collection",
-        "query": { "projectId": "{{projectId}}", "limit": 50 },
+        "query": {
+          "projectId": "{{projectId}}",
+          "limit": 50
+        },
         "idempotencyKey": false
       }
     },
@@ -3810,7 +4142,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/bansafe/health",
-        "query": { "projectId": "{{projectId}}", "limit": 50 },
+        "query": {
+          "projectId": "{{projectId}}",
+          "limit": 50
+        },
         "idempotencyKey": false
       }
     },
@@ -3833,7 +4168,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/bansafe/health/{{connection}}/history",
-        "query": { "since": "2027-03-01T00:00:00Z", "limit": 168 },
+        "query": {
+          "since": "2027-03-01T00:00:00Z",
+          "limit": 168
+        },
         "idempotencyKey": false
       }
     },
@@ -3895,7 +4233,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/call-opt-outs",
-        "query": { "limit": 100 },
+        "query": {
+          "limit": 100
+        },
         "idempotencyKey": false
       }
     },
@@ -3921,7 +4261,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/calls",
-        "query": { "outcome": "missed" },
+        "query": {
+          "outcome": "missed"
+        },
         "idempotencyKey": false
       }
     },
@@ -3930,7 +4272,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaigns/{{campaignId}}/approvals",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -3962,7 +4306,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/channels/{{channelId}}/message-updates",
-        "query": { "count": 50 },
+        "query": {
+          "count": 50
+        },
         "idempotencyKey": false
       }
     },
@@ -3971,7 +4317,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/channels/{{channelId}}/messages",
-        "query": { "count": 25 },
+        "query": {
+          "count": 25
+        },
         "idempotencyKey": false
       }
     },
@@ -4003,7 +4351,11 @@
       "request": {
         "method": "GET",
         "path": "/messaging/support-line/chats/{{conversationId}}/messages",
-        "query": { "limit": 50, "direction": "inbound", "types": "text,image" },
+        "query": {
+          "limit": 50,
+          "direction": "inbound",
+          "types": "text,image"
+        },
         "idempotencyKey": false
       }
     },
@@ -4025,7 +4377,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/catalogs/{{catalogId}}/products",
-        "query": { "limit": 50 },
+        "query": {
+          "limit": 50
+        },
         "idempotencyKey": false
       }
     },
@@ -4075,7 +4429,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers/{{customerId}}/connections",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -4084,7 +4440,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers/{{customerId}}/connections",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -4093,7 +4451,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers/{{customerId}}/events",
-        "query": { "projectId": "{{projectId}}", "limit": 20 },
+        "query": {
+          "projectId": "{{projectId}}",
+          "limit": 20
+        },
         "idempotencyKey": false
       }
     },
@@ -4102,7 +4463,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers/{{customerId}}/events",
-        "query": { "projectId": "{{projectId}}", "limit": 20 },
+        "query": {
+          "projectId": "{{projectId}}",
+          "limit": 20
+        },
         "idempotencyKey": false
       }
     },
@@ -4111,7 +4475,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers/{{customerId}}/pairing-links",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -4134,7 +4500,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/customers",
-        "query": { "projectId": "{{projectId}}", "search": "Ada" },
+        "query": {
+          "projectId": "{{projectId}}",
+          "search": "Ada"
+        },
         "idempotencyKey": false
       }
     },
@@ -4169,7 +4538,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/flows/{{flowId}}/receipts",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -4178,7 +4549,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/flows",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -4187,7 +4560,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/flows",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -4196,7 +4571,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions/{{functionId}}/deployments",
-        "query": { "projectId": "{{projectId}}", "limit": 20 },
+        "query": {
+          "projectId": "{{projectId}}",
+          "limit": 20
+        },
         "idempotencyKey": false
       }
     },
@@ -4205,7 +4583,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions/{{functionId}}/invocations",
-        "query": { "projectId": "{{projectId}}", "limit": 50 },
+        "query": {
+          "projectId": "{{projectId}}",
+          "limit": 50
+        },
         "idempotencyKey": false
       }
     },
@@ -4214,7 +4595,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions/{{functionId}}/secrets",
-        "query": { "projectId": "{{projectId}}", "limit": 50 },
+        "query": {
+          "projectId": "{{projectId}}",
+          "limit": 50
+        },
         "idempotencyKey": false
       }
     },
@@ -4223,7 +4607,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/functions",
-        "query": { "projectId": "{{projectId}}", "limit": 50 },
+        "query": {
+          "projectId": "{{projectId}}",
+          "limit": 50
+        },
         "idempotencyKey": false
       }
     },
@@ -4250,7 +4637,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/labels",
-        "query": { "includeObservation": "true" },
+        "query": {
+          "includeObservation": "true"
+        },
         "idempotencyKey": false
       }
     },
@@ -4277,7 +4666,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/official-groups",
-        "query": { "limit": 25 },
+        "query": {
+          "limit": 25
+        },
         "idempotencyKey": false
       }
     },
@@ -4286,7 +4677,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/campaigns",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -4295,7 +4688,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/connections",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -4313,7 +4708,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/connections",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -4349,7 +4746,10 @@
       "request": {
         "method": "GET",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/recipients",
-        "query": { "status": "failed", "limit": 100 },
+        "query": {
+          "status": "failed",
+          "limit": 100
+        },
         "idempotencyKey": false
       }
     },
@@ -4358,7 +4758,11 @@
       "request": {
         "method": "GET",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/recipients",
-        "query": { "status": "skipped", "reason": "opted_out", "limit": 100 },
+        "query": {
+          "status": "skipped",
+          "reason": "opted_out",
+          "limit": 100
+        },
         "idempotencyKey": false
       }
     },
@@ -4381,7 +4785,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/events",
-        "query": { "afterOffset": "{{offset}}", "limit": 100 },
+        "query": {
+          "afterOffset": "{{offset}}",
+          "limit": 100
+        },
         "idempotencyKey": false
       }
     },
@@ -4390,7 +4797,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/events",
-        "query": { "type": "message.received", "limit": 100 },
+        "query": {
+          "type": "message.received",
+          "limit": 100
+        },
         "idempotencyKey": false
       }
     },
@@ -4399,7 +4809,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/operations/{{operationId}}/transitions",
-        "query": { "limit": 50 },
+        "query": {
+          "limit": 50
+        },
         "idempotencyKey": false
       }
     },
@@ -4469,7 +4881,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/webhook-deliveries/{{deliveryId}}/attempts",
-        "query": { "limit": 20 },
+        "query": {
+          "limit": 20
+        },
         "idempotencyKey": false
       }
     },
@@ -4518,7 +4932,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/sip-trunks",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -4527,7 +4943,10 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/stickers",
-        "query": { "collection": "favorite", "limit": 50 },
+        "query": {
+          "collection": "favorite",
+          "limit": 50
+        },
         "idempotencyKey": false
       }
     },
@@ -4564,7 +4983,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/webhook-deliveries",
-        "query": { "status": "failed" },
+        "query": {
+          "status": "failed"
+        },
         "idempotencyKey": false
       }
     },
@@ -4573,7 +4994,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/webhook-deliveries/{{deliveryId}}/attempts",
-        "query": { "limit": 20 },
+        "query": {
+          "limit": 20
+        },
         "idempotencyKey": false
       }
     },
@@ -4613,7 +5036,10 @@
       "request": {
         "method": "GET",
         "path": "/messaging/testing/projects/{{projectId}}/connections/{{connection}}/cloud/messages",
-        "query": { "customer": "+12025550123", "limit": 20 },
+        "query": {
+          "customer": "+12025550123",
+          "limit": 20
+        },
         "idempotencyKey": false
       }
     },
@@ -4622,7 +5048,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/testing/projects/{{projectId}}/connections/{{connection}}/cloud/outbound",
-        "query": { "limit": 20 },
+        "query": {
+          "limit": 20
+        },
         "idempotencyKey": false
       }
     },
@@ -4640,7 +5068,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/gates",
-        "query": { "projectId": "{{projectId}}", "connection": "support" },
+        "query": {
+          "projectId": "{{projectId}}",
+          "connection": "support"
+        },
         "idempotencyKey": false
       }
     },
@@ -4686,7 +5117,9 @@
       "request": {
         "method": "GET",
         "path": "/platform/voice/provider-credentials",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -4782,7 +5215,9 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/pause",
         "query": {},
-        "body": { "projectId": "{{projectId}}" },
+        "body": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": true
       }
     },
@@ -4849,7 +5284,11 @@
                 "match": "any",
                 "negate": true,
                 "conditions": [
-                  { "field": "consent", "operator": "equals", "value": false }
+                  {
+                    "field": "consent",
+                    "operator": "equals",
+                    "value": false
+                  }
                 ]
               }
             ]
@@ -4865,7 +5304,11 @@
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}/preview",
         "query": {},
         "body": {
-          "values": { "name": "Ana", "date": "March 5", "time": "10:30" },
+          "values": {
+            "name": "Ana",
+            "date": "March 5",
+            "time": "10:30"
+          },
           "surface": "cloud"
         },
         "idempotencyKey": false
@@ -4877,7 +5320,11 @@
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}/preview",
         "query": {},
-        "body": { "values": { "name": "Grace" } },
+        "body": {
+          "values": {
+            "name": "Grace"
+          }
+        },
         "idempotencyKey": false
       }
     },
@@ -4901,7 +5348,9 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/admin/promote",
         "query": {},
-        "body": { "participants": ["{{participantId}}"] },
+        "body": {
+          "participants": ["{{participantId}}"]
+        },
         "idempotencyKey": false
       }
     },
@@ -4911,7 +5360,10 @@
         "method": "POST",
         "path": "/platform/flows/{{flowId}}/publish",
         "query": {},
-        "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
+        "body": {
+          "projectId": "{{projectId}}",
+          "connectionId": "orders"
+        },
         "idempotencyKey": false
       }
     },
@@ -4929,7 +5381,10 @@
             "orders": 12,
             "last_order_at": "2027-02-26"
           },
-          "provenance": { "source": "api", "reference": "crm-customer-2041" },
+          "provenance": {
+            "source": "api",
+            "reference": "crm-customer-2041"
+          },
           "consent": {
             "purpose": "campaigns",
             "source": "form",
@@ -4949,8 +5404,13 @@
         "query": {},
         "body": {
           "tags": ["launch"],
-          "attributes": { "first_name": "Ada" },
-          "provenance": { "source": "api", "reference": "signup-42" }
+          "attributes": {
+            "first_name": "Ada"
+          },
+          "provenance": {
+            "source": "api",
+            "reference": "signup-42"
+          }
         },
         "idempotencyKey": false
       }
@@ -4961,7 +5421,10 @@
         "method": "POST",
         "path": "/platform/connections/{{connectionId}}/tier-quotes",
         "query": {},
-        "body": { "projectId": "{{projectId}}", "tierOverride": "pro" },
+        "body": {
+          "projectId": "{{projectId}}",
+          "tierOverride": "pro"
+        },
         "idempotencyKey": false
       }
     },
@@ -4971,7 +5434,9 @@
         "method": "POST",
         "path": "/platform/connections/{{connectionId}}/tier-quotes",
         "query": {},
-        "body": { "tierOverride": "pro" },
+        "body": {
+          "tierOverride": "pro"
+        },
         "idempotencyKey": false
       }
     },
@@ -4981,7 +5446,9 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/channels/{{channelId}}/messages/{{messageId}}/reaction",
         "query": {},
-        "body": { "reaction": "❤️" },
+        "body": {
+          "reaction": "❤️"
+        },
         "idempotencyKey": true
       }
     },
@@ -5006,7 +5473,10 @@
           "eventId": "order-AC-1042",
           "eventType": "purchase",
           "occurredAt": "2027-03-03T10:15:00-05:00",
-          "value": { "amountMinor": 1850, "currency": "USD" }
+          "value": {
+            "amountMinor": 1850,
+            "currency": "USD"
+          }
         },
         "idempotencyKey": false
       }
@@ -5017,7 +5487,9 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/calls/{{callId}}/reject",
         "query": {},
-        "body": { "from": "{{callerId}}" },
+        "body": {
+          "from": "{{callerId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -5027,7 +5499,9 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/official-groups/{{groupId}}/join-requests/reject",
         "query": {},
-        "body": { "joinRequestIds": ["{{joinRequestId}}"] },
+        "body": {
+          "joinRequestIds": ["{{joinRequestId}}"]
+        },
         "idempotencyKey": true
       }
     },
@@ -5037,7 +5511,9 @@
         "method": "POST",
         "path": "/platform/connections/{{connectionId}}/inspector/claim/release",
         "query": {},
-        "body": { "expectedClaimedAt": "2027-03-01T09:30:00.000Z" },
+        "body": {
+          "expectedClaimedAt": "2027-03-01T09:30:00.000Z"
+        },
         "idempotencyKey": false
       }
     },
@@ -5047,7 +5523,9 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/participants/remove",
         "query": {},
-        "body": { "participants": ["{{participantId}}"] },
+        "body": {
+          "participants": ["{{participantId}}"]
+        },
         "idempotencyKey": false
       }
     },
@@ -5057,7 +5535,9 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/official-groups/{{groupId}}/participants/remove",
         "query": {},
-        "body": { "participants": ["+12025550147"] },
+        "body": {
+          "participants": ["+12025550147"]
+        },
         "idempotencyKey": true
       }
     },
@@ -5110,7 +5590,11 @@
         "query": {},
         "body": {
           "moves": [
-            { "collectionId": "{{collectionId}}", "fromIndex": 3, "toIndex": 0 }
+            {
+              "collectionId": "{{collectionId}}",
+              "fromIndex": 3,
+              "toIndex": 0
+            }
           ]
         },
         "idempotencyKey": false
@@ -5122,7 +5606,9 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/events/{{eventId}}/replays",
         "query": {},
-        "body": { "webhookId": "{{webhookId}}" },
+        "body": {
+          "webhookId": "{{webhookId}}"
+        },
         "idempotencyKey": true
       }
     },
@@ -5132,7 +5618,9 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/events/{{eventId}}/replays",
         "query": {},
-        "body": { "webhookId": "{{webhookId}}" },
+        "body": {
+          "webhookId": "{{webhookId}}"
+        },
         "idempotencyKey": true
       }
     },
@@ -5142,7 +5630,9 @@
         "method": "POST",
         "path": "/platform/events/{{eventId}}/replays",
         "query": {},
-        "body": { "webhookId": "{{webhookId}}" },
+        "body": {
+          "webhookId": "{{webhookId}}"
+        },
         "idempotencyKey": true
       }
     },
@@ -5152,7 +5642,9 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/pair/code",
         "query": {},
-        "body": { "phone": "+12025550100" },
+        "body": {
+          "phone": "+12025550100"
+        },
         "idempotencyKey": false
       }
     },
@@ -5193,7 +5685,9 @@
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/requeue",
         "query": {},
-        "body": { "includeSkippedError": true },
+        "body": {
+          "includeSkippedError": true
+        },
         "idempotencyKey": false
       }
     },
@@ -5203,7 +5697,10 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/requeue",
         "query": {},
-        "body": { "projectId": "{{projectId}}", "includeSkippedError": true },
+        "body": {
+          "projectId": "{{projectId}}",
+          "includeSkippedError": true
+        },
         "idempotencyKey": false
       }
     },
@@ -5213,7 +5710,9 @@
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/reschedule",
         "query": {},
-        "body": { "scheduledAt": 1804168800000 },
+        "body": {
+          "scheduledAt": 1804168800000
+        },
         "idempotencyKey": true
       }
     },
@@ -5223,7 +5722,10 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/reschedule",
         "query": {},
-        "body": { "projectId": "{{projectId}}", "scheduledAt": 1804168800000 },
+        "body": {
+          "projectId": "{{projectId}}",
+          "scheduledAt": 1804168800000
+        },
         "idempotencyKey": true
       }
     },
@@ -5241,7 +5743,9 @@
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/identities/resolve",
-        "query": { "phoneNumber": "+12025550123" },
+        "query": {
+          "phoneNumber": "+12025550123"
+        },
         "idempotencyKey": false
       }
     },
@@ -5260,7 +5764,9 @@
         "method": "POST",
         "path": "/platform/customers/{{customerId}}/restore",
         "query": {},
-        "body": { "projectId": "{{projectId}}" },
+        "body": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": true
       }
     },
@@ -5288,7 +5794,9 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/resume",
         "query": {},
-        "body": { "projectId": "{{projectId}}" },
+        "body": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": true
       }
     },
@@ -5347,7 +5855,9 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/customers/{{customerId}}/pairing-links/{{pairingLinkId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -5366,7 +5876,10 @@
         "method": "POST",
         "path": "/platform/flow-encryption-keys/rotate",
         "query": {},
-        "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
+        "body": {
+          "projectId": "{{projectId}}",
+          "connectionId": "orders"
+        },
         "idempotencyKey": false
       }
     },
@@ -5376,7 +5889,9 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/webhooks/{{webhookId}}/secret-rotations",
         "query": {},
-        "body": { "overlapSeconds": 3600 },
+        "body": {
+          "overlapSeconds": 3600
+        },
         "idempotencyKey": true
       }
     },
@@ -5386,7 +5901,9 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/webhooks/{{webhookId}}/secret-rotations",
         "query": {},
-        "body": { "overlapSeconds": 3600 },
+        "body": {
+          "overlapSeconds": 3600
+        },
         "idempotencyKey": true
       }
     },
@@ -5405,7 +5922,9 @@
         "method": "POST",
         "path": "/platform/webhooks/{{webhookId}}/secret-rotations",
         "query": {},
-        "body": { "overlapSeconds": 3600 },
+        "body": {
+          "overlapSeconds": 3600
+        },
         "idempotencyKey": true
       }
     },
@@ -5430,8 +5949,12 @@
         "path": "/messaging/{{connection}}/messages/send",
         "query": {},
         "body": {
-          "conversation": { "phoneNumber": "+12025550123" },
-          "content": { "text": "Hi Ana, order AC-1042 is ready for pickup." }
+          "conversation": {
+            "phoneNumber": "+12025550123"
+          },
+          "content": {
+            "text": "Hi Ana, order AC-1042 is ready for pickup."
+          }
         },
         "idempotencyKey": true
       }
@@ -5443,7 +5966,9 @@
         "path": "/messaging/support/messages/send",
         "query": {},
         "body": {
-          "conversation": { "phoneNumber": "+14155550123" },
+          "conversation": {
+            "phoneNumber": "+14155550123"
+          },
           "content": {
             "callPermissionRequest": {
               "body": "Can we call you about order 1522?"
@@ -5460,8 +5985,12 @@
         "path": "/messaging/{{senderId}}/messages/send",
         "query": {},
         "body": {
-          "conversation": { "phoneNumber": "{{recipientPhone}}" },
-          "content": { "text": "Hello from Polymorfa" }
+          "conversation": {
+            "phoneNumber": "{{recipientPhone}}"
+          },
+          "content": {
+            "text": "Hello from Polymorfa"
+          }
         },
         "idempotencyKey": true
       }
@@ -5473,8 +6002,12 @@
         "path": "/messaging/support/messages/send",
         "query": {},
         "body": {
-          "conversation": { "phoneNumber": "+15550001111" },
-          "content": { "text": "Your order shipped." }
+          "conversation": {
+            "phoneNumber": "+15550001111"
+          },
+          "content": {
+            "text": "Your order shipped."
+          }
         },
         "idempotencyKey": true
       }
@@ -5486,8 +6019,12 @@
         "path": "/messaging/{{connection}}/messages/send",
         "query": {},
         "body": {
-          "conversation": { "phoneNumber": "+15550001111" },
-          "content": { "text": "Your order has shipped." }
+          "conversation": {
+            "phoneNumber": "+15550001111"
+          },
+          "content": {
+            "text": "Your order has shipped."
+          }
         },
         "idempotencyKey": true
       }
@@ -5499,7 +6036,9 @@
         "path": "/messaging/{{connection}}/messages/react",
         "query": {},
         "body": {
-          "conversation": { "id": "{{conversationId}}" },
+          "conversation": {
+            "id": "{{conversationId}}"
+          },
           "id": "{{messageId}}",
           "reaction": "👍"
         },
@@ -5513,7 +6052,9 @@
         "path": "/messaging/{{connection}}/messages/seen",
         "query": {},
         "body": {
-          "conversation": { "id": "{{conversationId}}" },
+          "conversation": {
+            "id": "{{conversationId}}"
+          },
           "id": "{{messageId}}"
         },
         "idempotencyKey": false
@@ -5527,7 +6068,10 @@
         "query": {},
         "body": {
           "from": "+12025550123",
-          "message": { "type": "text", "text": "Is my order AC-1042 ready?" }
+          "message": {
+            "type": "text",
+            "text": "Is my order AC-1042 ready?"
+          }
         },
         "idempotencyKey": true
       }
@@ -5551,7 +6095,10 @@
         "method": "PUT",
         "path": "/platform/billing/limits/project/{{projectId}}",
         "query": {},
-        "body": { "limitCredits": 2000, "expectedRevision": 1 },
+        "body": {
+          "limitCredits": 2000,
+          "expectedRevision": 1
+        },
         "idempotencyKey": false
       }
     },
@@ -5561,7 +6108,10 @@
         "method": "PUT",
         "path": "/platform/billing/priorities/project/{{projectId}}",
         "query": {},
-        "body": { "priority": 100, "expectedRevision": 5 },
+        "body": {
+          "priority": 100,
+          "expectedRevision": 5
+        },
         "idempotencyKey": false
       }
     },
@@ -5571,7 +6121,9 @@
         "method": "PATCH",
         "path": "/messaging/{{connection}}/business/catalog/cart",
         "query": {},
-        "body": { "enabled": true },
+        "body": {
+          "enabled": true
+        },
         "idempotencyKey": false
       }
     },
@@ -5581,7 +6133,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/business/profile/cover-photo",
         "query": {},
-        "body": { "url": "https://example.com/images/aurora-storefront.jpg" },
+        "body": {
+          "url": "https://example.com/images/aurora-storefront.jpg"
+        },
         "idempotencyKey": false
       }
     },
@@ -5617,7 +6171,9 @@
         "method": "PATCH",
         "path": "/messaging/{{connection}}/business/products/{{productId}}/visibility",
         "query": {},
-        "body": { "hidden": true },
+        "body": {
+          "hidden": true
+        },
         "idempotencyKey": false
       }
     },
@@ -5655,7 +6211,9 @@
         "method": "PUT",
         "path": "/messaging/projects/{{projectSlug}}/campaigns/{{campaignId}}/reply-flow",
         "query": {},
-        "body": { "replyFlowId": "{{replyFlowId}}" },
+        "body": {
+          "replyFlowId": "{{replyFlowId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -5665,7 +6223,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/chats/{{conversationId}}/disappearing",
         "query": {},
-        "body": { "durationSeconds": 604800 },
+        "body": {
+          "durationSeconds": 604800
+        },
         "idempotencyKey": false
       }
     },
@@ -5675,7 +6235,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/labels/chats/{{conversationId}}",
         "query": {},
-        "body": { "labels": ["{{labelId}}"] },
+        "body": {
+          "labels": ["{{labelId}}"]
+        },
         "idempotencyKey": false
       }
     },
@@ -5703,7 +6265,10 @@
         "method": "PATCH",
         "path": "/platform/connections/{{connectionId}}",
         "query": {},
-        "body": { "projectId": "{{projectId}}", "quoteId": "{{quoteId}}" },
+        "body": {
+          "projectId": "{{projectId}}",
+          "quoteId": "{{quoteId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -5713,7 +6278,9 @@
         "method": "PATCH",
         "path": "/platform/connections/{{connectionId}}",
         "query": {},
-        "body": { "quoteId": "{{quoteId}}" },
+        "body": {
+          "quoteId": "{{quoteId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -5723,7 +6290,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/privacy/disappearing/default",
         "query": {},
-        "body": { "durationSeconds": 7776000 },
+        "body": {
+          "durationSeconds": 7776000
+        },
         "idempotencyKey": false
       }
     },
@@ -5761,7 +6330,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/settings/info-edit",
         "query": {},
-        "body": { "adminsOnly": true },
+        "body": {
+          "adminsOnly": true
+        },
         "idempotencyKey": false
       }
     },
@@ -5771,7 +6342,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/settings/join-approval",
         "query": {},
-        "body": { "required": true },
+        "body": {
+          "required": true
+        },
         "idempotencyKey": false
       }
     },
@@ -5781,7 +6354,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/settings/member-add",
         "query": {},
-        "body": { "mode": "admin_add" },
+        "body": {
+          "mode": "admin_add"
+        },
         "idempotencyKey": false
       }
     },
@@ -5791,7 +6366,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/settings/messages",
         "query": {},
-        "body": { "adminsOnly": true },
+        "body": {
+          "adminsOnly": true
+        },
         "idempotencyKey": false
       }
     },
@@ -5801,7 +6378,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/picture",
         "query": {},
-        "body": { "url": "https://example.com/images/downtown-store.jpg" },
+        "body": {
+          "url": "https://example.com/images/downtown-store.jpg"
+        },
         "idempotencyKey": false
       }
     },
@@ -5811,7 +6390,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/groups/{{groupId}}/subject",
         "query": {},
-        "body": { "value": "Aurora Coffee: Downtown store" },
+        "body": {
+          "value": "Aurora Coffee: Downtown store"
+        },
         "idempotencyKey": false
       }
     },
@@ -5821,7 +6402,10 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/hybrid-link",
         "query": {},
-        "body": { "expectedRevision": "{{revision}}", "paused": true },
+        "body": {
+          "expectedRevision": "{{revision}}",
+          "paused": true
+        },
         "idempotencyKey": false
       }
     },
@@ -5830,7 +6414,10 @@
       "request": {
         "method": "PUT",
         "path": "/messaging/routing/hybrid",
-        "query": { "scope": "project", "projectId": "{{projectId}}" },
+        "query": {
+          "scope": "project",
+          "projectId": "{{projectId}}"
+        },
         "body": {
           "expectedRevision": "default",
           "prefer": "official_api",
@@ -5867,7 +6454,9 @@
         "method": "POST",
         "path": "/messaging/{{connection}}/presence",
         "query": {},
-        "body": { "presence": "available" },
+        "body": {
+          "presence": "available"
+        },
         "idempotencyKey": false
       }
     },
@@ -5877,7 +6466,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/privacy/groupadd",
         "query": {},
-        "body": { "value": "contacts" },
+        "body": {
+          "value": "contacts"
+        },
         "idempotencyKey": false
       }
     },
@@ -5887,7 +6478,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/profile/name",
         "query": {},
-        "body": { "name": "Aurora Coffee" },
+        "body": {
+          "name": "Aurora Coffee"
+        },
         "idempotencyKey": false
       }
     },
@@ -5897,7 +6490,9 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/profile/picture",
         "query": {},
-        "body": { "url": "https://example.com/images/aurora-logo.jpg" },
+        "body": {
+          "url": "https://example.com/images/aurora-logo.jpg"
+        },
         "idempotencyKey": false
       }
     },
@@ -5947,7 +6542,10 @@
         "method": "PUT",
         "path": "/messaging/testing/projects/{{projectId}}/connections/{{connection}}/phone/account-mode",
         "query": {},
-        "body": { "accountType": "business_app", "primaryPlatform": "ios" },
+        "body": {
+          "accountType": "business_app",
+          "primaryPlatform": "ios"
+        },
         "idempotencyKey": false
       }
     },
@@ -5957,7 +6555,9 @@
         "method": "POST",
         "path": "/messaging/testing/projects/{{projectId}}/connections/{{connection}}/cloud/outbound/{{messageId}}/status",
         "query": {},
-        "body": { "status": "read" },
+        "body": {
+          "status": "read"
+        },
         "idempotencyKey": false
       }
     },
@@ -5968,7 +6568,9 @@
         "path": "/messaging/{{connection}}/messages/typing",
         "query": {},
         "body": {
-          "conversation": { "id": "{{conversationId}}" },
+          "conversation": {
+            "id": "{{conversationId}}"
+          },
           "state": "typing",
           "id": "{{messageId}}"
         },
@@ -5982,7 +6584,9 @@
         "path": "/messaging/{{connection}}/messages/star",
         "query": {},
         "body": {
-          "conversation": { "id": "{{conversationId}}" },
+          "conversation": {
+            "id": "{{conversationId}}"
+          },
           "id": "{{messageId}}",
           "star": true
         },
@@ -5995,7 +6599,9 @@
         "method": "POST",
         "path": "/platform/connections/{{connectionId}}/start",
         "query": {},
-        "body": { "projectId": "{{projectId}}" },
+        "body": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -6045,7 +6651,9 @@
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/stop",
         "query": {},
-        "body": { "projectId": "{{projectId}}" },
+        "body": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": true
       }
     },
@@ -6055,7 +6663,9 @@
         "method": "POST",
         "path": "/platform/connections/{{connectionId}}/stop",
         "query": {},
-        "body": { "projectId": "{{projectId}}" },
+        "body": {
+          "projectId": "{{projectId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -6073,7 +6683,10 @@
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/events/stream",
-        "query": { "types": "message.*,connection.status", "ack": "manual" },
+        "query": {
+          "types": "message.*,connection.status",
+          "ack": "manual"
+        },
         "idempotencyKey": false
       }
     },
@@ -6105,7 +6718,9 @@
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}/submit",
         "query": {},
-        "body": { "connection": "{{connectionId}}" },
+        "body": {
+          "connection": "{{connectionId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -6115,7 +6730,9 @@
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}/submit",
         "query": {},
-        "body": { "connection": "{{connectionId}}" },
+        "body": {
+          "connection": "{{connectionId}}"
+        },
         "idempotencyKey": false
       }
     },
@@ -6152,7 +6769,10 @@
         "method": "POST",
         "path": "/platform/flows/{{flowId}}/sync",
         "query": {},
-        "body": { "projectId": "{{projectId}}", "connectionId": "orders" },
+        "body": {
+          "projectId": "{{projectId}}",
+          "connectionId": "orders"
+        },
         "idempotencyKey": false
       }
     },
@@ -6180,7 +6800,9 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/webhooks/{{webhookId}}/tests",
         "query": {},
-        "body": { "eventType": "message.received" },
+        "body": {
+          "eventType": "message.received"
+        },
         "idempotencyKey": true
       }
     },
@@ -6199,7 +6821,9 @@
         "method": "POST",
         "path": "/platform/projects/{{projectId}}/webhooks/{{webhookId}}/tests",
         "query": {},
-        "body": { "eventType": "message.received" },
+        "body": {
+          "eventType": "message.received"
+        },
         "idempotencyKey": true
       }
     },
@@ -6212,7 +6836,9 @@
         "body": {
           "connectionId": "{{connectionId}}",
           "to": "+12025550199",
-          "variables": { "first_name": "Ana" }
+          "variables": {
+            "first_name": "Ana"
+          }
         },
         "idempotencyKey": true
       }
@@ -6227,7 +6853,9 @@
           "projectId": "{{projectId}}",
           "connectionId": "{{connectionId}}",
           "to": "+12025550199",
-          "variables": { "first_name": "Ana" }
+          "variables": {
+            "first_name": "Ana"
+          }
         },
         "idempotencyKey": true
       }
@@ -6238,7 +6866,9 @@
         "method": "POST",
         "path": "/platform/webhooks/{{webhookId}}/tests",
         "query": {},
-        "body": { "eventType": "customer.created" },
+        "body": {
+          "eventType": "customer.created"
+        },
         "idempotencyKey": true
       }
     },
@@ -6366,7 +6996,10 @@
         "method": "PATCH",
         "path": "/messaging/{{connection}}/business/collections/{{collectionId}}",
         "query": {},
-        "body": { "name": "Winter roasts", "addProductIds": ["{{productId}}"] },
+        "body": {
+          "name": "Winter roasts",
+          "addProductIds": ["{{productId}}"]
+        },
         "idempotencyKey": false
       }
     },
@@ -6385,7 +7018,9 @@
           "url": "https://example.com/products/ethiopia-yirgacheffe",
           "retailerId": "BEAN-ETH-250",
           "images": [
-            { "url": "https://example.com/images/ethiopia-yirgacheffe.jpg" }
+            {
+              "url": "https://example.com/images/ethiopia-yirgacheffe.jpg"
+            }
           ]
         },
         "idempotencyKey": false
@@ -6480,7 +7115,10 @@
         "method": "PUT",
         "path": "/platform/connections/{{connection}}/call-settings",
         "query": {},
-        "body": { "conferenceMode": true, "expectedRevision": 1 },
+        "body": {
+          "conferenceMode": true,
+          "expectedRevision": 1
+        },
         "idempotencyKey": false
       }
     },
@@ -6490,7 +7128,10 @@
         "method": "PUT",
         "path": "/platform/connections/support/call-settings",
         "query": {},
-        "body": { "conferenceMode": false, "expectedRevision": 0 },
+        "body": {
+          "conferenceMode": false,
+          "expectedRevision": 0
+        },
         "idempotencyKey": false
       }
     },
@@ -6499,13 +7140,20 @@
       "request": {
         "method": "PATCH",
         "path": "/platform/campaigns/{{campaignId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "body": {
           "name": "Spring menu launch (weekdays)",
           "sendWindow": {
             "timeZone": "America/New_York",
             "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
-            "hours": [{ "start": "10:00", "end": "16:00" }]
+            "hours": [
+              {
+                "start": "10:00",
+                "end": "16:00"
+              }
+            ]
           }
         },
         "idempotencyKey": false
@@ -6516,12 +7164,19 @@
       "request": {
         "method": "PATCH",
         "path": "/platform/campaigns/{{campaignId}}",
-        "query": { "projectId": "{{projectId}}" },
+        "query": {
+          "projectId": "{{projectId}}"
+        },
         "body": {
           "templateId": "{{templateId}}",
           "variableMapping": {
-            "first_name": { "source": "FirstName", "fallback": "there" },
-            "coupon": { "source": "Coupon" }
+            "first_name": {
+              "source": "FirstName",
+              "fallback": "there"
+            },
+            "coupon": {
+              "source": "Coupon"
+            }
           }
         },
         "idempotencyKey": false
@@ -6533,7 +7188,11 @@
         "method": "PUT",
         "path": "/platform/campaign-settings/frequency-cap",
         "query": {},
-        "body": { "maxPer24Hours": 1, "maxPer7Days": 3, "revision": 2 },
+        "body": {
+          "maxPer24Hours": 1,
+          "maxPer7Days": 3,
+          "revision": 2
+        },
         "idempotencyKey": false
       }
     },
@@ -6584,7 +7243,10 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/safe-mode",
         "query": {},
-        "body": { "typing": "before_text", "pacing": "conversation" },
+        "body": {
+          "typing": "before_text",
+          "pacing": "conversation"
+        },
         "idempotencyKey": false
       }
     },
@@ -6663,7 +7325,9 @@
         "method": "PUT",
         "path": "/platform/projects/{{projectId}}/insurance-evidence",
         "query": {},
-        "body": { "enabled": true },
+        "body": {
+          "enabled": true
+        },
         "idempotencyKey": false
       }
     },
@@ -6673,7 +7337,10 @@
         "method": "PUT",
         "path": "/messaging/{{connection}}/labels/{{labelId}}",
         "query": {},
-        "body": { "name": "Picked up", "color": 7 },
+        "body": {
+          "name": "Picked up",
+          "color": 7
+        },
         "idempotencyKey": false
       }
     },
@@ -6723,7 +7390,10 @@
         "method": "PUT",
         "path": "/platform/connections/{{connectionId}}/safe-mode",
         "query": {},
-        "body": { "typing": "before_text", "pacing": "conversation" },
+        "body": {
+          "typing": "before_text",
+          "pacing": "conversation"
+        },
         "idempotencyKey": false
       }
     },
@@ -6733,7 +7403,10 @@
         "method": "PUT",
         "path": "/platform/connections/sales-1/safe-mode",
         "query": {},
-        "body": { "typing": "inherit", "reads": "off" },
+        "body": {
+          "typing": "inherit",
+          "reads": "off"
+        },
         "idempotencyKey": false
       }
     },
@@ -6748,7 +7421,12 @@
           "sendWindow": {
             "timeZone": "America/New_York",
             "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
-            "hours": [{ "start": "10:00", "end": "16:00" }]
+            "hours": [
+              {
+                "start": "10:00",
+                "end": "16:00"
+              }
+            ]
           }
         },
         "idempotencyKey": false
@@ -6762,7 +7440,9 @@
         "query": {},
         "body": {
           "name": "September launch (EU)",
-          "senderConfig": { "connectionIds": ["{{connectionId}}"] }
+          "senderConfig": {
+            "connectionIds": ["{{connectionId}}"]
+          }
         },
         "idempotencyKey": false
       }
@@ -6775,7 +7455,10 @@
         "query": {},
         "body": {
           "trackedLinks": [
-            { "key": "offer", "url": "https://example.com/spring-sale" }
+            {
+              "key": "offer",
+              "url": "https://example.com/spring-sale"
+            }
           ]
         },
         "idempotencyKey": false
@@ -6823,7 +7506,9 @@
         "method": "PUT",
         "path": "/messaging/projects/{{projectId}}/insurance-evidence",
         "query": {},
-        "body": { "enabled": true },
+        "body": {
+          "enabled": true
+        },
         "idempotencyKey": false
       }
     },
@@ -6848,7 +7533,10 @@
         "method": "PUT",
         "path": "/platform/projects/{{projectId}}/safe-mode",
         "query": {},
-        "body": { "typing": "before_text", "pacing": "jittered" },
+        "body": {
+          "typing": "before_text",
+          "pacing": "jittered"
+        },
         "idempotencyKey": false
       }
     },
@@ -6858,7 +7546,10 @@
         "method": "PUT",
         "path": "/platform/projects/{{projectId}}/signal-custody",
         "query": {},
-        "body": { "expectedRevision": 1, "signalModeDefault": "standard" },
+        "body": {
+          "expectedRevision": 1,
+          "signalModeDefault": "standard"
+        },
         "idempotencyKey": false
       }
     },
@@ -6869,7 +7560,11 @@
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}",
         "query": {},
         "body": {
-          "sampleValues": { "name": "Leo", "date": "March 12", "time": "16:00" }
+          "sampleValues": {
+            "name": "Leo",
+            "date": "March 12",
+            "time": "16:00"
+          }
         },
         "idempotencyKey": false
       }
@@ -6880,7 +7575,11 @@
         "method": "PUT",
         "path": "/messaging/projects/{{projectId}}/warmup-plan",
         "query": {},
-        "body": { "enabled": true, "warmupDays": 14, "dailyStart": 20 },
+        "body": {
+          "enabled": true,
+          "warmupDays": 14,
+          "dailyStart": 20
+        },
         "idempotencyKey": false
       }
     },
@@ -6890,7 +7589,11 @@
         "method": "PUT",
         "path": "/platform/projects/{{projectId}}/warmup-plan",
         "query": {},
-        "body": { "enabled": true, "warmupDays": 14, "dailyStart": 20 },
+        "body": {
+          "enabled": true,
+          "warmupDays": 14,
+          "dailyStart": 20
+        },
         "idempotencyKey": false
       }
     },
@@ -6918,7 +7621,9 @@
         "method": "PATCH",
         "path": "/platform/projects/{{projectId}}/webhooks/{{webhookId}}",
         "query": {},
-        "body": { "enabled": false },
+        "body": {
+          "enabled": false
+        },
         "idempotencyKey": true
       }
     },
@@ -6963,7 +7668,10 @@
         "method": "PATCH",
         "path": "/platform/sip-trunks/{{trunkId}}",
         "query": {},
-        "body": { "expectedRevision": 2, "maxConcurrentCalls": 20 },
+        "body": {
+          "expectedRevision": 2,
+          "maxConcurrentCalls": 20
+        },
         "idempotencyKey": false
       }
     },
@@ -6973,7 +7681,10 @@
         "method": "PATCH",
         "path": "/platform/sip-trunks/{{trunkId}}",
         "query": {},
-        "body": { "expectedRevision": 2, "enabled": false },
+        "body": {
+          "expectedRevision": 2,
+          "enabled": false
+        },
         "idempotencyKey": false
       }
     },
@@ -7029,7 +7740,9 @@
         "method": "PATCH",
         "path": "/platform/webhooks/{{webhookId}}",
         "query": {},
-        "body": { "enabled": false },
+        "body": {
+          "enabled": false
+        },
         "idempotencyKey": true
       }
     },
@@ -7106,7 +7819,11 @@
         "method": "POST",
         "path": "/messaging/voip/calls/{{callId}}/accept",
         "query": {},
-        "body": { "video": false, "exclusive": true, "participant": "agent-7" },
+        "body": {
+          "video": false,
+          "exclusive": true,
+          "participant": "agent-7"
+        },
         "idempotencyKey": false
       }
     },
@@ -7116,7 +7833,9 @@
         "method": "POST",
         "path": "/messaging/voip/calls/{{callId}}/participants",
         "query": {},
-        "body": { "to": "+12025550147" },
+        "body": {
+          "to": "+12025550147"
+        },
         "idempotencyKey": false
       }
     },
@@ -7126,7 +7845,10 @@
         "method": "POST",
         "path": "/messaging/voip/call-links",
         "query": {},
-        "body": { "connection": "support", "video": true },
+        "body": {
+          "connection": "support",
+          "video": true
+        },
         "idempotencyKey": false
       }
     },
@@ -7195,7 +7917,9 @@
         "method": "POST",
         "path": "/messaging/voip/calls/{{callId}}/reject",
         "query": {},
-        "body": { "participant": "agent-7" },
+        "body": {
+          "participant": "agent-7"
+        },
         "idempotencyKey": false
       }
     },
@@ -7233,7 +7957,9 @@
         "method": "POST",
         "path": "/messaging/voip/calls/{{callId}}/participants/ring",
         "query": {},
-        "body": { "to": "+12025550147" },
+        "body": {
+          "to": "+12025550147"
+        },
         "idempotencyKey": false
       }
     },
@@ -7252,17 +7978,31 @@
         "method": "POST",
         "path": "/platform/feature-terms/ban-credit-evidence-v1/withdraw",
         "query": {},
-        "body": { "scope": { "kind": "project", "id": "{{projectId}}" } },
+        "body": {
+          "scope": {
+            "kind": "project",
+            "id": "{{projectId}}"
+          }
+        },
         "idempotencyKey": false
       }
     }
   },
   "omitted": {
     "createAudienceUploadUrl": "the SDK sends the body null and the case has none",
+    "createTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "createTeamDataRightsRequest": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "deleteProject": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "downloadTeamDataExportPart": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
     "getMediaUrl": "the SDK decodes data as a JSON object and the API returns another type, so the call always fails: The Polymorfa API returned invalid JSON.",
+    "getTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "getTeamDataInventory": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "issueTeamDataExportDownloadLink": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
     "listAudiences": "the SDK decodes data as a JSON object and the API returns another type, so the call always fails: The Polymorfa API returned invalid JSON.",
     "listCampaignEvents": "the SDK decodes data as a JSON object and the API returns another type, so the call always fails: The Polymorfa API returned invalid JSON.",
     "listOptOuts": "the SDK decodes data as a JSON object and the API returns another type, so the call always fails: The Polymorfa API returned invalid JSON.",
-    "listPlatformOperationTransitions": "polymorfa.ListParams has no field for projectId"
+    "listPlatformOperationTransitions": "polymorfa.ListParams has no field for projectId",
+    "listTeamDataExports": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "listTeamDataRightsRequests": "Added in PMFA-756; example programs regenerate after this SDK release is published."
   }
 }

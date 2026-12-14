@@ -5575,14 +5575,14 @@
       }
     },
     "sendCallReaction": {
-      "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Calls.SendReactionAsync(\n        \"{{callId}}\",\n        new CallReactionRequest(\n            ConnectionId: \"{{mediaConnectionId}}\",\n            Emoji: \"\uD83D\uDC4D\",\n            Participant: \"agent-7\"));\n\n    Console.WriteLine($\"Success: {response.Data.Success}\");\n    Console.WriteLine($\"Message: {response.Data.Message}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Calls.SendReactionAsync(\n        \"{{callId}}\",\n        new CallReactionRequest(\n            ConnectionId: \"{{mediaConnectionId}}\",\n            Emoji: \"👍\",\n            Participant: \"agent-7\"));\n\n    Console.WriteLine($\"Success: {response.Data.Success}\");\n    Console.WriteLine($\"Message: {response.Data.Message}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/voip/calls/{{callId}}/reaction",
         "query": {},
         "body": {
           "connectionId": "{{mediaConnectionId}}",
-          "emoji": "\uD83D\uDC4D",
+          "emoji": "👍",
           "participant": "agent-7"
         }
       }
@@ -5675,7 +5675,7 @@
       }
     },
     "sendReaction": {
-      "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Messages.ReactAsync(\n        \"{{connection}}\",\n        new ReactRequest(\n            new ConversationReference(Id: \"{{conversationId}}\"),\n            \"{{messageId}}\",\n            \"\uD83D\uDC4D\"),\n        new RequestOptions { IdempotencyKey = \"react-{{messageId}}\" });\n\n    var message = response.Data.Data;\n    Console.WriteLine($\"Message ID: {message.Id}\");\n    Console.WriteLine($\"Status: {message.Status}\");\n    Console.WriteLine($\"Conversation ID: {message.Conversation.Id}\");\n    Console.WriteLine($\"Timestamp: {message.Timestamp}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Messages.ReactAsync(\n        \"{{connection}}\",\n        new ReactRequest(\n            new ConversationReference(Id: \"{{conversationId}}\"),\n            \"{{messageId}}\",\n            \"👍\"),\n        new RequestOptions { IdempotencyKey = \"react-{{messageId}}\" });\n\n    var message = response.Data.Data;\n    Console.WriteLine($\"Message ID: {message.Id}\");\n    Console.WriteLine($\"Status: {message.Status}\");\n    Console.WriteLine($\"Conversation ID: {message.Conversation.Id}\");\n    Console.WriteLine($\"Timestamp: {message.Timestamp}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/{{connection}}/messages/react",
@@ -5685,7 +5685,7 @@
             "id": "{{conversationId}}"
           },
           "id": "{{messageId}}",
-          "reaction": "\uD83D\uDC4D"
+          "reaction": "👍"
         },
         "idempotencyKey": "react-{{messageId}}"
       }
@@ -7516,5 +7516,15 @@
       }
     }
   },
-  "omitted": {}
+  "omitted": {
+    "createTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "createTeamDataRightsRequest": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "deleteProject": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "downloadTeamDataExportPart": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "getTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "getTeamDataInventory": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "issueTeamDataExportDownloadLink": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "listTeamDataExports": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "listTeamDataRightsRequests": "Added in PMFA-756; example programs regenerate after this SDK release is published."
+  }
 }

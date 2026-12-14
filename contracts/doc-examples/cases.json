@@ -15641,6 +15641,210 @@
     }
   },
   {
+    "id": "getTeamDataInventory",
+    "operationId": "getTeamDataInventory",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/data/inventory",
+    "summary": "Get team data inventory",
+    "sdk": {
+      "typescript": "Client.data.getInventory",
+      "go": "TeamClient.Data.GetInventory",
+      "python": "AsyncClient.data.get_inventory",
+      "php": "Client::data.getInventory",
+      "dotnet": "TeamClient.Data.GetInventoryAsync",
+      "rust": "TeamClient.data.get_inventory"
+    },
+    "pathParams": {},
+    "query": { "locale": "en" },
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": ["scope", "locale"]
+    }
+  },
+  {
+    "id": "listTeamDataExports",
+    "operationId": "listTeamDataExports",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/data/exports",
+    "summary": "List team data exports",
+    "sdk": {
+      "typescript": "Client.data.listExports",
+      "go": "TeamClient.Data.ListExports",
+      "python": "AsyncClient.data.list_exports",
+      "php": "Client::data.listExports",
+      "dotnet": "TeamClient.Data.ListExportsAsync",
+      "rust": "TeamClient.data.list_exports"
+    },
+    "pathParams": {},
+    "query": {},
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+  },
+  {
+    "id": "createTeamDataExport",
+    "operationId": "createTeamDataExport",
+    "family": "platform",
+    "method": "POST",
+    "path": "/platform/data/exports",
+    "summary": "Start a team data export",
+    "sdk": {
+      "typescript": "Client.data.createExport",
+      "go": "TeamClient.Data.CreateExport",
+      "python": "AsyncClient.data.create_export",
+      "php": "Client::data.createExport",
+      "dotnet": "TeamClient.Data.CreateExportAsync",
+      "rust": "TeamClient.data.create_export"
+    },
+    "pathParams": {},
+    "query": {},
+    "body": { "locale": "en" },
+    "contentType": "application/json",
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "202", "kind": "object", "at": "data", "fields": [] }
+  },
+  {
+    "id": "getTeamDataExport",
+    "operationId": "getTeamDataExport",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/data/exports/{exportId}",
+    "summary": "Get team data export status",
+    "sdk": {
+      "typescript": "Client.data.getExport",
+      "go": "TeamClient.Data.GetExport",
+      "python": "AsyncClient.data.get_export",
+      "php": "Client::data.getExport",
+      "dotnet": "TeamClient.Data.GetExportAsync",
+      "rust": "TeamClient.data.get_export"
+    },
+    "pathParams": { "exportId": "{{exportId}}" },
+    "query": {},
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+  },
+  {
+    "id": "issueTeamDataExportDownloadLink",
+    "operationId": "issueTeamDataExportDownloadLink",
+    "family": "platform",
+    "method": "POST",
+    "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
+    "summary": "Issue single-use download link for an export part",
+    "sdk": {
+      "typescript": "Client.data.issueDownloadLink",
+      "go": "TeamClient.Data.IssueDownloadLink",
+      "python": "AsyncClient.data.issue_download_link",
+      "php": "Client::data.issueDownloadLink",
+      "dotnet": "TeamClient.Data.IssueDownloadLinkAsync",
+      "rust": "TeamClient.data.issue_download_link"
+    },
+    "pathParams": { "exportId": "{{exportId}}", "partId": "{{partId}}" },
+    "query": {},
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "200",
+      "kind": "object",
+      "at": "data",
+      "fields": ["expiresAt", "downloadUrl", "region", "singleUse"]
+    }
+  },
+  {
+    "id": "downloadTeamDataExportPart",
+    "operationId": "downloadTeamDataExportPart",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
+    "summary": "Download a regional export archive part",
+    "sdk": {
+      "typescript": "Client.data.downloadPart",
+      "go": "TeamClient.Data.DownloadPart",
+      "python": "AsyncClient.data.download_part",
+      "php": "Client::data.downloadPart",
+      "dotnet": "TeamClient.Data.DownloadPartAsync",
+      "rust": "TeamClient.data.download_part"
+    },
+    "pathParams": { "exportId": "{{exportId}}", "partId": "{{partId}}" },
+    "query": { "token": "{{downloadToken}}" },
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "200", "kind": "application/zip" }
+  },
+  {
+    "id": "listTeamDataRightsRequests",
+    "operationId": "listTeamDataRightsRequests",
+    "family": "platform",
+    "method": "GET",
+    "path": "/platform/data/requests",
+    "summary": "List team privacy requests",
+    "sdk": {
+      "typescript": "Client.data.listRequests",
+      "go": "TeamClient.Data.ListRequests",
+      "python": "AsyncClient.data.list_requests",
+      "php": "Client::data.listRequests",
+      "dotnet": "TeamClient.Data.ListRequestsAsync",
+      "rust": "TeamClient.data.list_requests"
+    },
+    "pathParams": {},
+    "query": {},
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "200", "kind": "object", "at": "data", "fields": [] }
+  },
+  {
+    "id": "createTeamDataRightsRequest",
+    "operationId": "createTeamDataRightsRequest",
+    "family": "platform",
+    "method": "POST",
+    "path": "/platform/data/requests",
+    "summary": "Create a tracked team privacy request",
+    "sdk": {
+      "typescript": "Client.data.createRequest",
+      "go": "TeamClient.Data.CreateRequest",
+      "python": "AsyncClient.data.create_request",
+      "php": "Client::data.createRequest",
+      "dotnet": "TeamClient.Data.CreateRequestAsync",
+      "rust": "TeamClient.data.create_request"
+    },
+    "pathParams": {},
+    "query": {},
+    "body": {
+      "requestType": "rectification",
+      "jurisdiction": "gdpr",
+      "details": "Update the Aurora Coffee billing contact email on our team record.",
+      "locale": "en"
+    },
+    "contentType": "application/json",
+    "acceptsIdempotencyKey": false,
+    "read": { "status": "201", "kind": "object", "at": "data", "fields": [] }
+  },
+  {
+    "id": "deleteProject",
+    "operationId": "deleteProject",
+    "family": "platform",
+    "method": "DELETE",
+    "path": "/platform/projects/{projectId}",
+    "summary": "Delete a project",
+    "sdk": {
+      "typescript": "Client.projects.delete",
+      "go": "TeamClient.Projects.Delete",
+      "python": "AsyncClient.projects.delete",
+      "php": "Client::projects.delete",
+      "dotnet": "TeamClient.Projects.DeleteAsync",
+      "rust": "TeamClient.projects.delete"
+    },
+    "pathParams": { "projectId": "{{projectId}}" },
+    "query": {},
+    "acceptsIdempotencyKey": false,
+    "read": {
+      "status": "202",
+      "kind": "object",
+      "at": "data",
+      "fields": ["status", "operationId", "commandId", "connectionsQueued"]
+    }
+  },
+  {
     "id": "updateTeamWebhook--disable",
     "operationId": "updateTeamWebhook",
     "family": "platform",

@@ -7505,6 +7505,15 @@
     }
   },
   "omitted": {
-    "createMediaUploadGrant": "createUploadGrant() always sends fileEncSha256 as unpadded base64url, and the case has padded standard base64. The API accepts both."
+    "createMediaUploadGrant": "createUploadGrant() always sends fileEncSha256 as unpadded base64url, and the case has padded standard base64. The API accepts both.",
+    "createTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "createTeamDataRightsRequest": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "deleteProject": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "downloadTeamDataExportPart": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "getTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "getTeamDataInventory": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "issueTeamDataExportDownloadLink": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "listTeamDataExports": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "listTeamDataRightsRequests": "Added in PMFA-756; example programs regenerate after this SDK release is published."
   }
 }

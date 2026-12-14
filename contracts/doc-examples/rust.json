@@ -7491,8 +7491,17 @@
     }
   },
   "omitted": {
+    "createTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "createTeamDataRightsRequest": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "deleteProject": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "downloadTeamDataExportPart": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "getTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "getTeamDataInventory": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "issueTeamDataExportDownloadLink": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
     "listAudiences": "TeamClient.audiences.list reads `data` as an object, but the API returns a list, so every successful response fails with invalid_response.",
     "listCampaignEvents": "TeamClient.campaigns.events reads `data` as an object, but the API returns a list, so every successful response fails with invalid_response.",
-    "listOptOuts": "TeamClient.opt_outs.list reads `data` as an object, but the API returns a list, so every successful response fails with invalid_response."
+    "listOptOuts": "TeamClient.opt_outs.list reads `data` as an object, but the API returns a list, so every successful response fails with invalid_response.",
+    "listTeamDataExports": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "listTeamDataRightsRequests": "Added in PMFA-756; example programs regenerate after this SDK release is published."
   }
 }

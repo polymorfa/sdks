@@ -1004,6 +1004,19 @@
       ]
     }
   },
+  "createTeamDataExport": {
+    "body": {
+      "locale": "en"
+    }
+  },
+  "createTeamDataRightsRequest": {
+    "body": {
+      "requestType": "rectification",
+      "jurisdiction": "gdpr",
+      "details": "Update the Aurora Coffee billing contact email on our team record.",
+      "locale": "en"
+    }
+  },
   "createTeamWebhook": {
     "body": {
       "url": "https://example.com/polymorfa/team-webhook",
@@ -1280,6 +1293,7 @@
       "fields": ["success", "message"]
     }
   },
+  "deleteProject": {},
   "deleteProjectTemplate": {
     "read": {
       "fields": ["success", "message"]
@@ -1371,6 +1385,11 @@
     }
   },
   "downloadMedia": {},
+  "downloadTeamDataExportPart": {
+    "query": {
+      "token": "{{downloadToken}}"
+    }
+  },
   "duplicateCampaign": {
     "body": {
       "projectId": "{{projectId}}",
@@ -2558,6 +2577,12 @@
     }
   },
   "getTeam": {},
+  "getTeamDataExport": {},
+  "getTeamDataInventory": {
+    "query": {
+      "locale": "en"
+    }
+  },
   "getTeamEvent": {
     "query": {
       "includePayload": true
@@ -2745,6 +2770,7 @@
       "fields": ["connection", "rpId", "userVerification", "expiresAt"]
     }
   },
+  "issueTeamDataExportDownloadLink": {},
   "joinGroup": {
     "body": {
       "code": "{{inviteCode}}"
@@ -2809,7 +2835,6 @@
       "fields": ["id", "phone", "revision", "updatedAt"]
     }
   },
-  "listAudiences": {},
   "listAudienceSegments": {
     "query": {
       "limit": 50
@@ -2818,6 +2843,7 @@
       "fields": ["id", "name", "revision", "rules.match", "updatedAt"]
     }
   },
+  "listAudiences": {},
   "listAuditLogs": {},
   "listBanSafeClaims": {
     "query": {
@@ -3011,20 +3037,20 @@
       "fields": ["id", "name", "status", "recipientCount", "createdAt"]
     }
   },
-  "listChannelMessages": {
-    "query": {
-      "count": 25
-    },
-    "read": {
-      "fields": ["id", "position", "type", "text", "views", "timestamp"]
-    }
-  },
   "listChannelMessageUpdates": {
     "query": {
       "count": 50
     },
     "read": {
       "fields": ["id", "position", "views", "forwards", "timestamp"]
+    }
+  },
+  "listChannelMessages": {
+    "query": {
+      "count": 25
+    },
+    "read": {
+      "fields": ["id", "position", "type", "text", "views", "timestamp"]
     }
   },
   "listChannels": {
@@ -3233,15 +3259,6 @@
       ]
     }
   },
-  "listFunctions": {
-    "query": {
-      "projectId": "{{projectId}}",
-      "limit": 50
-    },
-    "read": {
-      "fields": ["id", "name", "enabled", "revision", "activeDeploymentId"]
-    }
-  },
   "listFunctionSecrets": {
     "query": {
       "projectId": "{{projectId}}",
@@ -3249,6 +3266,15 @@
     },
     "read": {
       "fields": ["id", "name", "createdAt", "revokedAt"]
+    }
+  },
+  "listFunctions": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "limit": 50
+    },
+    "read": {
+      "fields": ["id", "name", "enabled", "revision", "activeDeploymentId"]
     }
   },
   "listGroups": {
@@ -3309,6 +3335,21 @@
       "fields": ["connectionId", "name", "phone", "status", "lastActiveAt"]
     }
   },
+  "listPlatformOperationTransitions": {
+    "query": {
+      "projectId": "{{projectId}}",
+      "limit": 50
+    },
+    "read": {
+      "fields": [
+        "sequence",
+        "fromStatus",
+        "toStatus",
+        "reasonCode",
+        "occurredAt"
+      ]
+    }
+  },
   "listPlatformOperations": {
     "query": {
       "projectId": "{{projectId}}",
@@ -3324,21 +3365,6 @@
         "progress.current",
         "progress.total",
         "completedAt"
-      ]
-    }
-  },
-  "listPlatformOperationTransitions": {
-    "query": {
-      "projectId": "{{projectId}}",
-      "limit": 50
-    },
-    "read": {
-      "fields": [
-        "sequence",
-        "fromStatus",
-        "toStatus",
-        "reasonCode",
-        "occurredAt"
       ]
     }
   },
@@ -3369,6 +3395,20 @@
       "fields": ["id", "type", "source", "payloadAvailability", "createdAt"]
     }
   },
+  "listProjectOperationTransitions": {
+    "query": {
+      "limit": 50
+    },
+    "read": {
+      "fields": [
+        "sequence",
+        "fromStatus",
+        "toStatus",
+        "reasonCode",
+        "occurredAt"
+      ]
+    }
+  },
   "listProjectOperations": {
     "query": {
       "kind": "webhook_redrive",
@@ -3385,20 +3425,6 @@
         "progress.current",
         "progress.total",
         "completedAt"
-      ]
-    }
-  },
-  "listProjectOperationTransitions": {
-    "query": {
-      "limit": 50
-    },
-    "read": {
-      "fields": [
-        "sequence",
-        "fromStatus",
-        "toStatus",
-        "reasonCode",
-        "occurredAt"
       ]
     }
   },
@@ -3420,7 +3446,6 @@
       ]
     }
   },
-  "listProjects": {},
   "listProjectTemplates": {
     "read": {
       "fields": ["id", "name", "category", "language", "status"]
@@ -3469,6 +3494,7 @@
       "fields": ["id", "url", "enabled", "format", "createdAt"]
     }
   },
+  "listProjects": {},
   "listSecurityIncidents": {},
   "listSipTrunks": {
     "query": {
@@ -3500,6 +3526,8 @@
       ]
     }
   },
+  "listTeamDataExports": {},
+  "listTeamDataRightsRequests": {},
   "listTeamEvents": {
     "query": {
       "type": "customer.created",
@@ -3692,7 +3720,6 @@
       "fields": ["id", "status", "operationId"]
     }
   },
-  "ping": {},
   "pinOfficialGroupMessage": {
     "body": {
       "operation": "pin",
@@ -3701,6 +3728,7 @@
     },
     "idempotencyKey": "pin-tasting-date-1"
   },
+  "ping": {},
   "previewAudienceSegment": {
     "read": {
       "fields": [
