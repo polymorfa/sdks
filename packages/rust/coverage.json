@@ -2428,6 +2428,14 @@
     {
       "family": "platform",
       "method": "DELETE",
+      "path": "/platform/projects/{projectId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.projects.delete",
+      "testFile": "tests/data_rights.rs"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
       "path": "/platform/projects/{projectId}/webhooks/{webhookId}",
       "status": "covered",
       "sdkMethod": "ProjectClient.webhooks.delete",
@@ -3431,6 +3439,46 @@
       "status": "covered",
       "sdkMethod": "TeamClient.customers.list_pairing_links",
       "testFile": "tests/customers.rs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "TeamClient.data.list_exports",
+      "testFile": "tests/data_rights.rs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.data.get_export",
+      "testFile": "tests/data_rights.rs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
+      "status": "covered",
+      "sdkMethod": "TeamClient.data.download_part",
+      "testFile": "tests/data_rights.rs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/inventory",
+      "status": "covered",
+      "sdkMethod": "TeamClient.data.get_inventory",
+      "testFile": "tests/data_rights.rs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "TeamClient.data.list_requests",
+      "testFile": "tests/data_rights.rs"
     },
     {
       "family": "platform",
@@ -4890,6 +4938,30 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "TeamClient.data.create_export",
+      "testFile": "tests/data_rights.rs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
+      "status": "covered",
+      "sdkMethod": "TeamClient.data.issue_download_link",
+      "testFile": "tests/data_rights.rs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "TeamClient.data.create_request",
+      "testFile": "tests/data_rights.rs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/platform/events/{eventId}/replays",
       "status": "covered",
       "sdkMethod": "TeamClient.events.replay",
@@ -5565,78 +5637,6 @@
       "status": "covered",
       "sdkMethod": "TeamClient.quick_link_settings.update",
       "testFile": "tests/settings.rs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/inventory",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.get_inventory",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.list_exports",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/exports",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.create_export",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports/{exportId}",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.get_export",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.issue_download_link",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.download_part",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/requests",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.list_requests",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/requests",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.create_request",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "DELETE",
-      "path": "/platform/projects/{projectId}",
-      "status": "covered",
-      "sdkMethod": "TeamClient.projects.delete",
-      "testFile": "tests/data_rights.rs"
     }
   ]
 }

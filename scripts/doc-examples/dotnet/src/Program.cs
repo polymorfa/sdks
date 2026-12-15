@@ -29,6 +29,12 @@ foreach (var outcome in outcomes)
         if (mode == "verify" && !JsonValues.Equal(JsonSerializer.SerializeToElement(sent, json), JsonSerializer.SerializeToElement(catalog.Examples[outcome.Id].Request, json))) found.Add("the recorded request differs from the catalog");
         catalog.Examples[outcome.Id] = catalog.Examples[outcome.Id] with { Request = sent };
     }
+    if (mode == "generate" && found.Count == 1 && found[0].StartsWith("went to the ", StringComparison.Ordinal))
+    {
+        catalog.Examples.Remove(outcome.Id);
+        catalog.Omitted[outcome.Id] = $"The published package {found[0]}.";
+        continue;
+    }
     if (found.Count > 0) problems[outcome.Id] = [.. found];
 }
 foreach (var item in cases.Where(item => !catalog.Examples.ContainsKey(item.Id) && !catalog.Omitted.ContainsKey(item.Id))) problems[item.Id] = ["is neither an example nor omitted"];

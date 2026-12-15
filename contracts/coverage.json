@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "2281ae27351ec86d3f63be13851bee9815bf0296",
+  "sourceCommit": "265ea2c9156feaf01955c198ca45f0577c6463d4",
   "excludedContracts": [
     {
       "family": "graph",
@@ -9294,7 +9294,7 @@
       "method": "DELETE",
       "path": "/platform/connections/{connectionId}",
       "operationId": "deletePlatformConnection",
-      "fingerprint": "f3b22984cddfa246d5352921f8956936847e38dface7525810b5d9b8bb2dc4e2",
+      "fingerprint": "ef7618c06b2765916c17109f311e03a4da6dd646bb5538863fecc28b506d5967",
       "typescript": {
         "status": "covered",
         "method": "Client.connections.delete"
@@ -9535,6 +9535,37 @@
       "rust": {
         "status": "covered",
         "method": "TeamClient.opt_outs.delete"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
+      "path": "/platform/projects/{projectId}",
+      "operationId": "deleteProject",
+      "fingerprint": "c0b6b95c2210b10394e263e55074abd788e7475146fbf2f70c5df68eb88e58cf",
+      "typescript": {
+        "status": "covered",
+        "method": "Client.projects.delete"
+      },
+      "go": {
+        "status": "covered",
+        "method": "TeamClient.Projects.Delete"
+      },
+      "python": {
+        "status": "covered",
+        "method": "AsyncClient.projects.delete"
+      },
+      "php": {
+        "status": "covered",
+        "method": "Client::projects.delete"
+      },
+      "dotnet": {
+        "status": "covered",
+        "method": "TeamClient.Projects.DeleteAsync"
+      },
+      "rust": {
+        "status": "covered",
+        "method": "TeamClient.projects.delete"
       }
     },
     {
@@ -10755,7 +10786,7 @@
       "method": "GET",
       "path": "/console/pairing/availability",
       "operationId": "getConsoleConnectionAvailability",
-      "fingerprint": "5729e0e2de4329f181efdcc086e5221e5eb1ef54af8d0397f3fb5f558dfad8d1",
+      "fingerprint": "4ed74870095a6417ed1ac58ff44d162b7e75e87ea2c99e1c8a9239a2a7916708",
       "typescript": {
         "status": "excluded",
         "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -13623,6 +13654,161 @@
       "rust": {
         "status": "covered",
         "method": "TeamClient.customers.list_pairing_links"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports",
+      "operationId": "listTeamDataExports",
+      "fingerprint": "17bbddcf7e36e420391bb590773a01230c45385903c18b1d20309519ee9b8d4f",
+      "typescript": {
+        "status": "covered",
+        "method": "Client.data.listExports"
+      },
+      "go": {
+        "status": "covered",
+        "method": "TeamClient.Data.ListExports"
+      },
+      "python": {
+        "status": "covered",
+        "method": "AsyncClient.data.list_exports"
+      },
+      "php": {
+        "status": "covered",
+        "method": "Client::data.listExports"
+      },
+      "dotnet": {
+        "status": "covered",
+        "method": "TeamClient.Data.ListExportsAsync"
+      },
+      "rust": {
+        "status": "covered",
+        "method": "TeamClient.data.list_exports"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}",
+      "operationId": "getTeamDataExport",
+      "fingerprint": "206c4d1ed645684cab1c2cca59a003868cd0a6b498d60b81a37e248ad96a1724",
+      "typescript": {
+        "status": "covered",
+        "method": "Client.data.getExport"
+      },
+      "go": {
+        "status": "covered",
+        "method": "TeamClient.Data.GetExport"
+      },
+      "python": {
+        "status": "covered",
+        "method": "AsyncClient.data.get_export"
+      },
+      "php": {
+        "status": "covered",
+        "method": "Client::data.getExport"
+      },
+      "dotnet": {
+        "status": "covered",
+        "method": "TeamClient.Data.GetExportAsync"
+      },
+      "rust": {
+        "status": "covered",
+        "method": "TeamClient.data.get_export"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
+      "operationId": "downloadTeamDataExportPart",
+      "fingerprint": "f606083ff0b8af3263b6024271ed84158c03dd761da24ad156c0dd8f5480b6db",
+      "typescript": {
+        "status": "covered",
+        "method": "Client.data.downloadPart"
+      },
+      "go": {
+        "status": "covered",
+        "method": "TeamClient.Data.DownloadPart"
+      },
+      "python": {
+        "status": "covered",
+        "method": "AsyncClient.data.download_part"
+      },
+      "php": {
+        "status": "covered",
+        "method": "Client::data.downloadPart"
+      },
+      "dotnet": {
+        "status": "covered",
+        "method": "TeamClient.Data.DownloadPartAsync"
+      },
+      "rust": {
+        "status": "covered",
+        "method": "TeamClient.data.download_part"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/inventory",
+      "operationId": "getTeamDataInventory",
+      "fingerprint": "162852c17612aecb8f47e11e7157db28b3bde432a055ae394f98286f0be8f2f6",
+      "typescript": {
+        "status": "covered",
+        "method": "Client.data.getInventory"
+      },
+      "go": {
+        "status": "covered",
+        "method": "TeamClient.Data.GetInventory"
+      },
+      "python": {
+        "status": "covered",
+        "method": "AsyncClient.data.get_inventory"
+      },
+      "php": {
+        "status": "covered",
+        "method": "Client::data.getInventory"
+      },
+      "dotnet": {
+        "status": "covered",
+        "method": "TeamClient.Data.GetInventoryAsync"
+      },
+      "rust": {
+        "status": "covered",
+        "method": "TeamClient.data.get_inventory"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/requests",
+      "operationId": "listTeamDataRightsRequests",
+      "fingerprint": "7d68fb730b4ad5a27fdd47cb6522c08ed36da4f0491cd387f63fd4211a09d2e3",
+      "typescript": {
+        "status": "covered",
+        "method": "Client.data.listRequests"
+      },
+      "go": {
+        "status": "covered",
+        "method": "TeamClient.Data.ListRequests"
+      },
+      "python": {
+        "status": "covered",
+        "method": "AsyncClient.data.list_requests"
+      },
+      "php": {
+        "status": "covered",
+        "method": "Client::data.listRequests"
+      },
+      "dotnet": {
+        "status": "covered",
+        "method": "TeamClient.Data.ListRequestsAsync"
+      },
+      "rust": {
+        "status": "covered",
+        "method": "TeamClient.data.list_requests"
       }
     },
     {
@@ -17661,7 +17847,7 @@
       "method": "POST",
       "path": "/console/quicklinks",
       "operationId": "createConsoleQuickLink",
-      "fingerprint": "7f30d0e83c229fad87db761932573cb721ed83946cd82a65abb99da951e9fd15",
+      "fingerprint": "831ce0d78f35f8d142944905662edc821497349a77cd2fb1d877db7922c0002e",
       "typescript": {
         "status": "excluded",
         "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -19270,7 +19456,7 @@
       "method": "POST",
       "path": "/platform/connections/delete",
       "operationId": "deleteConnections",
-      "fingerprint": "3f64e264ed6ab7f935c63521e49e160af679c7164f582b4f0ad380f10ad9efd1",
+      "fingerprint": "e11e93b6d605a599eb4fd4dd38220a6cb06499bf4abbefe6d0b4cc99e20f7cdb",
       "typescript": {
         "status": "covered",
         "method": "Client.connections.deleteMany"
@@ -19480,6 +19666,99 @@
       "rust": {
         "status": "covered",
         "method": "TeamClient.customers.restore"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports",
+      "operationId": "createTeamDataExport",
+      "fingerprint": "95cdb16da963c7bc8a68fe1bfb6f9c89415b93f6287c4fd474d3ff579c095c11",
+      "typescript": {
+        "status": "covered",
+        "method": "Client.data.createExport"
+      },
+      "go": {
+        "status": "covered",
+        "method": "TeamClient.Data.CreateExport"
+      },
+      "python": {
+        "status": "covered",
+        "method": "AsyncClient.data.create_export"
+      },
+      "php": {
+        "status": "covered",
+        "method": "Client::data.createExport"
+      },
+      "dotnet": {
+        "status": "covered",
+        "method": "TeamClient.Data.CreateExportAsync"
+      },
+      "rust": {
+        "status": "covered",
+        "method": "TeamClient.data.create_export"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
+      "operationId": "issueTeamDataExportDownloadLink",
+      "fingerprint": "8bb53d821c701a16e2858d1db9ae0c91691e9a705354c9a88ebaeb45e9ab2f40",
+      "typescript": {
+        "status": "covered",
+        "method": "Client.data.issueDownloadLink"
+      },
+      "go": {
+        "status": "covered",
+        "method": "TeamClient.Data.IssueDownloadLink"
+      },
+      "python": {
+        "status": "covered",
+        "method": "AsyncClient.data.issue_download_link"
+      },
+      "php": {
+        "status": "covered",
+        "method": "Client::data.issueDownloadLink"
+      },
+      "dotnet": {
+        "status": "covered",
+        "method": "TeamClient.Data.IssueDownloadLinkAsync"
+      },
+      "rust": {
+        "status": "covered",
+        "method": "TeamClient.data.issue_download_link"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/requests",
+      "operationId": "createTeamDataRightsRequest",
+      "fingerprint": "226a3c1b4f93e9acc45817ba71915f4c71584279c70b2b439efbae1bacc81ee3",
+      "typescript": {
+        "status": "covered",
+        "method": "Client.data.createRequest"
+      },
+      "go": {
+        "status": "covered",
+        "method": "TeamClient.Data.CreateRequest"
+      },
+      "python": {
+        "status": "covered",
+        "method": "AsyncClient.data.create_request"
+      },
+      "php": {
+        "status": "covered",
+        "method": "Client::data.createRequest"
+      },
+      "dotnet": {
+        "status": "covered",
+        "method": "TeamClient.Data.CreateRequestAsync"
+      },
+      "rust": {
+        "status": "covered",
+        "method": "TeamClient.data.create_request"
       }
     },
     {
@@ -22171,285 +22450,6 @@
       "rust": {
         "status": "covered",
         "method": "TeamClient.quick_link_settings.update"
-      }
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/inventory",
-      "operationId": "getTeamDataInventory",
-      "fingerprint": "04a19442833d11b5e256f2bb18ae3970067b43fa3f65050b6629145430bc5101",
-      "typescript": {
-        "status": "covered",
-        "method": "Client.data.getInventory"
-      },
-      "go": {
-        "status": "covered",
-        "method": "TeamClient.Data.GetInventory"
-      },
-      "python": {
-        "status": "covered",
-        "method": "AsyncClient.data.get_inventory"
-      },
-      "php": {
-        "status": "covered",
-        "method": "Client::data.getInventory"
-      },
-      "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Data.GetInventoryAsync"
-      },
-      "rust": {
-        "status": "covered",
-        "method": "TeamClient.data.get_inventory"
-      }
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports",
-      "operationId": "listTeamDataExports",
-      "fingerprint": "dad1e5ed432fd9afea71906cf344cd28ed2f3af6b64557be8146523d962694c6",
-      "typescript": {
-        "status": "covered",
-        "method": "Client.data.listExports"
-      },
-      "go": {
-        "status": "covered",
-        "method": "TeamClient.Data.ListExports"
-      },
-      "python": {
-        "status": "covered",
-        "method": "AsyncClient.data.list_exports"
-      },
-      "php": {
-        "status": "covered",
-        "method": "Client::data.listExports"
-      },
-      "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Data.ListExportsAsync"
-      },
-      "rust": {
-        "status": "covered",
-        "method": "TeamClient.data.list_exports"
-      }
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/exports",
-      "operationId": "createTeamDataExport",
-      "fingerprint": "683e75b921f8175a729ee4d787679cd1c82cdce705f0dd1e14ade4d2cd6f6c18",
-      "typescript": {
-        "status": "covered",
-        "method": "Client.data.createExport"
-      },
-      "go": {
-        "status": "covered",
-        "method": "TeamClient.Data.CreateExport"
-      },
-      "python": {
-        "status": "covered",
-        "method": "AsyncClient.data.create_export"
-      },
-      "php": {
-        "status": "covered",
-        "method": "Client::data.createExport"
-      },
-      "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Data.CreateExportAsync"
-      },
-      "rust": {
-        "status": "covered",
-        "method": "TeamClient.data.create_export"
-      }
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports/{exportId}",
-      "operationId": "getTeamDataExport",
-      "fingerprint": "27c8e6ccaa4e7a89c0629dd42b1f25b68fec9a3015ec1648a6379693bdb5d6c0",
-      "typescript": {
-        "status": "covered",
-        "method": "Client.data.getExport"
-      },
-      "go": {
-        "status": "covered",
-        "method": "TeamClient.Data.GetExport"
-      },
-      "python": {
-        "status": "covered",
-        "method": "AsyncClient.data.get_export"
-      },
-      "php": {
-        "status": "covered",
-        "method": "Client::data.getExport"
-      },
-      "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Data.GetExportAsync"
-      },
-      "rust": {
-        "status": "covered",
-        "method": "TeamClient.data.get_export"
-      }
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
-      "operationId": "issueTeamDataExportDownloadLink",
-      "fingerprint": "3e20f1f923a982b5363e570cd9e14c8d573b1cdbd10c315b284ce07084a23996",
-      "typescript": {
-        "status": "covered",
-        "method": "Client.data.issueDownloadLink"
-      },
-      "go": {
-        "status": "covered",
-        "method": "TeamClient.Data.IssueDownloadLink"
-      },
-      "python": {
-        "status": "covered",
-        "method": "AsyncClient.data.issue_download_link"
-      },
-      "php": {
-        "status": "covered",
-        "method": "Client::data.issueDownloadLink"
-      },
-      "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Data.IssueDownloadLinkAsync"
-      },
-      "rust": {
-        "status": "covered",
-        "method": "TeamClient.data.issue_download_link"
-      }
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
-      "operationId": "downloadTeamDataExportPart",
-      "fingerprint": "1f2836467875141fa101f8acece344e829a9748c471e405e959bbea5efc6bdd4",
-      "typescript": {
-        "status": "covered",
-        "method": "Client.data.downloadPart"
-      },
-      "go": {
-        "status": "covered",
-        "method": "TeamClient.Data.DownloadPart"
-      },
-      "python": {
-        "status": "covered",
-        "method": "AsyncClient.data.download_part"
-      },
-      "php": {
-        "status": "covered",
-        "method": "Client::data.downloadPart"
-      },
-      "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Data.DownloadPartAsync"
-      },
-      "rust": {
-        "status": "covered",
-        "method": "TeamClient.data.download_part"
-      }
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/requests",
-      "operationId": "listTeamDataRightsRequests",
-      "fingerprint": "78c9101c4b4ed53da1f4bb9562274f5882a4d619943508a8d068d793d619a4b8",
-      "typescript": {
-        "status": "covered",
-        "method": "Client.data.listRequests"
-      },
-      "go": {
-        "status": "covered",
-        "method": "TeamClient.Data.ListRequests"
-      },
-      "python": {
-        "status": "covered",
-        "method": "AsyncClient.data.list_requests"
-      },
-      "php": {
-        "status": "covered",
-        "method": "Client::data.listRequests"
-      },
-      "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Data.ListRequestsAsync"
-      },
-      "rust": {
-        "status": "covered",
-        "method": "TeamClient.data.list_requests"
-      }
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/requests",
-      "operationId": "createTeamDataRightsRequest",
-      "fingerprint": "610c5e3d0efa43e3a630e983bbb45d51c4a9de67050985a58dcab64f8548cdf1",
-      "typescript": {
-        "status": "covered",
-        "method": "Client.data.createRequest"
-      },
-      "go": {
-        "status": "covered",
-        "method": "TeamClient.Data.CreateRequest"
-      },
-      "python": {
-        "status": "covered",
-        "method": "AsyncClient.data.create_request"
-      },
-      "php": {
-        "status": "covered",
-        "method": "Client::data.createRequest"
-      },
-      "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Data.CreateRequestAsync"
-      },
-      "rust": {
-        "status": "covered",
-        "method": "TeamClient.data.create_request"
-      }
-    },
-    {
-      "family": "platform",
-      "method": "DELETE",
-      "path": "/platform/projects/{projectId}",
-      "operationId": "deleteProject",
-      "fingerprint": "10b3ab20c561c23beb299b64abdb5e9f74ae1b8e0f69c365c458f693e55d2df6",
-      "typescript": {
-        "status": "covered",
-        "method": "Client.projects.delete"
-      },
-      "go": {
-        "status": "covered",
-        "method": "TeamClient.Projects.Delete"
-      },
-      "python": {
-        "status": "covered",
-        "method": "AsyncClient.projects.delete"
-      },
-      "php": {
-        "status": "covered",
-        "method": "Client::projects.delete"
-      },
-      "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Projects.DeleteAsync"
-      },
-      "rust": {
-        "status": "covered",
-        "method": "TeamClient.projects.delete"
       }
     }
   ],

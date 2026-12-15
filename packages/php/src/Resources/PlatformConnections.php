@@ -85,17 +85,17 @@ final class PlatformConnections extends Resource
         /** @var ApiResponse<array{data:array{stopping:int}}> */
         return $this->request('POST', '/platform/connections/stop', $body, options:$options);
     }
-    /** @return ApiResponse<array{data:array{removed:true,connectionId:string}}> */
+    /** @return ApiResponse<array{data:array{removed:bool,connectionId:string,deleting?:bool,immediate?:bool,operationId?:string}}> */
     public function delete(string $connection, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<array{data:array{removed:true,connectionId:string}}> */
+        /** @var ApiResponse<array{data:array{removed:bool,connectionId:string,deleting?:bool,immediate?:bool,operationId?:string}}> */
         return $this->request('DELETE', self::path($connection), options:$options);
     }
     /** @param BatchRequest $body
-     * @return ApiResponse<array{data:array{removed:int}}> */
+     * @return ApiResponse<array{data:array{removed:int,deleting?:int,results?:list<array{connectionId:string,status:'removed'|'deleting'|'failed',operationId?:string,errorCode?:string,error?:string}>}}> */
     public function deleteMany(array $body, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<array{data:array{removed:int}}> */
+        /** @var ApiResponse<array{data:array{removed:int,deleting?:int,results?:list<array{connectionId:string,status:'removed'|'deleting'|'failed',operationId?:string,errorCode?:string,error?:string}>}}> */
         return $this->request('POST', '/platform/connections/delete', $body, options:$options);
     }
     /** @param TierQuoteRequest $body

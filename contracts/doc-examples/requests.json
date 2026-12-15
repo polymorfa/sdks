@@ -1210,7 +1210,7 @@
   "deleteConnections": {
     "body": {
       "projectId": "{{projectId}}",
-      "connectionIds": ["support-test", "orders-test"]
+      "connectionIds": ["{{connectionId1}}", "{{connectionId2}}"]
     },
     "read": {
       "fields": ["removed"]

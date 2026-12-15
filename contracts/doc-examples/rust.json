@@ -1761,14 +1761,14 @@
       }
     },
     "deleteConnections": {
-      "code": "use polymorfa_sdk::platform_connections::ConnectionBatchRequest;\nuse polymorfa_sdk::{\n    ClientOptions, Credential, MessagingRegion, RequestOptions, Result, TeamClient,\n};\n\n#[tokio::main]\nasync fn main() -> Result<()> {\n    let client = TeamClient::new(\n        Credential::team_api_key(\"{{POLYMORFA_API_KEY}}\")?,\n        ClientOptions {\n            region: MessagingRegion::Eu,\n            ..Default::default()\n        },\n    )?;\n\n    let request = ConnectionBatchRequest {\n        project_id: Some(\"{{projectId}}\".into()),\n        connection_ids: vec![\"support-test\".into(), \"orders-test\".into()],\n    };\n\n    match client\n        .connections()\n        .delete_many(&request, RequestOptions::default())\n        .await\n    {\n        Ok(response) => {\n            println!(\"Removed: {}\", response.data.data.removed);\n        }\n        Err(error) => {\n            let Some(status) = error.status else {\n                return Err(error);\n            };\n            let code = error.code.as_deref().unwrap_or(\"unknown\");\n            let request_id = error.request_id.as_deref().unwrap_or(\"none\");\n            eprintln!(\"HTTP {status} {code}: {error}\");\n            eprintln!(\"Request ID: {request_id}\");\n            std::process::exit(1);\n        }\n    }\n    Ok(())\n}\n",
+      "code": "use polymorfa_sdk::platform_connections::ConnectionBatchRequest;\nuse polymorfa_sdk::{\n    ClientOptions, Credential, MessagingRegion, RequestOptions, Result, TeamClient,\n};\n\n#[tokio::main]\nasync fn main() -> Result<()> {\n    let client = TeamClient::new(\n        Credential::team_api_key(\"{{POLYMORFA_API_KEY}}\")?,\n        ClientOptions {\n            region: MessagingRegion::Eu,\n            ..Default::default()\n        },\n    )?;\n\n    let request = ConnectionBatchRequest {\n        project_id: Some(\"{{projectId}}\".into()),\n        connection_ids: vec![\"{{connectionId1}}\".into(), \"{{connectionId2}}\".into()],\n    };\n\n    match client\n        .connections()\n        .delete_many(&request, RequestOptions::default())\n        .await\n    {\n        Ok(response) => {\n            println!(\"Removed: {}\", response.data.data.removed);\n        }\n        Err(error) => {\n            let Some(status) = error.status else {\n                return Err(error);\n            };\n            let code = error.code.as_deref().unwrap_or(\"unknown\");\n            let request_id = error.request_id.as_deref().unwrap_or(\"none\");\n            eprintln!(\"HTTP {status} {code}: {error}\");\n            eprintln!(\"Request ID: {request_id}\");\n            std::process::exit(1);\n        }\n    }\n    Ok(())\n}\n",
       "request": {
         "method": "POST",
         "path": "/platform/connections/delete",
         "query": {},
         "body": {
           "projectId": "{{projectId}}",
-          "connectionIds": ["support-test", "orders-test"]
+          "connectionIds": ["{{connectionId1}}", "{{connectionId2}}"]
         }
       }
     },
@@ -7491,17 +7491,17 @@
     }
   },
   "omitted": {
-    "createTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "createTeamDataRightsRequest": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "deleteProject": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "downloadTeamDataExportPart": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "getTeamDataExport": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "getTeamDataInventory": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "issueTeamDataExportDownloadLink": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
+    "createTeamDataExport": "TeamClient has no data",
+    "createTeamDataRightsRequest": "TeamClient has no data",
+    "deleteProject": "TeamClient.projects.delete is not in the published crate",
+    "downloadTeamDataExportPart": "TeamClient has no data",
+    "getTeamDataExport": "TeamClient has no data",
+    "getTeamDataInventory": "TeamClient has no data",
+    "issueTeamDataExportDownloadLink": "TeamClient has no data",
     "listAudiences": "TeamClient.audiences.list reads `data` as an object, but the API returns a list, so every successful response fails with invalid_response.",
     "listCampaignEvents": "TeamClient.campaigns.events reads `data` as an object, but the API returns a list, so every successful response fails with invalid_response.",
     "listOptOuts": "TeamClient.opt_outs.list reads `data` as an object, but the API returns a list, so every successful response fails with invalid_response.",
-    "listTeamDataExports": "Added in PMFA-756; example programs regenerate after this SDK release is published.",
-    "listTeamDataRightsRequests": "Added in PMFA-756; example programs regenerate after this SDK release is published."
+    "listTeamDataExports": "TeamClient has no data",
+    "listTeamDataRightsRequests": "TeamClient has no data"
   }
 }

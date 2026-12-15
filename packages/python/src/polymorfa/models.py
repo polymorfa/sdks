@@ -751,8 +751,11 @@ class ConnectionStopping(TypedDict):
 
 
 class ConnectionRemoved(TypedDict):
-    removed: Literal[True]
+    removed: bool
     connectionId: str
+    deleting: NotRequired[bool]
+    immediate: NotRequired[bool]
+    operationId: NotRequired[str]
 
 
 class InspectorClaimReleased(TypedDict):

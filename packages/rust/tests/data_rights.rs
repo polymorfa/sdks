@@ -90,7 +90,7 @@ async fn data_rights_and_project_delete() {
         client.data().create_request(
             &CreateDataRightsRequest {
                 request_type: "rectification".into(),
-                jurisdiction: "gdpr".into(),
+                jurisdiction: Some("gdpr".into()),
                 details: "Fix name".into(),
                 locale: None,
             },

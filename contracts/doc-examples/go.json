@@ -1640,19 +1640,6 @@
         "idempotencyKey": false
       }
     },
-    "deleteConnections": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Connections().DeleteMany(ctx, polymorfa.ConnectionBatchRequest{\n\t\tProjectID:     \"{{projectId}}\",\n\t\tConnectionIDs: []string{\"support-test\", \"orders-test\"},\n\t})\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfmt.Println(\"Removed:\", response.Data.Data.Removed)\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/connections/delete",
-        "query": {},
-        "body": {
-          "projectId": "{{projectId}}",
-          "connectionIds": ["support-test", "orders-test"]
-        },
-        "idempotencyKey": false
-      }
-    },
     "deleteFlow": {
       "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewProjectClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t}, \"{{projectId}}\")\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Flows().Delete(ctx, \"{{flowId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfmt.Println(\"OK:\", response.Data.OK)\n}\n",
       "request": {
@@ -1752,24 +1739,6 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/optouts/+12025550123",
-        "query": {},
-        "idempotencyKey": false
-      }
-    },
-    "deletePlatformConnection": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Connections().Delete(ctx, \"{{connectionId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tresult := response.Data.Data\n\tfmt.Println(\"Connection ID:\", result.ConnectionID)\n\tfmt.Println(\"Removed:\", result.Removed)\n}\n",
-      "request": {
-        "method": "DELETE",
-        "path": "/platform/connections/{{connectionId}}",
-        "query": {},
-        "idempotencyKey": false
-      }
-    },
-    "deletePlatformConnection--899fbfffbd": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Connections().Delete(ctx, \"{{connectionId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tresult := response.Data.Data\n\tfmt.Println(\"Connection ID:\", result.ConnectionID)\n\tfmt.Println(\"Removed:\", result.Removed)\n}\n",
-      "request": {
-        "method": "DELETE",
-        "path": "/platform/connections/{{connectionId}}",
         "query": {},
         "idempotencyKey": false
       }
@@ -7261,6 +7230,9 @@
     "createAudienceUploadUrl": "the SDK sends the body null and the case has none",
     "createTeamDataExport": "*polymorfa.TeamClient has no method Data",
     "createTeamDataRightsRequest": "*polymorfa.TeamClient has no method Data",
+    "deleteConnections": "the SDK sends the request to eu.messaging.polymorfa.com, not eu.platform.polymorfa.com",
+    "deletePlatformConnection": "the SDK sends the request to eu.messaging.polymorfa.com, not eu.platform.polymorfa.com",
+    "deletePlatformConnection--899fbfffbd": "the SDK sends the request to eu.messaging.polymorfa.com, not eu.platform.polymorfa.com",
     "deleteProject": "*polymorfa.Projects has no method Delete",
     "downloadTeamDataExportPart": "*polymorfa.TeamClient has no method Data",
     "getMediaUrl": "the SDK decodes data as a JSON object and the API returns another type, so the call always fails: The Polymorfa API returned invalid JSON.",

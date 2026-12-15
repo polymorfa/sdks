@@ -22,17 +22,18 @@ type DataInventory struct {
 }
 
 type DataExportPart struct {
-	ID            string  `json:"id"`
-	JobID         string  `json:"jobId"`
-	Region        string  `json:"region"`
-	Status        string  `json:"status"`
-	ByteSize      *int64  `json:"byteSize"`
-	ContentSHA256 *string `json:"contentSha256"`
-	RecordCount   int     `json:"recordCount"`
-	DownloadCount int     `json:"downloadCount"`
-	FailureCode   *string `json:"failureCode"`
-	ReadyAt       *string `json:"readyAt"`
-	ExpiresAt     string  `json:"expiresAt"`
+	ID            string           `json:"id"`
+	JobID         string           `json:"jobId"`
+	Region        string           `json:"region"`
+	Status        string           `json:"status"`
+	ByteSize      *int64           `json:"byteSize"`
+	ContentSHA256 *string          `json:"contentSha256"`
+	RecordCount   int              `json:"recordCount"`
+	FileManifest  []map[string]any `json:"fileManifest"`
+	DownloadCount int              `json:"downloadCount"`
+	FailureCode   *string          `json:"failureCode"`
+	ReadyAt       *string          `json:"readyAt"`
+	ExpiresAt     string           `json:"expiresAt"`
 }
 
 type DataExportJob struct {
@@ -93,7 +94,7 @@ type DataRightsRequestList struct {
 
 type CreateDataRightsRequest struct {
 	RequestType  string `json:"requestType"`
-	Jurisdiction string `json:"jurisdiction"`
+	Jurisdiction string `json:"jurisdiction,omitempty"`
 	Details      string `json:"details"`
 	Locale       string `json:"locale,omitempty"`
 }

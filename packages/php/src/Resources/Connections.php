@@ -53,11 +53,11 @@ final class Connections extends Resource
     }
     /**
  *
- * @return ApiResponse<array{data:array{removed:true,connectionId:string}}> */
+ * @return ApiResponse<array{data:array{removed:bool,connectionId:string,deleting?:bool,immediate?:bool,operationId?:string}}> */
     public function delete(string $connection, ?RequestOptions $options = null): ApiResponse
     {
         $this->server();
-        /** @var ApiResponse<array{data:array{removed:true,connectionId:string}}> */
+        /** @var ApiResponse<array{data:array{removed:bool,connectionId:string,deleting?:bool,immediate?:bool,operationId?:string}}> */
         return $this->request('DELETE', '/platform/connections/' . self::segment($connection), options: $options);
     }
     /**

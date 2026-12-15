@@ -185,6 +185,12 @@ pub struct ConnectionStopResult {
 #[serde(rename_all = "camelCase")]
 pub struct ConnectionRemoveResult {
     pub removed: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub deleting: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub immediate: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
     pub connection_id: String,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]

@@ -39,9 +39,9 @@ internal static class DataRightsTests
             var reqs = (await c.Data.ListRequestsAsync()).Data.Data;
             ResourceTests.Equal(reqs.GetProperty("items").GetArrayLength(), 0);
         });
-        await BillingTests.Team("POST", "/platform/data/requests", """{"requestType":"rectification","jurisdiction":"gdpr","details":"Fix"}""", """{"success":true,"data":{"id":"req-1","status":"open"}}""", async c =>
+        await BillingTests.Team("POST", "/platform/data/requests", """{"requestType":"rectification","details":"Fix","jurisdiction":"gdpr"}""", """{"success":true,"data":{"id":"req-1","status":"open"}}""", async c =>
         {
-            var created = (await c.Data.CreateRequestAsync(new("rectification", "gdpr", "Fix"))).Data.Data;
+            var created = (await c.Data.CreateRequestAsync(new("rectification", "Fix", "gdpr"))).Data.Data;
             ResourceTests.Equal(created.GetProperty("id").GetString(), "req-1");
         });
         await BillingTests.Team("DELETE", "/platform/projects/proj-1", null, """{"success":true,"data":{"commandId":"cmd-1","operationId":"op-1","status":"deleting","connectionsQueued":2}}""", async c =>

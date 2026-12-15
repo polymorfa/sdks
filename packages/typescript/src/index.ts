@@ -1054,6 +1054,7 @@ export type {
   ProjectWithStats,
   SecurityIncident,
   SecurityIncidentAcknowledgement,
+  ConnectionBatchRemoveItemResult,
   ConnectionBatchRemoveResult,
   ConnectionBatchRequest,
   ConnectionBatchStopResult,

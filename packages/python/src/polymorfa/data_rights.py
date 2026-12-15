@@ -27,7 +27,7 @@ DataRightsRequestType = Literal[
 
 class CreateDataRightsRequest(TypedDict):
     requestType: DataRightsRequestType
-    jurisdiction: DataRightsJurisdiction
+    jurisdiction: NotRequired[DataRightsJurisdiction]
     details: str
     locale: NotRequired[DataRightsLocale]
 

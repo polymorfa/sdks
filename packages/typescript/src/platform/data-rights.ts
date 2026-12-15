@@ -22,7 +22,7 @@ export type DataExportStatus =
   "queued" | "building" | "ready" | "partial" | "failed" | "expired";
 
 export type DataExportPartStatus =
-  "pending" | "building" | "ready" | "failed" | "expired";
+  "queued" | "building" | "ready" | "failed" | "expired";
 
 export interface DataInventory {
   readonly scope: "team";
@@ -40,6 +40,7 @@ export interface DataExportPart {
   readonly byteSize: number | null;
   readonly contentSha256: string | null;
   readonly recordCount: number;
+  readonly fileManifest: readonly Record<string, unknown>[];
   readonly downloadCount: number;
   readonly failureCode: string | null;
   readonly readyAt: string | null;
@@ -48,7 +49,7 @@ export interface DataExportPart {
 
 export interface DataExportJob {
   readonly id: string;
-  readonly scope: "team";
+  readonly scope: "account" | "team";
   readonly userId: string;
   readonly teamId: string | null;
   readonly status: DataExportStatus;
@@ -74,7 +75,7 @@ export interface DataExportDownloadLink {
 
 export interface DataRightsRequest {
   readonly id: string;
-  readonly scope: "team";
+  readonly scope: "account" | "team";
   readonly userId: string;
   readonly teamId: string | null;
   readonly requestType: DataRightsRequestType;
@@ -96,7 +97,7 @@ export interface CreateDataExportRequest {
 
 export interface CreateDataRightsRequest {
   readonly requestType: DataRightsRequestType;
-  readonly jurisdiction: DataRightsJurisdiction;
+  readonly jurisdiction?: DataRightsJurisdiction;
   readonly details: string;
   readonly locale?: DataRightsLocale;
 }

@@ -81,7 +81,7 @@ final class DataRights extends PlatformResource
     }
 
     /**
-     * @param array{requestType:string,jurisdiction:string,details:string,locale?:string} $body
+     * @param array{requestType:string,jurisdiction?:string,details:string,locale?:string} $body
      * @return ApiResponse<array<string,mixed>>
      */
     public function createRequest(array $body, ?RequestOptions $options = null): ApiResponse

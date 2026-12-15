@@ -28,7 +28,8 @@ pub struct CreateDataExportRequest {
 #[serde(rename_all = "camelCase")]
 pub struct CreateDataRightsRequest {
     pub request_type: String,
-    pub jurisdiction: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub jurisdiction: Option<String>,
     pub details: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub locale: Option<String>,

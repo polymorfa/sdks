@@ -20,7 +20,7 @@ public sealed record NewChatCapping(bool? Enabled, bool Pacing, string? Status, 
 public sealed record PlatformConnection([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string ProjectId, string ConnectionId, string? Name, string? Phone, string? Platform, bool IsBusiness, bool TestMode, string? TierOverride, string Status, string? StatusReason, long MessageCount, long? LastActiveAt, long? PaidUntil, ConnectionCustomer? Customer, ConnectionClaim Claim, ConnectionInspector Inspector);
 public sealed record ConnectionStartResult(bool Starting, string ConnectionId);
 public sealed record ConnectionStopResult(bool Stopping, string ConnectionId);
-public sealed record ConnectionRemoveResult(bool Removed, string ConnectionId);
+public sealed record ConnectionRemoveResult(bool Removed, string ConnectionId, bool? Deleting = null, bool? Immediate = null, string? OperationId = null);
 public sealed record PairCodeRequest(string Phone);
 public sealed record PairCode(string Code);
 public sealed record QrCode(string? Qr, string? Event);

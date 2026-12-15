@@ -4,7 +4,7 @@ namespace Polymorfa.Sdk;
 
 public sealed record ProjectDeletionAccepted(string CommandId, string OperationId, string Status, int ConnectionsQueued);
 public sealed record CreateDataExportRequest(string? Locale = null);
-public sealed record CreateDataRightsRequest(string RequestType, string Jurisdiction, string Details, string? Locale = null);
+public sealed record CreateDataRightsRequest(string RequestType, string Details, string? Jurisdiction = null, string? Locale = null);
 
 public sealed class DataRightsResource : Resource
 {
