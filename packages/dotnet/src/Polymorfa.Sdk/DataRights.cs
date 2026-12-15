@@ -36,7 +36,7 @@ public sealed class DataRightsResource : Resource
             "application/zip",
             new[] { new KeyValuePair<string, string>("token", token) }
         ).ConfigureAwait(false);
-        var bytes = await opened.Response.Content.ReadAsByteArrayAsync(options.CancellationToken).ConfigureAwait(false);
+        var bytes = await Http.ReadBytesAsync(opened.Response, options, opened.Metadata).ConfigureAwait(false);
         return new(bytes, opened.Metadata);
     }
 

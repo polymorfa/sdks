@@ -49,6 +49,55 @@ internal static class DataRightsTests
             var deleted = (await c.Projects.DeleteAsync("proj-1")).Data.Data;
             ResourceTests.Equal(deleted.Status, "deleting");
         });
+        using var stalledClient = new TeamClient(Credential.TeamApiKey("pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k"), new ClientOptions
+        {
+            BaseUrl = new Uri("https://api.polymorfa.test"),
+            TransportHandler = new StalledZipHandler(),
+        });
+        var timedOut = false;
+        try
+        {
+            await stalledClient.Data.DownloadPartAsync("exp-1", "part-1", "tok", new RequestOptions { Timeout = TimeSpan.FromMilliseconds(50) });
+        }
+        catch (PolymorfaTimeoutException)
+        {
+            timedOut = true;
+        }
+        ResourceTests.Equal(timedOut, true);
         Console.WriteLine("PASS data rights and project deletion");
+    }
+
+    private sealed class StalledZipHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new StalledContent() });
+    }
+
+    private sealed class StalledContent : HttpContent
+    {
+        protected override Task SerializeToStreamAsync(Stream stream, System.Net.TransportContext? context) => Task.Delay(Timeout.InfiniteTimeSpan);
+        protected override Task SerializeToStreamAsync(Stream stream, System.Net.TransportContext? context, CancellationToken cancellationToken)
+            => Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+        protected override Task<Stream> CreateContentReadStreamAsync(CancellationToken cancellationToken) => Task.FromResult<Stream>(new StalledStream());
+        protected override bool TryComputeLength(out long length) { length = 0; return false; }
+    }
+
+    private sealed class StalledStream : Stream
+    {
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => 0;
+        public override long Position { get => 0; set => throw new NotSupportedException(); }
+        public override void Flush() { }
+        public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken).ConfigureAwait(false);
+            return 0;
+        }
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
     }
 }

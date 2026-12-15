@@ -2,7 +2,7 @@ import asyncio
 
 import httpx
 
-from polymorfa import AsyncClient, Credential
+from polymorfa import AsyncClient, ConnectionError, Credential, TimeoutError
 
 KEY = Credential("team_api_key", "pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k")
 
@@ -85,3 +85,44 @@ async def _run_data_rights_and_project_delete():
         ("POST", "/platform/data/requests"),
         ("DELETE", "/platform/projects/proj-1"),
     ]
+
+
+class _FailingStream(httpx.AsyncByteStream):
+    def __init__(self, exc: Exception) -> None:
+        self._exc = exc
+
+    async def __aiter__(self):
+        raise self._exc
+        yield b""  # pragma: no cover
+
+    async def aclose(self) -> None:
+        return None
+
+
+def test_download_part_translates_body_errors():
+    asyncio.run(_run_download_part_body_errors())
+
+
+async def _run_download_part_body_errors():
+    for exc, expected in [
+        (httpx.ReadTimeout("body timed out"), TimeoutError),
+        (httpx.ReadError("stream reset"), ConnectionError),
+    ]:
+        transport = httpx.MockTransport(
+            lambda _req, e=exc: httpx.Response(
+                200,
+                headers={"content-type": "application/zip", "x-request-id": "req_dl"},
+                stream=_FailingStream(e),
+            )
+        )
+        async with AsyncClient(
+            KEY,
+            base_url="https://api.polymorfa.test",
+            http_transport=transport,
+        ) as client:
+            try:
+                await client.data.download_part("exp-1", "part-1", "tok")
+                raise AssertionError("expected translated SDK error")
+            except expected as err:
+                assert err.metadata is not None
+                assert err.metadata.request_id == "req_dl"

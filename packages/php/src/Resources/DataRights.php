@@ -34,7 +34,7 @@ final class DataRights extends PlatformResource
     public function createExport(array $body = [], ?RequestOptions $options = null): ApiResponse
     {
         /** @var ApiResponse<array<string,mixed>> */
-        return $this->request('POST', $this->prefix.'/exports', $body, options: $options);
+        return $this->request('POST', $this->prefix.'/exports', $body === [] ? null : $body, options: $options);
     }
 
     /** @return ApiResponse<array<string,mixed>> */

@@ -98,7 +98,8 @@ class DataRights(PlatformResource):
             accept="application/zip, application/octet-stream",
         )
         try:
-            data = await response.aread()
+            await self._transport._read_body(response, metadata)
+            data = response.content
         finally:
             await response.aclose()
         return ApiResponse(data=data, metadata=metadata)
