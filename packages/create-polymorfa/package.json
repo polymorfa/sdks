@@ -1,7 +1,7 @@
 {
   "name": "create-polymorfa",
   "version": "0.1.0",
-  "description": "Create a TypeScript WhatsApp bot or AI agent with Next.js, Express or Hono",
+  "description": "Scaffold WhatsApp bots and AI agents with the TypeScript, Go, Python, PHP, Rust and .NET SDKs",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -32,6 +32,7 @@
     "prepack": "npm run build",
     "typecheck": "tsc -p tsconfig.build.json --noEmit",
     "test": "vitest run --root ../.. packages/create-polymorfa/test",
+    "test:native": "node test/native.mjs",
     "test:packed": "node test/packed.mjs"
   },
   "dependencies": {

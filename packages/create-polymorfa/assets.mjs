@@ -1,5 +1,5 @@
 // Only these reviewed files may enter the tarball. Never crawl a developer's app.
-import { readFileSync, writeFileSync, chmodSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, chmodSync } from "node:fs";
 const app = "../../examples/nextjs-whatsapp-ai-agent/";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const files = [
@@ -45,3 +45,14 @@ for (const name of ["express", "hono", "bot", "demo", "doctor"])
   assets[name] = read("templates/" + name + ".ts.txt");
 writeFileSync("dist/assets.json", JSON.stringify(assets));
 chmodSync("dist/cli.js", 0o755);
+
+const native = {};
+for (const language of ["go", "python", "php", "rust", "dotnet"]) {
+  const dir = "templates/" + language + "/";
+  for (const file of readdirSync(dir, { recursive: true })) {
+    if (!file.endsWith(".txt")) continue;
+    const path = file.replaceAll("\\", "/").slice(0, -4);
+    native[language + "/" + path] = read(dir + file);
+  }
+}
+writeFileSync("dist/native.json", JSON.stringify(native));

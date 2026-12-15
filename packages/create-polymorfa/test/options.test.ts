@@ -90,3 +90,30 @@ it("does not write through directory symlinks", () => {
   symlinkSync(temp(), link, "junction");
   expect(() => writeProject(link, { "README.md": "new" })).toThrow();
 });
+
+it.each(["typescript", "go", "python", "php", "rust", "dotnet"])(
+  "accepts the %s SDK",
+  (language) => {
+    expect(
+      parse([
+        "project",
+        "-l",
+        language,
+        "--template",
+        "agent",
+        "--region",
+        "br",
+        "-y",
+      ]),
+    ).toMatchObject({ language, template: "agent", region: "br" });
+  },
+);
+it.each(
+  [
+    ["--language", "java"],
+    ["-l", "python", "--stack", "hono"],
+    ["-l", "rust", "-p", "npm"],
+  ].map((args) => ({ args })),
+)("rejects incompatible choices $args", ({ args }) => {
+  expect(() => parse(args)).toThrow();
+});

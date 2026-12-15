@@ -1,3 +1,8 @@
+import { crc32 } from "node:zlib";
+// Synthetic SDK fixture, never sent over the network.
+const fixture = Buffer.alloc(24);
+fixture.writeUInt32BE(crc32(fixture.subarray(0, 20)), 20);
+const fixtureKey = "pmfa_pt_" + fixture.toString("base64url");
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -106,7 +111,7 @@ it("allows a single lease owner and rejects stale writes in Redis", async () => 
 it("runs the production route through OpenAI and Polymorfa HTTP fixtures with durable deduplication", async () => {
   const env = {
     POLYMORFA_REGION: "eu",
-    POLYMORFA_API_KEY: "fake",
+    POLYMORFA_API_KEY: fixtureKey,
     POLYMORFA_CONNECTION_ID: "shop",
     POLYMORFA_WEBHOOK_SECRET: "test-secret",
     NODE_ENV: "production",

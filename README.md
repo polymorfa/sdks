@@ -9,7 +9,7 @@ WhatsApp numbers, send and receive messages, handle calls and run campaigns.
 
 ## Start a WhatsApp project
 
-[create-polymorfa](packages/create-polymorfa) asks for a TypeScript stack, reply mode, region and package manager. Choose Next.js, Express or Hono, then try a signed message locally without credentials.
+[create-polymorfa](packages/create-polymorfa) scaffolds a WhatsApp bot or AI agent in TypeScript, Go, Python, PHP, Rust or C# (.NET). Choose a region, then try a signed message locally without credentials.
 
 ## WhatsApp integrations
 

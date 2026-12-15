@@ -1,3 +1,4 @@
+import { MessagingClient } from "@polymorfa/sdk";
 import type { Messaging } from "./config";
 
 export async function sendText(
@@ -7,24 +8,22 @@ export async function sendText(
   key: string,
   signal: AbortSignal,
 ) {
-  const response = await fetch(client.base + "/messages/send", {
-    method: "POST",
-    redirect: "error",
-    signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
-    headers: {
-      ...client.headers,
-      "Content-Type": "application/json",
-      "Idempotency-Key": key,
+  const sdk = new MessagingClient({
+    credential: {
+      type: client.key.startsWith("pmfa_pt_") ? "projectToken" : "apiKey",
+      value: client.key,
     },
-    body: JSON.stringify({ conversation: { id }, content: { text } }),
+    region: client.region,
   });
-  if (!response.ok) throw new Error("Message delivery failed");
-  const result = await response.json();
-  if (
-    result?.success !== true ||
-    typeof result.data?.id !== "string" ||
-    !result.data.id
-  )
+  const response = await sdk.messages.send(
+    client.connection,
+    {
+      conversation: { id },
+      content: { text },
+    },
+    { idempotencyKey: key, signal, timeoutMs: 8000, maxNetworkRetries: 0 },
+  );
+  if (response.data.success !== true || !response.data.data?.id)
     throw new Error("Missing send receipt");
 }
 

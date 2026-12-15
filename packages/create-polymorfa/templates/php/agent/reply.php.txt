@@ -1,0 +1,21 @@
+<?php
+declare(strict_types=1);
+const AGENT=true;
+function reply(string $text): string {
+    $http=new GuzzleHttp\Client(['timeout'=>10,'allow_redirects'=>false]);
+    $tool=json_decode(file_get_contents('tool.json'));
+    $messages=[['role'=>'system','content'=>'Reply briefly in the user language. Use utc_time for current time.'],['role'=>'user','content'=>$text]];
+    for ($i=0;$i<3;$i++) {
+        $res=$http->post('https://api.openai.com/v1/chat/completions',[
+            'headers'=>['Authorization'=>'Bearer '.setting('OPENAI_API_KEY')],
+            'json'=>['model'=>setting('OPENAI_MODEL')?:'gpt-4.1-mini','tools'=>[$tool],'messages'=>$messages,'max_completion_tokens'=>500,'parallel_tool_calls'=>false]
+        ]);
+        $msg=json_decode((string)$res->getBody(),true)['choices'][0]['message'];
+        $calls=$msg['tool_calls']??[];
+        if (!$calls && !empty($msg['content'])) return $msg['content'];
+        if (count($calls)!==1 || $calls[0]['function']['name']!=='utc_time') break;
+        $messages[]=$msg;
+        $messages[]=['role'=>'tool','tool_call_id'=>$calls[0]['id'],'content'=>gmdate('c')];
+    }
+    throw new RuntimeException('No answer');
+}

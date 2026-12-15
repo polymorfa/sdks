@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+use Polymorfa\RequestOptions;
+chdir(dirname(__DIR__));
+require 'webhook.php';
+if ($_SERVER['REQUEST_METHOD']!=='POST' || parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH)!=='/api/webhooks/polymorfa') {
+    http_response_code(404);
+    exit;
+}
+$body=file_get_contents('php://input',false,null,0,2097153);
+if (strlen($body)>2097152) { http_response_code(413); exit; }
+$dev=PHP_SAPI==='cli-server' && getenv('POLYMORFA_DEV')==='1';
+try {
+    $client=configure($dev);
+    $connection=setting('POLYMORFA_CONNECTION_ID');
+    if (!is_dir('.receipts')) @mkdir('.receipts',0700);
+    $send=function($id,$text,$key) use ($connection,$client) {
+        $client->messages->send($connection,[
+            'conversation'=>['id'=>$id], 'content'=>['text'=>reply($text)]
+        ],new RequestOptions(idempotencyKey:$key));
+    };
+    http_response_code(receive($body,$_SERVER['HTTP_X_WEBHOOK_SIGNATURE']??'',$_SERVER['HTTP_POLYMORFA_LOCAL_SIGNATURE']??null,
+        $dev,setting('POLYMORFA_WEBHOOK_SECRET'),$connection,'.receipts',$send));
+} catch (Throwable) { http_response_code(503); }

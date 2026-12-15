@@ -19,6 +19,7 @@
     "@ai-sdk/openai": "^4.0.134",
     "@fontsource-variable/manrope": "^5.3.2",
     "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@polymorfa/sdk": "0.1.0",
     "@upstash/redis": "^1.41.1",
     "ai": "^7.1.5",
     "next": "^16.5.1",

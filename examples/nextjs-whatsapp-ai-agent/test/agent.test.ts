@@ -1,3 +1,8 @@
+import { crc32 } from "node:zlib";
+// Synthetic SDK fixture, never sent over the network.
+const fixture = Buffer.alloc(24);
+fixture.writeUInt32BE(crc32(fixture.subarray(0, 20)), 20);
+const fixtureKey = "pmfa_pt_" + fixture.toString("base64url");
 import { afterEach, expect, it, vi } from "vitest";
 import { MockLanguageModelV4 } from "ai/test";
 import { reply } from "../lib/agent";
@@ -29,7 +34,7 @@ const answer = {
 };
 const env = {
   POLYMORFA_REGION: "br",
-  POLYMORFA_API_KEY: "test",
+  POLYMORFA_API_KEY: fixtureKey,
   POLYMORFA_CONNECTION_ID: "sales team",
 };
 const client = configuration(env).messaging!;
@@ -67,18 +72,21 @@ it.each(["br", "eu"])(
       new AbortController().signal,
     );
     const [url, init] = fetch.mock.calls[0];
-    expect(url).toBe(
+    expect(String(url)).toBe(
       "https://" +
         region +
         ".messaging.polymorfa.com/messaging/sales%20team/messages/send",
     );
-    expect(init).toMatchObject({
+    expect({
+      ...init,
+      headers: Object.fromEntries(new Headers(init?.headers)),
+    }).toMatchObject({
       method: "POST",
       redirect: "error",
       headers: {
-        Authorization: "Bearer test",
-        "Polymorfa-Version": "2026-09-22",
-        "Idempotency-Key": "key",
+        authorization: "Bearer " + fixtureKey,
+        "polymorfa-version": "2026-09-22",
+        "idempotency-key": "key",
       },
     });
     expect(JSON.parse(String(init?.body))).toEqual({

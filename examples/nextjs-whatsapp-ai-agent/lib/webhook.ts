@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { verifyWebhookSignature } from "@polymorfa/sdk";
 import { z } from "zod";
 
 const event = z.looseObject({
@@ -29,10 +29,7 @@ export function verifySignature(
 ) {
   if (!secret?.trim() || !signature || !/^[a-f0-9]{64}$/.test(signature))
     return false;
-  return timingSafeEqual(
-    createHmac("sha256", secret).update(body).digest(),
-    Buffer.from(signature, "hex"),
-  );
+  return verifyWebhookSignature(body, signature, secret);
 }
 
 /** Verify the exact bytes before attempting UTF-8 decoding or JSON parsing. */
@@ -73,15 +70,19 @@ export async function readDelivery(
       !localSecret ||
       !match ||
       Math.abs(Math.floor(Date.now() / 1000) - Number(match[1])) > 300 ||
-      !verifySignature(
+      !(await verifySignature(
         Buffer.concat([Buffer.from(match[1] + "."), bytes]),
         match[2]!,
         localSecret,
-      )
+      ))
     )
       return new Response(null, { status: 401 });
   } else if (
-    !verifySignature(bytes, request.headers.get("x-webhook-signature"), secret)
+    !(await verifySignature(
+      bytes,
+      request.headers.get("x-webhook-signature"),
+      secret,
+    ))
   ) {
     return new Response(null, { status: 401 });
   }

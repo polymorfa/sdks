@@ -1,0 +1,129 @@
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using Polymorfa.Sdk;
+
+var mode = args.FirstOrDefault() ?? "start";
+if (mode == "demo")
+{
+    var body = File.ReadAllBytes("demo.json");
+    var signature = Convert.ToHexString(HMACSHA256.HashData("demo"u8, body)).ToLowerInvariant();
+    var dir = Directory.CreateTempSubdirectory();
+    var count = 0;
+    async Task Simulate(string id, string text, string key)
+    {
+        if (id != "123" || text != "/ping" || key.Length != 64) throw new InvalidDataException();
+        if (!Reply.Agent && await Reply.Generate(text, CancellationToken.None) != "Pong!") throw new InvalidDataException();
+        count++;
+    }
+    try
+    {
+        foreach (var data in new[] { body.Append((byte)32).ToArray(), body, body })
+        {
+            int code = await Receive(data, signature, null, "demo", "demo", dir.FullName, Simulate);
+            if (code != (data.Length == body.Length ? 200 : 401)) throw new InvalidDataException();
+        }
+        if (count != 1) throw new InvalidDataException();
+        Console.WriteLine(".NET SDK: signature verified, tampering rejected, 2 deliveries, 1 simulated reply");
+    }
+    finally { dir.Delete(true); }
+    return;
+}
+if (mode is not ("dev" or "doctor" or "start")) throw new ArgumentException("Use demo, doctor, dev or start");
+if (mode != "start" && File.Exists(".env.local"))
+{
+    foreach (var line in File.ReadLines(".env.local"))
+    {
+        var pair = line.Split('=', 2);
+        if (pair.Length == 2 && Regex.IsMatch(pair[0], "^(POLYMORFA|OPENAI)_[A-Z_]+$") && Environment.GetEnvironmentVariable(pair[0]) == null)
+            Environment.SetEnvironmentVariable(pair[0], pair[1].Trim());
+    }
+}
+static string Required(string name) => Environment.GetEnvironmentVariable(name)?.Trim() is { Length: > 0 } value
+    ? value : throw new InvalidOperationException("Missing " + name);
+var region = Required("POLYMORFA_REGION");
+if (region is not ("eu" or "br")) throw new InvalidOperationException("Invalid region");
+var connection = Required("POLYMORFA_CONNECTION_ID");
+var secret = mode == "start" ? Required("POLYMORFA_WEBHOOK_SECRET") : Environment.GetEnvironmentVariable("POLYMORFA_WEBHOOK_SECRET") ?? "";
+if (Reply.Agent) Required("OPENAI_API_KEY");
+var key = Required("POLYMORFA_API_KEY");
+using var client = new MessagingClient(key.StartsWith("pmfa_pt_", StringComparison.Ordinal) ? Credential.ProjectToken(key) : Credential.TeamApiKey(key), new ClientOptions { Region = region });
+if (mode == "doctor") { Console.WriteLine("Configuration ready"); return; }
+
+Directory.CreateDirectory(".receipts");
+var builder = WebApplication.CreateBuilder();
+builder.WebHost.ConfigureKestrel(server => server.Limits.MaxRequestBodySize = 2 << 20);
+var app = builder.Build();
+app.MapPost("/api/webhooks/polymorfa", async (HttpRequest request, CancellationToken ct) =>
+{
+    using var body = new MemoryStream();
+    await request.Body.CopyToAsync(body, ct);
+    using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+    timeout.CancelAfter(TimeSpan.FromSeconds(25));
+    var code = await Receive(body.ToArray(), request.Headers["X-Webhook-Signature"].ToString(),
+        request.Headers["Polymorfa-Local-Signature"].FirstOrDefault(), secret, connection, ".receipts",
+        async (id, text, receipt) =>
+        {
+            var answer = await Reply.Generate(text, timeout.Token);
+            await client.Messages.SendAsync(connection,
+                new SendMessageRequest(new ConversationReference(Id: id), new TextContent(answer)),
+                new RequestOptions { IdempotencyKey = receipt, CancellationToken = timeout.Token });
+        });
+    return Results.StatusCode(code);
+});
+app.Run("http://127.0.0.1:3000");
+
+async Task<int> Receive(byte[] raw, string signature, string? local, string signingKey, string account, string root,
+    Func<string, string, string, Task> send)
+{
+    if (local != null)
+    {
+        var m = Regex.Match(local, @"^t=([0-9]{1,12}),v1=([a-f0-9]{64})\z");
+        if (mode != "dev" || !m.Success || Math.Abs(DateTimeOffset.UtcNow.ToUnixTimeSeconds() - long.Parse(m.Groups[1].Value)) > 300 ||
+            !File.Exists("local-forwarding.secret")) return 401;
+        var signed = Encoding.ASCII.GetBytes(m.Groups[1].Value + ".").Concat(raw).ToArray();
+        if (!Webhooks.VerifySignature(signed, m.Groups[2].Value, File.ReadAllText("local-forwarding.secret").Trim())) return 401;
+    }
+    else if (signingKey == "" || !Webhooks.VerifySignature(raw, signature, signingKey)) return 401;
+    try
+    {
+        var data = JsonNode.Parse(raw);
+        if (data == null) return 400;
+        var events = new List<JsonNode?> { data };
+        if ((string?)data["object"] == "event_batch")
+        {
+            if ((int?)data["version"] != 1 || data["events"] is not JsonArray batch || batch.Count is < 1 or > 100) return 400;
+            events = batch.ToList();
+        }
+        foreach (var item in events)
+        {
+            if (item == null || new[] { "id", "connection", "event" }.Any(k => string.IsNullOrEmpty((string?)item[k]))) return 400;
+            if ((string?)item["event"] != "message.received" || (string?)item["connection"] != account) continue;
+            var p = item["payload"];
+            if (p == null || (string?)p["type"] != "text" || (bool?)p["fromMe"] == true || (bool?)p["unavailable"] == true ||
+                ((bool?)p["isGroup"] ?? (p["conversation"]?["sender"] != null))) continue;
+            string? id = (string?)p["conversation"]?["id"], text = (string?)p["text"];
+            if (id == null || !Regex.IsMatch(id, @"^[1-9][0-9]{0,18}\z") || string.IsNullOrWhiteSpace(text) || text.Length > 16000) return 400;
+            var receipt = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(account + "\n" + (string?)item["id"]))).ToLowerInvariant();
+            string path = Path.Combine(root, receipt);
+            try { using var file = File.Open(path, FileMode.CreateNew, FileAccess.Write); }
+            catch (IOException) when (File.Exists(path))
+            {
+                if (File.ReadAllText(path) == "sent") continue;
+                return 409;
+            }
+            try
+            {
+                await send(id, text, receipt);
+                File.WriteAllText(path, "sent");
+            }
+            catch (Exception) { return 503; }
+        }
+        return 200;
+    }
+    catch (JsonException) { return 400; }
+    catch (InvalidOperationException) { return 400; }
+    catch (IOException) { return 503; }
+}

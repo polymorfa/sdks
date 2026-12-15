@@ -3,18 +3,21 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import spawn from "cross-spawn";
 import * as p from "@clack/prompts";
+import { native, renderNative, languages } from "./native.js";
 import { managers, render, type Project } from "./project.js";
 import { checkDirectory, parse, projectName, writeProject } from "./options.js";
 
 const help = `Create a Polymorfa WhatsApp project
 
   npx create-polymorfa [directory] [options]
+  npx create-polymorfa helpdesk --language python --template agent --region eu -y
   npx create-polymorfa support --stack hono --template agent --region br -p pnpm -y
 
-  --stack           nextjs (default), express, hono
+  -l, --language    typescript (default), go, python, php, rust, dotnet
+  --stack           TypeScript only: nextjs (default), express, hono
   --template        bot (default), agent
   --region          eu (default), br
-  -p, --package-manager  npm, pnpm, yarn, bun (defaults to the invoking manager)
+  -p, --package-manager  TypeScript only: npm, pnpm, yarn, bun
   -y, --yes         Use defaults for unanswered questions
   --skip-install    Write files without installing packages
   --skip-git        Skip Git initialization
@@ -71,9 +74,28 @@ async function main() {
   const name = projectName(target);
   const dir = resolve(target);
   checkDirectory(dir);
+  const language =
+    opts.language ??
+    (opts.yes || opts.stack || opts.manager
+      ? "typescript"
+      : answer(
+          await p.select({
+            message: "Which SDK should power your project?",
+            options: languages.map((value) => ({
+              value,
+              label:
+                value === "typescript" ? "TypeScript" : native[value].label,
+              hint:
+                value === "typescript"
+                  ? "Next.js, Express or Hono"
+                  : native[value].stack,
+            })),
+          }),
+        ));
+  const selected = language === "typescript" ? undefined : native[language];
   const stack: Project["stack"] =
     opts.stack ??
-    (opts.yes
+    (opts.yes || selected
       ? "nextjs"
       : answer(
           await p.select({
@@ -113,7 +135,9 @@ async function main() {
               {
                 value: "agent" as const,
                 label: "AI agent",
-                hint: "Vercel AI SDK, OpenAI and a time tool",
+                hint: selected
+                  ? "OpenAI and a UTC clock tool"
+                  : "Vercel AI SDK, OpenAI and a time tool",
               },
             ],
           }),
@@ -133,7 +157,7 @@ async function main() {
         ));
   const manager =
     opts.manager ??
-    (opts.yes
+    (opts.yes || selected
       ? detected
       : answer(
           await p.select({
@@ -142,15 +166,30 @@ async function main() {
             options: managers.map((value) => ({ value, label: value })),
           }),
         ));
-  const files = render({ name, stack, template, region, manager });
+  const files =
+    language === "typescript"
+      ? render({ name, stack, template, region, manager })
+      : renderNative(language, { name, template, region });
+  const [program, ...args] =
+    selected?.install ?? ([manager, "install"] as const);
+  const installCommand = [program, ...args].join(" ");
+  const command = selected?.command ?? manager + " run";
   p.note(
-    [name, stack, template, region.toUpperCase(), manager].join("  /  "),
+    [
+      name,
+      selected?.label ?? "TypeScript",
+      selected?.stack ?? stack,
+      template,
+      region.toUpperCase(),
+      program,
+    ].join("  /  "),
     "Project",
   );
   if (opts["dry-run"]) {
     console.log(Object.keys(files).sort().join("\n"));
     return p.outro("Preview complete. No files written.");
   }
+  if (selected) p.log.info("Requires " + selected.requires + ".");
   const install =
     !opts["skip-install"] &&
     (opts.yes ||
@@ -172,30 +211,27 @@ async function main() {
       p.log.warn("Git initialization skipped. Run git init later.");
   }
   if (install) {
-    p.log.step("Installing dependencies with " + manager);
-    const result = spawn.sync(manager, ["install"], {
+    p.log.step("Installing dependencies with " + program);
+    const result = spawn.sync(program, args, {
       cwd: dir,
       stdio: "inherit",
     });
     if (result.status !== 0)
       throw new Error(
-        `Files saved in ${dir}. Check that ${manager} is available, then run ${manager} install there.`,
+        `Files saved in ${dir}. Check that ${program} is available, then run ${installCommand} there.`,
       );
   }
   p.note(
     [
       ...(target === "." ? [] : ["cd " + target]),
-      ...(!install ? [manager + " install"] : []),
-      manager + " run demo",
-      manager + " run dev",
+      ...(!install ? [installCommand] : []),
+      command + " demo",
+      command + " doctor",
+      command + " dev",
     ].join("\n"),
     "Next steps",
   );
-  p.outro(
-    "Demo runs offline. For live messages, edit .env.local, run " +
-      manager +
-      " run doctor and follow README.md.",
-  );
+  p.outro("For live messages, edit .env.local and follow README.md.");
 }
 main().catch((error: unknown) => {
   console.error(error instanceof Error ? error.message : String(error));

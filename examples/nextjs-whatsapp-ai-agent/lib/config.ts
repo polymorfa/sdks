@@ -24,6 +24,8 @@ export function configuration(env: Env) {
     host && validConnection && key && !/[\r\n]/.test(key)
       ? {
           connection,
+          region: region as "eu" | "br",
+          key,
           base: host + "/messaging/" + encodeURIComponent(connection),
           headers: {
             Authorization: "Bearer " + key,

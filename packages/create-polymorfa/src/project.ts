@@ -27,6 +27,7 @@ export function render({
   const next = stack === "nextjs";
   const ai = template === "agent";
   const base = JSON.parse(assets["package.json"]!);
+  base.type = "module";
   const { dependencies, devDependencies } = base;
   const files: Files = {};
   for (const [file, content] of Object.entries(assets)) {
@@ -89,7 +90,6 @@ export function render({
       dependencies.hono = "^5.0.2";
       dependencies["@hono/node-server"] = "^2.1.11";
     }
-    base.type = "module";
     Object.assign(base.scripts, {
       dev: "tsx watch --env-file-if-exists=.env.local dev.ts",
       build: "tsc",

@@ -1,3 +1,4 @@
+import { languages } from "./native.js";
 import { parseArgs } from "node:util";
 import { basename, resolve, dirname, join } from "node:path";
 import {
@@ -40,6 +41,7 @@ export function parse(args: string[]) {
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
       yes: { type: "boolean", short: "y" },
+      language: { type: "string", short: "l" },
       stack: { type: "string" },
       template: { type: "string" },
       region: { type: "string" },
@@ -52,8 +54,16 @@ export function parse(args: string[]) {
   if (positionals.length > 1) throw new Error("Provide a single project name.");
   const target = positionals[0];
   if (target !== undefined) projectName(target);
+  const language = choice(v.language, languages, "language");
+  if (
+    language &&
+    language !== "typescript" &&
+    (v.stack !== undefined || v["package-manager"] !== undefined)
+  )
+    throw new Error("--stack and --package-manager only apply to TypeScript.");
   return {
     ...v,
+    language,
     target,
     stack: choice(v.stack, stacks, "stack"),
     template: choice(v.template, modes, "template"),
