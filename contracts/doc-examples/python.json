@@ -1565,14 +1565,14 @@
       }
     },
     "deleteConnections": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.connections.delete_many(\n                {\n                    \"projectId\": \"{{projectId}}\",\n                    \"connectionIds\": [\"support-test\", \"orders-test\"],\n                }\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        print(\"Removed:\", response.data[\"data\"][\"removed\"])\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.connections.delete_many(\n                {\n                    \"projectId\": \"{{projectId}}\",\n                    \"connectionIds\": [\"{{connectionId1}}\", \"{{connectionId2}}\"],\n                }\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        print(\"Removed:\", response.data[\"data\"][\"removed\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/platform/connections/delete",
         "query": {},
         "body": {
           "projectId": "{{projectId}}",
-          "connectionIds": ["support-test", "orders-test"]
+          "connectionIds": ["{{connectionId1}}", "{{connectionId2}}"]
         }
       }
     },
@@ -6700,6 +6700,15 @@
   },
   "omitted": {
     "createMediaUploadGrant": "whatsapp_media.upload encrypts the file with a new random key and computes fileEncSha256 itself, so a program cannot send the value in this request.",
+    "createTeamDataExport": "AsyncClient.data.create_export is not in the package.",
+    "createTeamDataRightsRequest": "AsyncClient.data.create_request is not in the package.",
+    "deleteProject": "AsyncClient.projects.delete is not in the package.",
+    "downloadTeamDataExportPart": "AsyncClient.data.download_part is not in the package.",
+    "getTeamDataExport": "AsyncClient.data.get_export is not in the package.",
+    "getTeamDataInventory": "AsyncClient.data.get_inventory is not in the package.",
+    "issueTeamDataExportDownloadLink": "AsyncClient.data.issue_download_link is not in the package.",
+    "listTeamDataExports": "AsyncClient.data.list_exports is not in the package.",
+    "listTeamDataRightsRequests": "AsyncClient.data.list_requests is not in the package.",
     "uploadEncryptedMedia": "whatsapp_media.upload encrypts the file with a new random key and computes fileEncSha256 itself, so a program cannot send the value in this request."
   }
 }

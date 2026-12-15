@@ -2428,6 +2428,14 @@
     {
       "family": "platform",
       "method": "DELETE",
+      "path": "/platform/projects/{projectId}",
+      "status": "covered",
+      "sdkMethod": "Client::projects.delete",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
       "path": "/platform/projects/{projectId}/webhooks/{webhookId}",
       "status": "covered",
       "sdkMethod": "Client::webhooks.delete",
@@ -3431,6 +3439,46 @@
       "status": "covered",
       "sdkMethod": "Client::customers.listPairingLinks",
       "testFile": "tests/customers.php"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "Client::data.listExports",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}",
+      "status": "covered",
+      "sdkMethod": "Client::data.getExport",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
+      "status": "covered",
+      "sdkMethod": "Client::data.downloadPart",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/inventory",
+      "status": "covered",
+      "sdkMethod": "Client::data.getInventory",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "Client::data.listRequests",
+      "testFile": "tests/data_rights.php"
     },
     {
       "family": "platform",
@@ -4886,6 +4934,30 @@
       "status": "covered",
       "sdkMethod": "Client::customers.restore",
       "testFile": "tests/customers.php"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "Client::data.createExport",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
+      "status": "covered",
+      "sdkMethod": "Client::data.issueDownloadLink",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "Client::data.createRequest",
+      "testFile": "tests/data_rights.php"
     },
     {
       "family": "platform",

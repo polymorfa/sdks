@@ -20,6 +20,9 @@ type ConnectionStopResult struct {
 }
 type ConnectionRemoveResult struct {
 	Removed      bool   `json:"removed"`
+	Deleting     *bool  `json:"deleting,omitempty"`
+	Immediate    *bool  `json:"immediate,omitempty"`
+	OperationID  string `json:"operationId,omitempty"`
 	ConnectionID string `json:"connectionId"`
 }
 type ConnectionBatchRequest struct {
@@ -29,8 +32,17 @@ type ConnectionBatchRequest struct {
 type ConnectionBatchStopResult struct {
 	Stopping int `json:"stopping"`
 }
+type ConnectionBatchRemoveItemResult struct {
+	ConnectionID string `json:"connectionId"`
+	Status       string `json:"status"`
+	OperationID  string `json:"operationId,omitempty"`
+	ErrorCode    string `json:"errorCode,omitempty"`
+	Error        string `json:"error,omitempty"`
+}
 type ConnectionBatchRemoveResult struct {
-	Removed int `json:"removed"`
+	Removed  int                               `json:"removed"`
+	Deleting *int                              `json:"deleting,omitempty"`
+	Results  []ConnectionBatchRemoveItemResult `json:"results,omitempty"`
 }
 type ConnectionTierOverrideRequest struct {
 	ProjectID string `json:"projectId,omitempty"`

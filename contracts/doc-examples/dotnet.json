@@ -1760,18 +1760,6 @@
         "query": {}
       }
     },
-    "deleteConnections": {
-      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Connections.DeleteManyAsync(\n        new ConnectionBatchRequest([\"support-test\", \"orders-test\"], ProjectId: \"{{projectId}}\"));\n\n    Console.WriteLine($\"Removed: {response.Data.Data.Removed}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/connections/delete",
-        "query": {},
-        "body": {
-          "connectionIds": ["support-test", "orders-test"],
-          "projectId": "{{projectId}}"
-        }
-      }
-    },
     "deleteFlow": {
       "code": "using Polymorfa.Sdk;\n\nusing var project = new ProjectClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    \"{{projectId}}\",\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await project.Flows.DeleteAsync(\"{{flowId}}\");\n    Console.WriteLine($\"OK: {response.Data.Ok}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
@@ -1875,22 +1863,6 @@
       "request": {
         "method": "DELETE",
         "path": "/platform/optouts/+12025550123",
-        "query": {}
-      }
-    },
-    "deletePlatformConnection": {
-      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Connections.DeleteAsync(\"{{connectionId}}\");\n    var result = response.Data.Data;\n    Console.WriteLine($\"Connection ID: {result.ConnectionId}\");\n    Console.WriteLine($\"Removed: {result.Removed}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
-      "request": {
-        "method": "DELETE",
-        "path": "/platform/connections/{{connectionId}}",
-        "query": {}
-      }
-    },
-    "deletePlatformConnection--899fbfffbd": {
-      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Connections.DeleteAsync(\"{{connectionId}}\");\n    var result = response.Data.Data;\n    Console.WriteLine($\"Connection ID: {result.ConnectionId}\");\n    Console.WriteLine($\"Removed: {result.Removed}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
-      "request": {
-        "method": "DELETE",
-        "path": "/platform/connections/{{connectionId}}",
         "query": {}
       }
     },
@@ -7516,5 +7488,18 @@
       }
     }
   },
-  "omitted": {}
+  "omitted": {
+    "createTeamDataExport": "The package has no TeamClient.Data.CreateExportAsync.",
+    "createTeamDataRightsRequest": "The package has no TeamClient.Data.CreateRequestAsync.",
+    "deleteConnections": "The published package went to the messaging host.",
+    "deletePlatformConnection": "The published package went to the messaging host.",
+    "deletePlatformConnection--899fbfffbd": "The published package went to the messaging host.",
+    "deleteProject": "The package has no TeamClient.Projects.DeleteAsync.",
+    "downloadTeamDataExportPart": "The package has no TeamClient.Data.DownloadPartAsync.",
+    "getTeamDataExport": "The package has no TeamClient.Data.GetExportAsync.",
+    "getTeamDataInventory": "The package has no TeamClient.Data.GetInventoryAsync.",
+    "issueTeamDataExportDownloadLink": "The package has no TeamClient.Data.IssueDownloadLinkAsync.",
+    "listTeamDataExports": "The package has no TeamClient.Data.ListExportsAsync.",
+    "listTeamDataRightsRequests": "The package has no TeamClient.Data.ListRequestsAsync."
+  }
 }

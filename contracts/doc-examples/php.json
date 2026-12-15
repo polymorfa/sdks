@@ -1749,14 +1749,14 @@
       }
     },
     "deleteConnections": {
-      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->connections->deleteMany([\n        'projectId' => '{{projectId}}',\n        'connectionIds' => ['support-test', 'orders-test'],\n    ]);\n\n    echo \"Removed: {$response->data['data']['removed']}\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->connections->deleteMany([\n        'projectId' => '{{projectId}}',\n        'connectionIds' => ['{{connectionId1}}', '{{connectionId2}}'],\n    ]);\n\n    echo \"Removed: {$response->data['data']['removed']}\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
       "request": {
         "method": "POST",
         "path": "/platform/connections/delete",
         "query": {},
         "body": {
           "projectId": "{{projectId}}",
-          "connectionIds": ["support-test", "orders-test"]
+          "connectionIds": ["{{connectionId1}}", "{{connectionId2}}"]
         }
       }
     },
@@ -7505,6 +7505,15 @@
     }
   },
   "omitted": {
-    "createMediaUploadGrant": "createUploadGrant() always sends fileEncSha256 as unpadded base64url, and the case has padded standard base64. The API accepts both."
+    "createMediaUploadGrant": "createUploadGrant() always sends fileEncSha256 as unpadded base64url, and the case has padded standard base64. The API accepts both.",
+    "createTeamDataExport": "Property Polymorfa\\Client::$data does not exist",
+    "createTeamDataRightsRequest": "Property Polymorfa\\Client::$data does not exist",
+    "deleteProject": "Method Polymorfa\\Resources\\Projects::delete() does not exist",
+    "downloadTeamDataExportPart": "Property Polymorfa\\Client::$data does not exist",
+    "getTeamDataExport": "Property Polymorfa\\Client::$data does not exist",
+    "getTeamDataInventory": "Property Polymorfa\\Client::$data does not exist",
+    "issueTeamDataExportDownloadLink": "Property Polymorfa\\Client::$data does not exist",
+    "listTeamDataExports": "Property Polymorfa\\Client::$data does not exist",
+    "listTeamDataRightsRequests": "Property Polymorfa\\Client::$data does not exist"
   }
 }

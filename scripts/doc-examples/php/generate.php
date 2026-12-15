@@ -40,7 +40,7 @@ $programs = $omitted = [];
 foreach ($cases as $case) {
     try {
         $programs[$case->id] = ['case' => $case, 'code' => $renderer->render($case), 'returns' => $types->returns($sdk->choose($case)['method'])];
-    } catch (DomainException $error) {
+    } catch (DomainException|ReflectionException $error) {
         $omitted[$case->id] = $error->getMessage();
     }
 }

@@ -2398,6 +2398,14 @@
     {
       "family": "platform",
       "method": "DELETE",
+      "path": "/platform/projects/{projectId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Projects.DeleteAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
       "path": "/platform/projects/{projectId}/webhooks/{webhookId}",
       "status": "covered",
       "sdkMethod": "ProjectClient.Webhooks.DeleteAsync",
@@ -3360,6 +3368,46 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Customers.ListPairingLinksAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CustomerTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.ListExportsAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.GetExportAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.DownloadPartAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/inventory",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.GetInventoryAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.ListRequestsAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
     },
     {
       "family": "platform",
@@ -4763,6 +4811,30 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Customers.RestoreAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CustomerTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.CreateExportAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.IssueDownloadLinkAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.CreateRequestAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
     },
     {
       "family": "platform",

@@ -132,6 +132,7 @@ require __DIR__ . '/integrations_calls.php';
 require __DIR__.'/regional_hosts.php';
 require __DIR__.'/testing_methods.php';
 require __DIR__.'/stickers_terms.php';
+require __DIR__.'/data_rights.php';
 require __DIR__.'/required_idempotency_keys.php';
 
 require __DIR__."/client_tokens.php";

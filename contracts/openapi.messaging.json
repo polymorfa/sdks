@@ -487,20 +487,17 @@
           },
           "width": {
             "type": "integer",
-            "minimum": 0,
-            "exclusiveMinimum": true,
+            "minimum": 1,
             "description": "Image, video or sticker width in pixels, as declared by the sender."
           },
           "height": {
             "type": "integer",
-            "minimum": 0,
-            "exclusiveMinimum": true,
+            "minimum": 1,
             "description": "Image, video or sticker height in pixels, as declared by the sender."
           },
           "seconds": {
             "type": "integer",
-            "minimum": 0,
-            "exclusiveMinimum": true,
+            "minimum": 1,
             "description": "Audio or video duration in seconds."
           },
           "waveform": {
@@ -515,8 +512,7 @@
           },
           "pageCount": {
             "type": "integer",
-            "minimum": 0,
-            "exclusiveMinimum": true,
+            "minimum": 1,
             "description": "Document page count, as declared by the sender."
           },
           "thumbnail": {
@@ -836,20 +832,17 @@
           },
           "width": {
             "type": "integer",
-            "minimum": 0,
-            "exclusiveMinimum": true,
+            "minimum": 1,
             "description": "Image, video or sticker width in pixels, as declared by the sender."
           },
           "height": {
             "type": "integer",
-            "minimum": 0,
-            "exclusiveMinimum": true,
+            "minimum": 1,
             "description": "Image, video or sticker height in pixels, as declared by the sender."
           },
           "seconds": {
             "type": "integer",
-            "minimum": 0,
-            "exclusiveMinimum": true,
+            "minimum": 1,
             "description": "Audio or video duration in seconds."
           },
           "waveform": {
@@ -864,8 +857,7 @@
           },
           "pageCount": {
             "type": "integer",
-            "minimum": 0,
-            "exclusiveMinimum": true,
+            "minimum": 1,
             "description": "Document page count, as declared by the sender."
           },
           "thumbnail": {

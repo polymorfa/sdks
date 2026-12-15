@@ -3,6 +3,8 @@
 // The JSON holds every public type, its serde attributes and every method signature, so the
 // generator works from the crate the reader installs instead of a copied list of names.
 
+import { Mismatch } from "./values.mjs";
+
 export const CRATE = "polymorfa_sdk";
 const FORMAT = 37; // Rust 1.85, pinned in harness/rust-toolchain.toml.
 
@@ -345,14 +347,14 @@ export class SdkModel {
     const accessors = [];
     for (const accessor of rest) {
       const found = this.methods(id).get(accessor);
-      if (!found) throw new Error(`${client} has no ${accessor}`);
+      if (!found) throw new Mismatch(`${client} has no ${accessor}`);
       const fallible = found.output.name === "Result";
       const output = fallible ? found.output.args[0] : found.output;
       accessors.push({ ...found, fallible });
       id = output.id;
     }
     const found = this.methods(id).get(name);
-    if (!found) throw new Error(`${method} is not in the published crate`);
+    if (!found) throw new Mismatch(`${method} is not in the published crate`);
     return { client, accessors, ...found };
   }
 }

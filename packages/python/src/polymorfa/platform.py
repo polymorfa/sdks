@@ -210,6 +210,13 @@ class Projects(Resource):
     ) -> ApiResponse[DataEnvelope[CreatedProject]]:
         return await self._request("POST", "/platform/projects", body=body, options=options)
 
+    async def delete(
+        self, project_id: str, *, options: RequestOptions = O
+    ) -> ApiResponse[DataEnvelope[dict[str, object]]]:
+        return await self._request(
+            "DELETE", f"/platform/projects/{segment(project_id)}", options=options
+        )
+
     async def get_safe_mode(
         self, project_id: str, *, options: RequestOptions = O
     ) -> ApiResponse[DataEnvelope[ProjectSafeMode]]:

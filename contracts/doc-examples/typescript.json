@@ -1565,14 +1565,14 @@
       }
     },
     "deleteConnections": {
-      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.connections.deleteMany({\n    projectId: \"{{projectId}}\",\n    connectionIds: [\"support-test\", \"orders-test\"],\n  });\n  console.log(\"Removed:\", response.data.data.removed);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.connections.deleteMany({\n    projectId: \"{{projectId}}\",\n    connectionIds: [\"{{connectionId1}}\", \"{{connectionId2}}\"],\n  });\n  console.log(\"Removed:\", response.data.data.removed);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
         "method": "POST",
         "path": "/platform/connections/delete",
         "query": {},
         "body": {
           "projectId": "{{projectId}}",
-          "connectionIds": ["support-test", "orders-test"]
+          "connectionIds": ["{{connectionId1}}", "{{connectionId2}}"]
         }
       }
     },
@@ -6700,6 +6700,15 @@
   },
   "omitted": {
     "createMediaUploadGrant": "whatsappMedia.upload encrypts the file with a new random key and computes fileEncSha256 itself, so a program cannot send the value in this request.",
+    "createTeamDataExport": "Client.data.createExport is not in the package.",
+    "createTeamDataRightsRequest": "Client.data.createRequest is not in the package.",
+    "deleteProject": "Client.projects.delete is not in the package.",
+    "downloadTeamDataExportPart": "Client.data.downloadPart is not in the package.",
+    "getTeamDataExport": "Client.data.getExport is not in the package.",
+    "getTeamDataInventory": "Client.data.getInventory is not in the package.",
+    "issueTeamDataExportDownloadLink": "Client.data.issueDownloadLink is not in the package.",
+    "listTeamDataExports": "Client.data.listExports is not in the package.",
+    "listTeamDataRightsRequests": "Client.data.listRequests is not in the package.",
     "uploadEncryptedMedia": "whatsappMedia.upload encrypts the file with a new random key and computes fileEncSha256 itself, so a program cannot send the value in this request."
   }
 }

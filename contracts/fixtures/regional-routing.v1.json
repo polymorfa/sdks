@@ -1391,7 +1391,7 @@
     {
       "method": "DELETE",
       "path": "/platform/connections/value%201",
-      "service": "messaging"
+      "service": "platform"
     },
     {
       "method": "DELETE",
@@ -1427,6 +1427,11 @@
       "method": "DELETE",
       "path": "/platform/optouts/value%201",
       "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/projects/value%201",
+      "service": "platform"
     },
     {
       "method": "DELETE",
@@ -1802,6 +1807,31 @@
       "method": "GET",
       "path": "/platform/customers/value%201/pairing-links",
       "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/data/exports",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/data/exports/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/data/exports/value%201/parts/value%201/download",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/data/inventory",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/data/requests",
+      "service": "platform"
     },
     {
       "method": "GET",
@@ -2406,7 +2436,7 @@
     {
       "method": "POST",
       "path": "/platform/connections/delete",
-      "service": "messaging"
+      "service": "platform"
     },
     {
       "method": "POST",
@@ -2436,6 +2466,21 @@
     {
       "method": "POST",
       "path": "/platform/customers/value%201/restore",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/data/exports",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/data/exports/value%201/parts/value%201/download-link",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/data/requests",
       "service": "platform"
     },
     {
