@@ -62,11 +62,11 @@ function gh(args) {
   }
 }
 for (const [repository, environment, secrets] of [
-  ["polymorfa/sdks", "npm-dev", []],
+  ["polymorfa/sdks", "npm-nightly", []],
   ["polymorfa/sdks", "npm-stable", []],
   ["polymorfa/sdks", "native-sdk-nightly", ["PHP_MIRROR_APP_PRIVATE_KEY"]],
   ["polymorfa/sdks", "native-sdk-stable", ["PHP_MIRROR_APP_PRIVATE_KEY"]],
-  ["polymorfa/cli", "npm-prerelease", []],
+  ["polymorfa/cli", "npm-nightly", []],
   ["polymorfa/cli", "npm-stable", []],
 ]) {
   const found = gh(["api", `repos/${repository}/environments/${environment}`]);

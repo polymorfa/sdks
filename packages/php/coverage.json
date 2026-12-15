@@ -2252,6 +2252,14 @@
     {
       "family": "platform",
       "method": "DELETE",
+      "path": "/console/quicklinks/{id}",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
       "path": "/console/sip-trunks/{trunkId}",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
@@ -2416,6 +2424,14 @@
       "status": "covered",
       "sdkMethod": "Client::optOuts.delete",
       "testFile": "tests/security.php"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
+      "path": "/platform/projects/{projectId}",
+      "status": "covered",
+      "sdkMethod": "Client::projects.delete",
+      "testFile": "tests/data_rights.php"
     },
     {
       "family": "platform",
@@ -2707,6 +2723,14 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/console/pairing/availability",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/console/profile",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
@@ -2758,6 +2782,22 @@
       "path": "/console/projects/{projectId}/setup",
       "status": "excluded",
       "reason": "Console-only project setup uses dashboard identity and is unavailable to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/quicklinks/{id}",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/quicklinks/availability",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
       "milestone": "excluded-contract"
     },
     {
@@ -3399,6 +3439,46 @@
       "status": "covered",
       "sdkMethod": "Client::customers.listPairingLinks",
       "testFile": "tests/customers.php"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "Client::data.listExports",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}",
+      "status": "covered",
+      "sdkMethod": "Client::data.getExport",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
+      "status": "covered",
+      "sdkMethod": "Client::data.downloadPart",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/inventory",
+      "status": "covered",
+      "sdkMethod": "Client::data.getInventory",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "Client::data.listRequests",
+      "testFile": "tests/data_rights.php"
     },
     {
       "family": "platform",
@@ -4402,6 +4482,14 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/console/quicklinks",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/console/sip-trunks",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
@@ -4846,6 +4934,30 @@
       "status": "covered",
       "sdkMethod": "Client::customers.restore",
       "testFile": "tests/customers.php"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "Client::data.createExport",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
+      "status": "covered",
+      "sdkMethod": "Client::data.issueDownloadLink",
+      "testFile": "tests/data_rights.php"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "Client::data.createRequest",
+      "testFile": "tests/data_rights.php"
     },
     {
       "family": "platform",

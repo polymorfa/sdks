@@ -47,7 +47,7 @@ echo $sent->data['data']['id'] ?? '', ' ', $sent->metadata->requestId;
 | `ProjectClient`   | The same kind of resources, limited to one project                          |
 | `CallsClient`     | Live calls with audio and video                                             |
 | `SystemClient`    | Service status and health. It needs no credential                           |
-| `BridgeClient`    | Region lookup for a project token                                           |
+| `BridgeClient`    | Finding the regional Bridge socket for a project                            |
 
 `$client->project($projectId)` returns a project view of a team client. Every path the view calls stays inside that project.
 
@@ -159,7 +159,7 @@ The SDK retries after a connection failure, a timeout, or status 408, 409, 429 o
 - Reads.
 - Writes that carry an idempotency key.
 
-The API answers a repeated key with the first result, so a retried write happens once. The SDK creates a key for message sends, reactions, most campaign actions, and changes to Customers and `$client->webhooks`. Pass your own key to stay safe across process restarts:
+The API runs a write once for each key. It might not return the first response again, so save the message ID when you receive it. The SDK creates a key for message sends, reactions and other writes that need one. Pass your own key to stay safe across process restarts:
 
 ```php
 $messaging->messages->send('support', [
@@ -168,7 +168,7 @@ $messaging->messages->send('support', [
 ], new RequestOptions(idempotencyKey: 'order-981-shipped'));
 ```
 
-Some writes are sent once even with a key, because WhatsApp, Meta or your own code could act twice. Examples are call links, call reactions, Official API templates, passkey steps and Function invocations.
+Some writes are sent once even with a key, because WhatsApp, Meta or your own code could act twice. Examples are call reactions, Official API templates, passkey steps and Function invocations. Call links do not accept a key.
 
 ### When the outcome is unknown
 
@@ -206,7 +206,7 @@ if ($cursor !== null) {
 
 ## Errors
 
-Every failure throws a subclass of `Polymorfa\PolymorfaException`.
+API requests, webhook checks, media downloads and calls throw subclasses of `Polymorfa\PolymorfaException`. Classes in `Polymorfa\Storage` throw `StorageException`, which is not one of them.
 
 | Exception                   | When                                                   |
 | --------------------------- | ------------------------------------------------------ |
@@ -315,7 +315,7 @@ $qr = $messaging->connections->qr('support');
 $account = $messaging->connections->account('support');
 ```
 
-`start`, `stop`, `restart` and `logout` change the WhatsApp session. `update` changes its settings. The same team actions, with tier changes and Inspector claims, are in `$client->connections`.
+`start`, `stop`, `restart` and `logout` change the WhatsApp session. `update` changes its settings. `$client->connections` also starts, stops and updates Connections, and has tier changes and Inspector claims.
 
 ### QuickLinks
 
@@ -369,9 +369,9 @@ Polymorfa can deliver an event more than once, and the signature has no timestam
 
 `Webhooks::createFixture($event, $secret)` builds a signed body for your tests. `Webhooks::verifyLocal()` verifies events that the Polymorfa CLI forwards to your machine.
 
-### Event stream (beta)
+### Event stream
 
-Read events over a connection instead of a webhook. Your team needs access to the beta.
+Read events over a connection instead of a webhook. Your key needs the `events:listen` permission.
 
 ```php
 foreach ($project->events->stream(types: ['message.received']) as $item) {
@@ -383,12 +383,12 @@ The stream reconnects from the last event it gave you. Save the cursor and pass 
 
 ## Calls
 
-Calls must be turned on for the Connection. Turning them on can require accepting terms, which `$client->featureTerms` lists:
+Calls are on by default for a Connection. Some call features need you to accept terms first, which `$client->featureTerms` lists:
 
 ```php
 $terms = $client->featureTerms->list(['scopeKind' => 'connection', 'scopeId' => 'connection_123']);
 $settings = $messaging->voip->retrieveCallSettings('support');
-$messaging->voip->updateCallSettings('support', ['callsEnabled' => true]);
+$messaging->voip->updateCallSettings('support', ['callsEnabled' => false]);
 ```
 
 Install `phrity/websocket` to answer and place calls from PHP:
@@ -457,7 +457,7 @@ $client->campaigns->pause('campaign_123', ['projectId' => '00000000-0000-4000-80
 
 Follow-ups, segments, drips, frequency caps, reply flows and A/B tests are betas. They throw `AuthorizationException` with code `feature_unavailable` when your team does not have access.
 
-Updates to settings and segments need the `revision` you last read. A `ConflictException` means someone changed them first, so read again before you retry.
+Updates to segments need the `revision` you last read, sent as `expectedRevision`. A `ConflictException` means someone changed them first, so read again before you retry.
 
 Adding recipients or audience members runs once, even with an idempotency key. If the outcome is unknown, read the campaign or audience before you add them again.
 

@@ -7,7 +7,8 @@ public sealed record ConnectionProjectContext(string? ProjectId = null);
 public sealed record ListPlatformConnectionsParameters(string? ProjectId = null);
 public sealed record ConnectionBatchRequest(IReadOnlyList<string> ConnectionIds, string? ProjectId = null);
 public sealed record ConnectionBatchStopResult(int Stopping);
-public sealed record ConnectionBatchRemoveResult(int Removed);
+public sealed record ConnectionBatchRemoveItemResult(string ConnectionId, string Status, string? OperationId = null, string? ErrorCode = null, string? Error = null);
+public sealed record ConnectionBatchRemoveResult(int Removed, int? Deleting = null, IReadOnlyList<ConnectionBatchRemoveItemResult>? Results = null);
 public sealed record ConfirmConnectionTierRequest(string QuoteId, string? ProjectId = null);
 /// <summary>Send <c>ExpectedClaimedAt</c> to act only on the claim you saw.</summary>
 public sealed record ReleaseInspectorClaimRequest(string? ExpectedClaimedAt = null);

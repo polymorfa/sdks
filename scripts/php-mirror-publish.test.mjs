@@ -7,8 +7,8 @@ import { join } from "node:path";
 import { homedir } from "node:os";
 import { push } from "./php-mirror-publish.mjs";
 
-test("Composer preview publication preserves mirror main and never creates a stable tag", () => {
-  const parent = join(homedir(), ".polymorfa-agent-work/sdk-preview-tests");
+test("Composer nightly publication extends mirror main and never creates a stable tag", () => {
+  const parent = join(homedir(), ".polymorfa-agent-work/sdk-release-tests");
   mkdirSync(parent, { recursive: true });
   const dir = mkdtempSync(join(parent, "composer-"));
   const remote = join(dir, "remote.git");
@@ -41,16 +41,16 @@ test("Composer preview publication preserves mirror main and never creates a sta
   const main = git(seed, "rev-parse", "HEAD");
   const prepared = join(dir, "prepared");
   mkdirSync(join(prepared, "source"), { recursive: true });
-  const contents = "Synthetic preview fixture\n";
+  const contents = "Synthetic nightly fixture\n";
   writeFileSync(join(prepared, "source/README.md"), contents);
   const plan = {
     schemaVersion: 1,
     package: "polymorfa/sdk",
     sourceSha: "a".repeat(40),
     sourceFingerprint: "b".repeat(64),
-    version: "0.1.0-preview.20261116120000",
-    channel: "preview",
-    composerBranchVersion: "dev-preview",
+    version: "0.1.0-nightly.20261116120000",
+    channel: "nightly",
+    composerBranchVersion: "dev-main",
     sourceDirectory: "source",
     archiveSha256: "c".repeat(64),
     files: { "README.md": createHash("sha256").update(contents).digest("hex") },
@@ -59,8 +59,12 @@ test("Composer preview publication preserves mirror main and never creates a sta
   writeFileSync(join(prepared, "mirror-plan.json"), JSON.stringify(plan));
   const result = push(prepared, remote);
   assert.equal(result.state, "published");
-  assert.equal(git(remote, "rev-parse", "refs/heads/main"), main);
-  assert.equal(git(remote, "rev-parse", "refs/heads/preview"), result.commit);
+  assert.equal(git(remote, "rev-parse", "refs/heads/main"), result.commit);
+  assert.equal(git(remote, "rev-parse", "refs/heads/main^"), main);
+  assert.equal(
+    git(remote, "for-each-ref", "--format=%(refname)", "refs/heads"),
+    "refs/heads/main",
+  );
   assert.equal(git(remote, "tag", "--list"), "");
   assert.equal(push(prepared, remote).state, "already-published");
   writeFileSync(

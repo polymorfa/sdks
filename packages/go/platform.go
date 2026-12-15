@@ -15,6 +15,9 @@ func (r *Projects) List(ctx context.Context, o ...RequestOptions) (Response[Enve
 func (r *Projects) Create(ctx context.Context, b CreateProjectRequest, o ...RequestOptions) (Response[Envelope[Project]], error) {
 	return request[Envelope[Project]](ctx, r.t, "POST", "/platform/projects", nil, b, options(o))
 }
+func (r *Projects) Delete(ctx context.Context, id string, o ...RequestOptions) (Response[Envelope[ProjectDeletionAccepted]], error) {
+	return request[Envelope[ProjectDeletionAccepted]](ctx, r.t, "DELETE", "/platform/projects/"+escaped(id), nil, nil, options(o))
+}
 func (r *Projects) RequestProductionEnrollment(ctx context.Context, id string, b ProductionEnrollmentRequest, o ...RequestOptions) (Response[Envelope[ProductionEnrollmentResult]], error) {
 	return request[Envelope[ProductionEnrollmentResult]](ctx, r.t, "POST", "/platform/projects/"+escaped(id)+"/promote", nil, b, options(o))
 }

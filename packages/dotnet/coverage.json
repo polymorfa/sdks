@@ -2227,6 +2227,14 @@
     {
       "family": "platform",
       "method": "DELETE",
+      "path": "/console/quicklinks/{id}",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
       "path": "/console/sip-trunks/{trunkId}",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -2386,6 +2394,14 @@
       "status": "covered",
       "sdkMethod": "TeamClient.OptOuts.DeleteAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/UsageTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
+      "path": "/platform/projects/{projectId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Projects.DeleteAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
     },
     {
       "family": "platform",
@@ -2651,6 +2667,14 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/console/pairing/availability",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/console/profile",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -2700,6 +2724,22 @@
       "path": "/console/projects/{projectId}/setup",
       "status": "excluded",
       "reason": "Console-only project setup uses dashboard identity and is unavailable to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/quicklinks/{id}",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/quicklinks/availability",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
     },
     {
       "family": "platform",
@@ -3328,6 +3368,46 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Customers.ListPairingLinksAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CustomerTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.ListExportsAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.GetExportAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.DownloadPartAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/inventory",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.GetInventoryAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.ListRequestsAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
     },
     {
       "family": "platform",
@@ -4296,6 +4376,14 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/console/quicklinks",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/console/sip-trunks",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -4723,6 +4811,30 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Customers.RestoreAsync",
       "testFile": "tests/Polymorfa.Sdk.Tests/CustomerTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.CreateExportAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.IssueDownloadLinkAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.CreateRequestAsync",
+      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
     },
     {
       "family": "platform",

@@ -1,0 +1,1057 @@
+[
+  {
+    "operationId": "createQuickLink",
+    "pathParams": {},
+    "body": {
+      "projectId": "{{projectId}}",
+      "configuration": {
+        "testing": {
+          "country": "US"
+        }
+      }
+    },
+    "pages": ["get-started/quickstart"]
+  },
+  {
+    "operationId": "getQuickLink",
+    "pathParams": {
+      "id": "{{quicklinkId}}"
+    },
+    "pages": [
+      "connections/quicklink",
+      "get-started/quickstart",
+      "pt-br/connections/quicklink"
+    ]
+  },
+  {
+    "operationId": "listPlatformConnections",
+    "pathParams": {},
+    "query": {
+      "projectId": "{{projectId}}"
+    },
+    "pages": [
+      "get-started/quickstart",
+      "pt-br/testing/test-connections",
+      "testing/test-connections"
+    ]
+  },
+  {
+    "operationId": "createProjectWebhook",
+    "pathParams": {
+      "projectId": "{{projectId}}"
+    },
+    "body": {
+      "url": "https://example.com/polymorfa/webhook",
+      "eventTypes": ["message.received", "message.ack", "connection.status"],
+      "format": "native"
+    },
+    "idempotencyKey": "quickstart-webhook-1",
+    "pages": ["get-started/quickstart"]
+  },
+  {
+    "operationId": "sendMessage",
+    "pathParams": {
+      "connection": "{{senderId}}"
+    },
+    "body": {
+      "conversation": {
+        "phoneNumber": "{{recipientPhone}}"
+      },
+      "content": {
+        "text": "Hello from Polymorfa"
+      }
+    },
+    "idempotencyKey": "quickstart-message-1",
+    "pages": ["get-started/quickstart"]
+  },
+  {
+    "operationId": "createQuickLink",
+    "pathParams": {},
+    "body": {
+      "projectId": "{{projectId}}",
+      "externalId": "crm-account-42",
+      "configuration": {
+        "methods": ["qr", "pairing"]
+      }
+    },
+    "pages": ["connections/quicklink"]
+  },
+  {
+    "operationId": "cancelQuickLink",
+    "pathParams": {
+      "id": "{{quicklinkId}}"
+    },
+    "pages": ["connections/quicklink"]
+  },
+  {
+    "operationId": "getConnection",
+    "pathParams": {
+      "connectionId": "{{connectionId}}"
+    },
+    "pages": ["connections/manage"]
+  },
+  {
+    "operationId": "stopPlatformConnection",
+    "pathParams": {
+      "connectionId": "{{connectionId}}"
+    },
+    "pages": [
+      "connections/manage",
+      "pt-br/testing/test-connections",
+      "testing/test-connections"
+    ]
+  },
+  {
+    "operationId": "logoutConnection",
+    "pathParams": {
+      "connectionId": "{{connectionId}}"
+    },
+    "pages": ["connections/manage"]
+  },
+  {
+    "operationId": "deletePlatformConnection",
+    "pathParams": {
+      "connectionId": "{{connectionId}}"
+    },
+    "pages": [
+      "connections/manage",
+      "pt-br/testing/test-connections",
+      "testing/test-connections"
+    ]
+  },
+  {
+    "operationId": "getConnectionCapabilities",
+    "pathParams": {
+      "connectionId": "support-line"
+    },
+    "pages": ["connections/capabilities", "pt-br/connections/capabilities"]
+  },
+  {
+    "operationId": "getConnection",
+    "pathParams": {
+      "connectionId": "support-line"
+    },
+    "pages": ["connections/new-chat-cap"]
+  },
+  {
+    "operationId": "getUserDevices",
+    "pathParams": {
+      "connection": "{{connection}}",
+      "contactId": "{{contactId}}"
+    },
+    "pages": ["connections/analytics", "pt-br/connections/analytics"]
+  },
+  {
+    "operationId": "sendMessage",
+    "pathParams": {
+      "connection": "{{connection}}"
+    },
+    "body": {
+      "conversation": {
+        "phoneNumber": "+15550001111"
+      },
+      "content": {
+        "text": "Your order has shipped."
+      }
+    },
+    "idempotencyKey": "5f0c2b8e-4f7a-4f5e-9d1b-1c2d3e4f5a6b",
+    "pages": ["messaging/send"]
+  },
+  {
+    "operationId": "createProjectTemplate",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}"
+    },
+    "body": {
+      "name": "order_ready",
+      "definition": {
+        "version": 1,
+        "kind": "standard",
+        "category": "UTILITY",
+        "language": "en_US",
+        "body": "Hello {{name}}, your order is ready.",
+        "variables": [
+          {
+            "name": "name",
+            "type": "text",
+            "example": "Ada"
+          }
+        ]
+      }
+    },
+    "pages": ["messaging/templates"]
+  },
+  {
+    "operationId": "previewProjectTemplate",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}",
+      "id": "{{templateId}}"
+    },
+    "body": {
+      "values": {
+        "name": "Grace"
+      }
+    },
+    "pages": ["messaging/templates"]
+  },
+  {
+    "operationId": "submitProjectTemplateToMeta",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}",
+      "id": "{{templateId}}"
+    },
+    "body": {
+      "connection": "{{connectionId}}"
+    },
+    "pages": ["messaging/templates"]
+  },
+  {
+    "operationId": "listProjectTemplates",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}"
+    },
+    "pages": ["messaging/templates"]
+  },
+  {
+    "operationId": "downloadMedia",
+    "pathParams": {
+      "id": "{{mediaId}}"
+    },
+    "pages": ["messaging/media", "pt-br/messaging/media"]
+  },
+  {
+    "operationId": "listFlows",
+    "pathParams": {},
+    "query": {
+      "projectId": "{{projectId}}"
+    },
+    "pages": ["messaging/flows", "pt-br/messaging/flows"]
+  },
+  {
+    "operationId": "listChatMessages",
+    "pathParams": {
+      "connection": "support-line",
+      "conversation": "{{conversationId}}"
+    },
+    "query": {
+      "limit": "50",
+      "direction": "inbound",
+      "types": "text,image"
+    },
+    "pages": ["messaging/history", "pt-br/messaging/history"]
+  },
+  {
+    "operationId": "blockContact",
+    "pathParams": {
+      "connection": "{{connection}}",
+      "contactId": "{{contactId}}"
+    },
+    "pages": ["messaging/user-identities"]
+  },
+  {
+    "operationId": "createCampaign",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}"
+    },
+    "body": {
+      "name": "September launch",
+      "templateId": "{{templateId}}",
+      "recipients": [
+        {
+          "phone": "+14155550100",
+          "variables": {
+            "first_name": "Ada"
+          }
+        },
+        {
+          "phone": "+442079460123",
+          "variables": {
+            "first_name": "Alan"
+          }
+        }
+      ],
+      "senderConfig": {
+        "connectionIds": ["{{connectionId}}"],
+        "throughput": {
+          "ratePerMinute": 20,
+          "perConnectionDailyCap": 500
+        }
+      }
+    },
+    "idempotencyKey": "september-launch-1",
+    "pages": ["campaigns/send", "pt-br/campaigns/send"]
+  },
+  {
+    "operationId": "addProjectCampaignRecipients",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}",
+      "id": "{{campaignId}}"
+    },
+    "body": {
+      "recipients": [
+        {
+          "phone": "+14155550101",
+          "variables": {
+            "first_name": "Grace"
+          }
+        }
+      ]
+    },
+    "idempotencyKey": "september-launch-batch-2",
+    "pages": ["campaigns/send", "pt-br/campaigns/send"]
+  },
+  {
+    "operationId": "updateProjectCampaign",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}",
+      "id": "{{campaignId}}"
+    },
+    "body": {
+      "name": "September launch (EU)",
+      "senderConfig": {
+        "connectionIds": ["{{connectionId}}"]
+      }
+    },
+    "pages": ["campaigns/send", "pt-br/campaigns/send"]
+  },
+  {
+    "operationId": "updateCampaign",
+    "pathParams": {
+      "campaignId": "{{campaignId}}"
+    },
+    "query": {
+      "projectId": "{{projectId}}"
+    },
+    "body": {
+      "templateId": "{{templateId}}",
+      "variableMapping": {
+        "first_name": {
+          "source": "FirstName",
+          "fallback": "there"
+        },
+        "coupon": {
+          "source": "Coupon"
+        }
+      }
+    },
+    "pages": ["campaigns/send", "pt-br/campaigns/send"]
+  },
+  {
+    "operationId": "listProjectCampaignRecipients",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}",
+      "id": "{{campaignId}}"
+    },
+    "query": {
+      "status": "skipped",
+      "reason": "opted_out",
+      "limit": "100"
+    },
+    "pages": ["campaigns/send", "pt-br/campaigns/send"]
+  },
+  {
+    "operationId": "getCampaignAnalytics",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}",
+      "id": "{{campaignId}}"
+    },
+    "pages": ["campaigns/send"]
+  },
+  {
+    "operationId": "pauseCampaign",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}",
+      "id": "{{campaignId}}"
+    },
+    "idempotencyKey": "september-launch-pause-1",
+    "pages": ["campaigns/send"]
+  },
+  {
+    "operationId": "resumeCampaign",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}",
+      "id": "{{campaignId}}"
+    },
+    "idempotencyKey": "september-launch-resume-1",
+    "pages": ["campaigns/send"]
+  },
+  {
+    "operationId": "stopCampaign",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}",
+      "id": "{{campaignId}}"
+    },
+    "idempotencyKey": "september-launch-stop-1",
+    "pages": ["campaigns/send"]
+  },
+  {
+    "operationId": "createAudience",
+    "pathParams": {},
+    "body": {
+      "name": "September launch",
+      "members": [
+        {
+          "phone": "+14155550100",
+          "variables": {
+            "first_name": "Ada",
+            "plan": "pro"
+          }
+        },
+        {
+          "phone": "+442079460123",
+          "variables": {
+            "first_name": "Alan"
+          }
+        }
+      ]
+    },
+    "pages": ["campaigns/audiences", "pt-br/campaigns/audiences"]
+  },
+  {
+    "operationId": "addAudienceMembers",
+    "pathParams": {
+      "listId": "{{listId}}"
+    },
+    "body": {
+      "members": [
+        {
+          "phone": "+14155550101",
+          "variables": {
+            "first_name": "Grace"
+          }
+        }
+      ]
+    },
+    "pages": ["campaigns/audiences", "pt-br/campaigns/audiences"]
+  },
+  {
+    "operationId": "listAudienceMembers",
+    "pathParams": {
+      "listId": "{{listId}}"
+    },
+    "query": {
+      "limit": "100"
+    },
+    "pages": ["campaigns/audiences", "pt-br/campaigns/audiences"]
+  },
+  {
+    "operationId": "deleteAudienceMember",
+    "pathParams": {
+      "listId": "{{listId}}",
+      "phone": "+14155550101"
+    },
+    "pages": ["campaigns/audiences", "pt-br/campaigns/audiences"]
+  },
+  {
+    "operationId": "createAudienceFromCampaign",
+    "pathParams": {},
+    "body": {
+      "name": "Spring launch: did not read",
+      "campaignId": "{{campaignId}}",
+      "outcome": "not_read"
+    },
+    "pages": ["campaigns/audiences", "pt-br/campaigns/audiences"]
+  },
+  {
+    "operationId": "listAudienceProfiles",
+    "pathParams": {},
+    "query": {
+      "tag": "vip",
+      "phonePrefix": "+44",
+      "limit": "50"
+    },
+    "pages": ["campaigns/audience-profiles"]
+  },
+  {
+    "operationId": "putAudienceProfile",
+    "pathParams": {
+      "phone": "+14155550123"
+    },
+    "body": {
+      "tags": ["launch"],
+      "attributes": {
+        "first_name": "Ada"
+      },
+      "provenance": {
+        "source": "api",
+        "reference": "signup-42"
+      }
+    },
+    "pages": ["campaigns/audience-profiles"]
+  },
+  {
+    "operationId": "updateProjectCampaign",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}",
+      "id": "{{campaignId}}"
+    },
+    "body": {
+      "trackedLinks": [
+        {
+          "key": "offer",
+          "url": "https://example.com/spring-sale"
+        }
+      ]
+    },
+    "pages": ["campaigns/link-tracking", "pt-br/campaigns/link-tracking"]
+  },
+  {
+    "operationId": "getProjectCampaignLinks",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}",
+      "id": "{{campaignId}}"
+    },
+    "pages": ["campaigns/link-tracking", "pt-br/campaigns/link-tracking"]
+  },
+  {
+    "operationId": "getOptOutSettings",
+    "pathParams": {},
+    "pages": ["campaigns/opt-outs", "pt-br/campaigns/opt-outs"]
+  },
+  {
+    "operationId": "updateOptOutSettings",
+    "pathParams": {},
+    "body": {
+      "enabled": true,
+      "optOutKeywords": ["STOP", "UNSUBSCRIBE", "PARAR"],
+      "optInKeywords": ["START"]
+    },
+    "pages": ["campaigns/opt-outs", "pt-br/campaigns/opt-outs"]
+  },
+  {
+    "operationId": "updateStopConfirmationSettings",
+    "pathParams": {},
+    "body": {
+      "teamId": "{{teamId}}",
+      "revision": 0,
+      "enabled": false,
+      "locale": null
+    },
+    "pages": ["campaigns/opt-outs"]
+  },
+  {
+    "operationId": "checkCall",
+    "pathParams": {},
+    "body": {
+      "connection": "support",
+      "to": "+12025550123"
+    },
+    "pages": ["calls/server"]
+  },
+  {
+    "operationId": "voipPlaceCall",
+    "pathParams": {},
+    "body": {
+      "connection": "support",
+      "to": "+12025550123",
+      "video": false,
+      "exclusive": true,
+      "participant": "agent-7"
+    },
+    "idempotencyKey": "call-order-1042",
+    "pages": ["calls/server"]
+  },
+  {
+    "operationId": "updateCallSettings",
+    "pathParams": {
+      "connection": "support"
+    },
+    "body": {
+      "conferenceMode": false,
+      "expectedRevision": 0
+    },
+    "pages": ["calls/server"]
+  },
+  {
+    "operationId": "checkCall",
+    "pathParams": {},
+    "body": {
+      "connection": "support",
+      "to": "+14155550123"
+    },
+    "pages": ["calls/permissions"]
+  },
+  {
+    "operationId": "getCallPermission",
+    "pathParams": {
+      "connection": "support",
+      "to": "+14155550123"
+    },
+    "pages": ["calls/permissions"]
+  },
+  {
+    "operationId": "sendMessage",
+    "pathParams": {
+      "connection": "support"
+    },
+    "body": {
+      "conversation": {
+        "phoneNumber": "+14155550123"
+      },
+      "content": {
+        "callPermissionRequest": {
+          "body": "Can we call you about order 1522?"
+        }
+      }
+    },
+    "pages": ["calls/permissions"]
+  },
+  {
+    "operationId": "createCallOptOut",
+    "pathParams": {},
+    "body": {
+      "phoneNumber": "+14155550123",
+      "note": "Asked not to be called"
+    },
+    "pages": ["calls/permissions"]
+  },
+  {
+    "operationId": "updateCallPolicy",
+    "pathParams": {},
+    "body": {
+      "blockedCountryCodes": ["44", "1876"],
+      "expectedRevision": 0
+    },
+    "pages": ["calls/permissions"]
+  },
+  {
+    "operationId": "getSipEndpoint",
+    "pathParams": {},
+    "pages": ["calls/sip-trunks", "pt-br/calls/sip-trunks"]
+  },
+  {
+    "operationId": "createSipTrunk",
+    "pathParams": {},
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Head office PBX",
+      "direction": "both",
+      "outbound": {
+        "targetUri": "sip:whatsapp@pbx.example.com:5061",
+        "transport": "tls",
+        "authUsername": "polymorfa",
+        "authPassword": "{{pbxPassword}}"
+      },
+      "inbound": {
+        "connection": "support",
+        "allowedAddresses": ["203.0.113.10", "198.51.100.0/28"],
+        "allowedDestinations": ["+44", "+1415"]
+      },
+      "codecs": ["PCMA", "PCMU", "opus"],
+      "maxConcurrentCalls": 30
+    },
+    "pages": ["calls/sip-trunks", "pt-br/calls/sip-trunks"]
+  },
+  {
+    "operationId": "getCallStats",
+    "pathParams": {},
+    "query": {
+      "since": "2026-09-01T00:00:00Z",
+      "until": "2026-09-08T00:00:00Z",
+      "groupBy": "day",
+      "timezone": "America/Sao_Paulo"
+    },
+    "pages": ["calls/records"]
+  },
+  {
+    "operationId": "listCallRecords",
+    "pathParams": {},
+    "query": {
+      "outcome": "missed"
+    },
+    "pages": ["calls/records"]
+  },
+  {
+    "operationId": "updateCallRetention",
+    "pathParams": {},
+    "body": {
+      "policy": "custom",
+      "retentionDays": 180,
+      "expectedRevision": 0
+    },
+    "pages": ["calls/records"]
+  },
+  {
+    "operationId": "updatePlatformConnectionSafeMode",
+    "pathParams": {
+      "connectionId": "sales-1"
+    },
+    "body": {
+      "typing": "inherit",
+      "reads": "off"
+    },
+    "pages": ["safety/safe-mode"]
+  },
+  {
+    "operationId": "getCustomersStatus",
+    "pathParams": {
+      "projectId": "{{projectId}}"
+    },
+    "pages": ["customers/index"]
+  },
+  {
+    "operationId": "enableCustomers",
+    "pathParams": {
+      "projectId": "{{projectId}}"
+    },
+    "idempotencyKey": "enable-customers-{{projectId}}",
+    "pages": ["customers/index"]
+  },
+  {
+    "operationId": "createCustomer",
+    "pathParams": {},
+    "body": {
+      "projectId": "{{projectId}}",
+      "name": "Ada",
+      "externalCustomerId": "crm_123"
+    },
+    "idempotencyKey": "create-customer-crm_123",
+    "pages": ["customers/index"]
+  },
+  {
+    "operationId": "listCustomers",
+    "pathParams": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "search": "Ada"
+    },
+    "pages": ["customers/index"]
+  },
+  {
+    "operationId": "listCustomerConnections",
+    "pathParams": {
+      "customerId": "{{customerId}}"
+    },
+    "query": {
+      "projectId": "{{projectId}}"
+    },
+    "pages": ["customers/index"]
+  },
+  {
+    "operationId": "listCustomerEvents",
+    "pathParams": {
+      "customerId": "{{customerId}}"
+    },
+    "query": {
+      "projectId": "{{projectId}}",
+      "limit": "20"
+    },
+    "pages": ["customers/index"]
+  },
+  {
+    "operationId": "transferCustomerConnection",
+    "pathParams": {
+      "customerId": "{{targetCustomerId}}",
+      "connectionId": "{{connectionId}}"
+    },
+    "body": {
+      "projectId": "{{projectId}}",
+      "sourceCustomerId": "{{customerId}}",
+      "confirm": true
+    },
+    "idempotencyKey": "transfer-{{connectionId}}-to-{{targetCustomerId}}",
+    "pages": ["customers/index"]
+  },
+  {
+    "operationId": "archiveCustomer",
+    "pathParams": {
+      "customerId": "{{customerId}}"
+    },
+    "body": {
+      "projectId": "{{projectId}}"
+    },
+    "idempotencyKey": "archive-crm_123",
+    "pages": ["customers/index"]
+  },
+  {
+    "operationId": "createCustomerPairingLink",
+    "pathParams": {
+      "customerId": "{{customerId}}"
+    },
+    "body": {
+      "projectId": "{{projectId}}",
+      "expectedPhone": "+15551234567",
+      "methods": ["qr", "phone"]
+    },
+    "idempotencyKey": "pairing-crm_456-1",
+    "pages": ["customers/pairing-links", "pt-br/customers/pairing-links"]
+  },
+  {
+    "operationId": "quoteConnectionTierChange",
+    "pathParams": {
+      "connectionId": "{{connectionId}}"
+    },
+    "body": {
+      "tierOverride": "pro"
+    },
+    "pages": ["billing/connection-tiers"]
+  },
+  {
+    "operationId": "setConnectionTierOverride",
+    "pathParams": {
+      "connectionId": "{{connectionId}}"
+    },
+    "body": {
+      "quoteId": "{{quoteId}}"
+    },
+    "pages": ["billing/connection-tiers"]
+  },
+  {
+    "operationId": "getConnectionTierChange",
+    "pathParams": {
+      "connectionId": "{{connectionId}}",
+      "quoteId": "{{quoteId}}"
+    },
+    "pages": ["billing/connection-tiers"]
+  },
+  {
+    "operationId": "getResourceBillingControls",
+    "pathParams": {
+      "scope": "customer",
+      "resourceId": "{{customerId}}"
+    },
+    "pages": ["billing/spending-budgets"]
+  },
+  {
+    "operationId": "getBillingPriorities",
+    "pathParams": {},
+    "pages": ["billing/spending-budgets"]
+  },
+  {
+    "operationId": "reorderBillingPriorities",
+    "pathParams": {},
+    "body": {
+      "scope": "project",
+      "resourceIds": ["{{projectId1}}", "{{projectId2}}"],
+      "expectedRevision": 5
+    },
+    "pages": ["billing/spending-budgets"]
+  },
+  {
+    "operationId": "startPlatformConnection",
+    "pathParams": {
+      "connectionId": "{{connectionId}}"
+    },
+    "pages": ["pt-br/testing/test-connections", "testing/test-connections"]
+  },
+  {
+    "operationId": "listPlatformConnections",
+    "pathParams": {},
+    "pages": ["development/upgrades"]
+  },
+  {
+    "operationId": "createProjectWebhook",
+    "pathParams": {
+      "projectId": "{{projectId}}"
+    },
+    "body": {
+      "url": "https://example.com/polymorfa/webhook",
+      "eventTypes": ["message.received", "message.ack", "connection.status"]
+    },
+    "idempotencyKey": "create-orders-webhook-1",
+    "pages": ["development/webhooks/quickstart"]
+  },
+  {
+    "operationId": "testProjectWebhook",
+    "pathParams": {
+      "projectId": "{{projectId}}",
+      "webhookId": "{{webhookId}}"
+    },
+    "idempotencyKey": "test-orders-webhook-1",
+    "pages": ["development/webhooks/quickstart"]
+  },
+  {
+    "operationId": "listProjectWebhookDeliveryAttempts",
+    "pathParams": {
+      "projectId": "{{projectId}}",
+      "deliveryId": "{{deliveryId}}"
+    },
+    "pages": ["development/webhooks/quickstart"]
+  },
+  {
+    "operationId": "createProjectWebhook",
+    "pathParams": {
+      "projectId": "{{projectId}}"
+    },
+    "body": {
+      "url": "https://example.com/polymorfa/webhook",
+      "eventTypes": ["message.received", "message.ack"],
+      "format": "native",
+      "retryPolicy": {
+        "maximumAttempts": 3,
+        "initialDelaySeconds": 5,
+        "backoff": "exponential"
+      }
+    },
+    "idempotencyKey": "create-orders-webhook-1",
+    "pages": ["development/webhooks"]
+  },
+  {
+    "operationId": "rotateProjectWebhookSecret",
+    "pathParams": {
+      "projectId": "{{projectId}}",
+      "webhookId": "{{webhookId}}"
+    },
+    "body": {
+      "overlapSeconds": 3600
+    },
+    "idempotencyKey": "{{idempotencyKey}}",
+    "pages": ["development/webhooks"]
+  },
+  {
+    "operationId": "testProjectWebhook",
+    "pathParams": {
+      "projectId": "{{projectId}}",
+      "webhookId": "{{webhookId}}"
+    },
+    "body": {
+      "eventType": "message.received"
+    },
+    "idempotencyKey": "{{idempotencyKey}}",
+    "pages": ["development/webhooks"]
+  },
+  {
+    "operationId": "listTeamWebhookDeliveries",
+    "pathParams": {},
+    "query": {
+      "status": "failed"
+    },
+    "pages": ["development/webhooks"]
+  },
+  {
+    "operationId": "retryTeamWebhookDelivery",
+    "pathParams": {
+      "deliveryId": "{{deliveryId}}"
+    },
+    "idempotencyKey": "retry-{{deliveryId}}-1",
+    "pages": ["development/webhooks"]
+  },
+  {
+    "operationId": "listProjectEvents",
+    "pathParams": {
+      "projectId": "{{projectId}}"
+    },
+    "query": {
+      "type": "message.received",
+      "limit": "100"
+    },
+    "pages": ["development/events"]
+  },
+  {
+    "operationId": "listProjectEvents",
+    "pathParams": {
+      "projectId": "{{projectId}}"
+    },
+    "query": {
+      "afterOffset": "{{offset}}",
+      "limit": "100"
+    },
+    "pages": ["development/events"]
+  },
+  {
+    "operationId": "getProjectEvent",
+    "pathParams": {
+      "projectId": "{{projectId}}",
+      "eventId": "{{eventId}}"
+    },
+    "query": {
+      "includePayload": "true"
+    },
+    "pages": ["development/events"]
+  },
+  {
+    "operationId": "replayProjectEvent",
+    "pathParams": {
+      "projectId": "{{projectId}}",
+      "eventId": "{{eventId}}"
+    },
+    "body": {
+      "webhookId": "{{webhookId}}"
+    },
+    "idempotencyKey": "{{idempotencyKey}}",
+    "pages": ["development/events"]
+  },
+  {
+    "operationId": "sendMessage",
+    "pathParams": {
+      "connection": "support"
+    },
+    "body": {
+      "conversation": {
+        "phoneNumber": "+15550001111"
+      },
+      "content": {
+        "text": "Your order shipped."
+      }
+    },
+    "idempotencyKey": "order-1042-shipped",
+    "pages": ["development/idempotency"]
+  },
+  {
+    "operationId": "listPlatformOperations",
+    "pathParams": {},
+    "query": {
+      "status": "running",
+      "resourceType": "campaign",
+      "resourceId": "{{campaignId}}"
+    },
+    "pages": ["development/operations"]
+  },
+  {
+    "operationId": "getPlatformOperation",
+    "pathParams": {
+      "operationId": "{{operationId}}"
+    },
+    "query": {
+      "wait": "30"
+    },
+    "pages": ["development/operations"]
+  },
+  {
+    "operationId": "cancelPlatformOperation",
+    "pathParams": {
+      "operationId": "{{operationId}}"
+    },
+    "idempotencyKey": "cancel-{{operationId}}",
+    "pages": ["development/operations"]
+  },
+  {
+    "operationId": "createQuickLink",
+    "pathParams": {},
+    "body": {
+      "projectId": "{{projectId}}"
+    },
+    "pages": ["pt-br/connections/quicklink"]
+  },
+  {
+    "operationId": "pauseCampaign",
+    "pathParams": {
+      "projectSlug": "{{projectSlug}}",
+      "id": "{{campaignId}}"
+    },
+    "pages": ["pt-br/campaigns/send"]
+  },
+  {
+    "operationId": "getWhatsAppAnalytics",
+    "pathParams": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "start": 1790812800000,
+      "end": 1790985600000
+    },
+    "pages": ["connections/analytics", "pt-br/connections/analytics"]
+  },
+  {
+    "operationId": "exportWhatsAppAnalyticsMetrics",
+    "pathParams": {},
+    "query": {
+      "projectId": "{{projectId}}",
+      "windowHours": 24,
+      "format": "openmetrics"
+    },
+    "pages": [
+      "connections/analytics/collectors",
+      "pt-br/connections/analytics/collectors"
+    ]
+  }
+]

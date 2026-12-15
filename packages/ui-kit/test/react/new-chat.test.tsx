@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act } from "react";
+import { act, StrictMode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -448,6 +448,26 @@ describe("<GroupDetails/>", () => {
     expect(byLabel("Edit: Group name")).not.toBeNull();
     expect(buttonText("Exit group")).not.toBeUndefined();
     expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("names members from a contacts source under StrictMode", async () => {
+    // React repeats effects only when StrictMode is the outermost new element.
+    await act(async () =>
+      root.render(
+        <StrictMode>
+          <PolymorfaProvider>
+            <GroupDetails
+              groupId="120363"
+              source={groupSource()}
+              contacts={contactSource()}
+            />
+          </PolymorfaProvider>
+        </StrictMode>,
+      ),
+    );
+    await settle();
+    expect(host.textContent).toContain("Launch");
+    expect(host.textContent).toContain("Grace Hopper");
   });
 
   it("follows a new groupId instead of changing the first group", async () => {

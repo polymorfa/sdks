@@ -167,6 +167,15 @@ internal sealed class HttpTransport : IDisposable
             finally { if (!transferred) linked.Dispose(); }
         }
     }
+    internal async Task<byte[]> ReadBytesAsync(HttpResponseMessage response, RequestOptions options, ResponseMetadata? metadata = null)
+    {
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(options.CancellationToken);
+        linked.CancelAfter(options.Timeout ?? Options.Timeout);
+        try { return await response.Content.ReadAsByteArrayAsync(linked.Token).ConfigureAwait(false); }
+        catch (OperationCanceledException) { if (options.CancellationToken.IsCancellationRequested) throw new PolymorfaCancelledException(metadata); throw new PolymorfaTimeoutException(metadata?.OperationId is null ? "Response body timed out." : "Response body timed out. Query the operation status before retrying.", metadata); }
+        catch (IOException) { throw new PolymorfaConnectionException(metadata?.OperationId is null ? "Response body interrupted." : "Response body interrupted. Query the operation status before retrying.", metadata); }
+        catch (HttpRequestException) { throw new PolymorfaConnectionException(metadata?.OperationId is null ? "Response body interrupted." : "Response body interrupted. Query the operation status before retrying.", metadata); }
+    }
     private async Task<T> ReadAsync<T>(HttpResponseMessage response, RequestOptions options, ResponseMetadata? metadata = null)
     {
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(options.CancellationToken);

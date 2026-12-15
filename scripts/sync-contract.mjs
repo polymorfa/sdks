@@ -236,8 +236,7 @@ export function supplementFiles(directory = at("contracts")) {
           "reconciliation.json",
           "routes.json",
         ].includes(name) &&
-        !name.startsWith("openapi.") &&
-        !name.startsWith("doc-snippets"),
+        !name.startsWith("openapi."),
     )
     .sort()
     .flatMap((name) => {

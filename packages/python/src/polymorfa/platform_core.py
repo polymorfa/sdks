@@ -205,8 +205,18 @@ class BatchStopped(TypedDict):
     stopping: int
 
 
+class BatchRemoveItemResult(TypedDict):
+    connectionId: str
+    status: Literal["removed", "deleting", "failed"]
+    operationId: NotRequired[str]
+    errorCode: NotRequired[str]
+    error: NotRequired[str]
+
+
 class BatchRemoved(TypedDict):
     removed: int
+    deleting: NotRequired[int]
+    results: NotRequired[list[BatchRemoveItemResult]]
 
 
 CapabilitySource = Literal["server", "client_default", "account_type"]

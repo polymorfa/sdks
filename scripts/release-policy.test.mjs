@@ -12,8 +12,13 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { homedir } from "node:os";
 import { pathToFileURL } from "node:url";
-import { previewProvenance, releaseVersion } from "./release-gate.mjs";
-import { releaseTag, validateReleaseAuthorization } from "./release-policy.mjs";
+import { unverifiedProvenance, releaseVersion } from "./release-gate.mjs";
+import {
+  releaseTag,
+  tagVersion,
+  unverifiedStableVersions,
+  validateReleaseAuthorization,
+} from "./release-policy.mjs";
 
 const manual = {
   GITHUB_EVENT_NAME: "workflow_dispatch",
@@ -27,13 +32,13 @@ function fixture() {
     repository: "polymorfa/sdks",
     sourceSha: "a".repeat(40),
     fingerprint: "b".repeat(64),
-    channel: "preview",
-    packageVersion: "0.1.0-preview.20261116120000",
+    channel: "nightly",
+    packageVersion: "0.1.0-nightly.20261116120000",
     acceptance: null,
-    preview: previewProvenance(manual),
+    unverified: unverifiedProvenance(manual),
   };
 }
-test("preview records real source holds and incomplete coverage without accepting the API", () => {
+test("an unverified nightly records its source and coverage without accepting the API", () => {
   const receipt = fixture();
   validateReleaseAuthorization(receipt);
   const guest = JSON.parse(
@@ -41,7 +46,7 @@ test("preview records real source holds and incomplete coverage without acceptin
       new URL("../contracts/calls-guests.candidate.json", import.meta.url),
     ),
   );
-  const pin = receipt.preview.featureContracts.find(
+  const pin = receipt.unverified.featureContracts.find(
     (f) => f.file === "contracts/calls-guests.candidate.json",
   );
   assert.equal(pin.sourceAccepted, guest.sourceAccepted);
@@ -51,47 +56,50 @@ test("preview records real source holds and incomplete coverage without acceptin
     readFileSync(new URL("../contracts/coverage.json", import.meta.url)),
   );
   assert.equal(
-    receipt.preview.coverage.operationCount,
+    receipt.unverified.coverage.operationCount,
     ledger.operations.length,
   );
-  assert.equal(releaseTag("preview"), "preview");
-  assert.equal(releaseTag("nightly"), "dev");
+  assert.equal(releaseTag("nightly"), "nightly");
+  for (const retired of ["preview", "dev"])
+    assert.throws(() => releaseTag(retired), /Unknown release channel/);
   assert.equal(releaseTag("stable"), "latest");
 });
-test("preview cannot claim acceptance or promote its receipt to nightly or stable", () => {
+test("an unverified release cannot claim acceptance or run from another branch", () => {
   for (const mutate of [
     (r) => {
       r.acceptance = { result: "passed" };
     },
     (r) => {
-      r.preview.apiAcceptance = "passed";
+      r.unverified.apiAcceptance = "passed";
     },
     (r) => {
-      r.preview.authorization.eventName = "schedule";
+      r.unverified.authorization.eventName = "pull_request";
     },
     (r) => {
-      r.preview.authorization.ref = "refs/heads/feature";
+      r.unverified.authorization.ref = "refs/heads/feature";
     },
     (r) => {
-      r.preview.apiSource.contracts.messaging.sha256 = "invalid";
+      r.unverified.authorization.eventName = "push";
+    },
+    (r) => {
+      // A version tag publishes stable, never a nightly.
+      r.unverified.authorization.eventName = "push";
+      r.unverified.authorization.ref = "refs/tags/v0.1.0";
+    },
+    (r) => {
+      r.unverified.apiSource.contracts.messaging.sha256 = "invalid";
     },
     (r) => {
       // A gap in the counts must be named in the incomplete list.
-      r.preview.coverage.languages.go.counts.covered -= 1;
-      r.preview.coverage.languages.go.counts.missing += 1;
-    },
-    (r) => {
-      r.channel = "nightly";
-      r.packageVersion = "0.1.0-dev.20261116120000";
+      r.unverified.coverage.languages.go.counts.covered -= 1;
+      r.unverified.coverage.languages.go.counts.missing += 1;
     },
     (r) => {
       r.channel = "stable";
-      r.packageVersion = "0.1.0";
+      r.packageVersion = "0.1.1";
     },
     (r) => {
-      r.channel = "nightly";
-      r.packageVersion = "0.1.0-dev.20261116120000";
-      delete r.preview;
+      delete r.unverified;
     },
   ]) {
     const receipt = fixture();
@@ -99,28 +107,75 @@ test("preview cannot claim acceptance or promote its receipt to nightly or stabl
     assert.throws(() => validateReleaseAuthorization(receipt));
   }
 });
-test("preview versions are distinct and can coordinate one immutable version across workflows", () => {
-  const version = "0.1.0-preview.20261116120000";
-  assert.equal(
-    releaseVersion(
-      "preview",
-      undefined,
-      "0.1.0",
-      new Date("2026-11-16T12:00:00Z"),
-    ),
-    version,
-  );
-  assert.equal(releaseVersion("preview", version, "0.1.0"), version);
-  for (const bad of [
-    "0.1.0",
-    "0.1.0-dev.20261116120000",
-    "0.2.0-preview.20261116120000",
+test("only the named first stable version may ship without a production receipt", () => {
+  assert.deepEqual(unverifiedStableVersions, ["0.1.0"]);
+  const stable = () => {
+    const receipt = fixture();
+    receipt.channel = "stable";
+    receipt.packageVersion = "0.1.0";
+    for (const language of Object.values(
+      receipt.unverified.coverage.languages,
+    )) {
+      language.counts.covered +=
+        language.counts.missing + language.counts.partial;
+      language.counts.missing = language.counts.partial = 0;
+      language.incomplete = [];
+    }
+    return receipt;
+  };
+  validateReleaseAuthorization(stable());
+  const tagged = (ref) => {
+    const receipt = stable();
+    receipt.unverified.authorization.eventName = "push";
+    receipt.unverified.authorization.ref = ref;
+    return receipt;
+  };
+  validateReleaseAuthorization(tagged("refs/tags/v0.1.0"));
+  for (const ref of [
+    "refs/tags/v0.1.1",
+    "refs/tags/packages/go/v0.1.0",
+    "refs/heads/main",
   ])
-    assert.throws(() => releaseVersion("preview", bad, "0.1.0"));
-  assert.throws(() => releaseVersion("nightly", version, "0.1.0"));
+    assert.throws(() => validateReleaseAuthorization(tagged(ref)));
+  for (const version of ["0.1.1", "0.2.0", "1.0.0"])
+    assert.throws(
+      () =>
+        validateReleaseAuthorization({ ...stable(), packageVersion: version }),
+      /requires a production API acceptance receipt/,
+    );
+  const scheduled = stable();
+  scheduled.unverified.authorization.eventName = "schedule";
+  assert.throws(
+    () => validateReleaseAuthorization(scheduled),
+    /requires the tag v0\.1\.0/,
+  );
+  const incomplete = stable();
+  incomplete.unverified.coverage.languages.go.counts.covered -= 1;
+  incomplete.unverified.coverage.languages.go.counts.missing += 1;
+  incomplete.unverified.coverage.languages.go.incomplete = [
+    { operationId: "listStickers", status: "missing" },
+  ];
+  assert.throws(
+    () => validateReleaseAuthorization(incomplete),
+    /complete coverage/,
+  );
+});
+test("only an exact version tag names a stable release", () => {
+  assert.equal(tagVersion("refs/tags/v1.20.3"), "1.20.3");
+  for (const ref of [
+    undefined,
+    "refs/heads/main",
+    "refs/heads/v0.1.0",
+    "refs/tags/0.1.0",
+    "refs/tags/v0.1",
+    "refs/tags/v01.0.0",
+    "refs/tags/v0.1.0-nightly.20261214000000",
+    "refs/tags/packages/go/v0.1.0",
+  ])
+    assert.equal(tagVersion(ref), undefined);
 });
 test("release source refuses a dirty, mismatched or unmerged revision", async () => {
-  const parent = join(homedir(), ".polymorfa-agent-work/sdk-preview-tests");
+  const parent = join(homedir(), ".polymorfa-agent-work/sdk-release-tests");
   mkdirSync(parent, { recursive: true });
   const dir = mkdtempSync(join(parent, "source-"));
   mkdirSync(join(dir, "scripts"));
@@ -158,6 +213,8 @@ test("release source refuses a dirty, mismatched or unmerged revision", async ()
     pathToFileURL(join(dir, "scripts/release-gate.mjs")).href
   );
   assert.equal(releaseSource({ ...manual, GITHUB_SHA: sha }), sha);
+  const tag = { ...manual, GITHUB_REF: "refs/tags/v0.1.0" };
+  assert.equal(releaseSource({ ...tag, GITHUB_SHA: sha }), sha);
   assert.throws(
     () => releaseSource({ ...manual, GITHUB_SHA: "b".repeat(40) }),
     /workflow revision/,
@@ -183,6 +240,10 @@ test("release source refuses a dirty, mismatched or unmerged revision", async ()
   );
   const unmerged = git("rev-parse", "HEAD");
   assert.throws(
+    () => releaseSource({ ...tag, GITHUB_SHA: unmerged }),
+    /must be merged/,
+  );
+  assert.throws(
     () => releaseSource({ ...manual, GITHUB_SHA: unmerged }),
     /must be merged/,
   );
@@ -205,14 +266,14 @@ test("release source refuses a dirty, mismatched or unmerged revision", async ()
 });
 
 test("pack rejects foreign source and fingerprints before changing package inputs", async () => {
-  const parent = join(homedir(), ".polymorfa-agent-work/sdk-preview-tests");
+  const parent = join(homedir(), ".polymorfa-agent-work/sdk-release-tests");
   mkdirSync(parent, { recursive: true });
   const dir = mkdtempSync(join(parent, "pack-binding-"));
   const source = join(dir, "source");
   mkdirSync(join(source, "scripts"), { recursive: true });
   mkdirSync(join(source, "packages/example/dist"), { recursive: true });
   for (const name of [
-    "dev-release.mjs",
+    "pack-npm-release.mjs",
     "release-gate.mjs",
     "release-policy.mjs",
     "check-coverage.mjs",
@@ -285,7 +346,7 @@ test("pack rejects foreign source and fingerprints before changing package input
     const result = spawnSync(
       process.execPath,
       [
-        "scripts/dev-release.mjs",
+        "scripts/pack-npm-release.mjs",
         "pack",
         "--version",
         receipt.packageVersion,
@@ -315,7 +376,7 @@ test("pack rejects foreign source and fingerprints before changing package input
   const result = spawnSync(
     process.execPath,
     [
-      "scripts/dev-release.mjs",
+      "scripts/pack-npm-release.mjs",
       "pack",
       "--version",
       receipt.packageVersion,

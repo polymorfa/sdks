@@ -89,4 +89,82 @@ describe("Client batch connection lifecycle", () => {
     );
     expect(removed.metadata.requestId).toBe("req_platform_widget_connections");
   });
+
+  it("types async connection deletion responses for single and batch delete", async () => {
+    const requests: RecordedRequest[] = [];
+    const responses = [
+      {
+        data: {
+          removed: false,
+          deleting: true,
+          immediate: false,
+          operationId: "550e8400-e29b-41d4-a716-446655440001",
+          connectionId: "550e8400-e29b-41d4-a716-446655440000",
+        },
+      },
+      {
+        data: {
+          removed: 1,
+          deleting: 1,
+          results: [
+            {
+              connectionId: "550e8400-e29b-41d4-a716-446655440000",
+              status: "removed",
+            },
+            {
+              connectionId: "550e8400-e29b-41d4-a716-446655440002",
+              status: "deleting",
+              operationId: "550e8400-e29b-41d4-a716-446655440003",
+            },
+          ],
+        },
+      },
+    ];
+    const server = await startTestServer((request) => {
+      requests.push(request);
+      return {
+        status: 200,
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(responses.shift() ?? { data: {} }),
+      };
+    });
+    servers.push(server);
+    const client = new Client({
+      credential: { type: "teamApiKey", value: TEAM_API_KEY },
+      baseUrl: server.url,
+      maxNetworkRetries: 0,
+    });
+
+    const single = await client.connections.delete(
+      "550e8400-e29b-41d4-a716-446655440000",
+    );
+    expect(single.data.data).toMatchObject({
+      removed: false,
+      deleting: true,
+      immediate: false,
+      operationId: "550e8400-e29b-41d4-a716-446655440001",
+    });
+
+    const batch = await client.connections.deleteMany({
+      connectionIds: [
+        "550e8400-e29b-41d4-a716-446655440000",
+        "550e8400-e29b-41d4-a716-446655440002",
+      ],
+    });
+    expect(batch.data.data).toMatchObject({
+      removed: 1,
+      deleting: 1,
+      results: [
+        {
+          connectionId: "550e8400-e29b-41d4-a716-446655440000",
+          status: "removed",
+        },
+        {
+          connectionId: "550e8400-e29b-41d4-a716-446655440002",
+          status: "deleting",
+          operationId: "550e8400-e29b-41d4-a716-446655440003",
+        },
+      ],
+    });
+  });
 });

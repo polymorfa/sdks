@@ -33,10 +33,8 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check:functions": "node scripts/check-functions.mjs",
-    "generate:doc-snippets": "node scripts/generate-doc-snippets.mjs",
-    "check:doc-snippets": "node scripts/generate-doc-snippets.mjs --check",
-    "test:doc-snippets": "node --test scripts/doc-snippets.test.mjs",
-    "verify:doc-snippets": "node scripts/verify-doc-snippets.mjs",
+    "generate:doc-examples": "node scripts/doc-examples-cases.mjs",
+    "test:doc-examples": "node --test scripts/doc-examples-cases.test.mjs",
     "check:machine-credentials": "node scripts/check-machine-credentials.mjs"
   },
   "devDependencies": {

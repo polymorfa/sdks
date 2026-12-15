@@ -8,6 +8,7 @@ import type {
   SignalCustodyDefault,
 } from "../campaign-contracts.js";
 import type { ApiResponse, RequestOptions } from "../transport/types.js";
+import type { ProjectDeletionAccepted } from "./data-rights.js";
 import type {
   CreateProjectRequest,
   CreatedProject,
@@ -63,6 +64,17 @@ export class ProjectsResource {
       method: "POST",
       path: "/platform/projects",
       body,
+      ...options,
+    });
+  }
+
+  delete(
+    projectId: string,
+    options: RequestOptions = {},
+  ): Promise<ApiResponse<DataEnvelope<ProjectDeletionAccepted>>> {
+    return this.transport.request({
+      method: "DELETE",
+      path: `/platform/projects/${encodeURIComponent(projectId)}`,
       ...options,
     });
   }

@@ -840,8 +840,11 @@ export interface ConnectionStopResult {
 }
 
 export interface ConnectionRemoveResult {
-  readonly removed: true;
+  readonly removed: boolean;
   readonly connectionId: string;
+  readonly deleting?: boolean;
+  readonly immediate?: boolean;
+  readonly operationId?: string;
 }
 
 /** A source-bounded batch of 1 through 100 connection UUIDs or stable slugs. */
@@ -856,8 +859,18 @@ export interface ConnectionBatchStopResult {
 }
 
 /** Number of matching connections permanently removed from management storage. */
+export interface ConnectionBatchRemoveItemResult {
+  readonly connectionId: string;
+  readonly status: "removed" | "deleting" | "failed";
+  readonly operationId?: string;
+  readonly errorCode?: string;
+  readonly error?: string;
+}
+
 export interface ConnectionBatchRemoveResult {
   readonly removed: number;
+  readonly deleting?: number;
+  readonly results?: readonly ConnectionBatchRemoveItemResult[];
 }
 
 export interface ConnectionTierOverrideRequest {

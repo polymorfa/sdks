@@ -2252,6 +2252,14 @@
     {
       "family": "platform",
       "method": "DELETE",
+      "path": "/console/quicklinks/{id}",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
       "path": "/console/sip-trunks/{trunkId}",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
@@ -2416,6 +2424,14 @@
       "status": "covered",
       "sdkMethod": "AsyncClient.opt_outs.delete",
       "testFile": "tests/test_settings.py"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
+      "path": "/platform/projects/{projectId}",
+      "status": "covered",
+      "sdkMethod": "AsyncClient.projects.delete",
+      "testFile": "tests/test_data_rights.py"
     },
     {
       "family": "platform",
@@ -2707,6 +2723,14 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/console/pairing/availability",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/console/profile",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
@@ -2758,6 +2782,22 @@
       "path": "/console/projects/{projectId}/setup",
       "status": "excluded",
       "reason": "Console-only project setup uses dashboard identity and is unavailable to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/quicklinks/{id}",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/quicklinks/availability",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
       "milestone": "excluded-contract"
     },
     {
@@ -3399,6 +3439,46 @@
       "status": "covered",
       "sdkMethod": "AsyncClient.customers.list_pairing_links",
       "testFile": "tests/test_customers.py"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "AsyncClient.data.list_exports",
+      "testFile": "tests/test_data_rights.py"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}",
+      "status": "covered",
+      "sdkMethod": "AsyncClient.data.get_export",
+      "testFile": "tests/test_data_rights.py"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
+      "status": "covered",
+      "sdkMethod": "AsyncClient.data.download_part",
+      "testFile": "tests/test_data_rights.py"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/inventory",
+      "status": "covered",
+      "sdkMethod": "AsyncClient.data.get_inventory",
+      "testFile": "tests/test_data_rights.py"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "AsyncClient.data.list_requests",
+      "testFile": "tests/test_data_rights.py"
     },
     {
       "family": "platform",
@@ -4402,6 +4482,14 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/console/quicklinks",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
+      "milestone": "excluded-contract"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/console/sip-trunks",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials.",
@@ -4846,6 +4934,30 @@
       "status": "covered",
       "sdkMethod": "AsyncClient.customers.restore",
       "testFile": "tests/test_customers.py"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "AsyncClient.data.create_export",
+      "testFile": "tests/test_data_rights.py"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
+      "status": "covered",
+      "sdkMethod": "AsyncClient.data.issue_download_link",
+      "testFile": "tests/test_data_rights.py"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "AsyncClient.data.create_request",
+      "testFile": "tests/test_data_rights.py"
     },
     {
       "family": "platform",

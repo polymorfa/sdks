@@ -114,12 +114,14 @@ jobs:
         run: |
           npm ci
           npm run build:workspaces
-      - name: Check every exported documentation program and checker rejection
+      - name: Compile and run every documentation example
+        # The programs use the published packages, so one runtime per language is enough.
+        if: contains(fromJSON('["1.25.x", "3.13", "8.4", "10.0.x", "stable"]'), matrix.runtime)
         env:
           SDK_LANGUAGE: ${{ matrix.language }}
           SDK_PYTHON_VERSION: ${{ matrix.runtime }}
           DOTNET_ROLL_FORWARD: Major
-        run: node scripts/verify-doc-snippets.mjs "$SDK_LANGUAGE" --negative-test
+        run: node "scripts/doc-examples/$SDK_LANGUAGE/generate.mjs" --verify
       - name: Verify handwritten SDK and build its package
         env:
           SDK_LANGUAGE: ${{ matrix.language }}

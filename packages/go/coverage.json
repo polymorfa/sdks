@@ -2227,6 +2227,13 @@
     {
       "family": "platform",
       "method": "DELETE",
+      "path": "/console/quicklinks/{id}",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
       "path": "/console/sip-trunks/{trunkId}",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -2386,6 +2393,14 @@
       "status": "covered",
       "sdkMethod": "TeamClient.OptOuts.Delete",
       "testFile": "security_optouts_test.go"
+    },
+    {
+      "family": "platform",
+      "method": "DELETE",
+      "path": "/platform/projects/{projectId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Projects.Delete",
+      "testFile": "data_rights_test.go"
     },
     {
       "family": "platform",
@@ -2651,6 +2666,13 @@
     {
       "family": "platform",
       "method": "GET",
+      "path": "/console/pairing/availability",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
       "path": "/console/profile",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -2700,6 +2722,20 @@
       "path": "/console/projects/{projectId}/setup",
       "status": "excluded",
       "reason": "Console-only project setup uses dashboard identity and is unavailable to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/quicklinks/{id}",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/console/quicklinks/availability",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
     },
     {
       "family": "platform",
@@ -3328,6 +3364,46 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Customers.ListPairingLinks",
       "testFile": "customers_test.go"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.ListExports",
+      "testFile": "data_rights_test.go"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.GetExport",
+      "testFile": "data_rights_test.go"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.DownloadPart",
+      "testFile": "data_rights_test.go"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/inventory",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.GetInventory",
+      "testFile": "data_rights_test.go"
+    },
+    {
+      "family": "platform",
+      "method": "GET",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.ListRequests",
+      "testFile": "data_rights_test.go"
     },
     {
       "family": "platform",
@@ -4296,6 +4372,13 @@
     {
       "family": "platform",
       "method": "POST",
+      "path": "/console/quicklinks",
+      "status": "excluded",
+      "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
+    },
+    {
+      "family": "platform",
+      "method": "POST",
       "path": "/console/sip-trunks",
       "status": "excluded",
       "reason": "Console-only operation requires dashboard identity; not available to SDK credentials."
@@ -4723,6 +4806,30 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Customers.Restore",
       "testFile": "customers_test.go"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.CreateExport",
+      "testFile": "data_rights_test.go"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.IssueDownloadLink",
+      "testFile": "data_rights_test.go"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/platform/data/requests",
+      "status": "covered",
+      "sdkMethod": "TeamClient.Data.CreateRequest",
+      "testFile": "data_rights_test.go"
     },
     {
       "family": "platform",

@@ -3,19 +3,19 @@
 This directory records the API contract the SDKs implement. Every file is
 checked by `node scripts/sync-contract.mjs --check`.
 
-| File                          | Content                                                                        |
-| ----------------------------- | ------------------------------------------------------------------------------ |
-| `source.json`                 | The API commit and the hash of each specification                              |
-| `openapi.messaging.json`      | The Messaging API specification at that commit                                 |
-| `openapi.platform.json`       | The Platform API specification at that commit                                  |
-| `routes.json`                 | Routes the Platform API serves. The Messaging API serves every other route     |
-| `coverage.json`               | Each operation and the SDK method that calls it, in all six languages          |
-| `reconciliation.json`         | Hashes of the feature files below, checked against the pinned commit's history |
-| `fixtures/`                   | Wire fixtures shared by the language test suites                               |
-| `functions/`                  | The Functions operations, pinned separately. Run `npm run check:functions`     |
-| `doc-snippets.json`           | Checked example programs. See [their contract](doc-snippets.md)                |
-| `machine-credentials.v1.json` | Credential fixtures from the API. Run `npm run check:machine-credentials`      |
-| Other `*.json` files          | Schemas and examples for one feature, read by that feature's tests             |
+| File                          | Content                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------- |
+| `source.json`                 | The API commit and the hash of each specification                               |
+| `openapi.messaging.json`      | The Messaging API specification at that commit                                  |
+| `openapi.platform.json`       | The Platform API specification at that commit                                   |
+| `routes.json`                 | Routes the Platform API serves. The Messaging API serves every other route      |
+| `coverage.json`               | Each operation and the SDK method that calls it, in all six languages           |
+| `reconciliation.json`         | Hashes of the feature files below, checked against the pinned commit's history  |
+| `fixtures/`                   | Wire fixtures shared by the language test suites                                |
+| `functions/`                  | The Functions operations, pinned separately. Run `npm run check:functions`      |
+| `doc-examples/`               | A checked program for every operation. See [its README](doc-examples/README.md) |
+| `machine-credentials.v1.json` | Credential fixtures from the API. Run `npm run check:machine-credentials`       |
+| Other `*.json` files          | Schemas and examples for one feature, read by that feature's tests              |
 
 `cloud-api-supplements.json` covers the typed Graph subset. Full Graph API
 coverage is outside the ledger.
@@ -41,10 +41,10 @@ call it, or when another operation replaces it.
 
 ## Release rules
 
-Preview packages may contain gaps, and their provenance lists them. Nightly and
-stable packages need a contract from the API's `main` branch and an acceptance
-receipt for the same commit. Stable packages also need complete coverage in all
-six languages. See [releasing](../docs/releasing.md).
+Every release needs a contract from the API's `main` branch. A nightly may contain
+gaps, and its provenance lists them. A stable release needs complete coverage in
+all six languages and a production acceptance receipt for the same commit. See
+[releasing](../docs/releasing.md) for the one exception.
 
 Coverage is a mapping to a tested method. It does not show that a feature is
 available in an environment or enabled for a team.

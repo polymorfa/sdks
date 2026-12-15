@@ -76,14 +76,10 @@ export function push(
   receiptPath = process.env.PHP_MIRROR_RECEIPT,
 ) {
   const plan = loadPreparation(prepared);
-  assert.ok(["preview", "nightly", "stable"].includes(plan.channel));
-  const branch = plan.channel === "preview" ? "preview" : "main";
-  const sourceLabel =
-    plan.channel === "preview" ? "Preview source" : "Accepted source";
-  if (branch === "preview") {
-    assert.equal(plan.proposedTag, undefined);
-    assert.equal(plan.composerBranchVersion, "dev-preview");
-  }
+  assert.ok(["nightly", "stable"].includes(plan.channel));
+  const branch = "main";
+  const sourceLabel = "Accepted source";
+  if (plan.channel === "nightly") assert.equal(plan.proposedTag, undefined);
   if (receiptPath) {
     const receipt = JSON.parse(readFileSync(receiptPath));
     assert.equal(

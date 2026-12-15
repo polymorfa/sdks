@@ -85,7 +85,8 @@ import {
 import { usePolymorfa } from "./context.js";
 import {
   useController,
-  safeSubscribe,
+  NO_SUBSCRIPTION,
+  useOptionalController,
   useOwnedController,
   useResolvedController,
 } from "./hooks.js";
@@ -669,24 +670,6 @@ export function ChatDetails({
       )}
       {children}
     </aside>
-  );
-}
-
-/** Subscribe to a controller that may be absent. */
-const NO_SUBSCRIPTION = () => () => undefined;
-const NO_SNAPSHOT = () => undefined;
-function useOptionalController<T>(
-  controller:
-    | {
-        getSnapshot(): T;
-        subscribe(listener: () => void): () => void;
-      }
-    | undefined,
-): T | undefined {
-  return useSyncExternalStore(
-    controller === undefined ? NO_SUBSCRIPTION : safeSubscribe(controller),
-    controller?.getSnapshot ?? NO_SNAPSHOT,
-    controller?.getSnapshot ?? NO_SNAPSHOT,
   );
 }
 
