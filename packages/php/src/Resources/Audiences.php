@@ -61,7 +61,7 @@ final class Audiences extends Resource
     /** @param array<string,mixed>|null $body
      * @return ApiResponse<array{data:array<string,mixed>}> */
     public function createUpload(?array $body = null, ?RequestOptions $options = null): ApiResponse
-    { /** @var ApiResponse<array{data:array<string,mixed>}> */ return $this->request('POST', '/platform/audiences/uploads', $body === [] ? new \stdClass() : $body, options:$options);
+    { /** @var ApiResponse<array{data:array<string,mixed>}> */ return $this->request('POST', '/platform/audiences/uploads', $body, options:$options);
     }
     private function path(string $id): string
     {

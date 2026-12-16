@@ -39,7 +39,7 @@ final class Templates extends Resource
     /** @param array{values?:array<string,string>,surface?:'cloud'|'whatsmeow'|'sandbox'} $body
      * @return ApiResponse<array{success:true,data:array<string,mixed>}> */
     public function preview(string $projectSlug, string $id, array $body = [], ?RequestOptions $options = null): ApiResponse
-    { /** @var ApiResponse<array{success:true,data:array<string,mixed>}> */ return $this->request('POST', $this->path($projectSlug, $id).'/preview', $body === [] ? new \stdClass() : $body, options:$options);
+    { /** @var ApiResponse<array{success:true,data:array<string,mixed>}> */ return $this->request('POST', $this->path($projectSlug, $id).'/preview', $body, options:$options);
     }
     /** @param array{connection:string} $body
      * @return ApiResponse<array{success:true,data:array<string,mixed>}> */

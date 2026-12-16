@@ -33,7 +33,7 @@ final class CampaignContract
         foreach ($query as $key => $value) {
             $captured[$key] = is_string($value) ? (string) $value : $value;
         }
-        $encoded = $body === null ? null : ($body instanceof ContractJsonBody ? $body : new ContractJsonBody(json_encode($body, JSON_THROW_ON_ERROR)));
+        $encoded = $body === null ? null : ($body instanceof ContractJsonBody ? $body : new ContractJsonBody(json_encode(HttpTransport::jsonBody($body), JSON_THROW_ON_ERROR)));
         $response = $transport->requestJsonTree($method, $path, $captured, $encoded, $selected);
         $value = $response->data;
         if ($response->metadata->status !== 200 || !$value instanceof \stdClass || !property_exists($value, 'data')
