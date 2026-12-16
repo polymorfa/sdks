@@ -7,16 +7,21 @@ namespace Polymorfa\Resources;
 use Polymorfa\{ApiResponse, Models, RequestOptions};
 
 /** @phpstan-import-type Label from Models
- * @phpstan-import-type LabelRead from Models
+ * @phpstan-import-type LabelCollection from Models
  * @phpstan-import-type Success from Models */
 final class Labels extends Resource
 {
     /**
- * @return ApiResponse<array{success:bool,data:LabelRead}> */
+ * @return ($includeObservation is true ? ApiResponse<array{success:bool,data:LabelCollection}> : ApiResponse<array{success:bool,data:list<Label>}>) */
     public function list(string $connection, ?bool $includeObservation = null, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<array{success:bool,data:LabelRead}> */
-        return $this->request('GET', $this->path($connection), query:['includeObservation' => $includeObservation], options:$options);
+        $response = $this->request('GET', $this->path($connection), query:['includeObservation' => $includeObservation], options:$options);
+        if ($includeObservation === true) {
+            /** @var ApiResponse<array{success:bool,data:LabelCollection}> */
+            return $response;
+        }
+        /** @var ApiResponse<array{success:bool,data:list<Label>}> */
+        return $response;
     }
     /** @param array{name:string,color?:int} $body
  * @return ApiResponse<array{success:bool,data:Label}> */
@@ -40,11 +45,16 @@ final class Labels extends Resource
         return $this->request('DELETE', $this->path($connection).'/'.self::segment($labelId), options:$options);
     }
     /**
- * @return ApiResponse<array{success:bool,data:LabelRead}> */
+ * @return ($includeObservation is true ? ApiResponse<array{success:bool,data:LabelCollection}> : ApiResponse<array{success:bool,data:list<Label>}>) */
     public function listForChat(string $connection, string $chatId, ?bool $includeObservation = null, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<array{success:bool,data:LabelRead}> */
-        return $this->request('GET', $this->path($connection).'/chats/'.self::segment($chatId), query:['includeObservation' => $includeObservation], options:$options);
+        $response = $this->request('GET', $this->path($connection).'/chats/'.self::segment($chatId), query:['includeObservation' => $includeObservation], options:$options);
+        if ($includeObservation === true) {
+            /** @var ApiResponse<array{success:bool,data:LabelCollection}> */
+            return $response;
+        }
+        /** @var ApiResponse<array{success:bool,data:list<Label>}> */
+        return $response;
     }
     /** @param list<string> $labels
  * @return ApiResponse<Success> */
