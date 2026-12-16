@@ -16,7 +16,7 @@ async fn team_optout_keyword_settings_and_legacy_open_objects_native_wire() {
         "GET",
         "/platform/optouts",
         None,
-        json!({"data":{"entries":[{"phone":"+15551234567"}]}}),
+        json!({"data":[{"id":"optout","phone":"+15551234567","source":"api","note":null,"createdAt":1000}]}),
         client.opt_outs().list(RequestOptions::default())
     );
     wire_team!(
@@ -83,7 +83,7 @@ async fn platform_media_and_connection_ban_metadata_native_wire() {
         "GET",
         "/platform/media/media",
         None,
-        json!({"data":{"id":"media","contentType":"application/pdf","filename":"file.pdf"}}),
+        json!({"data":"https://storage.example.com/media"}),
         client.media().retrieve("media", RequestOptions::default())
     );
     wire_team!(
@@ -99,7 +99,7 @@ async fn platform_media_and_connection_ban_metadata_native_wire() {
         "POST",
         "/platform/media/uploads",
         Some(json!({"filename":"file.pdf","contentType":"application/pdf"})),
-        json!({"data":{"uploadUrl":"https://storage.example.com/upload","storageId":"storage"}}),
+        json!({"data":"https://storage.example.com/upload"}),
         client
             .media()
             .create_upload(Some(&body), RequestOptions::default())

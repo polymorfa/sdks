@@ -34,13 +34,13 @@ var settingsFixtures = []operationFixture{
 	{"ProjectClient.ConnectionConfiguration.Update", "PUT", "/platform/connection-configuration", "", `{"configuration":{"reset":["hms"]},"revision":0,"projectId":"p"}`, `{"data":{"revisions":{"team":1,"project":1,"connection":0},"effective":{"hms":{"enabled":false}},"sources":{"hms":"default"}}}`, "revisions.team", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(p.ConnectionConfiguration().Update(ctx, UpdateConnectionRequest{Configuration: ConnectionConfigurationPatch{Reset: []string{"hms"}}}))
 	}},
-	{"TeamClient.Media.Retrieve", "GET", "/platform/media/x", "", "", `{"data":{"id":"x","status":"ready","size":42}}`, "data.size", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.Media.Retrieve", "GET", "/platform/media/x", "", "", `{"data":"https://api.example/platform/uploads/x?signature=s"}`, "data", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Media().Retrieve(ctx, "x"))
 	}},
 	{"TeamClient.Media.Delete", "DELETE", "/platform/media/x", "", "", `{"data":{"id":"x","deleted":true}}`, "data.deleted", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Media().Delete(ctx, "x"))
 	}},
-	{"TeamClient.Media.CreateUpload", "POST", "/platform/media/uploads", "", `{"contentType":"image/png"}`, `{"data":{"id":"x","url":"https://storage.example/upload"}}`, "data.url", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.Media.CreateUpload", "POST", "/platform/media/uploads", "", `{"contentType":"image/png"}`, `{"data":"https://api.example/platform/uploads?token=t"}`, "data", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Media().CreateUpload(ctx, PlatformPayload{"contentType": json.RawMessage(`"image/png"`)}))
 	}},
 	{"TeamClient.Usage.Summary", "GET", "/platform/usage", "period=2026-10&projectId=p&connection=s", "", `{"data":{"period":"2026-10","projectId":"p","connection":"s","billingEnabled":false,"meters":[{"meter":"call.duration","unit":"second","keySource":"none","quantity":12.5,"records":1}],"connections":[],"connectionsTruncated":false}}`, "meters.0.quantity", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {

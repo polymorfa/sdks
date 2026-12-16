@@ -3,7 +3,7 @@
   "info": {
     "title": "Polymorfa Console & Management API",
     "version": "1.0.0",
-    "description": "Complete console/management surface. Resource-oriented REST: `{param}` path variables, single-word action sub-resources.\n\nNamespaces decide inclusion:\n- `/platform/…` — **public registry** (296 endpoints): each endpoint declares either a scoped `pmfa_` team key or a verified live dashboard JWT, or dashboard-only authorization when a specific user's authority is required. Only implemented handlers are published to customers and SDKs.\n- `/console/…` — **console-only** (138 endpoints): verified dashboard identity. EXCLUDED from the published spec; reason per endpoint.\n\nThe published customer spec = this document filtered to `x-audience: public` endpoints with an implemented runtime handler.\nMost transitional body/response schemas remain loose (`additionalProperties: true`); connection-control operations use explicit strict schemas."
+    "description": "Complete console/management surface. Resource-oriented REST: `{param}` path variables, single-word action sub-resources.\n\nNamespaces decide inclusion:\n- `/platform/…` — **public registry** (299 endpoints): each endpoint declares either a scoped `pmfa_` team key or a verified live dashboard JWT, or dashboard-only authorization when a specific user's authority is required. Only implemented handlers are published to customers and SDKs.\n- `/console/…` — **console-only** (139 endpoints): verified dashboard identity. EXCLUDED from the published spec; reason per endpoint.\n\nThe published customer spec = this document filtered to `x-audience: public` endpoints with an implemented runtime handler.\nMost transitional body/response schemas remain loose (`additionalProperties: true`); connection-control operations use explicit strict schemas."
   },
   "servers": [
     {
@@ -3101,6 +3101,1177 @@
                         },
                         "message": {
                           "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/sandbox/challenge": {
+      "post": {
+        "operationId": "createSandboxChallenge",
+        "summary": "Request a short-lived creation challenge for a temporary sandbox",
+        "description": "Issues a single-use, short-lived verification challenge required before provisioning a temporary simulated WhatsApp sandbox.",
+        "tags": [
+          "Sandbox"
+        ],
+        "x-audience": "public",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "challengeId",
+                        "nonce",
+                        "difficulty",
+                        "algorithm",
+                        "expiresAt"
+                      ],
+                      "properties": {
+                        "challengeId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "nonce": {
+                          "type": "string",
+                          "minLength": 16
+                        },
+                        "difficulty": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 32
+                        },
+                        "algorithm": {
+                          "type": "string",
+                          "enum": [
+                            "sha256"
+                          ]
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`forbidden`: cross-site browser requests cannot request a sandbox challenge.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`sandbox_rate_limited`: too many sandbox challenge requests from this client.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "`sandbox_unavailable`: temporary sandbox provisioning is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/sandbox": {
+      "post": {
+        "operationId": "createClaimableSandbox",
+        "summary": "Provision a temporary claimable WhatsApp sandbox",
+        "description": "Creates an isolated 72-hour simulated WhatsApp sandbox with two ready test connections (`sandbox-sender` and `sandbox-recipient`), a scoped `pmfa_sbx_` credential restricted to simulated test endpoints and `polymorfa listen`, regional Platform and Messaging endpoints, and a browser claim URL. Outbound HTTP webhooks and media uploads are disabled until claimed.",
+        "tags": [
+          "Sandbox"
+        ],
+        "x-audience": "public",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "challengeId",
+                  "solution"
+                ],
+                "properties": {
+                  "challengeId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "solution": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "description": "Optional display name for the sandbox project."
+                  },
+                  "region": {
+                    "type": "string",
+                    "enum": [
+                      "eu",
+                      "br"
+                    ],
+                    "default": "eu",
+                    "description": "Messaging region for simulated WhatsApp traffic."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "sandboxId",
+                        "projectId",
+                        "channel",
+                        "region",
+                        "endpoints",
+                        "apiKey",
+                        "keyPrefix",
+                        "claimUrl",
+                        "claimToken",
+                        "expiresAt",
+                        "connections",
+                        "env",
+                        "verification",
+                        "limits"
+                      ],
+                      "properties": {
+                        "sandboxId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "projectId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "channel": {
+                          "type": "string",
+                          "enum": [
+                            "whatsapp"
+                          ]
+                        },
+                        "region": {
+                          "type": "string",
+                          "enum": [
+                            "eu",
+                            "br"
+                          ]
+                        },
+                        "endpoints": {
+                          "type": "object",
+                          "required": [
+                            "platformBaseUrl",
+                            "messagingBaseUrl"
+                          ],
+                          "properties": {
+                            "platformBaseUrl": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "messagingBaseUrl": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        },
+                        "apiKey": {
+                          "type": "string",
+                          "description": "Scoped `pmfa_sbx_` credential shown once at creation; immediately revoked on claim or expiry."
+                        },
+                        "keyPrefix": {
+                          "type": "string",
+                          "enum": [
+                            "pmfa_sbx_"
+                          ]
+                        },
+                        "claimUrl": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "claimToken": {
+                          "type": "string"
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "connections": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "connectionId",
+                              "phone",
+                              "name",
+                              "role",
+                              "testMode",
+                              "method",
+                              "status"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "connectionId": {
+                                "type": "string"
+                              },
+                              "phone": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "role": {
+                                "type": "string",
+                                "enum": [
+                                  "sender",
+                                  "recipient"
+                                ]
+                              },
+                              "testMode": {
+                                "type": "boolean",
+                                "enum": [
+                                  true
+                                ]
+                              },
+                              "method": {
+                                "type": "string",
+                                "enum": [
+                                  "linked_device"
+                                ]
+                              },
+                              "status": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "env": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        },
+                        "verification": {
+                          "type": "object",
+                          "required": [
+                            "listenCommand",
+                            "sendMessageUrl",
+                            "simulateInboundUrl"
+                          ],
+                          "properties": {
+                            "listenCommand": {
+                              "type": "string"
+                            },
+                            "sendMessageUrl": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "simulateInboundUrl": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        },
+                        "limits": {
+                          "type": "object",
+                          "required": [
+                            "requestsPerMinute",
+                            "messagesPerMinute",
+                            "maxTotalMessages",
+                            "maxMessageBodyBytes",
+                            "webhooks"
+                          ],
+                          "properties": {
+                            "requestsPerMinute": {
+                              "type": "integer"
+                            },
+                            "messagesPerMinute": {
+                              "type": "integer"
+                            },
+                            "maxTotalMessages": {
+                              "type": "integer"
+                            },
+                            "maxMessageBodyBytes": {
+                              "type": "integer"
+                            },
+                            "webhooks": {
+                              "type": "string",
+                              "enum": [
+                                "cli_listen_only"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`sandbox_challenge_invalid`, `sandbox_pow_invalid`, or `invalid_parameter`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`forbidden`: cross-site browser requests cannot provision temporary sandboxes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "`sandbox_challenge_expired`: challenge expired before submission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`sandbox_rate_limited`: per-client or global creation quota reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "`sandbox_unavailable`: sandbox provisioning failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/sandbox/claim/{token}": {
+      "get": {
+        "operationId": "getClaimableSandboxPreview",
+        "summary": "Preview a claimable sandbox without credentials",
+        "description": "Returns non-secret metadata (status, region, project name, expiry, and simulated test connections while unclaimed) for a browser claim URL. Claimed and expired sandboxes return terminal status with an empty connection list and never read the claiming tenant.",
+        "tags": [
+          "Sandbox"
+        ],
+        "x-audience": "public",
+        "security": [],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 128
+            },
+            "description": "Opaque claim token from the browser claim URL."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "sandboxId",
+                        "status",
+                        "channel",
+                        "region",
+                        "projectName",
+                        "projectId",
+                        "connectionCount",
+                        "connections",
+                        "expiresAt",
+                        "createdAt",
+                        "claimedAt"
+                      ],
+                      "properties": {
+                        "sandboxId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "unclaimed",
+                            "claimed",
+                            "expired"
+                          ]
+                        },
+                        "channel": {
+                          "type": "string",
+                          "enum": [
+                            "whatsapp"
+                          ]
+                        },
+                        "region": {
+                          "type": "string",
+                          "enum": [
+                            "eu",
+                            "br"
+                          ]
+                        },
+                        "projectName": {
+                          "type": "string"
+                        },
+                        "projectId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "connectionCount": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "connections": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "connectionId",
+                              "phone",
+                              "name"
+                            ],
+                            "properties": {
+                              "connectionId": {
+                                "type": "string"
+                              },
+                              "phone": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "claimedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`sandbox_not_found`: claim token does not match any sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`sandbox_rate_limited`: too many preview requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/account/sandboxes/claim": {
+      "post": {
+        "operationId": "claimSandbox",
+        "summary": "Claim a temporary sandbox into a permanent team",
+        "description": "Transfers the sandbox project (preserving `projectId`, regional placement, and simulated test connections) into the authenticated owner or admin's active team on the standard Free tier (zero automatic promotional credit grant) and immediately revokes the temporary `pmfa_sbx_` key.",
+        "tags": [
+          "Account"
+        ],
+        "x-audience": "console",
+        "x-dashboard-only": true,
+        "x-excluded-reason": "Native dashboard route requiring live Better Auth team owner or admin membership; not an API-key operation.",
+        "security": [
+          {
+            "ConsoleSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-polymorfa-expected-team-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "claimToken"
+                ],
+                "properties": {
+                  "claimToken": {
+                    "type": "string",
+                    "minLength": 16,
+                    "maxLength": 128
+                  },
+                  "projectName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "sandboxId",
+                        "region",
+                        "teamId",
+                        "teamSlug",
+                        "tier",
+                        "creditGrantedCents",
+                        "projectId",
+                        "projectSlug",
+                        "projectName",
+                        "connections",
+                        "sandboxKeyRevoked",
+                        "claimedAt"
+                      ],
+                      "properties": {
+                        "sandboxId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "region": {
+                          "type": "string",
+                          "enum": [
+                            "eu",
+                            "br"
+                          ]
+                        },
+                        "teamId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "teamSlug": {
+                          "type": "string"
+                        },
+                        "tier": {
+                          "type": "string",
+                          "enum": [
+                            "free",
+                            "payg"
+                          ]
+                        },
+                        "creditGrantedCents": {
+                          "type": "integer",
+                          "enum": [
+                            0
+                          ]
+                        },
+                        "projectId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "projectSlug": {
+                          "type": "string"
+                        },
+                        "projectName": {
+                          "type": "string"
+                        },
+                        "connections": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "connectionId",
+                              "phone",
+                              "name"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "connectionId": {
+                                "type": "string"
+                              },
+                              "phone": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "sandboxKeyRevoked": {
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ]
+                        },
+                        "claimedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`sandbox_not_found`: request body is invalid JSON or claim token is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Dashboard authentication required"
+          },
+          "402": {
+            "description": "`sandbox_project_limit_reached`: target team reached its Free plan project limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`forbidden`: caller does not have owner or admin access on the target team.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`sandbox_not_found`: claim token does not match any sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`sandbox_already_claimed`: sandbox was already claimed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "`sandbox_expired`: sandbox expired before it was claimed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "`sandbox_unavailable`: sandbox claim failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
                         }
                       }
                     }
@@ -70743,6 +71914,16 @@
           "testMode": {
             "type": "boolean"
           },
+          "homeRegion": {
+            "type": "string",
+            "enum": [
+              "eu",
+              "br",
+              null
+            ],
+            "nullable": true,
+            "description": "Immutable Messaging home region where this Connection runs, or null when not yet placed."
+          },
           "tierOverride": {
             "type": "string",
             "enum": [
@@ -70874,6 +72055,7 @@
           "platform",
           "isBusiness",
           "testMode",
+          "homeRegion",
           "tierOverride",
           "status",
           "statusReason",

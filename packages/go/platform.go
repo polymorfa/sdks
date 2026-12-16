@@ -129,14 +129,18 @@ func (r *Operations) Get(ctx context.Context, id string, p RetrieveOperationPara
 	}
 	return unwrapped[Operation](ctx, r.t, "GET", r.prefix+"/operations/"+escaped(id), q, nil, o)
 }
-func (r *Operations) ListTransitions(ctx context.Context, id string, p ListParams, afterSequence *int64, o ...RequestOptions) (*CursorPage[OperationTransition], error) {
-	if p.Cursor != "" && afterSequence != nil {
+func (r *Operations) ListTransitions(ctx context.Context, id string, p ListOperationTransitionsParams, o ...RequestOptions) (*CursorPage[OperationTransition], error) {
+	if p.Cursor != "" && p.AfterSequence != nil {
 		return nil, validation("cursor cannot be combined with afterSequence.")
 	}
-	q := p.query()
-	if afterSequence != nil {
-		q.Set("afterSequence", strconv.FormatInt(*afterSequence, 10))
+	if p.ProjectID != "" && r.prefix != "/platform" {
+		return nil, validation("projectId applies only to team clients; the project client already selects its project.")
 	}
+	q := p.query()
+	if p.AfterSequence != nil {
+		q.Set("afterSequence", strconv.FormatInt(*p.AfterSequence, 10))
+	}
+	setString(q, "projectId", p.ProjectID)
 	return page[OperationTransition](ctx, r.t, r.prefix+"/operations/"+escaped(id)+"/transitions", q, options(o))
 }
 func (r *Operations) Cancel(ctx context.Context, id string, opts ...RequestOptions) (Response[OperationCancellationReceipt], error) {

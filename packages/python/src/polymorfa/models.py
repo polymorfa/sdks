@@ -729,6 +729,8 @@ class PlatformConnection(TypedDict):
     platform: str | None
     isBusiness: bool
     testMode: bool
+    # Immutable Messaging home region; None until the Connection is placed.
+    homeRegion: Literal["eu", "br"] | None
     tierOverride: Literal["free", "standard", "pro", "scale"] | None
     status: str
     statusReason: str | None

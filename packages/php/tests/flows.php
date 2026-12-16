@@ -36,6 +36,11 @@ $flows = new Polymorfa\Resources\Flows(new Polymorfa\HttpTransport($credential),
 foreach ([fn () => $flows->retrieve('bad'),fn () => $flows->endpoint($flowId, ''),fn () => $flows->endpointReceipts($flowId, ['limit' => 0]),fn () => $flows->setEndpoint($flowId, ['connectionId' => 's1','mode' => 'direct','url' => 'https://user:pass@example.com']),fn () => $flows->setEndpoint($flowId, ['connectionId' => 's1','mode' => 'function','functionId' => ''])] as $invoke) {
     raises($invoke, Polymorfa\ValidationException::class);
 }
+// Missing or non-string endpoint fields are refused before the request instead of raising TypeError.
+foreach ([['connectionId' => 's1','mode' => 'forward'],['connectionId' => 's1','mode' => 'direct'],['connectionId' => 's1','mode' => 'forward','url' => 5],
+    ['connectionId' => 's1','mode' => 'function'],['mode' => 'forward','url' => 'https://customer.example/flow'],['connectionId' => 's1']] as $input) {
+    raises(fn () => $flows->setEndpoint($flowId, $input), Polymorfa\ValidationException::class);
+}
 raises(fn () => $flows->create(['name' => 'Booking','definition' => [],'projectId' => 'other']), Polymorfa\ConfigurationException::class);
 $history = [];
 $flows = new Polymorfa\Resources\Flows(new Polymorfa\HttpTransport($credential, http:mocked([jsonResponse(['error' => ['code' => 'unavailable']], 503)], $history)), 'p1');

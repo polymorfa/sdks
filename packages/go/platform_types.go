@@ -32,11 +32,14 @@ type PlatformConnection struct {
 	Platform     *string `json:"platform"`
 	IsBusiness   bool    `json:"isBusiness"`
 	TestMode     bool    `json:"testMode"`
-	TierOverride *string `json:"tierOverride"`
-	Status       string  `json:"status"`
-	StatusReason *string `json:"statusReason"`
-	MessageCount int64   `json:"messageCount"`
-	LastActiveAt *int64  `json:"lastActiveAt"`
+	// HomeRegion is the Messaging region that serves the Connection, or nil
+	// when none is assigned yet.
+	HomeRegion   *MessagingRegion `json:"homeRegion"`
+	TierOverride *string          `json:"tierOverride"`
+	Status       string           `json:"status"`
+	StatusReason *string          `json:"statusReason"`
+	MessageCount int64            `json:"messageCount"`
+	LastActiveAt *int64           `json:"lastActiveAt"`
 	// PaidUntil is the end of the charged window in Unix milliseconds.
 	PaidUntil *int64                      `json:"paidUntil"`
 	Customer  *PlatformConnectionCustomer `json:"customer"`
@@ -380,6 +383,17 @@ type Operation struct {
 	UpdatedAt      string                   `json:"updatedAt"`
 	CompletedAt    *string                  `json:"completedAt"`
 }
+
+// ListOperationTransitionsParams selects a page of an operation's transitions.
+// AfterSequence returns only transitions after that sequence and cannot be
+// combined with Cursor. ProjectID limits a team client's lookup to one
+// project; a project client rejects it because its path selects the project.
+type ListOperationTransitionsParams struct {
+	ListParams
+	AfterSequence *int64
+	ProjectID     string
+}
+
 type ListOperationsParams struct {
 	ListParams
 	Status       string

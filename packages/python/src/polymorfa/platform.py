@@ -56,6 +56,7 @@ from .platform_core import (
     ProductionEnrollment,
     ProductionEnrollmentCommand,
     ProductionEnrollmentResult,
+    ProjectDeletionAccepted,
     ProjectWithStats,
     TierConfirmation,
     TierQuoteRequest,
@@ -212,7 +213,7 @@ class Projects(Resource):
 
     async def delete(
         self, project_id: str, *, options: RequestOptions = O
-    ) -> ApiResponse[DataEnvelope[dict[str, object]]]:
+    ) -> ApiResponse[DataEnvelope[ProjectDeletionAccepted]]:
         return await self._request(
             "DELETE", f"/platform/projects/{segment(project_id)}", options=options
         )

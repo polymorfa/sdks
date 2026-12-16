@@ -21,7 +21,7 @@ var securityOptOutFixtures = []operationFixture{
 	{"TeamClient.SecurityIncidents.Acknowledge", "POST", "/platform/incidents/incident/acknowledge", "", "", `{"data":{"acknowledged":true}}`, "data.acknowledged", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.SecurityIncidents().Acknowledge(ctx, "incident"))
 	}},
-	{"TeamClient.OptOuts.List", "GET", "/platform/optouts", "", "", `{"data":{"phones":["+15551234567"]}}`, "data.phones.0", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.OptOuts.List", "GET", "/platform/optouts", "", "", `{"data":[{"id":"optout","phone":"+15551234567","source":"api"}]}`, "data.0.phone", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.OptOuts().List(ctx))
 	}},
 	{"TeamClient.OptOuts.Create", "POST", "/platform/optouts", "", `{"phone":"+15551234567"}`, `{"data":{"created":true}}`, "data.created", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
@@ -29,6 +29,12 @@ var securityOptOutFixtures = []operationFixture{
 	}},
 	{"TeamClient.OptOuts.CreateBatch", "POST", "/platform/optouts/batch", "", `{"phones":["+15551234567"]}`, `{"data":{"created":1}}`, "data.created", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.OptOuts().CreateBatch(ctx, PlatformPayload{"phones": json.RawMessage(`["+15551234567"]`)}))
+	}},
+	{"TeamClient.OptOuts.Create", "POST", "/platform/optouts", "", "", `{"data":{"id":"optout"}}`, "data.id", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(o.OptOuts().Create(ctx, nil))
+	}},
+	{"TeamClient.OptOuts.CreateBatch", "POST", "/platform/optouts/batch", "", "", `{"data":{"added":0}}`, "data.added", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(o.OptOuts().CreateBatch(ctx, nil))
 	}},
 	{"TeamClient.OptOuts.Delete", "DELETE", "/platform/optouts/+15551234567", "", "", `{"data":{"deleted":true}}`, "data.deleted", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.OptOuts().Delete(ctx, "+15551234567"))

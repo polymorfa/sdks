@@ -119,6 +119,20 @@ pub struct PlatformConnection {
     pub customer: Option<ConnectionCustomer>,
     pub claim: Option<ConnectionClaim>,
     pub inspector: Option<ConnectionInspector>,
+    /// Messaging region where this Connection runs. `None` until it is placed.
+    #[serde(default)]
+    pub home_region: Option<ConnectionHomeRegion>,
+}
+/// Messaging region a Connection runs in. It never changes once set.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+#[non_exhaustive]
+pub enum ConnectionHomeRegion {
+    Eu,
+    Br,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

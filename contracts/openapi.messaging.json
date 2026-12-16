@@ -26667,6 +26667,10 @@
             "type": "boolean",
             "description": "Whether a new secure pairing channel may currently be admitted for this link."
           },
+          "settling": {
+            "type": "boolean",
+            "description": "True after the phone linked and the visitor confirmed, while Polymorfa finishes setting up the connection. `status` stays `linked`. Keep polling until `status` is `connected` or `failed`."
+          },
           "errorCode": {
             "type": "string",
             "nullable": true
@@ -89506,7 +89510,7 @@
         ],
         "security": [],
         "summary": "Confirm a linked QuickLink",
-        "description": "Records consent, applies the chat-history choice, assigns Customer ownership when applicable, and returns the redirect target.",
+        "description": "Records consent, applies the chat-history choice, assigns Customer ownership when applicable, and returns the redirect target. When the phone is linked but Polymorfa is still finishing setup, returns 202 with status `settling`; poll `GET /quicklink/{token}` until it reports `connected` or `failed`. A link whose setup did not finish in time returns 409 `quicklink_confirmation_expired`.",
         "parameters": [
           {
             "schema": {
@@ -89554,6 +89558,50 @@
                         "redirectUrl": {
                           "type": "string",
                           "nullable": true
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "phone",
+                        "historySync",
+                        "redirectUrl"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Linked; Polymorfa is finishing setup",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "settling"
+                          ]
+                        },
+                        "phone": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "historySync": {
+                          "type": "boolean"
+                        },
+                        "redirectUrl": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "Always null while setup finishes."
                         }
                       },
                       "required": [

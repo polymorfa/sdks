@@ -18,3 +18,4 @@ parameters:
         - tests/campaign_contract_types.php
         - tests/existing_contract_types.php
         - tests/existing_contract_static_limits.php
+        - tests/response_shape_types.php

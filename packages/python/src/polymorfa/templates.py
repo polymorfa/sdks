@@ -147,6 +147,20 @@ class SubmitTemplate(TypedDict):
     connection: str
 
 
+class TemplateSubmission(TypedDict):
+    connection: str
+    # PENDING waits for Meta's review. APPROVED can be sent now.
+    status: Literal["PENDING", "APPROVED"]
+    # True when the Connection needs no Meta review, so none was requested.
+    autoApproved: bool
+    # Meta's template ID, or None when auto-approved.
+    metaTemplateId: str | None
+
+
+class SubmittedTemplate(ProjectTemplate):
+    submission: TemplateSubmission
+
+
 class Templates(Resource):
     async def list(
         self, project_slug: str, *, options: RequestOptions = O
@@ -220,7 +234,7 @@ class Templates(Resource):
         body: SubmitTemplate,
         *,
         options: RequestOptions = O,
-    ) -> ApiResponse[Envelope[JsonObject]]:
+    ) -> ApiResponse[Envelope[SubmittedTemplate]]:
         return await self._request(
             "POST",
             f"/messaging/projects/{segment(project_slug)}/templates/{segment(template_id)}/submit",

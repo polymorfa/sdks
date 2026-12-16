@@ -169,7 +169,7 @@ final class Campaigns extends Resource
     {
         if ($body !== null) {
             ExistingCampaignValidation::input($body, true, true);
-        } /** @var ApiResponse<array{data:PlatformCampaign}> */ return ExistingContract::request($this->transport, 'PATCH', $this->path($id), $body === [] ? new \stdClass() : $body, query:$params, options:$options, model:'campaign');
+        } /** @var ApiResponse<array{data:PlatformCampaign}> */ return ExistingContract::request($this->transport, 'PATCH', $this->path($id), $body, query:$params, options:$options, model:'campaign');
     }
     /** @param array{projectId:string} $params
      * @return ApiResponse<array{data:array{removed:bool}}> */

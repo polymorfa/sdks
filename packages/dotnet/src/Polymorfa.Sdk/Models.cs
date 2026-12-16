@@ -17,7 +17,8 @@ public sealed record InspectorClaim(bool Claimed, string? ClaimedAt);
 public sealed record ConnectionClaim(string Kind, string? DisplayName = null, string? AvatarUrl = null, string? AvatarSeed = null, long? ClaimedAt = null);
 public sealed record ConnectionCustomer(string Id, string? Name, bool IsDefault);
 public sealed record NewChatCapping(bool? Enabled, bool Pacing, string? Status, bool Capped, long? Limit, long? Used, long? Remaining, string? CycleStartsAt, string? ResetsAt, string ObservedAt);
-public sealed record PlatformConnection([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string ProjectId, string ConnectionId, string? Name, string? Phone, string? Platform, bool IsBusiness, bool TestMode, string? TierOverride, string Status, string? StatusReason, long MessageCount, long? LastActiveAt, long? PaidUntil, ConnectionCustomer? Customer, ConnectionClaim Claim, ConnectionInspector Inspector);
+/// <summary><c>HomeRegion</c> is the Messaging region where the Connection runs: <c>eu</c> or <c>br</c>. It is null until the Connection is placed.</summary>
+public sealed record PlatformConnection([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string ProjectId, string ConnectionId, string? Name, string? Phone, string? Platform, bool IsBusiness, bool TestMode, string? TierOverride, string Status, string? StatusReason, long MessageCount, long? LastActiveAt, long? PaidUntil, ConnectionCustomer? Customer, ConnectionClaim Claim, ConnectionInspector Inspector, string? HomeRegion = null);
 public sealed record ConnectionStartResult(bool Starting, string ConnectionId);
 public sealed record ConnectionStopResult(bool Stopping, string ConnectionId);
 public sealed record ConnectionRemoveResult(bool Removed, string ConnectionId, bool? Deleting = null, bool? Immediate = null, string? OperationId = null);

@@ -1,6 +1,12 @@
 package polymorfa
 
-import "context"
+import (
+	"context"
+	"errors"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+)
 
 func wirePage[T any](p *CursorPage[T], err error) (any, error) {
 	if err != nil {
@@ -44,9 +50,30 @@ var collectionFixtures = []operationFixture{
 	}},
 	{"TeamClient.Operations.ListTransitions", "GET", "/platform/operations/operation/transitions", "afterSequence=1&limit=2", "", `{"data":[{"operationId":"operation","sequence":2,"status":"running","createdAt":"today"}],"page":{"nextCursor":null}}`, "data.0.sequence", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		v := int64(1)
-		return wirePage(o.Operations().ListTransitions(ctx, "operation", ListParams{Limit: 2}, &v))
+		return wirePage(o.Operations().ListTransitions(ctx, "operation", ListOperationTransitionsParams{ListParams: ListParams{Limit: 2}, AfterSequence: &v}))
+	}},
+	{"TeamClient.Operations.ListTransitions", "GET", "/platform/operations/operation/transitions", "limit=2&projectId=p", "", `{"data":[{"operationId":"operation","sequence":2,"status":"running","createdAt":"today"}],"page":{"nextCursor":null}}`, "data.0.sequence", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wirePage(o.Operations().ListTransitions(ctx, "operation", ListOperationTransitionsParams{ListParams: ListParams{Limit: 2}, ProjectID: "p"}))
 	}},
 	{"ProjectClient.Operations.ListTransitions", "GET", "/platform/projects/p/operations/operation/transitions", "limit=2", "", `{"data":[{"operationId":"operation","sequence":2,"status":"running","createdAt":"today"}],"page":{"nextCursor":null}}`, "data.0.sequence", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
-		return wirePage(p.Operations().ListTransitions(ctx, "operation", ListParams{Limit: 2}, nil))
+		return wirePage(p.Operations().ListTransitions(ctx, "operation", ListOperationTransitionsParams{ListParams: ListParams{Limit: 2}}))
 	}},
+}
+
+func TestProjectOperationTransitionsRejectProjectID(t *testing.T) {
+	s := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { t.Error("request reached the API") }))
+	defer s.Close()
+	team, err := NewTeamClient(teamConfig(s.URL))
+	if err != nil {
+		t.Fatal(err)
+	}
+	project, err := team.Project("p")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = project.Operations().ListTransitions(context.Background(), "operation", ListOperationTransitionsParams{ProjectID: "other"})
+	var apiErr *Error
+	if !errors.As(err, &apiErr) || apiErr.Kind != ValidationError {
+		t.Fatalf("got %v", err)
+	}
 }

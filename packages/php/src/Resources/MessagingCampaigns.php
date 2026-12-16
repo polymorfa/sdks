@@ -140,7 +140,7 @@ final class MessagingCampaigns extends Resource
     public function launch(string $projectSlug, string $id, array $body = [], ?RequestOptions $options = null): ApiResponse
     {
         ExistingCampaignValidation::launch($body, false);
-        /** @var ApiResponse<array{success:true,data:CampaignOperation}> */ return ExistingContract::request($this->transport, 'POST', $this->path($projectSlug, $id).'/launch', $body === [] ? new \stdClass() : $body, options:($options ?? new RequestOptions())->withIdempotencyKey(), model:'campaignOperation', messaging:true);
+        /** @var ApiResponse<array{success:true,data:CampaignOperation}> */ return ExistingContract::request($this->transport, 'POST', $this->path($projectSlug, $id).'/launch', $body, options:($options ?? new RequestOptions())->withIdempotencyKey(), model:'campaignOperation', messaging:true);
     }
     /** @param array{scheduledAt:int|float|null} $body
      * @return ApiResponse<array{success:true,data:CampaignOperation}> */
@@ -174,7 +174,7 @@ final class MessagingCampaigns extends Resource
     /** @param array{includeSkippedError?:bool} $body
      * @return ApiResponse<array{success:true,data:array{requeued:int}}> */
     public function requeue(string $projectSlug, string $id, array $body = [], ?RequestOptions $options = null): ApiResponse
-    { /** @var ApiResponse<array{success:true,data:array{requeued:int}}> */ return $this->request('POST', $this->path($projectSlug, $id).'/requeue', $body === [] ? new \stdClass() : $body, options:$options);
+    { /** @var ApiResponse<array{success:true,data:array{requeued:int}}> */ return $this->request('POST', $this->path($projectSlug, $id).'/requeue', $body, options:$options);
     }
     private function path(string $projectSlug, ?string $id = null): string
     {

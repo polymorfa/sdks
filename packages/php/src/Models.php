@@ -8,6 +8,7 @@ namespace Polymorfa;
  * Request and response shapes for PHPStan and IDEs. Responses can carry fields and values these types do not list.
  * @phpstan-type Success array{success:bool,message?:string}
  * @phpstan-type Identity array{id?:string,phoneNumber?:string,bsuid?:string,username?:string}
+ * @phpstan-type ResolvedIdentity array{id?:string,phoneNumber?:string,bsuid?:string,username?:string,keyRequired?:bool}
  * @phpstan-type Contact array{id:string,name:string,pushName:string,phoneNumber?:string,bsuid?:string,username?:string,businessName?:string,profileUrl?:string}
  * @phpstan-type ContactCheck array{exists:bool,id?:string,phoneNumber?:string,bsuid?:string,username?:string}
  * @phpstan-type UserInfo array{id:string,status:string,pictureId:string,verifiedName:string,devices:list<array{id:string,phoneNumber?:string,bsuid?:string,username?:string,device:int}>,phoneNumber?:string,bsuid?:string,username?:string}
