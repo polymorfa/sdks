@@ -218,8 +218,21 @@ internal sealed class Verifier : IAsyncDisposable
 
     private static int Count(string text, string part) => text.Split(part).Length - 1;
 
+    /// <summary>The prefixes of special-purpose credentials, which the package refuses as a team key.</summary>
+    private static readonly string[] Reserved = ["pmfa_pt_", "pmfa_ct_", "pmfa_ls_", "pmfa_at_", "pmfa_wst_", "pmfa_sd_"];
+
     /// <summary>A key with the published shape: 24 random bytes and their CRC-32.</summary>
+    /// <remarks>Base64url has <c>_</c>, so a random team key can start like a special-purpose one. Draw again then.</remarks>
     private static string NewKey(string prefix)
+    {
+        while (true)
+        {
+            var key = RandomKey(prefix);
+            if (prefix != "pmfa_" || !Reserved.Any(reserved => key.StartsWith(reserved, StringComparison.Ordinal))) return key;
+        }
+    }
+
+    private static string RandomKey(string prefix)
     {
         var raw = new byte[28];
         System.Security.Cryptography.RandomNumberGenerator.Fill(raw.AsSpan(0, 24));
