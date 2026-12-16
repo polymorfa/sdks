@@ -28,7 +28,7 @@ mypy-extensions==1.2.0
     # via mypy
 pathspec==1.1.1
     # via mypy
-polymorfa-sdk==0.1.0
+polymorfa-sdk==0.2.0
     # via -r requirements.in
 pycparser==3.11 ; python_full_version < '3.11' and implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
     # via cffi
