@@ -67,6 +67,12 @@ type ProjectIcon struct {
 	Color     string `json:"color,omitempty"`
 	StorageID string `json:"storageId,omitempty"`
 }
+type ProjectDeletionAccepted struct {
+	CommandID         string `json:"commandId"`
+	OperationID       string `json:"operationId"`
+	Status            string `json:"status"`
+	ConnectionsQueued int    `json:"connectionsQueued"`
+}
 type Project struct {
 	ID          string      `json:"id"`
 	TeamID      string      `json:"teamId"`

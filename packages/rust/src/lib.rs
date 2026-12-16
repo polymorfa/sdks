@@ -79,7 +79,6 @@ pub mod bansafe;
 
 pub mod functions;
 
-pub mod data_rights;
 pub mod feature_terms;
 pub mod flows;
 

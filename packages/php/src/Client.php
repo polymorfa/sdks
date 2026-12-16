@@ -46,7 +46,6 @@ final readonly class Client
     public Resources\Teams $teams;
     public Resources\Members $members;
     public Resources\FeatureTerms $featureTerms;
-    public Resources\DataRights $data;
     /**
      * @param 'eu'|'br' $region Region of the Connections this client works with.
      * @param ?string $baseUrl Sends every request to one origin, such as a local server or a proxy.
@@ -95,7 +94,6 @@ final readonly class Client
         $this->teams = new Resources\Teams($this->transport);
         $this->members = new Resources\Members($this->transport);
         $this->featureTerms = new Resources\FeatureTerms($this->transport);
-        $this->data = new Resources\DataRights($this->transport);
         $this->connections = new PlatformConnections($this->transport);
         $this->projects = new Projects($this->transport);
         $this->events = new Events($this->transport, '/platform');

@@ -13,9 +13,6 @@ impl TeamClient {
     pub fn feature_terms(&self) -> crate::feature_terms::FeatureTermsResource<'_> {
         crate::feature_terms::FeatureTermsResource(&self.http)
     }
-    pub fn data(&self) -> crate::data_rights::DataRightsResource<'_> {
-        crate::data_rights::DataRightsResource(&self.http)
-    }
     pub fn request_logs(&self) -> crate::request_logs::RequestLogs {
         crate::request_logs::RequestLogs {
             http: self.http.clone(),
@@ -377,7 +374,7 @@ impl Projects<'_> {
         &self,
         project_id: &str,
         options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<crate::data_rights::ProjectDeletionAccepted>>> {
+    ) -> Result<ApiResponse<DataEnvelope<ProjectDeletionAccepted>>> {
         self.0
             .request::<_, ()>(
                 Method::DELETE,

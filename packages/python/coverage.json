@@ -2431,7 +2431,7 @@
       "path": "/platform/projects/{projectId}",
       "status": "covered",
       "sdkMethod": "AsyncClient.projects.delete",
-      "testFile": "tests/test_data_rights.py"
+      "testFile": "tests/test_project_delete.py"
     },
     {
       "family": "platform",
@@ -3444,41 +3444,41 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/data/exports",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.list_exports",
-      "testFile": "tests/test_data_rights.py"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/data/exports/{exportId}",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.get_export",
-      "testFile": "tests/test_data_rights.py"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.download_part",
-      "testFile": "tests/test_data_rights.py"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/data/inventory",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.get_inventory",
-      "testFile": "tests/test_data_rights.py"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/data/requests",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.list_requests",
-      "testFile": "tests/test_data_rights.py"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
@@ -4955,25 +4955,25 @@
       "family": "platform",
       "method": "POST",
       "path": "/platform/data/exports",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.create_export",
-      "testFile": "tests/test_data_rights.py"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "POST",
       "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.issue_download_link",
-      "testFile": "tests/test_data_rights.py"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "POST",
       "path": "/platform/data/requests",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.create_request",
-      "testFile": "tests/test_data_rights.py"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
