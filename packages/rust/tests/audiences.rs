@@ -19,7 +19,7 @@ async fn audiences_inline_file_import_and_open_read_upload_contracts_native_wire
         "GET",
         "/platform/audiences",
         None,
-        json!({"data":{"audiences":[audience()]}}),
+        json!({"data":[audience()]}),
         client.audiences().list(RequestOptions::default())
     );
     wire_team!(

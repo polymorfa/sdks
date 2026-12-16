@@ -61,10 +61,11 @@ pub struct OptOuts<'a>(pub(crate) &'a HttpTransport);
 pub struct PlatformMedia<'a>(pub(crate) &'a HttpTransport);
 pub struct ConnectionBans<'a>(pub(crate) &'a HttpTransport);
 impl OptOuts<'_> {
+    /// Every opted-out phone number in the team, newest first.
     pub async fn list(
         &self,
         options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<PlatformPayload>>> {
+    ) -> Result<ApiResponse<DataEnvelope<Vec<PlatformPayload>>>> {
         self.0.get("/platform/optouts", options).await
     }
     pub async fn create(

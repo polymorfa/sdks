@@ -16,7 +16,7 @@ async fn team_optout_keyword_settings_and_legacy_open_objects_native_wire() {
         "GET",
         "/platform/optouts",
         None,
-        json!({"data":{"entries":[{"phone":"+15551234567"}]}}),
+        json!({"data":[{"id":"optout","phone":"+15551234567","source":"api","note":null,"createdAt":1000}]}),
         client.opt_outs().list(RequestOptions::default())
     );
     wire_team!(

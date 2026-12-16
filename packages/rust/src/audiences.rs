@@ -114,10 +114,11 @@ fn audience(id: &str) -> String {
     format!("/platform/audiences/{}", encode(id))
 }
 impl Audiences<'_> {
+    /// Every audience in the team, newest first.
     pub async fn list(
         &self,
         options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<AudiencePayload>>> {
+    ) -> Result<ApiResponse<DataEnvelope<Vec<AudiencePayload>>>> {
         self.0.get("/platform/audiences", options).await
     }
     pub async fn create(

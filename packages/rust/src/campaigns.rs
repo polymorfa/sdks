@@ -1418,12 +1418,13 @@ impl PlatformCampaigns<'_> {
             )
             .await
     }
+    /// The campaign's events, newest first.
     pub async fn events(
         &self,
         id: &str,
         params: &PlatformCampaignParameters,
         options: RequestOptions,
-    ) -> Result<ApiResponse<crate::models::DataEnvelope<PlatformCampaignPayload>>> {
+    ) -> Result<ApiResponse<crate::models::DataEnvelope<Vec<PlatformCampaignPayload>>>> {
         self.0
             .request::<_, ()>(
                 Method::GET,
