@@ -5,7 +5,7 @@
  */
 
 /** Package version sent with reports from `@polymorfa/sdk/calls`. */
-export const CALLS_SDK_VERSION = "0.2.0-dev.0";
+export const CALLS_SDK_VERSION = "0.3.0-dev.0";
 
 export type CallErrorCode =
   | "media_permission_denied"
