@@ -270,18 +270,6 @@ export const EXCEPTIONS = {
       length: () => "length",
     },
   },
-  downloadTeamDataExportPart: {
-    output: (context) => {
-      context.otherErrors = true;
-      return {
-        binding: "response",
-        lines: [
-          'std::fs::write("export-part.zip", &response.data)?;',
-          'println!("Saved export-part.zip ({} bytes)", response.data.len());',
-        ],
-      };
-    },
-  },
   getChatMessageMedia: saveDownload,
   downloadMedia: saveDownload,
   exportCampaignRecipients: saveCsv("recipients.csv", "csv"),
