@@ -120,6 +120,7 @@ PLATFORM_CONNECTION = {
     "platform": None,
     "isBusiness": True,
     "testMode": True,
+    "homeRegion": "br",
     "tierOverride": None,
     "status": "CONNECTED",
     "messageCount": 1,

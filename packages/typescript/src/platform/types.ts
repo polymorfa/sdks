@@ -773,6 +773,9 @@ export interface ProductionEnrollmentCommandResult {
 
 export type ConnectionTier = "free" | "standard" | "pro" | "scale";
 
+/** Messaging region where a Connection runs. */
+export type ConnectionHomeRegion = "eu" | "br";
+
 export interface PlatformConnection {
   readonly _id: string;
   readonly _creationTime: number;
@@ -783,6 +786,8 @@ export interface PlatformConnection {
   readonly platform: string | null;
   readonly isBusiness: boolean;
   readonly testMode: boolean;
+  /** Immutable home region of the Connection; null until it is placed. */
+  readonly homeRegion: ConnectionHomeRegion | null;
   readonly tierOverride: ConnectionTier | null;
   readonly status: string;
   /** Machine-readable reason for the status, when there is one. */
