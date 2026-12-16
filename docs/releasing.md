@@ -43,9 +43,9 @@ The workflow looks for an API acceptance receipt from `polymorfa/polymorfa`'s
 and specification hashes: staging for a nightly, production for stable.
 
 - A nightly publishes with or without a receipt.
-- A stable release needs a production receipt. The one exception is `0.1.0`,
-  which the owner chose to release before production existed. It is listed in
-  `unverifiedStableVersions` in `scripts/release-policy.mjs`.
+- A stable release needs a production receipt. The exceptions are `0.1.0` and
+  `0.2.0`, which the owner chose to release before production existed. They are
+  listed in `unverifiedStableVersions` in `scripts/release-policy.mjs`.
 
 A package without a receipt says so: its `release-contract.json` has
 `acceptance: null` and an `unverified` record naming the API commit, the coverage
