@@ -6,7 +6,7 @@ use serde_json::json;
 #[tokio::test]
 async fn connection_resource_wire_contracts() {
     let connection = json!({"connectionId":"s","name":"Support","tenantId":"team","type":"whatsapp","method":"linked_device","testMode":false,"status":"CONNECTED","createdAt":"2026-10-11T12:00:00Z","updatedAt":"2026-10-11T12:00:00Z"});
-    let platform = json!({"_id":"number","_creationTime":1,"projectId":"project","connectionId":"s","name":"Support","isBusiness":true,"testMode":false,"status":"CONNECTED","messageCount":2});
+    let platform = json!({"_id":"number","_creationTime":1,"projectId":"project","connectionId":"s","name":"Support","isBusiness":true,"testMode":false,"status":"CONNECTED","messageCount":2,"homeRegion":"eu"});
     wire_messaging!(
         client,
         "GET",

@@ -3340,11 +3340,9 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/connections",
-      "status": "partial",
+      "status": "covered",
       "sdkMethod": "MessagingClient.connections.list",
-      "testFile": "tests/resources.rs",
-      "reason": "Shape changed at API commit fefd76322f.",
-      "milestone": "contract-sync"
+      "testFile": "tests/resources.rs"
     },
     {
       "family": "platform",
