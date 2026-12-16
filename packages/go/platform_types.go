@@ -32,11 +32,14 @@ type PlatformConnection struct {
 	Platform     *string `json:"platform"`
 	IsBusiness   bool    `json:"isBusiness"`
 	TestMode     bool    `json:"testMode"`
-	TierOverride *string `json:"tierOverride"`
-	Status       string  `json:"status"`
-	StatusReason *string `json:"statusReason"`
-	MessageCount int64   `json:"messageCount"`
-	LastActiveAt *int64  `json:"lastActiveAt"`
+	// HomeRegion is the Messaging region that serves the Connection, or nil
+	// when none is assigned yet.
+	HomeRegion   *MessagingRegion `json:"homeRegion"`
+	TierOverride *string          `json:"tierOverride"`
+	Status       string           `json:"status"`
+	StatusReason *string          `json:"statusReason"`
+	MessageCount int64            `json:"messageCount"`
+	LastActiveAt *int64           `json:"lastActiveAt"`
 	// PaidUntil is the end of the charged window in Unix milliseconds.
 	PaidUntil *int64                      `json:"paidUntil"`
 	Customer  *PlatformConnectionCustomer `json:"customer"`

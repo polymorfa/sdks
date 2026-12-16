@@ -13264,10 +13264,8 @@
         "milestone": "contract-sync"
       },
       "go": {
-        "status": "partial",
-        "method": "TeamClient.Connections.List",
-        "reason": "Shape changed at API commit fefd76322f.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "TeamClient.Connections.List"
       },
       "python": {
         "status": "partial",
