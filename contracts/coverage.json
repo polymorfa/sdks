@@ -13286,10 +13286,8 @@
         "milestone": "contract-sync"
       },
       "rust": {
-        "status": "partial",
-        "method": "MessagingClient.connections.list",
-        "reason": "Shape changed at API commit fefd76322f.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "MessagingClient.connections.list"
       }
     },
     {
