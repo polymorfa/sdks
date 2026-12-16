@@ -371,6 +371,16 @@ export function show(value, depth = 0) {
   const by = value.borrowed ? "" : "&";
   if (type.name === "Vec" || type.kind === "slice") {
     const item = type.args[0];
+    // The crate does not describe the items, so each one prints its own fields on one line.
+    if (item.name === "BTreeMap" && item.args[1].name === "Value") {
+      const each = singular(nounFor(entry.id.replace(/^list/, ""), "item"));
+      return [
+        `for ${each} in ${by}${base} {`,
+        `let fields: Vec<String> = ${each}.iter().map(|(name, value)| format!("{name}: {value}")).collect();`,
+        `println!("{}", fields.join(", "));`,
+        "}",
+      ];
+    }
     const name = nounFor(item.name ?? "", "item");
     if (printable(item, model))
       return [
@@ -543,6 +553,52 @@ function pick(type, fields, model) {
   return chosen.length ? chosen : fallback(type, model);
 }
 
+/** A response the crate types as `serde_json::Value`: the program indexes the case's fields. */
+function untypedRead(entry, root, rootPath, at, model) {
+  const fields = (entry.read.fields ?? []).filter(
+    (wire) => !SECRET.test(wire) && !/url$/i.test(wire),
+  );
+  if (!fields.length) return undefined;
+  for (let length = at.length; length > 0; length--) {
+    const found = locate(root, at.slice(0, length), model);
+    if (found?.type.name !== "Value" || found.optionalAt !== undefined)
+      continue;
+    const base = [rootPath, ...found.steps].join(".");
+    const index = at
+      .slice(length)
+      .map((wire) => `[${JSON.stringify(wire)}]`)
+      .join("");
+    const noun = nounFor(
+      entry.id.replace(/^[a-z]+/, "").replace(/^Team/, ""),
+      "item",
+    );
+    const line = (name) =>
+      `println!("${fields
+        .map((wire, i) => `${label(wire, i > 0)}: {}`)
+        .join(
+          ", ",
+        )}", ${fields.map((wire) => `${name}[${JSON.stringify(wire)}]`).join(", ")});`;
+    if (entry.read.kind === "list") {
+      const each = singular(noun);
+      return {
+        binding: "response",
+        lines: [
+          `if let Some(items) = ${base}${index}.as_array() {`,
+          `for ${each} in items {`,
+          line(each),
+          "}",
+          "}",
+        ],
+      };
+    }
+    return {
+      binding: "response",
+      lines: [`let ${noun} = &${base}${index};`, line(noun)],
+    };
+  }
+  return undefined;
+}
+
 export function readsOf({ entry, method, model, imports, lets }) {
   const named = (type) => {
     const name = nounFor(type.name ?? "", "result");
@@ -588,6 +644,8 @@ export function readsOf({ entry, method, model, imports, lets }) {
       ],
     };
   const at = (entry.read.at ?? "").split(".").filter(Boolean);
+  const untyped = untypedRead(entry, root, rootPath, at, model);
+  if (untyped) return untyped;
   const found = locate(root, at, model) ??
     (at.length ? locate(root, at.slice(1), model) : undefined) ?? {
       steps: [],
