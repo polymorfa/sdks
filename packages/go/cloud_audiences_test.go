@@ -41,8 +41,11 @@ var cloudAudienceFixtures = []operationFixture{
 	{"TeamClient.Audiences.Delete", "DELETE", "/platform/audiences/audience", "", "", `{"data":{"id":"audience","deleted":true}}`, "data.deleted", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Audiences().Delete(ctx, "audience"))
 	}},
-	{"TeamClient.Audiences.CreateUpload", "POST", "/platform/audiences/uploads", "", `{"contentType":"text/csv"}`, `{"data":{"id":"upload","url":"https://storage.example/upload"}}`, "data.url", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.Audiences.CreateUpload", "POST", "/platform/audiences/uploads", "", `{"contentType":"text/csv"}`, `{"data":"https://api.example/platform/uploads?token=t"}`, "data", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Audiences().CreateUpload(ctx, PlatformPayload{"contentType": json.RawMessage(`"text/csv"`)}))
+	}},
+	{"TeamClient.Audiences.CreateUpload", "POST", "/platform/audiences/uploads", "", "", `{"data":"https://api.example/platform/uploads?token=t"}`, "data", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(o.Audiences().CreateUpload(ctx, nil))
 	}},
 	{"TeamClient.Audiences.Create", "POST", "/platform/audiences", "", `{"name":"Audience","source":"csv","fileId":"upload","mapping":{"phone":"Phone","variables":{"name":"Name"}}}`, `{"data":{"id":"audience","name":"Audience","source":"csv","recipientCount":2,"fileId":"upload","columns":["Phone","Name"],"sampleRow":{"Name":"Alice"},"mapping":{"phone":"Phone"},"createdAt":123,"updatedAt":123,"duplicateCount":1,"invalidCount":1,"invalidRows":[{"row":2,"reason":"invalid_phone"}]}}`, "data.invalidRows.0.reason", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Audiences().Create(ctx, CreateAudienceRequest{Name: "Audience", Source: "csv", FileID: "upload", Mapping: &AudienceImportMapping{Phone: "Phone", Variables: map[string]string{"name": "Name"}}}))

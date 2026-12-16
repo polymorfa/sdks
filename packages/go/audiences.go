@@ -90,8 +90,10 @@ func (r *Audiences) Retrieve(ctx context.Context, id string, o ...RequestOptions
 func (r *Audiences) Delete(ctx context.Context, id string, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
 	return request[Envelope[PlatformPayload]](ctx, r.t, "DELETE", audiencePath(id), nil, nil, options(o))
 }
-func (r *Audiences) CreateUpload(ctx context.Context, b PlatformPayload, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
-	return request[Envelope[PlatformPayload]](ctx, r.t, "POST", "/platform/audiences/uploads", nil, b, options(o))
+
+// CreateUpload returns the URL to send a spreadsheet to. A nil body sends none.
+func (r *Audiences) CreateUpload(ctx context.Context, b PlatformPayload, o ...RequestOptions) (Response[Envelope[string]], error) {
+	return request[Envelope[string]](ctx, r.t, "POST", "/platform/audiences/uploads", nil, optionalPayload(b), options(o))
 }
 func (r *Audiences) Create(ctx context.Context, b CreateAudienceRequest, o ...RequestOptions) (Response[Envelope[AudienceImportResult]], error) {
 	if b.FileID != "" && (b.Mapping == nil || b.Members != nil) || b.FileID == "" && b.Mapping != nil {
