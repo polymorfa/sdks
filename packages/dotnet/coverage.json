@@ -3269,11 +3269,9 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/connections",
-      "status": "partial",
+      "status": "covered",
       "sdkMethod": "TeamClient.Connections.ListAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs",
-      "reason": "Shape changed at API commit fefd76322f.",
-      "milestone": "contract-sync"
+      "testFile": "tests/Polymorfa.Sdk.Tests/ConnectionTests.cs"
     },
     {
       "family": "platform",
