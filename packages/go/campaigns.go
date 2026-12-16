@@ -135,46 +135,22 @@ func (r *Campaigns) Reschedule(ctx context.Context, id string, b ReschedulePlatf
 	return campaignIdentity[Envelope[PlatformPayload]](ctx, r.t, platformCampaignPath(id)+"/reschedule", b, o)
 }
 func (r *Campaigns) Pause(ctx context.Context, id string, b PlatformPayload, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
-	var body any
-	if b != nil {
-		body = b
-	}
-	return campaignIdentity[Envelope[PlatformPayload]](ctx, r.t, platformCampaignPath(id)+"/pause", body, o)
+	return campaignIdentity[Envelope[PlatformPayload]](ctx, r.t, platformCampaignPath(id)+"/pause", optionalPayload(b), o)
 }
 func (r *Campaigns) Resume(ctx context.Context, id string, b PlatformPayload, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
-	var body any
-	if b != nil {
-		body = b
-	}
-	return campaignIdentity[Envelope[PlatformPayload]](ctx, r.t, platformCampaignPath(id)+"/resume", body, o)
+	return campaignIdentity[Envelope[PlatformPayload]](ctx, r.t, platformCampaignPath(id)+"/resume", optionalPayload(b), o)
 }
 func (r *Campaigns) Stop(ctx context.Context, id string, b PlatformPayload, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
-	var body any
-	if b != nil {
-		body = b
-	}
-	return campaignIdentity[Envelope[PlatformPayload]](ctx, r.t, platformCampaignPath(id)+"/stop", body, o)
+	return campaignIdentity[Envelope[PlatformPayload]](ctx, r.t, platformCampaignPath(id)+"/stop", optionalPayload(b), o)
 }
 func (r *Campaigns) Archive(ctx context.Context, id string, b PlatformPayload, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
-	var body any
-	if b != nil {
-		body = b
-	}
-	return request[Envelope[PlatformPayload]](ctx, r.t, "POST", platformCampaignPath(id)+"/archive", nil, body, options(o))
+	return request[Envelope[PlatformPayload]](ctx, r.t, "POST", platformCampaignPath(id)+"/archive", nil, optionalPayload(b), options(o))
 }
 func (r *Campaigns) Duplicate(ctx context.Context, id string, b PlatformPayload, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
-	var body any
-	if b != nil {
-		body = b
-	}
-	return request[Envelope[PlatformPayload]](ctx, r.t, "POST", platformCampaignPath(id)+"/duplicate", nil, body, options(o))
+	return request[Envelope[PlatformPayload]](ctx, r.t, "POST", platformCampaignPath(id)+"/duplicate", nil, optionalPayload(b), options(o))
 }
 func (r *Campaigns) Requeue(ctx context.Context, id string, b PlatformPayload, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
-	var body any
-	if b != nil {
-		body = b
-	}
-	return request[Envelope[PlatformPayload]](ctx, r.t, "POST", platformCampaignPath(id)+"/requeue", nil, body, options(o))
+	return request[Envelope[PlatformPayload]](ctx, r.t, "POST", platformCampaignPath(id)+"/requeue", nil, optionalPayload(b), options(o))
 }
 func (r *Campaigns) Analytics(ctx context.Context, id string, p PlatformCampaignParams, o ...RequestOptions) (Response[Envelope[PlatformCampaignAnalytics]], error) {
 	return request[Envelope[PlatformCampaignAnalytics]](ctx, r.t, "GET", platformCampaignPath(id)+"/analytics", p.query(), nil, options(o))
