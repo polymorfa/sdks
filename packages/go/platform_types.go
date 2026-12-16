@@ -383,6 +383,17 @@ type Operation struct {
 	UpdatedAt      string                   `json:"updatedAt"`
 	CompletedAt    *string                  `json:"completedAt"`
 }
+
+// ListOperationTransitionsParams selects a page of an operation's transitions.
+// AfterSequence returns only transitions after that sequence and cannot be
+// combined with Cursor. ProjectID limits a team client's lookup to one
+// project; a project client rejects it because its path selects the project.
+type ListOperationTransitionsParams struct {
+	ListParams
+	AfterSequence *int64
+	ProjectID     string
+}
+
 type ListOperationsParams struct {
 	ListParams
 	Status       string
