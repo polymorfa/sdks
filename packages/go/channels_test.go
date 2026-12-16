@@ -44,4 +44,23 @@ var channelFixtures = []operationFixture{
 	{"MessagingClient.Channels.Unmute", "POST", "/messaging/s/channels/c/unmute", "", "", `{"success":true,"data":{"status":"UNMUTED"}}`, "data.status", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.Channels().Unmute(ctx, "s", "c"))
 	}},
+	// The contract documents these actions as {success, message} with no data.
+	{"MessagingClient.Channels.MarkMessageViewed", "POST", "/messaging/s/channels/c/messages/m/viewed", "", "", `{"success":true,"message":"Message marked viewed"}`, "message", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(m.Channels().MarkMessageViewed(ctx, "s", "c", "m"))
+	}},
+	{"MessagingClient.Channels.ReactToMessage", "POST", "/messaging/s/channels/c/messages/m/reaction", "", `{"reaction":"+"}`, `{"success":true,"message":"Reaction updated"}`, "message", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(m.Channels().ReactToMessage(ctx, "s", "c", "m", ChannelReactionRequest{Reaction: "+"}))
+	}},
+	{"MessagingClient.Channels.Follow", "POST", "/messaging/s/channels/c/follow", "", "", `{"success":true,"message":"Channel followed"}`, "message", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(m.Channels().Follow(ctx, "s", "c"))
+	}},
+	{"MessagingClient.Channels.Unfollow", "POST", "/messaging/s/channels/c/unfollow", "", "", `{"success":true,"message":"Channel unfollowed"}`, "message", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(m.Channels().Unfollow(ctx, "s", "c"))
+	}},
+	{"MessagingClient.Channels.Mute", "POST", "/messaging/s/channels/c/mute", "", "", `{"success":true,"message":"Channel muted"}`, "message", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(m.Channels().Mute(ctx, "s", "c"))
+	}},
+	{"MessagingClient.Channels.Unmute", "POST", "/messaging/s/channels/c/unmute", "", "", `{"success":true,"message":"Channel unmuted"}`, "message", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(m.Channels().Unmute(ctx, "s", "c"))
+	}},
 }
