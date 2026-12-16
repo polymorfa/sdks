@@ -1004,19 +1004,6 @@
       ]
     }
   },
-  "createTeamDataExport": {
-    "body": {
-      "locale": "en"
-    }
-  },
-  "createTeamDataRightsRequest": {
-    "body": {
-      "requestType": "rectification",
-      "jurisdiction": "gdpr",
-      "details": "Update the Aurora Coffee billing contact email on our team record.",
-      "locale": "en"
-    }
-  },
   "createTeamWebhook": {
     "body": {
       "url": "https://example.com/polymorfa/team-webhook",
@@ -1385,11 +1372,6 @@
     }
   },
   "downloadMedia": {},
-  "downloadTeamDataExportPart": {
-    "query": {
-      "token": "{{downloadToken}}"
-    }
-  },
   "duplicateCampaign": {
     "body": {
       "projectId": "{{projectId}}",
@@ -2577,12 +2559,6 @@
     }
   },
   "getTeam": {},
-  "getTeamDataExport": {},
-  "getTeamDataInventory": {
-    "query": {
-      "locale": "en"
-    }
-  },
   "getTeamEvent": {
     "query": {
       "includePayload": true
@@ -2770,7 +2746,6 @@
       "fields": ["connection", "rpId", "userVerification", "expiresAt"]
     }
   },
-  "issueTeamDataExportDownloadLink": {},
   "joinGroup": {
     "body": {
       "code": "{{inviteCode}}"
@@ -3332,7 +3307,14 @@
       "projectId": "{{projectId}}"
     },
     "read": {
-      "fields": ["connectionId", "name", "phone", "status", "lastActiveAt"]
+      "fields": [
+        "connectionId",
+        "name",
+        "phone",
+        "status",
+        "lastActiveAt",
+        "homeRegion"
+      ]
     }
   },
   "listPlatformOperationTransitions": {
@@ -3526,8 +3508,6 @@
       ]
     }
   },
-  "listTeamDataExports": {},
-  "listTeamDataRightsRequests": {},
   "listTeamEvents": {
     "query": {
       "type": "customer.created",

@@ -923,6 +923,15 @@ pub struct UpdateWebhookRequest {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct ProjectDeletionAccepted {
+    pub command_id: String,
+    pub operation_id: String,
+    pub status: String,
+    pub connections_queued: u32,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ProjectIcon {
     #[serde(rename = "type")]
     pub icon_type: String,

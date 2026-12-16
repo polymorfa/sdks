@@ -17,7 +17,7 @@ import (
 
 const (
 	sdkPath    = "github.com/polymorfa/sdks/packages/go"
-	sdkVersion = "0.1.0"
+	sdkVersion = "0.2.0"
 )
 
 // sdk is the type information of the published package. Every name a program

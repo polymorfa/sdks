@@ -66,6 +66,19 @@ const printMetrics = {
   }),
 };
 
+// The query string signs the URL, so a program prints the address without it.
+const signedUrl = (what) => ({
+  output: () => ({
+    binding: "response",
+    lines: [
+      "let url = &response.data.data;",
+      "// The query string signs the URL. Keep it out of logs.",
+      "let address = url.split_once('?').map_or(url.as_str(), |(address, _)| address);",
+      `println!("${what}: {address}");`,
+    ],
+  }),
+});
+
 const PRIVACY = {
   groupadd: ["GroupAdd"],
   last: ["LastSeen"],
@@ -264,6 +277,9 @@ export const EXCEPTIONS = {
   exportCallRecords: saveCsv("calls.csv", "body"),
   exportWhatsAppAnalyticsMetrics: printMetrics,
   exportProjectWhatsAppAnalyticsMetrics: printMetrics,
+  getMediaUrl: signedUrl("Media URL"),
+  createMediaUploadUrl: signedUrl("Upload URL"),
+  createAudienceUploadUrl: signedUrl("Upload URL"),
   getSipEndpoint: {
     output: ({ imports }) => {
       imports.named("SipEndpoint");

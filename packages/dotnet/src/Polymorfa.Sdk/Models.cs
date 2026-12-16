@@ -99,6 +99,7 @@ public sealed record UpdateWebhookRequest(string? Url = null, IReadOnlyList<stri
 
 public sealed record ProjectIcon(string Type, string Value, string? Color = null, string? StorageId = null);
 public sealed record CreateProjectRequest(string Name, ProjectIcon? Icon = null, string? DefaultTier = null);
+public sealed record ProjectDeletionAccepted(string CommandId, string OperationId, string Status, int ConnectionsQueued);
 public sealed record CreatedProject(string Id, string TeamId, string Name, string Slug, ProjectIcon Icon, string DefaultTier, bool IsActive, string Stage);
 public sealed record ProjectWithStats([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string TeamId, string Name, string Slug, ProjectIcon Icon, string DefaultTier, bool IsActive, string Stage, long ActiveConnections, long TotalConnections, long TotalMessages, long? LastActivity, string? IconUrl);
 public sealed record ProductionBusiness(string Name, string Website, string SupportEmail);

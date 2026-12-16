@@ -258,10 +258,12 @@ internal sealed class Output(Case item, Programs program, HashSet<string> used)
             program.Line(output, "Console.WriteLine($\"Saved {file.BytesWritten} bytes to media.bin\");");
             return;
         }
+        // A part of a data export is a ZIP archive; any other download is a message's media.
+        var (name, file) = item.Read.Kind == "application/zip" ? ("part", "export-part.zip") : ("media", "media.bin");
         var start = output.Length;
-        program.Statement(output, "var media = ", call);
+        program.Statement(output, $"var {name} = ", call);
         program.Gap(output, start);
-        program.Line(output, "await File.WriteAllBytesAsync(\"media.bin\", media.Data);");
-        program.Line(output, "Console.WriteLine($\"Saved {media.Data.Length} bytes to media.bin\");");
+        program.Line(output, $"await File.WriteAllBytesAsync(\"{file}\", {name}.Data);");
+        program.Line(output, $"Console.WriteLine($\"Saved {{{name}.Data.Length}} bytes to {file}\");");
     }
 }

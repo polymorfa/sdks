@@ -3,8 +3,25 @@
 This file covers every SDK in this repository. A version applies to all
 packages unless an entry names one.
 
-## Unreleased
+## 0.3.0
 
+### Breaking changes
+
+- Team data exports and privacy requests are now available only in the Console.
+  The `data` resource is removed from every SDK: TypeScript and Python
+  `client.data`, Go `TeamClient.Data()`, PHP `$client->data`, Rust
+  `TeamClient::data()` and .NET `TeamClient.Data`. Use the Data tab in the
+  Console to export team data or make a privacy request.
+- `projects.delete` is unchanged.
+
+## 0.2.0
+
+- Every SDK: Platform Connections include `homeRegion`.
+- Go and Rust: list responses and URL-encoded values decode correctly.
+- Go: `ListTransitions` accepts its query parameters, empty response bodies no
+  longer fail, and channel actions return `ChannelActionResponse`.
+- PHP: requests with an empty object body send `{}`, and Flows and Privacy
+  requests validate their input and return the documented shapes.
 - `@polymorfa/ui-kit`: `GroupDetails` no longer fails with
   "ContactDirectoryController is disposed." when it gets a `contacts` source
   under React `StrictMode` in development.

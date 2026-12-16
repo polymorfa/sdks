@@ -8,7 +8,6 @@ import type {
   SignalCustodyDefault,
 } from "../campaign-contracts.js";
 import type { ApiResponse, RequestOptions } from "../transport/types.js";
-import type { ProjectDeletionAccepted } from "./data-rights.js";
 import type {
   CreateProjectRequest,
   CreatedProject,
@@ -17,6 +16,7 @@ import type {
   ProductionEnrollmentCommandResult,
   ProductionEnrollmentRequest,
   ProductionEnrollmentResult,
+  ProjectDeletionAccepted,
   ProjectWithStats,
   ProjectHealthPolicy,
   ProjectInsuranceEvidence,

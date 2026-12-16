@@ -2401,7 +2401,7 @@
       "path": "/platform/projects/{projectId}",
       "status": "covered",
       "sdkMethod": "TeamClient.Projects.DeleteAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectDeleteTests.cs"
     },
     {
       "family": "platform",
@@ -3373,41 +3373,41 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/data/exports",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Data.ListExportsAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/data/exports/{exportId}",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Data.GetExportAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Data.DownloadPartAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/data/inventory",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Data.GetInventoryAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "GET",
       "path": "/platform/data/requests",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Data.ListRequestsAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
@@ -4832,25 +4832,25 @@
       "family": "platform",
       "method": "POST",
       "path": "/platform/data/exports",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Data.CreateExportAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "POST",
       "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Data.IssueDownloadLinkAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
       "method": "POST",
       "path": "/platform/data/requests",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Data.CreateRequestAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/DataRightsTests.cs"
+      "status": "excluded",
+      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",

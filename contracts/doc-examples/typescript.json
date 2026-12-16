@@ -1,8 +1,8 @@
 {
   "language": "typescript",
   "package": "@polymorfa/sdk",
-  "version": "0.1.0",
-  "install": "npm install @polymorfa/sdk@0.1.0",
+  "version": "0.2.0",
+  "install": "npm install @polymorfa/sdk@0.2.0",
   "examples": {
     "acceptFeatureTerms": {
       "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.featureTerms.accept(\n    \"ban-credit-evidence-v1\",\n    {\n      scope: { kind: \"project\", id: \"{{projectId}}\" },\n      version: \"{{termsVersion}}\",\n      textDigest: \"{{textDigest}}\",\n      locale: \"en\",\n    },\n  );\n  const featureTerm = response.data;\n  console.log(\"Feature term ID:\", featureTerm.id);\n  console.log(\"Action:\", featureTerm.action);\n  console.log(\"Version:\", featureTerm.version);\n  console.log(\"Accepted at:\", featureTerm.acceptedAt);\n  console.log(\"Withdrawn at:\", featureTerm.withdrawnAt);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
@@ -1691,6 +1691,14 @@
       "request": {
         "method": "DELETE",
         "path": "/messaging/{{connection}}/profile/picture",
+        "query": {}
+      }
+    },
+    "deleteProject": {
+      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.projects.delete(\"{{projectId}}\");\n  const result = response.data.data;\n  console.log(\"Status:\", result.status);\n  console.log(\"Operation ID:\", result.operationId);\n  console.log(\"Command ID:\", result.commandId);\n  console.log(\"Connections queued:\", result.connectionsQueued);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+      "request": {
+        "method": "DELETE",
+        "path": "/platform/projects/{{projectId}}",
         "query": {}
       }
     },
@@ -3953,7 +3961,7 @@
       }
     },
     "listPlatformConnections": {
-      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.connections.list({\n    projectId: \"{{projectId}}\",\n  });\n  for (const connection of response.data.data) {\n    console.log(\n      `Connection ${connection.connectionId}:`,\n      `name ${connection.name},`,\n      `phone ${connection.phone},`,\n      `status ${connection.status},`,\n      `last active at ${connection.lastActiveAt}`,\n    );\n  }\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.connections.list({\n    projectId: \"{{projectId}}\",\n  });\n  for (const connection of response.data.data) {\n    console.log(\n      `Connection ${connection.connectionId}:`,\n      `name ${connection.name},`,\n      `phone ${connection.phone},`,\n      `status ${connection.status},`,\n      `last active at ${connection.lastActiveAt},`,\n      `home region ${connection.homeRegion}`,\n    );\n  }\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
         "method": "GET",
         "path": "/platform/connections",
@@ -3961,7 +3969,7 @@
       }
     },
     "listPlatformConnections--2f46de160d": {
-      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.connections.list();\n  for (const connection of response.data.data) {\n    console.log(\n      `Connection ${connection.connectionId}:`,\n      `name ${connection.name},`,\n      `phone ${connection.phone},`,\n      `status ${connection.status},`,\n      `last active at ${connection.lastActiveAt}`,\n    );\n  }\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.connections.list();\n  for (const connection of response.data.data) {\n    console.log(\n      `Connection ${connection.connectionId}:`,\n      `name ${connection.name},`,\n      `phone ${connection.phone},`,\n      `status ${connection.status},`,\n      `last active at ${connection.lastActiveAt},`,\n      `home region ${connection.homeRegion}`,\n    );\n  }\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
         "method": "GET",
         "path": "/platform/connections",
@@ -3969,7 +3977,7 @@
       }
     },
     "listPlatformConnections--4165ef16a9": {
-      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.connections.list({\n    projectId: \"{{projectId}}\",\n  });\n  for (const connection of response.data.data) {\n    console.log(\n      `Connection ${connection.connectionId}:`,\n      `name ${connection.name},`,\n      `phone ${connection.phone},`,\n      `status ${connection.status},`,\n      `last active at ${connection.lastActiveAt}`,\n    );\n  }\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.connections.list({\n    projectId: \"{{projectId}}\",\n  });\n  for (const connection of response.data.data) {\n    console.log(\n      `Connection ${connection.connectionId}:`,\n      `name ${connection.name},`,\n      `phone ${connection.phone},`,\n      `status ${connection.status},`,\n      `last active at ${connection.lastActiveAt},`,\n      `home region ${connection.homeRegion}`,\n    );\n  }\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
         "method": "GET",
         "path": "/platform/connections",
@@ -6700,15 +6708,6 @@
   },
   "omitted": {
     "createMediaUploadGrant": "whatsappMedia.upload encrypts the file with a new random key and computes fileEncSha256 itself, so a program cannot send the value in this request.",
-    "createTeamDataExport": "Client.data.createExport is not in the package.",
-    "createTeamDataRightsRequest": "Client.data.createRequest is not in the package.",
-    "deleteProject": "Client.projects.delete is not in the package.",
-    "downloadTeamDataExportPart": "Client.data.downloadPart is not in the package.",
-    "getTeamDataExport": "Client.data.getExport is not in the package.",
-    "getTeamDataInventory": "Client.data.getInventory is not in the package.",
-    "issueTeamDataExportDownloadLink": "Client.data.issueDownloadLink is not in the package.",
-    "listTeamDataExports": "Client.data.listExports is not in the package.",
-    "listTeamDataRightsRequests": "Client.data.listRequests is not in the package.",
     "uploadEncryptedMedia": "whatsappMedia.upload encrypts the file with a new random key and computes fileEncSha256 itself, so a program cannot send the value in this request."
   }
 }

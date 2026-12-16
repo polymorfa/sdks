@@ -18,7 +18,6 @@ from polymorfa import (
     PlatformCampaignStopResult,
     ServerError,
 )
-from polymorfa import data_rights as R
 from polymorfa.campaign_models import PlatformCampaign
 from polymorfa.models import PlatformConnection
 from polymorfa.platform_core import ProjectDeletionAccepted
@@ -69,32 +68,8 @@ def test_platform_connection_has_the_home_region():
     assert {*get_args(regions), None} == set(contract["properties"]["homeRegion"]["enum"])
 
 
-@pytest.mark.parametrize(
-    "typed,name",
-    [
-        (R.DataInventory, "PlatformAccessTeamDataInventory"),
-        (R.DataExportJob, "PlatformAccessTeamDataExportJob"),
-        (R.DataExportPart, "PlatformAccessTeamDataExportPart"),
-        (R.DataExportDownloadLink, "PlatformAccessTeamDataExportDownloadLink"),
-        (R.DataRightsRequest, "PlatformAccessTeamDataRightsRequest"),
-        (ProjectDeletionAccepted, "PlatformAccessDeleteProjectAccepted"),
-    ],
-)
-def test_platform_access_types_match_their_schemas(typed, name):
-    matches(typed, schema(PLATFORM, name))
-
-
-@pytest.mark.parametrize(
-    "typed,path,item",
-    [
-        (R.DataExportList, "/platform/data/exports", R.DataExportJob),
-        (R.DataRightsRequestList, "/platform/data/requests", R.DataRightsRequest),
-    ],
-)
-def test_data_rights_lists_carry_typed_items(typed, path, item):
-    contract = success_data(PLATFORM, path, "get")
-    matches(typed, contract)
-    assert hints(typed)["items"] == list[item]
+def test_project_deletion_matches_its_schema():
+    matches(ProjectDeletionAccepted, schema(PLATFORM, "PlatformAccessDeleteProjectAccepted"))
 
 
 def test_campaign_lifecycle_types_match_their_schemas():

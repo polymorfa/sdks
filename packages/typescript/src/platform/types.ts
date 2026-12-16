@@ -724,6 +724,13 @@ export interface ProjectIconInput {
   readonly storageId?: string;
 }
 
+export interface ProjectDeletionAccepted {
+  readonly commandId: string;
+  readonly operationId: string;
+  readonly status: "deleting";
+  readonly connectionsQueued: number;
+}
+
 export interface CreateProjectRequest {
   readonly name: string;
   readonly icon?: ProjectIconInput;
