@@ -1065,6 +1065,7 @@ export type {
   ConnectionStartResult,
   ConnectionStopResult,
   ConnectionTier,
+  ConnectionHomeRegion,
   ConnectionTierOverrideRequest,
   HybridKeepResolution,
   HybridMerge,
