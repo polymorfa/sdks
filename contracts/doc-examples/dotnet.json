@@ -1,8 +1,8 @@
 {
   "language": "dotnet",
   "package": "Polymorfa.Sdk",
-  "version": "0.1.0",
-  "install": "dotnet add package Polymorfa.Sdk --version 0.1.0",
+  "version": "0.2.0",
+  "install": "dotnet add package Polymorfa.Sdk --version 0.2.0",
   "examples": {
     "acceptFeatureTerms": {
       "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.FeatureTerms.AcceptAsync(\n        \"ban-credit-evidence-v1\",\n        new AcceptFeatureTermsRequest(\n            Scope: new FeatureTermsScope(\"project\", \"{{projectId}}\"),\n            Version: \"{{termsVersion}}\",\n            TextDigest: \"{{textDigest}}\",\n            Locale: \"en\"));\n\n    var acceptance = response.Data.Data;\n    Console.WriteLine($\"Acceptance ID: {acceptance.Id}\");\n    Console.WriteLine($\"Action: {acceptance.Action}\");\n    Console.WriteLine($\"Version: {acceptance.Version}\");\n    Console.WriteLine($\"Accepted at: {acceptance.AcceptedAt}\");\n    Console.WriteLine($\"Withdrawn at: {acceptance.WithdrawnAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
@@ -1499,6 +1499,31 @@
         }
       }
     },
+    "createTeamDataExport": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Data.CreateExportAsync(new CreateDataExportRequest(Locale: \"en\"));\n    var job = response.Data.Data;\n    Console.WriteLine($\"Job ID: {job.Id}\");\n    Console.WriteLine($\"Status: {job.Status}\");\n    Console.WriteLine($\"Created at: {job.CreatedAt}\");\n    Console.WriteLine($\"Expires at: {job.ExpiresAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "POST",
+        "path": "/platform/data/exports",
+        "query": {},
+        "body": {
+          "locale": "en"
+        }
+      }
+    },
+    "createTeamDataRightsRequest": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Data.CreateRequestAsync(\n        new CreateDataRightsRequest(\n            RequestType: \"rectification\",\n            Details: \"Update the Aurora Coffee billing contact email on our team record.\",\n            Jurisdiction: \"gdpr\",\n            Locale: \"en\"));\n\n    var request = response.Data.Data;\n    Console.WriteLine($\"Request ID: {request.Id}\");\n    Console.WriteLine($\"Status: {request.Status}\");\n    Console.WriteLine($\"Created at: {request.CreatedAt}\");\n    Console.WriteLine($\"Updated at: {request.UpdatedAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "POST",
+        "path": "/platform/data/requests",
+        "query": {},
+        "body": {
+          "requestType": "rectification",
+          "details": "Update the Aurora Coffee billing contact email on our team record.",
+          "jurisdiction": "gdpr",
+          "locale": "en"
+        }
+      }
+    },
     "createTeamWebhook": {
       "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\nvar request = new CreatePlatformWebhookInput(\n    Url: \"https://example.com/polymorfa/team-webhook\",\n    EventTypes: [\"customer.created\", \"customer.updated\", \"customer.archived\"],\n    Format: \"native\",\n    RetryPolicy: new WebhookRetryPolicy(\n        MaximumAttempts: 5,\n        Backoff: \"exponential\",\n        InitialDelaySeconds: 10));\n\ntry\n{\n    var response = await team.Webhooks.CreateAsync(\n        request,\n        new RequestOptions { IdempotencyKey = \"create-team-webhook-1\" });\n\n    var webhook = response.Data.Webhook;\n    Console.WriteLine($\"Webhook ID: {webhook.Id}\");\n    Console.WriteLine($\"Webhook URL: {webhook.Url}\");\n    Console.WriteLine($\"Webhook enabled: {webhook.Enabled}\");\n    Console.WriteLine($\"Webhook format: {webhook.Format}\");\n    Console.WriteLine($\"Created at: {webhook.CreatedAt}\");\n    // Store the secret from response.Data.Secret now. Keep it out of logs.\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
@@ -1760,6 +1785,18 @@
         "query": {}
       }
     },
+    "deleteConnections": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Connections.DeleteManyAsync(\n        new ConnectionBatchRequest(\n            [\"{{connectionId1}}\", \"{{connectionId2}}\"],\n            ProjectId: \"{{projectId}}\"));\n\n    Console.WriteLine($\"Removed: {response.Data.Data.Removed}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "POST",
+        "path": "/platform/connections/delete",
+        "query": {},
+        "body": {
+          "connectionIds": ["{{connectionId1}}", "{{connectionId2}}"],
+          "projectId": "{{projectId}}"
+        }
+      }
+    },
     "deleteFlow": {
       "code": "using Polymorfa.Sdk;\n\nusing var project = new ProjectClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    \"{{projectId}}\",\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await project.Flows.DeleteAsync(\"{{flowId}}\");\n    Console.WriteLine($\"OK: {response.Data.Ok}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
@@ -1866,11 +1903,35 @@
         "query": {}
       }
     },
+    "deletePlatformConnection": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Connections.DeleteAsync(\"{{connectionId}}\");\n    var result = response.Data.Data;\n    Console.WriteLine($\"Connection ID: {result.ConnectionId}\");\n    Console.WriteLine($\"Removed: {result.Removed}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "DELETE",
+        "path": "/platform/connections/{{connectionId}}",
+        "query": {}
+      }
+    },
+    "deletePlatformConnection--899fbfffbd": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Connections.DeleteAsync(\"{{connectionId}}\");\n    var result = response.Data.Data;\n    Console.WriteLine($\"Connection ID: {result.ConnectionId}\");\n    Console.WriteLine($\"Removed: {result.Removed}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "DELETE",
+        "path": "/platform/connections/{{connectionId}}",
+        "query": {}
+      }
+    },
     "deleteProfilePicture": {
       "code": "using Polymorfa.Sdk;\n\nusing var messaging = new MessagingClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await messaging.Profile.DeletePictureAsync(\"{{connection}}\");\n    Console.WriteLine($\"Success: {response.Data.Success}\");\n    Console.WriteLine($\"Message: {response.Data.Message}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
         "method": "DELETE",
         "path": "/messaging/{{connection}}/profile/picture",
+        "query": {}
+      }
+    },
+    "deleteProject": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Projects.DeleteAsync(\"{{projectId}}\");\n    var result = response.Data.Data;\n    Console.WriteLine($\"Status: {result.Status}\");\n    Console.WriteLine($\"Operation ID: {result.OperationId}\");\n    Console.WriteLine($\"Command ID: {result.CommandId}\");\n    Console.WriteLine($\"Connections queued: {result.ConnectionsQueued}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "DELETE",
+        "path": "/platform/projects/{{projectId}}",
         "query": {}
       }
     },
@@ -2006,6 +2067,16 @@
         "method": "GET",
         "path": "/messaging/media/{{mediaId}}",
         "query": {}
+      }
+    },
+    "downloadTeamDataExportPart": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var part = await team.Data.DownloadPartAsync(\"{{exportId}}\", \"{{partId}}\", \"{{downloadToken}}\");\n    await File.WriteAllBytesAsync(\"export-part.zip\", part.Data);\n    Console.WriteLine($\"Saved {part.Data.Length} bytes to export-part.zip\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/data/exports/{{exportId}}/parts/{{partId}}/download",
+        "query": {
+          "token": "{{downloadToken}}"
+        }
       }
     },
     "duplicateCampaign": {
@@ -3428,6 +3499,24 @@
         "query": {}
       }
     },
+    "getTeamDataExport": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Data.GetExportAsync(\"{{exportId}}\");\n    var job = response.Data.Data;\n    Console.WriteLine($\"Job ID: {job.Id}\");\n    Console.WriteLine($\"Status: {job.Status}\");\n    Console.WriteLine($\"Created at: {job.CreatedAt}\");\n    Console.WriteLine($\"Expires at: {job.ExpiresAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/data/exports/{{exportId}}",
+        "query": {}
+      }
+    },
+    "getTeamDataInventory": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Data.GetInventoryAsync(locale: \"en\");\n    var dataInventory = response.Data.Data;\n    Console.WriteLine($\"Scope: {dataInventory.Scope}\");\n    Console.WriteLine($\"Locale: {dataInventory.Locale}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/data/inventory",
+        "query": {
+          "locale": "en"
+        }
+      }
+    },
     "getTeamEvent": {
       "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Events.RetrieveAsync(\n        \"{{eventId}}\",\n        new RetrieveEventParameters(IncludePayload: true));\n\n    Console.WriteLine($\"Event ID: {response.Data.Id}\");\n    Console.WriteLine($\"Type: {response.Data.Type}\");\n    Console.WriteLine($\"Source: {response.Data.Source}\");\n    Console.WriteLine($\"Payload availability: {response.Data.PayloadAvailability}\");\n    Console.WriteLine($\"Created at: {response.Data.CreatedAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
@@ -3664,6 +3753,15 @@
         "body": {
           "ttlSeconds": 300
         }
+      }
+    },
+    "issueTeamDataExportDownloadLink": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Data.IssueDownloadLinkAsync(\"{{exportId}}\", \"{{partId}}\");\n    var link = response.Data.Data;\n    Console.WriteLine($\"Expires at: {link.ExpiresAt}\");\n    Console.WriteLine($\"Download URL: {link.DownloadUrl}\");\n    Console.WriteLine($\"Region: {link.Region}\");\n    Console.WriteLine($\"Byte size: {link.ByteSize}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "POST",
+        "path": "/platform/data/exports/{{exportId}}/parts/{{partId}}/download-link",
+        "query": {},
+        "body": {}
       }
     },
     "joinGroup": {
@@ -4618,6 +4716,22 @@
           "collection": "favorite",
           "limit": 50
         }
+      }
+    },
+    "listTeamDataExports": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Data.ListExportsAsync();\n\n    foreach (var job in response.Data.Data.Items)\n    {\n        Console.WriteLine($\"Job ID: {job.Id}\");\n        Console.WriteLine($\"Status: {job.Status}\");\n        Console.WriteLine($\"Created at: {job.CreatedAt}\");\n        Console.WriteLine($\"Expires at: {job.ExpiresAt}\");\n    }\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/data/exports",
+        "query": {}
+      }
+    },
+    "listTeamDataRightsRequests": {
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Data.ListRequestsAsync();\n\n    foreach (var request in response.Data.Data.Items)\n    {\n        Console.WriteLine($\"Request ID: {request.Id}\");\n        Console.WriteLine($\"Status: {request.Status}\");\n        Console.WriteLine($\"Created at: {request.CreatedAt}\");\n        Console.WriteLine($\"Updated at: {request.UpdatedAt}\");\n    }\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/data/requests",
+        "query": {}
       }
     },
     "listTeamEvents": {
@@ -7488,18 +7602,5 @@
       }
     }
   },
-  "omitted": {
-    "createTeamDataExport": "The package has no TeamClient.Data.CreateExportAsync.",
-    "createTeamDataRightsRequest": "The package has no TeamClient.Data.CreateRequestAsync.",
-    "deleteConnections": "The published package went to the messaging host.",
-    "deletePlatformConnection": "The published package went to the messaging host.",
-    "deletePlatformConnection--899fbfffbd": "The published package went to the messaging host.",
-    "deleteProject": "The package has no TeamClient.Projects.DeleteAsync.",
-    "downloadTeamDataExportPart": "The package has no TeamClient.Data.DownloadPartAsync.",
-    "getTeamDataExport": "The package has no TeamClient.Data.GetExportAsync.",
-    "getTeamDataInventory": "The package has no TeamClient.Data.GetInventoryAsync.",
-    "issueTeamDataExportDownloadLink": "The package has no TeamClient.Data.IssueDownloadLinkAsync.",
-    "listTeamDataExports": "The package has no TeamClient.Data.ListExportsAsync.",
-    "listTeamDataRightsRequests": "The package has no TeamClient.Data.ListRequestsAsync."
-  }
+  "omitted": {}
 }
