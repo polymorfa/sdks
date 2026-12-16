@@ -13278,10 +13278,8 @@
         "method": "Client::connections.list"
       },
       "dotnet": {
-        "status": "partial",
-        "method": "TeamClient.Connections.ListAsync",
-        "reason": "Shape changed at API commit fefd76322f.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "TeamClient.Connections.ListAsync"
       },
       "rust": {
         "status": "covered",
