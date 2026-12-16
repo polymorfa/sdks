@@ -152,11 +152,12 @@ impl Audiences<'_> {
             .request::<_, ()>(Method::DELETE, &audience(id), &[], None, options)
             .await
     }
+    /// Returns the URL to upload an audience file to.
     pub async fn create_upload(
         &self,
         body: Option<&AudiencePayload>,
         options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<AudiencePayload>>> {
+    ) -> Result<ApiResponse<DataEnvelope<String>>> {
         self.0
             .request(
                 Method::POST,

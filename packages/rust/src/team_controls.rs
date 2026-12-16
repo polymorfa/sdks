@@ -130,11 +130,12 @@ impl OptOuts<'_> {
     }
 }
 impl PlatformMedia<'_> {
+    /// Returns a URL to download the stored file.
     pub async fn retrieve(
         &self,
         id: &str,
         options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<PlatformPayload>>> {
+    ) -> Result<ApiResponse<DataEnvelope<String>>> {
         self.0
             .get(&format!("/platform/media/{}", encode(id)), options)
             .await
@@ -154,11 +155,12 @@ impl PlatformMedia<'_> {
             )
             .await
     }
+    /// Returns the URL to upload a file to.
     pub async fn create_upload(
         &self,
         body: Option<&PlatformPayload>,
         options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<PlatformPayload>>> {
+    ) -> Result<ApiResponse<DataEnvelope<String>>> {
         self.0
             .request(Method::POST, "/platform/media/uploads", &[], body, options)
             .await
