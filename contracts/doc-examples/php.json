@@ -1,8 +1,8 @@
 {
   "language": "php",
   "package": "polymorfa/sdk",
-  "version": "0.1.0",
-  "install": "composer require polymorfa/sdk:^0.1.0",
+  "version": "0.2.0",
+  "install": "composer require polymorfa/sdk:^0.2.0",
   "examples": {
     "acceptFeatureTerms": {
       "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->featureTerms->accept('ban-credit-evidence-v1', [\n        'scope' => ['kind' => 'project', 'id' => '{{projectId}}'],\n        'version' => '{{termsVersion}}',\n        'textDigest' => '{{textDigest}}',\n        'locale' => 'en',\n    ]);\n\n    $featureTerms = $response->data;\n    echo \"ID: {$featureTerms['id']}\\n\";\n    echo \"Action: {$featureTerms['action']}\\n\";\n    echo \"Version: {$featureTerms['version']}\\n\";\n    echo 'Accepted at: ', $featureTerms['acceptedAt'] ?? 'none', \"\\n\";\n    echo 'Withdrawn at: ', $featureTerms['withdrawnAt'] ?? 'none', \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
@@ -1867,7 +1867,7 @@
       }
     },
     "deletePlatformConnection": {
-      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->connections->delete('{{connectionId}}');\n\n    $connection = $response->data['data'];\n    echo \"Connection ID: {$connection['connectionId']}\\n\";\n    echo 'Removed: ', var_export($connection['removed'], true), \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->connections->delete('{{connectionId}}');\n\n    $connection = $response->data['data'];\n    echo \"Connection ID: {$connection['connectionId']}\\n\";\n    echo 'Removed: ', $connection['removed'] ? 'yes' : 'no', \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
       "request": {
         "method": "DELETE",
         "path": "/platform/connections/{{connectionId}}",
@@ -1875,7 +1875,7 @@
       }
     },
     "deletePlatformConnection--899fbfffbd": {
-      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->connections->delete('{{connectionId}}');\n\n    $connection = $response->data['data'];\n    echo \"Connection ID: {$connection['connectionId']}\\n\";\n    echo 'Removed: ', var_export($connection['removed'], true), \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->connections->delete('{{connectionId}}');\n\n    $connection = $response->data['data'];\n    echo \"Connection ID: {$connection['connectionId']}\\n\";\n    echo 'Removed: ', $connection['removed'] ? 'yes' : 'no', \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
       "request": {
         "method": "DELETE",
         "path": "/platform/connections/{{connectionId}}",
@@ -1887,6 +1887,14 @@
       "request": {
         "method": "DELETE",
         "path": "/messaging/{{connection}}/profile/picture",
+        "query": {}
+      }
+    },
+    "deleteProject": {
+      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $client->projects->delete('{{projectId}}');\n\n    echo \"Project deleted\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+      "request": {
+        "method": "DELETE",
+        "path": "/platform/projects/{{projectId}}",
         "query": {}
       }
     },
@@ -2618,7 +2626,7 @@
       }
     },
     "getChatLabels": {
-      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->labels->listForChat(\n        '{{connection}}',\n        '{{conversationId}}',\n        includeObservation: true,\n    );\n\n    $chatLabels = $response->data['data']['labels'] ?? [];\n    if (is_array($chatLabels)) {\n        foreach ($chatLabels as $chatLabel) {\n            if (is_array($chatLabel)) {\n                printf(\n                    \"ID: %s, name: %s, color: %s\\n\",\n                    $chatLabel['id'],\n                    $chatLabel['name'],\n                    $chatLabel['color'],\n                );\n            }\n        }\n    }\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->labels->listForChat(\n        '{{connection}}',\n        '{{conversationId}}',\n        includeObservation: true,\n    );\n\n    foreach ($response->data['data']['labels'] as $chatLabel) {\n        echo \"ID: {$chatLabel['id']}, name: {$chatLabel['name']}, color: {$chatLabel['color']}\\n\";\n    }\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/labels/chats/{{conversationId}}",
@@ -4328,7 +4336,7 @@
       }
     },
     "listLabels": {
-      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->labels->list('{{connection}}', includeObservation: true);\n\n    $labels = $response->data['data']['labels'] ?? [];\n    if (is_array($labels)) {\n        foreach ($labels as $label) {\n            if (is_array($label)) {\n                printf(\n                    \"ID: %s, name: %s, color: %s, chat count: %s\\n\",\n                    $label['id'],\n                    $label['name'],\n                    $label['color'],\n                    $label['chatCount'] ?? 'none',\n                );\n            }\n        }\n    }\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->labels->list('{{connection}}', includeObservation: true);\n\n    foreach ($response->data['data']['labels'] as $label) {\n        printf(\n            \"ID: %s, name: %s, color: %s, chat count: %s\\n\",\n            $label['id'],\n            $label['name'],\n            $label['color'],\n            $label['chatCount'] ?? 'none',\n        );\n    }\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/labels",
@@ -5378,7 +5386,7 @@
       }
     },
     "resolveIdentity": {
-      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->identities->resolve('{{connection}}', [\n        'phoneNumber' => '+12025550123',\n    ]);\n\n    printf(\n        \"Key required: %s\\n\",\n        ($response->data['data']['keyRequired'] ?? false) ? 'yes' : 'no',\n    );\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->identities->resolve('{{connection}}', [\n        'phoneNumber' => '+12025550123',\n    ]);\n\n    $identity = $response->data['data'];\n    echo 'ID: ', $identity['id'] ?? 'none', \"\\n\";\n    echo 'Phone number: ', $identity['phoneNumber'] ?? 'none', \"\\n\";\n    echo 'Username: ', $identity['username'] ?? 'none', \"\\n\";\n    echo 'Key required: ', ($identity['keyRequired'] ?? false) ? 'yes' : 'no', \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
       "request": {
         "method": "GET",
         "path": "/messaging/{{connection}}/identities/resolve",
@@ -6301,7 +6309,7 @@
       }
     },
     "submitProjectTemplateToMeta": {
-      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $messaging->templates->submit('{{projectSlug}}', '{{templateId}}', [\n        'connection' => '{{connectionId}}',\n    ]);\n\n    echo \"Template submitted\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->templates->submit('{{projectSlug}}', '{{templateId}}', [\n        'connection' => '{{connectionId}}',\n    ]);\n\n    $template = $response->data['data'];\n    echo \"ID: {$template['id']}\\n\";\n    echo \"Name: {$template['name']}\\n\";\n    echo \"Submission status: {$template['submission']['status']}\\n\";\n    printf(\n        \"Submission auto approved: %s\\n\",\n        $template['submission']['autoApproved'] ? 'yes' : 'no',\n    );\n    printf(\n        \"Submission meta template ID: %s\\n\",\n        $template['submission']['metaTemplateId'] ?? 'none',\n    );\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}/submit",
@@ -6312,7 +6320,7 @@
       }
     },
     "submitProjectTemplateToMeta--c76514b8e2": {
-      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $messaging->templates->submit('{{projectSlug}}', '{{templateId}}', [\n        'connection' => '{{connectionId}}',\n    ]);\n\n    echo \"Template submitted\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Credential;\nuse Polymorfa\\MessagingClient;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$messaging = new MessagingClient(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $messaging->templates->submit('{{projectSlug}}', '{{templateId}}', [\n        'connection' => '{{connectionId}}',\n    ]);\n\n    $template = $response->data['data'];\n    echo \"ID: {$template['id']}\\n\";\n    echo \"Name: {$template['name']}\\n\";\n    echo \"Submission status: {$template['submission']['status']}\\n\";\n    printf(\n        \"Submission auto approved: %s\\n\",\n        $template['submission']['autoApproved'] ? 'yes' : 'no',\n    );\n    printf(\n        \"Submission meta template ID: %s\\n\",\n        $template['submission']['metaTemplateId'] ?? 'none',\n    );\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}/submit",
@@ -7506,14 +7514,13 @@
   },
   "omitted": {
     "createMediaUploadGrant": "createUploadGrant() always sends fileEncSha256 as unpadded base64url, and the case has padded standard base64. The API accepts both.",
-    "createTeamDataExport": "Property Polymorfa\\Client::$data does not exist",
-    "createTeamDataRightsRequest": "Property Polymorfa\\Client::$data does not exist",
-    "deleteProject": "Method Polymorfa\\Resources\\Projects::delete() does not exist",
-    "downloadTeamDataExportPart": "Property Polymorfa\\Client::$data does not exist",
-    "getTeamDataExport": "Property Polymorfa\\Client::$data does not exist",
-    "getTeamDataInventory": "Property Polymorfa\\Client::$data does not exist",
-    "issueTeamDataExportDownloadLink": "Property Polymorfa\\Client::$data does not exist",
-    "listTeamDataExports": "Property Polymorfa\\Client::$data does not exist",
-    "listTeamDataRightsRequests": "Property Polymorfa\\Client::$data does not exist"
+    "createTeamDataExport": "Console-only operation. Its SDK method is being removed, so the docs show no program.",
+    "createTeamDataRightsRequest": "Console-only operation. Its SDK method is being removed, so the docs show no program.",
+    "downloadTeamDataExportPart": "Console-only operation. Its SDK method is being removed, so the docs show no program.",
+    "getTeamDataExport": "Console-only operation. Its SDK method is being removed, so the docs show no program.",
+    "getTeamDataInventory": "Console-only operation. Its SDK method is being removed, so the docs show no program.",
+    "issueTeamDataExportDownloadLink": "Console-only operation. Its SDK method is being removed, so the docs show no program.",
+    "listTeamDataExports": "Console-only operation. Its SDK method is being removed, so the docs show no program.",
+    "listTeamDataRightsRequests": "Console-only operation. Its SDK method is being removed, so the docs show no program."
   }
 }

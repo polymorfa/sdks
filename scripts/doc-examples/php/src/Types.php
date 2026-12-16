@@ -13,6 +13,7 @@ use PHPStan\PhpDocParser\Ast\PhpDoc\TypeAliasImportTagValueNode;
 use PHPStan\PhpDocParser\Ast\PhpDoc\TypeAliasTagValueNode;
 use PHPStan\PhpDocParser\Ast\Type\ArrayShapeNode;
 use PHPStan\PhpDocParser\Ast\Type\ArrayTypeNode;
+use PHPStan\PhpDocParser\Ast\Type\ConditionalTypeForParameterNode;
 use PHPStan\PhpDocParser\Ast\Type\ConstTypeNode;
 use PHPStan\PhpDocParser\Ast\Type\GenericTypeNode;
 use PHPStan\PhpDocParser\Ast\Type\IdentifierTypeNode;
@@ -51,11 +52,28 @@ final class Types
         $this->parser = new PhpDocParser($config, new TypeParser($config, $constants), $constants);
     }
 
-    /** @return list<array<string, mixed>> the resolved return type */
-    public function returns(\ReflectionMethod $method): array
+    /**
+     * The resolved return type. A type that depends on a parameter, such as
+     * `($includeObservation is true ? A : B)`, takes the branch the given value selects.
+     *
+     * @param  array<string, mixed>       $values the arguments the call passes, by name
+     * @return list<array<string, mixed>>
+     */
+    public function returns(\ReflectionMethod $method, array $values = []): array
     {
         $tag = $this->doc($method->getDocComment())?->getReturnTagValues()[0] ?? null;
         $node = $tag->type ?? new IdentifierTypeNode((string) $method->getReturnType());
+        while ($node instanceof ConditionalTypeForParameterNode) {
+            $target = $node->targetType instanceof IdentifierTypeNode ? $node->targetType->name : '';
+            $value = $values[ltrim($node->parameterName, '$')] ?? null;
+            $matches = match ($target) {
+                'true' => $value === true || $value === 'true',
+                'false' => $value === false || $value === 'false',
+                'null' => $value === null,
+                default => throw new \LogicException("No rule for a return type conditional on {$target}"),
+            };
+            $node = $matches !== $node->negated ? $node->if : $node->else;
+        }
 
         return $this->resolve($node, $method->getDeclaringClass()->getName());
     }

@@ -13,12 +13,24 @@ use DocExamples\Types;
 
 require __DIR__ . '/vendor/autoload.php';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 
 // Requests the published package sends differently. Any other difference fails the run.
 const KNOWN_DIFFERENCES = [
     'createMediaUploadGrant' => 'createUploadGrant() always sends fileEncSha256 as unpadded base64url, '
         . 'and the case has padded standard base64. The API accepts both.',
+];
+
+// Console-only operations whose SDK methods are being removed. They get no program.
+const CONSOLE_ONLY = [
+    'createTeamDataExport',
+    'createTeamDataRightsRequest',
+    'downloadTeamDataExportPart',
+    'getTeamDataExport',
+    'getTeamDataInventory',
+    'issueTeamDataExportDownloadLink',
+    'listTeamDataExports',
+    'listTeamDataRightsRequests',
 ];
 
 $mode = $argv[1] ?? '--write';
@@ -38,8 +50,12 @@ $sdk = new Sdk($types);
 $renderer = new Renderer($types, $sdk);
 $programs = $omitted = [];
 foreach ($cases as $case) {
+    if (in_array($case->id, CONSOLE_ONLY, true)) {
+        $omitted[$case->id] = 'Console-only operation. Its SDK method is being removed, so the docs show no program.';
+        continue;
+    }
     try {
-        $programs[$case->id] = ['case' => $case, 'code' => $renderer->render($case), 'returns' => $types->returns($sdk->choose($case)['method'])];
+        $programs[$case->id] = ['case' => $case, 'code' => $renderer->render($case), 'returns' => $types->returns($sdk->choose($case)['method'], Sdk::named($case))];
     } catch (DomainException|ReflectionException $error) {
         $omitted[$case->id] = $error->getMessage();
     }

@@ -160,7 +160,7 @@ final class Renderer
     private function json(\stdClass $case, \ReflectionMethod $method, string $target, array $arguments): array
     {
         $noun = $this->noun($case->operationId);
-        $returned = $this->types->returns($method);
+        $returned = $this->types->returns($method, array_column($arguments, 'value', 'name'));
         $class = $returned[0]['name'] ?? '';
         $short = substr((string) strrchr('\\' . $class, '\\'), 1);
         $fields = array_values(array_filter($case->read->fields ?? [], static fn (string $field): bool => preg_match(self::SECRET, $field) !== 1));
