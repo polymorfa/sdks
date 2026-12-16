@@ -17,7 +17,7 @@ import { verify } from "./verify.mjs";
 const here = import.meta.dirname;
 const root = resolve(here, "../../..");
 const harness = resolve(here, "harness");
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 const target = resolve(root, "contracts/doc-examples/rust.json");
 const casesFile =
   process.env.DOC_EXAMPLES_CASES ??
