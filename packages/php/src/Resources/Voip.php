@@ -76,7 +76,7 @@ final class Voip extends Resource
     {
         $this->participant($body['participant'] ?? null);
         /** @var ApiResponse<array{success:bool,data:array{answered:bool,answeredBy:string,exclusive:bool}}> */
-        return $this->request('POST', '/messaging/voip/calls/' . self::segment($id) . '/accept', $body === [] ? new \stdClass() : $body, options: $options);
+        return $this->request('POST', '/messaging/voip/calls/' . self::segment($id) . '/accept', $body, options: $options);
     }
     /**
  *

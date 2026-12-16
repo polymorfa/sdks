@@ -98,14 +98,23 @@ final class Flows extends Resource
  * @return ApiResponse<EndpointSetResult> */
     public function setEndpoint(string $id, array $input, ?RequestOptions $options = null): ApiResponse
     {
-        self::number($input['connectionId']);
-        if ($input['mode'] === 'forward' || $input['mode'] === 'direct') {
-            $url = parse_url($input['url']);
-            if (strlen($input['url']) > 2048 || $url === false || ($url['scheme'] ?? '') !== 'https' || empty($url['host']) || isset($url['user']) || isset($url['pass']) || isset($url['fragment'])) {
+        /** @var array<string,mixed> $untyped Callers can pass arrays outside the declared shape. */
+        $untyped = $input;
+        $connectionId = $untyped['connectionId'] ?? null;
+        if (!is_string($connectionId)) {
+            throw new ValidationException('connectionId is required.', 'invalid_parameter');
+        }
+        self::number($connectionId);
+        $mode = $untyped['mode'] ?? null;
+        if ($mode === 'forward' || $mode === 'direct') {
+            $value = $untyped['url'] ?? null;
+            $url = is_string($value) ? parse_url($value) : false;
+            if (!is_string($value) || strlen($value) > 2048 || $url === false || ($url['scheme'] ?? '') !== 'https' || empty($url['host']) || isset($url['user']) || isset($url['pass']) || isset($url['fragment'])) {
                 throw new ValidationException('url must be an HTTPS URL without credentials or a fragment.', 'invalid_parameter');
             }
-        } elseif ($input['mode'] === 'function') {
-            if ($input['functionId'] === '') {
+        } elseif ($mode === 'function') {
+            $functionId = $untyped['functionId'] ?? null;
+            if (!is_string($functionId) || $functionId === '') {
                 throw new ValidationException('functionId is required.', 'invalid_parameter');
             }
         } else {
