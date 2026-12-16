@@ -80,6 +80,12 @@ final class Sdk
         throw new \DomainException('The SDK needs a project ID, and the case has none.');
     }
 
+    /** @return array<string, mixed> every path, query and body value of a case, by name */
+    public static function named(\stdClass $case): array
+    {
+        return array_merge(...self::values($case));
+    }
+
     /** @return array{array<string, mixed>, array<string, mixed>, array<string, mixed>} path, query and body */
     private static function values(\stdClass $case): array
     {

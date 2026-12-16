@@ -5,7 +5,7 @@
   "type": "project",
   "require": {
     "php": ">=8.2",
-    "polymorfa/sdk": "0.1.0"
+    "polymorfa/sdk": "0.2.0"
   },
   "require-dev": {
     "friendsofphp/php-cs-fixer": "^3.75",
