@@ -79,10 +79,10 @@ type Audiences struct{ t *transport }
 func (c *TeamClient) Audiences() *Audiences { return &Audiences{c.t} }
 func audiencePath(id string) string         { return "/platform/audiences/" + escaped(id) }
 
-// List, Retrieve, Delete and CreateUpload preserve the TypeScript contract's
-// open PlatformPayload response. Import/member operations have closed schemas.
-func (r *Audiences) List(ctx context.Context, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
-	return request[Envelope[PlatformPayload]](ctx, r.t, "GET", "/platform/audiences", nil, nil, options(o))
+// List, Retrieve and Delete return open PlatformPayload objects; List returns
+// one per audience. Import/member operations have closed schemas.
+func (r *Audiences) List(ctx context.Context, o ...RequestOptions) (Response[Envelope[[]PlatformPayload]], error) {
+	return request[Envelope[[]PlatformPayload]](ctx, r.t, "GET", "/platform/audiences", nil, nil, options(o))
 }
 func (r *Audiences) Retrieve(ctx context.Context, id string, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
 	return request[Envelope[PlatformPayload]](ctx, r.t, "GET", audiencePath(id), nil, nil, options(o))

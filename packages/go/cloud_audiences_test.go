@@ -32,7 +32,7 @@ var cloudAudienceFixtures = []operationFixture{
 	{"MessagingClient.Testing.ListEventFixtures", "GET", "/messaging/testing/projects/p/scenarios/event-fixtures", "", "", `{"fixtures":[{"name":"message.received","description":"Incoming","overrides":["text"]}]}`, "fixtures.0.description", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.Testing().ListEventFixtures(ctx, "p"))
 	}},
-	{"TeamClient.Audiences.List", "GET", "/platform/audiences", "", "", `{"data":{"audiences":[{"id":"audience"}]}}`, "data.audiences.0.id", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.Audiences.List", "GET", "/platform/audiences", "", "", `{"data":[{"id":"audience","name":"Audience","recipientCount":2}]}`, "data.0.recipientCount", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Audiences().List(ctx))
 	}},
 	{"TeamClient.Audiences.Retrieve", "GET", "/platform/audiences/audience", "", "", `{"data":{"id":"audience","name":"Audience"}}`, "data.name", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {

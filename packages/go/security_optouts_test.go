@@ -21,7 +21,7 @@ var securityOptOutFixtures = []operationFixture{
 	{"TeamClient.SecurityIncidents.Acknowledge", "POST", "/platform/incidents/incident/acknowledge", "", "", `{"data":{"acknowledged":true}}`, "data.acknowledged", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.SecurityIncidents().Acknowledge(ctx, "incident"))
 	}},
-	{"TeamClient.OptOuts.List", "GET", "/platform/optouts", "", "", `{"data":{"phones":["+15551234567"]}}`, "data.phones.0", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.OptOuts.List", "GET", "/platform/optouts", "", "", `{"data":[{"id":"optout","phone":"+15551234567","source":"api"}]}`, "data.0.phone", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.OptOuts().List(ctx))
 	}},
 	{"TeamClient.OptOuts.Create", "POST", "/platform/optouts", "", `{"phone":"+15551234567"}`, `{"data":{"created":true}}`, "data.created", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {

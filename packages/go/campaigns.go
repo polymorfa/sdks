@@ -179,8 +179,10 @@ func (r *Campaigns) Requeue(ctx context.Context, id string, b PlatformPayload, o
 func (r *Campaigns) Analytics(ctx context.Context, id string, p PlatformCampaignParams, o ...RequestOptions) (Response[Envelope[PlatformCampaignAnalytics]], error) {
 	return request[Envelope[PlatformCampaignAnalytics]](ctx, r.t, "GET", platformCampaignPath(id)+"/analytics", p.query(), nil, options(o))
 }
-func (r *Campaigns) Events(ctx context.Context, id string, p PlatformCampaignParams, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
-	return request[Envelope[PlatformPayload]](ctx, r.t, "GET", platformCampaignPath(id)+"/events", p.query(), nil, options(o))
+
+// Events returns the campaign's events, newest first, as open PlatformPayload objects.
+func (r *Campaigns) Events(ctx context.Context, id string, p PlatformCampaignParams, o ...RequestOptions) (Response[Envelope[[]PlatformPayload]], error) {
+	return request[Envelope[[]PlatformPayload]](ctx, r.t, "GET", platformCampaignPath(id)+"/events", p.query(), nil, options(o))
 }
 func (r *Campaigns) Recipients(ctx context.Context, id string, p ListPlatformCampaignRecipientsParams, o ...RequestOptions) (Response[CursorEnvelope[CampaignRecipient]], error) {
 	if err := contractUUID(p.ProjectID, "projectId"); err != nil {

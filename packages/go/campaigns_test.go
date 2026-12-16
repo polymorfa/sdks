@@ -89,7 +89,7 @@ var campaignFixtures = []operationFixture{
 	{"TeamClient.Campaigns.Analytics", "GET", "/platform/campaigns/campaign/analytics", "projectId=p", "", campaignAnalyticsFixture, "data.averageResponseTimeMs", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Campaigns().Analytics(ctx, "campaign", PlatformCampaignParams{ProjectID: "p"}))
 	}},
-	{"TeamClient.Campaigns.Events", "GET", "/platform/campaigns/campaign/events", "projectId=p", "", `{"data":{"events":[{"type":"started"}]}}`, "data.events.0.type", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.Campaigns.Events", "GET", "/platform/campaigns/campaign/events", "projectId=p", "", `{"data":[{"id":"event","kind":"started","at":123,"actorUserId":null,"payload":{}}]}`, "data.0.kind", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Campaigns().Events(ctx, "campaign", PlatformCampaignParams{ProjectID: "p"}))
 	}},
 	{"TeamClient.Campaigns.Recipients", "GET", "/platform/campaigns/campaign/recipients", "limit=2&projectId=11111111-1111-4111-8111-111111111111&status=delivered", "", campaignRecipientsFixture, "data.0.variantKey", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {

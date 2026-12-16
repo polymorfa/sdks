@@ -16,8 +16,10 @@ type UpdateOptOutSettingsRequest struct {
 type OptOuts struct{ t *transport }
 
 func (c *TeamClient) OptOuts() *OptOuts { return &OptOuts{c.t} }
-func (r *OptOuts) List(ctx context.Context, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
-	return request[Envelope[PlatformPayload]](ctx, r.t, "GET", "/platform/optouts", nil, nil, options(o))
+
+// List returns one open PlatformPayload object per opted-out phone number.
+func (r *OptOuts) List(ctx context.Context, o ...RequestOptions) (Response[Envelope[[]PlatformPayload]], error) {
+	return request[Envelope[[]PlatformPayload]](ctx, r.t, "GET", "/platform/optouts", nil, nil, options(o))
 }
 func (r *OptOuts) Create(ctx context.Context, b PlatformPayload, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
 	return request[Envelope[PlatformPayload]](ctx, r.t, "POST", "/platform/optouts", nil, b, options(o))
