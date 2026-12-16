@@ -13276,10 +13276,8 @@
         "milestone": "contract-sync"
       },
       "php": {
-        "status": "partial",
-        "method": "Client::connections.list",
-        "reason": "Shape changed at API commit fefd76322f.",
-        "milestone": "contract-sync"
+        "status": "covered",
+        "method": "Client::connections.list"
       },
       "dotnet": {
         "status": "partial",
