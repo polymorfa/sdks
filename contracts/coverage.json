@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "265ea2c9156feaf01955c198ca45f0577c6463d4",
+  "sourceCommit": "fefd76322f38d473811e40af9fed9ee02a0ad90e",
   "excludedContracts": [
     {
       "family": "graph",
@@ -3488,7 +3488,7 @@
       "method": "GET",
       "path": "/quicklink/{token}",
       "operationId": "getQuickLinkState",
-      "fingerprint": "21a678ab0a1f2db1216b05c74a223b71eca3437ec2638a6094d8a9f6e382039d",
+      "fingerprint": "709c9d319be5d1f18fbbccd62b93f18e96054a098f7f19f217baa43ee720bd3e",
       "typescript": {
         "status": "excluded",
         "reason": "Credential-free public QuickLink participant route used only by the hosted QuickLink page, not the SDKs.",
@@ -3806,7 +3806,7 @@
       "method": "PATCH",
       "path": "/quicklink/{token}/testing",
       "operationId": "customizeQuickLinkTesting",
-      "fingerprint": "bec341112b97bee82f74b45bf9867f4d0b9ff6441d912b0d770752828f61cde6",
+      "fingerprint": "4b6dd054aa6794863a75afbbc2c8681ddb026dffec0deab54db40d1c8345e93d",
       "typescript": {
         "status": "excluded",
         "reason": "Hosted QuickLink recipient and authenticated Console-only operations are outside the trusted-server SDK surface."
@@ -7193,7 +7193,7 @@
       "method": "POST",
       "path": "/quicklink/{token}/confirm",
       "operationId": "confirmQuickLink",
-      "fingerprint": "91be047b4af0855599d1e0c80c57511e6e771fb71a5cb33ca3a5bb86b7f91a2b",
+      "fingerprint": "64e6c605f9a581f085a228a3e4f5b5dc60e1f1572bd44b01811cd31bc6dcf0fb",
       "typescript": {
         "status": "excluded",
         "reason": "Credential-free public QuickLink participant route used only by the hosted QuickLink page, not the SDKs.",
@@ -7228,7 +7228,7 @@
       "method": "POST",
       "path": "/quicklink/{token}/history",
       "operationId": "chooseQuickLinkHistory",
-      "fingerprint": "87ed5826790dc31cecdae5d5a705f460567af19dcd6c573c79735136ae037297",
+      "fingerprint": "0e95e6ad9ef9d006105bddedfce01ce0678e757cf648664b33aa7821f0ad78b5",
       "typescript": {
         "status": "excluded",
         "reason": "Hosted QuickLink recipient and authenticated Console-only operations are outside the trusted-server SDK surface."
@@ -7438,7 +7438,7 @@
       "method": "POST",
       "path": "/quicklink/{token}/testing/start",
       "operationId": "startQuickLinkTesting",
-      "fingerprint": "2744bdedbe9ba6de2fee7c905d79811d340a0c8ac31091581cdda05350bd2239",
+      "fingerprint": "1ea4fba48d41c88252c60742338e5bd6241fba355ee289fe368e043fe54fac6f",
       "typescript": {
         "status": "excluded",
         "reason": "Hosted QuickLink recipient and authenticated Console-only operations are outside the trusted-server SDK surface."
@@ -13256,31 +13256,42 @@
       "method": "GET",
       "path": "/platform/connections",
       "operationId": "listPlatformConnections",
-      "fingerprint": "2e71df39712ccfcb358d0542dce83972e36387ca513ab0107b0a6158886716c6",
+      "fingerprint": "8c221cbb59ae316f1836fafedcc425d585ab86037517a04165a7d0f0d880f2d5",
       "typescript": {
-        "status": "covered",
+        "status": "partial",
         "method": "Client.connections.list",
-        "untypedResponseFields": ["inspector"]
+        "reason": "Shape changed at API commit fefd76322f.",
+        "milestone": "contract-sync"
       },
       "go": {
-        "status": "covered",
-        "method": "TeamClient.Connections.List"
+        "status": "partial",
+        "method": "TeamClient.Connections.List",
+        "reason": "Shape changed at API commit fefd76322f.",
+        "milestone": "contract-sync"
       },
       "python": {
-        "status": "covered",
-        "method": "AsyncClient.connections.list"
+        "status": "partial",
+        "method": "AsyncClient.connections.list",
+        "reason": "Shape changed at API commit fefd76322f.",
+        "milestone": "contract-sync"
       },
       "php": {
-        "status": "covered",
-        "method": "Client::connections.list"
+        "status": "partial",
+        "method": "Client::connections.list",
+        "reason": "Shape changed at API commit fefd76322f.",
+        "milestone": "contract-sync"
       },
       "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Connections.ListAsync"
+        "status": "partial",
+        "method": "TeamClient.Connections.ListAsync",
+        "reason": "Shape changed at API commit fefd76322f.",
+        "milestone": "contract-sync"
       },
       "rust": {
-        "status": "covered",
-        "method": "MessagingClient.connections.list"
+        "status": "partial",
+        "method": "MessagingClient.connections.list",
+        "reason": "Shape changed at API commit fefd76322f.",
+        "milestone": "contract-sync"
       }
     },
     {
@@ -16084,6 +16095,43 @@
     },
     {
       "family": "platform",
+      "method": "GET",
+      "path": "/public/sandbox/claim/{token}",
+      "operationId": "getClaimableSandboxPreview",
+      "fingerprint": "fd30c28be52a56705ab2930b68fe336ee4bd66cf4ba44bfde59ac88ec793b407",
+      "typescript": {
+        "status": "excluded",
+        "reason": "Anonymous preview of a claimable sandbox for the claim page and the CLI; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "go": {
+        "status": "excluded",
+        "reason": "Anonymous preview of a claimable sandbox for the claim page and the CLI; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "python": {
+        "status": "excluded",
+        "reason": "Anonymous preview of a claimable sandbox for the claim page and the CLI; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "php": {
+        "status": "excluded",
+        "reason": "Anonymous preview of a claimable sandbox for the claim page and the CLI; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "dotnet": {
+        "status": "excluded",
+        "reason": "Anonymous preview of a claimable sandbox for the claim page and the CLI; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "rust": {
+        "status": "excluded",
+        "reason": "Anonymous preview of a claimable sandbox for the claim page and the CLI; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      }
+    },
+    {
+      "family": "platform",
       "method": "PATCH",
       "path": "/console/members/{memberId}",
       "operationId": "updateMemberRole",
@@ -16878,6 +16926,43 @@
       "path": "/api/account/legal/accept",
       "operationId": "acceptAccountLegalTerms",
       "fingerprint": "f881c93708c62110d676df2b031e34c27ef616152a829f44ca6564a835d3cd15",
+      "typescript": {
+        "status": "excluded",
+        "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+        "milestone": "not-server-sdk"
+      },
+      "go": {
+        "status": "excluded",
+        "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+        "milestone": "not-server-sdk"
+      },
+      "python": {
+        "status": "excluded",
+        "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+        "milestone": "not-server-sdk"
+      },
+      "php": {
+        "status": "excluded",
+        "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+        "milestone": "not-server-sdk"
+      },
+      "dotnet": {
+        "status": "excluded",
+        "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+        "milestone": "not-server-sdk"
+      },
+      "rust": {
+        "status": "excluded",
+        "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+        "milestone": "not-server-sdk"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/api/account/sandboxes/claim",
+      "operationId": "claimSandbox",
+      "fingerprint": "bc1764ea0a0b5dadfd5f738d241f79c47f905f18b7547c6de794b788d884258c",
       "typescript": {
         "status": "excluded",
         "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
@@ -21127,6 +21212,80 @@
       "rust": {
         "status": "covered",
         "method": "TeamClient.webhooks.test"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/public/sandbox",
+      "operationId": "createClaimableSandbox",
+      "fingerprint": "bbef4b6429815ba8be33d0c804185eb222b8b68d79a31fb530479ef6367a3d9c",
+      "typescript": {
+        "status": "excluded",
+        "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "go": {
+        "status": "excluded",
+        "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "python": {
+        "status": "excluded",
+        "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "php": {
+        "status": "excluded",
+        "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "dotnet": {
+        "status": "excluded",
+        "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "rust": {
+        "status": "excluded",
+        "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      }
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/public/sandbox/challenge",
+      "operationId": "createSandboxChallenge",
+      "fingerprint": "a52c1c241dd447df996bfcdd9583f3fbc5a4347e73123950334ea4180e65d506",
+      "typescript": {
+        "status": "excluded",
+        "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "go": {
+        "status": "excluded",
+        "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "python": {
+        "status": "excluded",
+        "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "php": {
+        "status": "excluded",
+        "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "dotnet": {
+        "status": "excluded",
+        "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
+      },
+      "rust": {
+        "status": "excluded",
+        "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+        "milestone": "not-server-sdk"
       }
     },
     {

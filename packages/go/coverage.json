@@ -3265,9 +3265,11 @@
       "family": "platform",
       "method": "GET",
       "path": "/platform/connections",
-      "status": "covered",
+      "status": "partial",
       "sdkMethod": "TeamClient.Connections.List",
-      "testFile": "platform_connections_test.go"
+      "testFile": "platform_connections_test.go",
+      "reason": "Shape changed at API commit fefd76322f.",
+      "milestone": "contract-sync"
     },
     {
       "family": "platform",
@@ -3989,6 +3991,14 @@
     },
     {
       "family": "platform",
+      "method": "GET",
+      "path": "/public/sandbox/claim/{token}",
+      "status": "excluded",
+      "reason": "Anonymous preview of a claimable sandbox for the claim page and the CLI; it takes no SDK credential.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
       "method": "PATCH",
       "path": "/console/members/{memberId}",
       "status": "excluded",
@@ -4171,6 +4181,14 @@
       "family": "platform",
       "method": "POST",
       "path": "/api/account/legal/accept",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/api/account/sandboxes/claim",
       "status": "excluded",
       "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
       "milestone": "not-server-sdk"
@@ -5181,6 +5199,22 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Webhooks.Test",
       "testFile": "developer_test.go"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/public/sandbox",
+      "status": "excluded",
+      "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/public/sandbox/challenge",
+      "status": "excluded",
+      "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",

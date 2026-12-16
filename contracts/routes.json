@@ -1,7 +1,7 @@
 {
-  "sourceCommit": "265ea2c9156feaf01955c198ca45f0577c6463d4",
+  "sourceCommit": "fefd76322f38d473811e40af9fed9ee02a0ad90e",
   "sourcePath": "packages/route-ownership/client-targets.gen.ts",
-  "sourceSha256": "f52b690d647f712a83df8c83f21137614b34cf24a498999754d384866e1b0085",
+  "sourceSha256": "57f10d23eed27cc6228099d5fd8f85e8c8113cd50d95408da2e9bb602b1e61f0",
   "platform": [
     ["GET", "/health"],
     ["POST", "/messaging/customer-pairing/exchange"],
