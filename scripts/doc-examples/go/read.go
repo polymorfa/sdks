@@ -38,7 +38,11 @@ func (p *program) read(result string, t types.Type) error {
 	}
 	switch {
 	case p.s.typeName(t) == "[]byte":
-		return p.saveFile(result, base, p.fileName(".bin"))
+		extension := ".bin"
+		if p.c.Read.Kind == "application/zip" {
+			extension = ".zip"
+		}
+		return p.saveFile(result, base, p.fileName(extension))
 	case p.s.typeName(t) == "string":
 		return p.saveFile(result, "[]byte("+base+")", p.fileName(".txt"))
 	case exportBodies[p.s.named(t)] != "":
@@ -60,13 +64,14 @@ func (p *program) read(result string, t types.Type) error {
 		base, t = p.present(base, t), elem(t)
 		base, t = base+selector(f), f.v.Type()
 	}
-	if p.c.Read.At == "" && p.s.named(t) == "Envelope" {
-		f, _ := findField(t, "data")
-		if p.s.named(f.v.Type()) == "AsyncResult" {
-			p.line("if accepted := %s.Data.Accepted; accepted != nil {\nfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\nreturn\n}", base)
-			p.line("fmt.Println(\"Success:\", %s.Success)", base)
-			return nil
+	// An envelope or an action reply whose data Polymorfa can finish later.
+	if f, ok := findField(t, "data"); ok && p.c.Read.At == "" && p.s.named(f.v.Type()) == "AsyncResult" {
+		p.line("if accepted := %s.Data.Accepted; accepted != nil {\nfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\nreturn\n}", base)
+		p.line("fmt.Println(\"Success:\", %s.Success)", base)
+		if m, ok := findField(t, "message"); ok && slices.Contains(p.c.Read.Fields, "message") && p.s.typeName(m.v.Type()) == "string" {
+			p.line("if %s.Message != \"\" {\nfmt.Println(\"Message:\", %s.Message)\n}", base, base)
 		}
+		return nil
 	}
 	if f, ok := findField(t, "items"); ok && !f.tagged && p.c.Read.Kind == "list" {
 		base, t = base+".Items", f.v.Type()
