@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "repository": "polymorfa/sdks",
+  "sourceSha": "f2f5300ff3c747c23c42b423db6907493527d474",
+  "fingerprint": "27d4abeb834ece1b08f8c6e0ec1552bdc341aef4b4235c7656fefcbd8449fc49",
+  "channel": "stable",
+  "versions": {
+    "semver": "0.2.0",
+    "python": "0.2.0",
+    "goTag": "packages/go/v0.2.0"
+  },
+  "sourceSdkCommit": "e24cb176fc1124f5fe852ff6c77902648fd13b4a",
+  "acceptance": null,
+  "unverified": {
+    "apiAcceptance": "not-verified",
+    "apiSource": {
+      "repository": "polymorfa/polymorfa",
+      "sourceSha": "fefd76322f38d473811e40af9fed9ee02a0ad90e",
+      "apiVersion": "2026-09-22",
+      "contracts": {
+        "messaging": {
+          "sourcePath": "apps/api/docs/openapi.json",
+          "sha256": "52c2c6cab2ec7131e213c5e0f3020599e50191914393c512c61f76c43c688ee8"
+        },
+        "platform": {
+          "sourcePath": "apps/api/docs/openapi.management.json",
+          "sha256": "c44d36769756588f119213dccd87a4c9554b3491c702d12ea6e5b2e719ddccd5"
+        }
+      }
+    },
+    "authorization": {
+      "eventName": "workflow_dispatch",
+      "ref": "refs/heads/main",
+      "runUrl": "https://github.com/polymorfa/sdks/actions/runs/49883479193",
+      "actor": "purpshell"
+    },
+    "featureContracts": [
+      {
+        "file": "contracts/abprops-capabilities.json",
+        "sha256": "115cc79d68564d8dde80e79db7700eb6adcc2470af0a18eab058000840559044",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "15db8b1c9d88e2ceccb58c851e731feabb659a39",
+        "sourceAccepted": null,
+        "published": false
+      },
+      {
+        "file": "contracts/analytics-device-signals.json",
+        "sha256": "98a058e4b56d2e88c5f962f341734595996dc29251f48f2ce361ccec6e66554c",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "15db8b1c9d88e2ceccb58c851e731feabb659a39",
+        "sourceAccepted": null,
+        "published": false
+      },
+      {
+        "file": "contracts/audience-profiles.json",
+        "sha256": "2da7939029206b9d624eae6d3f0351b1b28720ce115616bfed556336a3ac78e9",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "561c9ebcefdf05784870e8ad5a88652f721da82a",
+        "sourceAccepted": null,
+        "published": null
+      },
+      {
+        "file": "contracts/ban-credit-waivers.json",
+        "sha256": "fee483894956ed413ceec82e9acdbe3e84d8f828ac84baf2f0ad223d060dc436",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "f180dc1ee2bd45dbecf01702f73bdd75c664634b",
+        "sourceAccepted": null,
+        "published": false
+      },
+      {
+        "file": "contracts/calls-guests.candidate.json",
+        "sha256": "f91711684d65c00b12c32020452ea1f389d6e572ac947cca651f9d0930bbf7ec",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "97fce0e939b41a8b9b4d280d3a033921d248f358",
+        "sourceAccepted": false,
+        "published": false
+      },
+      {
+        "file": "contracts/campaign-ab-tests.json",
+        "sha256": "5c11a3a8c5c18812a6dc268040adb3dd41326ab581fab4c24421133095422b2e",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "8d248b578a7c76034b30a5a97349adcd15ce5c55",
+        "sourceAccepted": null,
+        "published": null
+      },
+      {
+        "file": "contracts/campaign-conversions.json",
+        "sha256": "f261085572844f29cb443a3c72c78385525a100de22b8de89afbf9c52ee20165",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "7d1b7d6eb035447dc8c5d20420e4cc172ba99b37",
+        "sourceAccepted": null,
+        "published": null
+      },
+      {
+        "file": "contracts/campaign-custody-20261014.json",
+        "sha256": "bf5fcf1b9cd62f7e49554ea9fc151206fc1c0a6d11320ad7acb03052f09a93a5",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "15db8b1c9d88e2ceccb58c851e731feabb659a39",
+        "sourceAccepted": null,
+        "published": false
+      },
+      {
+        "file": "contracts/campaign-follow-ups.json",
+        "sha256": "80f17574a80255375db4a0d4154aa698977ef14835597d4369449b98301d59b1",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "15db8b1c9d88e2ceccb58c851e731feabb659a39",
+        "sourceAccepted": null,
+        "published": false
+      },
+      {
+        "file": "contracts/campaign-frequency-cap.json",
+        "sha256": "1621bc7148bf7fe4fd70267105cbc6fe936ea26307869d335480e502c1b67964",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "15db8b1c9d88e2ceccb58c851e731feabb659a39",
+        "sourceAccepted": null,
+        "published": false
+      },
+      {
+        "file": "contracts/campaign-message-variations.json",
+        "sha256": "07aa2573bc2e4154b39a1691f02d12562bd7bb79ab06b936baeecf1387add2d7",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "9dc523d940edc5954a37ad85647b89be1cd58e3c",
+        "sourceAccepted": null,
+        "published": null
+      },
+      {
+        "file": "contracts/campaign-paused-reasons.json",
+        "sha256": "e2a553bfac43bcf03ce655ec997641c8d5274eb8888d6e86cd1c8a215564735a",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "9bb1e2ed92d8b4a07ff727f8e7ae185498f0868f",
+        "sourceAccepted": null,
+        "published": null
+      },
+      {
+        "file": "contracts/campaign-segments-drip.json",
+        "sha256": "1a8e4e017cccb1cc3c456b9ec91fdb34a3cbd688987f81c3a7ab8a9c668acb4e",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "15db8b1c9d88e2ceccb58c851e731feabb659a39",
+        "sourceAccepted": null,
+        "published": false
+      },
+      {
+        "file": "contracts/client-token-ceilings.json",
+        "sha256": "5abcfad6b745a040c506b635e859b447b2555bd1a075b0ed3413e286a0c6e0cf",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "15db8b1c9d88e2ceccb58c851e731feabb659a39",
+        "sourceAccepted": null,
+        "published": false
+      },
+      {
+        "file": "contracts/cloud-api-supplements.json",
+        "sha256": "75f2f91323f2d27c4c1ca6e9dea3de3ae7df961b356c37d7513fb69450d66f14",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "29abb7b66a8e225af4df5cf354e9836ccb2ce04c",
+        "sourceAccepted": null,
+        "published": null
+      },
+      {
+        "file": "contracts/feature-evaluation.json",
+        "sha256": "e38536fd15fcf0ba99df452ddfcd4120aa60033c4c3e38919fb5e043d90fdf08",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "f180dc1ee2bd45dbecf01702f73bdd75c664634b",
+        "sourceAccepted": null,
+        "published": null
+      },
+      {
+        "file": "contracts/idempotency-replay.json",
+        "sha256": "c678168b5a23d49ed4f27cc0094a3715788c6056c04b236c8ca689daf9f75b95",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "1001684aff8317a455f74e526009f37cd3d98f2b",
+        "sourceAccepted": null,
+        "published": false
+      },
+      {
+        "file": "contracts/interactive-messages.json",
+        "sha256": "d370e621cfb177e087e9f294ec1347c0ec45abefbc4b77a599c615babf3b497e",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "3766dc9aef4669aa6eec79919e4388c59ad75794",
+        "sourceAccepted": null,
+        "published": null
+      },
+      {
+        "file": "contracts/machine-credentials.source.json",
+        "sha256": "d1d8f6f1b544cc74bfe2f01578bf9c4a142c220430551d88066aa86f5f074d42",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "f180dc1ee2bd45dbecf01702f73bdd75c664634b",
+        "sourceAccepted": null,
+        "published": null
+      },
+      {
+        "file": "contracts/official-api-round2.json",
+        "sha256": "55e21758afa83f94ed96d9d8ca0d7c0edc1373c9fd5e85f51481d9f935c8e6f8",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "9bb1e2ed92d8b4a07ff727f8e7ae185498f0868f",
+        "sourceAccepted": null,
+        "published": false
+      },
+      {
+        "file": "contracts/passkeys.candidate.json",
+        "sha256": "5a0a9887288125b6fde5305721424e05fb1ec46f5a468338564e2659fd377b46",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "c9902b86e4a1b52092029486cc16c1699456d539",
+        "sourceAccepted": true,
+        "published": false
+      },
+      {
+        "file": "contracts/request-logs.json",
+        "sha256": "bb5cc6a0251aa5721932f42bb561a283c24a9a95c4cb69a299f9a3eae74b3343",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "f97fb511cf3cd7bf14fbccf21a679c0f7a6ebbf3",
+        "sourceAccepted": null,
+        "published": false
+      },
+      {
+        "file": "contracts/webhook-phone-offline.json",
+        "sha256": "a6ba2fc4e447f48f5aafc0ff68e395580e24c025c16f2f286acc2283d0c823ed",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "4380e1113f4b6e5830852f35b13e0ee15b6e340b",
+        "sourceAccepted": null,
+        "published": false
+      },
+      {
+        "file": "contracts/whatsapp-message-ids.json",
+        "sha256": "a5e373f59ef503d8fe5738613cec8b44dac5ad18db932ca7ab2c21ecf9918d5b",
+        "repository": "polymorfa/polymorfa",
+        "sourceCommit": "6a457a0ed8a7d6cabdb1e326d7053a1e8f9c2b41",
+        "sourceAccepted": null,
+        "published": null
+      }
+    ],
+    "coverage": {
+      "path": "contracts/coverage.json",
+      "sha256": "522a58689a32e49b879ea1828a1ecd6e5f6f42abd981b81a1e867da8b2479dc1",
+      "sourceCommit": "fefd76322f38d473811e40af9fed9ee02a0ad90e",
+      "operationCount": 709,
+      "languages": {
+        "typescript": {
+          "counts": {
+            "covered": 530,
+            "partial": 0,
+            "missing": 0,
+            "excluded": 179
+          },
+          "incomplete": []
+        },
+        "go": {
+          "counts": {
+            "covered": 530,
+            "partial": 0,
+            "missing": 0,
+            "excluded": 179
+          },
+          "incomplete": []
+        },
+        "python": {
+          "counts": {
+            "covered": 530,
+            "partial": 0,
+            "missing": 0,
+            "excluded": 179
+          },
+          "incomplete": []
+        },
+        "php": {
+          "counts": {
+            "covered": 530,
+            "partial": 0,
+            "missing": 0,
+            "excluded": 179
+          },
+          "incomplete": []
+        },
+        "dotnet": {
+          "counts": {
+            "covered": 530,
+            "partial": 0,
+            "missing": 0,
+            "excluded": 179
+          },
+          "incomplete": []
+        },
+        "rust": {
+          "counts": {
+            "covered": 530,
+            "partial": 0,
+            "missing": 0,
+            "excluded": 179
+          },
+          "incomplete": []
+        }
+      }
+    }
+  }
+}
