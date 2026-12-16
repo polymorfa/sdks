@@ -27,6 +27,13 @@ class CreateProject(TypedDict):
     defaultTier: NotRequired[Literal["free", "standard", "pro"]]
 
 
+class ProjectDeletionAccepted(TypedDict):
+    commandId: str
+    operationId: str
+    status: Literal["deleting"]
+    connectionsQueued: int
+
+
 class CreatedProject(TypedDict):
     id: str
     teamId: str

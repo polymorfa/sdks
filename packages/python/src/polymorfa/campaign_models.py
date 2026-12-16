@@ -566,6 +566,45 @@ class PlatformCampaignLaunchResult(dict[str, Json]):
         return cast(PlatformCampaignLaunchFields, self)
 
 
+PlatformCampaignStatus = Literal[
+    "draft", "running", "paused", "cancelling", "cancelled", "completed", "failed", "archived"
+]
+
+
+class PlatformCampaignOperationFields(TypedDict):
+    id: str
+    status: PlatformCampaignStatus
+    # The operation that carries the lifecycle action.
+    operationId: str
+
+
+class PlatformCampaignOperation(dict[str, Json]):
+    """Open reschedule, pause or resume result; known types the documented fields."""
+
+    @property
+    def known(self) -> PlatformCampaignOperationFields:
+        return cast(PlatformCampaignOperationFields, self)
+
+
+class PlatformCampaignStopFields(TypedDict):
+    id: str
+    status: PlatformCampaignStatus
+    # None when nothing was sending and the campaign was cancelled at once.
+    operationId: str | None
+
+
+class PlatformCampaignStopResult(dict[str, Json]):
+    """Open stop result; known types the documented fields."""
+
+    @property
+    def known(self) -> PlatformCampaignStopFields:
+        return cast(PlatformCampaignStopFields, self)
+
+
+class PlatformCampaignRemoved(TypedDict):
+    removed: Literal[True]
+
+
 class Reschedule(TypedDict):
     scheduledAt: int | None
 
