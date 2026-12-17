@@ -44,6 +44,6 @@ describe("browser package boundaries", () => {
     const pkg = JSON.parse(
       readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
     ) as { dependencies?: Record<string, string> };
-    expect(pkg.dependencies).toEqual({ "@polymorfa/sdk": "0.3.0-dev.0" });
+    expect(pkg.dependencies).toEqual({ "@polymorfa/sdk": "0.4.0-dev.0" });
   });
 });

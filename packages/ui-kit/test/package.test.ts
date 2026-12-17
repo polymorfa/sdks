@@ -177,7 +177,7 @@ describe("@polymorfa/ui-kit package", () => {
       >;
       readonly sideEffects?: boolean;
     };
-    expect(manifest.dependencies).toEqual({ "@polymorfa/sdk": "0.3.0-dev.0" });
+    expect(manifest.dependencies).toEqual({ "@polymorfa/sdk": "0.4.0-dev.0" });
     expect(manifest.peerDependenciesMeta).toEqual({
       react: { optional: true },
       "react-dom": { optional: true },
