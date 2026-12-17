@@ -385,62 +385,6 @@ impl Projects<'_> {
             )
             .await
     }
-    pub async fn request_production_enrollment(
-        &self,
-        project_id: &str,
-        body: &ProductionEnrollmentRequest,
-        options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<ProductionEnrollmentResult>>> {
-        self.0
-            .request(
-                Method::POST,
-                &format!("/platform/projects/{}/promote", encode(project_id)),
-                &[],
-                Some(body),
-                options,
-            )
-            .await
-    }
-    pub async fn approve_production_enrollment(
-        &self,
-        project_id: &str,
-        operation_id: &str,
-        options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<ProductionEnrollmentCommandResult>>> {
-        self.0
-            .request::<_, ()>(
-                Method::POST,
-                &format!(
-                    "/platform/projects/{}/production-enrollments/{}/approve",
-                    encode(project_id),
-                    encode(operation_id)
-                ),
-                &[],
-                None,
-                options,
-            )
-            .await
-    }
-    pub async fn cancel_production_enrollment(
-        &self,
-        project_id: &str,
-        operation_id: &str,
-        options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<ProductionEnrollmentCommandResult>>> {
-        self.0
-            .request::<_, ()>(
-                Method::POST,
-                &format!(
-                    "/platform/projects/{}/production-enrollments/{}/cancel",
-                    encode(project_id),
-                    encode(operation_id)
-                ),
-                &[],
-                None,
-                options,
-            )
-            .await
-    }
 }
 pub struct Events<'a> {
     http: &'a HttpTransport,

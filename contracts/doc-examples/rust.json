@@ -202,14 +202,6 @@
         "idempotencyKey": true
       }
     },
-    "approveProductionEnrollment": {
-      "code": "use polymorfa_sdk::{\n    ClientOptions, Credential, MessagingRegion, RequestOptions, Result, TeamClient,\n};\n\n#[tokio::main]\nasync fn main() -> Result<()> {\n    let client = TeamClient::new(\n        Credential::team_api_key(\"{{POLYMORFA_API_KEY}}\")?,\n        ClientOptions {\n            region: MessagingRegion::Eu,\n            ..Default::default()\n        },\n    )?;\n\n    match client\n        .projects()\n        .approve_production_enrollment(\n            \"{{projectId}}\",\n            \"{{operationId}}\",\n            RequestOptions::default(),\n        )\n        .await\n    {\n        Ok(response) => {\n            let enrollment_command = &response.data.data;\n            println!(\"Operation ID: {}\", enrollment_command.operation_id);\n            println!(\"Action: {}\", enrollment_command.action);\n            println!(\"Accepted: {}\", enrollment_command.accepted);\n        }\n        Err(error) => {\n            let Some(status) = error.status else {\n                return Err(error);\n            };\n            let code = error.code.as_deref().unwrap_or(\"unknown\");\n            let request_id = error.request_id.as_deref().unwrap_or(\"none\");\n            eprintln!(\"HTTP {status} {code}: {error}\");\n            eprintln!(\"Request ID: {request_id}\");\n            std::process::exit(1);\n        }\n    }\n    Ok(())\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/approve",
-        "query": {}
-      }
-    },
     "archiveCampaign": {
       "code": "use polymorfa_sdk::campaigns::PlatformCampaignParameters;\nuse polymorfa_sdk::{\n    ClientOptions, Credential, MessagingRegion, RequestOptions, Result, TeamClient,\n};\n\n#[tokio::main]\nasync fn main() -> Result<()> {\n    let client = TeamClient::new(\n        Credential::team_api_key(\"{{POLYMORFA_API_KEY}}\")?,\n        ClientOptions {\n            region: MessagingRegion::Eu,\n            ..Default::default()\n        },\n    )?;\n\n    let request = PlatformCampaignParameters {\n        project_id: \"{{projectId}}\".into(),\n    };\n\n    match client\n        .campaigns()\n        .archive(\"{{campaignId}}\", &request, RequestOptions::default())\n        .await\n    {\n        Ok(_) => {\n            println!(\"Archived the campaign\");\n        }\n        Err(error) => {\n            let Some(status) = error.status else {\n                return Err(error);\n            };\n            let code = error.code.as_deref().unwrap_or(\"unknown\");\n            let request_id = error.request_id.as_deref().unwrap_or(\"none\");\n            eprintln!(\"HTTP {status} {code}: {error}\");\n            eprintln!(\"Request ID: {request_id}\");\n            std::process::exit(1);\n        }\n    }\n    Ok(())\n}\n",
       "request": {
@@ -301,14 +293,6 @@
         "path": "/platform/operations/{{operationId}}/cancel",
         "query": {},
         "idempotencyKey": true
-      }
-    },
-    "cancelProductionEnrollment": {
-      "code": "use polymorfa_sdk::{\n    ClientOptions, Credential, MessagingRegion, RequestOptions, Result, TeamClient,\n};\n\n#[tokio::main]\nasync fn main() -> Result<()> {\n    let client = TeamClient::new(\n        Credential::team_api_key(\"{{POLYMORFA_API_KEY}}\")?,\n        ClientOptions {\n            region: MessagingRegion::Eu,\n            ..Default::default()\n        },\n    )?;\n\n    match client\n        .projects()\n        .cancel_production_enrollment(\n            \"{{projectId}}\",\n            \"{{operationId}}\",\n            RequestOptions::default(),\n        )\n        .await\n    {\n        Ok(response) => {\n            let enrollment_command = &response.data.data;\n            println!(\"Operation ID: {}\", enrollment_command.operation_id);\n            println!(\"Action: {}\", enrollment_command.action);\n            println!(\"Accepted: {}\", enrollment_command.accepted);\n        }\n        Err(error) => {\n            let Some(status) = error.status else {\n                return Err(error);\n            };\n            let code = error.code.as_deref().unwrap_or(\"unknown\");\n            let request_id = error.request_id.as_deref().unwrap_or(\"none\");\n            eprintln!(\"HTTP {status} {code}: {error}\");\n            eprintln!(\"Request ID: {request_id}\");\n            std::process::exit(1);\n        }\n    }\n    Ok(())\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/cancel",
-        "query": {}
       }
     },
     "cancelProjectOperation": {
@@ -1230,18 +1214,6 @@
           },
           "name": "Order help",
           "projectId": "{{projectId}}"
-        }
-      }
-    },
-    "createProject": {
-      "code": "use polymorfa_sdk::models::{CreateProjectRequest, ProjectDefaultTier};\nuse polymorfa_sdk::{\n    ClientOptions, Credential, MessagingRegion, RequestOptions, Result, TeamClient,\n};\n\n#[tokio::main]\nasync fn main() -> Result<()> {\n    let client = TeamClient::new(\n        Credential::team_api_key(\"{{POLYMORFA_API_KEY}}\")?,\n        ClientOptions {\n            region: MessagingRegion::Eu,\n            ..Default::default()\n        },\n    )?;\n\n    let project = CreateProjectRequest {\n        name: \"Order updates\".into(),\n        default_tier: Some(ProjectDefaultTier::Standard),\n        icon: None,\n    };\n\n    match client\n        .projects()\n        .create(&project, RequestOptions::default())\n        .await\n    {\n        Ok(response) => {\n            let created = &response.data.data;\n            println!(\"ID: {}\", created.id);\n            println!(\"Name: {}\", created.name);\n            println!(\"Slug: {}\", created.slug);\n            println!(\"Default tier: {:?}\", created.default_tier);\n            println!(\"Stage: {}\", created.stage);\n        }\n        Err(error) => {\n            let Some(status) = error.status else {\n                return Err(error);\n            };\n            let code = error.code.as_deref().unwrap_or(\"unknown\");\n            let request_id = error.request_id.as_deref().unwrap_or(\"none\");\n            eprintln!(\"HTTP {status} {code}: {error}\");\n            eprintln!(\"Request ID: {request_id}\");\n            std::process::exit(1);\n        }\n    }\n    Ok(())\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects",
-        "query": {},
-        "body": {
-          "name": "Order updates",
-          "defaultTier": "standard"
         }
       }
     },
@@ -5311,21 +5283,6 @@
         }
       }
     },
-    "requestProductionEnrollment": {
-      "code": "use polymorfa_sdk::models::{ProductionBusiness, ProductionEnrollmentRequest};\nuse polymorfa_sdk::{\n    ClientOptions, Credential, MessagingRegion, RequestOptions, Result, TeamClient,\n};\n\n#[tokio::main]\nasync fn main() -> Result<()> {\n    let client = TeamClient::new(\n        Credential::team_api_key(\"{{POLYMORFA_API_KEY}}\")?,\n        ClientOptions {\n            region: MessagingRegion::Eu,\n            ..Default::default()\n        },\n    )?;\n\n    let request = ProductionEnrollmentRequest {\n        business: ProductionBusiness {\n            name: \"Aurora Coffee\".into(),\n            website: \"https://example.com\".into(),\n            support_email: \"support@example.com\".into(),\n        },\n    };\n\n    match client\n        .projects()\n        .request_production_enrollment(\"{{projectId}}\", &request, RequestOptions::default())\n        .await\n    {\n        Ok(response) => {\n            let production_enrollment = &response.data.data;\n            println!(\"ID: {}\", production_enrollment.id);\n            println!(\"Name: {}\", production_enrollment.name);\n            println!(\"Stage: {}\", production_enrollment.stage);\n            println!(\n                \"Enrollment status: {}\",\n                production_enrollment.enrollment_status\n            );\n            println!(\"Operation ID: {}\", production_enrollment.operation_id);\n        }\n        Err(error) => {\n            let Some(status) = error.status else {\n                return Err(error);\n            };\n            let code = error.code.as_deref().unwrap_or(\"unknown\");\n            let request_id = error.request_id.as_deref().unwrap_or(\"none\");\n            eprintln!(\"HTTP {status} {code}: {error}\");\n            eprintln!(\"Request ID: {request_id}\");\n            std::process::exit(1);\n        }\n    }\n    Ok(())\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/promote",
-        "query": {},
-        "body": {
-          "business": {
-            "name": "Aurora Coffee",
-            "website": "https://example.com",
-            "supportEmail": "support@example.com"
-          }
-        }
-      }
-    },
     "requestStickerReupload": {
       "code": "use polymorfa_sdk::stickers::RequestStickerReuploadRequest;\nuse polymorfa_sdk::{\n    ClientOptions, Credential, MessagingClient, MessagingRegion, RequestOptions, Result,\n};\n\n#[tokio::main]\nasync fn main() -> Result<()> {\n    let client = MessagingClient::new(\n        Credential::team_api_key(\"{{POLYMORFA_API_KEY}}\")?,\n        ClientOptions {\n            region: MessagingRegion::Eu,\n            ..Default::default()\n        },\n    )?;\n\n    let request = RequestStickerReuploadRequest {\n        file_sha256s: vec![\n            \"cn8DvbmGwEBStwCOAtHcaPvE99/qYFW4YjBI+oxF930=\".into(),\n            \"m4q6yF5TAx0nOcKMDhbQEz5G1QwKBw0PoMGOa6NwHEU=\".into(),\n        ],\n    };\n\n    match client\n        .stickers()\n        .request_reupload(\"{{connection}}\", &request, RequestOptions::default())\n        .await\n    {\n        Ok(response) => {\n            let sticker_request = &response.data.data;\n            println!(\"Request ID: {}\", sticker_request.request_id);\n            println!(\"Status: {}\", sticker_request.status);\n        }\n        Err(error) => {\n            let Some(status) = error.status else {\n                return Err(error);\n            };\n            let code = error.code.as_deref().unwrap_or(\"unknown\");\n            let request_id = error.request_id.as_deref().unwrap_or(\"none\");\n            eprintln!(\"HTTP {status} {code}: {error}\");\n            eprintln!(\"Request ID: {request_id}\");\n            std::process::exit(1);\n        }\n    }\n    Ok(())\n}\n",
       "request": {
@@ -7524,5 +7481,7 @@
       }
     }
   },
-  "omitted": {}
+  "omitted": {
+    "createProject": "The published crate requires `stage` in the created project, which the API no longer returns."
+  }
 }

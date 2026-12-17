@@ -110,6 +110,7 @@ var knownErrorCodes = [...]string{
 	"terms_acceptance_required",
 	"terms_activation_blocked",
 	"testing_action_unavailable",
+	"testing_connection_limit",
 	"testing_invalid_transition",
 	"testing_method_requires_pro",
 	"testing_method_unavailable",

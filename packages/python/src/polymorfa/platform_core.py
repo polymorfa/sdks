@@ -42,7 +42,6 @@ class CreatedProject(TypedDict):
     icon: ProjectIcon
     defaultTier: Literal["free", "standard", "pro"]
     isActive: bool
-    stage: Literal["development"]
 
 
 class ProjectWithStats(TypedDict):
@@ -54,39 +53,11 @@ class ProjectWithStats(TypedDict):
     icon: ProjectIcon | JsonObject
     defaultTier: str
     isActive: bool
-    stage: Literal["development", "production"]
     activeConnections: int
     totalConnections: int
     totalMessages: int
     lastActivity: int | None
     iconUrl: str | None
-
-
-class ProductionBusiness(TypedDict):
-    name: str
-    website: str
-    supportEmail: str
-
-
-class ProductionEnrollment(TypedDict):
-    business: ProductionBusiness
-
-
-class ProductionEnrollmentResult(TypedDict):
-    id: str
-    teamId: str
-    name: str
-    slug: str
-    stage: Literal["development"]
-    operationId: str
-    enrollmentStatus: Literal["requested", "approval_required", "provisioning", "ready"]
-    billingMode: Literal["payg"]
-
-
-class ProductionEnrollmentCommand(TypedDict):
-    operationId: str
-    action: Literal["approve", "cancel"]
-    accepted: Literal[True]
 
 
 HybridTransport = Literal["linked_devices", "official_api"]

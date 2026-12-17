@@ -169,15 +169,6 @@
         "idempotencyKey": true
       }
     },
-    "approveProductionEnrollment": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Projects().ApproveProductionEnrollment(\n\t\tctx,\n\t\t\"{{projectId}}\",\n\t\t\"{{operationId}}\",\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tresult := response.Data.Data\n\tfmt.Println(\"Operation ID:\", result.OperationID)\n\tfmt.Println(\"Action:\", result.Action)\n\tfmt.Println(\"Accepted:\", result.Accepted)\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/approve",
-        "query": {},
-        "idempotencyKey": false
-      }
-    },
     "archiveCampaign": {
       "code": "package main\n\nimport (\n\t\"context\"\n\t\"encoding/json\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Campaigns().Archive(ctx, \"{{campaignId}}\", polymorfa.PlatformPayload{\n\t\t\"projectId\": json.RawMessage(`\"{{projectId}}\"`),\n\t})\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfmt.Println(\"Request succeeded. HTTP status:\", response.Metadata.Status)\n}\n",
       "request": {
@@ -269,15 +260,6 @@
         "path": "/platform/operations/{{operationId}}/cancel",
         "query": {},
         "idempotencyKey": true
-      }
-    },
-    "cancelProductionEnrollment": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Projects().CancelProductionEnrollment(\n\t\tctx,\n\t\t\"{{projectId}}\",\n\t\t\"{{operationId}}\",\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tresult := response.Data.Data\n\tfmt.Println(\"Operation ID:\", result.OperationID)\n\tfmt.Println(\"Action:\", result.Action)\n\tfmt.Println(\"Accepted:\", result.Accepted)\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/cancel",
-        "query": {},
-        "idempotencyKey": false
       }
     },
     "cancelProjectOperation": {
@@ -1146,7 +1128,7 @@
       }
     },
     "createProject": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Projects().Create(ctx, polymorfa.CreateProjectRequest{\n\t\tName:        \"Order updates\",\n\t\tDefaultTier: \"standard\",\n\t})\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tproject := response.Data.Data\n\tfmt.Println(\"ID:\", project.ID)\n\tfmt.Println(\"Name:\", project.Name)\n\tfmt.Println(\"Slug:\", project.Slug)\n\tfmt.Println(\"Default tier:\", project.DefaultTier)\n\tfmt.Println(\"Stage:\", project.Stage)\n}\n",
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Projects().Create(ctx, polymorfa.CreateProjectRequest{\n\t\tName:        \"Order updates\",\n\t\tDefaultTier: \"standard\",\n\t})\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tproject := response.Data.Data\n\tfmt.Println(\"ID:\", project.ID)\n\tfmt.Println(\"Name:\", project.Name)\n\tfmt.Println(\"Slug:\", project.Slug)\n\tfmt.Println(\"Default tier:\", project.DefaultTier)\n}\n",
       "request": {
         "method": "POST",
         "path": "/platform/projects",
@@ -5216,22 +5198,6 @@
         "path": "/messaging/{{connection}}/pair/code",
         "query": {},
         "body": { "phone": "+12025550100" },
-        "idempotencyKey": false
-      }
-    },
-    "requestProductionEnrollment": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Projects().RequestProductionEnrollment(\n\t\tctx,\n\t\t\"{{projectId}}\",\n\t\tpolymorfa.ProductionEnrollmentRequest{\n\t\t\tBusiness: polymorfa.ProductionBusiness{\n\t\t\t\tName:         \"Aurora Coffee\",\n\t\t\t\tWebsite:      \"https://example.com\",\n\t\t\t\tSupportEmail: \"support@example.com\",\n\t\t\t},\n\t\t},\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tenrollment := response.Data.Data\n\tfmt.Println(\"ID:\", enrollment.ID)\n\tfmt.Println(\"Name:\", enrollment.Name)\n\tfmt.Println(\"Stage:\", enrollment.Stage)\n\tfmt.Println(\"Enrollment status:\", enrollment.EnrollmentStatus)\n\tfmt.Println(\"Operation ID:\", enrollment.OperationID)\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/promote",
-        "query": {},
-        "body": {
-          "business": {
-            "name": "Aurora Coffee",
-            "website": "https://example.com",
-            "supportEmail": "support@example.com"
-          }
-        },
         "idempotencyKey": false
       }
     },

@@ -5042,30 +5042,6 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/approve",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Projects.ApproveProductionEnrollment",
-      "testFile": "operations_test.go"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/cancel",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Projects.CancelProductionEnrollment",
-      "testFile": "operations_test.go"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/promote",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Projects.RequestProductionEnrollment",
-      "testFile": "operations_test.go"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
       "path": "/platform/projects/{projectId}/webhook-deliveries/{deliveryId}/retry",
       "status": "covered",
       "sdkMethod": "ProjectClient.WebhookDeliveries.Retry",

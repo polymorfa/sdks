@@ -156,6 +156,10 @@ export const EXCEPTIONS = {
       return body;
     },
   },
+  // Projects no longer have a stage. The published crate still requires one.
+  createProject: {
+    omit: "The published crate requires `stage` in the created project, which the API no longer returns.",
+  },
   listVoiceProviderCredentials: {
     method: "TeamClient.voice.provider_credentials.list",
   },

@@ -161,14 +161,6 @@
         "idempotencyKey": "approve-coffee-club-batch-1"
       }
     },
-    "approveProductionEnrollment": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.projects.approve_production_enrollment(\n                \"{{projectId}}\", \"{{operationId}}\"\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        production_enrollment = response.data[\"data\"]\n        print(\"Operation ID:\", production_enrollment[\"operationId\"])\n        print(\"Action:\", production_enrollment[\"action\"])\n        print(\"Accepted:\", production_enrollment[\"accepted\"])\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/approve",
-        "query": {}
-      }
-    },
     "archiveCampaign": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.archive(\n                \"{{campaignId}}\", {\"projectId\": \"{{projectId}}\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        print(\"HTTP status:\", response.metadata.status)\n\n\nasyncio.run(main())\n",
       "request": {
@@ -254,14 +246,6 @@
         "path": "/platform/operations/{{operationId}}/cancel",
         "query": {},
         "idempotencyKey": "cancel-{{operationId}}"
-      }
-    },
-    "cancelProductionEnrollment": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.projects.cancel_production_enrollment(\n                \"{{projectId}}\", \"{{operationId}}\"\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        production_enrollment = response.data[\"data\"]\n        print(\"Operation ID:\", production_enrollment[\"operationId\"])\n        print(\"Action:\", production_enrollment[\"action\"])\n        print(\"Accepted:\", production_enrollment[\"accepted\"])\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/cancel",
-        "query": {}
       }
     },
     "cancelProjectOperation": {
@@ -1084,7 +1068,7 @@
       }
     },
     "createProject": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.projects.create(\n                {\"name\": \"Order updates\", \"defaultTier\": \"standard\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        project = response.data[\"data\"]\n        print(\"Project ID:\", project[\"id\"])\n        print(\"Name:\", project[\"name\"])\n        print(\"Slug:\", project[\"slug\"])\n        print(\"Default tier:\", project[\"defaultTier\"])\n        print(\"Stage:\", project[\"stage\"])\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.projects.create(\n                {\"name\": \"Order updates\", \"defaultTier\": \"standard\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        project = response.data[\"data\"]\n        print(\"Project ID:\", project[\"id\"])\n        print(\"Name:\", project[\"name\"])\n        print(\"Slug:\", project[\"slug\"])\n        print(\"Default tier:\", project[\"defaultTier\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/platform/projects",
@@ -4750,21 +4734,6 @@
         "path": "/messaging/{{connection}}/pair/code",
         "query": {},
         "body": { "phone": "+12025550100" }
-      }
-    },
-    "requestProductionEnrollment": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.projects.request_production_enrollment(\n                \"{{projectId}}\",\n                {\n                    \"business\": {\n                        \"name\": \"Aurora Coffee\",\n                        \"website\": \"https://example.com\",\n                        \"supportEmail\": \"support@example.com\",\n                    }\n                },\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        production_enrollment = response.data[\"data\"]\n        print(\"Production enrollment ID:\", production_enrollment[\"id\"])\n        print(\"Name:\", production_enrollment[\"name\"])\n        print(\"Stage:\", production_enrollment[\"stage\"])\n        print(\"Enrollment status:\", production_enrollment[\"enrollmentStatus\"])\n        print(\"Operation ID:\", production_enrollment[\"operationId\"])\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/promote",
-        "query": {},
-        "body": {
-          "business": {
-            "name": "Aurora Coffee",
-            "website": "https://example.com",
-            "supportEmail": "support@example.com"
-          }
-        }
       }
     },
     "requestStickerReupload": {

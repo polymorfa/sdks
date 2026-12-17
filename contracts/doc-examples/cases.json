@@ -14082,7 +14082,7 @@
       "status": "200",
       "kind": "object",
       "at": "data",
-      "fields": ["id", "name", "slug", "defaultTier", "stage"]
+      "fields": ["id", "name", "slug", "defaultTier"]
     }
   },
   {
@@ -14204,97 +14204,6 @@
         "operation.status",
         "operation.updatedAt"
       ]
-    }
-  },
-  {
-    "id": "approveProductionEnrollment",
-    "operationId": "approveProductionEnrollment",
-    "family": "platform",
-    "method": "POST",
-    "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/approve",
-    "summary": "Approve production enrollment",
-    "sdk": {
-      "typescript": "Client.projects.approveProductionEnrollment",
-      "go": "TeamClient.Projects.ApproveProductionEnrollment",
-      "python": "AsyncClient.projects.approve_production_enrollment",
-      "php": "Client::projects.approveProductionEnrollment",
-      "dotnet": "TeamClient.Projects.ApproveProductionEnrollmentAsync",
-      "rust": "TeamClient.projects.approve_production_enrollment"
-    },
-    "pathParams": {
-      "projectId": "{{projectId}}",
-      "operationId": "{{operationId}}"
-    },
-    "query": {},
-    "contentType": "application/json",
-    "acceptsIdempotencyKey": false,
-    "read": {
-      "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["operationId", "action", "accepted"]
-    }
-  },
-  {
-    "id": "cancelProductionEnrollment",
-    "operationId": "cancelProductionEnrollment",
-    "family": "platform",
-    "method": "POST",
-    "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/cancel",
-    "summary": "Cancel production enrollment",
-    "sdk": {
-      "typescript": "Client.projects.cancelProductionEnrollment",
-      "go": "TeamClient.Projects.CancelProductionEnrollment",
-      "python": "AsyncClient.projects.cancel_production_enrollment",
-      "php": "Client::projects.cancelProductionEnrollment",
-      "dotnet": "TeamClient.Projects.CancelProductionEnrollmentAsync",
-      "rust": "TeamClient.projects.cancel_production_enrollment"
-    },
-    "pathParams": {
-      "projectId": "{{projectId}}",
-      "operationId": "{{operationId}}"
-    },
-    "query": {},
-    "contentType": "application/json",
-    "acceptsIdempotencyKey": false,
-    "read": {
-      "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["operationId", "action", "accepted"]
-    }
-  },
-  {
-    "id": "requestProductionEnrollment",
-    "operationId": "requestProductionEnrollment",
-    "family": "platform",
-    "method": "POST",
-    "path": "/platform/projects/{projectId}/promote",
-    "summary": "Request production enrollment",
-    "sdk": {
-      "typescript": "Client.projects.requestProductionEnrollment",
-      "go": "TeamClient.Projects.RequestProductionEnrollment",
-      "python": "AsyncClient.projects.request_production_enrollment",
-      "php": "Client::projects.requestProductionEnrollment",
-      "dotnet": "TeamClient.Projects.RequestProductionEnrollmentAsync",
-      "rust": "TeamClient.projects.request_production_enrollment"
-    },
-    "pathParams": { "projectId": "{{projectId}}" },
-    "query": {},
-    "body": {
-      "business": {
-        "name": "Aurora Coffee",
-        "website": "https://example.com",
-        "supportEmail": "support@example.com"
-      }
-    },
-    "contentType": "application/json",
-    "acceptsIdempotencyKey": false,
-    "read": {
-      "status": "200",
-      "kind": "object",
-      "at": "data",
-      "fields": ["id", "name", "stage", "enrollmentStatus", "operationId"]
     }
   },
   {

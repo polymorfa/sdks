@@ -3,7 +3,7 @@
   "info": {
     "title": "Polymorfa Console & Management API",
     "version": "1.0.0",
-    "description": "Complete console/management surface. Resource-oriented REST: `{param}` path variables, single-word action sub-resources.\n\nNamespaces decide inclusion:\n- `/platform/…` — **public registry** (299 endpoints): each endpoint declares either a scoped `pmfa_` team key or a verified live dashboard JWT, or dashboard-only authorization when a specific user's authority is required. Only implemented handlers are published to customers and SDKs.\n- `/console/…` — **console-only** (139 endpoints): verified dashboard identity. EXCLUDED from the published spec; reason per endpoint.\n\nThe published customer spec = this document filtered to `x-audience: public` endpoints with an implemented runtime handler.\nMost transitional body/response schemas remain loose (`additionalProperties: true`); connection-control operations use explicit strict schemas."
+    "description": "Complete console/management surface. Resource-oriented REST: `{param}` path variables, single-word action sub-resources.\n\nNamespaces decide inclusion:\n- `/platform/…` — **public registry** (296 endpoints): each endpoint declares either a scoped `pmfa_` team key or a verified live dashboard JWT, or dashboard-only authorization when a specific user's authority is required. Only implemented handlers are published to customers and SDKs.\n- `/console/…` — **console-only** (139 endpoints): verified dashboard identity. EXCLUDED from the published spec; reason per endpoint.\n\nThe published customer spec = this document filtered to `x-audience: public` endpoints with an implemented runtime handler.\nMost transitional body/response schemas remain loose (`additionalProperties: true`); connection-control operations use explicit strict schemas."
   },
   "servers": [
     {
@@ -19115,7 +19115,7 @@
             }
           },
           "409": {
-            "description": "QuickLink state conflict",
+            "description": "QuickLink state conflict, Pay-As-You-Go required, or `testing_connection_limit` when the project has reached its test connection limit",
             "content": {
               "application/json": {
                 "schema": {
@@ -42535,7 +42535,7 @@
           "projects"
         ],
         "summary": "Create a project",
-        "description": "Creates a project in development. A Free team can have one active project; creating another returns `409` with code `payg_required` until the team upgrades to Pay-As-You-Go. Pay-As-You-Go teams have no project limit.\n\nTeam keys require `connections:manage`. Project tokens are not accepted.",
+        "description": "Creates a project. A Free team can have one active project; creating another returns `409` with code `payg_required` until the team upgrades to Pay-As-You-Go. Pay-As-You-Go teams have no project limit.\n\nTeam keys require `connections:manage`. Project tokens are not accepted.",
         "x-audience": "public",
         "x-polymorfa-resource-boundary": "team",
         "x-excluded-from-public": false,
@@ -45217,7 +45217,7 @@
           "projects"
         ],
         "summary": "Update project settings",
-        "description": "Updates the display name, icon, or default connection plan without changing the project ID, URL, stage, or individual connection overrides.\n\n**Hybrid Link.** A default plan without Hybrid Link returns `409` with code `hybrid_choice_required` while a Hybrid Link Connection inherits the project plan. Change each such Connection's tier first and choose which method it keeps.\n\nRequires a verified dashboard bearer and current team authorization. The signed-in member must be a team owner or admin. Team keys and project tokens are not accepted.",
+        "description": "Updates the display name, icon, or default connection plan without changing the project ID, URL, or individual connection overrides.\n\n**Hybrid Link.** A default plan without Hybrid Link returns `409` with code `hybrid_choice_required` while a Hybrid Link Connection inherits the project plan. Change each such Connection's tier first and choose which method it keeps.\n\nRequires a verified dashboard bearer and current team authorization. The signed-in member must be a team owner or admin. Team keys and project tokens are not accepted.",
         "x-audience": "console",
         "x-polymorfa-resource-boundary": "human_only",
         "x-excluded-from-public": true,
@@ -45341,106 +45341,6 @@
                           ]
                         }
                       }
-                    }
-                  },
-                  "required": [
-                    "data"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/Forbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFound"
-          },
-          "409": {
-            "$ref": "#/components/responses/Conflict"
-          }
-        }
-      }
-    },
-    "/platform/projects/{projectId}/promote": {
-      "post": {
-        "operationId": "requestProductionEnrollment",
-        "tags": [
-          "projects"
-        ],
-        "summary": "Request production enrollment",
-        "description": "Creates a durable production-enrollment operation. The team must be on Pay-As-You-Go; a Free team receives `409` with code `payg_required` and upgrades from Billing first. The project stays in development until provisioning succeeds. Poll the returned operationId for progress.\n\nRequires `connections:manage`. Project tokens only access resources in their own project.",
-        "x-audience": "public",
-        "x-polymorfa-resource-boundary": "project",
-        "x-excluded-from-public": false,
-        "x-required-scope": "connections:manage",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          },
-          {
-            "ConsoleSession": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProductionEnrollmentRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-Id": {
-                "schema": {
-                  "type": "string"
-                },
-                "description": "Stable request correlation identifier."
-              },
-              "X-Trace-Id": {
-                "schema": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{32}$"
-                },
-                "description": "W3C trace ID of this request. Your `traceparent` trace ID when you sent a valid one."
-              },
-              "Polymorfa-Version": {
-                "schema": {
-                  "type": "string"
-                },
-                "description": "API version applied to this response."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/ProductionEnrollmentResult"
                     }
                   },
                   "required": [
@@ -45654,220 +45554,6 @@
           },
           "422": {
             "$ref": "#/components/responses/IdempotencyKeyReused"
-          }
-        }
-      }
-    },
-    "/platform/projects/{projectId}/production-enrollments/{operationId}/approve": {
-      "post": {
-        "operationId": "approveProductionEnrollment",
-        "tags": [
-          "projects"
-        ],
-        "summary": "Approve production enrollment",
-        "description": "Resumes a production-enrollment operation that requires approval.\n\nRequires `connections:manage`. Project tokens only access resources in their own project.",
-        "x-audience": "public",
-        "x-polymorfa-resource-boundary": "project",
-        "x-excluded-from-public": false,
-        "x-required-scope": "connections:manage",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          },
-          {
-            "ConsoleSession": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "operationId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-Id": {
-                "schema": {
-                  "type": "string"
-                },
-                "description": "Stable request correlation identifier."
-              },
-              "X-Trace-Id": {
-                "schema": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{32}$"
-                },
-                "description": "W3C trace ID of this request. Your `traceparent` trace ID when you sent a valid one."
-              },
-              "Polymorfa-Version": {
-                "schema": {
-                  "type": "string"
-                },
-                "description": "API version applied to this response."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/ProductionEnrollmentCommandResult"
-                    }
-                  },
-                  "required": [
-                    "data"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/Forbidden"
-          },
-          "409": {
-            "$ref": "#/components/responses/Conflict"
-          }
-        }
-      }
-    },
-    "/platform/projects/{projectId}/production-enrollments/{operationId}/cancel": {
-      "post": {
-        "operationId": "cancelProductionEnrollment",
-        "tags": [
-          "projects"
-        ],
-        "summary": "Cancel production enrollment",
-        "description": "Requests cancellation of an active production-enrollment operation. Provisioned resources are compensated before cancellation completes.\n\nRequires `connections:manage`. Project tokens only access resources in their own project.",
-        "x-audience": "public",
-        "x-polymorfa-resource-boundary": "project",
-        "x-excluded-from-public": false,
-        "x-required-scope": "connections:manage",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          },
-          {
-            "ConsoleSession": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "operationId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-Id": {
-                "schema": {
-                  "type": "string"
-                },
-                "description": "Stable request correlation identifier."
-              },
-              "X-Trace-Id": {
-                "schema": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{32}$"
-                },
-                "description": "W3C trace ID of this request. Your `traceparent` trace ID when you sent a valid one."
-              },
-              "Polymorfa-Version": {
-                "schema": {
-                  "type": "string"
-                },
-                "description": "API version applied to this response."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/ProductionEnrollmentCommandResult"
-                    }
-                  },
-                  "required": [
-                    "data"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/Forbidden"
-          },
-          "409": {
-            "$ref": "#/components/responses/Conflict"
           }
         }
       }
@@ -49670,7 +49356,6 @@
                 "billing_reconciliation",
                 "auto_top_up",
                 "campaign",
-                "production_enrollment",
                 "retention_sweep",
                 "webhook_redrive"
               ]
@@ -50053,7 +49738,7 @@
           "operations"
         ],
         "summary": "Cancel an operation",
-        "description": "Requests cancellation after transactionally rechecking that the operation is cancellable. Only operations whose capabilities.cancellable is true accept cancellation: running or action-required campaign and production-enrollment operations. The operation moves to cancelling and later settles as cancelled or another terminal status. Other operations return 409 operation_conflict with the current operation. Retrying with the same Idempotency-Key replays the original receipt.\n\nRequires `operations:cancel`. Project tokens only access resources in their own project.",
+        "description": "Requests cancellation after transactionally rechecking that the operation is cancellable. Only operations whose capabilities.cancellable is true accept cancellation: running or action-required campaign operations. The operation moves to cancelling and later settles as cancelled or another terminal status. Other operations return 409 operation_conflict with the current operation. Retrying with the same Idempotency-Key replays the original receipt.\n\nRequires `operations:cancel`. Project tokens only access resources in their own project.",
         "x-audience": "public",
         "x-polymorfa-resource-boundary": "project",
         "x-excluded-from-public": false,
@@ -50210,7 +49895,6 @@
                 "billing_reconciliation",
                 "auto_top_up",
                 "campaign",
-                "production_enrollment",
                 "retention_sweep",
                 "webhook_redrive"
               ]
@@ -72258,97 +71942,6 @@
         "pattern": "^[1-9][0-9]{0,18}$",
         "description": "Opaque Connection ID. Keep it as a string; use testMode to identify Test Connections."
       },
-      "ProductionEnrollmentRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "business": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "name": {
-                "type": "string",
-                "minLength": 2,
-                "maxLength": 120
-              },
-              "website": {
-                "type": "string",
-                "format": "uri",
-                "pattern": "^https://",
-                "maxLength": 2048
-              },
-              "supportEmail": {
-                "type": "string",
-                "format": "email",
-                "maxLength": 320
-              }
-            },
-            "required": [
-              "name",
-              "website",
-              "supportEmail"
-            ]
-          }
-        },
-        "required": [
-          "business"
-        ]
-      },
-      "ProductionEnrollmentResult": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "id": {
-            "$ref": "#/components/schemas/ProjectId"
-          },
-          "teamId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string"
-          },
-          "slug": {
-            "type": "string"
-          },
-          "stage": {
-            "type": "string",
-            "enum": [
-              "development"
-            ]
-          },
-          "operationId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "enrollmentStatus": {
-            "type": "string",
-            "enum": [
-              "requested",
-              "approval_required",
-              "provisioning",
-              "ready"
-            ]
-          },
-          "billingMode": {
-            "type": "string",
-            "enum": [
-              "payg"
-            ],
-            "description": "The team's billing mode. Always Pay-As-You-Go, because only Pay-As-You-Go teams can request production."
-          }
-        },
-        "required": [
-          "id",
-          "teamId",
-          "name",
-          "slug",
-          "stage",
-          "operationId",
-          "enrollmentStatus",
-          "billingMode"
-        ]
-      },
       "CreatedProject": {
         "type": "object",
         "additionalProperties": false,
@@ -72404,12 +71997,6 @@
           },
           "isActive": {
             "type": "boolean"
-          },
-          "stage": {
-            "type": "string",
-            "enum": [
-              "development"
-            ]
           }
         },
         "required": [
@@ -72419,36 +72006,7 @@
           "slug",
           "icon",
           "defaultTier",
-          "isActive",
-          "stage"
-        ]
-      },
-      "ProductionEnrollmentCommandResult": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "operationId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "action": {
-            "type": "string",
-            "enum": [
-              "approve",
-              "cancel"
-            ]
-          },
-          "accepted": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          }
-        },
-        "required": [
-          "operationId",
-          "action",
-          "accepted"
+          "isActive"
         ]
       },
       "RecipientInput": {
@@ -81279,7 +80837,6 @@
               "billing_reconciliation",
               "auto_top_up",
               "campaign",
-              "production_enrollment",
               "retention_sweep",
               "webhook_redrive"
             ]
@@ -81410,7 +80967,6 @@
               "billing_reconciliation",
               "auto_top_up",
               "campaign",
-              "production_enrollment",
               "retention_sweep",
               "webhook_redrive"
             ]
@@ -82229,6 +81785,7 @@
                   "stream_connection_limit_reached",
                   "testing_method_unavailable",
                   "testing_method_requires_pro",
+                  "testing_connection_limit",
                   "testing_action_unavailable",
                   "testing_invalid_transition",
                   "testing_override_exists",
@@ -87202,7 +86759,8 @@
                   "ask",
                   "force_on",
                   "force_off"
-                ]
+                ],
+                "description": "Recipient history-sharing consent mode (`ask`, `force_on`, or `force_off`). Test connections (`configuration.testing`) do not support history sharing: omitted consent defaults to `force_off`, and setting `ask` or `force_on` returns `403` `permission_denied`."
               }
             },
             "additionalProperties": false

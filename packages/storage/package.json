@@ -1,6 +1,6 @@
 {
   "name": "@polymorfa/storage",
-  "version": "0.3.0-dev.0",
+  "version": "0.4.0-dev.0",
   "description": "Store Polymorfa webhook events and WhatsApp history in your own database",
   "type": "module",
   "license": "MIT",
@@ -107,7 +107,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "peerDependencies": {
-    "@polymorfa/sdk": "0.3.0-dev.0",
+    "@polymorfa/sdk": "0.4.0-dev.0",
     "mongodb": ">=6 <8",
     "@aws-sdk/client-dynamodb": ">=3 <4",
     "@aws-sdk/util-dynamodb": ">=3 <4",

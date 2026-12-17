@@ -324,7 +324,6 @@ OperationKind = Literal[
     "billing_reconciliation",
     "auto_top_up",
     "campaign",
-    "production_enrollment",
     "retention_sweep",
     "webhook_redrive",
 ]

@@ -161,14 +161,6 @@
         "idempotencyKey": "approve-coffee-club-batch-1"
       }
     },
-    "approveProductionEnrollment": {
-      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.projects.approveProductionEnrollment(\n    \"{{projectId}}\",\n    \"{{operationId}}\",\n  );\n  const productionEnrollment = response.data.data;\n  console.log(\"Operation ID:\", productionEnrollment.operationId);\n  console.log(\"Action:\", productionEnrollment.action);\n  console.log(\"Accepted:\", productionEnrollment.accepted);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/approve",
-        "query": {}
-      }
-    },
     "archiveCampaign": {
       "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.campaigns.archive(\"{{campaignId}}\", {\n    projectId: \"{{projectId}}\",\n  });\n  console.log(\"HTTP status:\", response.metadata.status);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
@@ -254,14 +246,6 @@
         "path": "/platform/operations/{{operationId}}/cancel",
         "query": {},
         "idempotencyKey": "cancel-{{operationId}}"
-      }
-    },
-    "cancelProductionEnrollment": {
-      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.projects.cancelProductionEnrollment(\n    \"{{projectId}}\",\n    \"{{operationId}}\",\n  );\n  const productionEnrollment = response.data.data;\n  console.log(\"Operation ID:\", productionEnrollment.operationId);\n  console.log(\"Action:\", productionEnrollment.action);\n  console.log(\"Accepted:\", productionEnrollment.accepted);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/cancel",
-        "query": {}
       }
     },
     "cancelProjectOperation": {
@@ -1084,7 +1068,7 @@
       }
     },
     "createProject": {
-      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.projects.create({\n    name: \"Order updates\",\n    defaultTier: \"standard\",\n  });\n  const project = response.data.data;\n  console.log(\"Project ID:\", project.id);\n  console.log(\"Name:\", project.name);\n  console.log(\"Slug:\", project.slug);\n  console.log(\"Default tier:\", project.defaultTier);\n  console.log(\"Stage:\", project.stage);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
+      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.projects.create({\n    name: \"Order updates\",\n    defaultTier: \"standard\",\n  });\n  const project = response.data.data;\n  console.log(\"Project ID:\", project.id);\n  console.log(\"Name:\", project.name);\n  console.log(\"Slug:\", project.slug);\n  console.log(\"Default tier:\", project.defaultTier);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
       "request": {
         "method": "POST",
         "path": "/platform/projects",
@@ -4750,21 +4734,6 @@
         "path": "/messaging/{{connection}}/pair/code",
         "query": {},
         "body": { "phone": "+12025550100" }
-      }
-    },
-    "requestProductionEnrollment": {
-      "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.projects.requestProductionEnrollment(\n    \"{{projectId}}\",\n    {\n      business: {\n        name: \"Aurora Coffee\",\n        website: \"https://example.com\",\n        supportEmail: \"support@example.com\",\n      },\n    },\n  );\n  const productionEnrollment = response.data.data;\n  console.log(\"Production enrollment ID:\", productionEnrollment.id);\n  console.log(\"Name:\", productionEnrollment.name);\n  console.log(\"Stage:\", productionEnrollment.stage);\n  console.log(\"Enrollment status:\", productionEnrollment.enrollmentStatus);\n  console.log(\"Operation ID:\", productionEnrollment.operationId);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/promote",
-        "query": {},
-        "body": {
-          "business": {
-            "name": "Aurora Coffee",
-            "website": "https://example.com",
-            "supportEmail": "support@example.com"
-          }
-        }
       }
     },
     "requestStickerReupload": {

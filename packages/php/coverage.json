@@ -5170,30 +5170,6 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/approve",
-      "status": "covered",
-      "sdkMethod": "Client::projects.approveProductionEnrollment",
-      "testFile": "tests/accounts.php"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/cancel",
-      "status": "covered",
-      "sdkMethod": "Client::projects.cancelProductionEnrollment",
-      "testFile": "tests/accounts.php"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/promote",
-      "status": "covered",
-      "sdkMethod": "Client::projects.requestProductionEnrollment",
-      "testFile": "tests/accounts.php"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
       "path": "/platform/projects/{projectId}/webhook-deliveries/{deliveryId}/retry",
       "status": "covered",
       "sdkMethod": "Client::webhookDeliveries.retry",

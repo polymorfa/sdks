@@ -202,14 +202,6 @@
         "idempotencyKey": "approve-coffee-club-batch-1"
       }
     },
-    "approveProductionEnrollment": {
-      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Projects.ApproveProductionEnrollmentAsync(\n        \"{{projectId}}\",\n        \"{{operationId}}\");\n\n    var result = response.Data.Data;\n    Console.WriteLine($\"Operation ID: {result.OperationId}\");\n    Console.WriteLine($\"Action: {result.Action}\");\n    Console.WriteLine($\"Accepted: {result.Accepted}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/approve",
-        "query": {}
-      }
-    },
     "archiveCampaign": {
       "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    await team.Campaigns.ArchiveAsync(\n        \"{{campaignId}}\",\n        new PlatformCampaignParameters(\"{{projectId}}\"));\n\n    Console.WriteLine(\"Archived campaign\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
@@ -301,14 +293,6 @@
         "path": "/platform/operations/{{operationId}}/cancel",
         "query": {},
         "idempotencyKey": "cancel-{{operationId}}"
-      }
-    },
-    "cancelProductionEnrollment": {
-      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Projects.CancelProductionEnrollmentAsync(\n        \"{{projectId}}\",\n        \"{{operationId}}\");\n\n    var result = response.Data.Data;\n    Console.WriteLine($\"Operation ID: {result.OperationId}\");\n    Console.WriteLine($\"Action: {result.Action}\");\n    Console.WriteLine($\"Accepted: {result.Accepted}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/cancel",
-        "query": {}
       }
     },
     "cancelProjectOperation": {
@@ -1234,7 +1218,7 @@
       }
     },
     "createProject": {
-      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Projects.CreateAsync(\n        new CreateProjectRequest(\"Order updates\", DefaultTier: \"standard\"));\n\n    var project = response.Data.Data;\n    Console.WriteLine($\"Project ID: {project.Id}\");\n    Console.WriteLine($\"Name: {project.Name}\");\n    Console.WriteLine($\"Slug: {project.Slug}\");\n    Console.WriteLine($\"Default tier: {project.DefaultTier}\");\n    Console.WriteLine($\"Stage: {project.Stage}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
+      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Projects.CreateAsync(\n        new CreateProjectRequest(\"Order updates\", DefaultTier: \"standard\"));\n\n    var project = response.Data.Data;\n    Console.WriteLine($\"Project ID: {project.Id}\");\n    Console.WriteLine($\"Name: {project.Name}\");\n    Console.WriteLine($\"Slug: {project.Slug}\");\n    Console.WriteLine($\"Default tier: {project.DefaultTier}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
       "request": {
         "method": "POST",
         "path": "/platform/projects",
@@ -5308,21 +5292,6 @@
         "query": {},
         "body": {
           "phone": "+12025550100"
-        }
-      }
-    },
-    "requestProductionEnrollment": {
-      "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.Projects.RequestProductionEnrollmentAsync(\n        \"{{projectId}}\",\n        new ProductionEnrollmentRequest(\n            new ProductionBusiness(\n                Name: \"Aurora Coffee\",\n                Website: \"https://example.com\",\n                SupportEmail: \"support@example.com\")));\n\n    var result = response.Data.Data;\n    Console.WriteLine($\"ID: {result.Id}\");\n    Console.WriteLine($\"Name: {result.Name}\");\n    Console.WriteLine($\"Stage: {result.Stage}\");\n    Console.WriteLine($\"Enrollment status: {result.EnrollmentStatus}\");\n    Console.WriteLine($\"Operation ID: {result.OperationId}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/promote",
-        "query": {},
-        "body": {
-          "business": {
-            "name": "Aurora Coffee",
-            "website": "https://example.com",
-            "supportEmail": "support@example.com"
-          }
         }
       }
     },

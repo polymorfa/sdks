@@ -5047,30 +5047,6 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/approve",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Projects.ApproveProductionEnrollmentAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectPairingTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/cancel",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Projects.CancelProductionEnrollmentAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectPairingTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/promote",
-      "status": "covered",
-      "sdkMethod": "TeamClient.Projects.RequestProductionEnrollmentAsync",
-      "testFile": "tests/Polymorfa.Sdk.Tests/ProjectPairingTests.cs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
       "path": "/platform/projects/{projectId}/webhook-deliveries/{deliveryId}/retry",
       "status": "covered",
       "sdkMethod": "ProjectClient.WebhookDeliveries.RetryAsync",

@@ -13,9 +13,6 @@ import type {
   CreatedProject,
   DataEnvelope,
   HybridMergeCandidate,
-  ProductionEnrollmentCommandResult,
-  ProductionEnrollmentRequest,
-  ProductionEnrollmentResult,
   ProjectDeletionAccepted,
   ProjectWithStats,
   ProjectHealthPolicy,
@@ -186,48 +183,6 @@ export class ProjectsResource {
     return this.transport.request({
       method: "GET",
       path: `/platform/projects/${encodeURIComponent(projectId)}/hybrid-merge-candidates`,
-      ...options,
-    });
-  }
-
-  requestProductionEnrollment(
-    projectId: string,
-    body: ProductionEnrollmentRequest,
-    options: RequestOptions = {},
-  ): Promise<ApiResponse<DataEnvelope<ProductionEnrollmentResult>>> {
-    return this.transport.request({
-      method: "POST",
-      path: `/platform/projects/${encodeURIComponent(projectId)}/promote`,
-      body,
-      ...options,
-    });
-  }
-
-  approveProductionEnrollment(
-    projectId: string,
-    operationId: string,
-    options: RequestOptions = {},
-  ): Promise<ApiResponse<DataEnvelope<ProductionEnrollmentCommandResult>>> {
-    return this.enrollmentCommand(projectId, operationId, "approve", options);
-  }
-
-  cancelProductionEnrollment(
-    projectId: string,
-    operationId: string,
-    options: RequestOptions = {},
-  ): Promise<ApiResponse<DataEnvelope<ProductionEnrollmentCommandResult>>> {
-    return this.enrollmentCommand(projectId, operationId, "cancel", options);
-  }
-
-  private enrollmentCommand(
-    projectId: string,
-    operationId: string,
-    action: "approve" | "cancel",
-    options: RequestOptions,
-  ): Promise<ApiResponse<DataEnvelope<ProductionEnrollmentCommandResult>>> {
-    return this.transport.request({
-      method: "POST",
-      path: `/platform/projects/${encodeURIComponent(projectId)}/production-enrollments/${encodeURIComponent(operationId)}/${action}`,
       ...options,
     });
   }

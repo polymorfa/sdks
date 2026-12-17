@@ -100,33 +100,6 @@ describe("Client teams and projects", () => {
       icon: { type: "invalid", value: "x" },
     });
   });
-
-  it("maps production enrollment request, approval, and cancellation", async () => {
-    const { client, requests } = await platformServer();
-    const business = {
-      name: "Support Team",
-      website: "https://example.test",
-      supportEmail: "support@example.test",
-    };
-    await client.projects.requestProductionEnrollment("project/a", {
-      business,
-    });
-    await client.projects.approveProductionEnrollment(
-      "project/a",
-      "operation/b",
-    );
-    await client.projects.cancelProductionEnrollment(
-      "project/a",
-      "operation/b",
-    );
-
-    expect(requests.map(({ path }) => path)).toEqual([
-      "/platform/projects/project%2Fa/promote",
-      "/platform/projects/project%2Fa/production-enrollments/operation%2Fb/approve",
-      "/platform/projects/project%2Fa/production-enrollments/operation%2Fb/cancel",
-    ]);
-    expect(requests[0]?.body).toBe(JSON.stringify({ business }));
-  });
 });
 
 describe("Client connections", () => {

@@ -442,7 +442,7 @@ describe("browser widget and shared calls client", () => {
       connectionId,
       client: {
         sdk: "@polymorfa/ui-kit",
-        version: "0.3.0-dev.0",
+        version: "0.4.0-dev.0",
         platform: "browser",
       },
       quality: { reconnects: 0 },
