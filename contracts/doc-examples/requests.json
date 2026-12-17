@@ -142,11 +142,6 @@
       "fields": ["joinRequestId"]
     }
   },
-  "approveProductionEnrollment": {
-    "read": {
-      "fields": ["operationId", "action", "accepted"]
-    }
-  },
   "archiveCampaign": {
     "body": {
       "projectId": "{{projectId}}"
@@ -197,11 +192,6 @@
         "operation.status",
         "operation.updatedAt"
       ]
-    }
-  },
-  "cancelProductionEnrollment": {
-    "read": {
-      "fields": ["operationId", "action", "accepted"]
     }
   },
   "cancelProjectOperation": {
@@ -896,7 +886,7 @@
       "defaultTier": "standard"
     },
     "read": {
-      "fields": ["id", "name", "slug", "defaultTier", "stage"]
+      "fields": ["id", "name", "slug", "defaultTier"]
     }
   },
   "createProjectTemplate": {
@@ -3980,18 +3970,6 @@
   "requestPairCode": {
     "body": {
       "phone": "+12025550100"
-    }
-  },
-  "requestProductionEnrollment": {
-    "body": {
-      "business": {
-        "name": "Aurora Coffee",
-        "website": "https://example.com",
-        "supportEmail": "support@example.com"
-      }
-    },
-    "read": {
-      "fields": ["id", "name", "stage", "enrollmentStatus", "operationId"]
     }
   },
   "requestStickerReupload": {

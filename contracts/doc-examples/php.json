@@ -202,14 +202,6 @@
         "idempotencyKey": true
       }
     },
-    "approveProductionEnrollment": {
-      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->projects->approveProductionEnrollment('{{projectId}}', '{{operationId}}');\n\n    $productionEnrollment = $response->data['data'];\n    echo \"Operation ID: {$productionEnrollment['operationId']}\\n\";\n    echo \"Action: {$productionEnrollment['action']}\\n\";\n    echo 'Accepted: ', var_export($productionEnrollment['accepted'], true), \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/approve",
-        "query": {}
-      }
-    },
     "archiveCampaign": {
       "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $client->campaigns->archive('{{campaignId}}', [\n        'projectId' => '{{projectId}}',\n    ]);\n\n    echo \"Campaign archived\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
       "request": {
@@ -301,14 +293,6 @@
         "path": "/platform/operations/{{operationId}}/cancel",
         "query": {},
         "idempotencyKey": true
-      }
-    },
-    "cancelProductionEnrollment": {
-      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->projects->cancelProductionEnrollment('{{projectId}}', '{{operationId}}');\n\n    $productionEnrollment = $response->data['data'];\n    echo \"Operation ID: {$productionEnrollment['operationId']}\\n\";\n    echo \"Action: {$productionEnrollment['action']}\\n\";\n    echo 'Accepted: ', var_export($productionEnrollment['accepted'], true), \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/cancel",
-        "query": {}
       }
     },
     "cancelProjectOperation": {
@@ -1222,7 +1206,7 @@
       }
     },
     "createProject": {
-      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->projects->create([\n        'name' => 'Order updates',\n        'defaultTier' => 'standard',\n    ]);\n\n    $project = $response->data['data'];\n    echo \"ID: {$project['id']}\\n\";\n    echo \"Name: {$project['name']}\\n\";\n    echo \"Slug: {$project['slug']}\\n\";\n    echo \"Default tier: {$project['defaultTier']}\\n\";\n    echo \"Stage: {$project['stage']}\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
+      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->projects->create([\n        'name' => 'Order updates',\n        'defaultTier' => 'standard',\n    ]);\n\n    $project = $response->data['data'];\n    echo \"ID: {$project['id']}\\n\";\n    echo \"Name: {$project['name']}\\n\";\n    echo \"Slug: {$project['slug']}\\n\";\n    echo \"Default tier: {$project['defaultTier']}\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
       "request": {
         "method": "POST",
         "path": "/platform/projects",
@@ -5296,21 +5280,6 @@
         "query": {},
         "body": {
           "phone": "+12025550100"
-        }
-      }
-    },
-    "requestProductionEnrollment": {
-      "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->projects->requestProductionEnrollment('{{projectId}}', [\n        'business' => [\n            'name' => 'Aurora Coffee',\n            'website' => 'https://example.com',\n            'supportEmail' => 'support@example.com',\n        ],\n    ]);\n\n    $productionEnrollment = $response->data['data'];\n    echo \"ID: {$productionEnrollment['id']}\\n\";\n    echo \"Name: {$productionEnrollment['name']}\\n\";\n    echo \"Stage: {$productionEnrollment['stage']}\\n\";\n    echo \"Enrollment status: {$productionEnrollment['enrollmentStatus']}\\n\";\n    echo \"Operation ID: {$productionEnrollment['operationId']}\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/promote",
-        "query": {},
-        "body": {
-          "business": {
-            "name": "Aurora Coffee",
-            "website": "https://example.com",
-            "supportEmail": "support@example.com"
-          }
         }
       }
     },
