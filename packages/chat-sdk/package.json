@@ -1,0 +1,59 @@
+{
+  "name": "polymorfa-chat-sdk",
+  "version": "0.1.0",
+  "description": "Polymorfa WhatsApp adapter for Vercel Chat SDK",
+  "license": "MIT",
+  "keywords": [
+    "whatsapp",
+    "polymorfa",
+    "chat-sdk",
+    "typescript"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepack": "npm run build",
+    "check:dist": "tsc --ignoreConfig --strict --types node --noEmit --target ES2023 --module NodeNext dist/index.d.ts"
+  },
+  "peerDependencies": {
+    "chat": "^4.48.0"
+  },
+  "devDependencies": {
+    "@chat-adapter/state-memory": "^4.48.0",
+    "@types/mdast": "^4.0.4",
+    "chat": "^4.48.0"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/polymorfa/sdks.git",
+    "directory": "packages/chat-sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/polymorfa/sdks/issues"
+  },
+  "homepage": "https://github.com/polymorfa/sdks/tree/main/packages/chat-sdk#readme",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

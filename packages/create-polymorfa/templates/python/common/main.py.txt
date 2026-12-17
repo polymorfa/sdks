@@ -1,0 +1,195 @@
+import asyncio
+import hashlib
+import hmac
+import json
+import os
+import re
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+import uvicorn
+from dotenv import load_dotenv
+from fastapi import FastAPI, Request, Response
+from polymorfa import (
+    AsyncMessagingClient,
+    Credential,
+    RequestOptions,
+    verify_webhook_signature,
+)
+from reply import AGENT, reply
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+dev = False
+
+
+def verify(body, signature, local, secret):
+    if local is not None:
+        m = re.fullmatch(r"t=([0-9]{1,12}),v1=([0-9a-f]{64})", local)
+        if not dev or not m or abs(time.time() - int(m[1])) > 300:
+            return False
+        try:
+            secret = Path("local-forwarding.secret").read_text().strip()
+        except OSError:
+            return False
+        body = m[1].encode() + b"." + body
+        signature = m[2]
+    return bool(
+        secret and signature and verify_webhook_signature(body, signature, secret)
+    )
+
+
+async def receive(body, signature, local, secret, connection, root, send):
+    if not verify(body, signature, local, secret):
+        return 401
+    try:
+        data = json.loads(body)
+        if data.get("object") == "event_batch":
+            events = data["events"]
+            if (
+                data["version"] != 1
+                or not isinstance(events, list)
+                or not 1 <= len(events) <= 100
+            ):
+                return 400
+        else:
+            events = [data]
+        for event in events:
+            if not all(
+                isinstance(event[k], str) and event[k]
+                for k in ("event", "connection", "id")
+            ):
+                return 400
+            if (
+                event["event"] != "message.received"
+                or event["connection"] != connection
+            ):
+                continue
+            p = event["payload"]
+            if (
+                p.get("type") != "text"
+                or p.get("fromMe")
+                or p.get("unavailable")
+                or p.get("isGroup")
+            ):
+                continue
+            chat = p["conversation"]
+            if "isGroup" not in p and chat.get("sender"):
+                continue
+            text = p["text"]
+            if (
+                not re.fullmatch("[1-9][0-9]{0,18}", chat["id"])
+                or not isinstance(text, str)
+                or not text.strip()
+                or len(text) > 16000
+            ):
+                return 400
+            key = hashlib.sha256((connection + "\n" + event["id"]).encode()).hexdigest()
+            receipt = root / key
+            try:
+                receipt.touch(mode=0o600, exist_ok=False)
+            except FileExistsError:
+                if receipt.read_bytes() == b"sent":
+                    continue
+                return 409
+            try:
+                await asyncio.wait_for(send(chat["id"], text, key), 25)
+                receipt.write_bytes(b"sent")
+            except Exception:
+                return 503
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return 400
+    except OSError:
+        return 503
+    return 200
+
+
+def credential():
+    key = os.environ["POLYMORFA_API_KEY"]
+    return Credential(
+        "project_token" if key.startswith("pmfa_pt_") else "team_api_key", key
+    )
+
+
+@app.post("/api/webhooks/polymorfa")
+async def webhook(request: Request):
+    body = bytearray()
+    async for chunk in request.stream():
+        if len(body) + len(chunk) > 2097152:
+            return Response(status_code=413)
+        body.extend(chunk)
+    connection = os.environ["POLYMORFA_CONNECTION_ID"]
+
+    async def send(chat, text, key):
+        answer = await reply(text)
+        async with AsyncMessagingClient(
+            credential(), region=os.environ["POLYMORFA_REGION"]
+        ) as client:
+            await client.messages.send(
+                connection,
+                {"conversation": {"id": chat}, "content": {"text": answer}},
+                options=RequestOptions(idempotency_key=key),
+            )
+
+    root = Path(".receipts")
+    root.mkdir(mode=0o700, exist_ok=True)
+    status = await receive(
+        bytes(body),
+        request.headers.get("x-webhook-signature"),
+        request.headers.get("polymorfa-local-signature"),
+        os.getenv("POLYMORFA_WEBHOOK_SECRET"),
+        connection,
+        root,
+        send,
+    )
+    return Response(status_code=status)
+
+
+async def demo():
+    body = Path("demo.json").read_bytes()
+    signature = hmac.digest(b"demo", body, "sha256").hex()
+    sent = []
+
+    async def send(chat, text, key):
+        if not AGENT and await reply(text) != "Pong!":
+            raise RuntimeError("Wrong reply")
+        sent.append((chat, text, len(key)))
+
+    with tempfile.TemporaryDirectory() as root:
+        codes = [
+            await receive(b, signature, None, "demo", "demo", Path(root), send)
+            for b in (body + b" ", body, body)
+        ]
+    if codes != [401, 200, 200] or sent != [("123", "/ping", 64)]:
+        raise RuntimeError("Demo failed")
+    print(
+        "Python SDK: signature verified, tampering rejected, 2 deliveries, 1 simulated reply"
+    )
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) > 1 else "start"
+    if mode == "demo":
+        asyncio.run(demo())
+        sys.exit()
+    if mode not in ("doctor", "dev", "start"):
+        sys.exit("Use doctor, demo, dev or start")
+    dev = mode == "dev"
+    if mode != "start":
+        load_dotenv(".env.local", interpolate=False)
+    required = ["POLYMORFA_CONNECTION_ID", "POLYMORFA_API_KEY"]
+    if mode == "start":
+        required.append("POLYMORFA_WEBHOOK_SECRET")
+    if AGENT:
+        required.append("OPENAI_API_KEY")
+    for key in required:
+        if not os.getenv(key, "").strip():
+            sys.exit("Missing " + key)
+    if os.getenv("POLYMORFA_REGION") not in ("eu", "br"):
+        sys.exit("Invalid region")
+    credential()
+    if mode == "doctor":
+        print("Configuration ready")
+        sys.exit()
+    uvicorn.run(app, host="127.0.0.1", port=3000)

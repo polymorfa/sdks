@@ -1,0 +1,38 @@
+using System.Net.Http.Headers;
+using System.Text.Json.Nodes;
+
+static class Reply
+{
+    public static bool Agent => true;
+    private static readonly HttpClient Http = new(new HttpClientHandler { AllowAutoRedirect = false });
+    public static async Task<string> Generate(string text, CancellationToken ct)
+    {
+        var tool = JsonNode.Parse(File.ReadAllText("tool.json"));
+        var messages = new List<object> {
+            new { role = "system", content = "Reply briefly in the user language. Use utc_time for current time." },
+            new { role = "user", content = text }
+        };
+        for (int i = 0; i < 3; i++)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Post, "https://api.openai.com/v1/chat/completions");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", Environment.GetEnvironmentVariable("OPENAI_API_KEY"));
+            request.Content = JsonContent.Create(new {
+                model = Environment.GetEnvironmentVariable("OPENAI_MODEL") ?? "gpt-4.1-mini",
+                tools = new[] { tool }, messages, max_completion_tokens = 500, parallel_tool_calls = false
+            });
+            using var response = await Http.SendAsync(request, ct);
+            response.EnsureSuccessStatusCode();
+            var data = await response.Content.ReadFromJsonAsync<JsonNode>(ct);
+            var msg = data!["choices"]![0]!["message"]!;
+            if (msg["tool_calls"] is not JsonArray { Count: > 0 } calls)
+            {
+                if ((string?)msg["content"] is { Length: > 0 } answer) return answer;
+                break;
+            }
+            if (calls.Count != 1 || (string?)calls[0]!["function"]!["name"] != "utc_time") break;
+            messages.Add(msg);
+            messages.Add(new { role = "tool", tool_call_id = (string?)calls[0]!["id"], content = DateTimeOffset.UtcNow.ToString("O") });
+        }
+        throw new InvalidDataException("No answer");
+    }
+}

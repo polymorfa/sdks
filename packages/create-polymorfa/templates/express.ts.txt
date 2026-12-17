@@ -1,0 +1,25 @@
+import express from "express";
+import { POST } from "./lib/route.js";
+import { MAX_BYTES } from "./lib/webhook.js";
+
+const app = express();
+app.disable("x-powered-by");
+app.get("/", (_req, res) => res.json({ webhook: "/api/webhooks/polymorfa" }));
+app.post("/api/webhooks/polymorfa", express.raw({
+  type: () => true, inflate: false, limit: MAX_BYTES
+}), async (req, res) => {
+  const headers = new Headers();
+  for (const name of ["x-webhook-signature", "polymorfa-local-signature"]) {
+    const value = req.get(name);
+    if (value !== undefined) headers.set(name, value);
+  }
+  const response = await POST(new Request("http://localhost/api/webhooks/polymorfa", {
+    method: "POST", headers, body: req.body
+  }));
+  res.status(response.status).set(Object.fromEntries(response.headers)).send(await response.text());
+});
+app.use((err: {status?:number}, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  res.sendStatus(err.status === 413 ? 413 : 400);
+});
+const port = Number(process.env.PORT || 3000);
+app.listen(port, () => console.log("WhatsApp webhook listening on port", port));

@@ -1,0 +1,57 @@
+{
+  "name": "better-notify-polymorfa",
+  "version": "0.1.0",
+  "description": "Polymorfa WhatsApp transport for Better-Notify",
+  "license": "MIT",
+  "keywords": [
+    "whatsapp",
+    "polymorfa",
+    "better-notify",
+    "typescript"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepack": "npm run build",
+    "check:dist": "tsc --ignoreConfig --strict --types node --noEmit --target ES2023 --module NodeNext dist/index.d.ts"
+  },
+  "peerDependencies": {
+    "@betternotify/core": "^1.0.0-beta.12",
+    "@betternotify/whatsapp": "^1.0.0-beta.7"
+  },
+  "devDependencies": {
+    "@betternotify/core": "^1.0.0-beta.12",
+    "@betternotify/whatsapp": "^1.0.0-beta.7",
+    "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/polymorfa/sdks.git",
+    "directory": "packages/better-notify"
+  },
+  "bugs": {
+    "url": "https://github.com/polymorfa/sdks/issues"
+  },
+  "homepage": "https://github.com/polymorfa/sdks/tree/main/packages/better-notify#readme",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
