@@ -114,7 +114,7 @@ describe("npm package", () => {
     });
     expect(imported.status, imported.stderr).toBe(0);
     expect(JSON.parse(imported.stdout)).toEqual({
-      version: "0.2.0-dev.0",
+      version: "0.3.0-dev.0",
       messaging: true,
       business: "function",
       calls: "function",

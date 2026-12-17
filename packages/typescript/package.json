@@ -1,6 +1,6 @@
 {
   "name": "@polymorfa/sdk",
-  "version": "0.2.0-dev.0",
+  "version": "0.3.0-dev.0",
   "description": "Polymorfa SDK for TypeScript and JavaScript on Node.js, Bun, Deno and edge runtimes",
   "type": "module",
   "license": "MIT",
