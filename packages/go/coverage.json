@@ -3368,46 +3368,6 @@
     {
       "family": "platform",
       "method": "GET",
-      "path": "/platform/data/exports",
-      "status": "excluded",
-      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports/{exportId}",
-      "status": "excluded",
-      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
-      "status": "excluded",
-      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/inventory",
-      "status": "excluded",
-      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/requests",
-      "status": "excluded",
-      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
       "path": "/platform/events",
       "status": "covered",
       "sdkMethod": "TeamClient.Events.List",
@@ -4822,30 +4782,6 @@
       "status": "covered",
       "sdkMethod": "TeamClient.Customers.Restore",
       "testFile": "customers_test.go"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/exports",
-      "status": "excluded",
-      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
-      "status": "excluded",
-      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
-      "milestone": "not-server-sdk"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/requests",
-      "status": "excluded",
-      "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
-      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",
