@@ -230,7 +230,6 @@ class Project(TypedDict):
     icon: JsonObject
     defaultTier: str
     isActive: bool
-    stage: Literal["development", "production"]
 
 
 class Contact(TypedDict):

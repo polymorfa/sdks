@@ -3,7 +3,6 @@ import {
   action,
   flag,
   idempotencyKey,
-  object,
   route,
   text,
   unknownAction,
@@ -60,30 +59,6 @@ export const POST = route("admin", async ({ body, request }) => {
         webhookNotification: current.webhookNotification,
       });
     }
-    case "requestProduction": {
-      const business = object(body, "business");
-      return projects.requestProductionEnrollment(
-        projectId,
-        {
-          business: {
-            name: text(business, "name"),
-            website: text(business, "website"),
-            supportEmail: text(business, "supportEmail"),
-          },
-        },
-        { idempotencyKey: idempotencyKey(request) },
-      );
-    }
-    case "approveProduction":
-      return projects.approveProductionEnrollment(
-        projectId,
-        text(body, "operationId"),
-      );
-    case "cancelProduction":
-      return projects.cancelProductionEnrollment(
-        projectId,
-        text(body, "operationId"),
-      );
     default:
       return unknownAction(name);
   }

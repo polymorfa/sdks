@@ -544,10 +544,9 @@ const TERMINAL_OPERATION_STATUSES = new Set([
 export const OPERATION_WAIT_MAX_SECONDS = 30;
 
 /**
- * Asynchronous operations (campaign sends, production enrollments, and other
- * durable work). Team clients see team and project operations;
- * project clients see only their project. Requires `operations:read`;
- * `cancel` requires `operations:cancel`.
+ * Asynchronous operations (campaign sends and other durable work). Team clients
+ * see team and project operations; project clients see only their project.
+ * Requires `operations:read`; `cancel` requires `operations:cancel`.
  */
 export class OperationsResource<O extends ClientOwner> extends ResourceBase {
   list(

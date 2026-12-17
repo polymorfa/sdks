@@ -30,7 +30,7 @@ namespace Polymorfa;
  * @phpstan-type DeliveryParams array{webhookId?:string,eventId?:string,status?:DeliveryStatus,since?:string,until?:string,limit?:int,cursor?:string}
  * @phpstan-type DeliveryRetry array{deliveryId:string,attemptId:string,operationId:string,idempotency:IdempotencyReceipt}
  * @phpstan-type OperationStatus 'pending'|'running'|'action_required'|'cancelling'|'succeeded'|'failed'|'cancelled'
- * @phpstan-type OperationKind 'auth_projection_repair'|'connection_lifecycle'|'auth_connection_purge'|'label_projection_purge'|'billing_reconciliation'|'auto_top_up'|'campaign'|'production_enrollment'|'retention_sweep'|'webhook_redrive'
+ * @phpstan-type OperationKind 'auth_projection_repair'|'connection_lifecycle'|'auth_connection_purge'|'label_projection_purge'|'billing_reconciliation'|'auto_top_up'|'campaign'|'retention_sweep'|'webhook_redrive'
  * @phpstan-type Progress array{code:string,current:int|float|null,total:int|float|null}
  * @phpstan-type OperationError array{code:string,retryable:bool,details:array<string,mixed>|null}
  * @phpstan-type RequiredAction array{code:string,details:array<string,mixed>|null}

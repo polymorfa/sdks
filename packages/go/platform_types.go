@@ -81,7 +81,6 @@ type Project struct {
 	Icon        ProjectIcon `json:"icon"`
 	DefaultTier string      `json:"defaultTier"`
 	IsActive    bool        `json:"isActive"`
-	Stage       string      `json:"stage"`
 }
 type ProjectWithStats struct {
 	ID                string      `json:"_id"`
@@ -92,7 +91,6 @@ type ProjectWithStats struct {
 	Icon              ProjectIcon `json:"icon"`
 	DefaultTier       string      `json:"defaultTier"`
 	IsActive          bool        `json:"isActive"`
-	Stage             string      `json:"stage"`
 	ActiveConnections int64       `json:"activeConnections"`
 	TotalConnections  int64       `json:"totalConnections"`
 	TotalMessages     int64       `json:"totalMessages"`
@@ -103,29 +101,6 @@ type CreateProjectRequest struct {
 	Name        string       `json:"name"`
 	Icon        *ProjectIcon `json:"icon,omitempty"`
 	DefaultTier string       `json:"defaultTier,omitempty"`
-}
-type ProductionBusiness struct {
-	Name         string `json:"name"`
-	Website      string `json:"website"`
-	SupportEmail string `json:"supportEmail"`
-}
-type ProductionEnrollmentRequest struct {
-	Business ProductionBusiness `json:"business"`
-}
-type ProductionEnrollmentResult struct {
-	ID               string `json:"id"`
-	TeamID           string `json:"teamId"`
-	Name             string `json:"name"`
-	Slug             string `json:"slug"`
-	Stage            string `json:"stage"`
-	OperationID      string `json:"operationId"`
-	EnrollmentStatus string `json:"enrollmentStatus"`
-	BillingMode      string `json:"billingMode"`
-}
-type ProductionEnrollmentCommandResult struct {
-	OperationID string `json:"operationId"`
-	Action      string `json:"action"`
-	Accepted    bool   `json:"accepted"`
 }
 type EncodedEventPayload struct {
 	Encoding    string `json:"encoding"`

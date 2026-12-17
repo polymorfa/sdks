@@ -18,15 +18,6 @@ func (r *Projects) Create(ctx context.Context, b CreateProjectRequest, o ...Requ
 func (r *Projects) Delete(ctx context.Context, id string, o ...RequestOptions) (Response[Envelope[ProjectDeletionAccepted]], error) {
 	return request[Envelope[ProjectDeletionAccepted]](ctx, r.t, "DELETE", "/platform/projects/"+escaped(id), nil, nil, options(o))
 }
-func (r *Projects) RequestProductionEnrollment(ctx context.Context, id string, b ProductionEnrollmentRequest, o ...RequestOptions) (Response[Envelope[ProductionEnrollmentResult]], error) {
-	return request[Envelope[ProductionEnrollmentResult]](ctx, r.t, "POST", "/platform/projects/"+escaped(id)+"/promote", nil, b, options(o))
-}
-func (r *Projects) ApproveProductionEnrollment(ctx context.Context, id, op string, o ...RequestOptions) (Response[Envelope[ProductionEnrollmentCommandResult]], error) {
-	return request[Envelope[ProductionEnrollmentCommandResult]](ctx, r.t, "POST", "/platform/projects/"+escaped(id)+"/production-enrollments/"+escaped(op)+"/approve", nil, nil, options(o))
-}
-func (r *Projects) CancelProductionEnrollment(ctx context.Context, id, op string, o ...RequestOptions) (Response[Envelope[ProductionEnrollmentCommandResult]], error) {
-	return request[Envelope[ProductionEnrollmentCommandResult]](ctx, r.t, "POST", "/platform/projects/"+escaped(id)+"/production-enrollments/"+escaped(op)+"/cancel", nil, nil, options(o))
-}
 
 type Events struct {
 	t      *transport

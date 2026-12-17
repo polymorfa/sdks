@@ -971,7 +971,6 @@ pub struct CreatedProject {
     pub icon: ProjectIcon,
     pub default_tier: ProjectDefaultTier,
     pub is_active: bool,
-    pub stage: String,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -986,42 +985,11 @@ pub struct ProjectWithStats {
     pub icon: ProjectIcon,
     pub default_tier: String,
     pub is_active: bool,
-    pub stage: String,
     pub active_connections: u64,
     pub total_connections: u64,
     pub total_messages: u64,
     pub last_activity: Option<u64>,
     pub icon_url: Option<String>,
-}
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ProductionBusiness {
-    pub name: String,
-    pub website: String,
-    pub support_email: String,
-}
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct ProductionEnrollmentRequest {
-    pub business: ProductionBusiness,
-}
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ProductionEnrollmentResult {
-    pub id: String,
-    pub team_id: String,
-    pub name: String,
-    pub slug: String,
-    pub stage: String,
-    pub operation_id: String,
-    pub enrollment_status: String,
-    pub billing_mode: String,
-}
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ProductionEnrollmentCommandResult {
-    pub operation_id: String,
-    pub action: String,
-    pub accepted: bool,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
