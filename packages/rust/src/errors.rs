@@ -241,6 +241,7 @@ pub const POLYMORFA_ERROR_CODES: &[&str] = &[
     "zero_knowledge_connection",
     "testing_method_unavailable",
     "testing_method_requires_pro",
+    "testing_connection_limit",
     "testing_action_unavailable",
     "testing_invalid_transition",
     "testing_override_exists",

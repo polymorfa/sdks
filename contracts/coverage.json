@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "fefd76322f38d473811e40af9fed9ee02a0ad90e",
+  "sourceCommit": "a08b3a7e576c8aa13511772323de3fae73050017",
   "excludedContracts": [
     {
       "family": "graph",
@@ -13,7 +13,7 @@
       "method": "DELETE",
       "path": "/messaging/{connection}/business/collections/{collectionId}",
       "operationId": "deleteBusinessCollection",
-      "fingerprint": "c0f87948dd00ec9774ea193d10e2b7165e2defcb35bfa4615111bfb74a158dff",
+      "fingerprint": "44b9a8b9e652f485c977020c36d14a36a67b85aa17328659e702fd6c5ec60acc",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.deleteCollection"
@@ -44,7 +44,7 @@
       "method": "DELETE",
       "path": "/messaging/{connection}/business/products/{productId}",
       "operationId": "deleteBusinessProduct",
-      "fingerprint": "d8a920fae2dde9539f37ce5fc91378e9de60cce7bdeb8964d3c991a03ef646d0",
+      "fingerprint": "3786fc9c8ca3c47142279bed41fe83e102117852fd06016c491098615bf9e9df",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.deleteProduct"
@@ -75,7 +75,7 @@
       "method": "DELETE",
       "path": "/messaging/{connection}/business/profile/cover-photo/{coverPhotoId}",
       "operationId": "deleteBusinessCoverPhoto",
-      "fingerprint": "9bd38ebd78910653a57c703cadf9745f83f5ef5d4a2ff0d3cbb113588c095874",
+      "fingerprint": "cda9d27caafe451d5f41e2bdde836a8146711cd77489e430483e038c094074ba",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.deleteCoverPhoto"
@@ -106,7 +106,7 @@
       "method": "DELETE",
       "path": "/messaging/{connection}/business/quick-replies/{quickReplyId}",
       "operationId": "deleteBusinessQuickReply",
-      "fingerprint": "b5b638363698e21bbe45878c4507b5ce1a360ed968c3ea7993b84c2f3115a796",
+      "fingerprint": "40cf0148ccdc9a661de89ca69ffcf0173ed5b807de28c0e19aa62de7422e9594",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.quickReplies.delete"
@@ -137,7 +137,7 @@
       "method": "DELETE",
       "path": "/messaging/{connection}/channels/{id}",
       "operationId": "deleteChannel",
-      "fingerprint": "e7ea90d92510a3d99dd83b300036dad04dd43d7aa018a61976afc01ea9e31647",
+      "fingerprint": "c3003a5d89f7cca668cd47e7ecb7862e53707ad9a80e67acb2880b3b3ee70c14",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.delete"
@@ -168,7 +168,7 @@
       "method": "DELETE",
       "path": "/messaging/{connection}/chats/{conversation}/messages/{messageId}",
       "operationId": "deleteMessage",
-      "fingerprint": "0886f6da5f09020aac09f70080b1df03519bd86accb85cc2a96b2c9bd97623a9",
+      "fingerprint": "5d571c2d0404a107ecd9a784cba41cbb8dcc12aa453d7a3d7264a9990dfc5e25",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.chats.deleteMessage"
@@ -199,7 +199,7 @@
       "method": "DELETE",
       "path": "/messaging/{connection}/groups/{id}",
       "operationId": "deleteGroup",
-      "fingerprint": "da53dfb9fcc52889f571aa3aa92c59079223785857675bab95ccf320595164de",
+      "fingerprint": "224c8f18a6f4150a68dae2ed38d11fc7f46ceb704481ce434872fdb6475d39a2",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.delete"
@@ -230,7 +230,7 @@
       "method": "DELETE",
       "path": "/messaging/{connection}/labels/{labelId}",
       "operationId": "deleteLabel",
-      "fingerprint": "ec9a46e497174ed7670b7913cc464419b89ba0515226bd44688360576401fa5e",
+      "fingerprint": "90ded572f09602ba00cf7c0c93e12e3576cea032a1db23ada9b536c7f6278156",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.labels.delete"
@@ -261,7 +261,7 @@
       "method": "DELETE",
       "path": "/messaging/{connection}/official-groups/{group}",
       "operationId": "deleteOfficialGroup",
-      "fingerprint": "7d2ff05ff0e0970f55b6c937144918d8bbab09a95545a5661002cf965a1b132a",
+      "fingerprint": "08c47aa8d69f26b34e7c3e0239a87416548a61af5fcde91791dc19a88dd683a0",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.delete"
@@ -292,7 +292,7 @@
       "method": "DELETE",
       "path": "/messaging/{connection}/profile/picture",
       "operationId": "deleteProfilePicture",
-      "fingerprint": "231d6b872e3768a87033cc9c498ad418056c11dcc857e0e908de42d48177832c",
+      "fingerprint": "619c6fea8fca9a775a69164c201ffca3ec498294ea99bccc3cf016009d6bd8b3",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.profile.deletePicture"
@@ -323,7 +323,7 @@
       "method": "DELETE",
       "path": "/messaging/{connection}/templates/{name}",
       "operationId": "deleteTemplate",
-      "fingerprint": "c641fb3dbf13e6aab71bf238e1f288b2b485170398b97979e8bab8b6abf11556",
+      "fingerprint": "708501660865c20b7771442382d22442e719b57b9b09e1a11b6ecbdbeeec5a38",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.cloudTemplates.delete"
@@ -354,7 +354,7 @@
       "method": "DELETE",
       "path": "/messaging/projects/{projectSlug}/templates/{id}",
       "operationId": "deleteProjectTemplate",
-      "fingerprint": "7222632f01dfa979a353403ff62f822a03dd0df3475c3fdb9bb627e6ed8449b2",
+      "fingerprint": "424b2fc430f91d38fd999c03b2c0eb783201514d169471080295d8ea7af8aa75",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.templates.delete"
@@ -385,7 +385,7 @@
       "method": "DELETE",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/delivery-overrides/{overrideId}",
       "operationId": "deleteTestingCloudDeliveryOverride",
-      "fingerprint": "910aa9d0f22ed0fa6d2dc2027e3aca554c70c1c832753bb40fe5d0d84cecf783",
+      "fingerprint": "53c53a55f5f434842903d0442924a36fef5f308213f1e2e5fb4e5cf957144767",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.deleteCloudDeliveryOverride"
@@ -416,7 +416,7 @@
       "method": "DELETE",
       "path": "/messaging/voip/calls/{id}",
       "operationId": "voipTeardown",
-      "fingerprint": "b0db624c04e0301ab14ff6b4acf2f5f93d690aad443d3578cbb0e2e641afe0ac",
+      "fingerprint": "e016b21459fde71049a8cfaeac31c568c8625d6dbd9371886a170b9491414cf2",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.end"
@@ -447,7 +447,7 @@
       "method": "DELETE",
       "path": "/messaging/webhooks/{id}",
       "operationId": "deleteWebhook",
-      "fingerprint": "71a37e0dc001ccd761d3971f9c0978d2b8d3308adc9cccae5b31c93c227bee02",
+      "fingerprint": "1a12cba70a01a7ddfb8990cb200d2e12f892da1803446a409d7e6ba8af5ea876",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.webhooks.delete"
@@ -509,7 +509,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/business/catalog",
       "operationId": "getBusinessCatalog",
-      "fingerprint": "5cc0738b8ececbcd3e992281cafec599b1e37d4a2f278c4a67fa5f12b2adbfeb",
+      "fingerprint": "bd9d8f2880f15ccaf2f253afe0a69dd330158738bf1a4af9754b16f1287667c9",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.getCatalog"
@@ -540,7 +540,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/business/collections",
       "operationId": "getBusinessCollections",
-      "fingerprint": "e09afd9fd6a3591b2b16f58c785232b5a6094fad79cd8ecbaca8f0cd0c10e67c",
+      "fingerprint": "def664b83bda75f30adea39d613c87380759cfb06820cbb5c61dd60ca9202ab2",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.listCollections"
@@ -571,7 +571,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/business/collections/{collectionId}",
       "operationId": "getBusinessCollection",
-      "fingerprint": "66d3e5e041ce777561bbda1d206f0aaf08371116eb527bff50a19a87db380e6c",
+      "fingerprint": "fd7ab51ed746b62f31c438c62c8a088a2d369f900b6fbbc3851e36b5b59e832c",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.getCollection"
@@ -602,7 +602,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/business/compliance",
       "operationId": "getBusinessMerchantCompliance",
-      "fingerprint": "996ad1941db0cf88c32b1b501cb18b57318b0d40a2b4011aca9930cb174625c2",
+      "fingerprint": "57bf88579b945d0d499da5be36793814160be8ac3dafd0ce8858672a49bee380",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.getMerchantCompliance"
@@ -633,7 +633,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/business/eligibility",
       "operationId": "getBusinessEligibility",
-      "fingerprint": "6a779c2c096e2b8895675cefea6bed4e91ddafef76357ff4e44da5867383e3fb",
+      "fingerprint": "6d51bf1eee0480280817bfa8a96f830e5b592fe8238bd4a4eebb70524319a355",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.getEligibility"
@@ -664,7 +664,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/business/linked-accounts",
       "operationId": "getBusinessLinkedAccounts",
-      "fingerprint": "2a471f308767b51d59ec018c2aaa642c019b2d12caf9210468e9c6cdc9befc07",
+      "fingerprint": "bed56557cddcb391bb673c62a0ad13877d7baed7013c0389a28107541eae459c",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.getLinkedAccounts"
@@ -695,7 +695,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/business/products/{productId}",
       "operationId": "getBusinessProduct",
-      "fingerprint": "09f87bf2b1b238d24eff4bd6ca398273563cd9bfb2f610b84f4d253465437a04",
+      "fingerprint": "64083c91262adc9db36d5c597b43a20a075a54d5e1a7923465d25d2ff6dc5eb0",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.getProduct"
@@ -726,7 +726,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/business/profile",
       "operationId": "getOwnBusinessProfile",
-      "fingerprint": "3ca07e840bff31fbfa054c7296fc69d89e9a301ef2cc2baaff0a14821ace5a99",
+      "fingerprint": "922babced1830565f616905d02d30dd59ed504003092d721c928b73baf398e43",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.getProfile"
@@ -757,7 +757,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/business/quick-replies",
       "operationId": "listBusinessQuickReplies",
-      "fingerprint": "40acf186658c01298626af4715bb052aa0db133b50fc0e68e2d12e260766e61c",
+      "fingerprint": "6f74eb27aa96deb6ea81c466addc6d4066077eaaa843a1cb2641d058869aa55e",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.quickReplies.list"
@@ -788,7 +788,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/call-permissions/{to}",
       "operationId": "getCallPermission",
-      "fingerprint": "d2a98bf13536cdfdfd3a84406e08f10553b57f88bef1ef914c9de2402b8823eb",
+      "fingerprint": "755be9f57b35e805b6d24f40b8b07d7aec2ef55b15d7ecf0ceef0308f59e0a93",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.retrieveCallPermission"
@@ -819,7 +819,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/calls",
       "operationId": "listConnectionCalls",
-      "fingerprint": "52269e1d8d04197ce0b1d0233e55743d933eb032aa421eb1442e64f74a863e1d",
+      "fingerprint": "3dfbc7451333204b1b653d197503e7811517af2b4fea2d78181f7f32fe0a0c77",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.calls.list"
@@ -850,7 +850,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/catalogs",
       "operationId": "listCloudCatalogs",
-      "fingerprint": "93405231881c68c1433824617c1f0677cd1fccffc0763bf09c5347061b253e04",
+      "fingerprint": "26ab7350099212982bf08c4520ca901711489325f75c1ba690a572f4d85cec66",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.catalogs.list"
@@ -881,7 +881,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/catalogs/{catalogId}",
       "operationId": "getCloudCatalog",
-      "fingerprint": "4c3ae3cb3fdd2ce737a915f18f000a4adb37707fd8afedad7412f8273c964d24",
+      "fingerprint": "f2def948bf140205f6acae239fcf3dcbcb8f3ca0b998043bd7bb4c1e49a73ab9",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.catalogs.retrieve"
@@ -912,7 +912,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/catalogs/{catalogId}/products",
       "operationId": "listCloudCatalogProducts",
-      "fingerprint": "c91758b5e052d39ae0ea7e9fbbcbef6d8584bc1ce3da2fafa0d03e28862620f1",
+      "fingerprint": "6b547ae91ce81cf6d8a96238f671adbfe730faa46f033b3e48d2562bc57086a2",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.catalogs.listProducts"
@@ -943,7 +943,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/channels",
       "operationId": "listChannels",
-      "fingerprint": "a8278291af0801df62780afe49b90e91cefb75eb5a31236b6c4439ca2cdbe285",
+      "fingerprint": "471004f7246063b44d85c168256b27fb716eba2370cb41465bc5c94496cd7924",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.list"
@@ -974,7 +974,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/channels/{id}",
       "operationId": "getChannel",
-      "fingerprint": "6f635f0fb05595b18d99e11dcef93c1e0700a3b35e887f1adb13019cd85af510",
+      "fingerprint": "c47eae2067257019a93967768bb2d0486b86c49dc8e33255780928213d856f5a",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.retrieve"
@@ -1005,7 +1005,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/channels/{id}/message-updates",
       "operationId": "listChannelMessageUpdates",
-      "fingerprint": "8994b13efa9a77afa919986468a36b4be0c94d1ea3c2cd169bd4cf5208f6a19d",
+      "fingerprint": "c7024efb23fffd53f9b73776385945b21b49edbe7dcebba32ab826906cdcc7a1",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.listMessageUpdates"
@@ -1036,7 +1036,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/channels/{id}/messages",
       "operationId": "listChannelMessages",
-      "fingerprint": "fa409f66811ff99f2681673a83092b65d66e41e8c7f22d71fae29aac27c76655",
+      "fingerprint": "dbec16c1adb6f1bc76d06db5a43a89d4a04c461437e290f34838a120d9fb6bfc",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.listMessages"
@@ -1067,7 +1067,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/chats",
       "operationId": "listChats",
-      "fingerprint": "a24e402db3b13fd31e081d3c42a11e9f4ec6a397a9eeac3c5464ac2341b55788",
+      "fingerprint": "23258c23e698a12bd680d3ded7f5a35f1572e2c19948770dc1dfc700dd6e9df4",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.chats.list"
@@ -1098,7 +1098,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/chats/{conversation}",
       "operationId": "getChat",
-      "fingerprint": "21aec28336f4969983258a5fc259f699badbfad2093fe32a8d3614ce6f481836",
+      "fingerprint": "2f88b81e4da412536ad1eddcaf79b979dd3a3685ae41a3aec2fe12145f196de5",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.chats.retrieve"
@@ -1129,7 +1129,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/chats/{conversation}/messages",
       "operationId": "listChatMessages",
-      "fingerprint": "e7acc297584540b0890c56aacbd5b1b018aa35e9b43402e8609c912786450911",
+      "fingerprint": "02b18d11e8506f533d0dab2e42f77f9c60b8bf46096237c615d5d7feeffc13d8",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.chats.listMessages"
@@ -1160,7 +1160,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/chats/{conversation}/messages/{messageId}",
       "operationId": "getChatMessage",
-      "fingerprint": "79f5e44cb94ab2e957ad01df3baa97a63f5d4d0457085700b43259071b6c2c4a",
+      "fingerprint": "4d81d2d9d6c810a148deda32955022fd19e67bfccc5979a407589b73e00bda96",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.chats.retrieveMessage"
@@ -1191,7 +1191,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/chats/{conversation}/messages/{messageId}/media",
       "operationId": "getChatMessageMedia",
-      "fingerprint": "e457e8f15c5cd2b4fa9d53a2f715d133a3d302b637ffbed3607c97b4edba5190",
+      "fingerprint": "73444c0c2822925fd7e3fb3654fe7c9dc7ffbc50f7d9199082e9a4046531c251",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.chats.downloadMessageMedia"
@@ -1222,7 +1222,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/chats/{conversation}/service-window",
       "operationId": "getCustomerServiceWindow",
-      "fingerprint": "2bc6486b7ab629c5157e5ed1570e4cbb863116199f4deba7165f9f6bbef25463",
+      "fingerprint": "752474954913faf5a85937daf1a563dae69f537707bb9cdf9cd89ccd151415a4",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.chats.getServiceWindow"
@@ -1253,7 +1253,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/cloud-credentials",
       "operationId": "getCloudCredentialHealth",
-      "fingerprint": "df232262b6f63919c4d06027943e233a2a8e1f3ee28c4af2a4fda325248043df",
+      "fingerprint": "a1df69916e787402501bd9f4b2efb0e52a07bb64dc56f481cd7a82adcd893f30",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.connections.getCloudCredentialHealth"
@@ -1284,7 +1284,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/contacts",
       "operationId": "listContacts",
-      "fingerprint": "11f7f8c15b18fbe578330aabf341ac6532f5bfcdadccb866277964b97f7dc732",
+      "fingerprint": "e656c237e81566b0f2fc7024f6c31101d0713f35be0a7ff53dcf1cbfcc9bd79d",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.contacts.list"
@@ -1315,7 +1315,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/contacts/{contactId}",
       "operationId": "getContact",
-      "fingerprint": "d2263bbba05eae04a78d68cff2179d513f2250142887e01312d17f1001b43f8b",
+      "fingerprint": "df4e0f07710fa775843b564e17d54cd48d28b7955e24d6ce63bd864060e7437d",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.contacts.retrieve"
@@ -1346,7 +1346,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/contacts/{contactId}/business-profile",
       "operationId": "getBusinessProfile",
-      "fingerprint": "9e97466eb4ef983995edc07d4946c393a8029c5f91dbef0f0491b49fef0839f1",
+      "fingerprint": "5b7d81a6a52ff2c7672096ba768776ed1be22e71fa53a1999d521716e2b618dc",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.contacts.businessProfile"
@@ -1377,7 +1377,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/contacts/{contactId}/devices",
       "operationId": "getUserDevices",
-      "fingerprint": "c8b62d0f05ddde1e8c5259eeea2f177297eabda59b27ae850b52435b72958895",
+      "fingerprint": "9ad879f31f0dc32f630be7fffb81fc991d9aa9d377d1075b63b97414dcb35317",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.contacts.devices"
@@ -1408,7 +1408,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/contacts/{contactId}/info",
       "operationId": "getUserInfo",
-      "fingerprint": "84218160d40fffe97d13f6ee15c5f482831732029ad583f17b58d236860bafbf",
+      "fingerprint": "db4e7ea603a6a46911e1fff3fb054edf112e96e06d7703960da94ea93d4a684f",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.contacts.info"
@@ -1439,7 +1439,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/contacts/{contactId}/picture",
       "operationId": "getContactPicture",
-      "fingerprint": "9f13ce7db20c6ebcf8be37c3ef3373e547549489bce46a4881544ef486f7f1d5",
+      "fingerprint": "201a23b4be8d96ad468e1edf766cda056b5ae773c981690a9f8210167d61b940",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.contacts.picture"
@@ -1470,7 +1470,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/contacts/blocked",
       "operationId": "getBlocklist",
-      "fingerprint": "91aef0588746b5e5c7cc60901a01841076f17998fa97600fd01bf34b49aca214",
+      "fingerprint": "0640669406c70056f77279960b658e6d9052e535f5f3139daf9ce807f8a6d19e",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.contacts.blocklist"
@@ -1501,7 +1501,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/contacts/check",
       "operationId": "checkContacts",
-      "fingerprint": "e79a27be3faf0d3d579a4bfd20c8e84ef51d9ce66cf9393dcb6a1440fa2787f3",
+      "fingerprint": "400c1bd9c71642529811b4972c0a9ad22b2cb227d1f45f4547f7687cd974b451",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.contacts.check"
@@ -1532,7 +1532,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/groups",
       "operationId": "listGroups",
-      "fingerprint": "ef8ea8804e3751dba17b3b639dead72949f42a31343e85ab39c08463f532168a",
+      "fingerprint": "2ffd831d9ee1fecd6a1be3a67f575770960778dce34e8d225cd92baec8142c23",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.list"
@@ -1563,7 +1563,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/groups/{id}",
       "operationId": "getGroup",
-      "fingerprint": "2b771631fb2600b4168b1bbe344b8a4ad1ed567e218051cca8ecfeaf4edb80d3",
+      "fingerprint": "f1a57431f2e7243bae509446634d2d59f4e86a1b7efce45bebf3c1fb6b220f51",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.retrieve"
@@ -1594,7 +1594,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/groups/{id}/capabilities",
       "operationId": "getGroupCapabilities",
-      "fingerprint": "55a2efa6895e40392eb8f068c7880abce376dae6ec4566a06f9de07b1d0b05b8",
+      "fingerprint": "bc2ab20fd7d6f7688ae14d60871ec60589a0f9439c8e16d54b30323800872fa7",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.getCapabilities"
@@ -1625,7 +1625,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/groups/{id}/invite-code",
       "operationId": "getGroupInviteCode",
-      "fingerprint": "10714f194839945921d39d1e4c8fc14620ca8684a0564d54fa489742df9329df",
+      "fingerprint": "f4e139dc51006e97cf73ccebddf8012061cbd4944075483dde8466640079b0c0",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.getInviteCode"
@@ -1656,7 +1656,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/groups/{id}/participants",
       "operationId": "getGroupParticipants",
-      "fingerprint": "8915ad93ce659c3099e78a3812e410699819a4773e252d48474b477217f0e163",
+      "fingerprint": "abcee3900524171558292ebfe68391a113605cbaa01d92cf5b0bbc8a321d0fe6",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.listParticipants"
@@ -1687,7 +1687,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/groups/join-info",
       "operationId": "getGroupJoinInfo",
-      "fingerprint": "974c3734f0e0dd60c36ea57ee0015a1042fd858a2cfc7573a3f182356c499f6e",
+      "fingerprint": "0ed74311c7bfdeeb6ca86f6a25e5a228934cf4f44c94a661be8e23353f721162",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.getJoinInfo"
@@ -1718,7 +1718,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/hybrid-link",
       "operationId": "getHybridLinkState",
-      "fingerprint": "e3ca1788b535a66ef452dd996d802d94efbebe811789d63b0b3132d708d246b5",
+      "fingerprint": "424b15f5da15a2b3772f35f81280aa9b3a19ffe5ba81ee0e5832590377b79bae",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.hybridLink.state"
@@ -1749,7 +1749,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/identities/resolve",
       "operationId": "resolveIdentity",
-      "fingerprint": "b1994e57a21879968a81f93df9ed3af10cd267dd89ddad2ad473a4e67998eb90",
+      "fingerprint": "f8639fe26e7f07ec5dd58609595487b10de419b73606b033b32ac2f70104d529",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.identities.resolve"
@@ -1780,7 +1780,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/labels",
       "operationId": "listLabels",
-      "fingerprint": "97cb99fb9bf6cbd119dabb69d8fb0b2310f4a89372431c685a53e920b13acebd",
+      "fingerprint": "c02f47776ae76a8e54bf71ed38b54e40323252744fe7b79ec76bceba404e1c3b",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.labels.list"
@@ -1811,7 +1811,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/labels/chats/{conversation}",
       "operationId": "getChatLabels",
-      "fingerprint": "f591c4942fc781bd23e9964c112ea420a7077795bfa85bf0d6833659423321af",
+      "fingerprint": "242fb1d19ad613cd9c872248bbf712c740c88a158e964cb1c88b43ccdb2bcb1a",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.labels.listForChat"
@@ -1842,7 +1842,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/marketing-messages/status",
       "operationId": "getMarketingMessagesStatus",
-      "fingerprint": "3f6c777ca27a0c4e1fb0e239c4b23fad5dc3f64de110027a5850f811ae8790c1",
+      "fingerprint": "0709b861a66cdf78f8f26d12e0fd64d8db9dcc9721a29ff1177373594b0f9ff7",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.cloudMarketing.getStatus"
@@ -1873,7 +1873,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/meta-pricing",
       "operationId": "getMetaPricingSummary",
-      "fingerprint": "5b687a7d0c88a49a32e54abbca599f139571ece7931c9c904d554b3d10519c73",
+      "fingerprint": "50307846583c322a9c63cc4229e2861211840f17242b6f877ba4a79187a14b01",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.connections.getMetaPricing"
@@ -1904,7 +1904,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/observation-policy",
       "operationId": "getConnectionObservationPolicy",
-      "fingerprint": "d5d1f9c61ca3a630ac97153a0037f355d006892d6a7f71ca6729837ec37a1166",
+      "fingerprint": "b831925f3241bbc99d4455443160beacb07c38d7c6e915b36ad00aca88e0b6d1",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.observationPolicies.retrieveForConnection"
@@ -1935,7 +1935,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/official-groups",
       "operationId": "listOfficialGroups",
-      "fingerprint": "948cf506b1fcfd745c61a150c9f7dda73c058df0f3efcc26315407e350215dc7",
+      "fingerprint": "b0b4231ba151ddb8a49302a85b9b4c068971adc5b6732da06f40fe07dcd4c779",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.list"
@@ -1966,7 +1966,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/official-groups/{group}",
       "operationId": "getOfficialGroup",
-      "fingerprint": "fd475d650014a3e32296d6982c4182eb79e9c5a12cb2470562301afbbd340ad1",
+      "fingerprint": "680333ba41a9f0f5b41e0b0f54b1b21c690ff4c295ca88fee36a8d2e11f2c61c",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.retrieve"
@@ -1997,7 +1997,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/official-groups/{group}/invite-link",
       "operationId": "getOfficialGroupInviteLink",
-      "fingerprint": "7d81e3eb620beb843e7b66e1ef1e4631221107dc3795f5db5257fc1dd7c4a2df",
+      "fingerprint": "845adcc1c7341b06499aaa2ea974705417e99127b788097d4ff26d2e95a1aa93",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.getInviteLink"
@@ -2028,7 +2028,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/official-groups/{group}/join-requests",
       "operationId": "listOfficialGroupJoinRequests",
-      "fingerprint": "5a734c093d9c4d2517204857fa0f3ab6227d3580cdf9768133eb96219905f548",
+      "fingerprint": "d048a624534f86dc2c10bf3b4963c7b05ffc656a3f0edc5cc45fd17eed626fe0",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.listJoinRequests"
@@ -2059,7 +2059,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/operations/{operationId}",
       "operationId": "getMessageOperation",
-      "fingerprint": "6ac98528b3e85c520b7d0ea481a5772cc02175223f645717c968aea1fb998d6d",
+      "fingerprint": "36143184dffad3bf07b0f069d49575296a5a8cf27b0dfbb9550fa885657617de",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.messages.operationStatus"
@@ -2090,7 +2090,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/pair/qr",
       "operationId": "getQRCode",
-      "fingerprint": "dcdbf0f89f83dd5e0246e3f4759f6add8542770ee673279a5085720e6124631f",
+      "fingerprint": "27d9efd23d889d7623192b77e36d97c03cdc2a9cf7b81a8707a64421add9ced5",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.connections.qr"
@@ -2121,7 +2121,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/passkey/challenge/{ticketId}",
       "operationId": "getPasskeyChallenge",
-      "fingerprint": "23b271339183e6d4f02e01a74453838e3d041319620aa046fe22c3bdbf7f133c",
+      "fingerprint": "3b521bf7c715c3009c27b804d0c0770fb185c87972c46ebd6ee1e27a4230ed43",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.passkeys.getChallenge"
@@ -2152,7 +2152,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/passkey/confirmation",
       "operationId": "getPasskeyConfirmation",
-      "fingerprint": "ba2cb010165c34b02fb37fd8ee900fbdb15c9612c1ab2de93abd1b2f3f0bcb1c",
+      "fingerprint": "9988226cc0d7adee877a6a3e624f7ce627bda3f77c17f0422e85a9b7d53a4598",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.passkeys.getConfirmation"
@@ -2183,7 +2183,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/phone",
       "operationId": "getTestingPhoneDeprecated",
-      "fingerprint": "1b20618db044423a54f04af872b7f9b5cf8867089d4fa41e0c05fd8ddded16c0",
+      "fingerprint": "86173ccd913ca107c63372149255324995c30cf98392b9c417aa41f95ba4e57e",
       "typescript": {
         "status": "excluded",
         "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
@@ -2214,7 +2214,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/presence",
       "operationId": "getPresence",
-      "fingerprint": "f59324ae14ad6b7653566eaf412144a35f297096306bc815260bcfacee3cc28a",
+      "fingerprint": "7b18a19825bc117ee7b82eb6a5f03dd84f0a2951cdec6a504e34125f67b5ee68",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.presence.get"
@@ -2245,7 +2245,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/presence/{conversation}",
       "operationId": "getChatPresence",
-      "fingerprint": "dfed58ffa00692e406041a69c66857b646dee254a937da3a2f95d0aaf17f3d75",
+      "fingerprint": "977cc724c366ed90c39e28ee2aa0e598360f8ba76b540c18c7f6e128e0e6feeb",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.presence.getForChat"
@@ -2276,7 +2276,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/privacy",
       "operationId": "getPrivacySettings",
-      "fingerprint": "24e221add14658e8e422c1312d294a80e04ed7e28c299db5e8d63bde05d91f9b",
+      "fingerprint": "325d0bf5ceb6bfc3532da2a9ebc822eceb8967ac67ada8e88ece1f98e8f79872",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.privacy.get"
@@ -2307,7 +2307,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/profile",
       "operationId": "getProfile",
-      "fingerprint": "949ae35f132af5ff93c41bba5d0a1db6ba64bd535817f8c03f727db789df3a5d",
+      "fingerprint": "3abe6245810af280fb28964f93c48af41b1ba240e16cefd4f0ba601c8f742872",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.profile.get"
@@ -2338,7 +2338,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/safe-mode",
       "operationId": "getConnectionSafeMode",
-      "fingerprint": "81095e455699b53edbfdf891da622a7ee144ea325ca013db73cfc029485373bf",
+      "fingerprint": "5a3a659332e70e00c8c7ee8a858c748be56cc2d9e1de74a12caabd881d37e9f5",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.banSafe.getConnectionSafeMode"
@@ -2369,7 +2369,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/stickers",
       "operationId": "listStoredStickers",
-      "fingerprint": "d73bfd489968e07049dd22356a791e1cb29b527429b45930d0cca856e9450602",
+      "fingerprint": "e8d95f45eb9d8c1235e28e9ad364092b4a9739c75cab6ce91380bee531927528",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.stickers.list"
@@ -2400,7 +2400,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/templates",
       "operationId": "listTemplates",
-      "fingerprint": "164ae20f31de1ac3dfe1a621f84116aea0c0175872dddb6ccecdd0f6cf269e76",
+      "fingerprint": "f6848be95015503c556613c73ed038a9f77c4b478949a568efa793415701873b",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.cloudTemplates.list"
@@ -2431,7 +2431,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/templates/{name}",
       "operationId": "getTemplate",
-      "fingerprint": "323d8edf353b72588993848251239c4cf723f323bb952f3e566108387fa9a613",
+      "fingerprint": "2fe2497b85fa951a35b7aee419fdaee5d5266c3e2d0b8e85ef5295254c235a4a",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.cloudTemplates.retrieve"
@@ -2462,7 +2462,7 @@
       "method": "GET",
       "path": "/messaging/{connection}/users/{id}/security-code",
       "operationId": "getUserSecurityCode",
-      "fingerprint": "0fa231b68fff105b2992c64c5073454cbbbd12ef27afa01ab5e1510d5ea7794c",
+      "fingerprint": "f868ec0ac7766f8053d8e73dfd16993ac13b028cc76ed8074e20476e11fb2361",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.users.getSecurityCode"
@@ -2493,7 +2493,7 @@
       "method": "GET",
       "path": "/messaging/bridge/route",
       "operationId": "getBridgeRoute",
-      "fingerprint": "fcc27f8e2fa63ef0bdf1587180a8b3e10b6999a1beb72389b58aec8503c11251",
+      "fingerprint": "3fa5a891e447370875dff0757052caa99b4ffba68bc2d1ab382e223394f6b4ca",
       "typescript": {
         "status": "covered",
         "method": "BridgeClient.routes.resolve"
@@ -2586,7 +2586,7 @@
       "method": "GET",
       "path": "/messaging/media/{id}",
       "operationId": "downloadMedia",
-      "fingerprint": "c45faaf56a988e2fe73b9dc1c3d5cb2ba05f90e8eaadcf4fdc61132b57c29359",
+      "fingerprint": "d7f003e0035fab98eb5967a48b3e2b6f7b5ff5e0bb265e6f71868f9d11ef9616",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.media.download"
@@ -2617,7 +2617,7 @@
       "method": "GET",
       "path": "/messaging/media/{id}/info",
       "operationId": "getMediaInfo",
-      "fingerprint": "1bc0fcb49b0b1a4f83d515e68b4e1c97fc928746a2fad241c4a12ee004e48cba",
+      "fingerprint": "cdc4d4fae67cc1fc07d4a918fd6e82028873001037c79aaede2a55a282446f94",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.media.retrieve"
@@ -2648,7 +2648,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectId}/health-policy",
       "operationId": "getProjectHealthPolicy",
-      "fingerprint": "2ccb9803a5fd88f8a1546e3190964c5ae8b2736756ded7345ad7d0f91a6e9464",
+      "fingerprint": "824203c807f833c0e2711ba007b1d64def8fe625d73ef9d8b999f5f0ec50b1bc",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.banSafe.getProjectHealthPolicy"
@@ -2679,7 +2679,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectId}/insurance-evidence",
       "operationId": "getProjectInsuranceEvidence",
-      "fingerprint": "1f2136d6f582c25cd6777fcf84acda242b4d01f3312e38860f85951388553443",
+      "fingerprint": "7fd0f6e218a8dca1d43eae4f3be8fc040458c627a9f04a1f3e3eb43da04febd2",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.banSafe.getProjectInsuranceEvidence"
@@ -2710,7 +2710,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectId}/observation-policy",
       "operationId": "getProjectObservationPolicy",
-      "fingerprint": "09a164a6937aff5a7793b42d7bef13b543724b1f812e332ecd6eacc2c08d1d07",
+      "fingerprint": "126de813f5536c4eb9a6fd60af113ebeadba149275fc9f561dd59ef88415ba34",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.observationPolicies.retrieveForProject"
@@ -2741,7 +2741,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectId}/safe-mode",
       "operationId": "getProjectSafeMode",
-      "fingerprint": "9bbfed355928387c7d5fd131934d101039fce5f653afbe61ebce4bdf95fb6dfc",
+      "fingerprint": "6e00cda7ea692fb0e8f568befb581ca2fb29df3aa27f4dcbf934c39f31756c41",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.banSafe.getProjectSafeMode"
@@ -2772,7 +2772,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectId}/warmup-plan",
       "operationId": "getProjectWarmupPlan",
-      "fingerprint": "0a6f3c64565e5c0e107f379cf537d35a1731b703af59eb8856bc5248c506fba4",
+      "fingerprint": "32b7713f598620ad3fe70667dc8fc46f5c580dd42beee46741ba7f713075b398",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.banSafe.getProjectWarmupPlan"
@@ -2803,7 +2803,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectSlug}/campaign-reply-flows/{id}",
       "operationId": "getCampaignReplyFlow",
-      "fingerprint": "647bdc6a7c73beb7b13d62d7634953cf7d4fffa809c3ac5f89f34462ee6737ff",
+      "fingerprint": "dd26d4554d933b8d0a4716a5602a15ffde5c7f025b4e7edf139138dff7da7b5f",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.getReplyFlow"
@@ -2834,7 +2834,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectSlug}/campaigns",
       "operationId": "listCampaigns",
-      "fingerprint": "18d8274a365aef8ecc0080dbc1f7b234453eb5c3d3d6ba040c0e37766339bb89",
+      "fingerprint": "b00ab81663812755cb6d11e3a9669864d822ba732c3c1fdf9a64e19001cf4a9e",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.list"
@@ -2865,7 +2865,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}",
       "operationId": "getCampaign",
-      "fingerprint": "cda175b683d2768902bb34c50cf14420653cf08652e96967edabda0f4b987ad4",
+      "fingerprint": "34d596cce6361584fd778bec9723fcf30d3e3566ac88f9314565ec916ae90fed",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.retrieve"
@@ -2896,7 +2896,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/analytics",
       "operationId": "getCampaignAnalytics",
-      "fingerprint": "43acee601dd798ed4fbc521415191735b7907a4f3d4abd0ca975bfabc3975116",
+      "fingerprint": "101760215324ad0e71c364a719385b6f4f06b26bf86eb10f325f2d1f85144e32",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.analytics"
@@ -2927,7 +2927,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/links",
       "operationId": "getProjectCampaignLinks",
-      "fingerprint": "3efc3c11eaa040a5164896a3ac089973235fed299d225d8e245cd252bc543a2c",
+      "fingerprint": "cf123fcdd0a9c45a9ad35fa5a6d4a99199970fe932649408d7031b86f83d5f37",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.links"
@@ -2958,7 +2958,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/recipients",
       "operationId": "listProjectCampaignRecipients",
-      "fingerprint": "afcdca947b6ec4545e9e3453d00bc3314870f3902f124018469d285f4ef2f273",
+      "fingerprint": "40ea8b0d83503da72b091cbec673d5c0a8dd8b3eb32e88f62ef7fdc89cb7457a",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.listRecipients"
@@ -2989,7 +2989,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/recipients/export",
       "operationId": "exportProjectCampaignRecipients",
-      "fingerprint": "3ca7c139bfa73dc8d5ed78b7e6c0645dfa4ef6fe6b8692c7776578517a92ee2a",
+      "fingerprint": "39465a91682ddd7d1a77d954d5ca84189b0af6eddc52913d66d265f3edd8cd22",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.exportRecipients"
@@ -3020,7 +3020,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectSlug}/templates",
       "operationId": "listProjectTemplates",
-      "fingerprint": "ee14882d2853f2b3e73372e24c8fb12cddaa581d88f2f4e182730d0a9b89d051",
+      "fingerprint": "bc870b621f0d757eeae07b92db67c39c9728c40587bc9379458a6b050d055fc8",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.templates.list"
@@ -3051,7 +3051,7 @@
       "method": "GET",
       "path": "/messaging/projects/{projectSlug}/templates/{id}",
       "operationId": "getProjectTemplate",
-      "fingerprint": "7a1a54d75e57224187925cb7be25143b083d25fba8e3b2ad2dc37d8876e97299",
+      "fingerprint": "bd2000a4576acd282133be05396917195460a7cd985ae17db57bd7f1df1e1633",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.templates.retrieve"
@@ -3082,7 +3082,7 @@
       "method": "GET",
       "path": "/messaging/routing/hybrid",
       "operationId": "getHybridRoutingPolicy",
-      "fingerprint": "eb6365c13160b26d0ac28517f98401f94c663d67d0421cb1af16c6f8b14ec7e0",
+      "fingerprint": "28d8ec38a1d7125a0413e43634753c9a411d720788c23d99d23523ce9c9e1c38",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.hybridLink.getPolicy"
@@ -3113,7 +3113,7 @@
       "method": "GET",
       "path": "/messaging/test-events/fixtures",
       "operationId": "listTestEventFixturesDeprecated",
-      "fingerprint": "42de4ce4def1bd2fd5394d119b1b729a9e62822e21e812bdc222305fa4865ab9",
+      "fingerprint": "04caedfa73d5992798923c10df4492027a8fb2919a205c24eee990bf5eee07f1",
       "typescript": {
         "status": "excluded",
         "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
@@ -3144,7 +3144,7 @@
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}",
       "operationId": "getTestingConnection",
-      "fingerprint": "3bfc509436120d4cafc8de37246fd7f9e50ac4a98b4f8d3b7f50280b6a967493",
+      "fingerprint": "00ca92543e4ac8f7bd285a928107ea1e87ec8039949de5d67d5fbc18aff72c8b",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.getConnection"
@@ -3175,7 +3175,7 @@
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud",
       "operationId": "getTestingCloud",
-      "fingerprint": "ae0282a5f5cd1fcf426d81c7838f1d12b875f61d88fbea452bc9c5642950d690",
+      "fingerprint": "5de2c07e904e7cf122eecf952a1f62984c2e02a4b992ee91c10cf4397adba499",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.getCloud"
@@ -3206,7 +3206,7 @@
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/messages",
       "operationId": "listTestingCloudMessages",
-      "fingerprint": "61d4020410819df6e60408b2a19d3706423c8f24ce9b066ad5dd81c77c692b4d",
+      "fingerprint": "274bf0b7c8169bf388c2d2cfad0c2cc152a5926255ba3a24dd595904ccd159aa",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.listCloudMessages"
@@ -3237,7 +3237,7 @@
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound",
       "operationId": "listTestingCloudOutbound",
-      "fingerprint": "6b310c219e915e2fbab070eea563a0f51ad3bd3fdf3864292e436428cf711d32",
+      "fingerprint": "a97df203292782bd188776ea9452f008316577d9bfa308902d8f207d55c6f2a8",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.listCloudOutbound"
@@ -3268,7 +3268,7 @@
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound/{messageId}",
       "operationId": "getTestingCloudOutbound",
-      "fingerprint": "00bf7bf74f2b911660cedd2a34b83e2ac495e48fbe570b2c770234e04fe2b438",
+      "fingerprint": "d276db41f86a09389951d5e8a5625fd55bd4d55ba9d69caca8f06bac830fdfb3",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.getCloudOutbound"
@@ -3299,7 +3299,7 @@
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone",
       "operationId": "getTestingPhone",
-      "fingerprint": "eeb5fb44ba22c8d55a4c85d8e16d70afed3115032d93d108ea7075e5f6e6ded9",
+      "fingerprint": "af295e19ecdbe31481add3ef955067170f5b6409ecc3791c8ee9e135364dc984",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.getPhone"
@@ -3330,7 +3330,7 @@
       "method": "GET",
       "path": "/messaging/testing/projects/{projectId}/scenarios/event-fixtures",
       "operationId": "listTestEventFixtures",
-      "fingerprint": "0083c344f1127e5d3da906ad9eb006bb81d24db53309df77bdf50d932c95086e",
+      "fingerprint": "0f3a15fe7944c4c2a73c3867cd47a96e4ed5322cca99a0cbae1795f705d3c255",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.listEventFixtures"
@@ -3361,7 +3361,7 @@
       "method": "GET",
       "path": "/messaging/voip/calls/{id}/candidates",
       "operationId": "voipCandidates",
-      "fingerprint": "a2db5fa1a03ac35ac7b563bb44645d7d5a1235db30a4eec94d47fb468e755b85",
+      "fingerprint": "b85cf7d3c1beefd39d089acfc5a6c762def1444eabb464aa407daa6b6f2d9ed7",
       "typescript": {
         "status": "excluded",
         "reason": "used internally by the Calls SDK; not part of the public API"
@@ -3395,7 +3395,7 @@
       "method": "GET",
       "path": "/messaging/webhooks",
       "operationId": "listWebhooks",
-      "fingerprint": "24a824372632b9358be428e1e2a48b3aa7ee38c5c9b4e8d796d88dc3caa9406f",
+      "fingerprint": "eb17de45040326b5a6bacb4cfd3310557bac738ee48395941aa79c618e688dd0",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.webhooks.list"
@@ -3426,7 +3426,7 @@
       "method": "GET",
       "path": "/messaging/webhooks/{id}",
       "operationId": "getWebhook",
-      "fingerprint": "2efbb83bc2f14e1ce150feafeeb061923036444c8c2457e126621f0d96bec443",
+      "fingerprint": "6009ae0539622f2e1bf8390349dfd9cd4cb9e83ae4e69df999a791a9d2d51036",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.webhooks.retrieve"
@@ -3558,7 +3558,7 @@
       "method": "PATCH",
       "path": "/messaging/{connection}/business/catalog/cart",
       "operationId": "setBusinessCartEnabled",
-      "fingerprint": "bdf73438cefb226c5cc3121c401644a462199a0b8c15c00bbef124dc2fac4bd5",
+      "fingerprint": "bf6b0cd3f25da5fcd987d3c8e61999493164626bc87f388d4272c5a30f80f607",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.setCartEnabled"
@@ -3589,7 +3589,7 @@
       "method": "PATCH",
       "path": "/messaging/{connection}/business/collections/{collectionId}",
       "operationId": "updateBusinessCollection",
-      "fingerprint": "a66c0dde180d55cb626ed5d00c318fa1f5a1298532299a48d05c50b3b75d7406",
+      "fingerprint": "fd88db2334a76573234af08271050d549ebb1a2e3654200667d33fce8dec5401",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.updateCollection"
@@ -3620,7 +3620,7 @@
       "method": "PATCH",
       "path": "/messaging/{connection}/business/products/{productId}/visibility",
       "operationId": "setBusinessProductVisibility",
-      "fingerprint": "29553fdeb05a7c159e0f1e6bfc45177918c4751896deae9076f01bdcb3fddeb4",
+      "fingerprint": "ea1b599dd05e389616bd969aacdaa68a2985f326da2e7e3ea45f2ec8ba29bee3",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.setProductVisibility"
@@ -3651,7 +3651,7 @@
       "method": "PATCH",
       "path": "/messaging/{connection}/business/profile",
       "operationId": "updateBusinessProfile",
-      "fingerprint": "03f99f406d798002656f0cf2b31076c0ff8cec4c528d0012dd6b6f02f757f46f",
+      "fingerprint": "31dac8bf99601fac1853f8d0a5d1ca8d1f28fe122264e0829aea4e3d746bcad8",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.updateProfile"
@@ -3682,7 +3682,7 @@
       "method": "PATCH",
       "path": "/messaging/{connection}/official-groups/{group}",
       "operationId": "updateOfficialGroup",
-      "fingerprint": "09ca25bf50e75a89a9b65104605c771b7987342bb8980b8050f78ea9108004c0",
+      "fingerprint": "1167b7611c17892bcf9da212f803ce22c350cbe760e864d1935c4822b0be319b",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.update"
@@ -3713,7 +3713,7 @@
       "method": "PATCH",
       "path": "/messaging/{connection}/templates/{name}",
       "operationId": "editTemplate",
-      "fingerprint": "f1d30fc447398315602eb2ea19d0c31048fa9e4e620465942e876b5a459d59bc",
+      "fingerprint": "f0990802ecad99a37a829bad2e40662d8b785d1f86ea9029f26d88e50c9cffc7",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.cloudTemplates.update"
@@ -3744,7 +3744,7 @@
       "method": "PATCH",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}",
       "operationId": "updateProjectCampaign",
-      "fingerprint": "c3ab414bb8e0ba06d88194428326b1fc6399d9ef7ced37bec7f3567e327d44f7",
+      "fingerprint": "368a36e4ccbaf2f5238193d8070011745478a3eb8bcb627a697fc3e1315a6f74",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.update"
@@ -3775,7 +3775,7 @@
       "method": "PATCH",
       "path": "/messaging/projects/{projectSlug}/templates/{id}",
       "operationId": "updateProjectTemplate",
-      "fingerprint": "296d24482e07024c9b3c38aeba12563f7af2a75bd953974d059380f10a076597",
+      "fingerprint": "5ac143b2c3d3ebf9835d63ecfe9be061e9f4a67c8aa4a7d4eba39ead02fca2f6",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.templates.update"
@@ -3840,7 +3840,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/business/catalog",
       "operationId": "createBusinessCatalog",
-      "fingerprint": "3f5183f604f8a040eb9d558ded99068593b7009ec1fb8970a90d479c8dc42c8b",
+      "fingerprint": "062ac25c9ee31aa1759995231173c1841023cbd60f7467f225185578495a4bf5",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.createCatalog"
@@ -3871,7 +3871,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/business/collections",
       "operationId": "createBusinessCollection",
-      "fingerprint": "1817eae44d6d1df1a40159ccc1718a266e1cd8c77ec6ec6a2a83a8b0181107ff",
+      "fingerprint": "84532772731cf49d509ccdbfbd502dc95efd22ea2adf31f3a5f66357b700e605",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.createCollection"
@@ -3902,7 +3902,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/business/collections/{collectionId}/appeal",
       "operationId": "appealBusinessCollection",
-      "fingerprint": "7a215e9dc3cfc5989a6b9f779af062c2bc397231033767c060eff0b36183bcde",
+      "fingerprint": "9cd0f763c6699e244bd117038b2798b1cdc243dd575f832c96bf6a47b6d01ab8",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.appealCollection"
@@ -3933,7 +3933,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/business/collections/reorder",
       "operationId": "reorderBusinessCollections",
-      "fingerprint": "a7324b3f9d2d5ed6deff1e98684487851720f5daa22a5a87e9b8d04b37bf9a10",
+      "fingerprint": "154ad330dcc737f0ce134101c9d614daa2e1f6908e8e861d2722f68aee33f78b",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.reorderCollections"
@@ -3964,7 +3964,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/business/orders/{orderId}/lookup",
       "operationId": "getBusinessOrder",
-      "fingerprint": "5fea6a9bdcf5a793072f42631cc42e93b46fc885f0b994ba4849856273d51a5c",
+      "fingerprint": "b97b85da9cd1830c0a239f4612ba7b1b79883a9f1ff2216af340455e45191488",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.getOrder"
@@ -3995,7 +3995,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/business/products",
       "operationId": "createBusinessProduct",
-      "fingerprint": "fab547b6e1128a243cd096e0994b17fb5d59229bd380c4299737c909f6ff0366",
+      "fingerprint": "a6f6e57741e59378f74d3fcc75ec4a8c81cb92a9dd5dc9171a96c3c9a0515624",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.createProduct"
@@ -4026,7 +4026,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/business/products/{productId}/appeal",
       "operationId": "appealBusinessProduct",
-      "fingerprint": "aa43272c1941aeb46ace41e7001bc11efb9fa08fac9563d449674929bf39ee8d",
+      "fingerprint": "c7fe3e8eca1beb279d217775b4e5305bd777ec50fb9ff8d4c2f404f3d11e9af3",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.appealProduct"
@@ -4057,7 +4057,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/business/quick-replies",
       "operationId": "createBusinessQuickReply",
-      "fingerprint": "5a836f213d8545d6ad77966adb9cb20622cec6df4b89d2c0c53470f1e6e767f9",
+      "fingerprint": "c6b9417a318d227d164e9e4f8cf698a89b2c4ab6b43c9194721ed622dd946ae4",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.quickReplies.create"
@@ -4088,7 +4088,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/calls/{callId}/reject",
       "operationId": "rejectCall",
-      "fingerprint": "0a077432c5cfb4b1f6a24152b4fb84a7e22912645b71cac2b1ae9068efa6b9da",
+      "fingerprint": "f93828c192bbff42ef6064589b0797467d7f8019819c36516d98f5b71fbdddfa",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.calls.reject"
@@ -4119,7 +4119,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/catalogs/{catalogId}/sync",
       "operationId": "syncCloudCatalog",
-      "fingerprint": "a6800f82cd56b274deadf02828e82af4ddb5bd74174ca8693ec38c2fa3bf9cbc",
+      "fingerprint": "ffa8f360684fe111e39d5d02edffc5f7efe29e4b9941beadec352adde5799496",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.catalogs.sync"
@@ -4150,7 +4150,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/channels",
       "operationId": "createChannel",
-      "fingerprint": "449f34906dfed436d867f0250d3fdb023c012e56c111dbdc3b2e470d78a7d32e",
+      "fingerprint": "e80334a0126fe584b45159cf792040812a5bdb4e9426aa188130595125811109",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.create"
@@ -4181,7 +4181,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/channels/{id}/follow",
       "operationId": "followChannel",
-      "fingerprint": "684ceaa58ac215e2c9ed21ca908d3bda53559bb4ffc5e17870ca378c18addcbd",
+      "fingerprint": "0ee529ad9885a58b3ab21123357af85417c3a0f3c9241ad8cabeb2d91b22a0c6",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.follow"
@@ -4212,7 +4212,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/channels/{id}/live-updates",
       "operationId": "subscribeChannelLiveUpdates",
-      "fingerprint": "61fd8ee25b2991dd7808d1814c702a7c37eb5735338565c699173baa91370b12",
+      "fingerprint": "a9bf24acff8a392858fbdbb01998ffd947feefca998142fd20225b229442ef80",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.subscribeToLiveUpdates"
@@ -4243,7 +4243,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/channels/{id}/messages/{messageId}/reaction",
       "operationId": "reactToChannelMessage",
-      "fingerprint": "3c8aa9ec7f2158b6abcb8b8e95a86136b92ef1e4f5c122632f7ad188c65e9f3d",
+      "fingerprint": "91149e5a7c645eda0c6c968d07e12b74725f93f79e1f19e17c2d039975bdc03d",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.reactToMessage"
@@ -4274,7 +4274,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/channels/{id}/messages/{messageId}/viewed",
       "operationId": "markChannelMessageViewed",
-      "fingerprint": "580c4cac9145b425c6f9bb7a5e09fcd976d1ccc0e8ae66e214dff460e6b26f14",
+      "fingerprint": "8c0fd9cdb123fb62440981444d8eb390593dc216a3a17ed88a2e1f12c9b33167",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.markMessageViewed"
@@ -4305,7 +4305,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/channels/{id}/mute",
       "operationId": "muteChannel",
-      "fingerprint": "6e1d275ab4d5f44fc111cec0f21732200ffe0c698fa38eec26903253a4805a23",
+      "fingerprint": "b4a829fae25b18926fa2757ab9e09cdd1d3bbd21d7a03f1df7aae53ec200b4c0",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.mute"
@@ -4336,7 +4336,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/channels/{id}/unfollow",
       "operationId": "unfollowChannel",
-      "fingerprint": "0eebc5e389e4fd70c41180cade0b6893a654e02653a3dce6cd89c3b6816d4b83",
+      "fingerprint": "a1e362f6de4054524519897b3ee2a8fdcb3c89e3deae6f6805e4c84c272bdae5",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.unfollow"
@@ -4367,7 +4367,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/channels/{id}/unmute",
       "operationId": "unmuteChannel",
-      "fingerprint": "f028c05f5dbc124cc6894e420b80b5efa51e7a633b4c4669ff7d22b4db5fa5b4",
+      "fingerprint": "dcbb4a00012d73a58b2e22d24bf6129b44cdffbe748984ce9f6cd6ee311bede7",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.channels.unmute"
@@ -4398,7 +4398,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/chats/{conversation}/archive",
       "operationId": "archiveChat",
-      "fingerprint": "8f48892203982130bdcd862ac68dd5721a346bb250ddb5419d574ffc8ccb8fe9",
+      "fingerprint": "5ab8781effe21f37c42bb8ab94d83e9bd52e03c93dc685ca4a70ef00f9537ff4",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.chats.archive"
@@ -4429,7 +4429,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/chats/{conversation}/unarchive",
       "operationId": "unarchiveChat",
-      "fingerprint": "48b43b0f93f9b992997c750b8e9779c30b10d690511bf87da0c7f2631c2d2c71",
+      "fingerprint": "c985074e3580da93cdd11f7654b3887a0fc80ef030c202d5d7c5ced24fe64606",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.chats.unarchive"
@@ -4460,7 +4460,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/cloud-credentials/reauthorize",
       "operationId": "reauthorizeCloudCredentials",
-      "fingerprint": "76a4870d8976c7b6543df25e0279184e87d6edceda78e73c8cad5ed08d61ff33",
+      "fingerprint": "3913799415c0827e715a2c873376f730c93e8697e241a630cffdb5d7e1c99fbb",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.connections.reauthorizeCloudCredentials"
@@ -4491,7 +4491,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/contacts/{contactId}/block",
       "operationId": "blockContact",
-      "fingerprint": "870e14e2e97d3103c053beae4d14ccdecf724c64bda567293119915c909d0558",
+      "fingerprint": "ea0b614f69f7b59b20f2c3ac313ad686a3fcfcba65983287a8219577c5932453",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.contacts.block"
@@ -4522,7 +4522,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/contacts/{contactId}/unblock",
       "operationId": "unblockContact",
-      "fingerprint": "bae90cc954b4397034b375604b747dd6f73dedc93dfdb1824a1a971a3fccda56",
+      "fingerprint": "0febbbbcc7d26ad03c838972bbcbd423b8d877b77bb39ce90464e0b2cdc0c0f4",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.contacts.unblock"
@@ -4553,7 +4553,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/groups",
       "operationId": "createGroup",
-      "fingerprint": "24ef869f77c86af49601302a44af86bbf4d595f49c70664335a1d36d60c22362",
+      "fingerprint": "6794d208a7c392772f3817b01b0f7f3b58bfaacf4bec24f9544fd5683b3bd80e",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.create"
@@ -4584,7 +4584,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/groups/{id}/admin/demote",
       "operationId": "demoteGroupAdmin",
-      "fingerprint": "4f558a27903b258b6a23eab4057e96be776eb516f08efe117a78034d3cff9b5c",
+      "fingerprint": "0f99d3fa1d7a5a101b71630c971e092bf56b75a468aea6dd26e8c794fceae2aa",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.demoteParticipants"
@@ -4615,7 +4615,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/groups/{id}/admin/promote",
       "operationId": "promoteGroupAdmin",
-      "fingerprint": "a2000e75f6d4a9bec7174c5a55cad4df4d9293fce6c29ea6fb609b2a8626c227",
+      "fingerprint": "5375c7c8be844ce20f2a1ea20477bebdeb7e8a005d5774b87ce82c0fd3216668",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.promoteParticipants"
@@ -4646,7 +4646,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/groups/{id}/invite-code/revoke",
       "operationId": "revokeGroupInviteCode",
-      "fingerprint": "67ec7cadc863bef6c5f74f96c13774264aa4cf7d055d7b2b82f1e383c1dfd827",
+      "fingerprint": "41244706387e9f23ca3cb3f321e53a32e234282815968e2b974abbccd46d01e8",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.revokeInviteCode"
@@ -4677,7 +4677,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/groups/{id}/leave",
       "operationId": "leaveGroup",
-      "fingerprint": "d4d9da09e48c4e81b3282e2e4d248edb620cc03f9fa18f44409b393304c11038",
+      "fingerprint": "14a1e319d014eb5477a8ed8bbcb8b58ac60c9be247a57f462a2f9bd2b99e1eb6",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.leave"
@@ -4708,7 +4708,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/groups/{id}/participants/add",
       "operationId": "addGroupParticipants",
-      "fingerprint": "12c580f4b7cecaee1fd1df447dca4fe1d7a1799745374a3aeaecbff01b427b5a",
+      "fingerprint": "600c51522705cb567ea1be1730f105e5ef3b03d3432cfa62349075a04d032ef9",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.addParticipants"
@@ -4739,7 +4739,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/groups/{id}/participants/remove",
       "operationId": "removeGroupParticipants",
-      "fingerprint": "f8fbc7e250d3ed1b2ad85b820685b60d312fa69ca2faf9967571a26982cbd321",
+      "fingerprint": "3f418a91ec8688e323dbc8459a8993889d061f98c5551db7b20ac37ecf4dea3c",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.removeParticipants"
@@ -4770,7 +4770,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/groups/join",
       "operationId": "joinGroup",
-      "fingerprint": "fd4c6a11ae0503e2b61a091d80404312b62f05894fc20dad28471b75c7764c5d",
+      "fingerprint": "88f8e52710883780cab32e6419242d09a0aab4270c06177103bfa74c6637b055",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.join"
@@ -4801,7 +4801,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/history/chunks/retry",
       "operationId": "retryHistoryChunk",
-      "fingerprint": "2e809370749143b9d88cd47987573e9724a42a33b5e5b7290ff7c571bf2ac946",
+      "fingerprint": "40948d4d7bfd1b745fa25ed5b1913356b6d8b8b0ee70f653a8d377ed6c2e94c6",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.historySync.requestChunkRetry"
@@ -4832,7 +4832,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/history/media/delete",
       "operationId": "deleteHistoryMedia",
-      "fingerprint": "9c67e7f64502daa8465173a9119034a038f259c9333597802a51827cab2e38e3",
+      "fingerprint": "00bbd59abccf1bf943e0c5b3e5a0a77baed25fccbdca4c5d8d85b380079598e1",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.historySync.deleteChunk"
@@ -4863,7 +4863,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/labels",
       "operationId": "createLabel",
-      "fingerprint": "0a08660611803138cd6328951a11107e6f7634e3dff9356c40c93d1623935bb1",
+      "fingerprint": "332544c32a7cf1eeddf38a3a9eeec57ba3eebb04f22a9174ef42760411b427b7",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.labels.create"
@@ -4894,7 +4894,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/media/upload-grants",
       "operationId": "createMediaUploadGrant",
-      "fingerprint": "5c11c053f4e9e61936d06f931eeb1af04b1420398c43c902f7681a220876a189",
+      "fingerprint": "b186a97f3a639c823de1b88b1b00a81e80d66c0907352a2185c2d8e90afb4ddd",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.whatsappMedia.upload"
@@ -4925,7 +4925,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/media/uploads",
       "operationId": "uploadEncryptedMedia",
-      "fingerprint": "305f8fa3b34fe10d7d98eef7d53ef416efbb206d75be1e27e4c98fe31c22d856",
+      "fingerprint": "c14c94f98b33ae7b1523a892f8c738717e52bdbcaa70ef449f7262ecd88be4db",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.whatsappMedia.upload"
@@ -4956,7 +4956,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/messages/react",
       "operationId": "sendReaction",
-      "fingerprint": "9c2f64a33862e3bbc7624527c6c912743dc87dc36c60f4c6b5577f6edd001806",
+      "fingerprint": "93a064d85587d74e852fb6264a3a1cac4703caa1d07d3cacd5c2127aa79d08a9",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.messages.react"
@@ -4987,7 +4987,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/messages/seen",
       "operationId": "sendSeen",
-      "fingerprint": "9947ce06f224dd3c3ba260e273316b98971ba17e274b393efbcf941e3dbadef0",
+      "fingerprint": "a0fd02227542040beae47da40faa61f8a4ca30cff29ae0cc2c45d88aa2b33bd8",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.messages.markSeen"
@@ -5018,7 +5018,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/messages/send",
       "operationId": "sendMessage",
-      "fingerprint": "9465662c7f8e80326875ff1dc3450498ac1bc918fdaa97cf7fb3a6557998064a",
+      "fingerprint": "37cf7d3df13e830a49b283e1dcc09fbf68bd4c39fec22bbbd4bff14d48aa2c39",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.messages.send",
@@ -5050,7 +5050,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/messages/star",
       "operationId": "starMessage",
-      "fingerprint": "876d50dd1c608ee9e596fce18ab5465e2f440a797238e3edf5d1db67cdc2cabc",
+      "fingerprint": "fec1bff4b6b977a0c0f2ffb6cdbe42c88c86409dd770c95311c0ac4655ddfced",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.messages.star"
@@ -5081,7 +5081,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/messages/typing",
       "operationId": "setTyping",
-      "fingerprint": "d1163eef66d45bdc6c572eca2126a7c712aa5f2f5f3431ab1d7c04f57fc37a18",
+      "fingerprint": "d3d179861be6d35660907ba708c967d0808c2e21a3365beaa91396f7ddfbed31",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.messages.setTyping"
@@ -5112,7 +5112,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/official-groups",
       "operationId": "createOfficialGroup",
-      "fingerprint": "a66754b07ef70f5e8d322512eab15a8eb26e5464ca925f8791c8adfa09f2d912",
+      "fingerprint": "a9470993100d2af65f4fe2bf6bfcd8256b034a4131d3cd9b821f9c7aee7e8c17",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.create"
@@ -5143,7 +5143,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/official-groups/{group}/invite-link/reset",
       "operationId": "resetOfficialGroupInviteLink",
-      "fingerprint": "79a4190b3eb55c9ac916eac6008d98950dd2dff4f6224b058949a2eb69f83275",
+      "fingerprint": "0ce408496f379a4d1a6b5c743a62de0dc7e1f5643ce6fe15de32b4b73e8f21c9",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.resetInviteLink"
@@ -5174,7 +5174,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/official-groups/{group}/join-requests/approve",
       "operationId": "approveOfficialGroupJoinRequests",
-      "fingerprint": "28015c802fdacf2d9e872f858c228220e90ac5894c0b10dc1be6be382afe6708",
+      "fingerprint": "06b2493266586c72bec8dbc97f0a16e783bafe83ec7ecc97fdc82f49f9a00f6e",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.approveJoinRequests"
@@ -5205,7 +5205,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/official-groups/{group}/join-requests/reject",
       "operationId": "rejectOfficialGroupJoinRequests",
-      "fingerprint": "57adef9a31fca42d2216fdd4623225321688ee353bb721fff8267976a5175064",
+      "fingerprint": "212563bc356ce1abb05106b2cea9b27bdc7412edacb3a80ff20be1397ce95b73",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.rejectJoinRequests"
@@ -5236,7 +5236,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/official-groups/{group}/participants/remove",
       "operationId": "removeOfficialGroupParticipants",
-      "fingerprint": "84298902777c29962ddbac4449231ad004c14101d8652ac9259881c78f969d0f",
+      "fingerprint": "79d4b440bd9d33b687317dabbc30ad6be9cd930e0e7016abcd8ba5a897e00256",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.removeParticipants"
@@ -5267,7 +5267,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/official-groups/{group}/pins",
       "operationId": "pinOfficialGroupMessage",
-      "fingerprint": "01c72791c5cec71ee5b031376268789c0c18083b635dd4d5e20af9be190cc227",
+      "fingerprint": "e3202d1dc2aff9d235fc6a7c38b8db68020f72b7790d8fda15fb42bac995fc44",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.pin"
@@ -5298,7 +5298,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/pair/code",
       "operationId": "requestPairCode",
-      "fingerprint": "6b5204eeefd78ffdab4837390d5159dcf0b91cecea9ae8d4acb3fbb8e4cdecf6",
+      "fingerprint": "7a9bd18d184daeb8a7df8121aaef6ffabfb2d299f3e4b5fbdc88cd9ebd8d7144",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.connections.requestPairingCode"
@@ -5329,7 +5329,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/passkey/assertion",
       "operationId": "submitPasskeyAssertion",
-      "fingerprint": "d73f8500005a3d0d1ae1c50e1bda3229ccecf621051cb05ac1de4da707d99b3f",
+      "fingerprint": "0cab83baade12f2671ca3a40ebfe45b946c84721ea764777501fb907fa648cf6",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.passkeys.submitAssertion"
@@ -5360,7 +5360,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/passkey/challenge",
       "operationId": "issuePasskeyChallenge",
-      "fingerprint": "3abad7f4f9837caaf11a36753a7b4ec372f11501b95b5be0c653df0abad2d837",
+      "fingerprint": "0527968bda962a9142a8e29603cd20e1b48a3cc93d636d93d223f6a637ece2a7",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.passkeys.issueChallenge"
@@ -5391,7 +5391,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/passkey/confirmation",
       "operationId": "confirmPasskey",
-      "fingerprint": "b3d0ed2bc0486cf8524260ff1dd1860b42a73002210fe4832bb69e23b3c667f0",
+      "fingerprint": "ea3d61887827d982a40c9ba04832c1bf7aef61eb49bf6092d866b1104e747d58",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.passkeys.confirm"
@@ -5422,7 +5422,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/phone/devices/{deviceId}/unlink",
       "operationId": "unlinkTestingPhoneDeviceDeprecated",
-      "fingerprint": "342a0977c6a0ebca06b31fb3526b923768d75a53997c8b86aeb8b1181424ccc3",
+      "fingerprint": "12c15eb3d30dcf45c996329941a0408d34d9950214d903c431d59858da2b3edb",
       "typescript": {
         "status": "excluded",
         "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
@@ -5453,7 +5453,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/phone/messages",
       "operationId": "sendTestingPhoneMessageDeprecated",
-      "fingerprint": "26d60a835537128940c665a243357ebc347cfcb3f945dbd2e99cf495d86657a5",
+      "fingerprint": "7c116dc77e8113bbc2dd5d5937e6e6ef125814d7233686acbd34001ff71da6b1",
       "typescript": {
         "status": "excluded",
         "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
@@ -5484,7 +5484,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/presence",
       "operationId": "setPresence",
-      "fingerprint": "9103b33526961966a9320641d4ca589f7acb05c91bf2e0b43c7e1bfaa8975355",
+      "fingerprint": "c9b39600ec8ff171e2078455932e9bc711dbc94b8e528aa09bacd11004fd469a",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.presence.set"
@@ -5515,7 +5515,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/presence/{conversation}/subscribe",
       "operationId": "subscribePresence",
-      "fingerprint": "4b9f683c7c1632eb372cb6417e83fc6d163c6feffe8a09155dd559d896efcc17",
+      "fingerprint": "7bcc6f3d5a601e3c60d7c4931b13f9c3b48b65ce09bf23fa8a72b80f47d80eed",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.presence.subscribe"
@@ -5546,7 +5546,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/stickers/recents/bootstrap",
       "operationId": "bootstrapRecentStickers",
-      "fingerprint": "c3517ce91a425c7de96f717497295390497eae8f549cea5637d55aab3089e2a6",
+      "fingerprint": "9c1b0d22e3190681812b0dd8a8fe9a33d885ebfe71bac3adeb39c668ae1e37e5",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.stickers.requestRecents"
@@ -5577,7 +5577,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/stickers/recents/remove",
       "operationId": "removeRecentSticker",
-      "fingerprint": "c390e0fd833f936777aa0756804f7d409a457cf9a5d5dc227b173257fc157ce7",
+      "fingerprint": "1f268723a03f8703761517d963afdfe36616b8f283b371d288cd7a3adc26cc7e",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.stickers.removeRecent"
@@ -5608,7 +5608,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/stickers/reuploads",
       "operationId": "requestStickerReupload",
-      "fingerprint": "de2e156bec5a519fa0742a5f162ced9083d847958a2edbb067bd529f7b6b1d57",
+      "fingerprint": "0035b213af299c77183c515c868ff956028830f034fdde9a2884a5bbcf92c10a",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.stickers.requestReupload"
@@ -5639,7 +5639,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/templates",
       "operationId": "createTemplate",
-      "fingerprint": "c847a9a25a14397c3b2314654485f859afff41ef1a37d93b57fcd565cfeb6d95",
+      "fingerprint": "15cb38d65bb75bc358f3cc1fff7a71246dce8910119be2f201505daa7dfae354",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.cloudTemplates.create"
@@ -5670,7 +5670,7 @@
       "method": "POST",
       "path": "/messaging/{connection}/test-events",
       "operationId": "triggerTestEventDeprecated",
-      "fingerprint": "c0960565073763aed11ca7b5558f36a00a10229645628b9700382d5cc4e9dad1",
+      "fingerprint": "64f4b174138c7d3d3f7a127c3425aabfad2bdd8ea50e1e1f0cb4785c9e7b5360",
       "typescript": {
         "status": "excluded",
         "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
@@ -5701,7 +5701,7 @@
       "method": "POST",
       "path": "/messaging/cloud-api/embedded-signup",
       "operationId": "embeddedSignup",
-      "fingerprint": "56fe6e43405d0a0579087eb01600fe0ea0b35d787c6f068be34e5ce8c8060da9",
+      "fingerprint": "28b791f692f27ea413f9ed9f9d0ac035926b6003cec19794bf98d7fbe3fbc6ce",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.cloudOnboarding.advance"
@@ -5769,7 +5769,7 @@
       "method": "POST",
       "path": "/messaging/features/evaluate",
       "operationId": "evaluateFeatures",
-      "fingerprint": "bdd4fdb489d7f4f045102c4324e096dcd1ea3a77c65ccff36d0586b6ecd42a24",
+      "fingerprint": "e6e9b759d7c4bc88d7442a3b4d016d4f5a760163e830819987d75f6d568863a9",
       "typescript": {
         "status": "excluded",
         "reason": "Host-runtime feature evaluation is not a customer messaging operation in this SDK."
@@ -5803,7 +5803,7 @@
       "method": "POST",
       "path": "/messaging/media/{id}/download-and-save",
       "operationId": "downloadAndSaveMedia",
-      "fingerprint": "ab7f198f3630b5b301c7237a5a52c36dc82939a7e9d547284d850fdae71812ce",
+      "fingerprint": "8b1d1bd9ff0e34c1acedb390c921d4cda2fa9f7c1291c02f9d877901d8af1df5",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.media.persist"
@@ -5834,7 +5834,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectId}/test-history-fixtures",
       "operationId": "createTestingHistoryFixtureDeprecated",
-      "fingerprint": "abb523413f76ef8e650ec81fc98a30615e7e8257cdb451f8cae1dc6b56ac618c",
+      "fingerprint": "49a16787285d5523f8be396e2a6944da35c5ac8cb8bc985502f11dcb9238ee55",
       "typescript": {
         "status": "excluded",
         "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
@@ -5865,7 +5865,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaign-reply-flows",
       "operationId": "createCampaignReplyFlow",
-      "fingerprint": "997422ab084847a36f36a55b55b2227abdd7685250003917a6dc04b1e148c8f6",
+      "fingerprint": "6f5fa010ccebde7fbef7c6e1bf1b479b05fc2e5917aa105832f19b3d728bb9b0",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.createReplyFlow"
@@ -5896,7 +5896,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaigns",
       "operationId": "createCampaign",
-      "fingerprint": "708d195db4e324f9632b102d7a87a6c688431219e5287995a41bf851ffe7acf3",
+      "fingerprint": "3a189e23452e936d31670205c9b454003aff373aab780d74c2870c39b8b6ccee",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.create"
@@ -5927,7 +5927,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/enrollments",
       "operationId": "enrollProjectCampaignContact",
-      "fingerprint": "5469088e45233e913e35c90de9c30d51e8c266a67b5fe67cb47c8d59c10154cc",
+      "fingerprint": "1a30093bbac68278362d4727356b6105bb387e200936d69dcef8c17647df1362",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.enroll"
@@ -5958,7 +5958,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/launch",
       "operationId": "launchCampaign",
-      "fingerprint": "2ebe403a74b23055360e61f0eeac8f4e5b808cec880171c6faa5f6caf123d934",
+      "fingerprint": "1c3fbeaa789d2f036afd5559c7abb650c96ec71394fcbf148b34d26387140079",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.launch"
@@ -5989,7 +5989,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/pause",
       "operationId": "pauseCampaign",
-      "fingerprint": "1815eda6425f57e39ba62076f9e125801b8ecb8a7a183257dd87ec6c557242c4",
+      "fingerprint": "4b4615af365f44e18b2b27f90024dd6016816728567fa34de1d78cc759e5a97e",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.pause"
@@ -6020,7 +6020,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/recipients",
       "operationId": "addProjectCampaignRecipients",
-      "fingerprint": "230aa11e66aeacc5561dede9afdaa8a88fbee4962d852450dec64e0f76b9eb3d",
+      "fingerprint": "8a9a470dd65c03900424eddcdef7a2d9d2db35da2b4b15720da14c258163791a",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.addRecipients"
@@ -6051,7 +6051,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/requeue",
       "operationId": "requeueCampaign",
-      "fingerprint": "c003e8b112331b6b6edc2442e00d868ec5f4e4f54a1cfba50186b91c4a6aefd2",
+      "fingerprint": "ba57a9001c26ee8dbfc45d9f61941498cd52ec75a4c895a1276ebbbf23b8b27b",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.requeue"
@@ -6082,7 +6082,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/reschedule",
       "operationId": "rescheduleCampaign",
-      "fingerprint": "68a6a35158272f3260465a587c67aaaef75df95407ad1a2c0f53370b46169746",
+      "fingerprint": "31a50b8570eaadc77e4505b1243e18a1b2de519dcd59de7085e59e1374a4d028",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.reschedule"
@@ -6113,7 +6113,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/resume",
       "operationId": "resumeCampaign",
-      "fingerprint": "7b1869de814c7076ed34d628c5f74a2336b9ea3a5338d9ab4fd9990399f8198d",
+      "fingerprint": "f1b587acd7645694f490797bdf39b2998ecc4f368163768e2f41641ec588b797",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.resume"
@@ -6144,7 +6144,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/stop",
       "operationId": "stopCampaign",
-      "fingerprint": "5b2a0facfa1b9e4cafc76ca622d0b25e29a318a3563e39a998ab441f4680c784",
+      "fingerprint": "f486fdb7761c7439be1cf9b8436f5b76709057341a8b53157f2efd7063472929",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.stop"
@@ -6175,7 +6175,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/test-send",
       "operationId": "testSendCampaign",
-      "fingerprint": "822662cf3f5df4da10028301f7a687ae723c97fa93f78a83e3cd7720ab2fa1a8",
+      "fingerprint": "f62b40564d413971c8954bd568b1ef5aae25c9c67665684408da59fadddf5242",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.testSend"
@@ -6206,7 +6206,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/templates",
       "operationId": "createProjectTemplate",
-      "fingerprint": "90ce415f8d85c076b1860bd0bea3bdb1374013fcf5c41250d2d93b9627c2f8a6",
+      "fingerprint": "8fa9cae67fcdafbea503b95f16591aa4c49f24d6914dc043582d4f38061e90e7",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.templates.create"
@@ -6237,7 +6237,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/templates/{id}/preview",
       "operationId": "previewProjectTemplate",
-      "fingerprint": "5148966b342c916615856968cc5175207bc6f3f77f0be8dd3bd556d4f4294778",
+      "fingerprint": "aa1794c91768e9fbdae924305f234a5fef323e4ebf2822c6ef87a39900136ec3",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.templates.preview"
@@ -6268,7 +6268,7 @@
       "method": "POST",
       "path": "/messaging/projects/{projectSlug}/templates/{id}/submit",
       "operationId": "submitProjectTemplateToMeta",
-      "fingerprint": "8bda4622532ab77cec3867a78607462bdf303f066cce9361e441d1bf2af9ac2c",
+      "fingerprint": "f8349afff9265e4c9d5c00e29b064894a101d3d270bb368e2c0130638d67e223",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.templates.submit"
@@ -6299,7 +6299,7 @@
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/delivery-overrides",
       "operationId": "createTestingCloudDeliveryOverride",
-      "fingerprint": "1e62cf69d3f5b45b9e330b53be205fa60e7ed333581010d8387ce63bd853567f",
+      "fingerprint": "81a63eb4b2bd41c74a5ded233adc3124e0940c6c32cd7eaaa3e1a7ba4b2b2a3c",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.createCloudDeliveryOverride"
@@ -6330,7 +6330,7 @@
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/inbound",
       "operationId": "sendTestingCloudInbound",
-      "fingerprint": "1d7040c2e5dc7f77f4a561f9fbf4cb0ee1a2495f312d485946b543aa03bc4674",
+      "fingerprint": "360aca6f1bd020aad09274e43afb896fc3b323ac0564540133c18739ba9eac18",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.sendCloudInbound"
@@ -6361,7 +6361,7 @@
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/cloud/outbound/{messageId}/status",
       "operationId": "setTestingCloudOutboundStatus",
-      "fingerprint": "81f241a553ef1255e00cd3af207edba0cfa86f615a166388217e52b57272b96e",
+      "fingerprint": "3fdbe1a253f9c0a42223e85ac4472b4646440cb132dff6210a1fdae023f23cd7",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.setCloudOutboundStatus"
@@ -6392,7 +6392,7 @@
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/events",
       "operationId": "triggerTestEvent",
-      "fingerprint": "2c665243e3f76cb837495ecb6c2cea812d213e0a4dfadc81454d552c9a705ce1",
+      "fingerprint": "77706650cf51300f6659611d3579ef758c763bc76abf7563d4412336fad51d89",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.triggerEvent"
@@ -6423,7 +6423,7 @@
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/devices/{deviceId}/unlink",
       "operationId": "unlinkTestingPhoneDevice",
-      "fingerprint": "a949edb488c92ab0c7214e34a91527dda7eab805afd78458655416d7c46fe1ea",
+      "fingerprint": "83a063f8db389bb881d2e6b429b924ecf5774a58852c0efc7213be369fc9e2bd",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.unlinkPhoneDevice"
@@ -6454,7 +6454,7 @@
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/messages",
       "operationId": "sendTestingPhoneMessage",
-      "fingerprint": "e981c721d944924d77dd917902a64f3892bacec853220cf1dc7b0216ae37f550",
+      "fingerprint": "a1576f690740313698042ff5cecabac20e68ac087076417d59f85c8ec22c212e",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.sendPhoneMessage"
@@ -6485,7 +6485,7 @@
       "method": "POST",
       "path": "/messaging/testing/projects/{projectId}/scenarios/history-fixtures",
       "operationId": "createTestingHistoryFixture",
-      "fingerprint": "2ce7b8bbc16d8b73b8e5589f20805150b728bb142b2e3a96335f545ed005a541",
+      "fingerprint": "efb760c9e86da95b44c6af9404eb043230f6a9baf03c617e0a6067d4f92f277c",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.createHistoryFixture"
@@ -6516,7 +6516,7 @@
       "method": "POST",
       "path": "/messaging/voip/call-links",
       "operationId": "voipCreateCallLink",
-      "fingerprint": "b8c860a2ab057081ed935d826390baffa4cae9bd58b5da1f79ab1b44b4f76358",
+      "fingerprint": "b5c48cb80d35316eb71098fdd8e94454f3c5643613e3ade3d6d4f457176004a8",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.createCallLink"
@@ -6547,7 +6547,7 @@
       "method": "POST",
       "path": "/messaging/voip/call-links/preview",
       "operationId": "voipPreviewCallLink",
-      "fingerprint": "21ce0d1e673332a0cfb597a7061a2eec185c649f1d2cac331d85c58df3d2d480",
+      "fingerprint": "def98110ac59ec4efdb5d931d4b6f63acbe91d6a236fbc28b7e492926bef5ba4",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.previewCallLink"
@@ -6578,7 +6578,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls",
       "operationId": "voipPlaceCall",
-      "fingerprint": "6fd2f64dfb9f382cd8b64939ec8c887fe8ca9cbc18d061b962f7734c168065a0",
+      "fingerprint": "26d0b1f7eff92229af5db8f3f0b6b7aa91b019a167dbed14fb2eb40fe76aecbc",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.place"
@@ -6609,7 +6609,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/accept",
       "operationId": "voipAcceptCall",
-      "fingerprint": "2d037219df27d5541dee27d2f5409d7f13a78e9f6de8422255ce452764e12680",
+      "fingerprint": "fd317123b6c3722211a844d7a067e0d5800f6dd75592a2709588fcd4df561e6d",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.accept"
@@ -6640,7 +6640,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/candidate",
       "operationId": "voipCandidate",
-      "fingerprint": "f7aa4249fbe845662f5e6609586bf4de7cbb3104f1e901c25c89df4c33870f7c",
+      "fingerprint": "305ef54fb70d0c7c6e82cc9360cfdd2034b55b1ef5932c37f4021fe87d514122",
       "typescript": {
         "status": "excluded",
         "reason": "used internally by the Calls SDK; not part of the public API"
@@ -6674,7 +6674,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/hand",
       "operationId": "setCallHandRaised",
-      "fingerprint": "e6da6037e0f0b507e9d5ae1620d6f0fab45c26be463e5db8f5d3f17af5b8f277",
+      "fingerprint": "8234e2067fc629b2883c0d3998cf3bf83512f354e72a9976eae8080ee74e7106",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.setHandRaised"
@@ -6705,7 +6705,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/leave",
       "operationId": "voipLeaveCall",
-      "fingerprint": "e8afbba7578d7c645ae5566137c6d6b80dd7923a6ed12b38d5c57327d1a0bc45",
+      "fingerprint": "c24ca2c18d5f1b6818ad42a56bfe7f457769d6bfece161808e5398896c51ab5c",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.leave"
@@ -6736,7 +6736,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/offer",
       "operationId": "voipOffer",
-      "fingerprint": "ffb5e621cb8b245e9aeaec3f73e1fddd66b29c135af7d5a0c8bfd8833256ec12",
+      "fingerprint": "50e6b939d6113f78a4340eae73b56440d993db49af4a0007fa6e109fc361b5f5",
       "typescript": {
         "status": "excluded",
         "reason": "used internally by the Calls SDK; not part of the public API"
@@ -6770,7 +6770,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/participants",
       "operationId": "voipAddParticipant",
-      "fingerprint": "9a8ff48748773869dd9dbb0947ca5b7fc110428f3b3d03bf8ca5f70f20f5f7e4",
+      "fingerprint": "146b79d3f9487d61ead38346acb7363ec70eba8807ce12e190d88f32d08a7b67",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.addParticipant"
@@ -6801,7 +6801,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/participants/ring",
       "operationId": "voipRingParticipant",
-      "fingerprint": "8148c117df7ef223ae27530c229f7d0f06aa1df759688b48096140581481f43b",
+      "fingerprint": "14190cf6dfe082c040a80eb8b1cc869a88a98780c602a5918ebcd1829d5472ae",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.ringParticipant"
@@ -6832,7 +6832,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/reaction",
       "operationId": "sendCallReaction",
-      "fingerprint": "daac83cff1b5b8c1d77dd7e97b0f0dee2de25d7e16cba277042dc917c2ce759b",
+      "fingerprint": "54f30f86ff5d88d2303e0106d8e6ffbfb10a0fda99d18869e553859ea53402e6",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.sendReaction"
@@ -6863,7 +6863,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/reject",
       "operationId": "voipRejectCall",
-      "fingerprint": "c358b6954b8fa8513f629a8c77ee96680005827f9d546293cdcbe3193d22a718",
+      "fingerprint": "a20c39a4e4822b25095cc5f613ab1cd2afae3ab18da818731dcfdb84c7c662e1",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.reject"
@@ -6894,7 +6894,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/renegotiate",
       "operationId": "voipRenegotiate",
-      "fingerprint": "5e2b0f3b10964b8fc1f5702f750987ab35c5e918dd3128ae3d85faadf5d29a13",
+      "fingerprint": "3045c8413926c07b800a34086d749854e1ef7e801618d0f10875ad1ff2a9f069",
       "typescript": {
         "status": "excluded",
         "reason": "used internally by the Calls SDK; not part of the public API"
@@ -6928,7 +6928,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/reports",
       "operationId": "voipReportCallDiagnostics",
-      "fingerprint": "700fd73d26a2c912cbf5217c227ecb51804c1b4d1cd877934c863803312b0d5d",
+      "fingerprint": "a310008a0e0adb6c5b278ab7cb5d67c801b4a5f13089e1f183d247c0c228d7b0",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.report"
@@ -6959,7 +6959,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/{id}/waiting-room",
       "operationId": "controlCallWaitingRoom",
-      "fingerprint": "873e324947903434d76c65cb52e96ad98e5d022662bfc93290ca14e7a51bdb4b",
+      "fingerprint": "12c5f54346dc33aa0e0ea26c78c1f6906964b056a9775ac133c02b9b90272a34",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.moderateWaitingRoom"
@@ -6990,7 +6990,7 @@
       "method": "POST",
       "path": "/messaging/voip/calls/check",
       "operationId": "checkCall",
-      "fingerprint": "73b8a52ed8fdc4203e67363e664cc788f331cc9d2a71d3a0cc3db222baa7b1fa",
+      "fingerprint": "15405841ef30e20034c951b98f5ab3b454ea9c8a706407af438fe735aad66cb7",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.check"
@@ -7021,7 +7021,7 @@
       "method": "POST",
       "path": "/messaging/webhooks",
       "operationId": "createWebhook",
-      "fingerprint": "063b3aaa321e5f113568427062d94ac39f7ba2b7917f26cd3591f5712d4aa159",
+      "fingerprint": "71640fde05136a6b417c514d0602bfad2ecd441d8b0cee74133adba589ecc596",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.webhooks.create"
@@ -7472,7 +7472,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/business/compliance",
       "operationId": "setBusinessMerchantCompliance",
-      "fingerprint": "c2bd6ab7f929347a4167809c8faae8d44f3cf0634a1497331f6be9b5e4823877",
+      "fingerprint": "aedb5a9948feafca62a000eb460129ed8e0cc278eec3ed13ba80e8217b997228",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.setMerchantCompliance"
@@ -7503,7 +7503,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/business/products/{productId}",
       "operationId": "updateBusinessProduct",
-      "fingerprint": "4b2216d6baa56dde56f8ba0ff5928cf6eb2db2fc4cc5540228296b2496814d6e",
+      "fingerprint": "7b7363fb4a9252713bc27c76f2b06f11515a4bf3b7d4430666c83a19ba68e8c9",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.updateProduct"
@@ -7534,7 +7534,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/business/profile/cover-photo",
       "operationId": "setBusinessCoverPhoto",
-      "fingerprint": "ce0b89d48c8b53fb9f348ffc5ba18584b630f1594fae1b4a074fc1a0d7154f72",
+      "fingerprint": "8fefa45e886709a2b357496779a01aae7829cf1dc31782cade2085ff547a0dbe",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.business.setCoverPhoto"
@@ -7565,7 +7565,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/business/quick-replies/{quickReplyId}",
       "operationId": "setBusinessQuickReply",
-      "fingerprint": "b9b91b1c2abb4df0e245adad98b32228aa8b780e42a6e2d404ad44faba58f474",
+      "fingerprint": "2c17154d5957cbd6ba55989df5861ad26343b1128be30a4583b67cd256fc5da7",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.quickReplies.replace"
@@ -7596,7 +7596,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/chats/{conversation}/disappearing",
       "operationId": "setChatDisappearingTimer",
-      "fingerprint": "ffc53354607e998c91a19b0e3374a81eb6312a18c3c7cb97ed569c2403bd8027",
+      "fingerprint": "7141d4994c91d66cb247d0f6b224b773d622a6798ca671e2577c6849e8d60626",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.chats.setDisappearingTimer"
@@ -7627,7 +7627,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/chats/{conversation}/messages/{messageId}",
       "operationId": "editMessage",
-      "fingerprint": "784a11bdc5ec6751fe15ae0952ef9439eee17d1e93213e703b019b86ea5ec7b7",
+      "fingerprint": "6897c0f88e46988979c3b9f84348b2a225f48ed0abd9024cf0c1bade92290a05",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.chats.editMessage"
@@ -7658,7 +7658,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/groups/{id}/description",
       "operationId": "setGroupDescription",
-      "fingerprint": "162c83f36d052f5e1e28adcbe39616383a31727769dcce15de44355473c0983e",
+      "fingerprint": "662e42f0399fb99ada12be466f2bc81080bd1111aa86343439e801be8e0d44e2",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.setDescription"
@@ -7689,7 +7689,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/groups/{id}/picture",
       "operationId": "setGroupPicture",
-      "fingerprint": "a54b14113e6611b6e6eb509cd62766d24c37480fa8636f4e407463ab8d9e1881",
+      "fingerprint": "ce545943fb090831f59fa30d0823c5e9f16a3bab3a35e208ec6687b12e71f3ce",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.setPicture"
@@ -7720,7 +7720,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/groups/{id}/settings/info-edit",
       "operationId": "setGroupInfoEditing",
-      "fingerprint": "99803f325af9f10993d61fa7cd1e1e9ebe8085c7dcb8dc8654086c615908bc23",
+      "fingerprint": "87034d238ddee9737de743ed0c2bcbc44df09191db8600cbef5adaadb238c14d",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.setInfoEditing"
@@ -7751,7 +7751,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/groups/{id}/settings/join-approval",
       "operationId": "setGroupJoinApproval",
-      "fingerprint": "ce58bb89fa9b418676cd281f3a1e8f15f5394c7fd6a5a41bdae1270e69e648f8",
+      "fingerprint": "648053e461cb1e2182356624b4838f57e5acac299df36bd8ec3605355e08b426",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.setJoinApproval"
@@ -7782,7 +7782,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/groups/{id}/settings/member-add",
       "operationId": "setGroupMemberAddMode",
-      "fingerprint": "b86efe7f45252e2c3782cf95a442bbb746142b6b26f4594b46503f31871503dc",
+      "fingerprint": "55d6ccc5bdd12e084aec957c9d1917901dce78cda4238096c56b122ec38e0c6a",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.setMemberAddMode"
@@ -7813,7 +7813,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/groups/{id}/settings/messages",
       "operationId": "setGroupMessaging",
-      "fingerprint": "c405d606a93d06d13bbf024d5f46094b4ee082e34ba452e1db51f61db199ff5f",
+      "fingerprint": "33bec126950d0ce1036a009e01f0a5b20ebab7399c739f5a89e6d876469d5447",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.setMessaging"
@@ -7844,7 +7844,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/groups/{id}/subject",
       "operationId": "setGroupSubject",
-      "fingerprint": "8cab02e978457003952a32b7ca7358f0ffd264bb9ce99860f42bc3d6ab04d50e",
+      "fingerprint": "71a092bb06a24673f64baeb5544b3dcfabdadcc68307c235248213435b31f441",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.groups.setSubject"
@@ -7875,7 +7875,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/hybrid-link",
       "operationId": "setHybridLinkPaused",
-      "fingerprint": "ec43e65eadec4d1dca5f932dbbee7fb2a3905b7e02662907a44cdc6a47f12245",
+      "fingerprint": "caf9c68f48c36b8572753c50c5f39a52e2fdb1432d6e25ccc6ff94db40daf295",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.hybridLink.setPaused"
@@ -7906,7 +7906,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/labels/{labelId}",
       "operationId": "updateLabel",
-      "fingerprint": "fe3f206516d009c707ba84f45f79683ad652806e2c95120ecf5967f9c8cb540b",
+      "fingerprint": "661e0d61fedd796c5072d1c34e48989125d032d54bfefb2c09b35481e03962d5",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.labels.update"
@@ -7937,7 +7937,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/labels/chats/{conversation}",
       "operationId": "setChatLabels",
-      "fingerprint": "0bf778ce5a1922a9d15b733e87934b05d290a465b8b441962ca01cfc640265bd",
+      "fingerprint": "4bb887aacf95f111d0a8e4f1f9ce7a7a7d90445f168b8de394087a00b64d523a",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.labels.replaceForChat"
@@ -7968,7 +7968,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/official-groups/{group}/picture",
       "operationId": "setOfficialGroupPicture",
-      "fingerprint": "4f8e3af9c4cfa21ede9a94f9b7c4e3664acc15a8e9aef7c7411dca27cdb7af92",
+      "fingerprint": "d3149e65d13ce00a4638a9b267772ae21dedc9aeba45dc8106c1365a888cf97e",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.officialGroups.setPicture"
@@ -7999,7 +7999,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/phone/account-mode",
       "operationId": "setTestingAccountModeDeprecated",
-      "fingerprint": "e99cd3388e7b74c9fa587f690e1e98799df13098c1ad02141702a5b85f721554",
+      "fingerprint": "6488e79249b4c843a571b0b879718982c350cafb4a2441957baf09d42b63558f",
       "typescript": {
         "status": "excluded",
         "reason": "Deprecated alias. SDKs call the project-scoped /messaging/testing route."
@@ -8030,7 +8030,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/privacy/{setting}",
       "operationId": "setPrivacySetting",
-      "fingerprint": "791da42fa802b29be0225095f02ef8fda68a905e20fb23d9a0af1eef4396af29",
+      "fingerprint": "9b34249f5a817d5c31b5b8c7fa4340ebb2956385f9272d916df493602eee5fbe",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.privacy.set"
@@ -8061,7 +8061,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/privacy/disappearing/default",
       "operationId": "setDefaultDisappearingTimer",
-      "fingerprint": "9b57db4ff4bfc136fe316aeb0c914e9f6ffaf66321c954db86cf9e71b2d4820e",
+      "fingerprint": "ed956186171b43c97bebb815fc0ecc5334eb82bf4c2c275b05e016d42034210f",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.privacy.setDefaultDisappearingTimer"
@@ -8092,7 +8092,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/profile/name",
       "operationId": "setProfileName",
-      "fingerprint": "209346ba6ebf46641194177029d552956ded6eb68b7dbd89c215d1e747b2bdef",
+      "fingerprint": "138d8042c00250e7c2959166e6a9532b92523c7d58c41e3101911a76a57bc9f1",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.profile.setName"
@@ -8123,7 +8123,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/profile/picture",
       "operationId": "setProfilePicture",
-      "fingerprint": "b0d7a17d9be3051029af5bf2d929b7443cd6a67a7e698bb019d53ac2128799e3",
+      "fingerprint": "af8da473bcccb2181d7d1f1f7ed037b6c7a1adaa57da5295c72b4e37b8ef31f1",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.profile.setPicture"
@@ -8154,7 +8154,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/profile/status",
       "operationId": "setProfileStatus",
-      "fingerprint": "18d7c6536c4ea306cdad7fc7d92ff3a77091a136fca4a7e969e7661fa05736fe",
+      "fingerprint": "d8b523ddb87dd6dcdeb7587b409dd921372e96d725d0745f0284a6e9119eea98",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.profile.setStatus"
@@ -8185,7 +8185,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/safe-mode",
       "operationId": "updateConnectionSafeMode",
-      "fingerprint": "70bc4c7e104591bc109d31857cecb3349d67232d0e3522d304fb3fb4c45f045e",
+      "fingerprint": "412e894037bade8c44b0ec1c89139b28bc0edf78294337f9e469bebad92f5611",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.banSafe.updateConnectionSafeMode"
@@ -8216,7 +8216,7 @@
       "method": "PUT",
       "path": "/messaging/{connection}/stickers/favorite",
       "operationId": "setStickerFavorite",
-      "fingerprint": "70c97bd9919857a0c12024da39b9cb44332eafd5dc59cd8637013365421a23f0",
+      "fingerprint": "644a1019795f0ce71ddeb33d98f8831f09338f328240d8c0cdeaca18a35c91af",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.stickers.setFavorite"
@@ -8247,7 +8247,7 @@
       "method": "PUT",
       "path": "/messaging/projects/{projectId}/health-policy",
       "operationId": "updateProjectHealthPolicy",
-      "fingerprint": "738b9a41fdd19818e7458d71040b226677d4d06dd4b0b041d583c5a414da56d2",
+      "fingerprint": "7f3d35b343dccae9efa79e47b6dc5c4b00c3fa544e24afac18917a8c3bab610e",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.banSafe.updateProjectHealthPolicy"
@@ -8278,7 +8278,7 @@
       "method": "PUT",
       "path": "/messaging/projects/{projectId}/insurance-evidence",
       "operationId": "updateProjectInsuranceEvidence",
-      "fingerprint": "792d19b013f6c1633003a7a3046b6769bc66195dcbdc5f25c2ecde0d1fe12336",
+      "fingerprint": "954cc1e6e89a8393512e71eb9d1ee25da209da0f2e6b10bf155208b5976fcdb8",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.banSafe.updateProjectInsuranceEvidence"
@@ -8309,7 +8309,7 @@
       "method": "PUT",
       "path": "/messaging/projects/{projectId}/safe-mode",
       "operationId": "updateProjectSafeMode",
-      "fingerprint": "b2a862562737e2764529f7e63b7feb547d0528b2e75f3f81b611a2331ee84fef",
+      "fingerprint": "577bf8f88e27968b772abe4b6f2bbe2976da58cb46dc576f1cb163a3bda67052",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.banSafe.updateProjectSafeMode"
@@ -8340,7 +8340,7 @@
       "method": "PUT",
       "path": "/messaging/projects/{projectId}/warmup-plan",
       "operationId": "updateProjectWarmupPlan",
-      "fingerprint": "93ab2b1b82a28cc4542633e2438e76c2538ca48e7000a5549a5abf8dc8830d92",
+      "fingerprint": "ed9862aa6afef413a1cb8bb258d4c2fe09c4edfb99a89b390fe622fed6ddf863",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.banSafe.updateProjectWarmupPlan"
@@ -8371,7 +8371,7 @@
       "method": "PUT",
       "path": "/messaging/projects/{projectSlug}/campaigns/{id}/reply-flow",
       "operationId": "setCampaignReplyFlow",
-      "fingerprint": "c975abde55791bac1f57a000cc2a02dfe7d07de0a3d51c236b9ff39839c8941e",
+      "fingerprint": "17fbbed0c70245ed24344d0b6ff0149931d90b16c4eb66cb8832d88b1582be86",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.campaigns.setReplyFlow"
@@ -8402,7 +8402,7 @@
       "method": "PUT",
       "path": "/messaging/routing/hybrid",
       "operationId": "setHybridRoutingPolicy",
-      "fingerprint": "565f423fae5c78bfb31212539308f0bedab8745e78fcf731610d5cbcf667eb55",
+      "fingerprint": "0471a6294f297e7e7e822e7d12b9be53f0e55fad2b5b2034ca27b840acec8732",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.hybridLink.setPolicy"
@@ -8433,7 +8433,7 @@
       "method": "PUT",
       "path": "/messaging/testing/projects/{projectId}/connections/{connection}/phone/account-mode",
       "operationId": "setTestingAccountMode",
-      "fingerprint": "5d417bb1bc6b46c1de5b86b29ae73b1d5e7400f60df1cef3745d62816ee3590b",
+      "fingerprint": "e9babb07136452cbe729d47b1ae3b797d67ed7c38c3271ea1e5bea464cc6c98c",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.testing.setAccountMode"
@@ -8464,7 +8464,7 @@
       "method": "PUT",
       "path": "/messaging/webhooks/{id}",
       "operationId": "updateWebhook",
-      "fingerprint": "d4ccaef6e78b1cf1be18ae3fc4475009e0b3ebb91c14f10589d289bc68d58bfe",
+      "fingerprint": "f7abcfe2191d6e7227a2b48dfce093f815d315cae6dea8562341dc8e257bd246",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.webhooks.update"
@@ -9201,7 +9201,7 @@
       "method": "DELETE",
       "path": "/platform/call-opt-outs/{optOutId}",
       "operationId": "deleteCallOptOut",
-      "fingerprint": "bb2003715640429c7e7d41724de27d0e090855ee25cde3e24cc1e305de3de09d",
+      "fingerprint": "48757e27574eda0e437df4c00c1fda715924860e695d04500b1369f19dd8668a",
       "typescript": {
         "status": "covered",
         "method": "Client.callOptOuts.delete"
@@ -9263,7 +9263,7 @@
       "method": "DELETE",
       "path": "/platform/connections/{connection}/client-rules",
       "operationId": "deleteClientRules",
-      "fingerprint": "aa1dab7d797e13a324bb530a6e533294a70aba011736f1d4cf1a47bf818cbfe4",
+      "fingerprint": "57fafc2b4963ad3f058a8b0974fca10107d5cc49a73a1b399c18346f11b9f7ec",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.clientTokens.deleteRules"
@@ -9542,7 +9542,7 @@
       "method": "DELETE",
       "path": "/platform/projects/{projectId}",
       "operationId": "deleteProject",
-      "fingerprint": "c0b6b95c2210b10394e263e55074abd788e7475146fbf2f70c5df68eb88e58cf",
+      "fingerprint": "a6a7d4f328c5246ddc3aa787b6d5f9f45d3a0cc01c8604fd761ab32b92da0388",
       "typescript": {
         "status": "covered",
         "method": "Client.projects.delete"
@@ -9604,7 +9604,7 @@
       "method": "DELETE",
       "path": "/platform/quicklinks/{id}",
       "operationId": "cancelQuickLink",
-      "fingerprint": "b165dbed765c581a8f5a193ad285079b0a27691d662318a0e3a7780973a988ed",
+      "fingerprint": "dbae1e8e530f74d9fa5113fe6784fc1e6c5e0903dcab62bcfc0ca2822eb229f2",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.quickLinks.cancel"
@@ -9635,7 +9635,7 @@
       "method": "DELETE",
       "path": "/platform/sip-trunks/{trunkId}",
       "operationId": "deleteSipTrunk",
-      "fingerprint": "2ce991bbcefd47d58094fbe585803d547dffcfd0224bacc2378c045a2caea5a3",
+      "fingerprint": "e8d5496617243fed07aa8ae43785333f490f49ddb8b5fed2777f552585738f19",
       "typescript": {
         "status": "covered",
         "method": "Client.sipTrunks.delete"
@@ -9701,7 +9701,7 @@
       "method": "DELETE",
       "path": "/platform/voice/audio/{assetId}",
       "operationId": "deleteVoiceAudio",
-      "fingerprint": "7001dddfe93c3e5956e7fe9c0fb471ee8052297bd960e7e4b3304e809e2cf44e",
+      "fingerprint": "6b63e488049983652258d7baf1760f31c7761093e363adda907dbca5459ee47b",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.audio.delete"
@@ -9732,7 +9732,7 @@
       "method": "DELETE",
       "path": "/platform/voice/provider-credentials/{credentialId}",
       "operationId": "deleteVoiceProviderCredential",
-      "fingerprint": "6e7c2645464958365a46eee1c8511807eefa77295c1d2f17db324da61cd77bf7",
+      "fingerprint": "19c0f7e17f1e23f4ce9bd6f60ad61f91d9a9801c62833083f23f957cb55b1747",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.providerCredentials.delete"
@@ -9862,7 +9862,7 @@
       "method": "GET",
       "path": "/api/account/feature-terms",
       "operationId": "accountListFeatureTerms",
-      "fingerprint": "67e9d7720d8e31250a0f04aec555cda6abcc1f139d4ecc8dedf743f306827105",
+      "fingerprint": "dcce2c98307521e552db6328c8dca798f65a21528b1cc179c7ddb1db598637be",
       "typescript": {
         "status": "excluded",
         "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
@@ -11580,7 +11580,7 @@
       "method": "GET",
       "path": "/platform/analytics/metrics",
       "operationId": "exportWhatsAppAnalyticsMetrics",
-      "fingerprint": "c65870bff1f11c827698572ef378a0ba8cc97801347a668557f913baecffa947",
+      "fingerprint": "1505cedcc373eaa55069a1a6ec6422935c8910f4bdd369bcb3d513fc632a97ac",
       "typescript": {
         "status": "covered",
         "method": "Client.analytics.metrics"
@@ -12636,7 +12636,7 @@
       "method": "GET",
       "path": "/platform/call-opt-outs",
       "operationId": "listCallOptOuts",
-      "fingerprint": "5245fb35180ddfded8b90585e82c997afebd6d5c43831feb79ff13dad41d396b",
+      "fingerprint": "ea2ed66ac84f6d13bfa93623edf67d4e303e14d95932f3aae06292260438395a",
       "typescript": {
         "status": "covered",
         "method": "Client.callOptOuts.list"
@@ -12667,7 +12667,7 @@
       "method": "GET",
       "path": "/platform/call-policy",
       "operationId": "getCallPolicy",
-      "fingerprint": "3224ada58e1cb9a6a9ab547fe647cf222f6793b3da5bf6ef2f9c4fda1aa66035",
+      "fingerprint": "a2811fa3e6c3e087cd32fbda166e1012adb5b773e2b49619d5f95a5749d0e28f",
       "typescript": {
         "status": "covered",
         "method": "Client.callPolicy.retrieve"
@@ -12698,7 +12698,7 @@
       "method": "GET",
       "path": "/platform/call-retention",
       "operationId": "getCallRetention",
-      "fingerprint": "f07c9fbde21bb53c478e5f04672181a028b60cb5da4a85fcd8e94de3bf5673f5",
+      "fingerprint": "8f04442f52938d61e7d48291f692dd62f4105f4640c177dc78dac9cd17436bf1",
       "typescript": {
         "status": "covered",
         "method": "Client.callRetention.retrieve"
@@ -12791,7 +12791,7 @@
       "method": "GET",
       "path": "/platform/calls/export",
       "operationId": "exportCallRecords",
-      "fingerprint": "8dc4e4b4b30b830bad69b8086d432c5801e4a7e7c56333c49480d867e5aa9dc6",
+      "fingerprint": "c0c0032854e4b564d2ce4383e337d4dd4e5b61826fd55c3e1706956d7f5c60ba",
       "typescript": {
         "status": "covered",
         "method": "Client.calls.export"
@@ -13287,7 +13287,7 @@
       "method": "GET",
       "path": "/platform/connections/{connection}/call-settings",
       "operationId": "getCallSettings",
-      "fingerprint": "1477f4d55e58950e9292ec88e2990f566d6aecc7fa7f172de18d40ab1c75fc46",
+      "fingerprint": "ab4714f8fe9f9a09bf480a1ffa739bd4cf8b359e6c83de48d8429ec79435d95f",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.retrieveCallSettings"
@@ -13318,7 +13318,7 @@
       "method": "GET",
       "path": "/platform/connections/{connection}/client-rules",
       "operationId": "getClientRules",
-      "fingerprint": "61f09a74cb5fcc568c2c4a830cd5b2097efa305def77639676fbc860c5895c66",
+      "fingerprint": "92a21df2426f4fc90460206306e3905a71a05be99ce05bd6e430c00f0aceb178",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.clientTokens.retrieveRules"
@@ -13349,7 +13349,7 @@
       "method": "GET",
       "path": "/platform/connections/{connectionId}",
       "operationId": "getConnection",
-      "fingerprint": "024f6e6563c31d61fa104ef794a95a79dfaea42747badd6068f92a1d1201093f",
+      "fingerprint": "37d4903e29ba35cee35f1568e7a342157497db62490cfe8903f109b97ff71cef",
       "typescript": {
         "status": "covered",
         "method": "Client.connections.retrieve",
@@ -13412,7 +13412,7 @@
       "method": "GET",
       "path": "/platform/connections/{connectionId}/me",
       "operationId": "getConnectionAccount",
-      "fingerprint": "e998fbb7119f5f66932d8047e955ee20d3446d2b18ce9a28658a0ee4a26dbc6c",
+      "fingerprint": "e0bd0e33cec5136f5d2fb7fdb87cf7ff3ef3adaeb3d3ce2d7084b2f85004c62a",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.connections.account"
@@ -13660,7 +13660,7 @@
       "method": "GET",
       "path": "/platform/data/exports",
       "operationId": "listTeamDataExports",
-      "fingerprint": "17bbddcf7e36e420391bb590773a01230c45385903c18b1d20309519ee9b8d4f",
+      "fingerprint": "2f917bfcfbaeeeca3d651e64a8c722981ca82de355ef1799582cef00d3269a86",
       "typescript": {
         "status": "excluded",
         "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
@@ -13697,7 +13697,7 @@
       "method": "GET",
       "path": "/platform/data/exports/{exportId}",
       "operationId": "getTeamDataExport",
-      "fingerprint": "206c4d1ed645684cab1c2cca59a003868cd0a6b498d60b81a37e248ad96a1724",
+      "fingerprint": "446f196720c585f156cb6aa8950539aea6a3ebffb610892e90f139e2a8c0f79f",
       "typescript": {
         "status": "excluded",
         "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
@@ -13734,7 +13734,7 @@
       "method": "GET",
       "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
       "operationId": "downloadTeamDataExportPart",
-      "fingerprint": "f606083ff0b8af3263b6024271ed84158c03dd761da24ad156c0dd8f5480b6db",
+      "fingerprint": "f8d762961b438b3540efd00adc36974477b08e3141e60a6842d1baa9c8dca7eb",
       "typescript": {
         "status": "excluded",
         "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
@@ -13771,7 +13771,7 @@
       "method": "GET",
       "path": "/platform/data/inventory",
       "operationId": "getTeamDataInventory",
-      "fingerprint": "162852c17612aecb8f47e11e7157db28b3bde432a055ae394f98286f0be8f2f6",
+      "fingerprint": "6f4657a5297cfa729b8245b5159c50aff072a1eb066b1019f45a20bb3d9d1bdb",
       "typescript": {
         "status": "excluded",
         "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
@@ -13808,7 +13808,7 @@
       "method": "GET",
       "path": "/platform/data/requests",
       "operationId": "listTeamDataRightsRequests",
-      "fingerprint": "7d68fb730b4ad5a27fdd47cb6522c08ed36da4f0491cd387f63fd4211a09d2e3",
+      "fingerprint": "14396bdea3d3639d6b6cfc6c93703eb6f8f82146ed3c5059911bfef92273be09",
       "typescript": {
         "status": "excluded",
         "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
@@ -13907,7 +13907,7 @@
       "method": "GET",
       "path": "/platform/feature-terms",
       "operationId": "listFeatureTerms",
-      "fingerprint": "3363e602793570dd788312e0202c9e9e2eb2e9165a0e43b023d6b6b51093a41d",
+      "fingerprint": "1093455216114e30907df693c26c46a72361f2afe0e68813ca4c6c086567ae4c",
       "typescript": {
         "status": "covered",
         "method": "Client.featureTerms.list"
@@ -14465,7 +14465,7 @@
       "method": "GET",
       "path": "/platform/operations",
       "operationId": "listPlatformOperations",
-      "fingerprint": "4066b3a1b334acc69bac874df67e75b624db873ba91f5abeb9d37d8b246d06ce",
+      "fingerprint": "8389f8c630b294e2017763bd908b3093943a0f0c5eb1d97a69da5e7ff20d4774",
       "typescript": {
         "status": "covered",
         "method": "Client.operations.list"
@@ -14496,7 +14496,7 @@
       "method": "GET",
       "path": "/platform/operations/{operationId}",
       "operationId": "getPlatformOperation",
-      "fingerprint": "a5f6c4dea9f1350bf143527f3fd4e9baa5f65dc4335fd898179fd47b9b25fc0e",
+      "fingerprint": "572a14511af13eb5c03a79bdba4af0ab39723e9d90210164608d8c8fd9f86f4e",
       "typescript": {
         "status": "covered",
         "method": "Client.operations.get"
@@ -14744,7 +14744,7 @@
       "method": "GET",
       "path": "/platform/projects/{projectId}/analytics/metrics",
       "operationId": "exportProjectWhatsAppAnalyticsMetrics",
-      "fingerprint": "9e95b7dd2c4ef1786aff147ec5a04c0fb7a11f67c45dabeafcf8a734c2ee037b",
+      "fingerprint": "36c70ca07a627d8e4766652f982cb86a976a62bdfb4eaf538dd79b1628d393fa",
       "typescript": {
         "status": "covered",
         "method": "Client.analytics.metrics"
@@ -14899,7 +14899,7 @@
       "method": "GET",
       "path": "/platform/projects/{projectId}/events/stream",
       "operationId": "streamProjectEvents",
-      "fingerprint": "6b06a6ba86767d550c77b6debfa8fecb472d7d243aabe3c24c299be0fc0fc6c1",
+      "fingerprint": "c24a72a5299efa7ad1e16ee8322c5b2929552e2ae86d30a04e4abd54dbdbb209",
       "typescript": {
         "status": "covered",
         "method": "Client.events.stream"
@@ -15023,7 +15023,7 @@
       "method": "GET",
       "path": "/platform/projects/{projectId}/operations",
       "operationId": "listProjectOperations",
-      "fingerprint": "59c2d19e5bcadd485a3e40ed4eb05585675b5dceb11abd1febf1214e7376e08f",
+      "fingerprint": "a0cee2404e154a5d3b8149279f6106bddd1ecdd13589548eed5c2f8b1dac1012",
       "typescript": {
         "status": "covered",
         "method": "Client.project(projectId).operations.list"
@@ -15054,7 +15054,7 @@
       "method": "GET",
       "path": "/platform/projects/{projectId}/operations/{operationId}",
       "operationId": "getProjectOperation",
-      "fingerprint": "3f61b8174b4f34c6497713204526acb972dc54fdddbd1d446d70b3dda428dce6",
+      "fingerprint": "c5684c287c4afd816f26153713d6b5829162f122462c972a7d3887ae311272d6",
       "typescript": {
         "status": "covered",
         "method": "Client.project(projectId).operations.get"
@@ -15457,7 +15457,7 @@
       "method": "GET",
       "path": "/platform/quicklinks/{id}",
       "operationId": "getQuickLink",
-      "fingerprint": "9d4cee0fdc3e056ea3bb6a74f2ac02f316a5a1ab62f2b8f7676d49bb22476073",
+      "fingerprint": "ceb116fc7ea86e9b27da00546422134211e221505454fdb723ce71ba1931f098",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.quickLinks.retrieve"
@@ -15488,7 +15488,7 @@
       "method": "GET",
       "path": "/platform/quicklinks/availability",
       "operationId": "getHybridQuickLinkAvailability",
-      "fingerprint": "6e3930d1f8ed282521a5e68bd38c301da125abff021d4847ed363e3f97b6aafe",
+      "fingerprint": "5b611fc54bf11fd9bcd4c06febdde346a0dfb8695aee6dd129282b511c132bb5",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.quickLinks.availability"
@@ -15519,7 +15519,7 @@
       "method": "GET",
       "path": "/platform/sip-trunks",
       "operationId": "listSipTrunks",
-      "fingerprint": "2a4d0cba2b7f268ce86118df1eccbb295492d175518f4268b9b92dcf71bd6b5f",
+      "fingerprint": "709cbd985430e40906a378b51c4fedf311b9a39b94fc674144b2e2d21b9bde37",
       "typescript": {
         "status": "covered",
         "method": "Client.sipTrunks.list"
@@ -15550,7 +15550,7 @@
       "method": "GET",
       "path": "/platform/sip-trunks/{trunkId}",
       "operationId": "getSipTrunk",
-      "fingerprint": "fdcdebb515fc23dac97b7da2e19ed7a576e97700c27e11ba4852470408066e68",
+      "fingerprint": "92b13ea2a8b2ceddba164cea4f2d2d107b319b2d64202ab0d81541114749600d",
       "typescript": {
         "status": "covered",
         "method": "Client.sipTrunks.retrieve"
@@ -15581,7 +15581,7 @@
       "method": "GET",
       "path": "/platform/sip/endpoint",
       "operationId": "getSipEndpoint",
-      "fingerprint": "3a986d8b9c0cb19dc07e6145ee6a698f8a8eac289027e823ca923b2dfc09d4a9",
+      "fingerprint": "9b3f52cc7ad4f0cdd229c43bd30ec33728f4d31de47e2a6adedb35fde5cea5ac",
       "typescript": {
         "status": "covered",
         "method": "Client.sipTrunks.endpoint"
@@ -15775,7 +15775,7 @@
       "method": "GET",
       "path": "/platform/voice/audio",
       "operationId": "listVoiceAudio",
-      "fingerprint": "8a44f011eb1a38c378b9b302a943edc18cf01c47193819ccbaf8c93eae5a963e",
+      "fingerprint": "f8097e67d16c4af5ec25bdf48016b96671ad3cddf8044547bd67854dd647d7ba",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.audio.list"
@@ -15806,7 +15806,7 @@
       "method": "GET",
       "path": "/platform/voice/audio/{assetId}",
       "operationId": "getVoiceAudio",
-      "fingerprint": "fe2ea0f22cf2e1a0b99215eb9f5121d4d856009cb5efbd297699bec60039f8e7",
+      "fingerprint": "117a016a7d034491a7289448507248ba5c6efc611ff42f171dab888d5a6f11fa",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.audio.retrieve"
@@ -15837,7 +15837,7 @@
       "method": "GET",
       "path": "/platform/voice/audio/{assetId}/preview",
       "operationId": "getVoiceAudioPreview",
-      "fingerprint": "3c90362ee75bfc8f170df807af8b37c6d3a4ef507600d4ccf30e156673a16e99",
+      "fingerprint": "1364b5f7815d8407ca3760e86a594eca7fcc6ea7cd252decc392db96d81fc72c",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.audio.previewUrl"
@@ -15868,7 +15868,7 @@
       "method": "GET",
       "path": "/platform/voice/provider-credentials",
       "operationId": "listVoiceProviderCredentials",
-      "fingerprint": "a2043d34e85ab295dcb006c17b97d3738de908d18dd0091464f44804ba196377",
+      "fingerprint": "aa0ffdbf7d58400749c5ca7a411563e4ab08d22acaf98acc252f68477773f5c6",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.providerCredentials.list"
@@ -15899,7 +15899,7 @@
       "method": "GET",
       "path": "/platform/voice/provider-credentials/{credentialId}",
       "operationId": "getVoiceProviderCredential",
-      "fingerprint": "af98406939f78567d28cb778ab480ff538bb8f70270d0d30b19fc0ce365d6b26",
+      "fingerprint": "44d9f499836bcfa2f026b12ba52554d18fbde47f76de1cbba6294818cd0229a0",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.providerCredentials.retrieve"
@@ -16608,7 +16608,7 @@
       "method": "PATCH",
       "path": "/platform/sip-trunks/{trunkId}",
       "operationId": "updateSipTrunk",
-      "fingerprint": "53831162a818b0f3addf9c2f6fc8d6197274d4ff307f6440bce9cb9bc29fbdd6",
+      "fingerprint": "6c8b778e245ecca95ac5472559b52e36b9792d73e3416add2a9ca589680e8c0e",
       "typescript": {
         "status": "covered",
         "method": "Client.sipTrunks.update"
@@ -16674,7 +16674,7 @@
       "method": "PATCH",
       "path": "/platform/voice/audio/{assetId}",
       "operationId": "updateVoiceAudio",
-      "fingerprint": "a9d834f093f5c4f705914d76ece77022521f521fff565137ecfea9821fcf958b",
+      "fingerprint": "28921ee20efb281762c37bed27faeb300b22aeb57bfa19664351aa0ef70fe4ba",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.audio.update"
@@ -16736,7 +16736,7 @@
       "method": "POST",
       "path": "/api/account/feature-terms/{key}/accept",
       "operationId": "accountAcceptFeatureTerms",
-      "fingerprint": "d7590edb5645cb4b16061021cc83716a42a1f85823f81231703fefd8bc2280cf",
+      "fingerprint": "34085fa779c829b0da1779dc79cd97cf70260a54a8259cbbd5f7a5943737b74e",
       "typescript": {
         "status": "excluded",
         "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
@@ -16773,7 +16773,7 @@
       "method": "POST",
       "path": "/api/account/feature-terms/{key}/withdraw",
       "operationId": "accountWithdrawFeatureTerms",
-      "fingerprint": "0f0d8b9b5fcceb9769ebe6c56ba86e9676b5902cfd32b5865d0c2c5039862704",
+      "fingerprint": "c42e72b668241f784f59adc21da4cea9ed50006761322593e3347804b303a11d",
       "typescript": {
         "status": "excluded",
         "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
@@ -18706,7 +18706,7 @@
       "method": "POST",
       "path": "/platform/call-opt-outs",
       "operationId": "createCallOptOut",
-      "fingerprint": "02e3fd6efc3095cf43d9c86348ea884efe0865be128485efca7b288273d247cb",
+      "fingerprint": "a4acfc13007fc876dff5ff5c5a5fb23d9f99d448786e4b785beb828e49856d5b",
       "typescript": {
         "status": "covered",
         "method": "Client.callOptOuts.create"
@@ -18737,7 +18737,7 @@
       "method": "POST",
       "path": "/platform/call-opt-outs/import",
       "operationId": "importCallOptOuts",
-      "fingerprint": "0996494ce08fc119e8039402a28ace6978a6c6070a37f967bdc0089e776950a9",
+      "fingerprint": "dbb5c76324b2c666da07a800d9314425f7afc0d1e26e326263dd88234f812d1d",
       "typescript": {
         "status": "covered",
         "method": "Client.callOptOuts.import"
@@ -19202,7 +19202,7 @@
       "method": "POST",
       "path": "/platform/client-tokens",
       "operationId": "mintClientToken",
-      "fingerprint": "95c43ad968aefb0cda64d5944b2b09df7327dcd348fe8edc1ae45e364f628fe9",
+      "fingerprint": "76818eb5f3de65df99602fd2e00caa5d21eacfff46630ab3ee0b1942ce86e7fb",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.clientTokens.mint"
@@ -19233,7 +19233,7 @@
       "method": "POST",
       "path": "/platform/connections/{connectionId}/handoff-ack",
       "operationId": "connectionHandoffAck",
-      "fingerprint": "80c3853b9be4e16edaabb7308c6af524111bc82daec40c0db75440c142ca57d0",
+      "fingerprint": "8add429628162fbb56181803de9b47b75cd7c3b5fb437355ec93d83dd7b3ac5b",
       "typescript": {
         "status": "excluded",
         "reason": "Encrypted connection handoff remains outside the public SDK until its dedicated security and atomicity contract is complete.",
@@ -19268,7 +19268,7 @@
       "method": "POST",
       "path": "/platform/connections/{connectionId}/handoff-import",
       "operationId": "connectionHandoffImport",
-      "fingerprint": "05ea08eb83aad768abc09861edc448e19f8da2e9be8cea16948d1d9ca3debf9c",
+      "fingerprint": "9b0f07781162713e7ed60589a9aed5a3a70004e0d1f04cafc8a3841f299be1b5",
       "typescript": {
         "status": "excluded",
         "reason": "Encrypted connection handoff remains outside the public SDK until its dedicated security and atomicity contract is complete.",
@@ -19303,7 +19303,7 @@
       "method": "POST",
       "path": "/platform/connections/{connectionId}/handoff-keys",
       "operationId": "connectionHandoffKeys",
-      "fingerprint": "6ce5fd0b4b49ad245c205ee32d8be0c73e932063d569fe3781d36677608e8d96",
+      "fingerprint": "866f9bf8fecfd886d2a10f187aef95ac418183e5825f5ab18e84812521506474",
       "typescript": {
         "status": "excluded",
         "reason": "Encrypted connection handoff remains outside the public SDK until its dedicated security and atomicity contract is complete.",
@@ -19369,7 +19369,7 @@
       "method": "POST",
       "path": "/platform/connections/{connectionId}/logout",
       "operationId": "logoutConnection",
-      "fingerprint": "6169d89d2fbaa29a10506f5e448307486ddb7ad5bc1e6292bc68ed07b26d68aa",
+      "fingerprint": "03afb74082d3ea7b615c923302fee3f2760999672820f4a238ad2016e164caea",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.connections.logout"
@@ -19400,7 +19400,7 @@
       "method": "POST",
       "path": "/platform/connections/{connectionId}/restart",
       "operationId": "restartConnection",
-      "fingerprint": "91c0b5974d2ef734d6e921369c41872232c04bc8a423a167de18083db9923927",
+      "fingerprint": "0e5aea77b1d7fa09fc60d649546092cb1411e86a8cd69e5b788be646dbc2be30",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.connections.restart"
@@ -19524,7 +19524,7 @@
       "method": "POST",
       "path": "/platform/connections/{connectionId}/upload-appstate-keys",
       "operationId": "connectionUploadAppStateKeys",
-      "fingerprint": "cebf2f7d31eef69c7461e319c7e9521ee079d56ecaa2b334c3c7d7b2ac857f9f",
+      "fingerprint": "d108ef8da65d111e40124967d1d4d397f1f3a723afadd1896cefc8de800e5a7c",
       "typescript": {
         "status": "excluded",
         "reason": "Encrypted connection handoff remains outside the public SDK until its dedicated security and atomicity contract is complete.",
@@ -19776,7 +19776,7 @@
       "method": "POST",
       "path": "/platform/data/exports",
       "operationId": "createTeamDataExport",
-      "fingerprint": "95cdb16da963c7bc8a68fe1bfb6f9c89415b93f6287c4fd474d3ff579c095c11",
+      "fingerprint": "96c005de520d94f652ef5595ac2261f2efea9a23a21eb3841cc83a5ddb662416",
       "typescript": {
         "status": "excluded",
         "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
@@ -19813,7 +19813,7 @@
       "method": "POST",
       "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
       "operationId": "issueTeamDataExportDownloadLink",
-      "fingerprint": "8bb53d821c701a16e2858d1db9ae0c91691e9a705354c9a88ebaeb45e9ab2f40",
+      "fingerprint": "63ea4b967de930234f08b6263e1b33be6d996b92fb6ddf2e5f3462a904bf832b",
       "typescript": {
         "status": "excluded",
         "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
@@ -19850,7 +19850,7 @@
       "method": "POST",
       "path": "/platform/data/requests",
       "operationId": "createTeamDataRightsRequest",
-      "fingerprint": "226a3c1b4f93e9acc45817ba71915f4c71584279c70b2b439efbae1bacc81ee3",
+      "fingerprint": "be01e2ab5d19153bbfb94ecc3ca4205bc8b4c903dea5d669429bd48bcbb43807",
       "typescript": {
         "status": "excluded",
         "reason": "Console only (owner decision 2026-12-16); the team-key route is being removed.",
@@ -19918,7 +19918,7 @@
       "method": "POST",
       "path": "/platform/feature-terms/{key}/accept",
       "operationId": "acceptFeatureTerms",
-      "fingerprint": "6e2f6c90711bc29415257ba935a6eb92c0f2edfbcf2618a412ebf82bed9da013",
+      "fingerprint": "dc504f729d14dbe0531fb345ba578d681d02eb50574a178fe26180f5bec55f89",
       "typescript": {
         "status": "covered",
         "method": "Client.featureTerms.accept"
@@ -19949,7 +19949,7 @@
       "method": "POST",
       "path": "/platform/feature-terms/{key}/withdraw",
       "operationId": "withdrawFeatureTerms",
-      "fingerprint": "62baa3166e58167bbd5803652154bafc4f5450212f719616625bf610f9804a77",
+      "fingerprint": "15039690b7d3acb0453625af3f5a9d579294aa96dea229389644a10a46e88e23",
       "typescript": {
         "status": "covered",
         "method": "Client.featureTerms.withdraw"
@@ -20383,7 +20383,7 @@
       "method": "POST",
       "path": "/platform/operations/{operationId}/cancel",
       "operationId": "cancelPlatformOperation",
-      "fingerprint": "0a39ba6ac5d6a2299dcfa61df73a98caab0df01abd2026a99ae4f9fcef03975b",
+      "fingerprint": "762de0fb6603ae7e06f341f21bf566dfae0c84446607f14543ce7676b3ac6e6e",
       "typescript": {
         "status": "covered",
         "method": "Client.operations.cancel"
@@ -20476,7 +20476,7 @@
       "method": "POST",
       "path": "/platform/projects",
       "operationId": "createProject",
-      "fingerprint": "e071637fd953c0a4845bd8844f59d19084594d402ab1a3dd10fb39bca592ba12",
+      "fingerprint": "848b5b1d669538f8bedf159392da7b7b04440687676bf66e1bf7b2d2535a2fe0",
       "typescript": {
         "status": "covered",
         "method": "Client.projects.create"
@@ -20569,7 +20569,7 @@
       "method": "POST",
       "path": "/platform/projects/{projectId}/events/stream/{streamId}/ack",
       "operationId": "acknowledgeProjectEventStream",
-      "fingerprint": "609c2767bb97951c4b14d6159de207c216aaaa69f98d9e03f7102743a9f43f3e",
+      "fingerprint": "de8cd211585948adfd867102a5aa136a8e033882d7ef1f37702749d0c4c9d499",
       "typescript": {
         "status": "covered",
         "method": "Client.events.acknowledgeStream"
@@ -20600,7 +20600,7 @@
       "method": "POST",
       "path": "/platform/projects/{projectId}/operations/{operationId}/cancel",
       "operationId": "cancelProjectOperation",
-      "fingerprint": "898c474789d554194d3b8eaba528b020ff2ac2d4153e6e8551b5daa09d173c20",
+      "fingerprint": "4e4aa35c4df489e211f07bf33336e0dcff5f63f69f78d55b6ed3d8db8f0a28b7",
       "typescript": {
         "status": "covered",
         "method": "Client.project(projectId).operations.cancel"
@@ -20624,99 +20624,6 @@
       "rust": {
         "status": "covered",
         "method": "ProjectClient.operations.cancel"
-      }
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/approve",
-      "operationId": "approveProductionEnrollment",
-      "fingerprint": "6737fb824d1dd4304872ebfb8a2f228b3ed3263705ae7ba00d84e80e0cddcdc1",
-      "typescript": {
-        "status": "covered",
-        "method": "Client.projects.approveProductionEnrollment"
-      },
-      "go": {
-        "status": "covered",
-        "method": "TeamClient.Projects.ApproveProductionEnrollment"
-      },
-      "python": {
-        "status": "covered",
-        "method": "AsyncClient.projects.approve_production_enrollment"
-      },
-      "php": {
-        "status": "covered",
-        "method": "Client::projects.approveProductionEnrollment"
-      },
-      "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Projects.ApproveProductionEnrollmentAsync"
-      },
-      "rust": {
-        "status": "covered",
-        "method": "TeamClient.projects.approve_production_enrollment"
-      }
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/cancel",
-      "operationId": "cancelProductionEnrollment",
-      "fingerprint": "da8d97ebdf0d6cd2ce5c5470d0543b767a098ad1095ff1a82e9174fe2f92d0d4",
-      "typescript": {
-        "status": "covered",
-        "method": "Client.projects.cancelProductionEnrollment"
-      },
-      "go": {
-        "status": "covered",
-        "method": "TeamClient.Projects.CancelProductionEnrollment"
-      },
-      "python": {
-        "status": "covered",
-        "method": "AsyncClient.projects.cancel_production_enrollment"
-      },
-      "php": {
-        "status": "covered",
-        "method": "Client::projects.cancelProductionEnrollment"
-      },
-      "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Projects.CancelProductionEnrollmentAsync"
-      },
-      "rust": {
-        "status": "covered",
-        "method": "TeamClient.projects.cancel_production_enrollment"
-      }
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/promote",
-      "operationId": "requestProductionEnrollment",
-      "fingerprint": "6d555dfb3f520aac956a170d3f89fa01d745c2a749ba50a381cebfe410b0c930",
-      "typescript": {
-        "status": "covered",
-        "method": "Client.projects.requestProductionEnrollment"
-      },
-      "go": {
-        "status": "covered",
-        "method": "TeamClient.Projects.RequestProductionEnrollment"
-      },
-      "python": {
-        "status": "covered",
-        "method": "AsyncClient.projects.request_production_enrollment"
-      },
-      "php": {
-        "status": "covered",
-        "method": "Client::projects.requestProductionEnrollment"
-      },
-      "dotnet": {
-        "status": "covered",
-        "method": "TeamClient.Projects.RequestProductionEnrollmentAsync"
-      },
-      "rust": {
-        "status": "covered",
-        "method": "TeamClient.projects.request_production_enrollment"
       }
     },
     {
@@ -20848,7 +20755,7 @@
       "method": "POST",
       "path": "/platform/quicklinks",
       "operationId": "createQuickLink",
-      "fingerprint": "2315360ce4ca177cd0d903ab064db89d0c01569ee1bc698ea07903bd97310b03",
+      "fingerprint": "25c6e8eca1944aa97d17ef7abf3191135a35ed005dd6bba211512f26d14a3593",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.quickLinks.create"
@@ -20879,7 +20786,7 @@
       "method": "POST",
       "path": "/platform/sip-trunks",
       "operationId": "createSipTrunk",
-      "fingerprint": "12d1429c022ecb816087dee586eea8d61561ce8984cf80310a1a07c4d24c57cc",
+      "fingerprint": "10a25b236070f9c4f5f5b50a72df252318f60988e833f7e2675223c9904a3d9d",
       "typescript": {
         "status": "covered",
         "method": "Client.sipTrunks.create"
@@ -20910,7 +20817,7 @@
       "method": "POST",
       "path": "/platform/sip-trunks/{trunkId}/credentials",
       "operationId": "rotateSipTrunkCredentials",
-      "fingerprint": "017b0e60b4a4a0f621633de26c43e67a06b2e4c9b0a26a2d503e78aa67f69310",
+      "fingerprint": "8078d83f3431e83632bb020e4167d16743fa937445ee0cb49f16be864a343cfd",
       "typescript": {
         "status": "covered",
         "method": "Client.sipTrunks.rotateCredentials"
@@ -20976,7 +20883,7 @@
       "method": "POST",
       "path": "/platform/voice/audio",
       "operationId": "createVoiceAudioUpload",
-      "fingerprint": "9528da28b5112bf65dae720266c04db7459ee08746e19dc7c9ca46cb6a25e0e8",
+      "fingerprint": "d9aaf8422c5d8ee355fd2d3d5108fef14e708ddf938bdfa1e013651b130982bb",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.audio.createUpload"
@@ -21007,7 +20914,7 @@
       "method": "POST",
       "path": "/platform/voice/audio/{assetId}/complete",
       "operationId": "completeVoiceAudioUpload",
-      "fingerprint": "d8cc783e3df749f4af025e4f25b71629c9dada4e7ebf9550494bca85d35a1557",
+      "fingerprint": "76f36b648788b2f9133bbaec28a5d1925cb1c5f79c7eee27a98661b0e714ae9b",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.audio.complete"
@@ -21038,7 +20945,7 @@
       "method": "POST",
       "path": "/platform/voice/audio/tts",
       "operationId": "synthesizeVoiceAudio",
-      "fingerprint": "f4b8951a4c23e37e878d1a93036cd516273f42698d01a67b1016927750bc319f",
+      "fingerprint": "0706e72a14b9ba5232a5b9044eeaf6529b4b6ed32fcefeb360512f1a39c5ecc0",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.audio.synthesize"
@@ -21069,7 +20976,7 @@
       "method": "POST",
       "path": "/platform/voice/provider-credentials",
       "operationId": "createVoiceProviderCredential",
-      "fingerprint": "cb121053225f37a5ef0d0fb1fd5e891368046ffa027048282b00a5f979b8fca1",
+      "fingerprint": "b3449aa51558658b689bcf4b8fee8ac297ff628e2d5be8bd86f3946f31ce9f52",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.providerCredentials.create"
@@ -21100,7 +21007,7 @@
       "method": "POST",
       "path": "/platform/voice/provider-credentials/{credentialId}/verify",
       "operationId": "verifyVoiceProviderCredential",
-      "fingerprint": "360003e199cbc66a984c56faed653c1beeaded2ef4b13c17d4b3dce72d1baee1",
+      "fingerprint": "d9023a717fccd349be5317cb05041a9c36c57d2e68a1dff80e4daf91ab6df4ae",
       "typescript": {
         "status": "covered",
         "method": "Client.voice.providerCredentials.verify"
@@ -22031,7 +21938,7 @@
       "method": "PUT",
       "path": "/platform/call-policy",
       "operationId": "updateCallPolicy",
-      "fingerprint": "c985dcce0db28baedcd0797f9947234442ce4ac3247db89c7f671e2e81891d6a",
+      "fingerprint": "b6efabbe83a881cc3989683875c092390a10892c0ae5426dbdbddc7ae5d8097b",
       "typescript": {
         "status": "covered",
         "method": "Client.callPolicy.update"
@@ -22062,7 +21969,7 @@
       "method": "PUT",
       "path": "/platform/call-retention",
       "operationId": "updateCallRetention",
-      "fingerprint": "ca7603f4fd7739ec2df472d4d9a55711d81591b596f905da6e9c91a43dadbeb0",
+      "fingerprint": "834a6e6a4d36bfa2f30f198d268a90b562a990c4531ef60b72c1f4b9c85adc32",
       "typescript": {
         "status": "covered",
         "method": "Client.callRetention.update"
@@ -22186,7 +22093,7 @@
       "method": "PUT",
       "path": "/platform/connections/{connection}/call-settings",
       "operationId": "updateCallSettings",
-      "fingerprint": "347a66059d9408600d91f57b7b7324a8bee9c7f3e35cfa140ddf677c6ce4ad65",
+      "fingerprint": "404e2fecdf87baad3985c29d664006f9f42f8d4b8ab597ab5e0736e5e84c58b2",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.voip.updateCallSettings"
@@ -22217,7 +22124,7 @@
       "method": "PUT",
       "path": "/platform/connections/{connection}/client-rules",
       "operationId": "setClientRules",
-      "fingerprint": "81b66226692949faeb6c6cacaebbcb36c1ca177077fdb78666ea3d0cd7806ca3",
+      "fingerprint": "a49b2aad4cf4b7d8386fdc3b4269464ce36e000029311839fbe42f9a6503bc7e",
       "typescript": {
         "status": "covered",
         "method": "MessagingClient.clientTokens.updateRules"
@@ -22248,7 +22155,7 @@
       "method": "PUT",
       "path": "/platform/connections/{connectionId}",
       "operationId": "updateConnection",
-      "fingerprint": "b7de8a3339be5b92c9f21a528a46308054938ce24e88afd1560af4d308b87234",
+      "fingerprint": "63bdf1038b5f9ec1f1fae4b7d0168a41651dfac445a863f2b72193e29c8d2df7",
       "typescript": {
         "status": "covered",
         "method": "Client.connections.update",

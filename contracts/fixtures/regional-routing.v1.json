@@ -2605,21 +2605,6 @@
     },
     {
       "method": "POST",
-      "path": "/platform/projects/value%201/production-enrollments/value%201/approve",
-      "service": "platform"
-    },
-    {
-      "method": "POST",
-      "path": "/platform/projects/value%201/production-enrollments/value%201/cancel",
-      "service": "platform"
-    },
-    {
-      "method": "POST",
-      "path": "/platform/projects/value%201/promote",
-      "service": "platform"
-    },
-    {
-      "method": "POST",
       "path": "/platform/projects/value%201/webhook-deliveries/value%201/retry",
       "service": "messaging"
     },

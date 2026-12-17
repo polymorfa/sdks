@@ -1,18 +1,18 @@
 {
   "repository": "polymorfa/polymorfa",
-  "commit": "fefd76322f38d473811e40af9fed9ee02a0ad90e",
+  "commit": "a08b3a7e576c8aa13511772323de3fae73050017",
   "branch": "main",
   "note": "Merged API source. Nightly and stable publication also require a matching staging or production acceptance receipt for this commit.",
   "contracts": {
     "messaging": {
       "sourcePath": "apps/api/docs/openapi.json",
       "snapshotPath": "contracts/openapi.messaging.json",
-      "sha256": "52c2c6cab2ec7131e213c5e0f3020599e50191914393c512c61f76c43c688ee8"
+      "sha256": "323a388d770f6bf6e4d87fbf8ee84f59702beaf7b7222cdb91961b197ad2e494"
     },
     "platform": {
       "sourcePath": "apps/api/docs/openapi.management.json",
       "snapshotPath": "contracts/openapi.platform.json",
-      "sha256": "c44d36769756588f119213dccd87a4c9554b3491c702d12ea6e5b2e719ddccd5"
+      "sha256": "46d4e6b4151890764a8160b0a450e2259767716f3bf600f267dd8dc8f93d0feb"
     }
   }
 }

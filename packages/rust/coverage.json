@@ -5170,30 +5170,6 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/approve",
-      "status": "covered",
-      "sdkMethod": "TeamClient.projects.approve_production_enrollment",
-      "testFile": "tests/resources.rs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/cancel",
-      "status": "covered",
-      "sdkMethod": "TeamClient.projects.cancel_production_enrollment",
-      "testFile": "tests/resources.rs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/promote",
-      "status": "covered",
-      "sdkMethod": "TeamClient.projects.request_production_enrollment",
-      "testFile": "tests/resources.rs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
       "path": "/platform/projects/{projectId}/webhook-deliveries/{deliveryId}/retry",
       "status": "covered",
       "sdkMethod": "ProjectClient.webhook_deliveries.retry",
