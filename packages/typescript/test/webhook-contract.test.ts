@@ -19,6 +19,7 @@ import {
 } from "../src/index.js";
 
 import {
+  flatten,
   load,
   resolveRef,
   root,
@@ -78,7 +79,7 @@ function expectShape(
     required,
   }: { readonly value: object; readonly required: readonly PropertyKey[] },
 ): void {
-  const schema = resolveRef(document, { $ref: `#/${schemaName}` });
+  const schema = flatten(document, { $ref: `#/${schemaName}` });
   expect(Object.keys(value).sort(), schemaName).toEqual(
     Object.keys(schema.properties ?? {}).sort(),
   );
@@ -197,6 +198,19 @@ const PAYLOADS: {
       projectId: IDS.project,
     },
     ["phone", "source", "keyword", "connection"],
+  ),
+  "contact.username_updated": shape<P["contact.username_updated"]>()(
+    {
+      id: "739182640518203",
+      bsuid: "US.13491208655302741918",
+      phoneNumber: "+15551234567",
+      username: null,
+    },
+    ["id", "username"],
+  ),
+  "profile.username_updated": shape<P["profile.username_updated"]>()(
+    { username: "acme", state: "ACTIVE", hasKey: true, revoked: false },
+    ["username", "state", "hasKey", "revoked"],
   ),
   "connection.logged_out": shape<P["connection.logged_out"]>()(
     { reason: "banned", code: 401 },
@@ -783,6 +797,8 @@ type LegacyEventType = Exclude<
   | `customer.${string}`
   | "contact.opted_in"
   | "contact.opted_out"
+  | "contact.username_updated"
+  | "profile.username_updated"
   | `bansafe.${string}`
   | `campaign.${string}`
   | "call.permission_changed"

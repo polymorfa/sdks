@@ -423,6 +423,43 @@ Polymorfa ID: a phone number can be missing or change.
 Groups on Official API Connections use `messaging.officialGroups`. They are in
 beta and need enrollment.
 
+### Usernames
+
+```ts
+await messaging.messages.send("support", {
+  conversation: { username: "example", usernameKey: "AB12CD" },
+  content: { text: "Hello" },
+});
+```
+
+`username` works on Linked Devices Connections with usernames turned on. Send
+`usernameKey` only when the person protects their username with a key: 4 digits,
+or 6 uppercase letters and digits. A username can move to another person, so
+store the `id` from the response and use it for later messages.
+
+Manage the Connection's own username through `profile`:
+
+```ts
+const check = await messaging.profile.checkUsername("support", {
+  username: "acme",
+});
+if (check.data.data.available) {
+  await messaging.profile.setUsername("support", { username: "acme" });
+}
+await messaging.profile.setUsernameKey("support", { key: "0042" });
+const own = await messaging.profile.getUsername("support");
+console.log(own.data.data.username, own.data.data.hasKey);
+```
+
+`deleteUsernameKey` removes the key. `deleteUsername` removes both.
+
+`identities.resolve` finds the ID behind a username. A missing key returns
+`username_key_required`, and too many wrong keys return
+`username_key_rate_limited`. Stop trying when you see that code.
+
+A username key works like a password. Do not log it or put it in an error
+report. The API never returns it, so store the key you set.
+
 ## Webhooks
 
 Create a webhook for a project. The secret is returned once, so store it:

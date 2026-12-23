@@ -732,7 +732,7 @@ export type ResolveIdentityParams =
   | {
       /** WhatsApp username containing 3 through 35 characters. */
       readonly username: string;
-      /** Optional four-digit key requested by WhatsApp for this username. */
+      /** Username key: 4 digits, or 6 uppercase letters and digits. */
       readonly usernameKey?: string;
       readonly phoneNumber?: never;
       readonly id?: never;
@@ -1323,8 +1323,40 @@ export interface ProfileData {
   readonly name: string;
   readonly status: string;
   readonly profilePicUrl?: string;
+  /** The Connection's own WhatsApp username, when it has one. */
+  readonly username?: string;
   readonly phonePlatform?: PhonePlatform;
   readonly accountType?: WhatsAppAccountType;
+}
+
+/** The Connection's own username. The key itself is never returned. */
+export interface OwnUsername {
+  readonly username: string | null;
+  /** State reported by WhatsApp, such as `ACTIVE` or `RESERVED`. */
+  readonly state: string | null;
+  /** Whether people need a username key to find this Connection. */
+  readonly hasKey: boolean;
+}
+
+export interface UsernameAvailability {
+  readonly available: boolean;
+  /** Available alternatives suggested by WhatsApp. */
+  readonly suggestions: readonly string[];
+}
+
+export interface CheckProfileUsernameParams {
+  /** 3 to 35 characters. */
+  readonly username: string;
+}
+
+export interface SetProfileUsernameRequest {
+  /** 3 to 35 characters. */
+  readonly username: string;
+}
+
+export interface SetProfileUsernameKeyRequest {
+  /** 4 digits, or 6 uppercase letters and digits. No method returns it. */
+  readonly key: string;
 }
 
 export interface SetProfileNameRequest {
@@ -1346,6 +1378,13 @@ export type SetProfileNameResponse = SuccessResponse;
 export type SetProfileStatusResponse = SuccessResponse;
 export type SetProfilePictureResponse = SuccessResponse;
 export type DeleteProfilePictureResponse = SuccessResponse;
+export type GetProfileUsernameResponse = SuccessEnvelope<OwnUsername>;
+export type CheckProfileUsernameResponse =
+  SuccessEnvelope<UsernameAvailability>;
+export type SetProfileUsernameResponse = SuccessResponse;
+export type DeleteProfileUsernameResponse = SuccessResponse;
+export type SetProfileUsernameKeyResponse = SuccessResponse;
+export type DeleteProfileUsernameKeyResponse = SuccessResponse;
 
 export const PRIVACY_SETTING_VALUES = {
   groupadd: ["all", "contacts", "contact_blacklist", "none"],
@@ -2670,11 +2709,26 @@ export interface ConversationIdentity {
   readonly username?: string;
 }
 
+/**
+ * Who receives a message. `username` on its own selects the person who has it
+ * now, on Linked Devices Connections. Beside `id`, `phoneNumber` or `bsuid` it
+ * is informational. A username can change owner: store the `id` from the
+ * response.
+ */
 export type ConversationReference = Partial<ConversationIdentity> &
   (
     | { readonly id: string }
     | { readonly phoneNumber: string }
     | { readonly bsuid: string }
+    | { readonly username: string }
+  ) &
+  (
+    | { readonly usernameKey?: never }
+    | {
+        readonly username: string;
+        /** Key that protects the username: 4 digits, or 6 uppercase letters and digits. */
+        readonly usernameKey?: string;
+      }
   );
 
 export interface MessageSendContext {

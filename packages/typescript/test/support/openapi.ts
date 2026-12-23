@@ -21,10 +21,26 @@ export interface OpenApiDocument {
 }
 
 export const root = resolve(import.meta.dirname, "../../../..");
-export const load = (family: "messaging" | "platform") =>
+const readContract = (name: string) =>
   JSON.parse(
-    readFileSync(resolve(root, `contracts/openapi.${family}.json`), "utf8"),
+    readFileSync(resolve(root, `contracts/${name}.json`), "utf8"),
   ) as OpenApiDocument;
+
+/** The pinned contract, plus the username operations waiting for an API merge. */
+export function load(family: "messaging" | "platform"): OpenApiDocument {
+  const pinned = readContract(`openapi.${family}`);
+  if (family === "platform") return pinned;
+  const usernames = readContract("usernames.candidate");
+  return {
+    paths: { ...pinned.paths, ...usernames.paths },
+    components: {
+      schemas: {
+        ...pinned.components.schemas,
+        ...usernames.components.schemas,
+      },
+    },
+  };
+}
 
 export function resolveRef(document: OpenApiDocument, schema: Schema): Schema {
   if (schema.$ref === undefined) return schema;
@@ -32,6 +48,18 @@ export function resolveRef(document: OpenApiDocument, schema: Schema): Schema {
   const target = document.components.schemas[name];
   if (target === undefined) throw new Error(`Unresolved ${schema.$ref}`);
   return resolveRef(document, target);
+}
+
+/** Merges the parts of an `allOf` object schema into one. */
+export function flatten(document: OpenApiDocument, input: Schema): Schema {
+  const schema = resolveRef(document, input);
+  if (schema.allOf === undefined) return schema;
+  const parts = schema.allOf.map((part) => flatten(document, part));
+  return {
+    type: "object",
+    properties: Object.assign({}, ...parts.map((part) => part.properties)),
+    required: parts.flatMap((part) => part.required ?? []),
+  };
 }
 
 /** Validates a value against the OpenAPI subset the specs use. */

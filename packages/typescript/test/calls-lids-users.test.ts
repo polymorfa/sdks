@@ -96,8 +96,9 @@ describe("MessagingClient compact Calls, LIDs, and Users surfaces", () => {
       { id: "739182640518203" },
       { username: "support" },
       { username: "support", usernameKey: "1234" },
+      { username: "support", usernameKey: "AB12CD" },
     ];
-    expect(validInputs).toHaveLength(4);
+    expect(validInputs).toHaveLength(5);
     // @ts-expect-error Resolution accepts exactly one identity form.
     const competingInputs: ResolveIdentityParams = {
       id: "739182640518203",

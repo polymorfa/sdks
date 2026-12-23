@@ -70,6 +70,7 @@ export const KNOWN_WEBHOOK_EVENT_TYPES = [
   "contact.opted_out",
   "contact.sync",
   "contact.update",
+  "contact.username_updated",
   "contact.marketing_preference_updated",
   "marketing.onboarding_updated",
   "customer.archived",
@@ -105,6 +106,7 @@ export const KNOWN_WEBHOOK_EVENT_TYPES = [
   "newsletter.update",
   "order.payment_updated",
   "presence.update",
+  "profile.username_updated",
   "connection.capabilities_updated",
   "connection.connected",
   "connection.logged_out",
@@ -566,6 +568,25 @@ export interface ContactUpdatePayload {
   readonly pictureId?: string;
   readonly pictureRemoved?: boolean;
   readonly username?: string;
+}
+
+/** WhatsApp reported that a person set, changed or removed their username. */
+export interface ContactUsernameUpdatedPayload {
+  /** Stable user ID. Use it as the contact key: another person can take a username. */
+  readonly id: string;
+  readonly bsuid?: string;
+  readonly phoneNumber?: string;
+  /** The new username, or `null` when the person removed it. */
+  readonly username: string | null;
+}
+
+/** WhatsApp reported a change to the Connection's own username. It never contains the key. */
+export interface ProfileUsernameUpdatedPayload {
+  readonly username: string | null;
+  readonly state: string | null;
+  readonly hasKey: boolean;
+  /** Whether WhatsApp took the username away. */
+  readonly revoked: boolean;
 }
 
 export interface ChatArchivePayload {
@@ -1459,6 +1480,7 @@ export interface WebhookPayloadMap {
   readonly "contact.opted_out": ContactOptPayload;
   readonly "contact.sync": ContactsSyncPayload;
   readonly "contact.update": ContactUpdatePayload;
+  readonly "contact.username_updated": ContactUsernameUpdatedPayload;
   readonly "marketing.onboarding_updated": MarketingOnboardingUpdatedPayload;
   readonly "contact.marketing_preference_updated": ContactMarketingPreferencePayload;
   readonly "customer.archived": CustomerArchivedPayload;
@@ -1493,6 +1515,7 @@ export interface WebhookPayloadMap {
   readonly "message.vote": PollVotePayload;
   readonly "newsletter.update": NewsletterUpdatePayload;
   readonly "presence.update": PresenceUpdatePayload;
+  readonly "profile.username_updated": ProfileUsernameUpdatedPayload;
   readonly "connection.capabilities_updated": ConnectionCapabilitiesUpdatedPayload;
   readonly "connection.connected": ConnectionConnectedPayload;
   readonly "connection.logged_out": ConnectionLoggedOutPayload;

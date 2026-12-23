@@ -63,6 +63,8 @@ export {
   type CloudMessageReferral,
   type CommandResultPayload,
   type ContactOptPayload,
+  type ContactUsernameUpdatedPayload,
+  type ProfileUsernameUpdatedPayload,
   type ContactUpdatePayload,
   type ContactIdentityChange,
   type ContactPreviousIdentity,
