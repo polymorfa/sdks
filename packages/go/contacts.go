@@ -2,6 +2,7 @@ package polymorfa
 
 import (
 	"context"
+	"fmt"
 	"net/url"
 	"strings"
 )
@@ -100,8 +101,19 @@ type IdentityParams struct {
 	PhoneNumber string
 	ID          string
 	Username    string
+	// UsernameKey is 4 digits, or 6 uppercase letters and digits.
 	UsernameKey string
 }
+
+// Format keeps UsernameKey out of printed and logged parameters.
+func (p IdentityParams) Format(s fmt.State, _ rune) {
+	key := ""
+	if p.UsernameKey != "" {
+		key = "[redacted]"
+	}
+	fmt.Fprintf(s, "IdentityParams{PhoneNumber:%q ID:%q Username:%q UsernameKey:%q}", p.PhoneNumber, p.ID, p.Username, key)
+}
+
 type ResolvedIdentity struct {
 	ConversationReference
 	KeyRequired *bool `json:"keyRequired,omitempty"`
@@ -110,6 +122,11 @@ type Identities struct{ t *transport }
 
 func (c *MessagingClient) Identities() *Identities { return &Identities{c.t} }
 func (r *Identities) Resolve(ctx context.Context, s string, p IdentityParams, o ...RequestOptions) (Response[Envelope[ResolvedIdentity]], error) {
+	if p.UsernameKey != "" {
+		if err := validateUsernameKey("usernameKey", p.UsernameKey); err != nil {
+			return Response[Envelope[ResolvedIdentity]]{}, err
+		}
+	}
 	q := url.Values{}
 	setString(q, "phoneNumber", p.PhoneNumber)
 	setString(q, "id", p.ID)
@@ -134,8 +151,10 @@ type ProfileData struct {
 	Name              string `json:"name"`
 	Status            string `json:"status"`
 	ProfilePictureURL string `json:"profilePicUrl,omitempty"`
-	PhonePlatform     string `json:"phonePlatform,omitempty"`
-	AccountType       string `json:"accountType,omitempty"`
+	// Username is the Connection's own WhatsApp username, when it has one.
+	Username      string `json:"username,omitempty"`
+	PhonePlatform string `json:"phonePlatform,omitempty"`
+	AccountType   string `json:"accountType,omitempty"`
 }
 type Profile struct{ t *transport }
 

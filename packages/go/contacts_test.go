@@ -48,8 +48,8 @@ var contactFixtures = []operationFixture{
 	{"MessagingClient.Profile.DeletePicture", "DELETE", "/messaging/s/profile/picture", "", "", `{"success":true}`, "success", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.Profile().DeletePicture(ctx, "s"))
 	}},
-	{"MessagingClient.Identities.Resolve", "GET", "/messaging/s/identities/resolve", "username=person&usernameKey=key", "", `{"success":true,"data":{"id":"u","username":"person","keyRequired":false}}`, "data.keyRequired", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
-		return wireData(m.Identities().Resolve(ctx, "s", IdentityParams{Username: "person", UsernameKey: "key"}))
+	{"MessagingClient.Identities.Resolve", "GET", "/messaging/s/identities/resolve", "username=person&usernameKey=1234", "", `{"success":true,"data":{"id":"u","username":"person","keyRequired":false}}`, "data.keyRequired", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(m.Identities().Resolve(ctx, "s", IdentityParams{Username: "person", UsernameKey: "1234"}))
 	}},
 	{"MessagingClient.Users.GetSecurityCode", "GET", "/messaging/s/users/u/security-code", "", "", `{"success":true,"data":{"id":"u","numericCode":"123456","qrCode":"AQID"}}`, "data.numericCode", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.Users().GetSecurityCode(ctx, "s", "u"))

@@ -23,8 +23,8 @@ func (r *Messages) Send(ctx context.Context, connection string, b SendMessageReq
 	if len(fields) != 1 {
 		return Response[Envelope[MessageResult]]{}, validation("Set exactly one message content field.")
 	}
-	if b.Conversation.ID == "" && b.Conversation.PhoneNumber == "" && b.Conversation.BSUID == "" {
-		return Response[Envelope[MessageResult]]{}, validation("A conversation ID, phoneNumber or BSUID is required.")
+	if err := validateConversation(b.Conversation); err != nil {
+		return Response[Envelope[MessageResult]]{}, err
 	}
 	wire, descriptor, err := descriptorMessage(b)
 	if err != nil {
@@ -50,12 +50,21 @@ func (r *Messages) OperationStatus(ctx context.Context, connection, id string, o
 	return request[Envelope[MessageOperation]](ctx, r.t, "GET", "/messaging/"+escaped(connection)+"/operations/"+escaped(id), nil, nil, options(opts))
 }
 func (r *Messages) MarkSeen(ctx context.Context, s string, b SeenRequest, o ...RequestOptions) (Response[Envelope[StatusResult]], error) {
+	if err := validateConversation(b.Conversation); err != nil {
+		return Response[Envelope[StatusResult]]{}, err
+	}
 	return request[Envelope[StatusResult]](ctx, r.t, "POST", messageAction(s, "seen"), nil, b, options(o))
 }
 func (r *Messages) SetTyping(ctx context.Context, s string, b TypingRequest, o ...RequestOptions) (Response[Envelope[StatusResult]], error) {
+	if err := validateConversation(b.Conversation); err != nil {
+		return Response[Envelope[StatusResult]]{}, err
+	}
 	return request[Envelope[StatusResult]](ctx, r.t, "POST", messageAction(s, "typing"), nil, b, options(o))
 }
 func (r *Messages) React(ctx context.Context, s string, b ReactionRequest, opts ...RequestOptions) (Response[Envelope[MessageReceipt]], error) {
+	if err := validateConversation(b.Conversation); err != nil {
+		return Response[Envelope[MessageReceipt]]{}, err
+	}
 	o, err := idempotent(options(opts))
 	if err != nil {
 		return Response[Envelope[MessageReceipt]]{}, err
@@ -63,6 +72,9 @@ func (r *Messages) React(ctx context.Context, s string, b ReactionRequest, opts 
 	return request[Envelope[MessageReceipt]](ctx, r.t, "POST", messageAction(s, "react"), nil, b, o)
 }
 func (r *Messages) Star(ctx context.Context, s string, b StarRequest, o ...RequestOptions) (Response[Envelope[StatusResult]], error) {
+	if err := validateConversation(b.Conversation); err != nil {
+		return Response[Envelope[StatusResult]]{}, err
+	}
 	return request[Envelope[StatusResult]](ctx, r.t, "POST", messageAction(s, "star"), nil, b, options(o))
 }
 

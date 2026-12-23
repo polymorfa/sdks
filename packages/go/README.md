@@ -362,6 +362,47 @@ a business-scoped user ID or a username.
 `Chats()` lists conversations, edits and deletes messages, and reads history.
 Message history needs hosted message storage on the Connection.
 
+### Usernames
+
+```go
+text := "Hello"
+_, err := messaging.Messages().Send(ctx, "support", polymorfa.SendMessageRequest{
+	Conversation: polymorfa.ConversationReference{Username: "example", UsernameKey: "AB12CD"},
+	Content:      polymorfa.MessageContent{Text: &text},
+})
+```
+
+`Username` works on Linked Devices Connections with usernames turned on. Send
+`UsernameKey` only when the person protects their username with a key: 4 digits,
+or 6 uppercase letters and digits. A username can move to another person, so
+store the `id` from the response and use it for later messages.
+
+Manage the Connection's own username through `Profile()`:
+
+```go
+check, err := messaging.Profile().CheckUsername(ctx, "support", "acme")
+if err != nil {
+	return err
+}
+if check.Data.Data.Available {
+	if _, err := messaging.Profile().SetUsername(ctx, "support", "acme"); err != nil {
+		return err
+	}
+}
+_, err = messaging.Profile().SetUsernameKey(ctx, "support", "0042")
+```
+
+`GetUsername` reads the username and whether it has a key. `DeleteUsernameKey`
+removes the key. `DeleteUsername` removes both.
+
+`Identities().Resolve` finds the ID behind a username. A missing key returns
+`username_key_required`, and too many wrong keys return
+`username_key_rate_limited`. Stop trying when you see that code.
+
+A username key works like a password. `UsernameKey` prints as redacted. Do not
+log it or put it in an error report. The API never returns it, so store the key
+you set.
+
 ## Receive webhooks
 
 `WebhookHandler` checks the signature before it calls your function:

@@ -507,7 +507,7 @@ func contextError(ctx context.Context, cause error) error {
 		k = TimeoutError
 		m = "Request deadline exceeded."
 	}
-	return &Error{Kind: k, Message: m, Cause: cause}
+	return &Error{Kind: k, Message: m, Cause: withoutUsernameKey(cause)}
 }
 func networkError(cause error, timeout bool) error {
 	k := ConnectionError
@@ -516,7 +516,7 @@ func networkError(cause error, timeout bool) error {
 		k = TimeoutError
 		m = "Request timed out."
 	}
-	return &Error{Kind: k, Message: m, Cause: cause}
+	return &Error{Kind: k, Message: m, Cause: withoutUsernameKey(cause)}
 }
 func sleep(ctx context.Context, d time.Duration) error {
 	timer := time.NewTimer(d)
@@ -689,7 +689,7 @@ func redactCredentialDiagnostic(value any) any {
 		for k, c := range v {
 			normalized := strings.ToLower(strings.NewReplacer("_", "", "-", "").Replace(k))
 			switch normalized {
-			case "authorization", "apikey", "projecttoken", "clienttoken", "credential", "token", "secret":
+			case "authorization", "apikey", "projecttoken", "clienttoken", "credential", "token", "secret", "usernamekey":
 				v[k] = "[REDACTED]"
 			default:
 				v[k] = redactCredentialDiagnostic(c)

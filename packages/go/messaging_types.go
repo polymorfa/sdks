@@ -1,12 +1,18 @@
 package polymorfa
 
-// ConversationReference accepts public IDs, E.164 phone numbers, or BSUIDs.
+// ConversationReference accepts public IDs, E.164 phone numbers, BSUIDs or a
+// WhatsApp username. Username on its own selects the person who has it now, on
+// Linked Devices Connections; beside another selector it is informational. A
+// username can change owner, so store the ID from the response.
 type ConversationReference struct {
 	ParentBSUID string `json:"parentBsuid,omitempty"`
 	ID          string `json:"id,omitempty"`
 	PhoneNumber string `json:"phoneNumber,omitempty"`
 	BSUID       string `json:"bsuid,omitempty"`
 	Username    string `json:"username,omitempty"`
+	// UsernameKey is the key that protects Username. It is valid only in
+	// requests, and only with Username.
+	UsernameKey UsernameKey `json:"usernameKey,omitempty"`
 }
 type WhatsAppMessageIDs struct {
 	LinkedDevices string `json:"linked_devices,omitempty"`
