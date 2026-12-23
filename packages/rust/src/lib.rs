@@ -30,6 +30,7 @@ pub mod errors;
 pub mod groups;
 pub mod history;
 pub mod history_chunks;
+pub mod hosts;
 pub mod media;
 pub mod media_encrypt;
 pub mod media_stream;
@@ -37,8 +38,8 @@ pub mod message_content;
 pub mod messaging;
 pub mod models;
 pub mod observation;
+pub mod official_api;
 pub mod official_groups;
-pub mod official_round2;
 pub mod onboarding;
 pub mod operations;
 pub mod pagination;
@@ -50,11 +51,13 @@ pub mod raw;
 pub mod settings;
 pub mod signal;
 pub mod sip;
+pub mod stickers;
 pub mod stream;
 pub mod system;
 pub mod team;
 pub mod team_controls;
 pub mod templates;
+pub mod testing;
 pub mod transport;
 pub mod usage;
 pub mod voip;
@@ -63,6 +66,7 @@ pub mod webhooks;
 
 pub use bridge::BridgeClient;
 pub use errors::{is_known_error_code, Error, ErrorKind, Result, POLYMORFA_ERROR_CODES};
+pub use hosts::{ApiService, MessagingRegion};
 pub use messaging::MessagingClient;
 pub use platform::{ProjectClient, TeamClient};
 pub use system::SystemClient;
@@ -75,6 +79,7 @@ pub mod bansafe;
 
 pub mod functions;
 
+pub mod feature_terms;
 pub mod flows;
 
 pub mod voice;
@@ -104,3 +109,6 @@ pub mod s3;
 pub mod storage_sync;
 
 mod campaign_existing;
+// Generated file: its layout must match the generator, not rustfmt.
+#[rustfmt::skip]
+mod platform_routes;

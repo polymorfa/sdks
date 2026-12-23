@@ -27,6 +27,13 @@ class CreateProject(TypedDict):
     defaultTier: NotRequired[Literal["free", "standard", "pro"]]
 
 
+class ProjectDeletionAccepted(TypedDict):
+    commandId: str
+    operationId: str
+    status: Literal["deleting"]
+    connectionsQueued: int
+
+
 class CreatedProject(TypedDict):
     id: str
     teamId: str
@@ -35,7 +42,6 @@ class CreatedProject(TypedDict):
     icon: ProjectIcon
     defaultTier: Literal["free", "standard", "pro"]
     isActive: bool
-    stage: Literal["development"]
 
 
 class ProjectWithStats(TypedDict):
@@ -47,39 +53,11 @@ class ProjectWithStats(TypedDict):
     icon: ProjectIcon | JsonObject
     defaultTier: str
     isActive: bool
-    stage: Literal["development", "production"]
     activeConnections: int
     totalConnections: int
     totalMessages: int
     lastActivity: int | None
     iconUrl: str | None
-
-
-class ProductionBusiness(TypedDict):
-    name: str
-    website: str
-    supportEmail: str
-
-
-class ProductionEnrollment(TypedDict):
-    business: ProductionBusiness
-
-
-class ProductionEnrollmentResult(TypedDict):
-    id: str
-    teamId: str
-    name: str
-    slug: str
-    stage: Literal["development"]
-    operationId: str
-    enrollmentStatus: Literal["requested", "approval_required", "provisioning", "ready"]
-    billingMode: Literal["payg"]
-
-
-class ProductionEnrollmentCommand(TypedDict):
-    operationId: str
-    action: Literal["approve", "cancel"]
-    accepted: Literal[True]
 
 
 HybridTransport = Literal["linked_devices", "official_api"]
@@ -205,8 +183,18 @@ class BatchStopped(TypedDict):
     stopping: int
 
 
+class BatchRemoveItemResult(TypedDict):
+    connectionId: str
+    status: Literal["removed", "deleting", "failed"]
+    operationId: NotRequired[str]
+    errorCode: NotRequired[str]
+    error: NotRequired[str]
+
+
 class BatchRemoved(TypedDict):
     removed: int
+    deleting: NotRequired[int]
+    results: NotRequired[list[BatchRemoveItemResult]]
 
 
 CapabilitySource = Literal["server", "client_default", "account_type"]

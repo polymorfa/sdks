@@ -35,7 +35,7 @@ final class CallsClient
         ?callable $clientFactory = null
     ) {
         $this->connector = \Closure::fromCallable($connector ?? static fn (string $url, ?string $protocol, float $timeout): CallSocket => new NativeCallSocket($url, $protocol, $timeout));
-        $this->clientFactory = \Closure::fromCallable($clientFactory ?? fn (Credential $credential): MessagingClient => new MessagingClient($credential, baseUrl:$options->baseUrl, timeout:$options->connectTimeout));
+        $this->clientFactory = \Closure::fromCallable($clientFactory ?? fn (Credential $credential): MessagingClient => new MessagingClient($credential, region:$options->region, baseUrl:$options->baseUrl, timeout:$options->connectTimeout));
     }
     public function connection(): ?string
     {
@@ -84,7 +84,7 @@ final class CallsClient
         $this->token = $this->tokens->get(new CallsTokenRequest($this->refreshNext, $cancellation));
         $this->refreshNext = false;
         $credential = $this->token->credential;
-        $url = preg_replace('/^http/', 'ws', rtrim($this->options->baseUrl, '/')).'/voip/ws';
+        $url = preg_replace('/^http/', 'ws', $this->options->origin()).'/voip/ws';
         if ($credential->kind !== 'client_token') {
             if ($this->options->connection === null) {
                 throw new ConfigurationException('connection');
@@ -338,6 +338,7 @@ final class CallsClient
             $call->id,
             $call->connectionId,
             $credential->kind === 'client_token' ? null : $this->options->participant,
+            $this->options->region,
             $this->options->baseUrl,
             $this->options->connectTimeout,
             $this->connector

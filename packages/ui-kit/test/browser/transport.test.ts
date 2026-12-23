@@ -8,8 +8,34 @@ import {
   BrowserTimeoutError,
   BrowserTransport,
   BrowserValidationError,
+  PolymorfaClient,
   type BrowserDiagnosticEvent,
 } from "../../src/browser/index.js";
+
+describe("Messaging region", () => {
+  const getClientToken = async () => "pmfa_ct_Zml4dHVyZQ";
+  it.each([
+    [{}, "https://eu.messaging.polymorfa.com"],
+    [{ region: "br" as const }, "https://br.messaging.polymorfa.com"],
+    [
+      { region: "br" as const, baseUrl: "https://proxy.example/" },
+      "https://proxy.example",
+    ],
+  ])("resolves %j to %s", (options, origin) => {
+    expect(new BrowserTransport({ getClientToken, ...options }).baseUrl).toBe(
+      origin,
+    );
+  });
+
+  it("gives the drop-in client's region to its requests and rejects others", () => {
+    expect(new PolymorfaClient({ region: "br" }).baseUrl).toBe(
+      "https://br.messaging.polymorfa.com",
+    );
+    expect(
+      () => new PolymorfaClient({ region: "us" as unknown as "eu" }),
+    ).toThrow(BrowserConfigurationError);
+  });
+});
 
 describe("BrowserTransport", () => {
   it("protects authorization, returns metadata, and emits redacted diagnostics", async () => {

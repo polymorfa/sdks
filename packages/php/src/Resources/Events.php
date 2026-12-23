@@ -44,7 +44,7 @@ final class Events extends PlatformResource
  * @return ApiResponse<ReplayReceipt> */
     public function replay(string $id, array $body, ?RequestOptions $options = null): ApiResponse
     {
-        /** @var ApiResponse<ReplayReceipt> $response */ $response = $this->unwrapped('POST', $this->prefix.'/events/'.self::segment($id).'/replays', $body, options:$options);
+        /** @var ApiResponse<ReplayReceipt> $response */ $response = $this->unwrapped('POST', $this->prefix.'/events/'.self::segment($id).'/replays', $body, options:self::keyed($options));
         return $response;
     }
     /** @param list<string> $types */

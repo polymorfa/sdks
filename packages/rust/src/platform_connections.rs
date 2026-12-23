@@ -25,21 +25,46 @@ pub struct ConnectionBatchStopResult {
     pub stopping: u32,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct ConnectionBatchRemoveResult {
-    pub removed: u32,
+#[serde(rename_all = "camelCase")]
+pub struct ConnectionBatchRemoveItemResult {
+    pub connection_id: String,
+    pub status: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error_code: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ConnectionBatchRemoveResult {
+    pub removed: u32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub deleting: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub results: Option<Vec<ConnectionBatchRemoveItemResult>>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionTier {
     Free,
     Standard,
     Pro,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum HybridTransport {
     LinkedDevices,
     OfficialApi,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(
@@ -79,29 +104,41 @@ pub struct ConnectionTierOverrideRequest {
     pub project_id: Option<String>,
     pub quote_id: String,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionTierChangeStatus {
     Quoted,
     Queued,
     Applied,
     Rejected,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionTierChangeAction {
     Upgrade,
     Downgrade,
     Configure,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionHybridTransitionStatus {
     Scheduled,
     Running,
     Completed,
     Failed,
     Cancelled,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -122,6 +159,7 @@ pub struct ConnectionHybridTransitionProgress {
     rename_all = "snake_case",
     rename_all_fields = "camelCase"
 )]
+#[non_exhaustive]
 pub enum ConnectionHybridTransition {
     Keep {
         #[serde(flatten)]
@@ -141,6 +179,9 @@ pub enum ConnectionHybridTransition {
         progress: ConnectionHybridTransitionProgress,
         absorb_connection_id: String,
     },
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -164,39 +205,55 @@ pub struct ConnectionTierChange {
     pub expires_at_ms: u64,
     pub quote: ConnectionTierQuote,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum SafeModePresence {
     Dark,
     OnlineWhileSending,
     OnlineHours,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum SafeModeTyping {
     Off,
     BeforeText,
     BeforeAll,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum SafeModeReads {
     Off,
     RepliedChats,
     AllInbound,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum SafeModePacing {
     Off,
     Jittered,
     Conversation,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum Inheritable<T> {
-    Setting(T),
     Inherit(InheritSetting),
+    Setting(T),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -254,48 +311,67 @@ pub struct ConnectionSafeMode {
     pub entitled: bool,
     pub entitlement_reason: Option<String>,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionCapabilitySource {
     Server,
     ClientDefault,
     AccountType,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionCapabilityUnit {
     Seconds,
     Count,
     Characters,
     Members,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionCapability {
     Feature {
         key: String,
         source: Option<ConnectionCapabilitySource>,
-        unit: (),
         value: Option<bool>,
     },
     Limit {
         key: String,
         source: Option<ConnectionCapabilitySource>,
-        unit: ConnectionCapabilityUnit,
+        unit: Option<ConnectionCapabilityUnit>,
         value: Option<i64>,
     },
+    /// A variant newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(serde_json::Value),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionCapabilitiesStatus {
     Synced,
     Unknown,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum ConnectionAccountType {
     Business,
     Personal,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -372,6 +448,23 @@ impl PlatformConnections<'_> {
             .request(
                 Method::POST,
                 &format!("{}/stop", path(id)),
+                &[],
+                Some(body),
+                options,
+            )
+            .await
+    }
+    /// Remove Polymorfa Inspector from the Connection and release its claim.
+    pub async fn release_inspector_claim(
+        &self,
+        id: &str,
+        body: &ReleaseInspectorClaimRequest,
+        options: RequestOptions,
+    ) -> Result<ApiResponse<DataEnvelope<ReleasedInspectorClaim>>> {
+        self.0
+            .request(
+                Method::POST,
+                &format!("{}/inspector/claim/release", path(id)),
                 &[],
                 Some(body),
                 options,

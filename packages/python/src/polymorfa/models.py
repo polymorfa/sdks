@@ -94,6 +94,7 @@ class MessageResponse(MessageReceipt):
     type: str
     content: NotRequired[Content]
     mediaId: NotRequired[str]
+    hdMessageId: NotRequired[str]
 
 
 class Seen(TypedDict):
@@ -145,6 +146,7 @@ class Connection(TypedDict):
     statusReason: NotRequired[str]
     configuration: NotRequired[ConfigurationView]
     newChatCapping: NotRequired[NewChatCapping | None]
+    inspector: NotRequired[ConnectionInspector]
 
 
 class ConnectionUpdate(TypedDict):
@@ -192,6 +194,7 @@ class WebhookCreate(WebhookInput, total=False):
     retries: WebhookRetries
     headers: list[WebhookHeader]
     format: Literal["native", "meta"]
+    phoneOfflineStartDay: int
 
 
 class WebhookUpdate(TypedDict, total=False):
@@ -202,6 +205,7 @@ class WebhookUpdate(TypedDict, total=False):
     retries: WebhookRetries
     headers: list[WebhookHeader]
     format: Literal["native", "meta"]
+    phoneOfflineStartDay: int
 
 
 class Webhook(TypedDict):
@@ -209,6 +213,7 @@ class Webhook(TypedDict):
     tenantId: str
     connection: NotRequired[str]
     format: NotRequired[Literal["native", "meta"]]
+    phoneOfflineStartDay: NotRequired[int]
     url: str
     events: list[str]
     retries: WebhookRetries
@@ -225,7 +230,6 @@ class Project(TypedDict):
     icon: JsonObject
     defaultTier: str
     isActive: bool
-    stage: Literal["development", "production"]
 
 
 class Contact(TypedDict):
@@ -357,6 +361,24 @@ class HistoryPollOption(TypedDict):
     hash: str
 
 
+class StickerPackItem(TypedDict):
+    fileName: str
+    stickerType: Literal["static", "animated", "lottie"]
+    mimeType: str
+    emojis: NotRequired[list[str]]
+    accessibilityLabel: NotRequired[str]
+    premium: NotRequired[int]
+
+
+class StickerPackMetadata(TypedDict):
+    id: str
+    name: str
+    publisher: str
+    description: NotRequired[str]
+    trayIconFileName: NotRequired[str]
+    items: list[StickerPackItem]
+
+
 class HistoryMessage(HistoryMessageSummary):
     order: NotRequired[CloudOrder]
     conversation: HistoryConversation
@@ -367,6 +389,11 @@ class HistoryMessage(HistoryMessageSummary):
     mimeType: NotRequired[str]
     filename: NotRequired[str]
     ptt: NotRequired[bool]
+    stickerType: NotRequired[Literal["static", "animated", "lottie"]]
+    origin: NotRequired[Literal["avatar", "ai"]]
+    emojis: NotRequired[list[str]]
+    accessibilityLabel: NotRequired[str]
+    stickerPack: NotRequired[StickerPackMetadata]
     latitude: NotRequired[float]
     longitude: NotRequired[float]
     displayName: NotRequired[str]
@@ -461,6 +488,8 @@ class CallAcceptanceResult(TypedDict):
 class UpdateCallSettings(TypedDict, total=False):
     simultaneousCalls: bool
     acknowledgeRisk: bool
+    acceptTerms: str
+    termsLocale: Literal["en", "pt-BR"]
     callsEnabled: bool
     conferenceMode: bool
     inboundRoute: Literal["clients", "sip_trunk"]
@@ -660,21 +689,56 @@ class NewChatCapping(TypedDict):
     observedAt: str
 
 
+class InspectorClaimState(TypedDict):
+    """Whether a team member has claimed the Connection in Inspector, never who."""
+
+    claimed: bool
+    claimedAt: str | None
+
+
+class ConnectionInspector(TypedDict):
+    claim: InspectorClaimState
+
+
+class ConnectionCustomer(TypedDict):
+    id: str
+    name: str | None
+    isDefault: bool
+
+
+class UnclaimedConnection(TypedDict):
+    kind: Literal["unclaimed"]
+
+
+class ClaimedConnection(TypedDict):
+    kind: Literal["claimed-elsewhere"]
+    displayName: str
+    avatarUrl: str | None
+    avatarSeed: str
+    claimedAt: float
+
+
 class PlatformConnection(TypedDict):
     _id: str
     _creationTime: int
     projectId: str
     connectionId: str
-    name: str
+    name: str | None
     phone: str | None
     platform: str | None
     isBusiness: bool
     testMode: bool
+    # Immutable Messaging home region; None until the Connection is placed.
+    homeRegion: Literal["eu", "br"] | None
     tierOverride: Literal["free", "standard", "pro", "scale"] | None
     status: str
+    statusReason: str | None
     messageCount: int
     lastActiveAt: int | None
     paidUntil: int | None
+    customer: ConnectionCustomer | None
+    claim: UnclaimedConnection | ClaimedConnection
+    inspector: ConnectionInspector
 
 
 class ConnectionStarting(TypedDict):
@@ -688,8 +752,15 @@ class ConnectionStopping(TypedDict):
 
 
 class ConnectionRemoved(TypedDict):
-    removed: Literal[True]
+    removed: bool
     connectionId: str
+    deleting: NotRequired[bool]
+    immediate: NotRequired[bool]
+    operationId: NotRequired[str]
+
+
+class InspectorClaimReleased(TypedDict):
+    released: bool
 
 
 class ConnectionAccount(Conversation):
@@ -706,6 +777,7 @@ class OperationAccepted(TypedDict):
     success: Literal[True]
     message: str
     operationId: str
+    immediate: NotRequired[bool]
 
 
 class DataEnvelope(TypedDict, Generic[T]):

@@ -362,34 +362,7 @@ func validateReplyMatch(v CampaignReplyFlowMatch) error {
 	return nil
 }
 
-// Stored keywords are normalized after the API validates the request byte bound.
-// Unicode lowercasing can increase UTF-8 bytes while retaining the public
-// response limit of 64 UTF-16 code units.
-func validateReplyResponseMatch(v CampaignReplyFlowMatch) error {
-	var keyword *CampaignReplyKeyword
-	switch x := v.(type) {
-	case CampaignReplyKeyword:
-		keyword = &x
-	case *CampaignReplyKeyword:
-		keyword = x
-	default:
-		return validateReplyMatch(v)
-	}
-	if keyword == nil {
-		return validation("A reply match is required.")
-	}
-	if err := contractText(keyword.Value, "match.value", 1, 64); err != nil {
-		return err
-	}
-	if hasControl(keyword.Value) {
-		return validation("Reply keyword contains control characters.")
-	}
-	return nil
-}
 func validateReplyCreate(v CreateCampaignReplyFlowRequest) error {
-	return validateReplyGraph(v, validateReplyMatch)
-}
-func validateReplyGraph(v CreateCampaignReplyFlowRequest, checkMatch func(CampaignReplyFlowMatch) error) error {
 	if err := contractBytes(v.Name, "name", 1, 128); err != nil {
 		return err
 	}
@@ -422,7 +395,7 @@ func validateReplyGraph(v CreateCampaignReplyFlowRequest, checkMatch func(Campai
 			if !campaignNodeID.MatchString(e.To) {
 				return validation("Invalid edge target.")
 			}
-			if err := checkMatch(e.Match); err != nil {
+			if err := validateReplyMatch(e.Match); err != nil {
 				return err
 			}
 		}
@@ -893,8 +866,10 @@ func decodeReplySend(data []byte) (CampaignReplyFlowSend, error) {
 		v = &CampaignReplyList{}
 	case "flow_form":
 		v = &CampaignReplyFlowForm{}
+	case "":
+		return nil, validation("A reply message kind is required.")
 	default:
-		return nil, validation("Unsupported reply message discriminator.")
+		return CampaignReplyUnknownSend{Kind: tag.Kind, Raw: bytes.Clone(data)}, nil
 	}
 	if err := campaignDecode(data, v); err != nil {
 		return nil, err
@@ -916,96 +891,22 @@ func decodeReplyMatch(data []byte) (CampaignReplyFlowMatch, error) {
 		v = &CampaignReplyKeyword{}
 	case "flow_submission":
 		v = &CampaignReplySubmission{}
+	case "":
+		return nil, validation("A reply match kind is required.")
 	default:
-		return nil, validation("Unsupported reply match discriminator.")
+		return CampaignReplyUnknownMatch{Kind: tag.Kind, Raw: bytes.Clone(data)}, nil
 	}
 	if err := campaignDecode(data, v); err != nil {
-		return nil, err
-	}
-	if err := validateReplyResponseShape(v); err != nil {
 		return nil, err
 	}
 	return v, nil
 }
 
-// Success models use declared response shapes, not outbound byte/count quotas.
-func validateReplyResponseShape(v CampaignReplyFlowMatch) error {
-	switch x := v.(type) {
-	case *CampaignReplyKeyword:
-		if e := contractText(x.Value, "match.value", 1, 64); e != nil {
-			return e
-		}
-	case *CampaignReplyChoice:
-		return contractOne(x.ReplyKind, "match.replyKind", "button", "list")
-	}
-	return nil
-}
+// Responses accept enum values newer than this SDK. Only a response that
+// contradicts the call is refused.
 func validateCampaignResponse(v any) error {
-	rv := reflect.ValueOf(v)
-	if rv.IsValid() && rv.Kind() == reflect.Slice {
-		for i := 0; i < rv.Len(); i++ {
-			if e := validateCampaignResponse(rv.Index(i).Interface()); e != nil {
-				return e
-			}
-		}
-		return nil
-	}
-	switch x := v.(type) {
-	case SignalCustodyDefault:
-		if x.SignalModeDefault != nil {
-			if e := contractOne(string(*x.SignalModeDefault), "signalModeDefault", "standard", "zero_knowledge"); e != nil {
-				return e
-			}
-		}
-		return contractOne(string(x.EffectiveSignalMode), "effectiveSignalMode", "standard", "zero_knowledge")
-	case CampaignTestSend:
-		return contractOne(x.Status, "status", "sent")
-	case AudienceProfile:
-		if x.Provenance != nil {
-			return contractOne(string(x.Provenance.Source), "source", "api", "csv", "form")
-		}
-	case AudienceConsentAssertion:
-		if e := contractOne(string(x.Source), "source", "api", "csv", "form"); e != nil {
-			return e
-		}
-		return contractOne(x.Purpose, "purpose", "campaigns")
-	case AudienceProfileImportJob:
-		if e := contractOne(x.State, "state", "queued", "completed", "cancelled"); e != nil {
-			return e
-		}
-		for _, c := range x.ConflictSamples {
-			if e := contractOne(c.Reason, "reason", "quota", "revision_conflict"); e != nil {
-				return e
-			}
-		}
-	case DeleteAudienceProfileResult:
-		if !x.Deleted {
-			return validation("Deletion was not confirmed.")
-		}
-	case StopConfirmationSettings:
-		if x.TextRevision != 1 {
-			return validation("Unknown text revision.")
-		}
-		if x.Locale != nil {
-			return contractOne(string(*x.Locale), "locale", "en", "pt-BR", "es")
-		}
-	case AudienceFromCampaignResult:
-		if x.Source != "campaign" {
-			return validation("Invalid audience source.")
-		}
-		return contractOne(string(x.Outcome), "outcome", "delivered", "not_delivered", "read", "not_read", "replied", "not_replied", "failed")
-	case CampaignLaunchApproval:
-		if e := contractOne(x.Action, "action", "launch", "resume", "reschedule"); e != nil {
-			return e
-		}
-		if e := contractOne(x.Status, "status", "pending", "approved", "rejected", "superseded", "expired"); e != nil {
-			return e
-		}
-		for _, r := range x.Reasons {
-			if e := contractOne(r, "reasons", "audience_threshold", "agent_request"); e != nil {
-				return e
-			}
-		}
+	if x, ok := v.(DeleteAudienceProfileResult); ok && !x.Deleted {
+		return validation("Deletion was not confirmed.")
 	}
 	return nil
 }

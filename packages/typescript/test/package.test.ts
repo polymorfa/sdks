@@ -95,7 +95,7 @@ describe("npm package", () => {
         'import { createServer } from "node:http";',
         'let modeRequest; const server = createServer(async (req,res) => { let body=""; for await (const part of req) body += part; modeRequest={method:req.method,path:req.url,body:JSON.parse(body)}; res.writeHead(200,{"content-type":"application/json"}); res.end(JSON.stringify({connection:"demo/a",accountType:"business_app",primaryPlatform:"ios",changed:false,unlinkedDevices:[]})); });',
         'await new Promise(resolve => server.listen(0,"127.0.0.1",resolve));',
-        'try { const client = new sdk.MessagingClient({credential:{type:"apiKey",value:"pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k"},baseUrl:`http://127.0.0.1:${server.address().port}`}); const result=await client.testing.setAccountMode("demo/a",{accountType:"business_app",primaryPlatform:"ios"}); assert.equal(result.data.changed,false); assert.deepEqual(modeRequest,{method:"PUT",path:"/messaging/demo%2Fa/phone/account-mode",body:{accountType:"business_app",primaryPlatform:"ios"}}); } finally { await new Promise(resolve => server.close(resolve)); }',
+        'try { const client = new sdk.MessagingClient({credential:{type:"apiKey",value:"pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k"},baseUrl:`http://127.0.0.1:${server.address().port}`}); const result=await client.testing.setAccountMode("project-a", "demo/a",{accountType:"business_app",primaryPlatform:"ios"}); assert.equal(result.data.changed,false); assert.deepEqual(modeRequest,{method:"PUT",path:"/messaging/testing/projects/project-a/connections/demo%2Fa/phone/account-mode",body:{accountType:"business_app",primaryPlatform:"ios"}}); } finally { await new Promise(resolve => server.close(resolve)); }',
 
         "const { MessagingClient, Client, SystemClient, BridgeClient, PRESENCE_STATES, PRIVACY_SETTING_VALUES, SDK_VERSION, webhooks } = sdk;",
         'const messaging = new MessagingClient({ credential: { type: "apiKey", value: "pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k" } });',
@@ -105,7 +105,7 @@ describe("npm package", () => {
         'const bridge = new BridgeClient({ credential: { type: "projectToken", value: "pmfa_pt_AAECAwQFBgcICQoLDA0ODxAREhM73f-k" } });',
         "let listenerCredentialRejected = false;",
         'try { new Client({ credential: { type: "teamApiKey", value: "pmfa_ls_fixture" } }); } catch { listenerCredentialRejected = true; }',
-        'console.log(JSON.stringify({ version: SDK_VERSION, messaging: !!messaging.raw, business: typeof messaging.business.getCatalog, calls: typeof messaging.calls.reject, campaigns: typeof messaging.campaigns.launch, messagingMedia: typeof messaging.media.download, chats: typeof messaging.chats.editMessage, channels: typeof messaging.channels.listMessageUpdates, contacts: typeof messaging.contacts.list, groups: typeof messaging.groups.list, labels: typeof messaging.labels.list, lids: typeof messaging.identities.resolve, observationPolicies: typeof messaging.observationPolicies.retrieveForProject, profile: typeof messaging.profile.get, privacy: typeof messaging.privacy.set, privacyValues: PRIVACY_SETTING_VALUES.defense, presence: typeof messaging.presence.getForChat, presenceStates: PRESENCE_STATES, quickReplies: typeof messaging.quickReplies.list, pairing: typeof messaging.connections.requestPairingCode, messagingOperations: typeof messaging.operations, templates: typeof messaging.templates.create, users: typeof messaging.users.getSecurityCode, systemStatus: typeof system.status, systemVersion: typeof system.version, systemHealth: typeof system.health, systemPing: typeof system.ping, bridgeRoutes: typeof bridge.routes.resolve, bridgeListen: typeof bridge.listen, platform: !!platform.raw, platformOwner: platform.owner, projectOwner: project.owner, projectId: project.projectId, apiKeys: typeof platform.apiKeys.deactivate, auditLogs: typeof platform.auditLogs.list, billing: typeof platform.billing.usage, members: typeof platform.members.list, events: typeof project.events.replay, webhooks: typeof project.webhooks.rotateSecret, webhookDeliveries: typeof project.webhookDeliveries.retrieveAttempt, operations: typeof project.operations.wait, projectTokens: typeof platform.projectTokens.list, securityIncidents: typeof platform.securityIncidents.acknowledge, connectionBans: typeof platform.connectionBans.listActive, connectionStart: typeof platform.connections.start, batchStop: typeof platform.connections.stopMany, quickLinkSettings: typeof project.quickLinkSettings.update, verifyWebhook: typeof webhooks.verify, createWebhookFixture: typeof webhooks.createFixture, listenerCredentialRejected, platformClientExported: "PlatformClient" in sdk, listenerApiExported: "eventStreams" in sdk, memberInvite: typeof platform.members.invite, teamUpdate: typeof platform.teams.update }));',
+        'console.log(JSON.stringify({ version: SDK_VERSION, messaging: !!messaging.raw, business: typeof messaging.business.getCatalog, calls: typeof messaging.calls.reject, campaigns: typeof messaging.campaigns.launch, messagingMedia: typeof messaging.media.download, chats: typeof messaging.chats.editMessage, channels: typeof messaging.channels.listMessageUpdates, contacts: typeof messaging.contacts.list, groups: typeof messaging.groups.list, labels: typeof messaging.labels.list, lids: typeof messaging.identities.resolve, observationPolicies: typeof messaging.observationPolicies.retrieveForProject, profile: typeof messaging.profile.get, privacy: typeof messaging.privacy.set, privacyValues: PRIVACY_SETTING_VALUES.defense, presence: typeof messaging.presence.getForChat, presenceStates: PRESENCE_STATES, quickReplies: typeof messaging.quickReplies.list, pairing: typeof messaging.connections.requestPairingCode, messagingOperations: typeof messaging.operations, templates: typeof messaging.templates.create, users: typeof messaging.users.getSecurityCode, systemStatus: typeof system.status, systemVersion: typeof system.version, systemHealth: typeof system.health, systemPing: typeof system.ping, bridgeRoutes: typeof bridge.routes.resolve, bridgeListen: typeof bridge.listen, platform: !!platform.raw, platformOwner: platform.owner, projectOwner: project.owner, projectId: project.projectId, auditLogs: typeof platform.auditLogs.list, billing: typeof platform.billing.usage, members: typeof platform.members.list, events: typeof project.events.replay, webhooks: typeof project.webhooks.rotateSecret, webhookDeliveries: typeof project.webhookDeliveries.retrieveAttempt, operations: typeof project.operations.wait, securityIncidents: typeof platform.securityIncidents.acknowledge, connectionBans: typeof platform.connectionBans.listActive, connectionStart: typeof platform.connections.start, batchStop: typeof platform.connections.stopMany, quickLinkSettings: typeof project.quickLinkSettings.update, verifyWebhook: typeof webhooks.verify, createWebhookFixture: typeof webhooks.createFixture, listenerCredentialRejected, platformClientExported: "PlatformClient" in sdk, listenerApiExported: "eventStreams" in sdk, memberInvite: typeof platform.members.invite, teamUpdate: typeof platform.teams.update }));',
       ].join("\n"),
     );
     const imported = spawnSync(process.execPath, [consumer], {
@@ -114,7 +114,7 @@ describe("npm package", () => {
     });
     expect(imported.status, imported.stderr).toBe(0);
     expect(JSON.parse(imported.stdout)).toEqual({
-      version: "0.1.0-dev.0",
+      version: "0.4.0-dev.0",
       messaging: true,
       business: "function",
       calls: "function",
@@ -147,7 +147,6 @@ describe("npm package", () => {
       platformOwner: "team",
       projectOwner: "project",
       projectId: "project_123",
-      apiKeys: "function",
       auditLogs: "function",
       billing: "function",
       members: "function",
@@ -155,7 +154,6 @@ describe("npm package", () => {
       webhooks: "function",
       webhookDeliveries: "function",
       operations: "function",
-      projectTokens: "function",
       securityIncidents: "function",
       connectionBans: "function",
       connectionStart: "function",

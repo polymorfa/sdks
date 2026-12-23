@@ -6,16 +6,9 @@ workflow, registry identities, credentials, dependency order and release gates.
 `main` by manual dispatch. Preparation and publication are separate jobs;
 passing local checks or configuring credentials does not publish a package.
 
-Nightlies require matching staging API acceptance. Stable packages require
-matching production acceptance. Every contract snapshot and feature supplement,
-including client-token ceilings, must reconcile with that exact accepted
-producer. Keep publication holds until this reconciliation is reviewed.
-
-The manual `preview` channel publishes checked source artifacts without deployed
-API acceptance. It preserves feature holds, including guest-call candidate
-metadata, and records native coverage gaps. Preview provenance explicitly says
-API acceptance is unverified. Nightly and stable publication keep their existing
-feature and environment acceptance requirements.
+Nightly and stable releases follow the [release gates](releasing.md#release-gates).
+Every contract snapshot and feature supplement, including client-token ceilings,
+must reconcile with the pinned API commit.
 
 The workflow binds inspected package bytes to `release-contract.json`, confirms
 registry contents after publication and refuses conflicting existing versions.

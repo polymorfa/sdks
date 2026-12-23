@@ -527,14 +527,16 @@ async def test_nine_group_testing_and_history_public_tcp(version):
     ):
         o = RequestOptions(api_version=version)
         assert (await scoped.groups.get_capabilities("a/b", "g/1", options=o)).data["data"] == caps
-        assert (await c.testing.get_phone("a/b", options=o)).data["online"] is False
+        assert (await c.testing.get_phone("p/1", "a/b", options=o)).data["online"] is False
         assert (
             await c.testing.send_phone_message(
-                "a/b", {"to": "+15557654321", "text": "test"}, options=o
+                "p/1", "a/b", {"to": "+15557654321", "text": "test"}, options=o
             )
         ).data["messageId"] is None
         for device in (1, 99):
-            assert (await c.testing.unlink_phone_device("a/b", device, options=o)).data["unlinked"]
+            assert (await c.testing.unlink_phone_device("p/1", "a/b", device, options=o)).data[
+                "unlinked"
+            ]
         for sync in (
             "INITIAL_BOOTSTRAP",
             "INITIAL_STATUS_V3",
@@ -562,7 +564,7 @@ async def test_nine_group_testing_and_history_public_tcp(version):
             is None
         )
         assert calls[0][1] == "/messaging/a%2Fb/groups/g%2F1/capabilities"
-        assert calls[1][1] == "/messaging/a%2Fb/phone"
+        assert calls[1][1] == "/messaging/testing/projects/p%2F1/connections/a%2Fb/phone"
         assert calls[1][3] == calls[3][3] == calls[4][3] == b""
         assert json.loads(calls[2][3]) == {"to": "+15557654321", "text": "test"}
         assert [x[2]["polymorfa-version"] for x in calls[:5]] == [version or "2026-09-22"] * 5
@@ -570,7 +572,7 @@ async def test_nine_group_testing_and_history_public_tcp(version):
         before = len(calls)
         for device in (0, 100, True):
             with pytest.raises(ValidationError):
-                await c.testing.unlink_phone_device("s", device)
+                await c.testing.unlink_phone_device("p", "s", device)
         for bad in (
             {"chunkMessageId": None},
             {"regenerate": None},
@@ -582,7 +584,7 @@ async def test_nine_group_testing_and_history_public_tcp(version):
                     "s", {"syncType": "RECENT", "chunkOrder": 0} | bad
                 )
         for action in (
-            lambda: scoped.testing.get_phone("s"),
+            lambda: scoped.testing.get_phone("p", "s"),
             lambda: scoped.history_sync.request_chunk_retry(
                 "s", {"syncType": "RECENT", "chunkOrder": 0}
             ),
@@ -607,11 +609,11 @@ async def test_nine_malformed_success_is_safe(operation, bad):
             await (
                 c.groups.get_capabilities("s", "g")
                 if operation == "group"
-                else c.testing.get_phone("s")
+                else c.testing.get_phone("p", "s")
                 if operation == "phone"
-                else c.testing.send_phone_message("s", {"to": "t", "text": "x"})
+                else c.testing.send_phone_message("p", "s", {"to": "t", "text": "x"})
                 if operation == "send"
-                else c.testing.unlink_phone_device("s", 1)
+                else c.testing.unlink_phone_device("p", "s", 1)
                 if operation == "unlink"
                 else c.history_sync.request_chunk_retry(
                     "s", {"syncType": "RECENT", "chunkOrder": 0}
@@ -777,8 +779,8 @@ async def test_client_custom_ciphertext_transport_remains_available():
         assert result.egress == "customer" and calls == []
 
 
-@pytest.mark.parametrize("animated", [False, True])
-async def test_sticker_send_snapshot_and_string_identity(animated):
+@pytest.mark.parametrize("sticker_type", ["static", "animated"])
+async def test_sticker_send_snapshot_and_string_identity(sticker_type):
     import base64
     import json
 
@@ -792,7 +794,7 @@ async def test_sticker_send_snapshot_and_string_identity(animated):
         "fileLength": 1,
         "mimeType": "image/webp",
         "url": "https://mmg.whatsapp.net/media/sticker",
-        "isAnimated": animated,
+        "stickerType": sticker_type,
         "width": 1,
         "height": 65536,
     }
@@ -803,7 +805,7 @@ async def test_sticker_send_snapshot_and_string_identity(animated):
 
     def respond(request, raw, count):
         if count == 1:
-            descriptor["isAnimated"] = not animated
+            descriptor["stickerType"] = "other"
             body["conversation"]["id"] = "+15557654321"
             return web.json_response(
                 {"error": {"code": "service_unavailable", "message": "retry"}},
@@ -824,17 +826,21 @@ async def test_sticker_send_snapshot_and_string_identity(animated):
         assert result.data["data"]["id"] == "9999999999999999999"
         assert calls[0][3] == calls[1][3]
         sent = json.loads(calls[1][3])
-        assert sent["content"]["sticker"]["descriptor"]["isAnimated"] is animated
+        assert sent["content"]["sticker"]["descriptor"]["stickerType"] == sticker_type
         assert calls[0][2]["polymorfa-version"] == "2026-10-14"
+        descriptor["stickerType"] = sticker_type
         await c.messages.send("s/1", body, options=RequestOptions(api_version="2026-08-01"))
         assert calls[-1][2]["polymorfa-version"] == "2026-08-01"
         for invalid in (
-            {"url": "https://x.test"},
-            {"base64": "aA=="},
+            {},
+            {"url": "https://x.test", "base64": "aA=="},
+            {"url": ""},
+            {"url": "https://x.test", "emojis": [""]},
+            {"url": "https://x.test", "accessibilityLabel": None},
             {"descriptor": descriptor, "caption": "no"},
             {"descriptor": {**descriptor, "mimeType": "image/png"}},
             {"descriptor": {**descriptor, "width": None}},
-            {"descriptor": {**descriptor, "isAnimated": None}},
+            {"descriptor": {**descriptor, "stickerType": "lottie"}},
         ):
             with pytest.raises((ConfigurationError, ValidationError)):
                 await c.messages.send(
@@ -935,7 +941,7 @@ async def test_no_key_uncertain_writes_are_once(operation):
                 if operation == "audience"
                 else c.audiences.add_members(ID, {"members": []})
                 if operation == "members"
-                else m.testing.send_phone_message("s", {"to": "t", "text": "x"})
+                else m.testing.send_phone_message("p", "s", {"to": "t", "text": "x"})
             )
         assert len(calls) == 1 and "idempotency-key" not in calls[0][2]
 
@@ -1011,11 +1017,11 @@ async def test_nine_cancellation_keeps_cancelled_error(operation):
             action = (
                 m.groups.get_capabilities("s", "g")
                 if operation == "group"
-                else m.testing.get_phone("s")
+                else m.testing.get_phone("p", "s")
                 if operation == "phone"
-                else m.testing.send_phone_message("s", {"to": "t", "text": "x"})
+                else m.testing.send_phone_message("p", "s", {"to": "t", "text": "x"})
                 if operation == "send"
-                else m.testing.unlink_phone_device("s", 1)
+                else m.testing.unlink_phone_device("p", "s", 1)
                 if operation == "unlink"
                 else c.request_logs.list(project_id=PROJECT)
                 if operation == "logs"

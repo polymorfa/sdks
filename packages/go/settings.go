@@ -118,22 +118,33 @@ func (r *ConnectionConfigurationResource) Update(ctx context.Context, b UpdateCo
 	return unwrapped[ConnectionConfigurationView](ctx, r.t, "PUT", "/platform/connection-configuration", nil, body, deliveryOptions(options(o), intent))
 }
 
-// PlatformPayload is intentionally open in the pinned TypeScript contract.
+// PlatformPayload is an open JSON object the API does not describe further.
 // Strict resource schemas use their own handwritten request/response structs.
 type PlatformPayload map[string]json.RawMessage
+
+// optionalPayload omits the request body for a nil PlatformPayload. Passing
+// the nil map itself would send JSON null, which the API rejects because an
+// optional body must be an object or absent.
+func optionalPayload(b PlatformPayload) any {
+	if b == nil {
+		return nil
+	}
+	return b
+}
+
 type PlatformMedia struct{ t *transport }
 
 func (c *TeamClient) Media() *PlatformMedia { return &PlatformMedia{c.t} }
-func (r *PlatformMedia) Retrieve(ctx context.Context, id string, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
-	return request[Envelope[PlatformPayload]](ctx, r.t, "GET", "/platform/media/"+escaped(id), nil, nil, options(o))
+
+// Retrieve returns a short-lived URL for the stored file.
+func (r *PlatformMedia) Retrieve(ctx context.Context, id string, o ...RequestOptions) (Response[Envelope[string]], error) {
+	return request[Envelope[string]](ctx, r.t, "GET", "/platform/media/"+escaped(id), nil, nil, options(o))
 }
 func (r *PlatformMedia) Delete(ctx context.Context, id string, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
 	return request[Envelope[PlatformPayload]](ctx, r.t, "DELETE", "/platform/media/"+escaped(id), nil, nil, options(o))
 }
-func (r *PlatformMedia) CreateUpload(ctx context.Context, b PlatformPayload, o ...RequestOptions) (Response[Envelope[PlatformPayload]], error) {
-	var body any
-	if b != nil {
-		body = b
-	}
-	return request[Envelope[PlatformPayload]](ctx, r.t, "POST", "/platform/media/uploads", nil, body, options(o))
+
+// CreateUpload returns the URL to send the file to.
+func (r *PlatformMedia) CreateUpload(ctx context.Context, b PlatformPayload, o ...RequestOptions) (Response[Envelope[string]], error) {
+	return request[Envelope[string]](ctx, r.t, "POST", "/platform/media/uploads", nil, optionalPayload(b), options(o))
 }

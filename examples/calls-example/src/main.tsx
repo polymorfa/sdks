@@ -13,7 +13,8 @@ import {
 } from "./connections.js";
 import "./style.css";
 
-const apiBaseUrl = "https://api.polymorfastaging.com";
+const region = import.meta.env.VITE_POLYMORFA_REGION === "br" ? "br" : "eu";
+const apiBaseUrl: string = import.meta.env.VITE_POLYMORFA_API_BASE_URL ?? "";
 interface Feedback {
   readonly error?: string;
   readonly requestFailure?: string;
@@ -63,7 +64,7 @@ function App() {
     };
     try {
       configured = createCallingConnection(
-        { connection: id, label, token, baseUrl: apiBaseUrl },
+        { connection: id, label, token, region, baseUrl: apiBaseUrl },
         {
           onError: ({ code, message }) =>
             update({ error: `${code}: ${message}` }),
@@ -101,10 +102,7 @@ function App() {
       await configured.calls.connect();
     } catch (cause) {
       update({
-        error:
-          cause instanceof Error
-            ? cause.message
-            : "Could not connect to staging.",
+        error: cause instanceof Error ? cause.message : "Could not connect.",
       });
     }
   }
@@ -137,8 +135,8 @@ function App() {
         <header>
           <p className="eyebrow">Polymorfa SDK</p>
           <h1>Calls example</h1>
-          <p>Choose an authorized staging Connection for outgoing calls.</p>
-          <p className="api">API: {apiBaseUrl}</p>
+          <p>Choose an authorized Connection for outgoing calls.</p>
+          <p className="api">API: {apiBaseUrl || `${region} region`}</p>
         </header>
         <section aria-label="Add authorized Connection" className="card">
           <form

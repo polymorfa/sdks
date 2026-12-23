@@ -5,123 +5,36 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { compareCoverage, extractOperations } from "./check-coverage.mjs";
+import { assertReconciled, supplementFiles } from "./sync-contract.mjs";
 import {
   releaseChannels,
   releaseTag,
+  tagVersion,
   validateAcceptance,
-  validatePreview,
   validateReleaseAuthorization,
-  validateReleaseVersion,
+  validateUnverified,
 } from "./release-policy.mjs";
 export { validateAcceptance } from "./release-policy.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const hash = (value) => createHash("sha256").update(value).digest("hex");
-export function validateFeatureContractPins(source, pins) {
-  for (const pin of pins) {
-    assert.equal(
-      pin.repository,
-      source.repository,
-      "Feature contract repository mismatch",
-    );
-    assert.equal(
-      pin.sourceCommit,
-      source.commit,
-      "Feature contract source has not been reconciled with the release contract",
-    );
-    assert.ok(
-      ["messaging", "platform"].includes(pin.family),
-      "Feature contract family is required",
-    );
-    assert.notEqual(
-      pin.published,
-      false,
-      "Feature contract is held from publication",
-    );
-    assert.equal(
-      pin.sourcePath,
-      source.contracts[pin.family]?.sourcePath,
-      "Feature contract source path mismatch",
-    );
-    assert.equal(
-      pin.sourceSha256,
-      source.contracts[pin.family]?.sha256,
-      "Feature contract hash mismatch",
-    );
-  }
-}
-export function validateGuestCallPublication(source, candidate, apiVersion) {
-  assert.equal(candidate.schemaVersion, 1);
-  for (const scope of [candidate, candidate.httpControl]) {
-    assert.equal(
-      scope?.sourceAccepted,
-      true,
-      "Guest calls are held from publication until API source acceptance",
-    );
-    assert.equal(
-      scope.published,
-      true,
-      "Guest calls are held from publication",
-    );
-  }
-  assert.equal(
-    candidate.apiVersion,
-    apiVersion,
-    "Guest-call API version mismatch",
-  );
-  assert.ok(
-    Array.isArray(candidate.candidateSource?.files),
-    "Guest-call source files are required",
-  );
-  const files = candidate.candidateSource.files.filter(
-    (file) => file.path === source.contracts.messaging.sourcePath,
+/** A stable SDK covers its whole contract. Gaps are allowed only before that. */
+export function assertCompleteCoverage(ledger) {
+  const gaps = ledger.operations.flatMap((operation) =>
+    ledger.languages
+      .filter((language) =>
+        ["missing", "partial"].includes(operation[language].status),
+      )
+      .map((language) => `${operation.operationId} (${language})`),
   );
   assert.equal(
-    files.length,
-    1,
-    "Guest calls require one Messaging contract source",
+    gaps.length,
+    0,
+    `Stable releases require complete coverage. Incomplete: ${gaps.join(", ")}`,
   );
-  assert.match(files[0].sha256, /^[a-f0-9]{64}$/);
-  validateFeatureContractPins(source, [
-    {
-      repository: candidate.candidateSource.repository,
-      sourceCommit: candidate.candidateSource.commit,
-      family: "messaging",
-      published: candidate.published,
-      sourcePath: files[0].path,
-      sourceSha256: files[0].sha256,
-    },
-  ]);
-}
-
-// Expands a supplement that pins both audiences into one pin per family.
-export function multiSourcePins(supplement) {
-  return Object.entries(supplement.sources).map(([family, spec]) => ({
-    repository: supplement.repository,
-    sourceCommit: supplement.commit,
-    family,
-    published: supplement.published,
-    sourcePath: spec.sourcePath,
-    sourceSha256: spec.sourceSha256,
-  }));
-}
-export function campaignSupplementPins(supplement) {
-  assert.deepEqual(Object.keys(supplement.sources).sort(), [
-    "messaging",
-    "platform",
-  ]);
-  return Object.entries(supplement.sources).map(([family, snapshot]) => ({
-    repository: supplement.repository,
-    sourceCommit: supplement.commit,
-    published: supplement.published,
-    family,
-    sourcePath: snapshot.sourcePath,
-    sourceSha256: snapshot.sourceSha256,
-  }));
 }
 export function expectedContract(channel = "stable") {
   assert.ok(releaseChannels.includes(channel));
-  // Campaign supplements carry separate Messaging and Platform source hashes.
   const source = JSON.parse(readFileSync(join(root, "contracts/source.json")));
   assert.equal(source.repository, "polymorfa/polymorfa");
   assert.match(source.commit, /^[a-f0-9]{40}$/);
@@ -129,53 +42,21 @@ export function expectedContract(channel = "stable") {
     readFileSync(join(root, "packages/typescript/src/version.ts"), "utf8"),
   )?.[1];
   assert.ok(apiVersion);
-  // Preview publication records the held source without claiming acceptance.
-  // Nightly and stable publication retain every existing feature gate.
-  if (channel !== "preview") {
-    validateGuestCallPublication(
-      source,
-      JSON.parse(
-        readFileSync(join(root, "contracts/calls-guests.candidate.json")),
-      ),
-      apiVersion,
-    );
-    validateFeatureContractPins(source, [
-      ...multiSourcePins(
-        JSON.parse(
-          readFileSync(join(root, "contracts/calls-simultaneous-calls.json")),
-        ),
-      ),
-      JSON.parse(
-        readFileSync(join(root, "contracts/analytics-device-signals.json")),
-      ),
-      JSON.parse(
-        readFileSync(join(root, "contracts/abprops-capabilities.json")),
-      ),
-      JSON.parse(readFileSync(join(root, "contracts/request-logs.json"))),
-      JSON.parse(
-        readFileSync(join(root, "contracts/client-token-ceilings.json")),
-      ),
-      ...[
-        "campaign-ab-tests.json",
-        "campaign-message-variations.json",
-        "campaign-follow-ups.json",
-        "campaign-custody-20261014.json",
-        // Integrated main supplements: released only after their source is
-        // reconciled with the accepted release contract.
-        "campaign-frequency-cap.json",
-        "campaign-segments-drip.json",
-      ].flatMap((name) =>
-        campaignSupplementPins(
-          JSON.parse(readFileSync(join(root, "contracts", name))),
-        ),
-      ),
-    ]);
-    validateFeatureContractPins(source, [
-      JSON.parse(
-        readFileSync(join(root, "contracts/official-api-round2.json")),
-      ),
-    ]);
-  }
+  assert.equal(
+    source.branch,
+    "main",
+    "Releases require a contract from the API main branch",
+  );
+  assertReconciled(
+    source,
+    JSON.parse(readFileSync(join(root, "contracts/reconciliation.json"))),
+    supplementFiles(join(root, "contracts")),
+  );
+  const ledger = JSON.parse(
+    readFileSync(join(root, "contracts/coverage.json")),
+  );
+  assert.equal(ledger.sourceCommit, source.commit);
+  if (channel === "stable") assertCompleteCoverage(ledger);
   const contracts = Object.fromEntries(
     Object.entries(source.contracts).map(([name, spec]) => {
       assert.ok(["messaging", "platform"].includes(name));
@@ -191,10 +72,11 @@ export function expectedContract(channel = "stable") {
   assert.deepEqual(Object.keys(contracts).sort(), ["messaging", "platform"]);
   return { sourceSha: source.commit, apiVersion, contracts };
 }
-export function previewProvenance(env = process.env) {
+/** Records the contract a release was built from when no deployment accepted it. */
+export function unverifiedProvenance(env = process.env) {
   const apiSource = {
     repository: "polymorfa/polymorfa",
-    ...expectedContract("preview"),
+    ...expectedContract("nightly"),
   };
   const coverageBytes = readFileSync(join(root, "contracts/coverage.json"));
   const ledger = JSON.parse(coverageBytes);
@@ -216,8 +98,12 @@ export function previewProvenance(env = process.env) {
       (file) =>
         file.endsWith(".json") &&
         !file.startsWith("openapi.") &&
-        !file.startsWith("doc-snippets") &&
-        !["source.json", "coverage.json"].includes(file),
+        ![
+          "source.json",
+          "coverage.json",
+          "reconciliation.json",
+          "routes.json",
+        ].includes(file),
     )
     .sort()
     .flatMap((name) => {
@@ -240,7 +126,7 @@ export function previewProvenance(env = process.env) {
         },
       ];
     });
-  const preview = {
+  const unverified = {
     apiAcceptance: "not-verified",
     apiSource,
     authorization: {
@@ -272,7 +158,7 @@ export function previewProvenance(env = process.env) {
       ),
     },
   };
-  return validatePreview(preview);
+  return validateUnverified(unverified);
 }
 function sourceRevision() {
   assert.equal(
@@ -303,10 +189,9 @@ export function verifySourceProvenance(provenance) {
   return provenance;
 }
 export function releaseSource(env = process.env) {
-  assert.equal(
-    env.GITHUB_REF,
-    "refs/heads/main",
-    "SDK publication runs only from main",
+  assert.ok(
+    env.GITHUB_REF === "refs/heads/main" || tagVersion(env.GITHUB_REF),
+    "SDK publication runs only from main or a version tag",
   );
   const sha = sourceRevision();
   assert.equal(
@@ -362,8 +247,10 @@ function github(path, binary = false) {
     );
   }
 }
+/** The matching receipt, or null when none exists. A failed lookup throws. */
 export async function acceptedContract(expected, output) {
-  const branch = expected.environment === "staging" ? "dev" : "main";
+  // The monorepo releases both environments from main.
+  const branch = "main";
   for (let page = 1; page <= 10; page++) {
     const { workflow_runs: runs } = JSON.parse(
       github(
@@ -412,9 +299,7 @@ export async function acceptedContract(expected, output) {
     }
     if (runs.length < 100) break;
   }
-  throw new Error(
-    `No exact ${expected.environment} API acceptance receipt for ${expected.sourceSha}`,
-  );
+  return null;
 }
 export async function publishedProvenance(tag) {
   const response = await fetch(
@@ -460,20 +345,12 @@ export function releaseVersion(channel, requested, base, date = new Date()) {
     assert.match(requested ?? "", /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/);
     return requested;
   }
-  if (channel === "preview" && requested !== undefined) {
-    validateReleaseVersion(channel, requested);
-    assert.ok(
-      requested.startsWith(`${base}-preview.`),
-      "Preview must use the source package base version",
-    );
-    return requested;
-  }
   assert.equal(
     requested,
     undefined,
-    "Prerelease versions are generated by the workflow",
+    "Nightly versions are generated by the workflow",
   );
-  return `${base}-${channel === "preview" ? "preview" : "dev"}.${date.toISOString().replace(/\D/g, "").slice(0, 14)}`;
+  return `${base}-nightly.${date.toISOString().replace(/\D/g, "").slice(0, 14)}`;
 }
 async function prepare() {
   const sourceSha = releaseSource();
@@ -482,9 +359,7 @@ async function prepare() {
   const output = resolve(process.env.RELEASE_OUTPUT);
   mkdirSync(output, { recursive: true, mode: 0o700 });
   const expected = { ...expectedContract(channel), environment };
-  const acceptance =
-    channel === "preview" ? null : await acceptedContract(expected, output);
-  const preview = channel === "preview" ? previewProvenance() : undefined;
+  const acceptance = await acceptedContract(expected, output);
   const fingerprint = publicationFingerprint();
   const previous = await publishedProvenance(releaseTag(channel));
   if (channel === "nightly" && previous?.fingerprint === fingerprint) {
@@ -497,9 +372,15 @@ async function prepare() {
   const base = JSON.parse(
     readFileSync(join(root, "packages/typescript/package.json")),
   ).version.split("-")[0];
+  if (channel === "stable")
+    assert.equal(
+      tagVersion(process.env.GITHUB_REF),
+      base,
+      `packages/typescript/package.json is at ${base}, so the release tag must be v${base}`,
+    );
   const version = releaseVersion(
     channel,
-    process.env.RELEASE_VERSION || undefined,
+    tagVersion(process.env.GITHUB_REF),
     base,
   );
   if (channel === "stable" && previous?.packageVersion === version)
@@ -516,7 +397,7 @@ async function prepare() {
     channel,
     packageVersion: version,
     acceptance,
-    ...(preview ? { preview } : {}),
+    ...(acceptance ? {} : { unverified: unverifiedProvenance() }),
   };
   validateReleaseAuthorization(provenance);
   writeFileSync(

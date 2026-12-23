@@ -43,9 +43,23 @@ type Credential struct {
 func (c Credential) String() string   { return string(c.Kind) + ":[redacted]" }
 func (c Credential) GoString() string { return c.String() }
 
+// Config sets the credential, region and transport behavior of a client. The
+// zero value of every field except Credential selects the default.
 type Config struct {
-	Credential        Credential
-	BaseURL           string
+	Credential Credential
+	// Region of the Connections this client works with. The default is
+	// RegionEU. A Connection answers only in its own region, so use one client
+	// per region.
+	Region MessagingRegion
+	// BaseURL sends every request to one origin, such as a local server or a
+	// proxy.
+	BaseURL string
+	// PlatformBaseURL replaces the Platform API origin. It takes precedence
+	// over BaseURL.
+	PlatformBaseURL string
+	// MessagingBaseURL replaces the Messaging API origin. It takes precedence
+	// over BaseURL.
+	MessagingBaseURL  string
 	APIVersion        string
 	Timeout           *time.Duration
 	MaxNetworkRetries *int
@@ -57,6 +71,7 @@ type RequestOptions struct {
 	IdempotencyKey    string
 	MaxNetworkRetries *int
 	Timeout           time.Duration
+	service           APIService
 }
 type Metadata struct {
 	Status        int
@@ -86,6 +101,9 @@ type RawRequest struct {
 	Query   url.Values
 	Body    any
 	Options RequestOptions
+	// Service names the API that serves the route. Set it only for a route
+	// newer than this SDK; known routes are resolved from the path.
+	Service APIService
 }
 
 // RawResponse is the explicit escape hatch for contracts not yet modeled.
@@ -177,22 +195,16 @@ func validateCredential(c Credential, messaging bool) error {
 
 type transport struct {
 	config  Config
-	base    *url.URL
+	hosts   apiHosts
 	client  *http.Client
 	retries int
 	timeout time.Duration
 }
 
 func newTransport(c Config, authenticated bool) (*transport, error) {
-	if c.BaseURL == "" {
-		c.BaseURL = "https://api.polymorfa.com"
-	}
-	u, err := url.Parse(c.BaseURL)
-	if err != nil || u.Host == "" || (u.Scheme != "http" && u.Scheme != "https") || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
-		return nil, configuration("baseURL", "baseURL must be an HTTP(S) origin or base path without credentials, query or fragment.")
-	}
-	if authenticated && u.Scheme != "https" && u.Hostname() != "localhost" && u.Hostname() != "127.0.0.1" && u.Hostname() != "::1" {
-		return nil, configuration("baseURL", "Credentialed clients require HTTPS except for loopback servers.")
+	hosts, err := resolveHosts(c, authenticated)
+	if err != nil {
+		return nil, err
 	}
 	timeout := 30 * time.Second
 	if c.Timeout != nil {
@@ -222,7 +234,7 @@ func newTransport(c Config, authenticated bool) (*transport, error) {
 	if !authenticated {
 		c.Credential = Credential{}
 	}
-	return &transport{config: c, base: u, client: &copyClient, retries: retries, timeout: timeout}, nil
+	return &transport{config: c, hosts: hosts, client: &copyClient, retries: retries, timeout: timeout}, nil
 }
 func escaped(v string) string { return url.PathEscape(v) }
 func options(opts []RequestOptions) RequestOptions {
@@ -302,7 +314,6 @@ func (t *transport) open(ctx context.Context, method, path string, q url.Values,
 			return nil, Metadata{}, validation("Request body must be JSON serializable.")
 		}
 	}
-	u := *t.base
 	if !strings.HasPrefix(path, "/") || strings.HasPrefix(path, "//") || strings.Contains(path, "\\") || strings.ContainsAny(path, "?#") {
 		return nil, Metadata{}, validation("Request path must be an absolute API path without query or fragment.")
 	}
@@ -315,7 +326,12 @@ func (t *transport) open(ctx context.Context, method, path string, q url.Values,
 			return nil, Metadata{}, validation("Request path cannot contain traversal segments.")
 		}
 	}
-	u.RawPath = strings.TrimRight(t.base.EscapedPath(), "/") + path
+	base, err := t.hostFor(o.service, method, path)
+	if err != nil {
+		return nil, Metadata{}, err
+	}
+	u := *base
+	u.RawPath = strings.TrimRight(base.EscapedPath(), "/") + path
 	u.Path, err = url.PathUnescape(u.RawPath)
 	if err != nil {
 		return nil, Metadata{}, validation("Invalid request path.")

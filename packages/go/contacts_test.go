@@ -21,7 +21,7 @@ var contactFixtures = []operationFixture{
 	{"MessagingClient.Contacts.Info", "GET", "/messaging/s/contacts/u/info", "", "", `{"success":true,"data":{"id":"u","status":"Available","pictureId":"pic","verifiedName":"Biz","devices":[{"id":"u","device":2}]}}`, "data.devices.0.device", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.Contacts().Info(ctx, "s", "u"))
 	}},
-	{"MessagingClient.Contacts.Devices", "GET", "/messaging/s/contacts/u/devices", "", "", `{"success":true,"data":["u:2@s.whatsapp.net"]}`, "data.0", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"MessagingClient.Contacts.Devices", "GET", "/messaging/s/contacts/u/devices", "", "", `{"success":true,"data":[{"id":"u","phoneNumber":"+15550100001","device":2}]}`, "data.0.device", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.Contacts().Devices(ctx, "s", "u"))
 	}},
 	{"MessagingClient.Contacts.BusinessProfile", "GET", "/messaging/s/contacts/u/business-profile", "", "", `{"success":true,"data":{"id":"u","address":"Street","websites":["https://example.com"],"categories":[{"id":"cat","name":"Shop"}],"hoursTimeZone":"UTC","hours":[{"dayOfWeek":"monday","mode":"open_24h","openTime":"","closeTime":""}],"options":{"option":"value"}}}`, "data.categories.0.name", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {

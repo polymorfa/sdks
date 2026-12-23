@@ -7,7 +7,7 @@ use crate::{
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-/// An explicitly open JSON object in the pinned TS legacy resource contract.
+/// An open JSON object for team resources without a fixed shape.
 pub type PlatformPayload = BTreeMap<String, serde_json::Value>;
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -24,11 +24,15 @@ pub struct UpdateOptOutSettingsRequest {
     pub opt_out_keywords: Vec<String>,
     pub opt_in_keywords: Vec<String>,
 }
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
+#[non_exhaustive]
 pub enum ConnectionBanStatus {
     Active,
     Lifted,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -41,32 +45,51 @@ pub struct ConnectionBan {
     pub occurred_at: u64,
     pub status: ConnectionBanStatus,
 }
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct CreateOptOutRequest {
+    /// Phone number in international format.
+    pub phone: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+}
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct CreateOptOutsRequest {
+    /// At most 1,000 phone numbers.
+    pub phones: Vec<String>,
+}
 pub struct OptOuts<'a>(pub(crate) &'a HttpTransport);
 pub struct PlatformMedia<'a>(pub(crate) &'a HttpTransport);
 pub struct ConnectionBans<'a>(pub(crate) &'a HttpTransport);
 impl OptOuts<'_> {
+    /// Every opted-out phone number in the team, newest first.
     pub async fn list(
         &self,
         options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<PlatformPayload>>> {
+    ) -> Result<ApiResponse<DataEnvelope<Vec<PlatformPayload>>>> {
         self.0.get("/platform/optouts", options).await
     }
     pub async fn create(
         &self,
-        body: Option<&PlatformPayload>,
+        body: &CreateOptOutRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<DataEnvelope<PlatformPayload>>> {
         self.0
-            .request(Method::POST, "/platform/optouts", &[], body, options)
+            .request(Method::POST, "/platform/optouts", &[], Some(body), options)
             .await
     }
     pub async fn create_batch(
         &self,
-        body: Option<&PlatformPayload>,
+        body: &CreateOptOutsRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<DataEnvelope<PlatformPayload>>> {
         self.0
-            .request(Method::POST, "/platform/optouts/batch", &[], body, options)
+            .request(
+                Method::POST,
+                "/platform/optouts/batch",
+                &[],
+                Some(body),
+                options,
+            )
             .await
     }
     pub async fn delete(
@@ -107,11 +130,12 @@ impl OptOuts<'_> {
     }
 }
 impl PlatformMedia<'_> {
+    /// Returns a URL to download the stored file.
     pub async fn retrieve(
         &self,
         id: &str,
         options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<PlatformPayload>>> {
+    ) -> Result<ApiResponse<DataEnvelope<String>>> {
         self.0
             .get(&format!("/platform/media/{}", encode(id)), options)
             .await
@@ -131,11 +155,12 @@ impl PlatformMedia<'_> {
             )
             .await
     }
+    /// Returns the URL to upload a file to.
     pub async fn create_upload(
         &self,
         body: Option<&PlatformPayload>,
         options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<PlatformPayload>>> {
+    ) -> Result<ApiResponse<DataEnvelope<String>>> {
         self.0
             .request(Method::POST, "/platform/media/uploads", &[], body, options)
             .await

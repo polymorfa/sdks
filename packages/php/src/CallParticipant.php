@@ -34,14 +34,18 @@ final readonly class CallParticipant
         if (isset($data['handRaised']) && !is_bool($data['handRaised'])) {
             return null;
         }
-        if (array_key_exists('guest', $data) && !is_bool($data['guest'])) { return null; }
+        if (array_key_exists('guest', $data) && !is_bool($data['guest'])) {
+            return null;
+        }
         /** @var array{id:string,audioMuted:bool,video:bool,state:string,phoneNumber?:string,bsuid?:string,username?:string,handRaised?:bool,guest?:bool,name?:string} $data */
         return new self($data['id'], $data['audioMuted'], $data['video'], $data['state'], $data['phoneNumber'] ?? null, $data['bsuid'] ?? null, $data['username'] ?? null, $data['handRaised'] ?? false, $data['guest'] ?? null, $data['name'] ?? null);
     }
     public function label(): string
     {
         foreach ([$this->name, $this->phoneNumber, $this->username] as $label) {
-            if ($label !== null && $label !== '') { return $label; }
+            if ($label !== null && $label !== '') {
+                return $label;
+            }
         }
         return $this->id;
     }

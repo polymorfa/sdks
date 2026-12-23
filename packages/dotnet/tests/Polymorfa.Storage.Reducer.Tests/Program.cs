@@ -21,7 +21,7 @@ internal static class Checks
     private static EventStreamItem Item(WebhookEvent? value, string cursor = "cursor-1", long sequence = 1) => new(new(value?.Envelope.Id ?? "metadata", "team", "project", value?.Envelope.Event ?? "message.received", "runtime", "development", "2026-10-01T00:00:00Z", "available", null, null, "2026-10-15T00:00:00Z"), "stream", sequence, value, cursor);
     internal static async Task Run()
     {
-        using var oracle = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures/reducer-batches-connections-v3.json"))); Equal(oracle.RootElement.GetProperty("source").GetString(), StorageSchema.SourceCommit, "source pin");
+        using var oracle = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures/reducer-batches-connections-v3.json"))); Equal(oracle.RootElement.GetProperty("source").GetString(), "d80b581c9df122411e9149a7e39a33700a51571c", "source pin");
         var types = new HashSet<string>(StringComparer.Ordinal); var events = 0; var histories = 0;
         foreach (var test in oracle.RootElement.GetProperty("events").EnumerateArray()) { var input = Envelope(test.GetProperty("input")); types.Add(input.Event); JsonEqual(StorageReducers.ReduceEvent(input), test.GetProperty("batch"), input.Id); events++; }
         Assert(StorageReducers.StoredEventTypes.All(types.Contains), "Every stored event type has an exact operation fixture.");

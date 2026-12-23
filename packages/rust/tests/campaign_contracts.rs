@@ -18,7 +18,7 @@ async fn safe_contract_error_metadata_is_preserved() {
     let client = TeamClient::new(
         Credential::team_api_key("pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k".to_string()).unwrap(),
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             max_network_retries: 0,
             ..Default::default()
         },
@@ -162,7 +162,7 @@ impl Wire {
         let c =
             Credential::team_api_key("pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k".to_string()).unwrap();
         let o = ClientOptions {
-            base_url: self.base.clone(),
+            base_url: Some(self.base.clone()),
             max_network_retries: 0,
             ..Default::default()
         };
@@ -824,17 +824,16 @@ fn required_nullable_and_optional_nonnull_models_have_distinct_presence() {
         json!({"expectedRevision":0,"signalModeDefault":null})
     )
     .is_err());
-    for bad in [
+    for later in [
         json!({"kind":"buttons","body":"Hello","footer":null,"buttons":[{"id":"ok","text":"Yes"}]}),
         json!({"kind":"list","body":"Hello","buttonText":"Open","rows":[{"id":"ok","title":"Yes","description":null}]}),
         json!({"kind":"native_flow","flowDraftId":ID}),
     ] {
-        assert!(serde_json::from_value::<CampaignReplyFlowSend>(bad).is_err());
+        assert!(matches!(
+            serde_json::from_value::<CampaignReplyFlowSend>(later).unwrap(),
+            CampaignReplyFlowSend::Unrecognized(_)
+        ));
     }
-    assert!(serde_json::from_value::<CampaignReplyFlowNode>(
-        json!({"id":"node","edges":[],"send":null})
-    )
-    .is_err());
     assert_eq!(
         serde_json::to_value(CustomerSignalCustodyUpdate {
             expected_revision: 0,
@@ -934,7 +933,7 @@ async fn server_credentials_and_validation_refuse_before_http() {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
     let opts = ClientOptions {
-        base_url: base,
+        base_url: Some(base),
         max_network_retries: 0,
         ..Default::default()
     };
@@ -1123,7 +1122,12 @@ async fn caller_keys_remain_stable_and_nonreplay_writes_default_to_one_attempt()
     assert_eq!(e.param.as_deref(), Some("body.tags"));
     assert_eq!(e.metadata.as_ref().unwrap().headers["x-trace-id"], "trace");
     assert_eq!(w.finish().await.len(), 1);
-    for code in polymorfa_sdk::errors::CAMPAIGN_CONTRACT_ERROR_CODES {
+    for code in [
+        "campaign_approval_required",
+        "campaign_approval_stale",
+        "campaign_variables_missing",
+        "zero_knowledge_connection",
+    ] {
         assert!(polymorfa_sdk::is_known_error_code(code));
     }
 }
@@ -1431,7 +1435,7 @@ async fn cancellation_settles_csv_body_without_a_second_request() {
     let c = TeamClient::new(
         Credential::team_api_key("pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k".to_string()).unwrap(),
         ClientOptions {
-            base_url: base,
+            base_url: Some(base),
             max_network_retries: 0,
             ..Default::default()
         },

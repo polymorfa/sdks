@@ -41,4 +41,6 @@ export {
 
 export type { MediaState, MediaStateUpdate } from "./media-state.js";
 
+export type { MessagingRegion } from "./region.js";
+
 export type { WaitingRoomState } from "./waiting-room.js";

@@ -12,13 +12,14 @@ import {
   cratesAdapter,
   crateUploadBody,
   executeSteps,
+  acceptedSource,
   nugetAdapter,
   planNativeRelease,
   pypiAdapter,
   verifyPlan,
 } from "./native-publish.mjs";
 import { nativePackages } from "./native-packages.mjs";
-import { previewProvenance } from "./release-gate.mjs";
+import { unverifiedProvenance } from "./release-gate.mjs";
 
 const scratchRoot = join(
   homedir(),
@@ -26,7 +27,7 @@ const scratchRoot = join(
 );
 mkdirSync(scratchRoot, { recursive: true });
 const sha256 = (b) => createHash("sha256").update(b).digest("hex");
-const semver = "0.1.0-dev.20261017120000";
+const semver = "0.1.0-nightly.20261017120000";
 function receipt(overrides = {}) {
   return {
     schemaVersion: 1,
@@ -108,12 +109,11 @@ test("plan orders every public package after its dependencies and binds hashes",
   verifyPlan(plan, dir, receipt());
 });
 
-test("native preview plans bind distinct versions without an accepted API receipt", () => {
-  const version = "0.1.0-preview.20261116120000";
+test("native nightly plans bind their version without an accepted API receipt", () => {
+  const version = "0.1.0-nightly.20261116120000";
   const value = receipt({
-    channel: "preview",
     acceptance: null,
-    preview: previewProvenance({
+    unverified: unverifiedProvenance({
       GITHUB_EVENT_NAME: "workflow_dispatch",
       GITHUB_REF: "refs/heads/main",
       GITHUB_RUN_ID: "123",
@@ -121,7 +121,7 @@ test("native preview plans bind distinct versions without an accepted API receip
     }),
     versions: {
       semver: version,
-      python: "0.1.0a0.dev20261116120000",
+      python: "0.1.0.dev20261116120000",
       goTag: `packages/go/v${version}`,
     },
   });
@@ -131,12 +131,12 @@ test("native preview plans bind distinct versions without an accepted API receip
   assert.ok(
     plan.steps.every(
       (step) =>
-        step.version.includes("preview") || step.version.includes("a0.dev"),
+        step.version.includes("nightly") || step.version.includes(".dev"),
     ),
   );
   assert.throws(
     () => verifyPlan(plan, dir, { ...value, acceptance: receipt().acceptance }),
-    /must not carry/,
+    /both accepted and unverified/,
   );
   assert.throws(
     () =>
@@ -421,17 +421,16 @@ test("NuGet adapter pushes the exact package and treats a re-signed copy as iden
   const file = join(dir, "dotnet", `Polymorfa.Sdk.${semver}.nupkg`);
   const contents = join(dir, "contents");
   mkdirSync(contents);
-  writeFileSync(join(contents, "Polymorfa.Sdk.nuspec"), "<package/>");
-  execFileSync("zip", ["-q", "-X", file, "Polymorfa.Sdk.nuspec"], {
-    cwd: contents,
-  });
+  // Every real package has this entry, and unzip reads its name as a pattern.
+  const entries = ["Polymorfa.Sdk.nuspec", "[Content_Types].xml"];
+  for (const entry of entries)
+    writeFileSync(join(contents, entry), "<package/>");
+  execFileSync("zip", ["-q", "-X", file, ...entries], { cwd: contents });
   const signed = join(dir, "signed.nupkg");
   writeFileSync(join(contents, ".signature.p7s"), "repository signature");
-  execFileSync(
-    "zip",
-    ["-q", "-X", signed, "Polymorfa.Sdk.nuspec", ".signature.p7s"],
-    { cwd: contents },
-  );
+  execFileSync("zip", ["-q", "-X", signed, ...entries, ".signature.p7s"], {
+    cwd: contents,
+  });
   const step = {
     id: "nuget:Polymorfa.Sdk",
     package: "Polymorfa.Sdk",
@@ -462,6 +461,7 @@ test("NuGet adapter pushes the exact package and treats a re-signed copy as iden
       ["published"],
     );
     assert.equal(stored.headers["x-nuget-apikey"], "synthetic-key");
+    assert.equal(stored.headers["x-nuget-protocol-version"], "4.1.0");
     assert.ok(stored.body.includes(execFileSync("cat", [file])));
     assert.ok(
       registry.requests.some(
@@ -551,4 +551,53 @@ test("PyPI digests refuse different existing files and confirm uploads", async (
   } finally {
     registry.close();
   }
+});
+
+test("NuGet uploads every package before waiting for nuget.org to serve them", async () => {
+  const steps = ["Sdk", "Storage.Sql"].map((name, index) => ({
+    id: name,
+    version: semver,
+    dependsOn: index ? ["Sdk"] : [],
+  }));
+  const calls = [];
+  const adapter = {
+    verifyLast: true,
+    existing: async () => "absent",
+    publish: async (step) => calls.push(`publish ${step.id}`),
+    verify: async (step) => {
+      calls.push(`verify ${step.id}`);
+      return step.id !== "Storage.Sql";
+    },
+  };
+  await assert.rejects(
+    executeSteps(steps, adapter, { log: () => {} }),
+    /Storage.Sql could not be verified/,
+  );
+  assert.deepEqual(calls, [
+    "publish Sdk",
+    "publish Storage.Sql",
+    "verify Sdk",
+    "verify Storage.Sql",
+  ]);
+});
+
+test("a resumed release accepts only a commit already in the current history", () => {
+  const git = (...args) =>
+    execFileSync("git", args, { encoding: "utf8" }).trim();
+  const head = git("rev-parse", "HEAD");
+  assert.equal(acceptedSource(head, undefined), head);
+  assert.equal(acceptedSource(head, head), head);
+  const tree = git("rev-parse", "HEAD^{tree}");
+  const unrelated = git(
+    "-c",
+    "user.name=test",
+    "-c",
+    "user.email=test@example.com",
+    "commit-tree",
+    tree,
+    "-m",
+    "unrelated",
+  );
+  assert.throws(() => acceptedSource(head, unrelated), /not merged/);
+  assert.throws(() => acceptedSource(head, "main"), /must be a commit/);
 });

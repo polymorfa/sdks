@@ -38,7 +38,7 @@ public sealed class Contacts : Resource
     public Task<ApiResponse<SuccessEnvelope<Contact>>> RetrieveAsync(string connection, string contact, RequestOptions? options = null) => Get<SuccessEnvelope<Contact>>(Path(connection, contact), options);
     public Task<ApiResponse<SuccessEnvelope<ContactPicture>>> PictureAsync(string connection, string contact, RequestOptions? options = null) => Get<SuccessEnvelope<ContactPicture>>(Path(connection, contact) + "/picture", options);
     public Task<ApiResponse<SuccessEnvelope<ContactUserInfo>>> InfoAsync(string connection, string contact, RequestOptions? options = null) => Get<SuccessEnvelope<ContactUserInfo>>(Path(connection, contact) + "/info", options);
-    public Task<ApiResponse<SuccessEnvelope<IReadOnlyList<string>>>> DevicesAsync(string connection, string contact, RequestOptions? options = null) => Get<SuccessEnvelope<IReadOnlyList<string>>>(Path(connection, contact) + "/devices", options);
+    public Task<ApiResponse<SuccessEnvelope<IReadOnlyList<ContactDevice>>>> DevicesAsync(string connection, string contact, RequestOptions? options = null) => Get<SuccessEnvelope<IReadOnlyList<ContactDevice>>>(Path(connection, contact) + "/devices", options);
     public Task<ApiResponse<SuccessEnvelope<BusinessProfile>>> BusinessProfileAsync(string connection, string contact, RequestOptions? options = null) => Get<SuccessEnvelope<BusinessProfile>>(Path(connection, contact) + "/business-profile", options);
     public Task<ApiResponse<SuccessResponse>> BlockAsync(string connection, string contact, RequestOptions? options = null) => Post<SuccessResponse>(Path(connection, contact) + "/block", null, options);
     public Task<ApiResponse<SuccessResponse>> UnblockAsync(string connection, string contact, RequestOptions? options = null) => Post<SuccessResponse>(Path(connection, contact) + "/unblock", null, options);
@@ -85,10 +85,10 @@ public sealed class Presence : Resource
 {
     internal Presence(HttpTransport http) : base(http) { }
     private static string Path(string connection) => $"/messaging/{E(connection)}/presence";
-    public Task<ApiResponse<CommandResponse<StatusResult>>> SetAsync(string connection, SetPresenceRequest body, RequestOptions? options = null) => Post<CommandResponse<StatusResult>>(Path(connection), body, options);
+    public Task<ApiResponse<SuccessResponse>> SetAsync(string connection, SetPresenceRequest body, RequestOptions? options = null) => Post<SuccessResponse>(Path(connection), body, options);
     public Task<ApiResponse<SuccessEnvelope<PresenceData>>> GetAsync(string connection, RequestOptions? options = null) => Get<SuccessEnvelope<PresenceData>>(Path(connection), options);
     public Task<ApiResponse<SuccessEnvelope<ChatPresenceData>>> GetForChatAsync(string connection, string chat, RequestOptions? options = null) => Get<SuccessEnvelope<ChatPresenceData>>(Path(connection) + "/" + E(chat), options);
-    public Task<ApiResponse<SuccessEnvelope<CommandResult<PresenceSubscription>>>> SubscribeAsync(string connection, string chat, RequestOptions? options = null) => Post<SuccessEnvelope<CommandResult<PresenceSubscription>>>(Path(connection) + "/" + E(chat) + "/subscribe", null, options);
+    public Task<ApiResponse<SuccessEnvelope<PresenceSubscription>>> SubscribeAsync(string connection, string chat, RequestOptions? options = null) => Post<SuccessEnvelope<PresenceSubscription>>(Path(connection) + "/" + E(chat) + "/subscribe", null, options);
 }
 public sealed class Labels : Resource
 {

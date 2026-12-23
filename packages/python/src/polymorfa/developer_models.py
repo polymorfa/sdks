@@ -112,6 +112,7 @@ class WebhookBatching(TypedDict):
 
 class WebhookBase(TypedDict):
     batching: WebhookBatching
+    phoneOfflineStartDay: int
     id: str
     teamId: str
     url: str
@@ -140,6 +141,7 @@ Webhook = TeamWebhook | ProjectWebhook
 
 class CreateWebhook(TypedDict):
     batching: NotRequired[WebhookBatchingInput]
+    phoneOfflineStartDay: NotRequired[int]
     url: str
     eventTypes: list[str]
     enabled: NotRequired[bool]
@@ -150,6 +152,7 @@ class CreateWebhook(TypedDict):
 
 class UpdateWebhook(TypedDict, total=False):
     batching: WebhookBatchingInput
+    phoneOfflineStartDay: int
     url: str
     eventTypes: list[str]
     enabled: bool
@@ -316,12 +319,11 @@ OperationStatus = Literal[
 OperationKind = Literal[
     "auth_projection_repair",
     "connection_lifecycle",
-    "auth_session_purge",
+    "auth_connection_purge",
     "label_projection_purge",
     "billing_reconciliation",
     "auto_top_up",
     "campaign",
-    "production_enrollment",
     "retention_sweep",
     "webhook_redrive",
 ]
@@ -400,12 +402,14 @@ class RetrieveOperation(TypedDict, total=False):
 
 
 class TransitionsAfter(TypedDict, total=False):
+    projectId: str
     afterSequence: int
     limit: int
 
 
 class TransitionsCursor(TypedDict):
     cursor: str
+    projectId: NotRequired[str]
     limit: NotRequired[int]
 
 

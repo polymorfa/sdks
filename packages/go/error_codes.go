@@ -4,7 +4,7 @@ package polymorfa
 // Error.Code continues to preserve arbitrary new codes returned by the API.
 func KnownErrorCodes() []string { return append([]string(nil), knownErrorCodes[:]...) }
 
-// IsKnownErrorCode reports whether code is in the pinned API catalog.
+// IsKnownErrorCode reports whether code is one this SDK version knows.
 func IsKnownErrorCode(code string) bool {
 	for _, value := range knownErrorCodes {
 		if code == value {
@@ -110,6 +110,14 @@ var knownErrorCodes = [...]string{
 	"template_not_approved",
 	"terms_acceptance_required",
 	"terms_activation_blocked",
+	"testing_action_unavailable",
+	"testing_connection_limit",
+	"testing_invalid_transition",
+	"testing_method_requires_pro",
+	"testing_method_unavailable",
+	"testing_override_exists",
+	"testing_recipient_not_test_peer",
+	"testing_simulator_unavailable",
 	"unsupported_for_connection",
 	"upstream_failure",
 	"voice_asset_in_use",

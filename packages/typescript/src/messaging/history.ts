@@ -1,3 +1,5 @@
+import type { StickerType } from "../media/send-descriptor.js";
+import type { StickerPackMetadata } from "../webhooks/events.js";
 import type { IncomingOrderCart } from "./order-cart.js";
 import type { ConversationIdentity, WhatsAppMessageIds } from "./types.js";
 
@@ -62,6 +64,12 @@ export interface HistoryMessage extends HistoryMessageSummary {
   readonly edited?: boolean;
   readonly unavailable?: boolean;
   readonly unavailableReason?: string;
+  readonly stickerType?: StickerType;
+  /** Set when WhatsApp generated the sticker. */
+  readonly origin?: "avatar" | "ai";
+  readonly emojis?: readonly string[];
+  readonly accessibilityLabel?: string;
+  readonly stickerPack?: StickerPackMetadata;
   readonly pollOptions?: readonly {
     readonly name: string;
     readonly hash: string;

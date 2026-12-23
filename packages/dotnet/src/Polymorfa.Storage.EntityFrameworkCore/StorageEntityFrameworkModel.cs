@@ -10,9 +10,10 @@ using Polymorfa.Storage.Sql;
 
 namespace Polymorfa.Storage.EntityFrameworkCore;
 
-/// <summary>Schema-3 property-bag models. Configuration performs no database access or schema installation.</summary>
+/// <summary>Property-bag models of the storage tables. Configuration does not read or change the database.</summary>
 public static class StorageEntityFrameworkModel
 {
+    private const string VersionEntity = "Polymorfa.Storage.storage_schema";
     public static string EntityName(StorageEntity entity) => "Polymorfa.Storage." + StorageSchema.Definition(entity).Name;
     private static string Column(string name)
     {
@@ -44,7 +45,7 @@ public static class StorageEntityFrameworkModel
         else property.HasColumnType((dialect, type) switch { (StorageSqlDialect.Postgres, StorageFieldType.Number) => "double precision", (StorageSqlDialect.MySql, StorageFieldType.Number) => "double", (_, StorageFieldType.Number) => "real", (StorageSqlDialect.Postgres, _) => "boolean", (StorageSqlDialect.MySql, _) => "tinyint(1)", _ => "integer" });
         return property;
     }
-    /// <summary>Adds all 17 shared-type entity models, with portable logical property names and native SQL column names.</summary>
+    /// <summary>Adds every storage table and the schema version row, with portable logical property names and native SQL column names.</summary>
     public static ModelBuilder ConfigurePolymorfaStorage(this ModelBuilder model, StorageSqlDialect dialect, SqlStorageOptions? configuration = null)
     {
         var options = configuration ?? new(); Validate(dialect, options);
@@ -68,6 +69,14 @@ public static class StorageEntityFrameworkModel
                 if (dialect == StorageSqlDialect.MySql) builder.HasIndex(definition.Key.ToArray()).IsUnique().HasDatabaseName(options.TablePrefix + definition.Name + "_key");
             });
         }
+        // The storage adapter reads this row to confirm that the tables match its schema.
+        model.SharedTypeEntity<Dictionary<string, object?>>(VersionEntity, builder =>
+        {
+            builder.ToTable(options.TablePrefix + "storage_schema", options.Schema);
+            Configure(builder.IndexerProperty<string>("id"), "id", StorageFieldType.String, dialect, true).IsRequired().ValueGeneratedNever(); builder.HasKey("id");
+            builder.IndexerProperty<int>("version").HasColumnName("version").HasColumnType("integer").IsRequired().ValueGeneratedNever();
+            builder.HasData(new Dictionary<string, object?> { ["id"] = "storage", ["version"] = StorageSchema.Version });
+        });
         return model;
     }
     public static DbSet<Dictionary<string, object?>> StorageRows(this DbContext context, StorageEntity entity) => context.Set<Dictionary<string, object?>>(EntityName(entity));

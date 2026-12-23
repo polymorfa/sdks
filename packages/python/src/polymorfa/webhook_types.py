@@ -146,6 +146,36 @@ def is_event(
 ]: ...
 @overload
 def is_event(
+    event: TypedWebhookEvent[str, object], event_type: Literal["campaign.recipient_delivered"]
+) -> TypeGuard[
+    TypedWebhookEvent[Literal["campaign.recipient_delivered"], m.CampaignRecipientDeliveredPayload]
+]: ...
+@overload
+def is_event(
+    event: TypedWebhookEvent[str, object], event_type: Literal["campaign.recipient_link_opened"]
+) -> TypeGuard[
+    TypedWebhookEvent[
+        Literal["campaign.recipient_link_opened"], m.CampaignRecipientLinkOpenedPayload
+    ]
+]: ...
+@overload
+def is_event(
+    event: TypedWebhookEvent[str, object], event_type: Literal["campaign.recipient_read"]
+) -> TypeGuard[
+    TypedWebhookEvent[Literal["campaign.recipient_read"], m.CampaignRecipientReadPayload]
+]: ...
+@overload
+def is_event(
+    event: TypedWebhookEvent[str, object], event_type: Literal["campaign.recipient_replied"]
+) -> TypeGuard[
+    TypedWebhookEvent[Literal["campaign.recipient_replied"], m.CampaignRecipientRepliedPayload]
+]: ...
+@overload
+def is_event(
+    event: TypedWebhookEvent[str, object], event_type: Literal["sticker.update"]
+) -> TypeGuard[TypedWebhookEvent[Literal["sticker.update"], m.StickerUpdatePayload]]: ...
+@overload
+def is_event(
     event: TypedWebhookEvent[str, object], event_type: Literal["campaign.recipient_sent"]
 ) -> TypeGuard[
     TypedWebhookEvent[Literal["campaign.recipient_sent"], m.CampaignRecipientSentPayload]

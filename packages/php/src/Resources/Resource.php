@@ -20,6 +20,11 @@ abstract class Resource
             throw new ConfigurationException('credential');
         }
     }
+    /** The API requires an Idempotency-Key here, so one is generated when the caller sends none. */
+    protected static function keyed(?RequestOptions $options): RequestOptions
+    {
+        return ($options ?? new RequestOptions())->withIdempotencyKey();
+    }
     protected static function segment(string $value): string
     {
         if ($value === '') {

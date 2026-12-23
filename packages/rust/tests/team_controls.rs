@@ -4,25 +4,28 @@ use polymorfa_sdk::{team_controls::*, RequestOptions};
 use serde_json::json;
 #[tokio::test]
 async fn team_optout_keyword_settings_and_legacy_open_objects_native_wire() {
-    let single: PlatformPayload = [("phone".into(), json!("+15551234567"))].into();
-    let batch: PlatformPayload = [("phones".into(), json!(["+15551234567"]))].into();
+    let single = CreateOptOutRequest {
+        phone: "+15551234567".into(),
+        note: Some("Asked by phone".into()),
+    };
+    let batch = CreateOptOutsRequest {
+        phones: vec!["+15551234567".into()],
+    };
     wire_team!(
         client,
         "GET",
         "/platform/optouts",
         None,
-        json!({"data":{"entries":[{"phone":"+15551234567"}]}}),
+        json!({"data":[{"id":"optout","phone":"+15551234567","source":"api","note":null,"createdAt":1000}]}),
         client.opt_outs().list(RequestOptions::default())
     );
     wire_team!(
         client,
         "POST",
         "/platform/optouts",
-        Some(json!({"phone":"+15551234567"})),
+        Some(json!({"phone":"+15551234567","note":"Asked by phone"})),
         json!({"data":{"created":true}}),
-        client
-            .opt_outs()
-            .create(Some(&single), RequestOptions::default())
+        client.opt_outs().create(&single, RequestOptions::default())
     );
     wire_team!(
         client,
@@ -32,7 +35,7 @@ async fn team_optout_keyword_settings_and_legacy_open_objects_native_wire() {
         json!({"data":{"added":1}}),
         client
             .opt_outs()
-            .create_batch(Some(&batch), RequestOptions::default())
+            .create_batch(&batch, RequestOptions::default())
     );
     wire_team!(
         client,
@@ -80,7 +83,7 @@ async fn platform_media_and_connection_ban_metadata_native_wire() {
         "GET",
         "/platform/media/media",
         None,
-        json!({"data":{"id":"media","contentType":"application/pdf","filename":"file.pdf"}}),
+        json!({"data":"https://storage.example.com/media"}),
         client.media().retrieve("media", RequestOptions::default())
     );
     wire_team!(
@@ -96,7 +99,7 @@ async fn platform_media_and_connection_ban_metadata_native_wire() {
         "POST",
         "/platform/media/uploads",
         Some(json!({"filename":"file.pdf","contentType":"application/pdf"})),
-        json!({"data":{"uploadUrl":"https://storage.example.com/upload","storageId":"storage"}}),
+        json!({"data":"https://storage.example.com/upload"}),
         client
             .media()
             .create_upload(Some(&body), RequestOptions::default())

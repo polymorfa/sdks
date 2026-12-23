@@ -23,16 +23,16 @@ var cloudAudienceFixtures = []operationFixture{
 		v := false
 		return wireData(m.CloudOnboarding().Advance(ctx, EmbeddedSignupRequest{QuickLinkID: "link", ProjectID: "p", Result: &EmbeddedSignupResult{Code: "fixture-code", WABAID: "waba", PhoneNumberID: "phone", Coexistence: &v}}))
 	}},
-	{"MessagingClient.Testing.CreateHistoryFixture", "POST", "/messaging/projects/p/test-history-fixtures", "", `{"messages":[{"id":"message","senderPhone":"+15551234567","text":"Hello","timestamp":123,"fromMe":false}]}`, `{"fixtureId":"fixture"}`, "fixtureId", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"MessagingClient.Testing.CreateHistoryFixture", "POST", "/messaging/testing/projects/p/scenarios/history-fixtures", "", `{"messages":[{"id":"message","senderPhone":"+15551234567","text":"Hello","timestamp":123,"fromMe":false}]}`, `{"fixtureId":"fixture"}`, "fixtureId", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.Testing().CreateHistoryFixture(ctx, "p", []TestingHistoryMessage{{ID: "message", SenderPhone: "+15551234567", Text: "Hello", Timestamp: 123}}))
 	}},
-	{"MessagingClient.Testing.TriggerEvent", "POST", "/messaging/s/test-events", "", `{"event":"message.received","overrides":{"text":"Hello"}}`, `{"event":"message.received","connection":"s","delivery":"queued","eventId":"event","source":"test"}`, "eventId", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
-		return wireData(m.Testing().TriggerEvent(ctx, "s", TriggerTestEventRequest{Event: "message.received", Overrides: &TestEventOverrides{Text: "Hello"}}))
+	{"MessagingClient.Testing.TriggerEvent", "POST", "/messaging/testing/projects/p/connections/s/events", "", `{"event":"message.received","overrides":{"text":"Hello"}}`, `{"event":"message.received","connection":"s","delivery":"generated","eventId":"event","source":"test"}`, "eventId", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(m.Testing().TriggerEvent(ctx, "p", "s", TriggerTestEventRequest{Event: "message.received", Overrides: &TestEventOverrides{Text: "Hello"}}))
 	}},
-	{"MessagingClient.Testing.ListEventFixtures", "GET", "/messaging/test-events/fixtures", "", "", `{"fixtures":[{"name":"message.received","description":"Incoming","overrides":["text"]}]}`, "fixtures.0.description", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
-		return wireData(m.Testing().ListEventFixtures(ctx))
+	{"MessagingClient.Testing.ListEventFixtures", "GET", "/messaging/testing/projects/p/scenarios/event-fixtures", "", "", `{"fixtures":[{"name":"message.received","description":"Incoming","overrides":["text"]}]}`, "fixtures.0.description", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(m.Testing().ListEventFixtures(ctx, "p"))
 	}},
-	{"TeamClient.Audiences.List", "GET", "/platform/audiences", "", "", `{"data":{"audiences":[{"id":"audience"}]}}`, "data.audiences.0.id", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.Audiences.List", "GET", "/platform/audiences", "", "", `{"data":[{"id":"audience","name":"Audience","recipientCount":2}]}`, "data.0.recipientCount", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Audiences().List(ctx))
 	}},
 	{"TeamClient.Audiences.Retrieve", "GET", "/platform/audiences/audience", "", "", `{"data":{"id":"audience","name":"Audience"}}`, "data.name", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
@@ -41,8 +41,11 @@ var cloudAudienceFixtures = []operationFixture{
 	{"TeamClient.Audiences.Delete", "DELETE", "/platform/audiences/audience", "", "", `{"data":{"id":"audience","deleted":true}}`, "data.deleted", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Audiences().Delete(ctx, "audience"))
 	}},
-	{"TeamClient.Audiences.CreateUpload", "POST", "/platform/audiences/uploads", "", `{"contentType":"text/csv"}`, `{"data":{"id":"upload","url":"https://storage.example/upload"}}`, "data.url", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.Audiences.CreateUpload", "POST", "/platform/audiences/uploads", "", `{"contentType":"text/csv"}`, `{"data":"https://api.example/platform/uploads?token=t"}`, "data", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Audiences().CreateUpload(ctx, PlatformPayload{"contentType": json.RawMessage(`"text/csv"`)}))
+	}},
+	{"TeamClient.Audiences.CreateUpload", "POST", "/platform/audiences/uploads", "", "", `{"data":"https://api.example/platform/uploads?token=t"}`, "data", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(o.Audiences().CreateUpload(ctx, nil))
 	}},
 	{"TeamClient.Audiences.Create", "POST", "/platform/audiences", "", `{"name":"Audience","source":"csv","fileId":"upload","mapping":{"phone":"Phone","variables":{"name":"Name"}}}`, `{"data":{"id":"audience","name":"Audience","source":"csv","recipientCount":2,"fileId":"upload","columns":["Phone","Name"],"sampleRow":{"Name":"Alice"},"mapping":{"phone":"Phone"},"createdAt":123,"updatedAt":123,"duplicateCount":1,"invalidCount":1,"invalidRows":[{"row":2,"reason":"invalid_phone"}]}}`, "data.invalidRows.0.reason", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Audiences().Create(ctx, CreateAudienceRequest{Name: "Audience", Source: "csv", FileID: "upload", Mapping: &AudienceImportMapping{Phone: "Phone", Variables: map[string]string{"name": "Name"}}}))

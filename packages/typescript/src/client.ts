@@ -16,7 +16,7 @@ import {
   type ProjectScopedRawClient,
 } from "./raw.js";
 import { HttpTransport } from "./transport/http.js";
-import { ApiKeysResource } from "./platform/api-keys.js";
+import { apiHostOptions } from "./transport/hosts.js";
 import { AudiencesResource } from "./platform/audiences.js";
 import { AuditLogsResource } from "./platform/audit-logs.js";
 import { BillingResource } from "./platform/billing.js";
@@ -31,6 +31,7 @@ import { AudienceSegmentsResource } from "./platform/audience-segments.js";
 import { CampaignsResource } from "./platform/campaigns.js";
 import { ProjectCampaignsResource } from "./platform/project-campaigns.js";
 import { AudienceProfilesResource } from "./platform/audience-profiles.js";
+import { FeatureTermsResource } from "./platform/feature-terms.js";
 import { SignalCustodyResource } from "./platform/signal-custody.js";
 import { CustomersResource } from "./platform/customers.js";
 import {
@@ -44,7 +45,6 @@ import { MediaResource } from "./platform/media.js";
 import { MembersResource } from "./platform/members.js";
 import { OptOutsResource } from "./platform/opt-outs.js";
 import { TeamsResource } from "./platform/teams.js";
-import { ProjectTokensResource } from "./platform/project-tokens.js";
 import { ProjectsResource } from "./platform/projects.js";
 import { QuickLinkSettingsResource } from "./platform/quicklink-settings.js";
 import { SecurityIncidentsResource } from "./platform/security-incidents.js";
@@ -88,7 +88,6 @@ export interface ClientBase<O extends ClientOwner> {
 
 export interface TeamControlPlaneResources {
   readonly audienceProfiles: AudienceProfilesResource;
-  readonly apiKeys: ApiKeysResource;
   readonly audiences: AudiencesResource;
   readonly auditLogs: AuditLogsResource;
   readonly billing: BillingResource;
@@ -100,12 +99,13 @@ export interface TeamControlPlaneResources {
   readonly campaigns: CampaignsResource;
   readonly audienceSegments: AudienceSegmentsResource;
   readonly customers: CustomersResource;
+  /** Terms that some features require before they can be turned on. */
+  readonly featureTerms: FeatureTermsResource;
   readonly members: MembersResource;
   readonly teams: TeamsResource;
   readonly media: MediaResource;
   readonly optOuts: OptOutsResource;
   readonly projects: ProjectsResource;
-  readonly projectTokens: ProjectTokensResource;
   readonly securityIncidents: SecurityIncidentsResource;
   readonly connectionBans: ConnectionBansResource;
   readonly connections: PlatformConnectionsResource;
@@ -170,7 +170,7 @@ class ClientImplementation implements ClientBase<ClientOwner> {
     this.#transport =
       transport ??
       new HttpTransport({
-        baseUrl: options.baseUrl ?? "https://api.polymorfa.com",
+        ...apiHostOptions(options),
         authorization: `Bearer ${credential.value}`,
         timeoutMs: options.timeoutMs ?? 30_000,
         maxNetworkRetries: options.maxNetworkRetries ?? 2,
@@ -228,7 +228,6 @@ class ClientImplementation implements ClientBase<ClientOwner> {
 
     if (this.owner === "team") {
       Object.assign(this, {
-        apiKeys: new ApiKeysResource(this.#transport),
         audiences: new AudiencesResource(this.#transport),
         audienceProfiles: new AudienceProfilesResource(this.#transport),
         auditLogs: new AuditLogsResource(this.#transport),
@@ -239,12 +238,12 @@ class ClientImplementation implements ClientBase<ClientOwner> {
         campaigns: new CampaignsResource(this.#transport),
         audienceSegments: new AudienceSegmentsResource(this.#transport),
         customers: new CustomersResource(this.#transport),
+        featureTerms: new FeatureTermsResource(this.#transport),
         members: new MembersResource(this.#transport),
         teams: new TeamsResource(this.#transport),
         media: new MediaResource(this.#transport),
         optOuts: new OptOutsResource(this.#transport),
         projects: new ProjectsResource(this.#transport),
-        projectTokens: new ProjectTokensResource(this.#transport),
         securityIncidents: new SecurityIncidentsResource(this.#transport),
         connectionBans: new ConnectionBansResource(this.#transport),
         connections: new PlatformConnectionsResource(this.#transport),

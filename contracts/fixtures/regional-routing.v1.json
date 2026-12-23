@@ -1,0 +1,2792 @@
+{
+  "schemaVersion": 1,
+  "hosts": {
+    "platform": "https://eu.platform.polymorfa.com",
+    "messaging": {
+      "eu": "https://eu.messaging.polymorfa.com",
+      "br": "https://br.messaging.polymorfa.com"
+    }
+  },
+  "cases": [
+    {
+      "method": "DELETE",
+      "path": "/messaging/value%201/business/collections/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/value%201/business/products/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/value%201/business/profile/cover-photo/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/value%201/business/quick-replies/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/value%201/channels/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/value%201/chats/value%201/messages/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/value%201/groups/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/value%201/labels/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/value%201/official-groups/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/value%201/profile/picture",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/value%201/templates/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/projects/value%201/templates/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/cloud/delivery-overrides/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/voip/calls/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/messaging/webhooks/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/business/catalog",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/business/collections",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/business/collections/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/business/compliance",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/business/eligibility",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/business/linked-accounts",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/business/products/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/business/profile",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/business/quick-replies",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/call-permissions/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/calls",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/catalogs",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/catalogs/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/catalogs/value%201/products",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/channels",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/channels/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/channels/value%201/message-updates",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/channels/value%201/messages",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/chats",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/chats/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/chats/value%201/messages",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/chats/value%201/messages/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/chats/value%201/messages/value%201/media",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/chats/value%201/service-window",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/cloud-credentials",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/contacts",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/contacts/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/contacts/value%201/business-profile",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/contacts/value%201/devices",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/contacts/value%201/info",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/contacts/value%201/picture",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/contacts/blocked",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/contacts/check",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/groups",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/groups/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/groups/value%201/capabilities",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/groups/value%201/invite-code",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/groups/value%201/participants",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/groups/join-info",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/hybrid-link",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/identities/resolve",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/labels",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/labels/chats/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/marketing-messages/status",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/meta-pricing",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/observation-policy",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/official-groups",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/official-groups/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/official-groups/value%201/invite-link",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/official-groups/value%201/join-requests",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/operations/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/pair/qr",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/passkey/challenge/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/passkey/confirmation",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/phone",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/presence",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/presence/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/privacy",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/profile",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/safe-mode",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/stickers",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/templates",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/templates/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/value%201/users/value%201/security-code",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/bridge/route",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/info/status",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/info/version",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/media/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/media/value%201/info",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/health-policy",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/insurance-evidence",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/observation-policy",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/safe-mode",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/warmup-plan",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/campaign-reply-flows/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/campaigns",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/campaigns/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/campaigns/value%201/analytics",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/campaigns/value%201/links",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/campaigns/value%201/recipients",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/campaigns/value%201/recipients/export",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/templates",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/projects/value%201/templates/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/routing/hybrid",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/test-events/fixtures",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/testing/projects/value%201/connections/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/cloud",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/cloud/messages",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/cloud/outbound",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/cloud/outbound/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/phone",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/testing/projects/value%201/scenarios/event-fixtures",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/voip/calls/value%201/candidates",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/webhooks",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/webhooks/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/quicklink/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/quicklink/value%201/logo",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/messaging/value%201/business/catalog/cart",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/messaging/value%201/business/collections/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/messaging/value%201/business/products/value%201/visibility",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/messaging/value%201/business/profile",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/messaging/value%201/official-groups/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/messaging/value%201/templates/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/messaging/projects/value%201/campaigns/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/messaging/projects/value%201/templates/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/quicklink/value%201/testing",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/business/catalog",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/business/collections",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/business/collections/value%201/appeal",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/business/collections/reorder",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/business/orders/value%201/lookup",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/business/products",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/business/products/value%201/appeal",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/business/quick-replies",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/calls/value%201/reject",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/catalogs/value%201/sync",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/channels",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/channels/value%201/follow",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/channels/value%201/live-updates",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/channels/value%201/messages/value%201/reaction",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/channels/value%201/messages/value%201/viewed",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/channels/value%201/mute",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/channels/value%201/unfollow",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/channels/value%201/unmute",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/chats/value%201/archive",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/chats/value%201/unarchive",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/cloud-credentials/reauthorize",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/contacts/value%201/block",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/contacts/value%201/unblock",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/groups",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/groups/value%201/admin/demote",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/groups/value%201/admin/promote",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/groups/value%201/invite-code/revoke",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/groups/value%201/leave",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/groups/value%201/participants/add",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/groups/value%201/participants/remove",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/groups/join",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/history/chunks/retry",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/history/media/delete",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/labels",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/media/upload-grants",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/media/uploads",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/messages/react",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/messages/seen",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/messages/send",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/messages/star",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/messages/typing",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/official-groups",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/official-groups/value%201/invite-link/reset",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/official-groups/value%201/join-requests/approve",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/official-groups/value%201/join-requests/reject",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/official-groups/value%201/participants/remove",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/official-groups/value%201/pins",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/pair/code",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/passkey/assertion",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/passkey/challenge",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/passkey/confirmation",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/phone/devices/value%201/unlink",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/phone/messages",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/presence",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/presence/value%201/subscribe",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/stickers/recents/bootstrap",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/stickers/recents/remove",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/stickers/reuploads",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/templates",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/value%201/test-events",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/cloud-api/embedded-signup",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/customer-pairing/exchange",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/features/evaluate",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/media/value%201/download-and-save",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/test-history-fixtures",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/campaign-reply-flows",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/campaigns",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/campaigns/value%201/enrollments",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/campaigns/value%201/launch",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/campaigns/value%201/pause",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/campaigns/value%201/recipients",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/campaigns/value%201/requeue",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/campaigns/value%201/reschedule",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/campaigns/value%201/resume",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/campaigns/value%201/stop",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/campaigns/value%201/test-send",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/templates",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/templates/value%201/preview",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/projects/value%201/templates/value%201/submit",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/cloud/delivery-overrides",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/cloud/inbound",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/cloud/outbound/value%201/status",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/events",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/phone/devices/value%201/unlink",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/phone/messages",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/testing/projects/value%201/scenarios/history-fixtures",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/call-links",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/call-links/preview",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/value%201/accept",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/value%201/candidate",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/value%201/hand",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/value%201/leave",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/value%201/offer",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/value%201/participants",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/value%201/participants/ring",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/value%201/reaction",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/value%201/reject",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/value%201/renegotiate",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/value%201/reports",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/value%201/waiting-room",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/voip/calls/check",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/messaging/webhooks",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/quicklink/value%201/cancel",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/quicklink/value%201/cloud",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/quicklink/value%201/code",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/quicklink/value%201/confirm",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/quicklink/value%201/history",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/quicklink/value%201/method",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/quicklink/value%201/passkey",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/quicklink/value%201/passkey/confirmation",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/quicklink/value%201/phone",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/quicklink/value%201/phone/reset",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/quicklink/value%201/testing/start",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/business/compliance",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/business/products/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/business/profile/cover-photo",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/business/quick-replies/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/chats/value%201/disappearing",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/chats/value%201/messages/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/groups/value%201/description",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/groups/value%201/picture",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/groups/value%201/settings/info-edit",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/groups/value%201/settings/join-approval",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/groups/value%201/settings/member-add",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/groups/value%201/settings/messages",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/groups/value%201/subject",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/hybrid-link",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/labels/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/labels/chats/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/official-groups/value%201/picture",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/phone/account-mode",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/privacy/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/privacy/disappearing/default",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/profile/name",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/profile/picture",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/profile/status",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/safe-mode",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/value%201/stickers/favorite",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/projects/value%201/health-policy",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/projects/value%201/insurance-evidence",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/projects/value%201/safe-mode",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/projects/value%201/warmup-plan",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/projects/value%201/campaigns/value%201/reply-flow",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/routing/hybrid",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/testing/projects/value%201/connections/value%201/phone/account-mode",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/messaging/webhooks/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/audience-profile-imports/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/audience-profiles/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/audience-segments/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/audiences/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/audiences/value%201/members/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/call-opt-outs/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/campaigns/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/connections/value%201/client-rules",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/connections/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/customers/value%201/pairing-links/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/flows/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/flows/value%201/endpoint",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/functions/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/functions/value%201/secrets/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/media/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/optouts/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/projects/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/projects/value%201/webhooks/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/quicklinks/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/sip-trunks/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/templates/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/voice/audio/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/voice/provider-credentials/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "DELETE",
+      "path": "/platform/webhooks/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/analytics",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/analytics/metrics",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/audience-profile-imports/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/audience-profiles",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/audience-profiles/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/audience-profiles/value%201/consent",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/audience-segments",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/audience-segments/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/audience-segments/value%201/preview",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/audiences",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/audiences/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/audiences/value%201/members",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/audit",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bans",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bans/active",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/claims",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/claims/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/collection",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/enforcement",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/findings",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/health",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/health-actions",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/health/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/health/value%201/history",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/incidents",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/signals",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/telemetry/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/bansafe/telemetry/value%201/history",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/billing",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/billing/controls/value%201/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/billing/limits",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/billing/pricing",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/billing/priorities",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/billing/transactions",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/billing/usage",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/call-opt-outs",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/call-policy",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/call-retention",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/calls",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/calls/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/calls/export",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/calls/stats",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/campaign-reply-flows/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/campaign-settings",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/campaign-settings/frequency-cap",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/campaigns",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/campaigns/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/campaigns/value%201/analytics",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/campaigns/value%201/approvals",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/campaigns/value%201/conversions",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/campaigns/value%201/events",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/campaigns/value%201/links",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/campaigns/value%201/recipients",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/campaigns/value%201/recipients/export",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/connection-configuration",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/connections",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/connections/value%201/call-settings",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/connections/value%201/client-rules",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/connections/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/connections/value%201/capabilities",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/connections/value%201/me",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/connections/value%201/safe-mode",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/connections/value%201/tier-quotes/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/customers",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/customers/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/customers/value%201/connections",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/customers/value%201/events",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/customers/value%201/pairing-links",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/events",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/events/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/feature-terms",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/flow-encryption-keys",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/flows",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/flows/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/flows/value%201/endpoint",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/flows/value%201/endpoint/receipts",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/flows/value%201/receipts",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/functions",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/functions/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/functions/value%201/deployments",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/functions/value%201/deployments/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/functions/value%201/invocations",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/functions/value%201/invocations/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/functions/value%201/secrets",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/gates",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/incidents",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/media/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/members",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/operations",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/operations/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/operations/value%201/transitions",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/optouts",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/optouts/confirmation-settings",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/optouts/confirmation-summary",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/optouts/settings",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/analytics",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/analytics/metrics",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/customers/value%201/signal-custody",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/customers/status",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/events",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/events/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/events/stream",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/health-policy",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/hybrid-merge-candidates",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/insurance-evidence",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/operations",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/operations/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/operations/value%201/transitions",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/request-logs",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/safe-mode",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/signal-custody",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/warmup-plan",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/webhook-deliveries",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/webhook-deliveries/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/webhook-deliveries/value%201/attempts",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/webhook-deliveries/value%201/attempts/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/webhooks",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/projects/value%201/webhooks/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/quicklink",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/quicklinks/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/quicklinks/availability",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/sip-trunks",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/sip-trunks/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/sip/endpoint",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/team",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/templates",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/templates/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/usage",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/usage/records",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/voice/audio",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/voice/audio/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/voice/audio/value%201/preview",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/voice/provider-credentials",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/voice/provider-credentials/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/webhook-deliveries",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/webhook-deliveries/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/webhook-deliveries/value%201/attempts",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/webhook-deliveries/value%201/attempts/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/webhooks",
+      "service": "messaging"
+    },
+    {
+      "method": "GET",
+      "path": "/platform/webhooks/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/platform/audience-segments/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/platform/campaigns/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/platform/connections/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "PATCH",
+      "path": "/platform/customers/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "PATCH",
+      "path": "/platform/flows/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/platform/functions/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/platform/projects/value%201/webhooks/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/platform/sip-trunks/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/platform/templates/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/platform/voice/audio/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PATCH",
+      "path": "/platform/webhooks/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/audience-profile-imports",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/audience-segments",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/audience-segments/preview",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/audiences",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/audiences/value%201/members",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/audiences/from-campaign",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/audiences/uploads",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/bansafe/incidents",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/bansafe/incidents/value%201/retract",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/call-opt-outs",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/call-opt-outs/import",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaign-reply-flows",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns/value%201/archive",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns/value%201/conversions",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns/value%201/duplicate",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns/value%201/enrollments",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns/value%201/launch",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns/value%201/pause",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns/value%201/recipients",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns/value%201/requeue",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns/value%201/reschedule",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns/value%201/resume",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns/value%201/stop",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/campaigns/value%201/test-send",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/client-tokens",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/connections/value%201/handoff-ack",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/connections/value%201/handoff-import",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/connections/value%201/handoff-keys",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/connections/value%201/inspector/claim/release",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/connections/value%201/logout",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/connections/value%201/restart",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/connections/value%201/start",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/connections/value%201/stop",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/connections/value%201/tier-quotes",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/connections/value%201/upload-appstate-keys",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/connections/delete",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/connections/stop",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/customers",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/customers/value%201/archive",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/customers/value%201/connections/value%201/transfer",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/customers/value%201/pairing-links",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/customers/value%201/restore",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/events/value%201/replays",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/feature-terms/value%201/accept",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/feature-terms/value%201/withdraw",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/flow-encryption-keys/rotate",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/flows",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/flows/value%201/deprecate",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/flows/value%201/discard",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/flows/value%201/publish",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/flows/value%201/sync",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/flows/value%201/upload",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/functions",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/functions/value%201/deployments",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/functions/value%201/invocations",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/functions/value%201/secrets",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/incidents/value%201/acknowledge",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/media/uploads",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/operations/value%201/cancel",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/optouts",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/optouts/batch",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/projects",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/projects/value%201/customers/enable",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/projects/value%201/events/value%201/replays",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/projects/value%201/events/stream/value%201/ack",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/projects/value%201/operations/value%201/cancel",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/projects/value%201/webhook-deliveries/value%201/retry",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/projects/value%201/webhooks",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/projects/value%201/webhooks/value%201/secret-rotations",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/projects/value%201/webhooks/value%201/tests",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/quicklinks",
+      "service": "platform"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/sip-trunks",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/sip-trunks/value%201/credentials",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/templates",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/voice/audio",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/voice/audio/value%201/complete",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/voice/audio/tts",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/voice/provider-credentials",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/voice/provider-credentials/value%201/verify",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/webhook-deliveries/value%201/retry",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/webhooks",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/webhooks/value%201/secret-rotations",
+      "service": "messaging"
+    },
+    {
+      "method": "POST",
+      "path": "/platform/webhooks/value%201/tests",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/audience-profiles/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/billing/controls/value%201/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/billing/limits/value%201/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/billing/priorities",
+      "service": "platform"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/billing/priorities/value%201/value%201",
+      "service": "platform"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/call-policy",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/call-retention",
+      "service": "platform"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/campaign-settings/frequency-cap",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/campaigns/value%201/reply-flow",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/connection-configuration",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/connections/value%201/call-settings",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/connections/value%201/client-rules",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/connections/value%201",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/connections/value%201/safe-mode",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/flows/value%201/endpoint",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/functions/value%201/promotion",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/optouts/confirmation-settings",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/optouts/settings",
+      "service": "messaging"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/projects/value%201/customers/value%201/signal-custody",
+      "service": "platform"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/projects/value%201/health-policy",
+      "service": "platform"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/projects/value%201/insurance-evidence",
+      "service": "platform"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/projects/value%201/safe-mode",
+      "service": "platform"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/projects/value%201/signal-custody",
+      "service": "platform"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/projects/value%201/warmup-plan",
+      "service": "platform"
+    },
+    {
+      "method": "PUT",
+      "path": "/platform/quicklink",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/ping",
+      "service": "platform"
+    },
+    {
+      "method": "HEAD",
+      "path": "/platform/projects",
+      "service": "platform"
+    },
+    {
+      "method": "GET",
+      "path": "/messaging/not-in-this-sdk",
+      "service": "messaging"
+    }
+  ]
+}

@@ -40,20 +40,20 @@ foreach ([['configuration' => ['set' => ['historySync' => ['delivery' => 'archiv
     $ecNoIO(fn () => $ecA->connectionConfiguration->update($bad));
     $ecNoIO(fn () => $ecMessaging->connections->update('s', $bad));
 }
-foreach ([['sticker' => []],['sticker' => ['url' => 'https://example.com']]] as $content) {
+foreach ([['sticker' => []],['sticker' => ['url' => 'https://example.com','base64' => 'YQ==']]] as $content) {
     $ecNoIO(fn () => $ecMessaging->messages->send('s', ['conversation' => ['id' => 'chat'],'content' => $content]));
 }
 foreach ([['syncType' => 'FULL','chunkOrder' => -1],['syncType' => 'FULL','chunkOrder' => 4294967296],['syncType' => 'FULL','chunkOrder' => 0,'chunkMessageId' => null],['syncType' => 'FULL','chunkOrder' => 0,'regenerate' => null],['syncType' => 'UNKNOWN','chunkOrder' => 0],['syncType' => 'FULL','chunkOrder' => 0,'extra' => true]] as $bad) {
     $ecNoIO(fn () => $ecMessaging->historySync->requestChunkRetry('s', $bad));
 }
 foreach ([0,100] as $device) {
-    $ecNoIO(fn () => $ecMessaging->testing->unlinkPhoneDevice('s', $device), Polymorfa\ValidationException::class);
+    $ecNoIO(fn () => $ecMessaging->testing->unlinkPhoneDevice('project', 's', $device), Polymorfa\ValidationException::class);
 }
 $ecNoIO(fn () => $ecTeam->requestLogs->list());
 $ecNoIO(fn () => $ecA->requestLogs->list(['projectId' => $ecBProject]), Polymorfa\ValidationException::class);
 $ecNoIO(fn () => $ecA->requestLogs->list(['cursor' => 'next','traceId' => 'trace']), Polymorfa\ValidationException::class);
 $ecBrowser = new Polymorfa\MessagingClient($ecPrincipals[2], baseUrl:$ecUrl);
-foreach ([fn () => $ecBrowser->testing->getPhone('s'),fn () => $ecBrowser->testing->sendPhoneMessage('s', ['to' => 'x','text' => 'y']),fn () => $ecBrowser->testing->unlinkPhoneDevice('s', 1),fn () => $ecBrowser->historySync->requestChunkRetry('s', ['syncType' => 'FULL','chunkOrder' => 0]),fn () => $ecBrowser->historySync->deleteChunk('s', '/file', str_repeat('h', 32)),fn () => $ecBrowser->whatsappMedia->createUploadGrant('s', 'image', str_repeat('h', 32)),fn () => $ecBrowser->whatsappMedia->uploadTransport('direct', new Polymorfa\UploadWhatsAppMediaOptions('image'))] as $invoke) {
+foreach ([fn () => $ecBrowser->testing->getPhone('project', 's'),fn () => $ecBrowser->testing->sendPhoneMessage('project', 's', ['to' => 'x','text' => 'y']),fn () => $ecBrowser->testing->unlinkPhoneDevice('project', 's', 1),fn () => $ecBrowser->historySync->requestChunkRetry('s', ['syncType' => 'FULL','chunkOrder' => 0]),fn () => $ecBrowser->historySync->deleteChunk('s', '/file', str_repeat('h', 32)),fn () => $ecBrowser->whatsappMedia->createUploadGrant('s', 'image', str_repeat('h', 32)),fn () => $ecBrowser->whatsappMedia->uploadTransport('direct', new Polymorfa\UploadWhatsAppMediaOptions('image'))] as $invoke) {
     $ecNoIO($invoke);
 }
 $opens = 0;

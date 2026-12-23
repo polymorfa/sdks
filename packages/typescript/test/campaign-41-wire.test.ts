@@ -30,6 +30,10 @@ const campaign: Campaign = {
   completedAt: null,
   createdAt: 0,
   updatedAt: 0,
+  drip: null,
+  enrollmentOpen: false,
+  pauseReason: null,
+  frequencyCap: null,
   sendWindow: null,
   trackedLinks: [],
   experimentOutcome: null,
@@ -66,6 +70,8 @@ const analytics: CampaignAnalytics = {
   maxResponseTimeMs: null,
   experiment: null,
   followUps,
+  drip: null,
+  frequencyCap: { skippedRecipientCount: 0 },
 };
 const recipient: CampaignRecipient = {
   id,

@@ -159,7 +159,7 @@ export async function prove(sdk, lib, fixture, history) {
     { progress: null },
     { chunkOrder: -1 },
     { oldestMessageAt: "2026-02-30T00:00:00Z" },
-    { peerDataRequestSessionId: null },
+    { peerDataRequestConnectionId: null },
     { original_whatsapp_ids: {} },
     { whatsapp_id: "" },
   ];

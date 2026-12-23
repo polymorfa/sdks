@@ -40,6 +40,7 @@ CustomerAction = Literal[
     "channels_manage",
     "business_read",
     "presence_write",
+    "stickers_manage",
 ]
 ConnectionAction = CustomerAction | Literal["mcp"]
 RecipientMode = Literal["conversation", "any", "none"]

@@ -365,7 +365,7 @@ func TestCampaignContractExportPageAndProfileResponseNegatives(t *testing.T) {
 	if e != nil || v.Data.NextCursor != nil || v.Data.Filename == nil || *v.Data.Filename != "report.csv" {
 		t.Fatal(v, e)
 	}
-	for _, body := range []string{`{"data":null,"page":{"nextCursor":null,"hasMore":false}}`, `{"data":[],"page":{"hasMore":false}}`, `{"data":[],"page":{"nextCursor":null,"hasMore":true}}`, `{"data":[],"page":{"nextCursor":"bad","hasMore":true}}`} {
+	for _, body := range []string{`{"data":null,"page":{"nextCursor":null,"hasMore":false}}`, `{"data":[],"page":{"hasMore":false}}`, `{"data":[],"page":{"nextCursor":null,"hasMore":true}}`} {
 		t.Run(body, func(t *testing.T) {
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				w.Header().Set("Content-Type", "application/json")

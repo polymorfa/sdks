@@ -1,5 +1,4 @@
-//! Team-owned saved audience segments and count previews, pinned to
-//! `contracts/campaign-segments-drip.json`. Team keys only:
+//! Team-owned saved audience segments and count previews. Team keys only:
 //! campaigns:read for reads, campaigns:manage for writes and unsaved previews.
 //! Revision conflicts and bounded evaluation timeouts return 409 `state_conflict`;
 //! re-read, reconcile or simplify the rules before trying again. Writes and
@@ -14,24 +13,36 @@ use reqwest::Method;
 use serde::{de, Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::{json, Number, Value};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum AudienceSegmentMatch {
     All,
     Any,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum AudienceSegmentTextOperator {
     Contains,
     Before,
     After,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum AudienceSegmentCompareOperator {
     GreaterThan,
     LessThan,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 /// An `equals` value: a string, number or boolean of the same type.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

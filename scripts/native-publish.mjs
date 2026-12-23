@@ -21,6 +21,7 @@ import {
   validateReleaseAuthorization,
 } from "./release-policy.mjs";
 import { releaseSource } from "./release-gate.mjs";
+import { waitFor } from "./registry-wait.mjs";
 
 export const registries = {
   crates: "rust",
@@ -134,7 +135,8 @@ export function verifyPlan(plan, packsRoot, receipt, registry) {
 
 // Runs one registry's steps in dependency order. Each adapter returns
 // existing() as "absent", "same" or "different"; publish() performs the upload
-// and verify() must confirm the registry now serves the same bytes.
+// and verify() must confirm the registry now serves the same bytes. An adapter
+// with verifyLast uploads every step first and confirms them all afterwards.
 export async function executeSteps(
   steps,
   adapter,
@@ -142,6 +144,7 @@ export async function executeSteps(
 ) {
   const done = new Set();
   const results = [];
+  const unconfirmed = [];
   for (const step of steps) {
     const blocked = step.dependsOn.filter((id) => !done.has(id));
     if (blocked.length) {
@@ -183,6 +186,13 @@ export async function executeSteps(
         continue;
       }
     }
+    if (adapter.verifyLast) {
+      done.add(step.id);
+      results.push({ id: step.id, state: "published" });
+      unconfirmed.push(step);
+      log(`${step.id}: uploaded ${step.version}; confirming later`);
+      continue;
+    }
     assert.equal(
       await adapter.verify(step),
       true,
@@ -191,7 +201,29 @@ export async function executeSteps(
     done.add(step.id);
     results.push({ id: step.id, state: "published" });
   }
+  for (const step of unconfirmed) {
+    assert.equal(
+      await adapter.verify(step),
+      true,
+      `${step.id} could not be verified after publication`,
+    );
+    log(`${step.id}: confirmed`);
+  }
   return results;
+}
+
+// A resumed release publishes artifacts an earlier run built from an earlier
+// main commit. The workflow reads that commit from the run itself.
+export function acceptedSource(current, resumed, cwd = process.cwd()) {
+  if (!resumed) return current;
+  assert.match(resumed, /^[0-9a-f]{40}$/, "Resumed source must be a commit");
+  const result = spawnSync(
+    "git",
+    ["merge-base", "--is-ancestor", resumed, current],
+    { cwd, stdio: "ignore" },
+  );
+  assert.equal(result.status, 0, "Resumed source is not merged into main");
+  return resumed;
 }
 
 async function http(url, init = {}) {
@@ -204,6 +236,24 @@ async function http(url, init = {}) {
       ...(init.headers ?? {}),
     },
   });
+}
+// Registry rejections explain themselves in the status line or a short body.
+// Keep that reason, bounded and single-line; credentials only travel in headers.
+async function rejection(response) {
+  const body = await response.text().catch(() => "");
+  const reason = [response.statusText, body]
+    .join(" ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 500);
+  return `${response.status}${reason ? `: ${reason}` : ""}`;
+}
+async function confirmed(adapter, step, options) {
+  return waitFor(async () => {
+    const state = await adapter.existing(step);
+    return state === "absent" ? undefined : state === "same";
+  }, options);
 }
 function env(name) {
   const value = process.env[name];
@@ -251,19 +301,13 @@ export function cratesAdapter(
         },
         body: crateUploadBody(bytes, metadata(packsRoot, step)),
       });
-      assert.equal(
-        response.status,
-        200,
-        `crates.io publish returned ${response.status}`,
-      );
+      if (response.status !== 200)
+        throw new Error(
+          `crates.io publish returned ${await rejection(response)}`,
+        );
     },
     async verify(step) {
-      for (let attempt = 0; attempt < 12; attempt++) {
-        const state = await this.existing(step);
-        if (state !== "absent") return state === "same";
-        await new Promise((done) => setTimeout(done, 5000));
-      }
-      return false;
+      return (await confirmed(this, step)) === true;
     },
   };
 }
@@ -375,7 +419,10 @@ function nupkgDigest(bytes) {
   );
   const digest = createHash("sha256");
   for (const name of listing) {
-    const bytes = unzip(["-p", file, name]);
+    // unzip reads member names as patterns, and every real package contains
+    // [Content_Types].xml.
+    const member = name.replace(/[\\[\]*?]/g, "\\$&");
+    const bytes = unzip(["-p", file, member]);
     digest.update(JSON.stringify([name, bytes.length]) + "\n").update(bytes);
   }
   return digest.digest("hex");
@@ -386,6 +433,9 @@ export function nugetAdapter(
   push = process.env.NUGET_PUSH_URL ?? "https://www.nuget.org/api/v2/package",
 ) {
   return {
+    // nuget.org scans each package before serving it. That took over ten minutes
+    // on 2026-12-14, so waiting for each one would outlast the one-hour key.
+    verifyLast: true,
     async existing(step) {
       const id = step.package.toLowerCase();
       const version = step.version.toLowerCase();
@@ -410,21 +460,25 @@ export function nugetAdapter(
       );
       const response = await http(push, {
         method: "PUT",
-        headers: { "X-NuGet-ApiKey": env("NUGET_API_KEY") },
+        headers: {
+          "X-NuGet-ApiKey": env("NUGET_API_KEY"),
+          // nuget.org refuses a push without a client protocol version (400).
+          "X-NuGet-Protocol-Version": "4.1.0",
+        },
         body: form,
       });
-      assert.ok(
-        [200, 201, 202].includes(response.status),
-        `NuGet push returned ${response.status}`,
-      );
+      // 409 means this version was already uploaded, possibly by an earlier run
+      // that nuget.org is still scanning. verify() compares the served bytes.
+      if (![200, 201, 202, 409].includes(response.status))
+        throw new Error(`NuGet push returned ${await rejection(response)}`);
     },
     async verify(step) {
-      for (let attempt = 0; attempt < 60; attempt++) {
-        const state = await this.existing(step);
-        if (state !== "absent") return state === "same";
-        await new Promise((done) => setTimeout(done, 10_000));
-      }
-      return false;
+      return (
+        (await confirmed(this, step, {
+          timeoutMs: 60 * 60_000,
+          intervalMs: 30_000,
+        })) === true
+      );
     },
   };
 }
@@ -457,7 +511,7 @@ export function pypiAdapter(
       throw new Error("PyPI uploads run through the trusted publishing action");
     },
     async verify(step) {
-      return (await this.existing(step)) === "same";
+      return (await confirmed(this, step)) === true;
     },
   };
 }
@@ -528,7 +582,10 @@ if (
       console.log(`${registry}: every planned artifact is confirmed.`);
     } else {
       if (process.env.NATIVE_PUBLISH_DRY_RUN !== "1")
-        assert.equal(receipt.sourceSha, releaseSource());
+        assert.equal(
+          receipt.sourceSha,
+          acceptedSource(releaseSource(), process.env.RESUMED_SOURCE_SHA),
+        );
       const results = await executeSteps(steps, adapter, {
         dryRun: process.env.NATIVE_PUBLISH_DRY_RUN === "1",
       });

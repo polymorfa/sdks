@@ -27,9 +27,8 @@ public sealed class TeamClient : IDisposable
     public Billing Billing { get; }
     public Customers Customers { get; }
     public Teams Teams { get; }
+    public FeatureTermsResource FeatureTerms { get; }
     public Members Members { get; }
-    public ApiKeys ApiKeys { get; }
-    public ProjectTokens ProjectTokens { get; }
     public OptOuts OptOuts { get; }
     public BanSafe BanSafe { get; }
     public AuditLogs AuditLogs { get; }
@@ -44,11 +43,12 @@ public sealed class TeamClient : IDisposable
     {
         credential.RequireServer();
         if (credential.Kind != CredentialKind.TeamApiKey) throw new PolymorfaConfigurationException("TeamClient requires a team key.");
-        http = new(credential, options ?? new()); AudienceProfiles = new(http); AudienceSegments = new(http); Audiences = new(http); Campaigns = new(http); QuickLinkSettings = new(http, null); Calls = new(http, null); Analytics = new(http, null); RequestLogs = new(http, null); Projects = new(http); Connections = new(http); Configuration = new(http, null); SipTrunks = new(http, null); Operations = new(http, null); CallPolicy = new(http); CallOptOuts = new(http); CallRetention = new(http); Media = new(http); Billing = new(http); Customers = new(http); Teams = new(http); Members = new(http); ApiKeys = new(http); ProjectTokens = new(http); BanSafe = new(http); OptOuts = new(http); Voice = new(http, null); Usage = new(http, null); AuditLogs = new(http); SecurityIncidents = new(http); ConnectionBans = new(http); Events = new(http, "/platform", null); Webhooks = new(http, null); WebhookDeliveries = new(http, null);
+        http = new(credential, options ?? new()); AudienceProfiles = new(http); AudienceSegments = new(http); Audiences = new(http); Campaigns = new(http); QuickLinkSettings = new(http, null); Calls = new(http, null); Analytics = new(http, null); RequestLogs = new(http, null); Projects = new(http); Connections = new(http); Configuration = new(http, null); SipTrunks = new(http, null); Operations = new(http, null); CallPolicy = new(http); CallOptOuts = new(http); CallRetention = new(http); Media = new(http); Billing = new(http); Customers = new(http); Teams = new(http); FeatureTerms = new(http); Members = new(http); BanSafe = new(http); OptOuts = new(http); Voice = new(http, null); Usage = new(http, null); AuditLogs = new(http); SecurityIncidents = new(http); ConnectionBans = new(http); Events = new(http, "/platform", null); Webhooks = new(http, null); WebhookDeliveries = new(http, null);
     }
     public ProjectClient Project(string projectId) => new(http, projectId);
     public Task<RawCursorPage<T>> PaginateRawAsync<T>(RawRequest request, RawPageDecoder<T> decode, string cursorParameter = "cursor") => RawCursorPage<T>.LoadAsync(http, request, decode, cursorParameter);
-    public Task<ApiResponse<T>> RawAsync<T>(HttpMethod method, string path, JsonElement? body = null, RequestOptions? options = null, IReadOnlyList<KeyValuePair<string, string>>? query = null) => http.RequestAsync<T>(method, path, body, options, query);
+    /// <summary>Calls a route the SDK has no method for. Set <paramref name="service"/> only for a route newer than this SDK version.</summary>
+    public Task<ApiResponse<T>> RawAsync<T>(HttpMethod method, string path, JsonElement? body = null, RequestOptions? options = null, IReadOnlyList<KeyValuePair<string, string>>? query = null, ApiService? service = null) => http.RequestAsync<T>(method, path, body, RawRequest.With(options, service), query);
     public void Dispose() => http.Dispose();
 }
 public sealed class ProjectClient : IDisposable
@@ -93,11 +93,12 @@ public sealed class ProjectClient : IDisposable
         if (Uri.UnescapeDataString(request.Path).StartsWith("/platform/projects/", StringComparison.Ordinal)) throw new PolymorfaValidationException("Raw paths must be relative to the bound project.", "invalid_project_request_path");
         return RawCursorPage<T>.LoadAsync(http, request with { Path = Prefix + request.Path }, decode, cursorParameter);
     }
-    public Task<ApiResponse<T>> RawAsync<T>(HttpMethod method, string relativePath, JsonElement? body = null, RequestOptions? options = null, IReadOnlyList<KeyValuePair<string, string>>? query = null)
+    /// <summary>Calls a route the SDK has no method for. Set <paramref name="service"/> only for a route newer than this SDK version.</summary>
+    public Task<ApiResponse<T>> RawAsync<T>(HttpMethod method, string relativePath, JsonElement? body = null, RequestOptions? options = null, IReadOnlyList<KeyValuePair<string, string>>? query = null, ApiService? service = null)
     {
         HttpTransport.ValidatePath(relativePath);
         if (Uri.UnescapeDataString(relativePath).StartsWith("/platform/projects/", StringComparison.Ordinal)) throw new PolymorfaValidationException("Raw paths must be relative to the bound project.", "invalid_project_request_path");
-        return http.RequestAsync<T>(method, Prefix + relativePath, body, options, query);
+        return http.RequestAsync<T>(method, Prefix + relativePath, body, RawRequest.With(options, service), query);
     }
     public void Dispose() { if (ownsTransport) http.Dispose(); }
 }
@@ -107,9 +108,7 @@ public sealed partial class Projects
     internal Projects(HttpTransport http) => this.http = http;
     public Task<ApiResponse<DataEnvelope<IReadOnlyList<ProjectWithStats>>>> ListAsync(RequestOptions? options = null) => http.RequestAsync<DataEnvelope<IReadOnlyList<ProjectWithStats>>>(HttpMethod.Get, "/platform/projects", null, options);
     public Task<ApiResponse<DataEnvelope<CreatedProject>>> CreateAsync(CreateProjectRequest body, RequestOptions? options = null) => http.RequestAsync<DataEnvelope<CreatedProject>>(HttpMethod.Post, "/platform/projects", body, options);
-    public Task<ApiResponse<DataEnvelope<ProductionEnrollmentResult>>> RequestProductionEnrollmentAsync(string projectId, ProductionEnrollmentRequest body, RequestOptions? options = null) => http.RequestAsync<DataEnvelope<ProductionEnrollmentResult>>(HttpMethod.Post, $"/platform/projects/{Uri.EscapeDataString(projectId)}/promote", body, options);
-    public Task<ApiResponse<DataEnvelope<ProductionEnrollmentCommandResult>>> ApproveProductionEnrollmentAsync(string projectId, string operationId, RequestOptions? options = null) => http.RequestAsync<DataEnvelope<ProductionEnrollmentCommandResult>>(HttpMethod.Post, $"/platform/projects/{Uri.EscapeDataString(projectId)}/production-enrollments/{Uri.EscapeDataString(operationId)}/approve", null, options);
-    public Task<ApiResponse<DataEnvelope<ProductionEnrollmentCommandResult>>> CancelProductionEnrollmentAsync(string projectId, string operationId, RequestOptions? options = null) => http.RequestAsync<DataEnvelope<ProductionEnrollmentCommandResult>>(HttpMethod.Post, $"/platform/projects/{Uri.EscapeDataString(projectId)}/production-enrollments/{Uri.EscapeDataString(operationId)}/cancel", null, options);
+    public Task<ApiResponse<DataEnvelope<ProjectDeletionAccepted>>> DeleteAsync(string projectId, RequestOptions? options = null) => http.RequestAsync<DataEnvelope<ProjectDeletionAccepted>>(HttpMethod.Delete, $"/platform/projects/{Uri.EscapeDataString(projectId)}", null, options);
 }
 public sealed class Events
 {
@@ -126,7 +125,7 @@ public sealed class Events
     public Task<IndexedEventPage<EventRecord>> ListIndexedAsync(ListIndexedEventsParameters parameters, RequestOptions? options = null) => IndexedEventPage<EventRecord>.LoadAsync(http, prefix + "/events", parameters, options ?? new());
     public async Task<ApiResponse<EventReplayReceipt>> ReplayAsync(string id, ReplayEventRequest body, RequestOptions? options = null)
     {
-        var response = await http.RequestAsync<DataEnvelope<EventReplayReceipt>>(HttpMethod.Post, $"{prefix}/events/{Uri.EscapeDataString(id)}/replays", body, options);
+        var response = await http.RequestAsync<DataEnvelope<EventReplayReceipt>>(HttpMethod.Post, $"{prefix}/events/{Uri.EscapeDataString(id)}/replays", body, (options ?? new()).WithIdempotency());
         return new(response.Data.Data, response.Metadata);
     }
     public EventStream Stream(EventStreamOptions? options = null)

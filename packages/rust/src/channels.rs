@@ -48,6 +48,8 @@ pub struct ChannelMessage {
     pub message_type: String,
     pub timestamp: String,
     pub views: u64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub forwards: Option<u64>,
     pub reaction_counts: BTreeMap<String, u64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
@@ -81,10 +83,14 @@ pub struct ChannelLiveUpdates {
 pub struct DeletedChannel {
     pub status: DeletedChannelStatus,
 }
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum DeletedChannelStatus {
     #[serde(rename = "DELETED")]
     Deleted,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(untagged)]

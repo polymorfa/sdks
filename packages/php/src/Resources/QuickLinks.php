@@ -33,7 +33,7 @@ final class QuickLinks extends Resource
         }
 
         /** @var ApiResponse<array{success:bool,data:Link}> */
-        return $this->request('POST', '/messaging/quicklinks', \Polymorfa\ExistingContract::body($body), options: $options);
+        return $this->request('POST', '/platform/quicklinks', \Polymorfa\ExistingContract::body($body), options: $options);
     }
     /**
  *
@@ -42,7 +42,7 @@ final class QuickLinks extends Resource
     {
         $this->server();
         /** @var ApiResponse<array{success:true,data:Availability}> */
-        return $this->request('GET', '/messaging/quicklinks/availability', query: ['projectId' => $projectId, 'connection' => $connection], options: $options);
+        return $this->request('GET', '/platform/quicklinks/availability', query: ['projectId' => $projectId, 'connection' => $connection], options: $options);
     }
     /**
  *
@@ -51,7 +51,7 @@ final class QuickLinks extends Resource
     {
         $this->server();
         /** @var ApiResponse<array{success:true,data:Status}> */
-        return $this->request('GET', '/messaging/quicklinks/' . self::segment($id), options: $options);
+        return $this->request('GET', '/platform/quicklinks/' . self::segment($id), options: $options);
     }
     /**
  *
@@ -60,7 +60,7 @@ final class QuickLinks extends Resource
     {
         $this->server();
         /** @var ApiResponse<array{success:bool,message:string}> */
-        return $this->request('DELETE', '/messaging/quicklinks/' . self::segment($id), options: $options);
+        return $this->request('DELETE', '/platform/quicklinks/' . self::segment($id), options: $options);
     }
     /** @param array<string,mixed> $body */
     private function validateBilling(array $body): void

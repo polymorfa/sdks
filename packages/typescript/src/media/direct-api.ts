@@ -1,9 +1,8 @@
 /**
  * Polymorfa API calls used by direct media upload and direct history.
  *
- * Uses the 2026-10-14 direct media/history contract. Uploads carry encrypted
- * bytes and hashes; upload requests never carry a media key or plaintext.
- * Standard descriptor sending is a separate API and includes the media key.
+ * Uploads carry encrypted bytes and hashes, never a media key or plaintext.
+ * Sending a descriptor is a separate request and includes the media key.
  */
 import {
   PolymorfaError,
@@ -22,12 +21,11 @@ import type { ApiResponse, RequestOptions } from "../transport/types.js";
 import type { WhatsAppUploadMediaType } from "./encrypt.js";
 import { isWhatsAppMediaUrl } from "./whatsapp.js";
 
-/** First contract defining these additive operations. */
+/** API version that added direct media upload and direct history. */
 export const CUSTOMER_OWNED_API_VERSION = "2026-10-14";
 
 /**
  * `POST /messaging/{connection}/media/upload-grants` request.
- * @experimental Requires the 2026-10-14 API contract.
  */
 export interface WhatsAppUploadGrantRequest {
   readonly mediaType: WhatsAppUploadMediaType;
@@ -40,7 +38,6 @@ export interface WhatsAppUploadGrantRequest {
 /**
  * A short-lived WhatsApp upload credential for one connection. `auth` is a
  * bearer secret: never log or store it.
- * @experimental Requires the 2026-10-14 API contract.
  */
 export interface WhatsAppUploadGrant {
   /** WhatsApp media upload hostnames in preference order. */
@@ -58,7 +55,6 @@ export interface WhatsAppUploadGrant {
  * is `ciphertext || mac10` (`application/octet-stream`) with query
  * parameters `type`, `fileEncSha256` (base64url) and optional `ptt`.
  * The encrypted length is carried in `Content-Length`.
- * @experimental Requires the 2026-10-14 API contract.
  */
 export interface WhatsAppRelayUploadResponse {
   readonly directPath: string;
@@ -69,7 +65,6 @@ export interface WhatsAppRelayUploadResponse {
 /**
  * Asks the phone to send a history chunk again (peer data operation
  * `HISTORY_SYNC_CHUNK_RETRY`). `POST /messaging/{connection}/history/chunks/retry`.
- * @experimental Requires the 2026-10-14 API contract.
  */
 export interface HistorySyncChunkRetryRequest {
   /** `HistorySync.HistorySyncType` name from the chunk notification. */
@@ -87,7 +82,6 @@ export interface HistorySyncChunkRetryRequest {
   readonly regenerate?: boolean;
 }
 
-/** @experimental Requires the 2026-10-14 API contract. */
 export interface HistorySyncChunkRetryResponse {
   readonly requestId: string;
   readonly status: "requested";
@@ -96,7 +90,6 @@ export interface HistorySyncChunkRetryResponse {
 /**
  * Asks the connection to delete a processed history blob from the WhatsApp CDN.
  * `POST /messaging/{connection}/history/media/delete`.
- * @experimental Requires the 2026-10-14 API contract.
  */
 export interface HistorySyncChunkDeleteRequest {
   readonly directPath: string;
@@ -178,7 +171,7 @@ export class DirectMediaApi {
     options: RequestOptions = {},
   ): Promise<WhatsAppUploadGrant> {
     this.assertServerCredential();
-    // These source-only routes have no server replay ledger, even with a key.
+    // The API keeps no replay record for these routes, even with a key.
     options = { ...existingOptions(options), maxNetworkRetries: 0 };
     contractString(connection, "connection");
     const response = await this.transport.request<unknown>({
@@ -226,7 +219,7 @@ export class DirectMediaApi {
     },
     options: RequestOptions = {},
   ): Promise<WhatsAppRelayUploadResponse> {
-    // These source-only routes have no server replay ledger, even with a key.
+    // The API keeps no replay record for these routes, even with a key.
     options = { ...existingOptions(options), maxNetworkRetries: 0 };
     const { body } = request;
     const grant = uploadRequest(request.mediaType, request.fileEncSha256);
@@ -304,7 +297,7 @@ export class DirectMediaApi {
         "Invalid regenerate flag.",
         "regenerate",
       );
-    // These source-only routes have no server replay ledger, even with a key.
+    // The API keeps no replay record for these routes, even with a key.
     options = { ...existingOptions(options), maxNetworkRetries: 0 };
     const response = await this.transport.request<unknown>({
       method: "POST",
@@ -354,7 +347,7 @@ export class DirectMediaApi {
           "Invalid history deletion token.",
           "history",
         );
-    // These source-only routes have no server replay ledger, even with a key.
+    // The API keeps no replay record for these routes, even with a key.
     options = { ...existingOptions(options), maxNetworkRetries: 0 };
     const response = await this.transport.request<unknown>({
       method: "POST",

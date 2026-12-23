@@ -10,6 +10,7 @@ use Polymorfa\{ApiResponse,RequestOptions,TemplateModels,Models};
  * @phpstan-import-type ProjectTemplate from TemplateModels
  * @phpstan-import-type ProjectCreate from TemplateModels
  * @phpstan-import-type ProjectUpdate from TemplateModels
+ * @phpstan-import-type SubmittedTemplate from TemplateModels
  * @phpstan-import-type Success from Models
  */
 final class Templates extends Resource
@@ -39,12 +40,12 @@ final class Templates extends Resource
     /** @param array{values?:array<string,string>,surface?:'cloud'|'whatsmeow'|'sandbox'} $body
      * @return ApiResponse<array{success:true,data:array<string,mixed>}> */
     public function preview(string $projectSlug, string $id, array $body = [], ?RequestOptions $options = null): ApiResponse
-    { /** @var ApiResponse<array{success:true,data:array<string,mixed>}> */ return $this->request('POST', $this->path($projectSlug, $id).'/preview', $body === [] ? new \stdClass() : $body, options:$options);
+    { /** @var ApiResponse<array{success:true,data:array<string,mixed>}> */ return $this->request('POST', $this->path($projectSlug, $id).'/preview', $body, options:$options);
     }
     /** @param array{connection:string} $body
-     * @return ApiResponse<array{success:true,data:array<string,mixed>}> */
+     * @return ApiResponse<array{success:true,data:SubmittedTemplate}> */
     public function submit(string $projectSlug, string $id, array $body, ?RequestOptions $options = null): ApiResponse
-    { /** @var ApiResponse<array{success:true,data:array<string,mixed>}> */ return $this->request('POST', $this->path($projectSlug, $id).'/submit', $body, options:($options ?? new RequestOptions())->withoutRetries());
+    { /** @var ApiResponse<array{success:true,data:SubmittedTemplate}> */ return $this->request('POST', $this->path($projectSlug, $id).'/submit', $body, options:($options ?? new RequestOptions())->withoutRetries());
     }
     private function path(string $projectSlug, ?string $id = null): string
     {

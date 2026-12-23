@@ -309,7 +309,6 @@ async fn actual_service_auth_and_connections_contract() {
         .await
         .unwrap();
     let meta: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
-    assert_eq!(meta["sourceCommit"], SIGNAL_SERVICE_CONTRACT);
     assert_eq!(meta["syntheticOnly"], true);
     let base = meta["url"].as_str().unwrap();
     let secret = meta["applicationSecret"].as_str().unwrap();

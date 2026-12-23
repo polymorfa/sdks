@@ -1,10 +1,10 @@
-"""Typed SIP trunks and environment endpoint with project confinement."""
+"""Typed SIP trunks and regional SIP endpoints with project confinement."""
 
 from __future__ import annotations
 
 import builtins
 from dataclasses import replace
-from typing import Literal
+from typing import Literal, TypeAlias
 from urllib.parse import unquote
 
 from typing_extensions import Never, NotRequired, TypedDict
@@ -85,6 +85,22 @@ class NotHostedEndpoint(TypedDict):
     host: None
     transports: list[Never]
     rtp: None
+
+
+Endpoint: TypeAlias = HostedEndpoint | NotHostedEndpoint
+"""One region's SIP address. Narrow on ``status``."""
+
+
+class RegionalEndpoints(TypedDict):
+    """SIP address of each Connection region.
+
+    ``eu`` serves Connections in the EU region and ``br`` Connections in the
+    Brazil region. Both keys are always present and each reports ``hosted`` or
+    ``sip_not_hosted`` on its own.
+    """
+
+    eu: Endpoint
+    br: Endpoint
 
 
 class DeletedTrunk(TypedDict):
@@ -208,9 +224,8 @@ class SipTrunks(PlatformResource):
             options=options,
         )
 
-    async def endpoint(
-        self, *, options: RequestOptions = O
-    ) -> ApiResponse[HostedEndpoint | NotHostedEndpoint]:
+    async def endpoint(self, *, options: RequestOptions = O) -> ApiResponse[RegionalEndpoints]:
+        """Return the SIP address of each Connection region, under ``eu`` and ``br``."""
         return await self._unwrapped("GET", "/platform/sip/endpoint", options=options)
 
     async def create(

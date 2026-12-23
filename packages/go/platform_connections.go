@@ -20,6 +20,9 @@ type ConnectionStopResult struct {
 }
 type ConnectionRemoveResult struct {
 	Removed      bool   `json:"removed"`
+	Deleting     *bool  `json:"deleting,omitempty"`
+	Immediate    *bool  `json:"immediate,omitempty"`
+	OperationID  string `json:"operationId,omitempty"`
 	ConnectionID string `json:"connectionId"`
 }
 type ConnectionBatchRequest struct {
@@ -29,8 +32,17 @@ type ConnectionBatchRequest struct {
 type ConnectionBatchStopResult struct {
 	Stopping int `json:"stopping"`
 }
+type ConnectionBatchRemoveItemResult struct {
+	ConnectionID string `json:"connectionId"`
+	Status       string `json:"status"`
+	OperationID  string `json:"operationId,omitempty"`
+	ErrorCode    string `json:"errorCode,omitempty"`
+	Error        string `json:"error,omitempty"`
+}
 type ConnectionBatchRemoveResult struct {
-	Removed int `json:"removed"`
+	Removed  int                               `json:"removed"`
+	Deleting *int                              `json:"deleting,omitempty"`
+	Results  []ConnectionBatchRemoveItemResult `json:"results,omitempty"`
 }
 type ConnectionTierOverrideRequest struct {
 	ProjectID string `json:"projectId,omitempty"`
@@ -90,6 +102,8 @@ type ConnectionCapability struct {
 	Unit         *string `json:"unit"`
 	FeatureValue *bool   `json:"-"`
 	LimitValue   *int64  `json:"-"`
+	// UnknownValue keeps the value of a kind newer than this SDK.
+	UnknownValue json.RawMessage `json:"-"`
 }
 
 func (c *ConnectionCapability) UnmarshalJSON(b []byte) error {
@@ -110,15 +124,19 @@ func (c *ConnectionCapability) UnmarshalJSON(b []byte) error {
 	case "limit":
 		return json.Unmarshal(wire.Value, &c.LimitValue)
 	default:
-		return validation("Unknown connection capability kind.")
+		c.UnknownValue = append(json.RawMessage(nil), wire.Value...)
+		return nil
 	}
 }
 func (c ConnectionCapability) MarshalJSON() ([]byte, error) {
 	var value any
-	if c.Kind == "feature" {
+	switch c.Kind {
+	case "feature":
 		value = c.FeatureValue
-	} else {
+	case "limit":
 		value = c.LimitValue
+	default:
+		value = c.UnknownValue
 	}
 	return json.Marshal(struct {
 		Key    string  `json:"key"`
@@ -176,6 +194,12 @@ type UpdateConnectionSafeModeRequest struct {
 	Reads    string `json:"reads,omitempty"`
 	Pacing   string `json:"pacing,omitempty"`
 }
+type InspectorClaimReleaseRequest struct {
+	ExpectedClaimedAt string `json:"expectedClaimedAt,omitempty"`
+}
+type InspectorClaimReleaseResult struct {
+	Released bool `json:"released"`
+}
 type PlatformConnections struct{ t *transport }
 
 func (c *TeamClient) Connections() *PlatformConnections { return &PlatformConnections{c.t} }
@@ -193,6 +217,13 @@ func (r *PlatformConnections) Update(ctx context.Context, id string, b UpdateCon
 		return Response[Envelope[Connection]]{}, err
 	}
 	return request[Envelope[Connection]](ctx, r.t, "PUT", connectionPath(id), nil, b, deliveryOptions(options(o), intent))
+}
+
+// ReleaseInspectorClaim releases a team member's Inspector claim on the
+// Connection. Released is false when nothing was claimed. Set
+// ExpectedClaimedAt to act only on the claim you saw.
+func (r *PlatformConnections) ReleaseInspectorClaim(ctx context.Context, id string, b InspectorClaimReleaseRequest, o ...RequestOptions) (Response[Envelope[InspectorClaimReleaseResult]], error) {
+	return request[Envelope[InspectorClaimReleaseResult]](ctx, r.t, "POST", connectionPath(id)+"/inspector/claim/release", nil, b, options(o))
 }
 func (r *PlatformConnections) Start(ctx context.Context, id string, b ConnectionProjectContext, o ...RequestOptions) (Response[Envelope[ConnectionStartResult]], error) {
 	return request[Envelope[ConnectionStartResult]](ctx, r.t, "POST", connectionPath(id)+"/start", nil, b, options(o))

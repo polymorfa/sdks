@@ -1,9 +1,6 @@
 package polymorfa
 
-import (
-	"bytes"
-	"encoding/json"
-)
+import "encoding/json"
 
 type HistorySyncDelivery string
 
@@ -154,8 +151,14 @@ func quickLinkIntent(v CreateQuickLinkRequest) (bool, error) {
 	return quickLinkMapIntent(m)
 }
 func quickLinkMapIntent(m map[string]any) (bool, error) {
-	if _, e := existingFields(m, []string{"purpose", "signalMode", "connection", "addMethod", "connectionGoal", "projectId", "customerId", "externalId", "billingControls", "configuration"}, nil); e != nil {
+	if _, e := existingFields(m, []string{"purpose", "signalMode", "connection", "addMethod", "connectionGoal", "projectId", "customerId", "externalId", "region", "autoRegionTarget", "billingControls", "configuration"}, nil); e != nil {
 		return false, e
+	}
+	if region, ok := m["region"]; ok && region != "eu" && region != "br" && region != "auto" {
+		return false, configuration("region", "region must be one of: eu, br, auto.")
+	}
+	if target, ok := m["autoRegionTarget"]; ok && (m["region"] != "auto" || target != "connection" && target != "customer") {
+		return false, configuration("autoRegionTarget", "autoRegionTarget must be connection or customer, and requires region auto.")
 	}
 	mode, hasMode := m["signalMode"]
 	if hasMode && mode != "standard" && mode != "zero_knowledge" {
@@ -232,47 +235,5 @@ func (v *UpdateConnectionRequest) UnmarshalJSON(b []byte) error {
 		return e
 	}
 	*v = UpdateConnectionRequest(x)
-	return nil
-}
-func (v *HistorySyncPolicy) UnmarshalJSON(b []byte) error {
-	type plain HistorySyncPolicy
-	var x plain
-	if e := json.Unmarshal(b, &x); e != nil {
-		return e
-	}
-	var m map[string]json.RawMessage
-	json.Unmarshal(b, &m)
-	if raw, ok := m["delivery"]; ok && (bytes.Equal(bytes.TrimSpace(raw), []byte("null")) || x.Delivery == nil || (*x.Delivery != HistoryDeliveryArchive && *x.Delivery != HistoryDeliveryDescriptor)) {
-		return validation("Invalid history delivery response.")
-	}
-	*v = HistorySyncPolicy(x)
-	return nil
-}
-func (v *Connection) UnmarshalJSON(b []byte) error {
-	type plain Connection
-	var x plain
-	if e := json.Unmarshal(b, &x); e != nil {
-		return e
-	}
-	var m map[string]json.RawMessage
-	json.Unmarshal(b, &m)
-	if raw, ok := m["signalMode"]; ok && (bytes.Equal(bytes.TrimSpace(raw), []byte("null")) || x.SignalMode == nil || (*x.SignalMode != SignalCustodyStandard && *x.SignalMode != SignalCustodyZeroKnowledge)) {
-		return validation("Invalid immutable Signal custody mode.")
-	}
-	*v = Connection(x)
-	return nil
-}
-func (v *ConnectionConfigurationSources) UnmarshalJSON(b []byte) error {
-	type plain ConnectionConfigurationSources
-	var x plain
-	if e := json.Unmarshal(b, &x); e != nil {
-		return e
-	}
-	var m map[string]json.RawMessage
-	json.Unmarshal(b, &m)
-	if raw, ok := m["historySync.delivery"]; ok && (bytes.Equal(bytes.TrimSpace(raw), []byte("null")) || x.HistorySyncDelivery == nil || contractOne(string(*x.HistorySyncDelivery), "historySync.delivery", "platform", "team", "project", "connection") != nil) {
-		return validation("Invalid history delivery source.")
-	}
-	*v = ConnectionConfigurationSources(x)
 	return nil
 }

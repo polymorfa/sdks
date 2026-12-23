@@ -170,3 +170,107 @@ export interface TestingAccountMode {
   changed: boolean;
   unlinkedDevices: number[];
 }
+
+export type TestingMethod = "linked_device" | "cloud_api" | "hybrid";
+export type TestingTier = "standard" | "pro";
+export type TestingAction =
+  | "phone.read"
+  | "phone.send"
+  | "phone.unlink"
+  | "phone.account_mode"
+  | "cloud.read"
+  | "cloud.inbound"
+  | "cloud.messages.read"
+  | "cloud.outbound.read"
+  | "cloud.status"
+  | "cloud.override"
+  | "events.trigger"
+  | "history.fixture";
+export interface TestingConnection {
+  connection: string;
+  method: TestingMethod;
+  tier: TestingTier;
+  /** The Testing calls this Connection accepts. */
+  actions: TestingAction[];
+}
+
+/** Meta error codes a Test Connection can return. */
+export type TestingCloudFailureCode =
+  131026 | 131047 | 131049 | 131051 | 130472;
+export type TestingCloudHandler = "linked_device" | "cloud_api";
+export interface TestingCloudDeliveryOverride {
+  overrideId: string;
+  to: string;
+  outcome: "hold" | "fail";
+  error?: { code: number };
+  expiresAt: string;
+}
+export interface TestingCloudOutboundMessage {
+  messageId: string;
+  to: string;
+  type: string;
+  text?: string;
+  status: "sent" | "held" | "delivered" | "read" | "failed";
+  handledBy: TestingCloudHandler;
+  overrideId?: string;
+  error?: { code: number; title: string };
+  createdAt: string;
+  updatedAt: string;
+}
+export interface TestingCloudInboundMessage {
+  direction: "inbound";
+  messageId: string;
+  from: string;
+  type: string;
+  text?: string;
+  status: "pending" | "received" | "read" | "failed";
+  handledBy: TestingCloudHandler;
+  createdAt: string;
+  updatedAt: string;
+}
+export type TestingCloudMessage =
+  | (TestingCloudOutboundMessage & { direction: "outbound" })
+  | TestingCloudInboundMessage;
+/** The simulated Cloud API side of a Test Connection. */
+export interface TestingCloud {
+  connection: string;
+  businessNumber: string;
+  method: "cloud_api" | "hybrid";
+  overrides: TestingCloudDeliveryOverride[];
+  messages: TestingCloudOutboundMessage[];
+  failureCodes?: { code: number; title: string }[];
+}
+export interface TestingCloudPage<T> {
+  data: T[];
+  nextCursor: string | null;
+}
+export interface TestingCloudPageParams {
+  /** `nextCursor` from the previous page. */
+  after?: string;
+  limit?: number;
+}
+export interface TestingCloudMessagesParams extends TestingCloudPageParams {
+  /** Only messages with this customer, in E.164 format. */
+  customer?: string;
+}
+export interface TestingCloudInboundRequest {
+  /** The simulated customer, in E.164 format. */
+  from: string;
+  message: { type: "text"; text: string };
+}
+export interface TestingCloudInbound {
+  messageId: string;
+  acceptedAt: string;
+}
+export interface TestingCloudDeliveryOverrideRequest {
+  to: string;
+  /** `hold` keeps messages at `sent`. `fail` rejects them with `error`. */
+  outcome: "hold" | "fail";
+  error?: { code: TestingCloudFailureCode };
+  /** 1 to 3600. */
+  expiresInSeconds?: number;
+}
+export interface TestingCloudStatusRequest {
+  status: "delivered" | "read" | "failed";
+  error?: { code: TestingCloudFailureCode };
+}

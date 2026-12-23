@@ -1,0 +1,11 @@
+{
+  "name": "polymorfa-doc-examples-typescript",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@polymorfa/sdk": "0.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1"
+  }
+}

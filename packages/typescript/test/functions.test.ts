@@ -170,7 +170,11 @@ describe("Functions project contract", () => {
       } as never),
     ).toThrow(PolymorfaValidationError);
     expect(() =>
-      functions.invocations.create(fn, { request }, {} as never),
+      functions.invocations.create(
+        fn,
+        { request },
+        { idempotencyKey: "two words" },
+      ),
     ).toThrow(PolymorfaValidationError);
     expect(fetch).not.toHaveBeenCalled();
   });

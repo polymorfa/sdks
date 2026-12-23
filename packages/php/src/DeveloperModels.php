@@ -16,9 +16,9 @@ namespace Polymorfa;
  * @phpstan-type SecretMetadata array{version:int,createdAt:string,previousValidUntil:?string}
  * @phpstan-type BatchingInput array{enabled:bool,maxEvents?:int,windowMs?:int}
  * @phpstan-type Batching array{enabled:bool,maxEvents:int,windowMs:int}
- * @phpstan-type Webhook array{batching:Batching,id:string,teamId:string,owner:'team'|'project',projectId:?string,url:string,eventTypes:list<string>,enabled:bool,format:'native'|'meta',retryPolicy:RetryPolicy,headers:list<array{name:string}>,secret:SecretMetadata,createdAt:string,updatedAt:string}
- * @phpstan-type WebhookCreate array{batching?:BatchingInput,url:string,eventTypes:list<string>,enabled?:bool,format?:'native'|'meta',retryPolicy?:RetryPolicy,headers?:list<HeaderInput>}
- * @phpstan-type WebhookUpdate array{batching?:BatchingInput,url?:string,eventTypes?:list<string>,enabled?:bool,format?:'native'|'meta',retryPolicy?:RetryPolicy,headers?:list<HeaderInput>}
+ * @phpstan-type Webhook array{batching:Batching,phoneOfflineStartDay:int<7,13>,id:string,teamId:string,owner:'team'|'project',projectId:?string,url:string,eventTypes:list<string>,enabled:bool,format:'native'|'meta',retryPolicy:RetryPolicy,headers:list<array{name:string}>,secret:SecretMetadata,createdAt:string,updatedAt:string}
+ * @phpstan-type WebhookCreate array{batching?:BatchingInput,phoneOfflineStartDay?:int<7,13>,url:string,eventTypes:list<string>,enabled?:bool,format?:'native'|'meta',retryPolicy?:RetryPolicy,headers?:list<HeaderInput>}
+ * @phpstan-type WebhookUpdate array{batching?:BatchingInput,phoneOfflineStartDay?:int<7,13>,url?:string,eventTypes?:list<string>,enabled?:bool,format?:'native'|'meta',retryPolicy?:RetryPolicy,headers?:list<HeaderInput>}
  * @phpstan-type WebhookCreation array{webhook:Webhook,operationId:null,idempotency:IdempotencyReceipt,secret:?string,secretAvailable:bool}
  * @phpstan-type WebhookMutation array{webhook:Webhook,operationId:null,idempotency:IdempotencyReceipt}
  * @phpstan-type WebhookDeletion array{webhookId:string,deleted:true,operationId:null,idempotency:IdempotencyReceipt}
@@ -30,7 +30,7 @@ namespace Polymorfa;
  * @phpstan-type DeliveryParams array{webhookId?:string,eventId?:string,status?:DeliveryStatus,since?:string,until?:string,limit?:int,cursor?:string}
  * @phpstan-type DeliveryRetry array{deliveryId:string,attemptId:string,operationId:string,idempotency:IdempotencyReceipt}
  * @phpstan-type OperationStatus 'pending'|'running'|'action_required'|'cancelling'|'succeeded'|'failed'|'cancelled'
- * @phpstan-type OperationKind 'auth_projection_repair'|'connection_lifecycle'|'auth_session_purge'|'label_projection_purge'|'billing_reconciliation'|'auto_top_up'|'campaign'|'production_enrollment'|'retention_sweep'|'webhook_redrive'
+ * @phpstan-type OperationKind 'auth_projection_repair'|'connection_lifecycle'|'auth_connection_purge'|'label_projection_purge'|'billing_reconciliation'|'auto_top_up'|'campaign'|'retention_sweep'|'webhook_redrive'
  * @phpstan-type Progress array{code:string,current:int|float|null,total:int|float|null}
  * @phpstan-type OperationError array{code:string,retryable:bool,details:array<string,mixed>|null}
  * @phpstan-type RequiredAction array{code:string,details:array<string,mixed>|null}

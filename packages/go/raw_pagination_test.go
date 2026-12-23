@@ -148,11 +148,15 @@ func TestCampaignFollowUpMessageUnion(t *testing.T) {
 			t.Fatal("nil message encoded")
 		}
 	}
-	for _, wire := range []string{`{"message":{}}`, `{"message":{"type":"unknown","text":"x"}}`, `{"message":{"type":"text","templateId":"t"}}`, `{"message":{"type":"template","text":"x"}}`, `{"message":{"type":"text","text":"x","templateId":"t"}}`, `{"message":{"type":"text","text":null}}`, `{"message":{"type":"template","templateId":1}}`} {
+	for _, wire := range []string{`{"message":{}}`, `{"message":{"type":"text","templateId":"t"}}`, `{"message":{"type":"template","text":"x"}}`, `{"message":{"type":"text","text":"x","templateId":"t"}}`, `{"message":{"type":"text","text":null}}`, `{"message":{"type":"template","templateId":1}}`} {
 		var got CampaignFollowUp
 		if e := json.Unmarshal([]byte(wire), &got); e == nil {
 			t.Fatal("invalid union decoded", wire)
 		}
+	}
+	var newer CampaignFollowUp
+	if e := json.Unmarshal([]byte(`{"message":{"type":"future","text":"x"}}`), &newer); e != nil {
+		t.Fatal("newer message type refused", e)
 	}
 	count := 0
 	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

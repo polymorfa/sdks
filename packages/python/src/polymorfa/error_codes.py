@@ -1,4 +1,4 @@
-"""Pinned documented error codes; unknown future server codes remain strings."""
+"""Documented error codes. A code this version does not know stays a plain string."""
 
 from typing import Literal, TypeGuard
 
@@ -83,6 +83,14 @@ KnownPolymorfaErrorCode = Literal[
     "stream_cursor_expired",
     "stream_cursor_invalid",
     "template_not_approved",
+    "testing_action_unavailable",
+    "testing_connection_limit",
+    "testing_invalid_transition",
+    "testing_method_requires_pro",
+    "testing_method_unavailable",
+    "testing_override_exists",
+    "testing_recipient_not_test_peer",
+    "testing_simulator_unavailable",
     "unsupported_for_connection",
     "whatsapp_authorization_required",
     "whatsapp_payment_method_required",
@@ -216,6 +224,14 @@ POLYMORFA_ERROR_CODES = frozenset(
         "voice_asset_revision_conflict",
         "voice_not_enabled",
         "voice_unavailable",
+        "testing_action_unavailable",
+        "testing_connection_limit",
+        "testing_invalid_transition",
+        "testing_method_requires_pro",
+        "testing_method_unavailable",
+        "testing_override_exists",
+        "testing_recipient_not_test_peer",
+        "testing_simulator_unavailable",
         "unsupported_for_connection",
         "whatsapp_authorization_required",
         "whatsapp_payment_method_required",

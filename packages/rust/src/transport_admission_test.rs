@@ -81,7 +81,7 @@ async fn scenario() {
     let client = MessagingClient::new(
         credential(),
         ClientOptions {
-            base_url: format!("http://{address}"),
+            base_url: Some(format!("http://{address}")),
             max_network_retries: 0,
             ..ClientOptions::default()
         },

@@ -156,7 +156,11 @@ foreach ($profileFilterFixture['validFilters'] as $params) {
 }
 foreach (array_merge($profileFilterFixture['invalidFilters'], [['tag' => null], ['phonePrefix' => null], ['phonePrefix' => "+1\n"]]) as $params) {
     $rejected = false;
-    try { \Polymorfa\CampaignContractValidation::profileList($params); } catch (\Polymorfa\ConfigurationException) { $rejected = true; }
+    try {
+        \Polymorfa\CampaignContractValidation::profileList($params);
+    } catch (\Polymorfa\ConfigurationException) {
+        $rejected = true;
+    }
     ccCheck($rejected, 'Invalid profile filter is rejected before sending');
 }
 \Polymorfa\CampaignContractValidation::profileList(['tag' => 'null']);

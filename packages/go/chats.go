@@ -32,23 +32,29 @@ type HistoryMessage struct {
 		ConversationReference
 		Sender *ConversationReference `json:"sender,omitempty"`
 	} `json:"conversation"`
-	FromMe            bool     `json:"fromMe"`
-	PushName          string   `json:"pushName,omitempty"`
-	Text              string   `json:"text,omitempty"`
-	Caption           string   `json:"caption,omitempty"`
-	MimeType          string   `json:"mimeType,omitempty"`
-	Filename          string   `json:"filename,omitempty"`
-	PTT               *bool    `json:"ptt,omitempty"`
-	Latitude          *float64 `json:"latitude,omitempty"`
-	Longitude         *float64 `json:"longitude,omitempty"`
-	DisplayName       string   `json:"displayName,omitempty"`
-	Title             string   `json:"title,omitempty"`
-	Reaction          string   `json:"reaction,omitempty"`
-	ReactionTo        string   `json:"reactionTo,omitempty"`
-	Edited            *bool    `json:"edited,omitempty"`
-	Unavailable       *bool    `json:"unavailable,omitempty"`
-	UnavailableReason string   `json:"unavailableReason,omitempty"`
-	PollOptions       []struct {
+	FromMe      bool   `json:"fromMe"`
+	PushName    string `json:"pushName,omitempty"`
+	Text        string `json:"text,omitempty"`
+	Caption     string `json:"caption,omitempty"`
+	MimeType    string `json:"mimeType,omitempty"`
+	Filename    string `json:"filename,omitempty"`
+	PTT         *bool  `json:"ptt,omitempty"`
+	StickerType string `json:"stickerType,omitempty"`
+	// Origin is "avatar" or "ai" for a sticker WhatsApp generated.
+	Origin             string               `json:"origin,omitempty"`
+	Emojis             []string             `json:"emojis,omitempty"`
+	AccessibilityLabel string               `json:"accessibilityLabel,omitempty"`
+	StickerPack        *StickerPackMetadata `json:"stickerPack,omitempty"`
+	Latitude           *float64             `json:"latitude,omitempty"`
+	Longitude          *float64             `json:"longitude,omitempty"`
+	DisplayName        string               `json:"displayName,omitempty"`
+	Title              string               `json:"title,omitempty"`
+	Reaction           string               `json:"reaction,omitempty"`
+	ReactionTo         string               `json:"reactionTo,omitempty"`
+	Edited             *bool                `json:"edited,omitempty"`
+	Unavailable        *bool                `json:"unavailable,omitempty"`
+	UnavailableReason  string               `json:"unavailableReason,omitempty"`
+	PollOptions        []struct {
 		Name string `json:"name"`
 		Hash string `json:"hash"`
 	} `json:"pollOptions,omitempty"`

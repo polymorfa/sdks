@@ -22,6 +22,7 @@ from .calls_tokens import CallsError, CallsTokenSource, TokenProvider
 from .calls_tracks import AudioTrack, VideoTrack
 from .client import AsyncMessagingClient
 from .errors import AuthenticationError, ConfigurationError, ConflictError
+from .hosts import MessagingRegion
 from .models import CallAcceptance, CallPlacement
 from .transport import SDK_VERSION, Credential, Json, JsonObject, RequestOptions
 from .voip_models import CallParticipant, CallReaction, CallReport, CallWaitingRoom, HandRaised
@@ -303,6 +304,7 @@ class Call:
             self.id,
             self.connection_id,
             participant=None if credential.kind == "client_token" else self._client.participant,
+            region=self._client.region,
             base_url=self._client.base_url,
             heartbeat_interval=self._client.media_heartbeat_interval,
             ready_timeout=self._client.connect_timeout,
@@ -755,7 +757,10 @@ class _RestContext:
     async def __aenter__(self) -> AsyncMessagingClient:
         token = await self.owner.tokens.get()
         self.client = AsyncMessagingClient(
-            _credential(token.value), base_url=self.owner.base_url, max_network_retries=0
+            _credential(token.value),
+            region=self.owner.region,
+            base_url=self.owner.base_url,
+            max_network_retries=0,
         )
         return self.client
 
@@ -773,7 +778,8 @@ class CallsClient:
         connection: str,
         *,
         participant: str | None = None,
-        base_url: str = "https://api.polymorfa.com",
+        region: MessagingRegion = "eu",
+        base_url: str | None = None,
         reconnect_attempts: int = 3,
         connect_timeout: float = 10,
         lifecycle_heartbeat_interval: float = 15,
@@ -787,7 +793,9 @@ class CallsClient:
         if not connection.strip() or isinstance(reconnect_attempts, bool) or reconnect_attempts < 0:
             raise ConfigurationError("calls_client")
         self.tokens = CallsTokenSource(token)
-        self.connection, self.participant, self.base_url = connection, participant, base_url
+        self.connection, self.participant = connection, participant
+        self.region: MessagingRegion = region
+        self.base_url = base_url
         self.reconnect_attempts, self.connect_timeout = reconnect_attempts, connect_timeout
         self.media_heartbeat_interval, self.media_backoff = media_heartbeat_interval, media_backoff
         self._create_key = create_idempotency_key
@@ -796,6 +804,7 @@ class CallsClient:
             self.tokens,
             connection=connection,
             participant=participant,
+            region=region,
             base_url=base_url,
             connect_timeout=connect_timeout,
             heartbeat_interval=lifecycle_heartbeat_interval,

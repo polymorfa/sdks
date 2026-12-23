@@ -105,7 +105,6 @@
     "catalog_sync_cooldown"
   ],
   "checkedDev": "dafb7cb4e4efbcdcbd04af206f1ef6d47c209379",
-  "nativeInventory": "contracts/native-official-round2.json",
   "managementSource": {
     "sourceCommit": "9bb1e2ed92d8b4a07ff727f8e7ae185498f0868f",
     "sourcePath": "apps/api/docs/openapi.management.json",

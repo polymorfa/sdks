@@ -43,28 +43,38 @@ it("checks bare testing-phone results and actual202 through native HTTP", async 
     credential: { type: "projectToken", value: PROJECT_TOKEN },
     baseUrl: server.url,
   });
-  expect((await m.testing.getPhone("s/a")).data).toEqual(fixtures[0]);
+  expect((await m.testing.getPhone("project-a", "s/a")).data).toEqual(
+    fixtures[0],
+  );
   expect(
     (
-      await m.testing.sendPhoneMessage("s/a", {
+      await m.testing.sendPhoneMessage("project-a", "s/a", {
         to: "+15551234568",
         text: "x",
       })
     ).metadata.status,
   ).toBe(202);
-  expect((await m.testing.unlinkPhoneDevice("s/a", 99)).data).toEqual(
-    fixtures[2],
-  );
+  expect(
+    (await m.testing.unlinkPhoneDevice("project-a", "s/a", 99)).data,
+  ).toEqual(fixtures[2]);
   expect(server.requests.map((r) => [r.method, r.path, r.body])).toEqual([
-    ["GET", `/messaging/s%2Fa/phone`, ""],
+    [
+      "GET",
+      `/messaging/testing/projects/project-a/connections/s%2Fa/phone`,
+      "",
+    ],
     [
       "POST",
-      `/messaging/s%2Fa/phone/messages`,
+      `/messaging/testing/projects/project-a/connections/s%2Fa/phone/messages`,
       '{"to":"+15551234568","text":"x"}',
     ],
-    ["POST", `/messaging/s%2Fa/phone/devices/99/unlink`, ""],
+    [
+      "POST",
+      `/messaging/testing/projects/project-a/connections/s%2Fa/phone/devices/99/unlink`,
+      "",
+    ],
   ]);
-  await expect(m.testing.getPhone("s/a")).rejects.toMatchObject({
+  await expect(m.testing.getPhone("project-a", "s/a")).rejects.toMatchObject({
     code: "invalid_response",
     metadata: { headers: { "x-trace-id": "a".repeat(32) } },
   });
@@ -232,23 +242,26 @@ it("sends independent hand-authored sticker descriptors with exact IDs, versions
     fileSha256: "B".repeat(42) + "A=",
     fileEncSha256: "C".repeat(42) + "A=",
     fileLength: 1,
-    mimeType: "image/webp",
     width: 1,
     height: 65536,
     mediaKeyTimestamp: 1,
-    isAnimated: false,
   };
-  for (const isAnimated of [false, true]) {
+  const kinds = [
+    { mimeType: "image/webp", stickerType: "static" },
+    { mimeType: "image/webp", stickerType: "animated" },
+    { mimeType: "application/was", stickerType: "lottie" },
+  ] as const;
+  for (const kind of kinds) {
     const body = {
       conversation: { phoneNumber: "+15551234567" },
-      content: { sticker: { descriptor: { ...descriptor, isAnimated } } },
+      content: { sticker: { descriptor: { ...descriptor, ...kind } } },
     };
     expect(
       (
         await m.messages.send(
           "s/a",
           body,
-          isAnimated ? { apiVersion: "2026-09-22" } : {},
+          kind.stickerType === "animated" ? { apiVersion: "2026-09-22" } : {},
         )
       ).data.data.id,
     ).toBe("9999999999999999999");
@@ -257,13 +270,15 @@ it("sends independent hand-authored sticker descriptors with exact IDs, versions
   expect(server.requests.map((r) => r.headers["polymorfa-version"])).toEqual([
     "2026-10-14",
     "2026-09-22",
+    "2026-10-14",
   ]);
   for (const invalid of [
     { mimeType: "image/png" },
     { mediaKey: "short" },
     { height: undefined },
     { width: 0 },
-    { isAnimated: null },
+    { stickerType: null },
+    { stickerType: "moving" },
     { seconds: 1 },
     { fileLength: 0 },
   ]) {
@@ -272,13 +287,17 @@ it("sends independent hand-authored sticker descriptors with exact IDs, versions
         .then(() =>
           m.messages.send("s/a", {
             conversation: { phoneNumber: "+15551234567" },
-            content: { sticker: { descriptor: { ...descriptor, ...invalid } } },
+            content: {
+              sticker: {
+                descriptor: { ...descriptor, ...kinds[0], ...invalid },
+              },
+            },
           } as never),
         )
         .catch((e) => e),
     ).toBeInstanceOf(PolymorfaConfigurationError);
   }
-  expect(server.requests).toHaveLength(2);
+  expect(server.requests).toHaveLength(3);
 });
 
 it("captures descriptor send recipient and bytes before caller-key replay", async () => {
@@ -289,8 +308,8 @@ it("captures descriptor send recipient and bytes before caller-key replay", asyn
     fileSha256: "B".repeat(42) + "A=",
     fileEncSha256: "C".repeat(42) + "A=",
     fileLength: 1,
-    mimeType: "image/webp",
-    isAnimated: false,
+    mimeType: "image/webp" as const,
+    stickerType: "static" as "static" | "animated",
   };
   const body = {
     conversation: { phoneNumber: "+15551234567" },
@@ -298,7 +317,7 @@ it("captures descriptor send recipient and bytes before caller-key replay", asyn
   };
   const server = await startTestServer((_request, index) => {
     if (index === 0) {
-      descriptor.isAnimated = true;
+      descriptor.stickerType = "animated";
       body.conversation.phoneNumber = "+15551234568";
       return { status: 503, body: '{"error":{"code":"service_unavailable"}}' };
     }

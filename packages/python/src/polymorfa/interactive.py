@@ -1,4 +1,4 @@
-"""Structural validation for the separately pinned interactive-message supplement."""
+"""Structural validation for interactive messages."""
 
 from collections.abc import Mapping
 

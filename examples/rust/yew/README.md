@@ -44,7 +44,8 @@ Configure these environment variables in the server process before running it:
 | `EXAMPLE_APP_USERNAME`        | Local example login name                                    |
 | `EXAMPLE_APP_PASSWORD`        | Local example login password                                |
 | `POLYMORFA_EXAMPLE_PORT`      | Loopback port, defaults to `3000`                           |
-| `POLYMORFA_API_BASE_URL`      | Optional API origin for local contract fixtures             |
+| `POLYMORFA_REGION`            | Region of the Connection, `eu` (default) or `br`            |
+| `POLYMORFA_API_BASE_URL`      | Optional API origin for local tests                         |
 
 Open `http://127.0.0.1:3000` (or the selected port). Sign in with the local
 example credentials. The browser receives an opaque, HttpOnly, SameSite cookie;
@@ -70,9 +71,5 @@ cargo check --locked --manifest-path examples/rust/yew/frontend/Cargo.toml --tar
 The native integration test exercises real Axum HTTP login, cookie validation,
 logout, and the Rust SDK's authenticated token request. It verifies that foreign
 origins, forged cookies, and browser-supplied Connection/identity fields cannot select
-a different grant. Browser rendering and native API fixtures are separate from
-live WhatsApp pairing or retained-history acceptance.
-
-Local Inspector video acceptance is separate from HTTP contract tests. It uses
-paired simulated WhatsApp Connections, native Rust sends and signed HTTPS webhook
-replies. Registry, staging and production availability remain separate gates.
+a different grant. The test uses a local API server, so it does not pair a WhatsApp
+Connection.

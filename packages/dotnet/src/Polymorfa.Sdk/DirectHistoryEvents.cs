@@ -9,7 +9,7 @@ namespace Polymorfa.Sdk;
 public abstract record DirectHistorySyncPayload(
     [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds,
     string SyncType, double FileLength, double? ChunkOrder = null, int? Progress = null,
-    string? OldestMessageAt = null, string? PeerDataRequestSessionId = null,
+    string? OldestMessageAt = null, string? PeerDataRequestConnectionId = null,
     [property: JsonPropertyName("original_whatsapp_ids")] WhatsAppMessageIds? OriginalWhatsAppIds = null,
     [property: JsonPropertyName("whatsapp_id")] string? WhatsAppId = null,
     [property: JsonPropertyName("original_whatsapp_id")] string? OriginalWhatsAppId = null)
@@ -26,11 +26,11 @@ public sealed record DirectHistoryInline(string Data)
     public string Encoding => "zlib-base64-protobuf";
     public override string ToString() => "DirectHistoryInline(redacted)";
 }
-public sealed record DirectHistorySyncMediaPayload(WhatsAppMessageIds WhatsAppIds, string SyncType, double FileLength, DirectHistoryMedia Media, double? ChunkOrder = null, int? Progress = null, string? OldestMessageAt = null, string? PeerDataRequestSessionId = null, WhatsAppMessageIds? OriginalWhatsAppIds = null, string? WhatsAppId = null, string? OriginalWhatsAppId = null) : DirectHistorySyncPayload(WhatsAppIds, SyncType, FileLength, ChunkOrder, Progress, OldestMessageAt, PeerDataRequestSessionId, OriginalWhatsAppIds, WhatsAppId, OriginalWhatsAppId)
+public sealed record DirectHistorySyncMediaPayload(WhatsAppMessageIds WhatsAppIds, string SyncType, double FileLength, DirectHistoryMedia Media, double? ChunkOrder = null, int? Progress = null, string? OldestMessageAt = null, string? PeerDataRequestConnectionId = null, WhatsAppMessageIds? OriginalWhatsAppIds = null, string? WhatsAppId = null, string? OriginalWhatsAppId = null) : DirectHistorySyncPayload(WhatsAppIds, SyncType, FileLength, ChunkOrder, Progress, OldestMessageAt, PeerDataRequestConnectionId, OriginalWhatsAppIds, WhatsAppId, OriginalWhatsAppId)
 {
     public override string ToString() => "DirectHistorySyncMediaPayload(redacted)";
 }
-public sealed record DirectHistorySyncInlinePayload(WhatsAppMessageIds WhatsAppIds, string SyncType, double FileLength, DirectHistoryInline Inline, double? ChunkOrder = null, int? Progress = null, string? OldestMessageAt = null, string? PeerDataRequestSessionId = null, WhatsAppMessageIds? OriginalWhatsAppIds = null, string? WhatsAppId = null, string? OriginalWhatsAppId = null) : DirectHistorySyncPayload(WhatsAppIds, SyncType, FileLength, ChunkOrder, Progress, OldestMessageAt, PeerDataRequestSessionId, OriginalWhatsAppIds, WhatsAppId, OriginalWhatsAppId)
+public sealed record DirectHistorySyncInlinePayload(WhatsAppMessageIds WhatsAppIds, string SyncType, double FileLength, DirectHistoryInline Inline, double? ChunkOrder = null, int? Progress = null, string? OldestMessageAt = null, string? PeerDataRequestConnectionId = null, WhatsAppMessageIds? OriginalWhatsAppIds = null, string? WhatsAppId = null, string? OriginalWhatsAppId = null) : DirectHistorySyncPayload(WhatsAppIds, SyncType, FileLength, ChunkOrder, Progress, OldestMessageAt, PeerDataRequestConnectionId, OriginalWhatsAppIds, WhatsAppId, OriginalWhatsAppId)
 {
     public override string ToString() => "DirectHistorySyncInlinePayload(redacted)";
 }
@@ -41,7 +41,7 @@ internal static class DirectHistoryEvents
         try
         {
             var p = envelope.Payload;
-            Fields(p, ["delivery", "whatsapp_ids", "whatsapp_id", "original_whatsapp_ids", "original_whatsapp_id", "syncType", "chunkOrder", "progress", "fileLength", "oldestMessageAt", "peerDataRequestSessionId", "media", "inline"]);
+            Object(p);
             if (String(p.GetProperty("delivery")) != "descriptor" || p.TryGetProperty("media", out _) == p.TryGetProperty("inline", out _)) throw new JsonException();
             var ids = Ids(p.GetProperty("whatsapp_ids"));
             var original = p.TryGetProperty("original_whatsapp_ids", out var o) ? Ids(o) : null;
@@ -52,17 +52,17 @@ internal static class DirectHistoryEvents
             if (progress > 100) throw new JsonException();
             var oldest = OptionalString(p, "oldestMessageAt");
             if (oldest is not null && !IsoDateTime(oldest)) throw new JsonException();
-            var peer = OptionalString(p, "peerDataRequestSessionId", 0);
+            var peer = OptionalString(p, "peerDataRequestConnectionId", 0);
             var alias = OptionalString(p, "whatsapp_id", 1, 512);
             var originalAlias = OptionalString(p, "original_whatsapp_id", 1, 512);
             if (p.TryGetProperty("media", out var media))
             {
-                Fields(media, ["type", "directPath", "mediaKey", "fileSha256", "fileEncSha256", "encHandle"]);
+                Object(media);
                 if (String(media.GetProperty("type")) != "md-msg-hist") throw new JsonException();
                 var payload = new DirectHistorySyncMediaPayload(ids, sync, length, new(String(media.GetProperty("directPath")), String(media.GetProperty("mediaKey")), String(media.GetProperty("fileSha256")), String(media.GetProperty("fileEncSha256")), OptionalString(media, "encHandle", 0)), order, (int?)progress, oldest, peer, original, alias, originalAlias);
                 return new TypedWebhookEvent<DirectHistorySyncMediaPayload>(envelope, payload);
             }
-            var inline = p.GetProperty("inline"); Fields(inline, ["encoding", "data"]);
+            var inline = p.GetProperty("inline"); Object(inline);
             if (String(inline.GetProperty("encoding")) != "zlib-base64-protobuf") throw new JsonException();
             return new TypedWebhookEvent<DirectHistorySyncInlinePayload>(envelope, new(ids, sync, length, new(String(inline.GetProperty("data"))), order, (int?)progress, oldest, peer, original, alias, originalAlias));
         }
@@ -83,9 +83,9 @@ internal static class DirectHistoryEvents
         int[] days = [31, year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
         return day >= 1 && day <= days[month - 1];
     }
-    private static void Fields(JsonElement value, string[] allowed)
+    private static void Object(JsonElement value)
     {
-        if (value.ValueKind != JsonValueKind.Object || value.EnumerateObject().Any(p => !allowed.Contains(p.Name)) || value.EnumerateObject().GroupBy(p => p.Name).Any(g => g.Count() > 1)) throw new JsonException();
+        if (value.ValueKind != JsonValueKind.Object || value.EnumerateObject().GroupBy(p => p.Name).Any(g => g.Count() > 1)) throw new JsonException();
     }
     private static string String(JsonElement value, int min = 1, int max = int.MaxValue)
     {
@@ -100,7 +100,7 @@ internal static class DirectHistoryEvents
     }
     private static WhatsAppMessageIds Ids(JsonElement value)
     {
-        Fields(value, ["linked_devices", "official_api"]);
+        Object(value);
         var linked = OptionalString(value, "linked_devices", 1, 512); var cloud = OptionalString(value, "official_api", 1, 512);
         if (linked is null && cloud is null) throw new JsonException();
         return new(linked, cloud);

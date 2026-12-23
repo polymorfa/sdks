@@ -15,20 +15,12 @@ test("native version formats preserve one release across registries", () => {
   assert.deepEqual(
     versions("nightly", undefined, new Date("2026-10-11T01:02:03Z")),
     {
-      semver: "0.1.0-dev.20261011010203",
+      semver: "0.1.0-nightly.20261011010203",
       python: "0.1.0.dev20261011010203",
-      goTag: "packages/go/v0.1.0-dev.20261011010203",
+      goTag: "packages/go/v0.1.0-nightly.20261011010203",
     },
   );
   assert.throws(() => versions("stable", "0.2.3-dev.1"));
-  assert.deepEqual(
-    versions("preview", undefined, new Date("2026-11-16T12:00:00Z")),
-    {
-      semver: "0.1.0-preview.20261116120000",
-      python: "0.1.0a0.dev20261116120000",
-      goTag: "packages/go/v0.1.0-preview.20261116120000",
-    },
-  );
 });
 function fixture() {
   const operation = {
@@ -115,7 +107,7 @@ test("release recomputes changed and removed operations and refuses omitted snap
   );
 });
 
-test("preview permits recorded gaps while retaining drift and native evidence checks", () => {
+test("nightly permits recorded gaps while retaining drift and native evidence checks", () => {
   const f = fixture();
   f.ledger.operations[0].php = {
     status: "partial",

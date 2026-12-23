@@ -1,5 +1,7 @@
 #[allow(dead_code)]
 mod support;
+#[allow(dead_code)]
+mod support41;
 use polymorfa_sdk::{campaigns::CreateCampaignRequest, models::Query, ErrorKind, RequestOptions};
 use serde_json::json;
 use std::{collections::BTreeMap, time::Duration};
@@ -270,4 +272,57 @@ async fn replay(options: RequestOptions, expected: Option<&str>) {
     tokio::time::timeout(Duration::from_secs(10), run)
         .await
         .unwrap();
+}
+
+/// The API refuses these writes without a key, so the SDK generates one.
+#[tokio::test]
+async fn writes_that_require_a_key_generate_one_per_call() {
+    use polymorfa_sdk::{customers::*, models::ReplayEventRequest};
+    let wire = support41::Wire::new(vec![(400, json!({})); 16]).await;
+    let team = support::team(wire.base.clone());
+    let project = CustomerProjectRequest::default();
+    let options = RequestOptions::default;
+    let _ = team.webhooks().create(&Default::default(), options()).await;
+    let _ = team
+        .webhooks()
+        .update("hook", &Default::default(), options())
+        .await;
+    let _ = team.webhooks().delete("hook", options()).await;
+    let _ = team
+        .webhooks()
+        .rotate_secret("hook", &Default::default(), options())
+        .await;
+    let _ = team.webhook_deliveries().retry("one", options()).await;
+    let _ = team
+        .events()
+        .replay(
+            "event",
+            &ReplayEventRequest {
+                webhook_id: "hook".into(),
+            },
+            options(),
+        )
+        .await;
+    let _ = team.customers().enable("project", options()).await;
+    let _ = team
+        .customers()
+        .create(&Default::default(), options())
+        .await;
+    let _ = team.customers().archive("one", &project, options()).await;
+    let _ = team.customers().restore("one", &project, options()).await;
+    let _ = team
+        .customers()
+        .create_pairing_link("one", &Default::default(), options())
+        .await;
+    let sent = wire.captured();
+    assert_eq!(sent.len(), 11);
+    let keys: std::collections::BTreeSet<_> = sent
+        .iter()
+        .map(|row| {
+            let key = row.headers.get("idempotency-key");
+            key.unwrap_or_else(|| panic!("{} {}", row.method, row.path))
+                .clone()
+        })
+        .collect();
+    assert_eq!(keys.len(), sent.len());
 }

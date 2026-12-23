@@ -59,22 +59,29 @@ small template in `.github/pull_request_template.md` for SDK PRs.
 Do not request automated reviews. Verify unsolicited findings against the current
 source before acting. Keep implementation, local verification, CI, merge,
 registry publication, deployment and customer availability as separate facts.
-Nightlies require matching staging API acceptance; stable releases require
-matching production acceptance. Never publish or claim installability from a
-local package build alone.
+Never publish or claim installability from a local package build alone.
 
-A manually dispatched `preview` release may publish without deployed API
-acceptance. Keep its versions and npm `preview` tag separate from accepted
-nightly and stable channels. Preserve held feature metadata and report coverage
-gaps in the preview provenance. Never fabricate an accepted API receipt or use a
-preview receipt to authorize nightly/stable publication. A preview package does
-not activate or establish deployed availability of its API features.
+`main` is the only branch and the only release source (owner decision,
+2026-12-14). Merge only tested, reviewed work. npm receives two channels built
+from `main`: `latest` for stable versions and `nightly` for daily builds. Do not
+add a `dev` branch, or a `dev` or `preview` channel.
 
-## Documentation snippet maintenance
+Pushing a tag `vx.y.z` on a merged commit publishes that stable version without
+further approval. Push one only when the owner has asked for that release.
 
-Public signature, request, export, package or coverage changes must revisit
-`contracts/doc-snippets.json` and its explicit recipes. Follow
-`contracts/doc-snippets.md`: bind the exact SDK source and API/spec inputs,
-regenerate, check every emitted program with its actual native checker, and
-retain cURL fallback for missing or mismatched entries. Source/package builds
-are not registry publication or API acceptance evidence.
+A nightly may publish without a staging API acceptance receipt. A stable version
+needs a production receipt, except `0.1.0`, `0.2.0` and `0.3.0`, which the owner chose to
+release before production existed (owner decisions, 2026-12-14 and 2026-12-16). Do not add a version to that exception without a new
+owner decision. A package without a receipt must record that its API is
+unverified, and it does not establish that an API feature is deployed. Never
+fabricate an acceptance receipt. See [releasing](docs/releasing.md).
+
+## Documentation examples
+
+`contracts/doc-examples/` holds a complete program for every operation and guide
+request, in all six languages. The docs site and the Console copy them. Follow
+[its README](contracts/doc-examples/README.md). When an operation, a request or a
+released SDK method changes, edit `requests.json`, rebuild `cases.json`, run each
+language's generator and commit the result. The programs use the published
+packages, so an operation that no release covers yet goes in `omitted`. Tell the
+docs owner to run `sync-sdk-examples.mjs` after the merge.

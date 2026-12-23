@@ -4,6 +4,7 @@ use std::fmt;
 pub type Result<T> = std::result::Result<T, Error>;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum ErrorKind {
     Configuration,
     Authentication,
@@ -128,7 +129,7 @@ impl fmt::Display for Error {
 }
 impl std::error::Error for Error {}
 
-/// Stable documented API codes. `Error::code` remains open to future API and SDK codes.
+/// Documented API error codes. The API can add codes, so treat `Error::code` as open.
 pub const POLYMORFA_ERROR_CODES: &[&str] = &[
     "invalid_parameter",
     "invalid_credential",
@@ -235,10 +236,22 @@ pub const POLYMORFA_ERROR_CODES: &[&str] = &[
     "team_deletion_scheduled",
     "terms_acceptance_required",
     "terms_activation_blocked",
+    "campaign_approval_required",
+    "campaign_approval_stale",
+    "campaign_variables_missing",
+    "zero_knowledge_connection",
+    "testing_method_unavailable",
+    "testing_method_requires_pro",
+    "testing_connection_limit",
+    "testing_action_unavailable",
+    "testing_invalid_transition",
+    "testing_override_exists",
+    "testing_recipient_not_test_peer",
+    "testing_simulator_unavailable",
 ];
 
 pub fn is_known_error_code(code: &str) -> bool {
-    POLYMORFA_ERROR_CODES.contains(&code) || CAMPAIGN_CONTRACT_ERROR_CODES.contains(&code)
+    POLYMORFA_ERROR_CODES.contains(&code)
 }
 
 impl From<std::io::Error> for Error {
@@ -250,14 +263,6 @@ impl From<std::io::Error> for Error {
         )
     }
 }
-
-/// Source-only 2026-10-14 additions; the baseline catalog remains pinned.
-pub const CAMPAIGN_CONTRACT_ERROR_CODES: &[&str] = &[
-    "campaign_approval_required",
-    "campaign_approval_stale",
-    "campaign_variables_missing",
-    "zero_knowledge_connection",
-];
 
 fn redact_text(value: &str) -> String {
     let mut result = String::new();

@@ -46,6 +46,7 @@ export type PolymorfaPermission =
   | "channels_manage"
   | "business_read"
   | "presence_write"
+  | "stickers_manage"
   | "connect_whatsapp"
   | "manage_templates";
 
@@ -80,6 +81,7 @@ const PERMISSIONS: ReadonlySet<string> = new Set<PolymorfaPermission>([
   "channels_manage",
   "business_read",
   "presence_write",
+  "stickers_manage",
   "connect_whatsapp",
   "manage_templates",
 ]);
@@ -114,6 +116,7 @@ const CUSTOMER_TOKEN_ACTIONS: ReadonlySet<string> = new Set([
   "channels_manage",
   "business_read",
   "presence_write",
+  "stickers_manage",
 ]);
 
 /**

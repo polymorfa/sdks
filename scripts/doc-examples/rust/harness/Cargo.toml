@@ -1,0 +1,21 @@
+[package]
+name = "doc-examples"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+# What `install` in contracts/doc-examples/rust.json tells the reader to add.
+[dependencies]
+base64 = "0.22"
+futures-util = "0.3"
+polymorfa-sdk = "=0.2.0"
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+# The programs are checked, not shipped, so skip the slow parts of a build.
+[profile.dev]
+debug = false
+incremental = false
+
+[workspace]

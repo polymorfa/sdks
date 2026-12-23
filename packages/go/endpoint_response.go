@@ -40,24 +40,8 @@ func endpointEnvelope[T any](ctx context.Context, t *transport, method, path str
 	if !jsonResult(raw.Metadata, 200) || json.Unmarshal(raw.Data, &env) != nil || env.Success == nil || !*env.Success || len(env.Data) == 0 || campaignDecode(env.Data, &r.Data.Data) != nil {
 		return r, campaignResponseError(raw.Metadata)
 	}
-	switch v := any(r.Data.Data).(type) {
-	case GroupCapabilities:
-		if v.Status != "synced" && v.Status != "unknown" {
-			return r, campaignResponseError(raw.Metadata)
-		}
-		for _, c := range v.Capabilities {
-			if c.Kind != "feature" || c.Unit != nil || c.Source != nil && *c.Source != "server" && *c.Source != "client_default" {
-				return r, campaignResponseError(raw.Metadata)
-			}
-		}
-	case HistorySyncChunkRetryResult:
-		if v.RequestID == "" || v.Status != "requested" {
-			return r, campaignResponseError(raw.Metadata)
-		}
-	case HistorySyncChunkDeleteResult:
-		if v.Status != "deleted" {
-			return r, campaignResponseError(raw.Metadata)
-		}
+	if v, ok := any(r.Data.Data).(HistorySyncChunkRetryResult); ok && v.RequestID == "" {
+		return r, campaignResponseError(raw.Metadata)
 	}
 	r.Data.Success = true
 	return r, nil

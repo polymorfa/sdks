@@ -9,11 +9,14 @@ using Polymorfa.Sdk;
 
 var applicationSessions = new ConcurrentDictionary<string, DateTimeOffset>();
 var builder = WebApplication.CreateBuilder(args);
+// The region that stores the Connection: eu or br. POLYMORFA_API_BASE_URL replaces every API host, for a local test server.
+var region = builder.Configuration["POLYMORFA_REGION"] ?? "eu";
+var apiBaseUrl = builder.Configuration["POLYMORFA_API_BASE_URL"];
 var connection = builder.Configuration["POLYMORFA_CONNECTION"] ?? throw new InvalidOperationException("POLYMORFA_CONNECTION is required.");
 var peer = builder.Configuration["POLYMORFA_RECIPIENT"] ?? throw new InvalidOperationException("POLYMORFA_RECIPIENT is required.");
 if (string.IsNullOrWhiteSpace(peer)) throw new InvalidOperationException("An assigned recipient is required.");
 var conversation = new NativeConversation(connection, peer, builder.Configuration["POLYMORFA_EXAMPLE_TRANSPORT"] == "local-test-number");
-builder.Services.AddSingleton(new MessagingClient(builder.Configuration["POLYMORFA_PROJECT_TOKEN"] is { Length: > 0 } projectToken ? Credential.ProjectToken(projectToken) : Credential.TeamApiKey(builder.Configuration["POLYMORFA_API_KEY"] ?? throw new InvalidOperationException("Configure a server project token or team API key.")), new() { BaseUrl = new(builder.Configuration["POLYMORFA_API_BASE_URL"] ?? "https://api.polymorfa.com") }));
+builder.Services.AddSingleton(new MessagingClient(builder.Configuration["POLYMORFA_PROJECT_TOKEN"] is { Length: > 0 } projectToken ? Credential.ProjectToken(projectToken) : Credential.TeamApiKey(builder.Configuration["POLYMORFA_API_KEY"] ?? throw new InvalidOperationException("Configure a server project token or team API key.")), new() { Region = region, BaseUrl = apiBaseUrl is null ? null : new Uri(apiBaseUrl) }));
 // Replace this application's cookie sign-in with your own identity provider.
 builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
@@ -53,7 +56,7 @@ if (app.Environment.IsDevelopment() && app.Configuration["POLYMORFA_EXAMPLE_PASS
     });
     app.MapPost("/example/logout", async (HttpContext context) => { if (context.Request.Headers.Origin.ToString() != $"{context.Request.Scheme}://{context.Request.Host}") return Results.StatusCode(403); if (context.User.FindFirstValue("example_session") is { } id) applicationSessions.TryRemove(id, out _); await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme); return Results.NoContent(); });
 }
-app.MapGet("/example/config", () => Results.Json(new { apiBaseUrl = app.Configuration["POLYMORFA_API_BASE_URL"] ?? "https://api.polymorfa.com" }));
+app.MapGet("/example/config", () => Results.Json(new { apiBaseUrl = apiBaseUrl ?? $"https://{region}.messaging.polymorfa.com" }));
 app.MapPost("/api/polymorfa/token", async (HttpContext context, MessagingClient client) =>
 {
     if (context.Request.Headers.Origin.ToString() != $"{context.Request.Scheme}://{context.Request.Host}") return Results.StatusCode(403);

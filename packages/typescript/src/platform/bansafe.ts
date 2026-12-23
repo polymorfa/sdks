@@ -1,4 +1,5 @@
 import { HttpTransport } from "../transport/http.js";
+import { withIdempotencyKey } from "../transport/idempotency.js";
 import type {
   ApiResponse,
   QueryValue,
@@ -132,13 +133,13 @@ export class BanSafeResource {
 
   createIncident(
     body: ReportBanSafeIncidentRequest,
-    options: RequestOptions,
+    options: RequestOptions = {},
   ): Promise<ApiResponse<DataEnvelope<BanSafeIncidentReceipt>>> {
     return this.transport.request({
       method: "POST",
       path: "/platform/bansafe/incidents",
       body,
-      ...options,
+      ...withIdempotencyKey(options),
     });
   }
 

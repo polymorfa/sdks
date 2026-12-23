@@ -157,7 +157,7 @@ foreach ([
 ] as $ccInvoke) {
     ccThrows($ccInvoke, Polymorfa\ConfigurationException::class);
 }
-$ccRestrictedTransport = new Polymorfa\HttpTransport($ccProjectCredential, $ccUrl);
+$ccRestrictedTransport = new Polymorfa\HttpTransport($ccProjectCredential, baseUrl:$ccUrl);
 $ccRestrictedCampaigns = new Polymorfa\Resources\Campaigns($ccRestrictedTransport);
 $ccRestrictedAudiences = new Polymorfa\Resources\Audiences($ccRestrictedTransport);
 $ccRestrictedProfiles = new Polymorfa\Resources\AudienceProfiles($ccRestrictedTransport);

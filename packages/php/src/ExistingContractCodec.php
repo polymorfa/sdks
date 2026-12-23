@@ -28,12 +28,12 @@ final class ExistingContractCodec
         $l = static fn (mixed $s): array => ['list' => $s];
         $e = static fn (array $v): array => ['enum' => $v];
         $map = static fn (mixed $s): array => ['map' => $s];
-        $outcome = ['union' => [$o(['state' => $e(['promoted']),'winnerKey' => 'string']),$o(['state' => $e(['inconclusive']),'reason' => $e(['insufficient_evidence'])])]];
+        $outcome = ['tagged' => 'state','parts' => ['promoted' => $o(['state' => 'string','winnerKey' => 'string']),'inconclusive' => $o(['state' => 'string','reason' => $e(['insufficient_evidence'])])]];
         $blueprint = $o(['version' => $e([2]),'source' => 'string']);
         $variation = $o(['key' => 'string','weight' => 'int','blueprint' => $blueprint]);
         $variant = $o(['key' => 'string','label' => 'string','weight' => 'int','blueprint' => $blueprint]);
         $strategy = $o(['winnerCriterion' => $e(['delivery','read','reply']),'holdoutPercent' => 'int','testSlicePercent' => 'int','autoPromote' => $e([true]),'testWindowMinutes' => 'int'], ['testSlicePercent']);
-        $followUp = $o(['delaySeconds' => 'int','expirySeconds' => 'int','message' => ['union' => [$o(['type' => $e(['text']),'text' => 'string']),$o(['type' => $e(['template']),'templateId' => 'string'])]]], ['delaySeconds','expirySeconds']);
+        $followUp = $o(['delaySeconds' => 'int','expirySeconds' => 'int','message' => ['tagged' => 'type','parts' => ['text' => $o(['type' => 'string','text' => 'string']),'template' => $o(['type' => 'string','templateId' => 'string'])]]], ['delaySeconds','expirySeconds']);
         $window = $o(['timeZone' => 'string','days' => $l($e(['monday','tuesday','wednesday','thursday','friday','saturday','sunday'])),'hours' => $l($o(['start' => 'string','end' => 'string'])),'recipientTimeZone' => 'bool','timeZoneVariable' => 'string']);
         $cap = $o(['maxPer24Hours' => $n('int'),'maxPer7Days' => $n('int')]);
         $drip = $o(['enrollment' => $e(['audience','continuous']),'exitOnReply' => 'bool','exitOnLinkClick' => 'bool']);
@@ -63,7 +63,7 @@ final class ExistingContractCodec
             'recipients' => $l($recipient),
             'platformRecipients' => $l($platformRecipient),
             'addedRecipients' => $o(['campaignId' => 'string','added' => 'int','recipientCount' => 'int','duplicateCount' => 'int','invalidCount' => 'int','invalidRows' => $l($o(['row' => 'int','reason' => $e(['missing_phone','invalid_phone','invalid_variables','invalid_entry'])]))]),
-            'groupCapabilities' => $o(['status' => $e(['synced','unknown']),'syncedAt' => $n('string'),'checkedAt' => $n('string'),'capabilities' => $l($o(['key' => $e(['polls.endTime','polls.hideVoters','polls.creatorEdit']),'kind' => $e(['feature']),'unit' => $e([null]),'value' => $n('bool'),'source' => $n($e(['server','client_default']))]))]),
+            'groupCapabilities' => $o(['status' => $e(['synced','unknown']),'syncedAt' => $n('string'),'checkedAt' => $n('string'),'capabilities' => $l($o(['key' => $e(['polls.endTime','polls.hideVoters','polls.creatorEdit']),'kind' => $e(['feature']),'unit' => $n('string'),'value' => ['union' => ['bool','string','number',$e([null])]],'source' => $n($e(['server','client_default']))]))]),
             'testingAccountMode' => $o(['connection' => 'string', 'accountType' => $e(['whatsapp_app','business_app','meta_cloud','meta_coexistence']), 'primaryPlatform' => $n($e(['android','ios'])), 'changed' => 'bool', 'unlinkedDevices' => $l('int')]),
             'testingPhone' => $o(['connection' => 'string','phone' => 'string','online' => 'bool','devices' => $l($o(['deviceId' => 'int']))]),
             'testingSend' => $o(['connection' => 'string','to' => 'string','messageId' => $n('string')]),

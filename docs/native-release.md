@@ -1,33 +1,24 @@
 # Native SDK publication setup
 
 `.github/workflows/native-release.yml` prepares and publishes the native SDKs
-from `main` only, by manual dispatch. Nothing in this repository has been
-published by it yet. GitHub release environments and immutable Go tag protection
-are configured. Registry trust policies and account access remain prerequisites.
+from `main` only, by manual dispatch. It published Python, Go and PHP 0.1.0 from
+`23150658` in run 49269690449. The three Rust crates were uploaded by hand from
+the accepted artifacts of that run, because crates.io trusted publishing cannot
+create a crate. NuGet is finished from the same run's packages with `resume_run`.
 
-## Preview releases
+## Channels
 
-Manual dispatch supports `preview`, `nightly` and `stable`. A preview skips
-API acceptance and full-coverage prerequisites, preserves all feature holds,
-and records the exact API sources, spec hashes and missing/partial operations.
-Contract drift, missing coverage rows, native method evidence, source cleanliness,
-merged `main` ancestry, package/wire checks and artifact integrity remain checked.
-The receipt contains `acceptance: null`; it cannot authorize an accepted release.
-
-Use the same `<base>-preview.<UTC YYYYMMDDHHmmss>` version as the npm dispatch.
-Rust, NuGet and Go use that SemVer. Python uses
-`<base>a0.dev<UTC YYYYMMDDHHmmss>`. Composer previews use `dev-preview` on the
-mirror's `preview` branch; pin the verified commit for reproducible installs.
-Nightly Composer releases keep `dev-main`, and stable tags stay on `main`.
-Preview jobs use the existing nightly registry environments and trust bindings.
-Registry account prerequisites below still apply, including first crate creation.
+Manual dispatch supports `nightly` and `stable`. They follow the same
+[release gates](releasing.md#release-gates) as npm. Rust, NuGet and Go use the
+npm version. Python writes a nightly as `x.y.z.dev<YYYYMMDDHHmmss>`, the form PyPI
+accepts. Composer serves nightlies as `dev-main`, its name for the mirror's `main`
+branch.
 
 ## What the workflow does
 
-1. **gate** requires the exact deployed API acceptance receipt for accepted channels
-   (staging for nightly, production for stable), every feature contract pin,
+1. **gate** applies the release gates, checks every feature contract pin,
    including frequency caps, segments/drips and client-token ceilings, reconciled with the
-   release contract, and complete native coverage. It computes one version and
+   release contract, and requires complete native coverage for stable. It computes one version and
    writes `release-contract.json`, binding source SHA, fingerprint, API
    acceptance and every registry version form.
 2. **pack** verifies each language, stamps the accepted version and receipt into
@@ -50,6 +41,12 @@ Registry account prerequisites below still apply, including first crate creation
 | PyPI      | `polymorfa-sdk` wheel and sdist                                                                                                                 | Trusted publishing (`pypa/gh-action-pypi-publish`), `id-token: write`     |
 | Go        | `github.com/polymorfa/sdks/packages/go` tag `packages/go/v<version>`                                                                            | `GITHUB_TOKEN` with `contents: write` in that job only                    |
 | Packagist | `polymorfa/sdk` from a dedicated mirror repository                                                                                              | GitHub App token for the mirror repository only                           |
+
+nuget.org scans each package before it serves it, which can take more than ten
+minutes. The NuGet job uploads all packages first and confirms them at the end. If
+it stops part way and rerunning it cannot help, dispatch the workflow from `main`
+with the same channel and `resume_run` set to the original run ID. It publishes
+that run's accepted packages with the current scripts and builds nothing.
 
 Internal packages build with one accepted version. Rust requirements are
 `=<version>` with no path; NuGet sibling dependencies are emitted as
@@ -97,14 +94,16 @@ does not grant registry ownership.
 3. **crates.io** (crate owner): crates.io trusted publishing cannot create a
    crate. Publish the first version of each of the three crates manually, in
    dependency order, using the accepted artifacts from a reviewed workflow run,
-   with a short-lived token scoped to `publish-new` and revoked afterwards. Then
+   with a short-lived token that can publish new crates, revoked afterwards. This
+   is done for the three current crates and applies again to any new crate. Then
    add a trusted publisher for each crate: repository `polymorfa/sdks`, workflow
    `native-release.yml`, environment `native-sdk-nightly` and, separately,
    `native-sdk-stable`.
 4. **NuGet** (nuget.org owner of the `Polymorfa.*` prefix): add a trusted
    publishing policy for owner `polymorfa`, repository `sdks`, workflow file
    `native-release.yml`, scoped to the ten package IDs including new-package
-   publication. Set repository variable `NUGET_USER` to the nuget.org profile
+   publication. A policy accepts one environment, so leave its environment
+   field empty or stable and nightly cannot both publish. Set repository variable `NUGET_USER` to the nuget.org profile
    name. Consider reserving the `Polymorfa.` ID prefix.
 5. **PyPI** (project owner): add a pending trusted publisher for project
    `polymorfa-sdk`, owner `polymorfa`, repository `sdks`, workflow

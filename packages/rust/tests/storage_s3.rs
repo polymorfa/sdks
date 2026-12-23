@@ -340,10 +340,10 @@ async fn actual_minio_official_driver_verified_spool_and_etag_pinned_uploads() {
     let messaging = MessagingClient::new(
         Credential::team_api_key("pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k".to_string()).unwrap(),
         ClientOptions {
-            base_url: format!(
+            base_url: Some(format!(
                 "http://127.0.0.1:{}",
                 peer.ready["apiPort"].as_u64().unwrap()
-            ),
+            )),
             max_network_retries: 0,
             ..Default::default()
         },

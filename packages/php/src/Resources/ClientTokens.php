@@ -36,11 +36,20 @@ final class ClientTokens extends Resource
         /** @var ApiResponse<array{success:bool,data:ClientRules}> */
         return $this->request('GET', self::path($connection), options:$options);
     }
-    /** @param SetRules $body
+    /** Replaces the rules. Both `enabled` and `recipientMode` are required.
+     * @param SetRules $body
      * @return ApiResponse<Success> */
     public function updateRules(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
     {
         $this->server();
+        /** @var array<string,mixed> $untyped */
+        $untyped = $body;
+        if (!is_bool($untyped['enabled'] ?? null)) {
+            throw new ConfigurationException('enabled');
+        }
+        if (!is_string($untyped['recipientMode'] ?? null)) {
+            throw new ConfigurationException('recipientMode');
+        }
         /** @var ApiResponse<Success> */
         return $this->request('PUT', self::path($connection), $body, options:$options);
     }

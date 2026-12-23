@@ -2,7 +2,7 @@
 
 Reference: Cellar whatsapp-1049950004 WAWebCryptoCreateMediaKeys.js:23-29,
 WAWebCryptoMediaTypeInfo.js:4-12, WAWebCryptoDecryptMedia.js:19,28-60.
-The pinned TS implementation defines descriptor fields and bounded download semantics.
+Descriptors name WhatsApp's own fields. Downloads stop at a byte limit.
 """
 
 from __future__ import annotations

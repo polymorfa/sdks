@@ -1,9 +1,9 @@
 #[allow(dead_code)]
 mod support;
-use polymorfa_sdk::{onboarding::*, ErrorKind, RequestOptions};
+use polymorfa_sdk::{onboarding::*, RequestOptions};
 use serde_json::json;
 #[tokio::test]
-async fn embedded_signup_and_simulated_event_history_resources_native_wire() {
+async fn embedded_signup_native_wire() {
     wire_messaging!(
         client,
         "POST",
@@ -27,112 +27,6 @@ async fn embedded_signup_and_simulated_event_history_resources_native_wire() {
             RequestOptions::default()
         )
     );
-    wire_messaging!(
-        client,
-        "POST",
-        "/messaging/projects/project/test-history-fixtures",
-        Some(
-            json!({"messages":[{"id":"message","senderPhone":"+15551234567","text":"History","timestamp":1000,"fromMe":false}]})
-        ),
-        json!({"fixtureId":"fixture"}),
-        client.testing().create_history_fixture(
-            "project",
-            &CreateHistoryFixtureRequest {
-                messages: vec![TestingHistoryMessage {
-                    id: "message".into(),
-                    sender_phone: "+15551234567".into(),
-                    text: "History".into(),
-                    timestamp: 1000,
-                    from_me: false
-                }]
-            },
-            RequestOptions::default()
-        )
-    );
-    wire_messaging!(
-        client,
-        "POST",
-        "/messaging/support/test-events",
-        Some(
-            json!({"event":"message.received","overrides":{"text":"Hello","mediaType":"image","caption":"Caption"},"fromConnection":"other"})
-        ),
-        json!({"event":"message.received","connection":"support","delivery":"simulated","eventId":null,"source":"runtime"}),
-        client.testing().trigger_event(
-            "support",
-            &TriggerTestEventRequest {
-                event: TestEventFixture::MessageReceived,
-                overrides: Some(TestEventOverrides {
-                    text: Some("Hello".into()),
-                    media_type: Some(TestMediaType::Image),
-                    caption: Some("Caption".into()),
-                    ..Default::default()
-                }),
-                from_connection: Some("other".into())
-            },
-            RequestOptions::default()
-        )
-    );
-    wire_messaging!(
-        client,
-        "GET",
-        "/messaging/test-events/fixtures",
-        None,
-        json!({"fixtures":[{"name":"message.received","description":"Inbound message","overrides":["text","from","mediaType","caption"]},{"name":"connection.status","description":"Status","overrides":["status","statusReason"]}]}),
-        client
-            .testing()
-            .list_event_fixtures(RequestOptions::default())
-    );
-}
-#[tokio::test]
-async fn simulated_phone_supplemental_native_wire_and_invalid_device_guard() {
-    wire_messaging!(
-        client,
-        "GET",
-        "/messaging/support/phone",
-        None,
-        json!({"connection":"support","phone":"+15551234567","online":true,"devices":[{"deviceId":1},{"deviceId":2}]}),
-        client
-            .testing()
-            .get_phone("support", RequestOptions::default())
-    );
-    wire_messaging_status!(
-        202,
-        client,
-        "POST",
-        "/messaging/support/phone/messages",
-        Some(json!({"to":"+15551234568","text":"Hello"})),
-        json!({"connection":"support","to":"+15551234568","messageId":"wamessage"}),
-        client.testing().send_phone_message(
-            "support",
-            &SendTestingPhoneMessageRequest {
-                to: "+15551234568".into(),
-                text: "Hello".into()
-            },
-            RequestOptions::default()
-        )
-    );
-    wire_messaging!(
-        client,
-        "POST",
-        "/messaging/support/phone/devices/2/unlink",
-        None,
-        json!({"connection":"support","deviceId":2,"unlinked":true}),
-        client
-            .testing()
-            .unlink_phone_device("support", 2, RequestOptions::default())
-    );
-    let client = support::messaging("http://127.0.0.1:1".into());
-    for device in [0, 100] {
-        assert_eq!(
-            client
-                .testing()
-                .unlink_phone_device("support", device, RequestOptions::default())
-                .await
-                .unwrap_err()
-                .kind,
-            ErrorKind::Validation
-        );
-    }
 }
 #[tokio::test]
 async fn resolved_project_and_connection_observation_policies_native_wire() {

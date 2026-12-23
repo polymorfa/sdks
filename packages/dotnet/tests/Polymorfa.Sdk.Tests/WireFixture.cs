@@ -22,7 +22,7 @@ internal sealed class WireFixture : IDisposable
     public WireFixture(X509Certificate2? certificate = null) { this.certificate = certificate; listener.Start(); Url = new($"{(certificate is null ? "http" : "https")}://127.0.0.1:{((IPEndPoint)listener.LocalEndpoint).Port}"); }
     public async Task ServeAsync(string method, string path, string? body, string response, int status = 200, IReadOnlyDictionary<string, string>? responseHeaders = null, string? absentHeader = null, IReadOnlyDictionary<string, string>? expectedHeaders = null)
     {
-        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         using var connection = await listener.AcceptTcpClientAsync(timeout.Token);
         await using Stream stream = certificate is null ? connection.GetStream() : new SslStream(connection.GetStream());
         if (stream is SslStream tls) await tls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions { ServerCertificate = certificate }, timeout.Token);

@@ -7,7 +7,7 @@ use crate::{
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-macro_rules! enumeration { ($name:ident {$($variant:ident => $value:literal),+ $(,)?}) => { #[derive(Clone,Copy,Debug,Serialize,Deserialize,PartialEq,Eq)] pub enum $name { $(#[serde(rename=$value)] $variant),+ } }; }
+macro_rules! enumeration { ($name:ident {$($variant:ident => $value:literal),+ $(,)?}) => { #[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)] #[non_exhaustive] pub enum $name { $(#[serde(rename=$value)] $variant,)+ #[doc="A value newer than this SDK."] #[serde(untagged)] Unrecognized(String)} }; }
 macro_rules! model { ($name:ident {$($field:ident : $kind:ty),* $(,)?}) => { #[derive(Clone,Debug,Serialize,Deserialize)] #[serde(rename_all="camelCase")] pub struct $name { $(pub $field:$kind),* } }; }
 enumeration!(HealthBand {Good=>"good",Fair=>"fair",Poor=>"poor",Failing=>"failing",Unknown=>"unknown"});
 enumeration!(HealthState {Healthy=>"healthy",Limited=>"limited",Restricted=>"restricted",Banned=>"banned"});
@@ -16,7 +16,7 @@ enumeration!(HealthReliability {RulesBased=>"rules_based",Validated=>"validated"
 enumeration!(HealthUnavailableReason {NoActiveModel=>"no_active_model",InvalidActiveModel=>"invalid_active_model",InsufficientFreshFeatures=>"insufficient_fresh_features"});
 enumeration!(EnforcementRung {None=>"none",Notify=>"notify",Throttle=>"throttle",BlockCold=>"block_cold",Suspend=>"suspend"});
 enumeration!(AppealState {None=>"none",Requested=>"requested",Granted=>"granted",Denied=>"denied"});
-enumeration!(ExplanationGroup {DirectCondition=>"direct_condition",Delivery=>"delivery",Connection=>"connection",Conduct=>"conduct",Cadence=>"cadence"});
+enumeration!(ExplanationGroup {DirectCondition=>"direct_condition",Delivery=>"delivery",Method=>"method",Conduct=>"conduct",Cadence=>"cadence"});
 enumeration!(ObservedSource {AccountCheck=>"account_check",RestrictionEvent=>"restriction_event"});
 enumeration!(EnforcementSource {Automatic=>"automatic",Operator=>"operator"});
 enumeration!(EnforcementState {Applied=>"applied",Applying=>"applying"});
@@ -53,7 +53,7 @@ model!(ExplanationFactor {
 model!(ExplanationPenalties {
     conduct: f64,
     delivery: f64,
-    connection: f64,
+    method: f64,
     restriction: f64,
     total: f64
 });
@@ -376,7 +376,7 @@ impl BanSafe<'_> {
                 "/platform/bansafe/incidents",
                 &[],
                 Some(body),
-                options,
+                options.idempotent(),
             )
             .await
     }

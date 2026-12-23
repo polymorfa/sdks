@@ -19,6 +19,7 @@ import type {
   IndexedEventPage as IndexedEventRead,
   ListOperationsParams,
   ListOperationTransitionsParams,
+  ListTeamOperationTransitionsParams,
   ListTeamOperationsParams,
   ManagementOperation,
   OperationTransition,
@@ -54,7 +55,6 @@ import type {
   ProjectWebhookSecretRotationReceipt,
   ProjectWebhookTestReceipt,
   ReplayEventInput,
-  RetryWebhookDeliveryInput,
   RetrieveEventParams,
   RotateWebhookSecretInput,
   TestTeamWebhookInput,
@@ -153,6 +153,7 @@ class ResourceBase {
     );
   }
 
+  /** Sends an Idempotency-Key, generated unless the caller supplies one. */
   protected async mutate<T>(
     method: "POST" | "PATCH" | "DELETE",
     path: string,
@@ -164,7 +165,7 @@ class ResourceBase {
         method,
         path,
         ...(body === undefined ? {} : { body }),
-        ...options,
+        ...withIdempotencyKey(options),
       }),
     );
   }
@@ -507,13 +508,12 @@ export class WebhookDeliveriesResource<
   }
   retry(
     deliveryId: string,
-    input: RetryWebhookDeliveryInput = {},
     options: RequestOptions = {},
   ): Promise<ApiResponse<DeliveryRetryFor<O>>> {
     return this.mutate(
       "POST",
       this.path(`/webhook-deliveries/${encodeURIComponent(deliveryId)}/retry`),
-      input,
+      {},
       options,
     );
   }
@@ -544,10 +544,9 @@ const TERMINAL_OPERATION_STATUSES = new Set([
 export const OPERATION_WAIT_MAX_SECONDS = 30;
 
 /**
- * Asynchronous operations (campaign sends, production enrollments, and other
- * durable work). Team clients see team and project operations;
- * project clients see only their project. Requires `operations:read`;
- * `cancel` requires `operations:cancel`.
+ * Asynchronous operations (campaign sends and other durable work). Team clients
+ * see team and project operations; project clients see only their project.
+ * Requires `operations:read`; `cancel` requires `operations:cancel`.
  */
 export class OperationsResource<O extends ClientOwner> extends ResourceBase {
   list(
@@ -589,7 +588,9 @@ export class OperationsResource<O extends ClientOwner> extends ResourceBase {
   }
   listTransitions(
     operationId: string,
-    params: ListOperationTransitionsParams = {},
+    params: O extends "project"
+      ? ListOperationTransitionsParams
+      : ListTeamOperationTransitionsParams = {},
     options: RequestOptions = {},
   ): Promise<CursorPage<OperationTransition>> {
     return this.page(
@@ -600,8 +601,7 @@ export class OperationsResource<O extends ClientOwner> extends ResourceBase {
   }
   /**
    * Requests cancellation. Only operations whose `capabilities.cancellable`
-   * is true accept it; others fail with 409 `operation_conflict`. An
-   * Idempotency-Key is generated when `options.idempotencyKey` is omitted.
+   * is true accept it; others fail with 409 `operation_conflict`.
    */
   cancel(
     operationId: string,
@@ -611,7 +611,7 @@ export class OperationsResource<O extends ClientOwner> extends ResourceBase {
       "POST",
       this.path(`/operations/${encodeURIComponent(operationId)}/cancel`),
       undefined,
-      withIdempotencyKey(options),
+      options,
     );
   }
   /**

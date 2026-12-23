@@ -6,12 +6,12 @@ $opt = ['id' => 'o1','phoneNumber' => '+15551234567','bsuid' => null,'note' => n
 nativeCases([
  ['GET','/platform/call-policy',null,['data' => $policy],fn ($c) => $c->retrieve(),$policy],
  ['PUT','/platform/call-policy',['blockedCountryCodes' => ['44','1876'],'expectedRevision' => 1],['data' => $policy],fn ($c) => $c->update(['blockedCountryCodes' => ['44','1876'],'expectedRevision' => 1]),$policy],
-], fn ($credential, $url) => new Polymorfa\Resources\CallPolicy(new Polymorfa\HttpTransport($credential, $url)));
+], fn ($credential, $url) => new Polymorfa\Resources\CallPolicy(new Polymorfa\HttpTransport($credential, baseUrl:$url)));
 $retention = ['policy' => 'custom','retentionDays' => 120,'appliesTo' => ['call_records','call_events','client_reports'],'revision' => 2,'updatedAt' => null];
 nativeCases([
  ['GET','/platform/call-retention',null,['data' => $retention],fn ($c) => $c->retrieve(),$retention],
  ['PUT','/platform/call-retention',['policy' => 'custom','retentionDays' => 120,'expectedRevision' => 1],['data' => $retention],fn ($c) => $c->update(['policy' => 'custom','retentionDays' => 120,'expectedRevision' => 1]),$retention],
-], fn ($credential, $url) => new Polymorfa\Resources\CallRetention(new Polymorfa\HttpTransport($credential, $url)));
+], fn ($credential, $url) => new Polymorfa\Resources\CallRetention(new Polymorfa\HttpTransport($credential, baseUrl:$url)));
 $import = ['added' => 1,'existing' => 1,'rejected' => [['index' => 2,'reason' => 'missing_identifier']]];
 $entries = [['phoneNumber' => '+15551234567'],['bsuid' => 'business-user'],['note' => 'Missing identity']];
 nativeCases([
@@ -19,7 +19,7 @@ nativeCases([
  ['POST','/platform/call-opt-outs',['phoneNumber' => '+15551234567'],['data' => $opt],fn ($c) => $c->create(['phoneNumber' => '+15551234567']),$opt],
  ['POST','/platform/call-opt-outs/import',['entries' => $entries],['data' => $import],fn ($c) => $c->import(['entries' => $entries]),$import],
  ['DELETE','/platform/call-opt-outs/o1',null,['data' => ['id' => 'o1','deleted' => true]],fn ($c) => $c->delete('o1'),['id' => 'o1','deleted' => true]],
-], fn ($credential, $url) => new Polymorfa\Resources\CallOptOuts(new Polymorfa\HttpTransport($credential, $url)));
+], fn ($credential, $url) => new Polymorfa\Resources\CallOptOuts(new Polymorfa\HttpTransport($credential, baseUrl:$url)));
 $policyClient = new Polymorfa\Resources\CallPolicy(new Polymorfa\HttpTransport($credential));
 foreach ([['blockedCountryCodes' => ['+44']],['blockedCountryCodes' => array_fill(0, 301, '1')],['blockedCountryCodes' => [],'expectedRevision' => -1]] as $bad) {
     raises(fn () => $policyClient->update($bad), Polymorfa\ValidationException::class);

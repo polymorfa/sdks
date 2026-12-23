@@ -79,7 +79,10 @@ async fn team_and_project_operation_public_methods_native_wire_contracts() {
         let transition = json!({"operationId":"operation","sequence":1,"fromStatus":"pending","toStatus":"running","reasonCode":"admitted","occurredAt":"2026-10-11T12:00:00Z","snapshot":{"progress":{"code":"starting","current":1,"total":2},"error":null,"actionRequired":null}});
         let (base, server) = support::wire(
             "GET",
-            &format!("{prefix}/operations/operation/transitions?afterSequence=0&limit=1"),
+            &format!(
+                "{prefix}/operations/operation/transitions?afterSequence=0&limit=1{}",
+                if project { "" } else { "&projectId=project" }
+            ),
             None,
             json!({"data":[transition],"page":{"nextCursor":null,"hasMore":false}}),
         )
@@ -99,6 +102,7 @@ async fn team_and_project_operation_public_methods_native_wire_contracts() {
                         after_sequence: 0,
                     }),
                     limit: Some(1),
+                    project_id: (!project).then(|| "project".into()),
                 },
                 RequestOptions::default(),
             )

@@ -41,7 +41,7 @@ async fn language_neutral_behavior_fixtures() {
         let client = MessagingClient::new(
             Credential::team_api_key(fixtures["teamCredential"].as_str().unwrap()).unwrap(),
             ClientOptions {
-                base_url: base.clone(),
+                base_url: Some(base.clone()),
                 ..ClientOptions::default()
             },
         )
@@ -104,7 +104,7 @@ async fn language_neutral_behavior_fixtures() {
             .unwrap_or_default();
         let result = match id {
             "connections-list" => client.connections().list(options).await.map(|r| {
-                assert_eq!(r.data.data[0].name, "support");
+                assert_eq!(r.data.data[0].name.as_deref(), Some("support"));
                 (r.metadata.attempts, json!(r.data))
             }),
             "message-send" => client
@@ -240,7 +240,7 @@ fn credential_and_runtime_configuration_fail_closed() {
     assert!(MessagingClient::new(
         credential.clone(),
         ClientOptions {
-            base_url: "http://untrusted.example".into(),
+            base_url: Some("http://untrusted.example".into()),
             ..ClientOptions::default()
         }
     )

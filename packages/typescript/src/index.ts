@@ -150,7 +150,6 @@ export type {
   BusinessCollectionsParams,
   BusinessCollectionStatus,
   BusinessCollectionUpdateRequest,
-  BusinessCommandResponse,
   BusinessComplianceInfo,
   BusinessCoverPhotoRequest,
   BusinessCoverPhotoResult,
@@ -284,6 +283,13 @@ export {
 } from "./media/upload.js";
 export {
   toWhatsAppMediaSendDescriptor,
+  type FileMediaDescriptor,
+  type ImageMediaDescriptor,
+  type StickerMediaDescriptor,
+  type StickerPackMediaDescriptor,
+  type StickerPackThumbnailDescriptor,
+  type VideoMediaDescriptor,
+  type VoiceMediaDescriptor,
   type WhatsAppMediaSendDescriptor,
   type WhatsAppMediaSendMetadata,
 } from "./media/send-descriptor.js";
@@ -320,9 +326,6 @@ export {
   type QuickLink,
   type QuickLinkStatus,
   type QuickLinkStatusValue,
-  type CloudSyncStatus,
-  type CloudSyncRequest,
-  type CloudSyncDelivery,
   type QuickLinkPurpose,
   type QuickLinkConnectionGoal,
   type QuickLinkConnectionMethodKind,
@@ -366,7 +369,23 @@ export { UsersResource } from "./messaging/users.js";
 export type {
   AddressMessageContent,
   BartenderMode,
-  AsyncAcceptedData,
+  AsyncAcceptedResponse,
+  BuiltStickerPack,
+  ConnectionInspectorState,
+  ContactDevice,
+  FileMessageContent,
+  ForwardedStickerPack,
+  ImageMessageContent,
+  ProjectTemplatePreviewResponse,
+  ProjectTemplateSubmission,
+  StickerDetails,
+  StickerMessageContent,
+  StickerPackMessageContent,
+  StickerSource,
+  SubmitProjectTemplateResponse,
+  UploadedStickerPack,
+  VideoMessageContent,
+  VoiceMessageContent,
   ButtonsMessageContent,
   ButtonsMedia,
   InteractiveMediaSource,
@@ -412,14 +431,10 @@ export type {
   CampaignRecipientStatus,
   CampaignRecipientVariables,
   CampaignRequeueResponse,
-  CampaignWeekday,
   CampaignRequeueResult,
   CampaignStopOperation,
   CampaignStopResponse,
   Channel,
-  ChannelActionResponse,
-  ChannelActionResult,
-  ChannelActionStatus,
   ChannelLiveUpdates,
   ChannelLiveUpdatesResponse,
   ChannelMessage,
@@ -581,7 +596,6 @@ export type {
   ListMessageSection,
   ListProjectTemplatesResponse,
   ListWebhooksResponse,
-  MediaMessageKind,
   MarkChannelMessageViewedResponse,
   MessageButton,
   MessageKind,
@@ -593,7 +607,6 @@ export type {
   WhatsAppMessageIds,
   ConversationIdentity,
   ConversationReference,
-  MessageMediaContent,
   MessageSendContext,
   MessageTransport,
   MessageRoutingReason,
@@ -617,7 +630,6 @@ export type {
   PairCodeRequest,
   PreviewProjectTemplateRequest,
   ProjectTemplate,
-  ProjectTemplateOperationResponse,
   ProjectTemplateResponse,
   ProductListMessageContent,
   ProductListMessageSection,
@@ -633,7 +645,6 @@ export type {
   PresenceChatStateValue,
   PresenceData,
   PresenceObservationStatus,
-  PresenceSetResult,
   PresenceState,
   PresenceSubscriptionData,
   PresenceUnknownReason,
@@ -651,7 +662,6 @@ export type {
   ConnectionCallRecord,
   ListConnectionCallsParams,
   ListConnectionCallsResponse,
-  RejectCallResult,
   ResolveIdentityParams,
   ResolveIdentityResult,
   ResolveIdentityResponse,
@@ -749,7 +759,6 @@ export { WebhooksResource as MessagingWebhooksResource } from "./messaging/webho
 export { CursorPage, type PageDecoder, type PageResult } from "./pagination.js";
 export { FollowableIndexedEventPage } from "./platform/indexed-event-page.js";
 export { AudiencesResource } from "./platform/audiences.js";
-export { ApiKeysResource } from "./platform/api-keys.js";
 export { AuditLogsResource } from "./platform/audit-logs.js";
 export { BillingResource } from "./platform/billing.js";
 export { UsageResource } from "./platform/usage.js";
@@ -806,7 +815,11 @@ export { CampaignsResource } from "./platform/campaigns.js";
 export { CustomersResource } from "./platform/customers.js";
 export { MediaResource } from "./platform/media.js";
 export { MembersResource } from "./platform/members.js";
-export { OptOutsResource } from "./platform/opt-outs.js";
+export {
+  OptOutsResource,
+  type CreateOptOutRequest,
+  type CreateOptOutsRequest,
+} from "./platform/opt-outs.js";
 export {
   QuickLinkSettingsResource,
   type TeamQuickLinkSettings,
@@ -819,7 +832,6 @@ export {
   type UpdateQuickLinkSettingsInput,
 } from "./platform/quicklink-settings.js";
 export { TeamsResource } from "./platform/teams.js";
-export { ProjectTokensResource } from "./platform/project-tokens.js";
 export { ProjectsResource } from "./platform/projects.js";
 export { SecurityIncidentsResource } from "./platform/security-incidents.js";
 export { ConnectionBansResource } from "./platform/connection-bans.js";
@@ -873,8 +885,10 @@ export type {
   SipEndpoint,
   SipEndpointHosted,
   SipEndpointNotHosted,
+  SipEndpointRegion,
   SipEndpointRtp,
   SipEndpointTransport,
+  SipRegionalEndpoints,
   SipTransport,
   SipTrunk,
   SipTrunkCreated,
@@ -943,8 +957,6 @@ export {
   type WaitForVoiceAudioOptions,
 } from "./platform/voice.js";
 export type {
-  ApiKey,
-  ApiKeyDeactivation,
   AuditLog,
   BillingBalance,
   BillingCurrency,
@@ -1013,19 +1025,16 @@ export type {
   TeamMemberRole,
   PlatformConnection,
   PlatformPayload,
-  ProductionBusiness,
-  ProductionEnrollmentCommandResult,
-  ProductionEnrollmentRequest,
-  ProductionEnrollmentResult,
   CreatedProject,
   Project,
+  ProjectDeletionAccepted,
   ProjectDefaultTier,
   ProjectIcon,
   ProjectIconInput,
-  ProjectToken,
   ProjectWithStats,
   SecurityIncident,
   SecurityIncidentAcknowledgement,
+  ConnectionBatchRemoveItemResult,
   ConnectionBatchRemoveResult,
   ConnectionBatchRequest,
   ConnectionBatchStopResult,
@@ -1036,6 +1045,7 @@ export type {
   ConnectionStartResult,
   ConnectionStopResult,
   ConnectionTier,
+  ConnectionHomeRegion,
   ConnectionTierOverrideRequest,
   HybridKeepResolution,
   HybridMerge,
@@ -1285,6 +1295,18 @@ export {
   type CampaignRecipientFailedPayload,
   type CampaignRecipientSentPayload,
   type CampaignRecipientSkippedPayload,
+  type CampaignRecipientDeliveredPayload,
+  type CampaignRecipientLinkOpenedPayload,
+  type CampaignRecipientReadPayload,
+  type CampaignRecipientRepliedPayload,
+  type LinkPreview,
+  type MediaThumbnail,
+  type MessageAssociation,
+  type MessageMediaDetails,
+  type NewsletterMessageObservation,
+  type NewsletterMilestone,
+  type StickerPackMetadata,
+  type StickerUpdatePayload,
   type CampaignRescheduledPayload,
   type CampaignResumedPayload,
   type CampaignStoppedPayload,
@@ -1411,7 +1433,12 @@ export type {
 export type {
   CampaignMessage,
   LaunchPlatformCampaignRequest,
-  PlatformCampaignLaunchResult,
+  PlatformCampaignOperation,
+  PlatformCampaignStopResult,
+  PlatformCampaignStatus,
+  PlatformConnectionClaim,
+  DuplicatePlatformCampaignRequest,
+  RequeuePlatformCampaignRequest,
 } from "./platform/types.js";
 
 export type {
@@ -1432,3 +1459,15 @@ export type { IncomingOrderCart } from "./messaging/order-cart.js";
 export type { CloudReadinessFailureCode } from "./messaging/cloud-readiness.js";
 
 export * from "./messaging/passkeys.js";
+export {
+  MESSAGING_REGIONS,
+  type ApiHostOptions,
+  type ApiService,
+  type MessagingRegion,
+} from "./transport/hosts.js";
+export type {
+  QuickLinkAutoRegionTarget,
+  QuickLinkRegion,
+} from "./messaging/quicklinks.js";
+export * from "./messaging/stickers.js";
+export * from "./platform/feature-terms.js";

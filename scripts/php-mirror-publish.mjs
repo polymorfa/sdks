@@ -76,14 +76,10 @@ export function push(
   receiptPath = process.env.PHP_MIRROR_RECEIPT,
 ) {
   const plan = loadPreparation(prepared);
-  assert.ok(["preview", "nightly", "stable"].includes(plan.channel));
-  const branch = plan.channel === "preview" ? "preview" : "main";
-  const sourceLabel =
-    plan.channel === "preview" ? "Preview source" : "Accepted source";
-  if (branch === "preview") {
-    assert.equal(plan.proposedTag, undefined);
-    assert.equal(plan.composerBranchVersion, "dev-preview");
-  }
+  assert.ok(["nightly", "stable"].includes(plan.channel));
+  const branch = "main";
+  const sourceLabel = "Accepted source";
+  if (plan.channel === "nightly") assert.equal(plan.proposedTag, undefined);
   if (receiptPath) {
     const receipt = JSON.parse(readFileSync(receiptPath));
     assert.equal(
@@ -195,12 +191,14 @@ export async function verify(
 ) {
   const plan = loadPreparation(prepared);
   const stable = Boolean(plan.proposedTag);
+  let listed = false;
   for (let attempt = 0; attempt < 60; attempt++) {
     const response = await fetch(
       `${base}/p2/polymorfa/sdk${stable ? "" : "~dev"}.json`,
       { redirect: "error", signal: AbortSignal.timeout(30_000) },
     );
     if (response.status === 200) {
+      listed = true;
       const versions =
         (await response.json()).packages?.["polymorfa/sdk"] ?? [];
       const wanted = stable ? plan.version : plan.composerBranchVersion;
@@ -209,6 +207,12 @@ export async function verify(
       );
       if (entry?.source?.reference === commit) return true;
     }
+    // Packagist can take over a minute to list a new package. One nobody
+    // submitted never appears.
+    if (response.status === 404 && !listed && attempt >= 18)
+      throw new Error(
+        "The mirror was pushed, but Packagist does not list polymorfa/sdk. Submit the mirror repository on packagist.org, then re-run this job.",
+      );
     await new Promise((done) => setTimeout(done, 10_000));
   }
   throw new Error("Packagist does not reference the published mirror commit");

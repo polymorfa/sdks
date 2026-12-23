@@ -47,12 +47,12 @@ jobs:
           SOURCE_BRANCH: ${{ inputs.source_branch }}
           SDK_TARGET_BRANCH: ${{ inputs.sdk_target_branch }}
         run: |
-          if [[ "$SOURCE_BRANCH" != "dev" && "$SOURCE_BRANCH" != "main" ]]; then
-            echo "source_branch must be dev or main" >&2
+          if [[ "$SOURCE_BRANCH" != "main" ]]; then
+            echo "source_branch must be main" >&2
             exit 1
           fi
           if [[ "$SDK_TARGET_BRANCH" != "main" ]]; then
-            echo "SDK contracts from dev and main both target SDK main" >&2
+            echo "SDK contracts target SDK main" >&2
             exit 1
           fi
 

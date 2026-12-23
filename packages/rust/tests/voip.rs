@@ -222,6 +222,26 @@ async fn voip_link_permission_settings_wire_contracts() {
             RequestOptions::default()
         )
     );
+    wire_messaging!(
+        client,
+        "PUT",
+        "/platform/connections/s/call-settings",
+        Some(
+            json!({"simultaneousCalls":true,"acknowledgeRisk":true,"acceptTerms":"2026-11-01","termsLocale":"pt-BR"})
+        ),
+        json!({"success":true,"data":settings}),
+        client.voip().update_call_settings(
+            "s",
+            &UpdateConnectionCallSettingsRequest {
+                simultaneous_calls: Some(true),
+                acknowledge_risk: Some(true),
+                accept_terms: Some("2026-11-01".into()),
+                terms_locale: Some(polymorfa_sdk::feature_terms::FeatureTermsLocale::PtBr),
+                ..UpdateConnectionCallSettingsRequest::default()
+            },
+            RequestOptions::default()
+        )
+    );
     let permission = json!({"status":"temporary","expiresAt":"2026-10-12T12:00:00Z","source":"sync","updatedAt":"2026-10-11T12:00:00Z","checkedAt":"2026-10-11T12:00:00Z","fresh":true,"actions":{"requestPermission":{"allowed":false,"limits":[{"period":"PT24H","maxAllowed":1,"used":1,"resetsAt":null}]},"startCall":{"allowed":true,"limits":[]}}});
     let mut record = permission.clone();
     record["conversation"] = json!({"id":"user"});

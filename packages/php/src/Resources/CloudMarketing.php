@@ -14,7 +14,9 @@ final class CloudMarketing extends Resource
     public function getStatus(string $connection, ?RequestOptions $options = null): ApiResponse
     {
         $this->server();
-        if (trim($connection) === '' || strlen($connection) > 128) { throw new \Polymorfa\ValidationException('Provide a Number ID of 1 to 128 characters.'); }
+        if (trim($connection) === '' || strlen($connection) > 128) {
+            throw new \Polymorfa\ValidationException('Provide a Number ID of 1 to 128 characters.');
+        }
         /** @var ApiResponse<array{success:true,data:MarketingStatus}> */
         return $this->request('GET', '/messaging/'.self::segment($connection).'/marketing-messages/status', options:$options);
     }

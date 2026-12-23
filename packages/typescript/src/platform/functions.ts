@@ -1,5 +1,6 @@
 import { PolymorfaValidationError } from "../errors.js";
 import { HttpTransport } from "../transport/http.js";
+import { withIdempotencyKey } from "../transport/idempotency.js";
 import type {
   ApiResponse,
   RawRequest,
@@ -102,9 +103,6 @@ export interface FunctionInvocationResult {
   readonly responseRetained: false;
   /** True only when the executor proved that execution did not start. */
   readonly retryable: boolean;
-}
-export interface FunctionInvocationOptions extends RequestOptions {
-  readonly idempotencyKey: string;
 }
 export interface FunctionMutationResult {
   readonly ok: true;
@@ -329,13 +327,13 @@ export class FunctionInvocationsResource {
   create(
     functionId: string,
     input: CreateFunctionInvocationInput,
-    options: FunctionInvocationOptions,
+    options: RequestOptions = {},
   ) {
-    if (
-      typeof options?.idempotencyKey !== "string" ||
-      !/^[\x21-\x7e]{1,128}$/.test(options.idempotencyKey)
-    )
-      throw invalid("A valid invocation idempotency key is required");
+    options = withIdempotencyKey(options);
+    if (!/^[\x21-\x7e]{1,128}$/.test(options.idempotencyKey!))
+      throw invalid(
+        "The invocation idempotency key must be 1 to 128 visible ASCII characters",
+      );
     if (input.deploymentId !== undefined) identifier(input.deploymentId);
     return this.api.request<FunctionInvocationResult>(
       "POST",

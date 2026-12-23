@@ -1,19 +1,18 @@
 {
   "repository": "polymorfa/polymorfa",
-  "commit": "15db8b1c9d88e2ceccb58c851e731feabb659a39",
-  "branch": "rajeh/connection-rename-backend",
-  "published": false,
-  "note": "Breaking Connection source candidate at held API date 2026-09-22. Exact committed producer snapshots; no source merge, deployed API acceptance or package publication is inferred. Nightly/stable release gates remain closed until matching staging/production acceptance.",
+  "commit": "d4b0e0c5706418d1f7b7306e886078dd3c535a86",
+  "branch": "main",
+  "note": "Merged API source. Nightly and stable publication also require a matching staging or production acceptance receipt for this commit.",
   "contracts": {
     "messaging": {
       "sourcePath": "apps/api/docs/openapi.json",
       "snapshotPath": "contracts/openapi.messaging.json",
-      "sha256": "e84c7ff814c6b59ca7f32c3fda1aedbed3f672e728910adb883f0aa8c6cf3ab7"
+      "sha256": "323a388d770f6bf6e4d87fbf8ee84f59702beaf7b7222cdb91961b197ad2e494"
     },
     "platform": {
       "sourcePath": "apps/api/docs/openapi.management.json",
       "snapshotPath": "contracts/openapi.platform.json",
-      "sha256": "e09ed3e8aa24e4f56fc64223ea3e54a9d603cdc533173ac0920a9d14f61be559"
+      "sha256": "a27915a4ef45b8762caabd25e80108dab6b2d03104a7b944083c2fbc2ea46787"
     }
   }
 }

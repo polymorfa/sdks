@@ -43,7 +43,7 @@ fn credential(ch: char) -> Credential {
 }
 fn options(base: String) -> CallsClientOptions {
     let mut o = CallsClientOptions::new("support");
-    o.client.base_url = base;
+    o.client.base_url = Some(base);
     o.client.max_network_retries = 0;
     o.client.timeout = Duration::from_secs(1);
     o.lifecycle_backoff = Duration::from_millis(5);

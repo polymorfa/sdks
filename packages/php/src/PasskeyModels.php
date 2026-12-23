@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+
 namespace Polymorfa;
 
 /**
@@ -16,4 +17,6 @@ namespace Polymorfa;
  * @phpstan-type Confirm array{ticketId:string,code?:string}
  * @phpstan-type Confirmation array{status:Status,ticketId?:string,code?:string,skipHandoffUX?:bool,error?:string}
  */
-final class PasskeyModels {}
+final class PasskeyModels
+{
+}

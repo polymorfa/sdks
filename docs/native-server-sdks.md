@@ -1,25 +1,10 @@
 # Native server SDK development
 
-The Go, Python, PHP, Rust and .NET packages are handwritten development
-implementations. They are not registry releases. Each package documents its
-tested resources and remaining gaps. Do not infer full parity, live API
-availability or enrollment from an installed client.
-
-The implementation reference is the TypeScript server SDK at
-`e24cb176fc1124f5fe852ff6c77902648fd13b4a`, recorded as `sourceSdkCommit` in
-each native `coverage.json`. It pins the TypeScript implementation the native
-ports mirror. It is not API acceptance, deployed availability or registry
-publication. The full Messaging and Platform snapshots are pinned to API
-source `f180dc1ee2bd45dbecf01702f73bdd75c664634b` (polymorfa/polymorfa#887);
-supplements keep their exact recorded revisions.
-
-`contracts/native-campaign-supplements.json` maps the eleven contact
-frequency-cap, audience-segment and drip operations, plus the affected field
-shapes, from the two integrated campaign supplements to each language's public
-method and wire test. These operations were outside the earlier 579-operation ledger and are now
-rows in the 671-operation ledger pinned to `f180dc1ee2`.
-`scripts/check-native-coverage.mjs` checks each mapping against the pinned
-supplement, the package source and the named test.
+The Go, Python, PHP, Rust and .NET packages are handwritten and mirror the
+TypeScript server SDK. Each one records its methods and tests in
+`packages/<language>/coverage.json`. See the
+[pinned API contract](../contracts/README.md) for how those files reach the
+shared ledger and for the checks that read them.
 
 | Language | Source            | Intended package                        | Baseline    |
 | -------- | ----------------- | --------------------------------------- | ----------- |

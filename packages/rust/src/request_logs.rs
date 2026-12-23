@@ -6,18 +6,26 @@ use crate::{
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
 use std::time::{Duration, SystemTime};
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum RequestLogSource {
     Api,
     Mcp,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum RequestLogCredentialType {
     TeamKey,
     ProjectToken,
     ClientToken,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -44,11 +52,15 @@ pub struct RequestLog {
     pub mcp_tool: Option<String>,
     pub credential: Option<RequestLogCredential>,
 }
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum RequestLogResult {
     Success,
     Failure,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Copy, Debug, Serialize)]
 pub enum RequestLogMethod {
@@ -92,7 +104,7 @@ impl RequestLogFilters {
                     .join(","),
             ));
         }
-        if let Some(source) = self.source {
+        if let Some(source) = &self.source {
             q.push((
                 "source",
                 serde_json::to_value(source)

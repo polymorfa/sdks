@@ -1,15 +1,14 @@
 import assert from "node:assert/strict";
 
-export const releaseChannels = ["preview", "nightly", "stable"];
+export const releaseChannels = ["nightly", "stable"];
 export const releaseTag = (channel) => {
   assert.ok(releaseChannels.includes(channel), "Unknown release channel");
-  return { preview: "preview", nightly: "dev", stable: "latest" }[channel];
+  return { nightly: "nightly", stable: "latest" }[channel];
 };
 export function validateReleaseVersion(channel, version) {
   releaseTag(channel);
   const suffix = {
-    preview: "-preview\\.\\d{14}",
-    nightly: "-dev\\.\\d{14}",
+    nightly: "-nightly\\.\\d{14}",
     stable: "",
   }[channel];
   assert.match(
@@ -19,8 +18,12 @@ export function validateReleaseVersion(channel, version) {
   );
   return version;
 }
-export const pythonVersion = (version) =>
-  version.replace(/-preview\./, "a0.dev").replace(/-dev\./, ".dev");
+/** The stable version named by a release tag ref, or undefined for another ref. */
+export const tagVersion = (ref) =>
+  /^refs\/tags\/v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))$/.exec(
+    ref ?? "",
+  )?.[1];
+export const pythonVersion = (version) => version.replace(/-nightly\./, ".dev");
 
 export function validateAcceptance(receipt, expected) {
   assert.equal(receipt?.schemaVersion, 1);
@@ -47,13 +50,25 @@ export function validateAcceptance(receipt, expected) {
   return receipt;
 }
 
-export function validatePreview(preview) {
+/**
+ * Stable versions the owner released before production existed. They carry an
+ * unverified record instead of a production receipt. Every other stable version
+ * needs the receipt.
+ */
+export const unverifiedStableVersions = Object.freeze([
+  "0.1.0",
+  "0.2.0",
+  "0.3.0",
+]);
+
+/** What a package records when no API deployment has accepted its contract. */
+export function validateUnverified(unverified) {
   assert.equal(
-    preview?.apiAcceptance,
+    unverified?.apiAcceptance,
     "not-verified",
-    "Preview cannot claim API acceptance",
+    "An unverified release cannot claim API acceptance",
   );
-  const { apiSource, authorization, coverage, featureContracts } = preview;
+  const { apiSource, authorization, coverage, featureContracts } = unverified;
   assert.equal(apiSource?.repository, "polymorfa/polymorfa");
   assert.match(apiSource.sourceSha, /^[a-f0-9]{40}$/);
   assert.match(apiSource.apiVersion, /^\d{4}-\d{2}-\d{2}$/);
@@ -68,15 +83,17 @@ export function validatePreview(preview) {
     assert.equal(apiSource.contracts[family].sourcePath, path);
     assert.match(apiSource.contracts[family].sha256, /^[a-f0-9]{64}$/);
   }
-  assert.equal(
-    authorization?.eventName,
-    "workflow_dispatch",
-    "Preview publication requires manual dispatch",
+  assert.ok(
+    ["push", "schedule", "workflow_dispatch"].includes(
+      authorization?.eventName,
+    ),
+    "Publication runs only for a version tag, on schedule or by manual dispatch",
   );
-  assert.equal(
-    authorization.ref,
-    "refs/heads/main",
-    "Preview publication runs only from main",
+  assert.ok(
+    authorization.eventName === "push"
+      ? tagVersion(authorization.ref)
+      : authorization.ref === "refs/heads/main",
+    "Publication runs only from main or a version tag",
   );
   assert.match(
     authorization.runUrl,
@@ -146,7 +163,7 @@ export function validatePreview(preview) {
       assert.ok(["missing", "partial"].includes(operation.status));
     }
   }
-  return preview;
+  return unverified;
 }
 
 export function validateReleaseAuthorization(provenance) {
@@ -158,18 +175,40 @@ export function validateReleaseAuthorization(provenance) {
   validateReleaseVersion(provenance.channel, version);
   if (provenance.packageVersion !== undefined)
     assert.equal(provenance.packageVersion, version);
-  if (provenance.channel === "preview") {
-    assert.equal(
-      provenance.acceptance,
-      null,
-      "Preview must not carry an accepted API receipt",
-    );
-    validatePreview(provenance.preview);
+  if (provenance.acceptance === null) {
+    validateUnverified(provenance.unverified);
+    if (provenance.channel === "nightly")
+      assert.notEqual(
+        provenance.unverified.authorization.eventName,
+        "push",
+        "A version tag publishes a stable release",
+      );
+    if (provenance.channel === "stable") {
+      assert.ok(
+        unverifiedStableVersions.includes(version),
+        `Stable ${version} requires a production API acceptance receipt`,
+      );
+      const { eventName, ref } = provenance.unverified.authorization;
+      assert.ok(
+        eventName === "push"
+          ? tagVersion(ref) === version
+          : eventName === "workflow_dispatch",
+        `Stable ${version} requires the tag v${version} or a manual native release`,
+      );
+      for (const { incomplete } of Object.values(
+        provenance.unverified.coverage.languages,
+      ))
+        assert.equal(
+          incomplete.length,
+          0,
+          "Stable releases require complete coverage",
+        );
+    }
   } else {
     assert.equal(
-      provenance.preview,
+      provenance.unverified,
       undefined,
-      "Preview provenance cannot authorize an accepted release",
+      "A release cannot be both accepted and unverified",
     );
     validateAcceptance(provenance.acceptance, {
       ...provenance.acceptance,

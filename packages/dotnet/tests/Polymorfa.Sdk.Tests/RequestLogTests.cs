@@ -16,7 +16,7 @@ internal static class RequestLogTests
         try { await client.RequestLogs.ListAsync(new("p1", Cursor: "cursor", Filters: new(Source: "api"))); throw new Exception("cursor filters accepted"); } catch (PolymorfaValidationException) { }
         try { await client.Project("p1").RequestLogs.ListAsync(new("other")); throw new Exception("project override accepted"); } catch (PolymorfaValidationException) { }
         try { await client.RequestLogs.ListAsync(); throw new Exception("missing project accepted"); } catch (PolymorfaConfigurationException) { }
-        serve = wire.ServeAsync("GET", "/platform/projects/p1/request-logs", null, "{\"data\":[],\"page\":{\"hasMore\":false,\"followCursor\":\"f\"}}");
+        serve = wire.ServeAsync("GET", "/platform/projects/p1/request-logs", null, "{\"data\":[],\"page\":{\"nextCursor\":null,\"followCursor\":\"f\"}}");
         try { await client.RequestLogs.ListAsync(new("p1")); throw new Exception("malformed page accepted"); } catch (PolymorfaServerException error) { ResourceTests.Equal(error.Metadata?.RequestId, "req_native"); }
         await serve;
         using var cancellation = new CancellationTokenSource();

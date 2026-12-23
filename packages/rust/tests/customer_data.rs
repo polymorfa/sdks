@@ -87,10 +87,10 @@ impl Peer {
         MessagingClient::new(
             Credential::team_api_key("pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k".to_string()).unwrap(),
             ClientOptions {
-                base_url: format!(
+                base_url: Some(format!(
                     "http://127.0.0.1:{}",
                     self.ready["apiPort"].as_u64().unwrap()
-                ),
+                )),
                 max_network_retries: 0,
                 ..Default::default()
             },

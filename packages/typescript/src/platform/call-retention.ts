@@ -1,4 +1,5 @@
 import { HttpTransport } from "../transport/http.js";
+import { apiHostOptions } from "../transport/hosts.js";
 import {
   assertServerRuntime,
   validateClientCredential,
@@ -86,7 +87,7 @@ export function createTeamCallRetentionClient(
   assertServerRuntime();
   return new CallRetentionResource(
     new HttpTransport({
-      baseUrl: options.baseUrl ?? "https://api.polymorfa.com",
+      ...apiHostOptions(options),
       authorization: `Bearer ${credential.value}`,
       timeoutMs: options.timeoutMs ?? 30_000,
       maxNetworkRetries: options.maxNetworkRetries ?? 2,

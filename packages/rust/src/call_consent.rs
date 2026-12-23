@@ -22,12 +22,16 @@ pub struct UpdateCallPolicyRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expected_revision: Option<u64>,
 }
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
+#[non_exhaustive]
 pub enum CallOptOutSource {
     Api,
     Console,
     Import,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -75,14 +79,18 @@ pub struct CallOptOutImportEntry {
 pub struct ImportCallOptOutsRequest {
     pub entries: Vec<CallOptOutImportEntry>,
 }
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum CallOptOutRejectionReason {
     InvalidPhoneNumber,
     InvalidBsuid,
     MissingIdentifier,
     MultipleIdentifiers,
     InvalidNote,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct CallOptOutRejectedEntry {

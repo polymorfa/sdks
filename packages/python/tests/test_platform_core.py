@@ -13,7 +13,6 @@ PROJECT = {
     "icon": {"type": "emoji", "value": "🐈"},
     "defaultTier": "free",
     "isActive": True,
-    "stage": "development",
 }
 STATS = {k: v for k, v in PROJECT.items() if k != "id"} | {
     "_id": "project_1",
@@ -23,18 +22,6 @@ STATS = {k: v for k, v in PROJECT.items() if k != "id"} | {
     "totalMessages": 3,
     "lastActivity": None,
     "iconUrl": None,
-}
-ENROLLMENT = {
-    "business": {
-        "name": "Example",
-        "website": "https://example.com",
-        "supportEmail": "support@example.com",
-    }
-}
-ENROLLED = {k: PROJECT[k] for k in ["id", "teamId", "name", "slug", "stage"]} | {
-    "operationId": "op_1",
-    "enrollmentStatus": "approval_required",
-    "billingMode": "payg",
 }
 CANDIDATES = [
     {
@@ -120,6 +107,7 @@ PLATFORM_CONNECTION = {
     "platform": None,
     "isBusiness": True,
     "testMode": True,
+    "homeRegion": "br",
     "tierOverride": None,
     "status": "CONNECTED",
     "messageCount": 1,
@@ -148,30 +136,6 @@ CASES = [
         {},
         {"data": CANDIDATES},
         lambda c: c.projects.list_hybrid_merge_candidates("project_1"),
-    ),
-    (
-        "POST",
-        "/platform/projects/project_1/promote",
-        ENROLLMENT,
-        {},
-        {"data": ENROLLED},
-        lambda c: c.projects.request_production_enrollment("project_1", ENROLLMENT),
-    ),
-    (
-        "POST",
-        "/platform/projects/project_1/production-enrollments/op_1/approve",
-        None,
-        {},
-        {"data": {"operationId": "op_1", "action": "approve", "accepted": True}},
-        lambda c: c.projects.approve_production_enrollment("project_1", "op_1"),
-    ),
-    (
-        "POST",
-        "/platform/projects/project_1/production-enrollments/op_1/cancel",
-        None,
-        {},
-        {"data": {"operationId": "op_1", "action": "cancel", "accepted": True}},
-        lambda c: c.projects.cancel_production_enrollment("project_1", "op_1"),
     ),
     (
         "GET",

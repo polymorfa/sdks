@@ -6,14 +6,22 @@ namespace Polymorfa.Sdk;
 public sealed record DataEnvelope<T>([property: JsonRequired] T Data);
 public sealed record SuccessEnvelope<T>(bool Success, T Data);
 public sealed record SuccessResponse(bool Success, string? Message);
-public sealed record OperationAccepted(bool Success, string Message, string OperationId);
+/// <summary><c>Immediate</c> is true when the change already took effect.</summary>
+public sealed record OperationAccepted(bool Success, string Message, bool? Immediate = null);
 public sealed record StatusResult(string Status);
-public sealed record Connection(string ConnectionId, string Name, string? ExternalId, string TenantId, ConnectionType Type, ConnectionMethod Method, bool TestMode, string Status, string? StatusReason, ConnectionConfigurationView? Configuration, NewChatCapping? NewChatCapping, string CreatedAt, string UpdatedAt, SignalCustodyMode? SignalMode = null, string? PhoneNumberId = null);
+public sealed record Connection(string ConnectionId, string Name, string? ExternalId, string TenantId, ConnectionType Type, ConnectionMethod Method, bool TestMode, string Status, string? StatusReason, ConnectionConfigurationView? Configuration, NewChatCapping? NewChatCapping, string CreatedAt, string UpdatedAt, SignalCustodyMode? SignalMode = null, string? PhoneNumberId = null, ConnectionInspector? Inspector = null);
+public sealed record ConnectionInspector(InspectorClaim Claim);
+/// <summary>Whether a Polymorfa Inspector user has claimed the Connection.</summary>
+public sealed record InspectorClaim(bool Claimed, string? ClaimedAt);
+/// <summary>Who claimed the Connection. <c>Kind</c> is unclaimed or claimed-elsewhere; the other fields are set only when claimed.</summary>
+public sealed record ConnectionClaim(string Kind, string? DisplayName = null, string? AvatarUrl = null, string? AvatarSeed = null, long? ClaimedAt = null);
+public sealed record ConnectionCustomer(string Id, string? Name, bool IsDefault);
 public sealed record NewChatCapping(bool? Enabled, bool Pacing, string? Status, bool Capped, long? Limit, long? Used, long? Remaining, string? CycleStartsAt, string? ResetsAt, string ObservedAt);
-public sealed record PlatformConnection([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string ProjectId, string ConnectionId, string Name, string? Phone, string? Platform, bool IsBusiness, bool TestMode, string? TierOverride, string Status, long MessageCount, long? LastActiveAt, long? PaidUntil);
+/// <summary><c>HomeRegion</c> is the Messaging region where the Connection runs: <c>eu</c> or <c>br</c>. It is null until the Connection is placed.</summary>
+public sealed record PlatformConnection([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string ProjectId, string ConnectionId, string? Name, string? Phone, string? Platform, bool IsBusiness, bool TestMode, string? TierOverride, string Status, string? StatusReason, long MessageCount, long? LastActiveAt, long? PaidUntil, ConnectionCustomer? Customer, ConnectionClaim Claim, ConnectionInspector Inspector, string? HomeRegion = null);
 public sealed record ConnectionStartResult(bool Starting, string ConnectionId);
 public sealed record ConnectionStopResult(bool Stopping, string ConnectionId);
-public sealed record ConnectionRemoveResult(bool Removed, string ConnectionId);
+public sealed record ConnectionRemoveResult(bool Removed, string ConnectionId, bool? Deleting = null, bool? Immediate = null, string? OperationId = null);
 public sealed record PairCodeRequest(string Phone);
 public sealed record PairCode(string Code);
 public sealed record QrCode(string? Qr, string? Event);
@@ -24,22 +32,31 @@ public sealed record QuotedMessage(string Id, string? Type = null, string? Text 
 public sealed record SendMessageRequest(ConversationReference Conversation, MessageContent Content, string? Transport = null, bool? IsForwarded = null, IReadOnlyList<string>? Mentions = null, QuotedMessage? QuotedMessage = null);
 public abstract record MessageContent;
 public sealed record TextContent(string Text) : MessageContent;
-public sealed record ImageContent(MediaContent Image) : MessageContent;
-public sealed record VideoContent(MediaContent Video) : MessageContent;
+public sealed record ImageContent(ImageMediaContent Image) : MessageContent;
+public sealed record VideoContent(VideoMediaContent Video) : MessageContent;
 public sealed record FileContent(FileMediaContent File) : MessageContent;
 public sealed record VoiceContent(VoiceMediaContent Voice) : MessageContent;
 public sealed record PollContent(PollMessage Poll) : MessageContent;
 public sealed record LocationContent(LocationMessage Location) : MessageContent;
 public sealed record ContactContent(ContactMessage Contact) : MessageContent;
-public sealed record MediaContent(string? Url = null, string? Base64 = null, string? MimeType = null, string? Caption = null);
-public sealed record FileMediaContent(string? Url = null, string? Base64 = null, string? MimeType = null, string? Caption = null, string? Filename = null);
-public sealed record VoiceMediaContent(string? Url = null, string? Base64 = null, string? MimeType = null, string? Caption = null, bool? Ptt = null);
+/// <summary>Set exactly one of <c>Url</c>, <c>Base64</c> and <c>Descriptor</c>. <c>Quality</c> is standard or hd.</summary>
+public sealed record ImageMediaContent(string? Url = null, string? Base64 = null, string? MimeType = null, string? Caption = null, string? Quality = null, WhatsAppMediaSendDescriptor? Descriptor = null);
+/// <summary>Set exactly one of <c>Url</c>, <c>Base64</c> and <c>Descriptor</c>. <c>Thumbnail</c> is a Base64 JPEG of at most 16 KiB.</summary>
+public sealed record VideoMediaContent(string? Url = null, string? Base64 = null, string? MimeType = null, string? Caption = null, string? Thumbnail = null, WhatsAppMediaSendDescriptor? Descriptor = null);
+/// <summary>Set exactly one of <c>Url</c>, <c>Base64</c> and <c>Descriptor</c>. <c>Thumbnail</c> is a Base64 JPEG of at most 16 KiB.</summary>
+public sealed record FileMediaContent(string? Url = null, string? Base64 = null, string? MimeType = null, string? Caption = null, string? Filename = null, string? Thumbnail = null, WhatsAppMediaSendDescriptor? Descriptor = null);
+/// <summary>Set exactly one of <c>Url</c>, <c>Base64</c> and <c>Descriptor</c>. <c>Ptt</c> false sends an audio file instead of a voice note.</summary>
+public sealed record VoiceMediaContent(string? Url = null, string? Base64 = null, string? MimeType = null, string? Caption = null, bool? Ptt = null, WhatsAppMediaSendDescriptor? Descriptor = null);
 public sealed record PollMessage(string Title, IReadOnlyList<string> Options, bool? MultiSelect = null);
 public sealed record LocationMessage(double Lat, double Long, string? Address = null);
 public sealed record ContactMessage(string Vcard);
 public sealed record WhatsAppMessageIds([property: JsonPropertyName("linked_devices")] string? LinkedDevices, [property: JsonPropertyName("official_api")] string? OfficialApi);
 public sealed record MessageReceipt(string Id, [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, ConversationReference Conversation, string Timestamp, string Status, string? Transport = null, string? RoutingReason = null, string? OperationId = null, [property: JsonPropertyName("whatsapp_id")] string? WhatsAppId = null);
-public sealed record MessageResponse(string Id, [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, ConversationReference Conversation, string Timestamp, string Status, string Type, MessageContent? Content = null, string? MediaId = null, string? Transport = null, string? RoutingReason = null, string? OperationId = null, [property: JsonPropertyName("whatsapp_id")] string? WhatsAppId = null);
+public sealed record MessageResponse(string Id, [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, ConversationReference Conversation, string Timestamp, string Status, string Type, MessageContent Content, string? MediaId = null, string? Transport = null, string? RoutingReason = null, string? OperationId = null, [property: JsonPropertyName("whatsapp_id")] string? WhatsAppId = null)
+{
+    /// <summary>Id of the second message when an HD image was sent as two messages.</summary>
+    public string? HdMessageId { get; init; }
+}
 public sealed record SeenRequest(ConversationReference Conversation, string Id);
 public sealed record TypingRequest(ConversationReference Conversation, string State, string? Id = null);
 public sealed record ReactRequest(ConversationReference Conversation, string Id, string Reaction, string? Transport = null);
@@ -47,48 +64,51 @@ public sealed record StarRequest(ConversationReference Conversation, string Id, 
 public sealed record MessageOperation(string OperationId, string Status, string? Transport, string? RejectionCode, MessageOperationReceipt? Receipt);
 public sealed record MessageOperationReceipt([property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, string Timestamp);
 
-public sealed record CreateQuickLinkRequest(string? Purpose = null, string? Connection = null, string? ProjectId = null, string? CustomerId = null, string? ExternalId = null, string? ConnectionGoal = null, string? AddMethod = null, QuickLinkConfiguration? Configuration = null, BillingControls? BillingControls = null, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<SignalCustodyMode?> SignalMode = default);
+public sealed record CreateQuickLinkRequest(string? Purpose = null, string? Connection = null, string? ProjectId = null, string? CustomerId = null, string? ExternalId = null, string? ConnectionGoal = null, string? AddMethod = null, QuickLinkConfiguration? Configuration = null, BillingControls? BillingControls = null, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<SignalCustodyMode?> SignalMode = default)
+{
+    /// <summary>Region for the new Connection: <c>eu</c>, <c>br</c> or <c>auto</c>. <c>auto</c> picks the closest eligible region when the phone holder opens the link. Omitted, it follows the Customer, project or team default.</summary>
+    public string? Region { get; init; }
+    /// <summary>What an automatic region choice is saved on: <c>connection</c> (default) or <c>customer</c>. Only with <c>auto</c>.</summary>
+    public string? AutoRegionTarget { get; init; }
+}
 public sealed record BillingControls([property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] decimal? LimitCredits, int Priority);
 public sealed record TestingProfile(string? Name = null, string? Status = null);
 public sealed record TestingConfiguration(TestingProfile? Profile = null, TestingAccountType? AccountType = null, string? ReplyBehavior = null, string? FailureScenario = null, string? HistoryFixtureId = null, TestingPrimaryPlatform? PrimaryPlatform = null);
-public sealed record QuickLinkTesting(string? Country = null, TestingConfiguration? Configuration = null, IReadOnlyList<string>? Editable = null);
-[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+/// <summary><c>Method</c> is linked_device, cloud_api or hybrid. <c>hybrid</c> needs the <c>pro</c> tier; <c>Tier</c> defaults to <c>standard</c>.</summary>
+public sealed record QuickLinkTesting(string? Country = null, TestingConfiguration? Configuration = null, IReadOnlyList<string>? Editable = null, string? Method = null, string? Tier = null);
 public sealed record QuickLinkConfiguration(string? ConnectionPreference = null, string? ConnectionEnforcement = null, IReadOnlyList<string>? Methods = null, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<string> DefaultMethod = default, string? PrefillPhone = null, bool? AllowPhoneChange = null, QuickLinkHistorySync? HistorySync = null, ObservationOverride? Observation = null, HmsConfiguration? Hms = null, QuickLinkTesting? Testing = null);
-[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record QuickLinkHistorySync(string? Consent = null, string? Mode = null, bool? RequestFull = null, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<HistorySyncDeliveryOverride?> Delivery = default);
 public sealed record QuickLink(string Purpose, string ConnectionGoal, string? AddMethod, string Id, string Url, string Connection, string? ExpiresAt)
 {
+    public string? Region { get; init; }
+    public string? AutoRegionTarget { get; init; }
+    /// <summary>Regions an automatic choice can select.</summary>
+    public IReadOnlyList<string>? CandidateRegions { get; init; }
     public override string ToString() => $"QuickLink {{ Id = {Id}, Url = [REDACTED] }}";
 }
-public sealed record QuickLinkStatus(string Purpose, string ConnectionGoal, string? AddMethod, string? HybridPhase, string Id, string Status, string Connection, string? ExpiresAt, string? OpenedAt, string? ConnectedAt, string? Phone, string? ErrorCode, QuickLinkOnboarding? Onboarding);
-public sealed record CloudContactSyncStatus(string Request, bool ReceiptRecorded);
-public sealed record CloudHistorySyncStatus(string Request, bool ReceiptRecorded, string Delivery);
-public sealed record CloudSyncStatus(CloudContactSyncStatus Contacts, CloudHistorySyncStatus History);
-public sealed record QuickLinkOnboarding(string Stage, string? Connection, bool? Coexistence, string ContactsSync, string HistorySync, double HistoryProgress, CloudSyncStatus Sync, string? ErrorCode);
+public sealed record QuickLinkStatus(string Purpose, string ConnectionGoal, string? AddMethod, string? HybridPhase, string Id, string Status, string Connection, string? ExpiresAt, string? OpenedAt, string? ConnectedAt, string? ErrorCode);
 public sealed record HybridQuickLinkAvailability(bool Allowed, string? AddMethod, IReadOnlyList<ConnectionStatus> Methods, string? ResumeQuickLinkId);
 public sealed record ConnectionStatus(string Kind, string Status, bool Enabled);
 
 public sealed record WebhookRetryConfig(int Attempts, int DelaySeconds, string Policy);
 public sealed record WebhookHeader(string Name, string Value);
-public sealed record Webhook(string Id, string TenantId, string? Connection, string Url, IReadOnlyList<string> Events, WebhookRetryConfig Retries, IReadOnlyList<WebhookHeader> Headers, bool Enabled, string? Format, string CreatedAt);
-public sealed record CreateWebhookRequest(string Url, string? Connection = null, IReadOnlyList<string>? Events = null, string? HmacKey = null, WebhookRetryConfig? Retries = null, IReadOnlyList<WebhookHeader>? Headers = null, string? Format = null);
-public sealed record UpdateWebhookRequest(string? Url = null, IReadOnlyList<string>? Events = null, string? HmacKey = null, WebhookRetryConfig? Retries = null, IReadOnlyList<WebhookHeader>? Headers = null, bool? Enabled = null, string? Format = null);
+public sealed record Webhook(string Id, string TenantId, string? Connection, string Url, IReadOnlyList<string> Events, WebhookRetryConfig Retries, IReadOnlyList<WebhookHeader> Headers, bool Enabled, string? Format, string CreatedAt, int? PhoneOfflineStartDay = null);
+/// <summary><c>PhoneOfflineStartDay</c> is the first day without the phone on which the webhook receives <c>connection.phone_offline</c> (7 to 13, default 10). WhatsApp signs the linked device out on day 14.</summary>
+public sealed record CreateWebhookRequest(string Url, string? Connection = null, IReadOnlyList<string>? Events = null, string? HmacKey = null, WebhookRetryConfig? Retries = null, IReadOnlyList<WebhookHeader>? Headers = null, string? Format = null, int? PhoneOfflineStartDay = null);
+public sealed record UpdateWebhookRequest(string? Url = null, IReadOnlyList<string>? Events = null, string? HmacKey = null, WebhookRetryConfig? Retries = null, IReadOnlyList<WebhookHeader>? Headers = null, bool? Enabled = null, string? Format = null, int? PhoneOfflineStartDay = null);
 
 public sealed record ProjectIcon(string Type, string Value, string? Color = null, string? StorageId = null);
 public sealed record CreateProjectRequest(string Name, ProjectIcon? Icon = null, string? DefaultTier = null);
-public sealed record CreatedProject(string Id, string TeamId, string Name, string Slug, ProjectIcon Icon, string DefaultTier, bool IsActive, string Stage);
-public sealed record ProjectWithStats([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string TeamId, string Name, string Slug, ProjectIcon Icon, string DefaultTier, bool IsActive, string Stage, long ActiveConnections, long TotalConnections, long TotalMessages, long? LastActivity, string? IconUrl);
-public sealed record ProductionBusiness(string Name, string Website, string SupportEmail);
-public sealed record ProductionEnrollmentRequest(ProductionBusiness Business);
-public sealed record ProductionEnrollmentResult(string Id, string TeamId, string Name, string Slug, string Stage, string OperationId, string EnrollmentStatus, string BillingMode);
-public sealed record ProductionEnrollmentCommandResult(string OperationId, string Action, bool Accepted);
+public sealed record ProjectDeletionAccepted(string CommandId, string OperationId, string Status, int ConnectionsQueued);
+public sealed record CreatedProject(string Id, string TeamId, string Name, string Slug, ProjectIcon Icon, string DefaultTier, bool IsActive);
+public sealed record ProjectWithStats([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string TeamId, string Name, string Slug, ProjectIcon Icon, string DefaultTier, bool IsActive, long ActiveConnections, long TotalConnections, long TotalMessages, long? LastActivity, string? IconUrl);
 
 public sealed record EventRecord(string Id, string TeamId, string? ProjectId, string Type, string Source, string Environment, string CreatedAt, string PayloadAvailability, EncodedEventPayload? Payload, string? ReplayableUntil, string MetadataExpiresAt);
 public sealed record EncodedEventPayload(string Encoding, string Data, string ContentType = "application/json");
 public sealed record EventStreamAcknowledgement(string Cursor, long Sequence);
 public sealed record EventStreamAcknowledgementReceipt(string StreamId, string AcknowledgedCursor, long Sequence, bool Replayed);
 public sealed record CursorEnvelope<T>(IReadOnlyList<T> Data, CursorInfo? Page);
-public sealed record CursorInfo(string? NextCursor);
+public sealed record CursorInfo(string? NextCursor, bool? HasMore = null);
 
 internal sealed class MessageContentConverter : JsonConverter<MessageContent>
 {
@@ -97,11 +117,8 @@ internal sealed class MessageContentConverter : JsonConverter<MessageContent>
         using var document = JsonDocument.ParseValue(ref reader);
         var root = document.RootElement;
         if (root.TryGetProperty("text", out _)) return root.Deserialize<TextContent>(options)!;
-        if (root.TryGetProperty("image", out var image) && image.TryGetProperty("directPath", out _)) return root.Deserialize<DescriptorImageContent>(options)!;
-        if (root.TryGetProperty("video", out var video) && video.TryGetProperty("directPath", out _)) return root.Deserialize<DescriptorVideoContent>(options)!;
-        if (root.TryGetProperty("file", out var file) && file.TryGetProperty("directPath", out _)) return root.Deserialize<DescriptorFileContent>(options)!;
-        if (root.TryGetProperty("voice", out var voice) && voice.TryGetProperty("directPath", out _)) return root.Deserialize<DescriptorVoiceContent>(options)!;
         if (root.TryGetProperty("sticker", out _)) return root.Deserialize<StickerContent>(options)!;
+        if (root.TryGetProperty("stickerPack", out _)) return root.Deserialize<StickerPackContent>(options)!;
         if (root.TryGetProperty("image", out _)) return root.Deserialize<ImageContent>(options)!;
         if (root.TryGetProperty("video", out _)) return root.Deserialize<VideoContent>(options)!;
         if (root.TryGetProperty("file", out _)) return root.Deserialize<FileContent>(options)!;

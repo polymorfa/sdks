@@ -6,7 +6,8 @@ namespace Polymorfa.Sdk;
 public sealed record Contact(string Id, string Name, string PushName, string? Bsuid = null, string? PhoneNumber = null, string? BusinessName = null, string? ProfileUrl = null, string? Username = null);
 public sealed record CheckContactResult(bool Exists, string? Bsuid = null, string? PhoneNumber = null, string? Id = null, string? Username = null);
 public sealed record ContactBlocklist(string Hash, IReadOnlyList<ConversationReference> Contacts);
-public sealed record ContactDevice(string Id, int Device, string? Bsuid = null, string? PhoneNumber = null, string? Username = null);
+/// <summary><c>Device</c> 0 is the primary phone. <c>Id</c> is null when WhatsApp did not report it.</summary>
+public sealed record ContactDevice(int Device, string? Id = null, string? PhoneNumber = null, string? Bsuid = null, string? Username = null);
 public sealed record ContactUserInfo(string Id, string Status, string PictureId, string VerifiedName, IReadOnlyList<ContactDevice> Devices, string? Bsuid = null, string? PhoneNumber = null, string? Username = null);
 public sealed record ContactPicture(string Url);
 public sealed record BusinessProfileCategory(string Id, string Name);
@@ -57,15 +58,23 @@ public sealed record PresenceData(bool Authoritative, string? Desired = null, st
 public sealed record PresenceChatState(string Sender, string State, string ObservedAt, bool Stale, string? Media = null);
 public sealed record ChatPresenceData(string Policy, string Status, bool Stale, string TypingPolicy, string TypingStatus, string? UnknownReason = null, bool? Available = null, string? LastSeen = null, string? ObservedAt = null, string? SubscriptionExpiresAt = null, string? TypingUnknownReason = null, PresenceChatState? ChatState = null);
 public sealed record PresenceSubscription(string Status, string ExpiresAt);
-public sealed record AsyncCommandData(string? Status = null, string? RequestId = null);
-public sealed record AsyncCommandResponse(bool Success, AsyncCommandData? Data = null, string? Message = null);
 public sealed record HistoryMessageSummary(string Id, [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, string Direction, string Type, string Timestamp, [property: JsonPropertyName("whatsapp_id")] string? WhatsAppId = null);
 public sealed record HistoryChat(ConversationReference Conversation, string Kind, string LastActivityAt, HistoryMessageSummary LastMessage);
 public sealed record HistoryConversation(string Id, string? PhoneNumber = null, string? Bsuid = null, string? Username = null, ConversationReference? Sender = null, string? ParentBsuid = null);
 public sealed record HistoryMedia(string Id, string MimeType, long FileLength, string Url);
 public sealed record HistoryMediaRetrieval(string State, string? Reason = null);
 public sealed record HistoryPollOption(string Name, string Hash);
-public sealed record HistoryMessage(string Id, [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, string Direction, string Type, string Timestamp, HistoryConversation Conversation, bool FromMe, string? PushName = null, string? Text = null, string? Caption = null, string? MimeType = null, string? Filename = null, bool? Ptt = null, double? Latitude = null, double? Longitude = null, string? DisplayName = null, string? Title = null, string? Reaction = null, string? ReactionTo = null, bool? Edited = null, bool? Unavailable = null, string? UnavailableReason = null, IReadOnlyList<HistoryPollOption>? PollOptions = null, IReadOnlyList<HistoryMedia>? Media = null, HistoryMediaRetrieval? MediaRetrieval = null, [property: JsonPropertyName("whatsapp_id")] string? WhatsAppId = null, CloudOrder? Order = null);
+public sealed record HistoryMessage(string Id, [property: JsonPropertyName("whatsapp_ids")] WhatsAppMessageIds WhatsAppIds, string Direction, string Type, string Timestamp, HistoryConversation Conversation, bool FromMe, string? PushName = null, string? Text = null, string? Caption = null, string? MimeType = null, string? Filename = null, bool? Ptt = null, double? Latitude = null, double? Longitude = null, string? DisplayName = null, string? Title = null, string? Reaction = null, string? ReactionTo = null, bool? Edited = null, bool? Unavailable = null, string? UnavailableReason = null, IReadOnlyList<HistoryPollOption>? PollOptions = null, IReadOnlyList<HistoryMedia>? Media = null, HistoryMediaRetrieval? MediaRetrieval = null, [property: JsonPropertyName("whatsapp_id")] string? WhatsAppId = null, CloudOrder? Order = null)
+{
+    /// <summary>Set on sticker messages, with <c>Emojis</c>, <c>AccessibilityLabel</c> and <c>Origin</c> (avatar or ai) when WhatsApp reported them.</summary>
+    public StickerType? StickerType { get; init; }
+    public string? Origin { get; init; }
+    public IReadOnlyList<string>? Emojis { get; init; }
+    public string? AccessibilityLabel { get; init; }
+    public StickerPackMetadata? StickerPack { get; init; }
+}
+public sealed record StickerPackMetadataItem(string FileName, StickerType StickerType, string MimeType, IReadOnlyList<string>? Emojis = null, string? AccessibilityLabel = null, int? Premium = null);
+public sealed record StickerPackMetadata(string Id, string Name, string Publisher, IReadOnlyList<StickerPackMetadataItem> Items, string? Description = null, string? TrayIconFileName = null);
 public sealed record HistoryPage<T>(bool Success, IReadOnlyList<T> Data, bool HasMore, string? NextCursor, string? PreviousCursor);
 /// <summary>The other party: user ID, phone number or username, as the call reported them.</summary>
 public sealed record ConnectionCallPeer(string? Id = null, string? PhoneNumber = null, string? Username = null);

@@ -16,27 +16,22 @@ final class HttpTransport
     public const SDK_VERSION = '0.1.0-dev.0';
     public const API_VERSION = '2026-09-22';
     private readonly ClientInterface $http;
-    private readonly string $baseUrl;
+    private readonly ApiHosts $hosts;
 
     public function __construct(
         private readonly ?Credential $credential,
-        string $baseUrl = 'https://api.polymorfa.com',
+        string $region = 'eu',
+        ?string $baseUrl = null,
+        ?string $platformBaseUrl = null,
+        ?string $messagingBaseUrl = null,
         private readonly string $apiVersion = self::API_VERSION,
         private readonly float $timeout = 30,
         private readonly int $maxNetworkRetries = 2,
         ?string $proxy = null,
         ?ClientInterface $http = null,
     ) {
-        $url = parse_url($baseUrl);
-        if ($url === false || !isset($url['host'], $url['scheme'])
-            || !in_array($url['scheme'], ['http', 'https'], true)
-            || isset($url['user']) || isset($url['pass']) || isset($url['query']) || isset($url['fragment'])
-            || (isset($url['path']) && !in_array($url['path'], ['', '/'], true))
-            || ($credential !== null && $url['scheme'] === 'http' && !in_array($url['host'], ['localhost', '127.0.0.1', '[::1]'], true))) {
-            throw new ConfigurationException('baseUrl');
-        }
         new RequestOptions($timeout, $maxNetworkRetries, $apiVersion);
-        $this->baseUrl = rtrim($baseUrl, '/');
+        $this->hosts = ApiHosts::resolve($region, $baseUrl, $platformBaseUrl, $messagingBaseUrl, $credential !== null);
         $this->http = $http ?? new Client(['proxy' => $proxy ?? '', 'allow_redirects' => false]);
     }
 
@@ -46,10 +41,9 @@ final class HttpTransport
     }
 
     /**
- * @param array<string,mixed> $query
-     *
- *
- * @return array{ResponseInterface,ResponseMetadata}
+     * @param array<string,mixed> $query
+     * @param 'platform'|'messaging'|null $service Overrides the generated route table.
+     * @return array{ResponseInterface,ResponseMetadata}
      */
     public function openStream(
         string $method,
@@ -58,14 +52,16 @@ final class HttpTransport
         mixed $body = null,
         ?RequestOptions $options = null,
         string $accept = 'application/json',
-        ?float $readTimeout = null
+        ?float $readTimeout = null,
+        ?string $service = null
     ): array {
         $options ??= new RequestOptions();
         if ($readTimeout !== null && ($readTimeout <= 0 || !is_finite($readTimeout))) {
             throw new ConfigurationException('readTimeout');
         }
+        // The path picks the service, so a dot segment that a client would rewrite is refused.
         if (!str_starts_with($path, '/') || str_starts_with($path, '//') || strpbrk($path, "\\#?") !== false
-            || in_array('..', explode('/', rawurldecode($path)), true) || str_contains(rawurldecode($path), '\\')) {
+            || array_intersect(['.', '..'], explode('/', rawurldecode($path))) !== [] || str_contains(rawurldecode($path), '\\')) {
             throw new ConfigurationException('path');
         }
         $headers = $options->headers;
@@ -84,7 +80,7 @@ final class HttpTransport
             $headers['Idempotency-Key'] = $options->idempotencyKey;
         }
         $queryString = self::encodeQuery($query);
-        $url = $this->baseUrl . $path . ($queryString === '' ? '' : '?' . $queryString);
+        $url = $this->hosts->forRequest($method, $path, $service) . $path . ($queryString === '' ? '' : '?' . $queryString);
         $safe = in_array($method, ['GET', 'HEAD', 'OPTIONS'], true) || $options->idempotencyKey !== null;
         $retries = $options->maxNetworkRetries ?? $this->maxNetworkRetries;
         for ($attempt = 1; $attempt <= $retries + 1; ++$attempt) {
@@ -116,7 +112,7 @@ final class HttpTransport
                     $request['headers']['Content-Type'] = 'application/json';
                 }
             } elseif ($body !== null) {
-                $request['json'] = $body;
+                $request['json'] = self::jsonBody($body);
             }
             if ($options->cancellation !== null) {
                 $request['progress'] = static function () use ($options): void {
@@ -197,10 +193,11 @@ final class HttpTransport
     }
 
     /** @param array<string,mixed> $query
+     * @param 'platform'|'messaging'|null $service
      * @return ApiResponse<mixed> */
-    public function requestJson(string $method, string $path, array $query = [], mixed $body = null, ?RequestOptions $options = null): ApiResponse
+    public function requestJson(string $method, string $path, array $query = [], mixed $body = null, ?RequestOptions $options = null, ?string $service = null): ApiResponse
     {
-        return $this->decodeJsonResponse($method, $path, $query, $body, $options, false);
+        return $this->decodeJsonResponse($method, $path, $query, $body, $options, false, service: $service);
     }
 
     /** @internal
@@ -212,10 +209,11 @@ final class HttpTransport
     }
 
     /** @param array<string,mixed> $query
+     * @param 'platform'|'messaging'|null $service
      * @return ApiResponse<mixed> */
-    private function decodeJsonResponse(string $method, string $path, array $query, mixed $body, ?RequestOptions $options, bool $objectOnly, bool $associative = true): ApiResponse
+    private function decodeJsonResponse(string $method, string $path, array $query, mixed $body, ?RequestOptions $options, bool $objectOnly, bool $associative = true, ?string $service = null): ApiResponse
     {
-        [$response, $metadata] = $this->openStream($method, $path, $query, $body, $options);
+        [$response, $metadata] = $this->openStream($method, $path, $query, $body, $options, service: $service);
         try {
             if ($metadata->status < 200 || $metadata->status >= 300) {
                 throw new ServerException('Unexpected HTTP response status.', 'invalid_response', status:$metadata->status, requestId:$metadata->requestId, metadata:$metadata);
@@ -369,7 +367,7 @@ final class HttpTransport
             throw new ServerException('The API returned an empty media redirect.', 'invalid_redirect', metadata:$metadata);
         }
         try {
-            $location = (string)\GuzzleHttp\Psr7\UriResolver::resolve(new \GuzzleHttp\Psr7\Uri($currentUrl ?? $this->baseUrl.$path), new \GuzzleHttp\Psr7\Uri($location));
+            $location = (string)\GuzzleHttp\Psr7\UriResolver::resolve(new \GuzzleHttp\Psr7\Uri($currentUrl ?? $this->hosts->messaging.$path), new \GuzzleHttp\Psr7\Uri($location));
         } catch (\InvalidArgumentException) {
             throw new ServerException('The API returned an invalid media redirect.', 'invalid_redirect', metadata:$metadata);
         }
@@ -383,10 +381,14 @@ final class HttpTransport
     /** @param mixed $value @return mixed */
     private static function redactError(mixed $value): mixed
     {
-        if (is_string($value)) return preg_replace('/pmfa_[A-Za-z0-9_-]+/', '[REDACTED]', $value);
-        if (is_array($value)) foreach ($value as $key => $child) {
-            $normalized = strtolower((string) preg_replace('/[^a-z0-9]/i', '', (string) $key));
-            $value[$key] = in_array($normalized, ['authorization','apikey','projecttoken','clienttoken','credential','token','secret'], true) ? '[REDACTED]' : self::redactError($child);
+        if (is_string($value)) {
+            return preg_replace('/pmfa_[A-Za-z0-9_-]+/', '[REDACTED]', $value);
+        }
+        if (is_array($value)) {
+            foreach ($value as $key => $child) {
+                $normalized = strtolower((string) preg_replace('/[^a-z0-9]/i', '', (string) $key));
+                $value[$key] = in_array($normalized, ['authorization','apikey','projecttoken','clienttoken','credential','token','secret'], true) ? '[REDACTED]' : self::redactError($child);
+            }
         }
         return $value;
     }
@@ -423,6 +425,15 @@ final class HttpTransport
             $error['details'] ?? null,
             $text('param')
         );
+    }
+
+    /**
+     * Every JSON request body in the API is an object, so an empty PHP array is sent as `{}`, never `[]`.
+     * @internal
+     */
+    public static function jsonBody(mixed $body): mixed
+    {
+        return $body === [] ? new \stdClass() : $body;
     }
 
     /**

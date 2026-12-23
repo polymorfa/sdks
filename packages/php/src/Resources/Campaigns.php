@@ -9,6 +9,8 @@ use Polymorfa\{ApiResponse,RequestOptions,CampaignModels,ExistingContract,Existi
 /**
  * @phpstan-import-type PlatformLaunch from CampaignModels
  * @phpstan-import-type PlatformOperation from CampaignModels
+ * @phpstan-import-type PlatformStop from CampaignModels
+ * @phpstan-import-type PlatformAction from CampaignModels
  * @phpstan-import-type PlatformRecipientParams from CampaignModels
  * @phpstan-import-type PlatformCampaign from CampaignModels
  * @phpstan-import-type PlatformCreate from CampaignModels
@@ -167,12 +169,12 @@ final class Campaigns extends Resource
     {
         if ($body !== null) {
             ExistingCampaignValidation::input($body, true, true);
-        } /** @var ApiResponse<array{data:PlatformCampaign}> */ return ExistingContract::request($this->transport, 'PATCH', $this->path($id), $body === [] ? new \stdClass() : $body, query:$params, options:$options, model:'campaign');
+        } /** @var ApiResponse<array{data:PlatformCampaign}> */ return ExistingContract::request($this->transport, 'PATCH', $this->path($id), $body, query:$params, options:$options, model:'campaign');
     }
     /** @param array{projectId:string} $params
-     * @return ApiResponse<array{data:array<string,mixed>}> */
+     * @return ApiResponse<array{data:array{removed:bool}}> */
     public function delete(string $id, array $params, ?RequestOptions $options = null): ApiResponse
-    { /** @var ApiResponse<array{data:array<string,mixed>}> */ return $this->request('DELETE', $this->path($id), query:$params, options:$options);
+    { /** @var ApiResponse<array{data:array{removed:bool}}> */ return $this->request('DELETE', $this->path($id), query:$params, options:$options);
     }
     /** @param PlatformLaunch $body
      * @return ApiResponse<array{data:PlatformOperation}> */
@@ -180,48 +182,55 @@ final class Campaigns extends Resource
     {
         ExistingCampaignValidation::launch($body, true);
         /** @var ApiResponse<array{data:PlatformOperation}> */
-        return ExistingContract::request($this->transport, 'POST', $this->path($id).'/launch', $body, options:($options ?? new RequestOptions())->withIdempotencyKey(), model:'platformOperation');
+        return ExistingContract::request($this->transport, 'POST', $this->path($id).'/launch', $body, options:self::keyed($options), model:'platformOperation');
     }
     /** @param array{projectId:string,scheduledAt:int|float|null} $body
-     * @return ApiResponse<array{data:array<string,mixed>}> */
+     * @return ApiResponse<array{data:PlatformOperation}> */
     public function reschedule(string $id, array $body, ?RequestOptions $options = null): ApiResponse
     {
-        return $this->action($id, 'reschedule', $body, ($options ?? new RequestOptions())->withIdempotencyKey());
+        /** @var ApiResponse<array{data:PlatformOperation}> */
+        return $this->action($id, 'reschedule', $body, self::keyed($options));
     }
-    /** @param array<string,mixed>|null $body
-     * @return ApiResponse<array{data:array<string,mixed>}> */
-    public function pause(string $id, ?array $body = null, ?RequestOptions $options = null): ApiResponse
+    /** @param PlatformAction $body
+     * @return ApiResponse<array{data:PlatformOperation}> */
+    public function pause(string $id, array $body, ?RequestOptions $options = null): ApiResponse
     {
-        return $this->action($id, 'pause', $body, ($options ?? new RequestOptions())->withIdempotencyKey());
+        /** @var ApiResponse<array{data:PlatformOperation}> */
+        return $this->action($id, 'pause', $body, self::keyed($options));
     }
-    /** @param array<string,mixed>|null $body
-     * @return ApiResponse<array{data:array<string,mixed>}> */
-    public function resume(string $id, ?array $body = null, ?RequestOptions $options = null): ApiResponse
+    /** @param PlatformAction $body
+     * @return ApiResponse<array{data:PlatformOperation}> */
+    public function resume(string $id, array $body, ?RequestOptions $options = null): ApiResponse
     {
-        return $this->action($id, 'resume', $body, ($options ?? new RequestOptions())->withIdempotencyKey());
+        /** @var ApiResponse<array{data:PlatformOperation}> */
+        return $this->action($id, 'resume', $body, self::keyed($options));
     }
-    /** @param array<string,mixed>|null $body
-     * @return ApiResponse<array{data:array<string,mixed>}> */
-    public function stop(string $id, ?array $body = null, ?RequestOptions $options = null): ApiResponse
+    /** @param PlatformAction $body
+     * @return ApiResponse<array{data:PlatformStop}> */
+    public function stop(string $id, array $body, ?RequestOptions $options = null): ApiResponse
     {
-        return $this->action($id, 'stop', $body, ($options ?? new RequestOptions())->withIdempotencyKey());
+        /** @var ApiResponse<array{data:PlatformStop}> */
+        return $this->action($id, 'stop', $body, self::keyed($options));
     }
-    /** @param array<string,mixed>|null $body
+    /** @param PlatformAction $body
      * @return ApiResponse<array{data:array<string,mixed>}> */
-    public function archive(string $id, ?array $body = null, ?RequestOptions $options = null): ApiResponse
+    public function archive(string $id, array $body, ?RequestOptions $options = null): ApiResponse
     {
+        /** @var ApiResponse<array{data:array<string,mixed>}> */
         return $this->action($id, 'archive', $body, $options);
     }
-    /** @param array<string,mixed>|null $body
-     * @return ApiResponse<array{data:array<string,mixed>}> */
-    public function duplicate(string $id, ?array $body = null, ?RequestOptions $options = null): ApiResponse
+    /** @param PlatformAction $body
+     * @return ApiResponse<array{data:PlatformCampaign}> */
+    public function duplicate(string $id, array $body, ?RequestOptions $options = null): ApiResponse
     {
+        /** @var ApiResponse<array{data:PlatformCampaign}> */
         return $this->action($id, 'duplicate', $body, $options);
     }
-    /** @param array<string,mixed>|null $body
+    /** @param PlatformAction $body
      * @return ApiResponse<array{data:array<string,mixed>}> */
-    public function requeue(string $id, ?array $body = null, ?RequestOptions $options = null): ApiResponse
+    public function requeue(string $id, array $body, ?RequestOptions $options = null): ApiResponse
     {
+        /** @var ApiResponse<array{data:array<string,mixed>}> */
         return $this->action($id, 'requeue', $body, $options);
     }
     /** @param array{projectId:string} $params
@@ -256,10 +265,15 @@ final class Campaigns extends Resource
     public function conversions(string $id, array $params, ?RequestOptions $options = null): ApiResponse
     { /** @var ApiResponse<array{data:ConversionReport}> */ return $this->request('GET', $this->path($id).'/conversions', query:$params, options:$options);
     }
-    /** @param array<string,mixed>|null $body
-     * @return ApiResponse<array{data:array<string,mixed>}> */
-    private function action(string $id, string $action, ?array $body, ?RequestOptions $options): ApiResponse
-    { /** @var ApiResponse<array{data:array<string,mixed>}> */ return $this->request('POST', $this->path($id).'/'.$action, $body === [] ? new \stdClass() : $body, options:$options);
+    /** @param array<string,mixed> $body
+     * @return ApiResponse<array<string,mixed>> */
+    private function action(string $id, string $action, array $body, ?RequestOptions $options): ApiResponse
+    {
+        $projectId = $body['projectId'] ?? null;
+        if (!is_string($projectId) || trim($projectId) === '') {
+            throw new \Polymorfa\ConfigurationException('projectId');
+        }
+        return $this->request('POST', $this->path($id).'/'.$action, $body, options:$options);
     }
     private function path(string $id): string
     {

@@ -2,6 +2,7 @@ import {
   InboxController,
   MessageComposerController,
   PolymorfaClient,
+  type MessagingRegion,
   createConversationComposerActions,
   isQuickLinkUrl,
   warnInvalidQuickLink,
@@ -43,6 +44,8 @@ import { PolymorfaCallLogElement, defineCallLogElements } from "./call-log.js";
 export interface DefineUiKitOptions {
   /** Your handler's token route. Default `/api/polymorfa/token`. */
   readonly tokenEndpoint?: string;
+  /** Region of the Connections your token route serves. Defaults to `eu`. */
+  readonly region?: MessagingRegion;
   /** A client you created yourself; takes precedence over `tokenEndpoint`. */
   readonly client?: PolymorfaClient;
   readonly appearance?: AppearanceInput;
@@ -59,11 +62,12 @@ export function defineUiKit(options: DefineUiKitOptions = {}): PolymorfaClient {
   defaults.client?.dispose();
   const client =
     options.client ??
-    new PolymorfaClient(
-      options.tokenEndpoint === undefined
+    new PolymorfaClient({
+      ...(options.tokenEndpoint === undefined
         ? {}
-        : { tokenEndpoint: options.tokenEndpoint },
-    );
+        : { tokenEndpoint: options.tokenEndpoint }),
+      ...(options.region === undefined ? {} : { region: options.region }),
+    });
   client.start();
   defaults.client = client;
   defaults.configuration = {

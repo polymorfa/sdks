@@ -205,15 +205,15 @@ describe("project Flow reads", () => {
       fetch.mock.calls.map(([url, init]) => [String(url), init?.method]),
     ).toEqual([
       [
-        `https://api.polymorfa.com/platform/flows?projectId=${projectId}`,
+        `https://eu.messaging.polymorfa.com/platform/flows?projectId=${projectId}`,
         "GET",
       ],
       [
-        `https://api.polymorfa.com/platform/flows/${readFlowId}?projectId=${projectId}`,
+        `https://eu.messaging.polymorfa.com/platform/flows/${readFlowId}?projectId=${projectId}`,
         "GET",
       ],
       [
-        `https://api.polymorfa.com/platform/flows/30000000-0000-4000-8000-000000000003?projectId=${projectId}`,
+        `https://eu.messaging.polymorfa.com/platform/flows/30000000-0000-4000-8000-000000000003?projectId=${projectId}`,
         "GET",
       ],
     ]);

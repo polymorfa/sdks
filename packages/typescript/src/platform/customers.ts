@@ -7,6 +7,7 @@ import type {
   CustomerSignalCustodyUpdate,
   SignalCustodyDefault,
 } from "../campaign-contracts.js";
+import { withIdempotencyKey } from "../transport/idempotency.js";
 import type { ApiResponse, RequestOptions } from "../transport/types.js";
 import type {
   CreateCustomerPairingLinkRequest,
@@ -71,12 +72,12 @@ export class CustomersResource {
 
   enable(
     projectId: string,
-    options: RequestOptions,
+    options: RequestOptions = {},
   ): Promise<ApiResponse<DataEnvelope<CustomersEnablement>>> {
     return this.transport.request({
       method: "POST",
       path: `${projectCustomersPath(projectId)}/enable`,
-      ...options,
+      ...withIdempotencyKey(options),
     });
   }
 
@@ -109,13 +110,13 @@ export class CustomersResource {
 
   create(
     body: CreateCustomerRequest = {},
-    options: RequestOptions,
+    options: RequestOptions = {},
   ): Promise<ApiResponse<DataEnvelope<Customer>>> {
     return this.transport.request({
       method: "POST",
       path: "/platform/customers",
       body,
-      ...options,
+      ...withIdempotencyKey(options),
     });
   }
 
@@ -148,7 +149,7 @@ export class CustomersResource {
   archive(
     customerId: string,
     body: CustomerProjectRequest = {},
-    options: RequestOptions,
+    options: RequestOptions = {},
   ): Promise<ApiResponse<DataEnvelope<Customer>>> {
     return this.lifecycle(customerId, "archive", body, options);
   }
@@ -156,7 +157,7 @@ export class CustomersResource {
   restore(
     customerId: string,
     body: CustomerProjectRequest = {},
-    options: RequestOptions,
+    options: RequestOptions = {},
   ): Promise<ApiResponse<DataEnvelope<Customer>>> {
     return this.lifecycle(customerId, "restore", body, options);
   }
@@ -193,13 +194,13 @@ export class CustomersResource {
   createPairingLink(
     customerId: string,
     body: CreateCustomerPairingLinkRequest = {},
-    options: RequestOptions,
+    options: RequestOptions = {},
   ): Promise<ApiResponse<DataEnvelope<CreatedCustomerPairingLink>>> {
     return this.transport.request({
       method: "POST",
       path: `${customerPath(customerId)}/pairing-links`,
       body,
-      ...options,
+      ...withIdempotencyKey(options),
     });
   }
 
@@ -234,13 +235,13 @@ export class CustomersResource {
     customerId: string,
     connectionId: string,
     body: TransferCustomerConnectionRequest,
-    options: RequestOptions,
+    options: RequestOptions = {},
   ): Promise<ApiResponse<DataEnvelope<CustomerConnection>>> {
     return this.transport.request({
       method: "POST",
       path: `${customerPath(customerId)}/connections/${encodeURIComponent(connectionId)}/transfer`,
       body,
-      ...options,
+      ...withIdempotencyKey(options),
     });
   }
 
@@ -248,13 +249,13 @@ export class CustomersResource {
     customerId: string,
     action: "archive" | "restore",
     body: CustomerProjectRequest,
-    options: RequestOptions,
+    options: RequestOptions = {},
   ): Promise<ApiResponse<DataEnvelope<Customer>>> {
     return this.transport.request({
       method: "POST",
       path: `${customerPath(customerId)}/${action}`,
       body,
-      ...options,
+      ...withIdempotencyKey(options),
     });
   }
 }

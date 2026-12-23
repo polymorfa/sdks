@@ -1,4 +1,4 @@
-// Schema 3, source d80b581c9df122411e9149a7e39a33700a51571c.
+// Schema 3.
 // One call owns every IndexedDB request and observes native transaction completion.
 const entities = new Set([
   "connections",

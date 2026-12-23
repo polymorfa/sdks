@@ -46,7 +46,7 @@ final class ProjectedHistory
         if (!$payload instanceof \stdClass || ($payload->delivery ?? null) !== 'descriptor') {
             return;
         }
-        $valid = self::fields($payload, ['delivery','whatsapp_ids','original_whatsapp_ids','whatsapp_id','original_whatsapp_id','syncType','fileLength','chunkOrder','progress','oldestMessageAt','peerDataRequestSessionId','media','inline'])
+        $valid = self::fields($payload, ['delivery','whatsapp_ids','original_whatsapp_ids','whatsapp_id','original_whatsapp_id','syncType','fileLength','chunkOrder','progress','oldestMessageAt','peerDataRequestConnectionId','media','inline'])
             && self::ids($payload->whatsapp_ids ?? null)
             && self::text($payload->syncType ?? null)
             && self::integer($payload->fileLength ?? null);
@@ -59,7 +59,7 @@ final class ProjectedHistory
         }
         $valid = $valid && (!property_exists($payload, 'progress') || $payload->progress <= 100)
             && (!property_exists($payload, 'oldestMessageAt') || self::date($payload->oldestMessageAt))
-            && (!property_exists($payload, 'peerDataRequestSessionId') || self::text($payload->peerDataRequestSessionId, 0));
+            && (!property_exists($payload, 'peerDataRequestConnectionId') || self::text($payload->peerDataRequestConnectionId, 0));
         $media = property_exists($payload, 'media');
         $inline = property_exists($payload, 'inline');
         $valid = $valid && $media !== $inline;

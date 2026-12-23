@@ -15,14 +15,8 @@ func (r *Projects) List(ctx context.Context, o ...RequestOptions) (Response[Enve
 func (r *Projects) Create(ctx context.Context, b CreateProjectRequest, o ...RequestOptions) (Response[Envelope[Project]], error) {
 	return request[Envelope[Project]](ctx, r.t, "POST", "/platform/projects", nil, b, options(o))
 }
-func (r *Projects) RequestProductionEnrollment(ctx context.Context, id string, b ProductionEnrollmentRequest, o ...RequestOptions) (Response[Envelope[ProductionEnrollmentResult]], error) {
-	return request[Envelope[ProductionEnrollmentResult]](ctx, r.t, "POST", "/platform/projects/"+escaped(id)+"/promote", nil, b, options(o))
-}
-func (r *Projects) ApproveProductionEnrollment(ctx context.Context, id, op string, o ...RequestOptions) (Response[Envelope[ProductionEnrollmentCommandResult]], error) {
-	return request[Envelope[ProductionEnrollmentCommandResult]](ctx, r.t, "POST", "/platform/projects/"+escaped(id)+"/production-enrollments/"+escaped(op)+"/approve", nil, nil, options(o))
-}
-func (r *Projects) CancelProductionEnrollment(ctx context.Context, id, op string, o ...RequestOptions) (Response[Envelope[ProductionEnrollmentCommandResult]], error) {
-	return request[Envelope[ProductionEnrollmentCommandResult]](ctx, r.t, "POST", "/platform/projects/"+escaped(id)+"/production-enrollments/"+escaped(op)+"/cancel", nil, nil, options(o))
+func (r *Projects) Delete(ctx context.Context, id string, o ...RequestOptions) (Response[Envelope[ProjectDeletionAccepted]], error) {
+	return request[Envelope[ProjectDeletionAccepted]](ctx, r.t, "DELETE", "/platform/projects/"+escaped(id), nil, nil, options(o))
 }
 
 type Events struct {
@@ -126,14 +120,18 @@ func (r *Operations) Get(ctx context.Context, id string, p RetrieveOperationPara
 	}
 	return unwrapped[Operation](ctx, r.t, "GET", r.prefix+"/operations/"+escaped(id), q, nil, o)
 }
-func (r *Operations) ListTransitions(ctx context.Context, id string, p ListParams, afterSequence *int64, o ...RequestOptions) (*CursorPage[OperationTransition], error) {
-	if p.Cursor != "" && afterSequence != nil {
+func (r *Operations) ListTransitions(ctx context.Context, id string, p ListOperationTransitionsParams, o ...RequestOptions) (*CursorPage[OperationTransition], error) {
+	if p.Cursor != "" && p.AfterSequence != nil {
 		return nil, validation("cursor cannot be combined with afterSequence.")
 	}
-	q := p.query()
-	if afterSequence != nil {
-		q.Set("afterSequence", strconv.FormatInt(*afterSequence, 10))
+	if p.ProjectID != "" && r.prefix != "/platform" {
+		return nil, validation("projectId applies only to team clients; the project client already selects its project.")
 	}
+	q := p.query()
+	if p.AfterSequence != nil {
+		q.Set("afterSequence", strconv.FormatInt(*p.AfterSequence, 10))
+	}
+	setString(q, "projectId", p.ProjectID)
 	return page[OperationTransition](ctx, r.t, r.prefix+"/operations/"+escaped(id)+"/transitions", q, options(o))
 }
 func (r *Operations) Cancel(ctx context.Context, id string, opts ...RequestOptions) (Response[OperationCancellationReceipt], error) {

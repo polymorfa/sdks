@@ -1,0 +1,4 @@
+# The crate's minimum Rust version. sdk-model.mjs reads this version's rustdoc JSON format.
+[toolchain]
+channel = "1.85.1"
+components = ["rustfmt", "clippy"]

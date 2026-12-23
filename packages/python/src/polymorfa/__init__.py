@@ -1,4 +1,4 @@
-"""Polymorfa server SDK. No package publication is implied by local availability."""
+"""Polymorfa server SDK for Python."""
 
 from .business_account_modes import (
     ContactEncryption,
@@ -171,6 +171,7 @@ from .files import (
     write_stream_to_file,
 )
 from .flow_forward import FLOW_FORWARD_SIGNATURE_HEADER, verify_flow_forward_signature
+from .hosts import MESSAGING_REGIONS, ApiService, MessagingRegion
 from .integrations import django_webhook_event, fastapi_webhook_event
 from .media import (
     MediaDescriptor,
@@ -270,6 +271,7 @@ __all__ = [
     "DEFAULT_WHATSAPP_MEDIA_MAX_BYTES",
     "ELEVENLABS_TTS_MODELS",
     "FLOW_FORWARD_SIGNATURE_HEADER",
+    "MESSAGING_REGIONS",
     "OPENAI_TTS_MODELS",
     "OPENAI_TTS_VOICES",
     "POLYMORFA_ERROR_CODES",
@@ -293,6 +295,7 @@ __all__ = [
     "VOICE_PROVIDER_CREDENTIAL_STATUSES",
     "WHATSAPP_UPLOAD_MEDIA_TYPES",
     "ApiResponse",
+    "ApiService",
     "AsyncBridgeClient",
     "AsyncCallRetentionClient",
     "AsyncClient",
@@ -392,6 +395,7 @@ __all__ = [
     "MediaUploadResult",
     "MediaUploadTransport",
     "MessageReceivedEvent",
+    "MessagingRegion",
     "NotFoundError",
     "OutgoingVideoFrame",
     "PageResult",
@@ -521,6 +525,12 @@ from .campaign_models import (
     LaunchPlatformCampaign,
     PlatformCampaignLaunchFields,
     PlatformCampaignLaunchResult,
+    PlatformCampaignOperation,
+    PlatformCampaignOperationFields,
+    PlatformCampaignRemoved,
+    PlatformCampaignStatus,
+    PlatformCampaignStopFields,
+    PlatformCampaignStopResult,
     PlatformRecipient,
     UpdatePlatformCampaign,
 )
@@ -558,6 +568,12 @@ __all__ += [
     "LaunchPlatformCampaign",
     "PlatformCampaignLaunchFields",
     "PlatformCampaignLaunchResult",
+    "PlatformCampaignOperation",
+    "PlatformCampaignOperationFields",
+    "PlatformCampaignRemoved",
+    "PlatformCampaignStatus",
+    "PlatformCampaignStopFields",
+    "PlatformCampaignStopResult",
     "PlatformRecipient",
     "UpdatePlatformCampaign",
 ]

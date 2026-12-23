@@ -12,7 +12,10 @@ public sealed record SipTrunkCredentials(string Username, string Password, strin
 public sealed record SipTrunkCreated(SipTrunk Trunk, SipTrunkCredentials? InboundCredentials = null);
 public sealed record SipEndpointTransport(string Transport, int Port, string Srtp);
 public sealed record SipEndpointRtp(string Protocol, int PortMin, int PortMax);
+/// <summary>One region's SIP address. <c>hosted</c> carries the host, transports and RTP range; <c>sip_not_hosted</c> has a null host and RTP and no transports.</summary>
 public sealed record SipEndpoint(string Status, string? Host, IReadOnlyList<SipEndpointTransport> Transports, SipEndpointRtp? Rtp);
+/// <summary>The SIP address of each Connection region. <see cref="Eu"/> serves Connections in the EU region and <see cref="Br"/> Connections in the Brazil region. Each reports its status independently.</summary>
+public sealed record SipRegionalEndpoints([property: JsonRequired] SipEndpoint Eu, [property: JsonRequired] SipEndpoint Br);
 public sealed record SipTrunkDeleted(string Id, bool Deleted);
 public sealed record SipTrunkOutboundInput(string? TargetUri = null, string? Transport = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] PatchValue<string> AuthUsername = default,
@@ -44,7 +47,13 @@ public sealed class SipTrunks : Resource
         return requested;
     }
     public async Task<ApiResponse<IReadOnlyList<SipTrunk>>> ListAsync(string? projectId = null, RequestOptions? options = null) { var response = await Get<DataEnvelope<IReadOnlyList<SipTrunk>>>("/platform/sip-trunks", options, new { projectId = Project(projectId) }); return new(response.Data.Data, response.Metadata); }
-    public async Task<ApiResponse<SipEndpoint>> EndpointAsync(RequestOptions? options = null) { var response = await Get<DataEnvelope<SipEndpoint>>("/platform/sip/endpoint", options); return new(response.Data.Data, response.Metadata); }
+    /// <summary>Returns the SIP address of each Connection region. A region without one reports <c>sip_not_hosted</c> as data.</summary>
+    public async Task<ApiResponse<SipRegionalEndpoints>> EndpointAsync(RequestOptions? options = null)
+    {
+        var response = await Get<DataEnvelope<SipRegionalEndpoints>>("/platform/sip/endpoint", options);
+        if (response.Data.Data is not { Eu: not null, Br: not null } regions) throw new PolymorfaServerException("Polymorfa returned invalid JSON.", "invalid_response", response.Metadata);
+        return new(regions, response.Metadata);
+    }
     public async Task<ApiResponse<SipTrunkCreated>> CreateAsync(CreateSipTrunkRequest body, string? projectId = null, RequestOptions? options = null)
     {
         if (body.Direction is not ("outbound" or "inbound" or "both") || body.Direction is "outbound" or "both" && body.Outbound?.TargetUri is null || body.Direction is "inbound" or "both" && body.Inbound?.AllowedAddresses is null || body.Direction == "outbound" && body.Inbound is not null || body.Direction == "inbound" && body.Outbound is not null)

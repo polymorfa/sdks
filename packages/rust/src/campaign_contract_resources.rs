@@ -1,4 +1,4 @@
-//! Typed resources for the unpublished campaign/profile/custody supplement.
+//! Campaign, audience profile and Signal custody resources.
 use crate::{
     campaign_contract_validation::{self as v, ContractModel},
     campaign_contracts::*,
