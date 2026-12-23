@@ -47,8 +47,13 @@ internal static class WebhookTests
         try { Webhooks.ConstructEvent(invalid, new string('0', 64), "secret"); throw new Exception("signature accepted"); } catch (WebhookSignatureException) { }
         var signature = Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes("secret"), invalid));
         try { Webhooks.ConstructEvent(invalid, signature, "secret"); throw new Exception("invalid JSON accepted"); } catch (PolymorfaValidationException e) { Check(e.Code == "invalid_webhook_json", "JSON failure"); }
-        Check(Webhooks.KnownEventTypes.Count == 91, "known registry count");
+        Check(Webhooks.KnownEventTypes.Count == 93, "known registry count");
         NewEvents();
+        var renamed = Parse<ContactUsernameUpdatedPayload>("contact.username_updated", """{"id":"42","bsuid":"42","username":"example"}""");
+        Check(renamed is { Id: "42", Bsuid: "42", Username: "example", PhoneNumber: null }, "contact username");
+        Check(Parse<ContactUsernameUpdatedPayload>("contact.username_updated", """{"id":"42","username":null}""").Username is null, "removed contact username");
+        Check(Parse<ProfileUsernameUpdatedPayload>("profile.username_updated", """{"username":"acme","state":"ACTIVE","hasKey":true,"revoked":false}""") == new ProfileUsernameUpdatedPayload("acme", "ACTIVE", true, false), "own username");
+        Check(Parse<ProfileUsernameUpdatedPayload>("profile.username_updated", """{"username":null,"state":null,"hasKey":false,"revoked":true}""") is { Username: null, Revoked: true }, "revoked username");
         var flow = Encoding.UTF8.GetBytes("{\"action\":\"INIT\",\"data\":{\"selected\":false}}");
         var time = DateTimeOffset.FromUnixTimeSeconds(1726170122);
         var signedFlow = Encoding.UTF8.GetBytes("1726170122.").Concat(flow).ToArray();

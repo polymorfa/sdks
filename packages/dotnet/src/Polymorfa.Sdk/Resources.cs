@@ -80,6 +80,28 @@ public sealed class Profile : Resource
     public Task<ApiResponse<SuccessResponse>> SetStatusAsync(string connection, SetProfileStatusRequest body, RequestOptions? options = null) => Put<SuccessResponse>(Path(connection) + "/status", body, options);
     public Task<ApiResponse<SuccessResponse>> SetPictureAsync(string connection, PictureRequest body, RequestOptions? options = null) => Put<SuccessResponse>(Path(connection) + "/picture", body, options);
     public Task<ApiResponse<SuccessResponse>> DeletePictureAsync(string connection, RequestOptions? options = null) => Delete<SuccessResponse>(Path(connection) + "/picture", options);
+    public Task<ApiResponse<SuccessEnvelope<OwnUsername>>> GetUsernameAsync(string connection, RequestOptions? options = null) => Get<SuccessEnvelope<OwnUsername>>(Path(connection) + "/username", options);
+    /// <summary>Ask whether a username is free. This does not reserve it.</summary>
+    public Task<ApiResponse<SuccessEnvelope<UsernameAvailability>>> CheckUsernameAsync(string connection, string username, RequestOptions? options = null)
+    {
+        UsernameValidation.Username(username, "username");
+        return Get<SuccessEnvelope<UsernameAvailability>>(Path(connection) + "/username/availability", options, new { username });
+    }
+    /// <summary>Set the username. WhatsApp limits how often it can change.</summary>
+    public Task<ApiResponse<SuccessResponse>> SetUsernameAsync(string connection, SetProfileUsernameRequest body, RequestOptions? options = null)
+    {
+        UsernameValidation.Username(body.Username, "username");
+        return Put<SuccessResponse>(Path(connection) + "/username", body, options);
+    }
+    /// <summary>Remove the username. WhatsApp removes its key too.</summary>
+    public Task<ApiResponse<SuccessResponse>> DeleteUsernameAsync(string connection, RequestOptions? options = null) => Delete<SuccessResponse>(Path(connection) + "/username", options);
+    /// <summary>People then need this key to start a chat by username. Store it: the API never returns it.</summary>
+    public Task<ApiResponse<SuccessResponse>> SetUsernameKeyAsync(string connection, SetProfileUsernameKeyRequest body, RequestOptions? options = null)
+    {
+        UsernameValidation.Key(body.Key, "key");
+        return Put<SuccessResponse>(Path(connection) + "/username/key", body, options);
+    }
+    public Task<ApiResponse<SuccessResponse>> DeleteUsernameKeyAsync(string connection, RequestOptions? options = null) => Delete<SuccessResponse>(Path(connection) + "/username/key", options);
 }
 public sealed class Presence : Resource
 {

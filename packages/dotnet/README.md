@@ -301,6 +301,39 @@ chat ID, a business-scoped user ID or a username.
 `Chats` lists conversations, edits and deletes messages, and reads history.
 Message history needs hosted message storage on the Connection.
 
+### Usernames
+
+```csharp
+await messaging.Messages.SendAsync("support", new SendMessageRequest(
+    new ConversationReference(Username: "example", UsernameKey: "AB12CD"),
+    new TextContent("Hello")));
+```
+
+`Username` works on Linked Devices Connections with usernames turned on. Send
+`UsernameKey` only when the person protects their username with a key: 4 digits,
+or 6 uppercase letters and digits. A username can move to another person, so
+store the `id` from the response and use it for later messages.
+
+Manage the Connection's own username through `Profile`:
+
+```csharp
+var check = await messaging.Profile.CheckUsernameAsync("support", "acme");
+if (check.Data.Data.Available)
+    await messaging.Profile.SetUsernameAsync("support", new("acme"));
+await messaging.Profile.SetUsernameKeyAsync("support", new("0042"));
+var own = await messaging.Profile.GetUsernameAsync("support");
+Console.WriteLine($"{own.Data.Data.Username} {own.Data.Data.HasKey}");
+```
+
+`DeleteUsernameKeyAsync` removes the key. `DeleteUsernameAsync` removes both.
+
+`Identities.ResolveAsync` finds the ID behind a username. A missing key returns
+`username_key_required`, and too many wrong keys return
+`username_key_rate_limited`. Stop trying when you see that code.
+
+A username key works like a password. `ToString` hides it. Do not log it or put
+it in an error report. The API never returns it, so store the key you set.
+
 ## Receive webhooks
 
 Verify the signature against the raw request body, then match the event type.

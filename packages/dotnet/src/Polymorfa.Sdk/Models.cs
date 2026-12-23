@@ -27,7 +27,15 @@ public sealed record PairCode(string Code);
 public sealed record QrCode(string? Qr, string? Event);
 public sealed record WhatsAppAccount(string? Id, string? Bsuid, string? Username, string? PhoneNumber, string PushName, string? BusinessName, string? PhonePlatform, string? AccountType, string? ProfilePicUrl);
 
-public sealed record ConversationReference(string? Id = null, string? PhoneNumber = null, string? Bsuid = null, string? Username = null, string? ParentBsuid = null);
+/// <summary>
+/// Who receives a message. <c>Username</c> on its own selects the person who has it now, on Linked Devices Connections.
+/// Beside <c>Id</c>, <c>PhoneNumber</c> or <c>Bsuid</c> it is informational. A username can change owner: store the <c>Id</c> from the response.
+/// </summary>
+/// <param name="UsernameKey">Key that protects the username: 4 digits, or 6 uppercase letters and digits.</param>
+public sealed record ConversationReference(string? Id = null, string? PhoneNumber = null, string? Bsuid = null, string? Username = null, string? ParentBsuid = null, string? UsernameKey = null)
+{
+    public override string ToString() => $"ConversationReference {{ Id = {Id}, PhoneNumber = {PhoneNumber}, Bsuid = {Bsuid}, Username = {Username}, ParentBsuid = {ParentBsuid}, UsernameKey = {(UsernameKey is null ? "" : "redacted")} }}";
+}
 public sealed record QuotedMessage(string Id, string? Type = null, string? Text = null);
 public sealed record SendMessageRequest(ConversationReference Conversation, MessageContent Content, string? Transport = null, bool? IsForwarded = null, IReadOnlyList<string>? Mentions = null, QuotedMessage? QuotedMessage = null);
 public abstract record MessageContent;
