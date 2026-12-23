@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "sourceAccepted": false,
+  "published": false,
+  "apiVersion": "2026-09-22",
+  "pendingSource": {
+    "repository": "polymorfa/polymorfa",
+    "commit": "3790eba20463d4faffea724716247fd79f7203a9",
+    "branch": "rajeh/usernames-send",
+    "basedOnMain": "83038782584fe52364eb1fdb053b51533fa62458",
+    "files": [
+      {
+        "path": "apps/api/docs/openapi.json",
+        "sha256": "2ed0de4820bc2a1de8e87dcf9279e4491abd1120b8612baf1fc3f17f4e806964"
+      }
+    ]
+  },
+  "scope": "WhatsApp usernames, from an API commit that is not on main yet. After it merges, run scripts/sync-contract.mjs with the merge commit, copy the methods below into the coverage manifests and delete this file.",
+  "counterparts": {
+    "getProfileUsername": {
+      "typescript": "MessagingClient.profile.getUsername",
+      "go": "MessagingClient.Profile.GetUsername",
+      "python": "AsyncMessagingClient.profile.get_username",
+      "php": "MessagingClient.profile.getUsername",
+      "dotnet": "MessagingClient.Profile.GetUsernameAsync",
+      "rust": "MessagingClient.profile.get_username"
+    },
+    "setProfileUsername": {
+      "typescript": "MessagingClient.profile.setUsername",
+      "go": "MessagingClient.Profile.SetUsername",
+      "python": "AsyncMessagingClient.profile.set_username",
+      "php": "MessagingClient.profile.setUsername",
+      "dotnet": "MessagingClient.Profile.SetUsernameAsync",
+      "rust": "MessagingClient.profile.set_username"
+    },
+    "deleteProfileUsername": {
+      "typescript": "MessagingClient.profile.deleteUsername",
+      "go": "MessagingClient.Profile.DeleteUsername",
+      "python": "AsyncMessagingClient.profile.delete_username",
+      "php": "MessagingClient.profile.deleteUsername",
+      "dotnet": "MessagingClient.Profile.DeleteUsernameAsync",
+      "rust": "MessagingClient.profile.delete_username"
+    },
+    "checkProfileUsername": {
+      "typescript": "MessagingClient.profile.checkUsername",
+      "go": "MessagingClient.Profile.CheckUsername",
+      "python": "AsyncMessagingClient.profile.check_username",
+      "php": "MessagingClient.profile.checkUsername",
+      "dotnet": "MessagingClient.Profile.CheckUsernameAsync",
+      "rust": "MessagingClient.profile.check_username"
+    },
+    "setProfileUsernameKey": {
+      "typescript": "MessagingClient.profile.setUsernameKey",
+      "go": "MessagingClient.Profile.SetUsernameKey",
+      "python": "AsyncMessagingClient.profile.set_username_key",
+      "php": "MessagingClient.profile.setUsernameKey",
+      "dotnet": "MessagingClient.Profile.SetUsernameKeyAsync",
+      "rust": "MessagingClient.profile.set_username_key"
+    },
+    "deleteProfileUsernameKey": {
+      "typescript": "MessagingClient.profile.deleteUsernameKey",
+      "go": "MessagingClient.Profile.DeleteUsernameKey",
+      "python": "AsyncMessagingClient.profile.delete_username_key",
+      "php": "MessagingClient.profile.deleteUsernameKey",
+      "dotnet": "MessagingClient.Profile.DeleteUsernameKeyAsync",
+      "rust": "MessagingClient.profile.delete_username_key"
+    }
+  },
+  "errorCodes": [
+    "username_not_available",
+    "username_change_limit",
+    "username_change_blocked",
+    "username_not_found",
+    "username_key_required",
+    "username_key_rate_limited"
+  ],
+  "paths": {
+    "/messaging/{connection}/profile/username": {
+      "get": {
+        "operationId": "getProfileUsername",
+        "tags": ["Profile"],
+        "summary": "Get the connection's own username",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-required-scope": "profile:read",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "connection",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Username, its state and whether a key protects it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetProfileUsernameResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-protocols": ["Linked Device API"],
+        "description": "**Protocols:** Linked Device API\n\n**Required scope:** `profile:read`"
+      },
+      "put": {
+        "operationId": "setProfileUsername",
+        "tags": ["Profile"],
+        "summary": "Set or change the connection's username",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-required-scope": "profile:write",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "connection",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetProfileUsernameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Username updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-protocols": ["Linked Device API"],
+        "description": "**Protocols:** Linked Device API\n\n**Required scope:** `profile:write`"
+      },
+      "delete": {
+        "operationId": "deleteProfileUsername",
+        "tags": ["Profile"],
+        "summary": "Remove the connection's username",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-required-scope": "profile:write",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "connection",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Username removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-protocols": ["Linked Device API"],
+        "description": "**Protocols:** Linked Device API\n\n**Required scope:** `profile:write`"
+      }
+    },
+    "/messaging/{connection}/profile/username/availability": {
+      "get": {
+        "operationId": "checkProfileUsername",
+        "tags": ["Profile"],
+        "summary": "Check whether the connection can use a username",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-required-scope": "profile:read",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "connection",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 35
+            },
+            "required": true,
+            "name": "username",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Availability and suggested alternatives",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckProfileUsernameResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-protocols": ["Linked Device API"],
+        "description": "**Protocols:** Linked Device API\n\n**Required scope:** `profile:read`"
+      }
+    },
+    "/messaging/{connection}/profile/username/key": {
+      "put": {
+        "operationId": "setProfileUsernameKey",
+        "tags": ["Profile"],
+        "summary": "Set the key people need to find the connection by username",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-required-scope": "profile:write",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "connection",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetProfileUsernameKeyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Username key updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-protocols": ["Linked Device API"],
+        "description": "**Protocols:** Linked Device API\n\n**Required scope:** `profile:write`"
+      },
+      "delete": {
+        "operationId": "deleteProfileUsernameKey",
+        "tags": ["Profile"],
+        "summary": "Remove the connection's username key",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-required-scope": "profile:write",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "connection",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Username key removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-protocols": ["Linked Device API"],
+        "description": "**Protocols:** Linked Device API\n\n**Required scope:** `profile:write`"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ContactUsernameUpdatedPayload": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "description": "Opaque Polymorfa resource ID. Keep this value as a string.",
+            "example": "739182640518203"
+          },
+          "bsuid": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string",
+            "nullable": true,
+            "description": "The new username, or `null` when the person removed it."
+          }
+        },
+        "required": ["id", "username"]
+      },
+      "ContactUsernameUpdatedEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique event identifier",
+            "example": "0190f2a4-6c1e-7b9d-9f3a-2e8c4d5b6a71"
+          },
+          "connection": {
+            "type": "string",
+            "description": "Connection that produced this event",
+            "example": "739182640518203"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "Integrator reference from the QuickLink that created this connection. Included on connection lifecycle events when supplied."
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "ISO 8601 timestamp",
+            "example": "2026-10-19T14:03:22.000Z"
+          },
+          "event": {
+            "type": "string",
+            "enum": ["contact.username_updated"],
+            "description": "Event type"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/ContactUsernameUpdatedPayload"
+          }
+        },
+        "required": ["id", "connection", "timestamp", "event", "payload"]
+      },
+      "OwnUsername": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true,
+            "description": "Username state reported by WhatsApp, such as `ACTIVE` or `RESERVED`. Null without a username."
+          },
+          "hasKey": {
+            "type": "boolean",
+            "description": "Whether people need a username key to find this connection. The key itself is never returned."
+          }
+        },
+        "required": ["username", "state", "hasKey"]
+      },
+      "ProfileUsernameUpdatedPayload": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OwnUsername"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "revoked": {
+                "type": "boolean",
+                "description": "Whether WhatsApp took the username away."
+              }
+            },
+            "required": ["revoked"]
+          }
+        ]
+      },
+      "ProfileUsernameUpdatedEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique event identifier",
+            "example": "0190f2a4-6c1e-7b9d-9f3a-2e8c4d5b6a71"
+          },
+          "connection": {
+            "type": "string",
+            "description": "Connection that produced this event",
+            "example": "739182640518203"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "Integrator reference from the QuickLink that created this connection. Included on connection lifecycle events when supplied."
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "ISO 8601 timestamp",
+            "example": "2026-10-19T14:03:22.000Z"
+          },
+          "event": {
+            "type": "string",
+            "enum": ["profile.username_updated"],
+            "description": "Event type"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/ProfileUsernameUpdatedPayload"
+          }
+        },
+        "required": ["id", "connection", "timestamp", "event", "payload"]
+      },
+      "ConversationReference": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "description": "Opaque Polymorfa resource ID. Keep this value as a string.",
+            "example": "739182640518203"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "pattern": "^\\+[1-9]\\d{1,14}$",
+            "description": "International phone number to look up, including + and the country code. WhatsApp determines the recipient account."
+          },
+          "bsuid": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}\\.[A-Za-z0-9]{1,128}$"
+          },
+          "username": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "WhatsApp username, 3 to 35 characters. On its own it selects the person who has this username now, on Linked Devices connections only. Next to id, phoneNumber or bsuid it is informational. Usernames change; store the id from the response."
+          },
+          "usernameKey": {
+            "type": "string",
+            "pattern": "^(?:\\d{4}|[A-Z0-9]{6})$",
+            "description": "Key that protects the username: 4 digits, or 6 uppercase letters and digits. Valid only with username. Polymorfa uses it for this lookup and does not store or return it."
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": ["id"]
+          },
+          {
+            "required": ["phoneNumber"]
+          },
+          {
+            "required": ["bsuid"]
+          },
+          {
+            "required": ["username"]
+          }
+        ]
+      },
+      "ProfileData": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "profilePicUrl": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string",
+            "description": "The connection's own WhatsApp username, when it has one."
+          },
+          "phonePlatform": {
+            "type": "string",
+            "enum": ["android", "ios", "meta_cloud", "unknown"],
+            "description": "Where the account's primary WhatsApp client runs.",
+            "x-enumDescriptions": {
+              "android": "WhatsApp or WhatsApp Business on an Android phone.",
+              "ios": "WhatsApp or WhatsApp Business on an iPhone.",
+              "meta_cloud": "Meta hosts the connection through Cloud API.",
+              "unknown": "The phone has not reported a recognized platform."
+            }
+          },
+          "accountType": {
+            "type": "string",
+            "enum": [
+              "whatsapp_app",
+              "business_app",
+              "meta_cloud",
+              "meta_coexistence"
+            ],
+            "description": "How the account uses WhatsApp.",
+            "x-enumDescriptions": {
+              "whatsapp_app": "WhatsApp app, connected as a linked device.",
+              "business_app": "WhatsApp Business app, connected as a linked device.",
+              "meta_cloud": "Meta Cloud API.",
+              "meta_coexistence": "Meta Cloud API, with the WhatsApp Business app still active on the phone."
+            }
+          }
+        },
+        "required": ["name", "status"]
+      },
+      "GetProfileUsernameResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [true]
+          },
+          "data": {
+            "$ref": "#/components/schemas/OwnUsername"
+          }
+        },
+        "required": ["success", "data"]
+      },
+      "UsernameAvailability": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Available alternatives suggested by WhatsApp."
+          }
+        },
+        "required": ["available", "suggestions"]
+      },
+      "CheckProfileUsernameResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [true]
+          },
+          "data": {
+            "$ref": "#/components/schemas/UsernameAvailability"
+          }
+        },
+        "required": ["success", "data"]
+      },
+      "SetProfileUsernameRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 35
+          }
+        },
+        "required": ["username"],
+        "additionalProperties": false
+      },
+      "SetProfileUsernameKeyRequest": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^(?:\\d{4}|[A-Z0-9]{6})$",
+            "description": "Username key: 4 digits, or 6 uppercase letters and digits. It is sent to WhatsApp and cannot be read back.",
+            "writeOnly": true
+          }
+        },
+        "required": ["key"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
