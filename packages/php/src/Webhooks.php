@@ -15,7 +15,7 @@ final class Webhooks
         'campaign.recipient_failed', 'campaign.recipient_link_opened', 'campaign.recipient_read', 'campaign.recipient_replied',
         'campaign.recipient_sent', 'campaign.recipient_skipped', 'campaign.rescheduled', 'campaign.resumed', 'campaign.stopped',
         'campaign.throttled', 'chat.archive', 'chat.clear', 'chat.delete', 'chat.mute', 'chat.read', 'command.result',
-        'contact.opted_in', 'contact.opted_out', 'contact.sync', 'contact.update', 'customer.archived', 'customer.archiving',
+        'contact.opted_in', 'contact.opted_out', 'contact.sync', 'contact.update', 'contact.username_updated', 'profile.username_updated', 'customer.archived', 'customer.archiving',
         'customer.created', 'customer.enabled', 'customer.connection.attached', 'customer.connection.disconnected', 'customer.connection.transferred',
         'customer.pairing_link.connected', 'customer.pairing_link.created', 'customer.pairing_link.expired', 'customer.pairing_link.failed',
         'customer.pairing_link.opened', 'customer.pairing_link.revoked', 'customer.restored', 'customer.updated', 'group.participant',

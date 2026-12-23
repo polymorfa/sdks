@@ -48,8 +48,8 @@ final class HttpTransport
     public function openStream(
         string $method,
         string $path,
-        array $query = [],
-        mixed $body = null,
+        #[\SensitiveParameter] array $query = [],
+        #[\SensitiveParameter] mixed $body = null,
         ?RequestOptions $options = null,
         string $accept = 'application/json',
         ?float $readTimeout = null,
@@ -184,8 +184,8 @@ final class HttpTransport
     public function request(
         string $method,
         string $path,
-        array $query = [],
-        mixed $body = null,
+        #[\SensitiveParameter] array $query = [],
+        #[\SensitiveParameter] mixed $body = null,
         ?RequestOptions $options = null
     ): ApiResponse {
         /** @var ApiResponse<array<string,mixed>|null> */
@@ -211,7 +211,7 @@ final class HttpTransport
     /** @param array<string,mixed> $query
      * @param 'platform'|'messaging'|null $service
      * @return ApiResponse<mixed> */
-    private function decodeJsonResponse(string $method, string $path, array $query, mixed $body, ?RequestOptions $options, bool $objectOnly, bool $associative = true, ?string $service = null): ApiResponse
+    private function decodeJsonResponse(string $method, string $path, #[\SensitiveParameter] array $query, #[\SensitiveParameter] mixed $body, ?RequestOptions $options, bool $objectOnly, bool $associative = true, ?string $service = null): ApiResponse
     {
         [$response, $metadata] = $this->openStream($method, $path, $query, $body, $options, service: $service);
         try {
@@ -387,7 +387,7 @@ final class HttpTransport
         if (is_array($value)) {
             foreach ($value as $key => $child) {
                 $normalized = strtolower((string) preg_replace('/[^a-z0-9]/i', '', (string) $key));
-                $value[$key] = in_array($normalized, ['authorization','apikey','projecttoken','clienttoken','credential','token','secret'], true) ? '[REDACTED]' : self::redactError($child);
+                $value[$key] = in_array($normalized, ['authorization','apikey','projecttoken','clienttoken','credential','token','secret','usernamekey'], true) ? '[REDACTED]' : self::redactError($child);
             }
         }
         return $value;

@@ -16,6 +16,8 @@ $cases = [
  ['sticker.update',['kind' => 'favorite','timestamp' => 1,'fileSha256' => 'hash','favorite' => true,'stickerType' => 'future_type']],
  ['marketing.onboarding_updated',['kind' => 'terms_signed','wabaId' => 'w','metaEvent' => 'MM_LITE_TERMS_SIGNED']],
  ['contact.marketing_preference_updated',['waId' => 'opaque','preference' => 'stop','category' => 'marketing_messages']],
+ ['contact.username_updated',['id' => '42','bsuid' => '42','username' => 'example']],['contact.username_updated',['id' => '42','username' => null]],
+ ['profile.username_updated',['username' => 'acme','state' => 'ACTIVE','hasKey' => true,'revoked' => false]],['profile.username_updated',['username' => null,'state' => null,'hasKey' => false,'revoked' => true]],
  ['message.received',$linked],['message.received',$cloud],['message.reaction',$linked],
  ['message.ack',['messages' => [['id' => 'message','whatsapp_ids' => ['official_api' => 'wamid.fixture']]],'conversation' => $identity,'type' => 'delivered','timestamp' => 1,'pricing' => ['category' => 'utility','type' => 'free_customer_service']]],
  ['message.vote',['conversation' => $identity,'pollMessageId' => 'message','voter' => $identity,'selectedHashes' => ['hash'],'timestamp' => 1]],
