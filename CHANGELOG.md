@@ -3,6 +3,31 @@
 This file covers every SDK in this repository. A version applies to all
 packages unless an entry names one.
 
+## Unreleased
+
+WhatsApp usernames, in every SDK. They work on Linked Devices Connections with
+usernames turned on.
+
+- `profile` reads, sets, checks and deletes the Connection's own username, and
+  sets and deletes its key. The profile includes `username`.
+- Sending, reactions, seen, typing and starring accept a conversation with only
+  `username`, plus `usernameKey` when the username has a key.
+- `identities.resolve` accepts keys with 6 uppercase letters and digits. It
+  refuses a username or key with the wrong format before the request.
+- New webhook events: `contact.username_updated` and `profile.username_updated`.
+- New error codes: `username_not_available`, `username_change_limit`,
+  `username_change_blocked`, `username_not_found`, `username_key_required` and
+  `username_key_rate_limited`.
+- Username keys are hidden in errors, and in printed values where the language allows it.
+
+### Breaking changes
+
+- Rust: `ConversationReference` has a new `username_key` field, and the `key` of
+  `ResolveIdentityParams::Username` is a `UsernameKey`. Add
+  `..Default::default()` to struct literals and `.into()` to string keys.
+- Rust: an empty conversation now fails with `ErrorKind::Validation` and
+  `invalid_parameter` instead of a configuration error.
+
 ## 0.4.0
 
 ### Breaking changes
