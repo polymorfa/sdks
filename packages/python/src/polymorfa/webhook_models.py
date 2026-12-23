@@ -360,6 +360,24 @@ class ContactMarketingPreferencePayload(TypedDict):
     phoneNumberId: NotRequired[str]
 
 
+class ContactUsernameUpdatedPayload(TypedDict):
+    """``username`` is None when the person removed it. Key contacts on ``id``."""
+
+    id: str
+    bsuid: NotRequired[str]
+    phoneNumber: NotRequired[str]
+    username: str | None
+
+
+class ProfileUsernameUpdatedPayload(TypedDict):
+    """A change to the Connection's own username. It never contains the key."""
+
+    username: str | None
+    state: str | None
+    hasKey: bool
+    revoked: bool
+
+
 class ContactUpdatePayload(TypedDict):
     identityChange: NotRequired[ContactIdentityChange]
     parentBsuid: NotRequired[str]

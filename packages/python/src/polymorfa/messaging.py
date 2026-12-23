@@ -66,6 +66,7 @@ from .models import (
     MessageResponse,
     MessagingMediaInfo,
     OperationAccepted,
+    OwnUsername,
     PairCode,
     PairCodeResult,
     PictureSource,
@@ -89,12 +90,14 @@ from .models import (
     Success,
     Typing,
     UpdateCallSettings,
+    UsernameAvailability,
     Webhook,
     WebhookCreate,
     WebhookUpdate,
 )
 from .quicklink_models import Availability
 from .transport import ApiResponse, JsonObject, QueryValue, RequestOptions, Transport
+from .usernames import validate_conversation, validate_username, validate_username_key
 from .voip_models import (
     CallCheck,
     CallCheckRequest,
@@ -169,6 +172,7 @@ class Messages(Resource):
         content = body.get("content")
         from .interactive import validate_interactive
 
+        validate_conversation(body)
         validate_interactive(content)
         if isinstance(content, dict) and "sticker" in content:
             from .direct_media import validate_sticker_content
@@ -191,6 +195,7 @@ class Messages(Resource):
     async def react(
         self, connection: str, body: Reaction, *, options: RequestOptions = O
     ) -> ApiResponse[Envelope[MessageReceipt]]:
+        validate_conversation(body)
         return await self._request(
             "POST",
             f"/messaging/{segment(connection)}/messages/react",
@@ -201,6 +206,7 @@ class Messages(Resource):
     async def mark_seen(
         self, connection: str, body: Seen, *, options: RequestOptions = O
     ) -> ApiResponse[Envelope[StatusResult]]:
+        validate_conversation(body)
         return await self._request(
             "POST", f"/messaging/{segment(connection)}/messages/seen", body=body, options=options
         )
@@ -208,6 +214,7 @@ class Messages(Resource):
     async def set_typing(
         self, connection: str, body: Typing, *, options: RequestOptions = O
     ) -> ApiResponse[Envelope[StatusResult]]:
+        validate_conversation(body)
         return await self._request(
             "POST", f"/messaging/{segment(connection)}/messages/typing", body=body, options=options
         )
@@ -215,6 +222,7 @@ class Messages(Resource):
     async def star(
         self, connection: str, body: Star, *, options: RequestOptions = O
     ) -> ApiResponse[Envelope[StarResult]]:
+        validate_conversation(body)
         return await self._request(
             "POST", f"/messaging/{segment(connection)}/messages/star", body=body, options=options
         )
@@ -768,6 +776,58 @@ class Profiles(Resource):
         return await self._request(
             "DELETE", f"/messaging/{segment(connection)}/profile/picture", options=options
         )
+
+    async def get_username(
+        self, connection: str, *, options: RequestOptions = O
+    ) -> ApiResponse[Envelope[OwnUsername]]:
+        """Read the Connection's own username and whether a key protects it."""
+        return await self._request("GET", self._username(connection), options=options)
+
+    async def check_username(
+        self, connection: str, username: str, *, options: RequestOptions = O
+    ) -> ApiResponse[Envelope[UsernameAvailability]]:
+        """Check whether the Connection can use a username."""
+        validate_username(username, "username")
+        return await self._request(
+            "GET",
+            self._username(connection) + "/availability",
+            query={"username": username},
+            options=options,
+        )
+
+    async def set_username(
+        self, connection: str, username: str, *, options: RequestOptions = O
+    ) -> ApiResponse[Success]:
+        validate_username(username, "username")
+        return await self._request(
+            "PUT", self._username(connection), body={"username": username}, options=options
+        )
+
+    async def delete_username(
+        self, connection: str, *, options: RequestOptions = O
+    ) -> ApiResponse[Success]:
+        return await self._request("DELETE", self._username(connection), options=options)
+
+    async def set_username_key(
+        self, connection: str, key: str, *, options: RequestOptions = O
+    ) -> ApiResponse[Success]:
+        """Set the key people need to find the Connection by username.
+
+        Keep your own copy: no method returns it.
+        """
+        validate_username_key(key, "key")
+        return await self._request(
+            "PUT", self._username(connection) + "/key", body={"key": key}, options=options
+        )
+
+    async def delete_username_key(
+        self, connection: str, *, options: RequestOptions = O
+    ) -> ApiResponse[Success]:
+        return await self._request("DELETE", self._username(connection) + "/key", options=options)
+
+    @staticmethod
+    def _username(connection: str) -> str:
+        return f"/messaging/{segment(connection)}/profile/username"
 
 
 class Presence(Resource):

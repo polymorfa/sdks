@@ -237,6 +237,18 @@ def is_event(
 ) -> TypeGuard[TypedWebhookEvent[Literal["contact.sync"], m.ContactsSyncPayload]]: ...
 @overload
 def is_event(
+    event: TypedWebhookEvent[str, object], event_type: Literal["contact.username_updated"]
+) -> TypeGuard[
+    TypedWebhookEvent[Literal["contact.username_updated"], m.ContactUsernameUpdatedPayload]
+]: ...
+@overload
+def is_event(
+    event: TypedWebhookEvent[str, object], event_type: Literal["profile.username_updated"]
+) -> TypeGuard[
+    TypedWebhookEvent[Literal["profile.username_updated"], m.ProfileUsernameUpdatedPayload]
+]: ...
+@overload
+def is_event(
     event: TypedWebhookEvent[str, object], event_type: Literal["contact.update"]
 ) -> TypeGuard[TypedWebhookEvent[Literal["contact.update"], m.ContactUpdatePayload]]: ...
 @overload

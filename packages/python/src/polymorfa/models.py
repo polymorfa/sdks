@@ -308,10 +308,24 @@ class Profile(TypedDict):
     name: str
     status: str
     profilePicUrl: NotRequired[str]
+    username: NotRequired[str]
     phonePlatform: NotRequired[Literal["android", "ios", "meta_cloud", "unknown"]]
     accountType: NotRequired[
         Literal["whatsapp_app", "business_app", "meta_cloud", "meta_coexistence"]
     ]
+
+
+class OwnUsername(TypedDict):
+    """The Connection's own username. The key is never returned."""
+
+    username: str | None
+    state: str | None
+    hasKey: bool
+
+
+class UsernameAvailability(TypedDict):
+    available: bool
+    suggestions: list[str]
 
 
 class ConversationIdentity(TypedDict):

@@ -19,6 +19,7 @@ from .models import (
     Success,
 )
 from .transport import ApiResponse, RequestOptions
+from .usernames import validate_username, validate_username_key
 
 
 class Identities(Resource):
@@ -29,6 +30,10 @@ class Identities(Resource):
             "usernameKey" in params and "username" not in params
         ):
             raise ValidationError("Choose one identity selector.", code="invalid_request")
+        if "username" in params:
+            validate_username(params["username"], "username")
+        if "usernameKey" in params:
+            validate_username_key(params["usernameKey"], "usernameKey")
         return await self._request(
             "GET",
             "/messaging/" + segment(connection) + "/identities/resolve",

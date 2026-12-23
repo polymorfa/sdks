@@ -351,7 +351,7 @@ def test_static_empty_targets_wrong_types_and_known_fields_are_rejected():
 from polymorfa.campaign_models import UpdateCampaign
 from polymorfa.models import Seen, Reaction, Star, Typing
 seen: Seen = {"conversation": {}, "id": "m"}
-reaction: Reaction = {"conversation": {"username": "only"}, "id": "m", "reaction": "👍"}
+reaction: Reaction = {"conversation": {"usernameKey": "1234"}, "id": "m", "reaction": "👍"}
 star: Star = {"conversation": {"bsuid": 42}, "id": "m", "star": True}
 typing: Typing = {"conversation": {"phoneNumber": False}, "state": "typing"}
 update: UpdateCampaign = {"name": 42}
