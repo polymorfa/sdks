@@ -104,6 +104,10 @@ impl Error {
         self.inner.status = Some(status);
         self
     }
+    pub(crate) fn with_param(mut self, param: &str) -> Self {
+        self.inner.param = Some(param.into());
+        self
+    }
     pub(crate) fn with_local_details(mut self, details: serde_json::Value) -> Self {
         self.inner.details = Some(details);
         self
@@ -216,6 +220,12 @@ pub const POLYMORFA_ERROR_CODES: &[&str] = &[
     "sip_unavailable",
     "provider_credential_invalid",
     "provider_unavailable",
+    "username_change_blocked",
+    "username_change_limit",
+    "username_key_rate_limited",
+    "username_key_required",
+    "username_not_available",
+    "username_not_found",
     "voice_asset_in_use",
     "voice_asset_revision_conflict",
     "voice_not_enabled",
@@ -308,6 +318,7 @@ fn redact_error(mut value: serde_json::Value) -> serde_json::Value {
                         | "credential"
                         | "token"
                         | "secret"
+                        | "usernamekey"
                 ) {
                     serde_json::Value::String("[REDACTED]".into())
                 } else {

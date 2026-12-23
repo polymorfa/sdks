@@ -60,6 +60,7 @@ pub mod templates;
 pub mod testing;
 pub mod transport;
 pub mod usage;
+pub mod usernames;
 pub mod voip;
 pub mod webhook_payloads;
 pub mod webhooks;

@@ -406,6 +406,8 @@ pub const KNOWN_EVENT_TYPES: &[&str] = &[
     "contact.opted_out",
     "contact.sync",
     "contact.update",
+    "contact.username_updated",
+    "profile.username_updated",
     "customer.archived",
     "customer.archiving",
     "customer.created",

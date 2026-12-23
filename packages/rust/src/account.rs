@@ -2,6 +2,7 @@
 use crate::{
     models::*,
     transport::{encode, HttpTransport},
+    usernames::{validate_key, validate_username, UsernameKey},
     ApiResponse, RequestOptions, Result,
 };
 use reqwest::Method;
@@ -230,6 +231,34 @@ pub struct ProfileData {
     pub profile_pic_url: Option<String>,
     pub phone_platform: Option<String>,
     pub account_type: Option<String>,
+    /// The Connection's own WhatsApp username, when it has one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+}
+/// The Connection's own username. The key itself is never returned.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct OwnUsername {
+    pub username: Option<String>,
+    /// State reported by WhatsApp, such as `ACTIVE` or `RESERVED`.
+    pub state: Option<String>,
+    /// Whether people need a username key to find this Connection.
+    pub has_key: bool,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct UsernameAvailability {
+    pub available: bool,
+    /// Available alternatives suggested by WhatsApp.
+    pub suggestions: Vec<String>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct SetProfileUsernameRequest {
+    /// 3 to 35 characters.
+    pub username: String,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct SetProfileUsernameKeyRequest {
+    pub key: UsernameKey,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct SetProfileNameRequest {
@@ -312,6 +341,102 @@ impl Profile<'_> {
             .request::<_, ()>(
                 Method::DELETE,
                 &path(connection, "profile/picture"),
+                &[],
+                None,
+                options,
+            )
+            .await
+    }
+    /// Read the Connection's own username.
+    pub async fn get_username(
+        &self,
+        connection: &str,
+        options: RequestOptions,
+    ) -> Result<ApiResponse<SuccessEnvelope<OwnUsername>>> {
+        self.0
+            .get(&path(connection, "profile/username"), options)
+            .await
+    }
+    /// Ask whether a username is free. This does not reserve it.
+    pub async fn check_username(
+        &self,
+        connection: &str,
+        username: &str,
+        options: RequestOptions,
+    ) -> Result<ApiResponse<SuccessEnvelope<UsernameAvailability>>> {
+        validate_username(username, "username")?;
+        self.0
+            .request::<_, ()>(
+                Method::GET,
+                &path(connection, "profile/username/availability"),
+                &[("username", username.to_owned())],
+                None,
+                options,
+            )
+            .await
+    }
+    /// Set the username. WhatsApp limits how often it can change.
+    pub async fn set_username(
+        &self,
+        connection: &str,
+        body: &SetProfileUsernameRequest,
+        options: RequestOptions,
+    ) -> Result<ApiResponse<SuccessResponse>> {
+        validate_username(&body.username, "username")?;
+        self.0
+            .request(
+                Method::PUT,
+                &path(connection, "profile/username"),
+                &[],
+                Some(body),
+                options,
+            )
+            .await
+    }
+    /// Remove the username. WhatsApp removes its key too.
+    pub async fn delete_username(
+        &self,
+        connection: &str,
+        options: RequestOptions,
+    ) -> Result<ApiResponse<SuccessResponse>> {
+        self.0
+            .request::<_, ()>(
+                Method::DELETE,
+                &path(connection, "profile/username"),
+                &[],
+                None,
+                options,
+            )
+            .await
+    }
+    /// People then need this key to start a chat by username. Store it: the API
+    /// never returns it.
+    pub async fn set_username_key(
+        &self,
+        connection: &str,
+        body: &SetProfileUsernameKeyRequest,
+        options: RequestOptions,
+    ) -> Result<ApiResponse<SuccessResponse>> {
+        validate_key(body.key.expose(), "key")?;
+        self.0
+            .request(
+                Method::PUT,
+                &path(connection, "profile/username/key"),
+                &[],
+                Some(body),
+                options,
+            )
+            .await
+    }
+    pub async fn delete_username_key(
+        &self,
+        connection: &str,
+        options: RequestOptions,
+    ) -> Result<ApiResponse<SuccessResponse>> {
+        self.0
+            .request::<_, ()>(
+                Method::DELETE,
+                &path(connection, "profile/username/key"),
                 &[],
                 None,
                 options,
@@ -581,7 +706,8 @@ pub enum ResolveIdentityParams {
     Id(String),
     Username {
         username: String,
-        key: Option<String>,
+        /// 4 digits, or 6 uppercase letters and digits.
+        key: Option<UsernameKey>,
     },
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -605,9 +731,11 @@ impl Identities<'_> {
             ResolveIdentityParams::PhoneNumber(v) => vec![("phoneNumber", v.clone())],
             ResolveIdentityParams::Id(v) => vec![("id", v.clone())],
             ResolveIdentityParams::Username { username, key } => {
+                validate_username(username, "username")?;
                 let mut q = vec![("username", username.clone())];
                 if let Some(key) = key {
-                    q.push(("usernameKey", key.clone()));
+                    validate_key(key.expose(), "usernameKey")?;
+                    q.push(("usernameKey", key.expose().to_owned()));
                 }
                 q
             }

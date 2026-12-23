@@ -245,8 +245,24 @@ pub struct ConversationReference {
     pub bsuid: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
+    /// Sent beside `username` when it is protected by a key.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub username_key: Option<crate::usernames::UsernameKey>,
 }
 impl ConversationReference {
+    /// Select the person who has this username now, on Linked Devices
+    /// Connections. A username can change owner: store the `id` from the response.
+    pub fn username(value: impl Into<String>) -> Self {
+        Self {
+            username: Some(value.into()),
+            ..Self::default()
+        }
+    }
+    /// Add the key that protects the username.
+    pub fn with_username_key(mut self, key: impl Into<crate::usernames::UsernameKey>) -> Self {
+        self.username_key = Some(key.into());
+        self
+    }
     pub fn id(value: impl Into<String>) -> Self {
         Self {
             id: Some(value.into()),
