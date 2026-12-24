@@ -90,7 +90,7 @@ response schema or that looks like a secret.
 
 ## What each generator proves
 
-Each generator pins the published `0.2.0` package and installs it from its
+Each generator pins the published `0.3.0` package and installs it from its
 public registry. Every program compiles, or passes the strictest standard type
 checker for the language, and is then run against a local recording server. The recorded method, path, query, body
 and idempotency key equal the case.
@@ -103,8 +103,8 @@ and idempotency key equal the case.
 {
   "language": "go",
   "package": "github.com/polymorfa/sdks/packages/go",
-  "version": "0.2.0",
-  "install": "go get github.com/polymorfa/sdks/packages/go@v0.2.0",
+  "version": "0.3.0",
+  "install": "go get github.com/polymorfa/sdks/packages/go",
   "examples": {
     "sendMessage": {
       "code": "package main\n…",

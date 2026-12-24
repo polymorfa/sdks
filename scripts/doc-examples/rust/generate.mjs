@@ -17,7 +17,7 @@ import { verify } from "./verify.mjs";
 const here = import.meta.dirname;
 const root = resolve(here, "../../..");
 const harness = resolve(here, "harness");
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 const target = resolve(root, "contracts/doc-examples/rust.json");
 const casesFile =
   process.env.DOC_EXAMPLES_CASES ??
@@ -137,7 +137,7 @@ const catalogue = (examples, omitted) => ({
   package: "polymorfa-sdk",
   version: VERSION,
   install: [
-    `cargo add polymorfa-sdk@${VERSION} serde_json futures-util base64`,
+    "cargo add polymorfa-sdk serde_json futures-util base64",
     "cargo add tokio --features macros,rt-multi-thread",
   ].join("\n"),
   examples: sorted(examples),

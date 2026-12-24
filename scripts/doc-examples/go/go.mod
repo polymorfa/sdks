@@ -15,7 +15,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.114.3 // indirect
 	github.com/aws/smithy-go v1.28.5 // indirect
 	github.com/coder/websocket v1.8.15 // indirect
-	github.com/polymorfa/sdks/packages/go v0.2.0 // indirect
+	github.com/polymorfa/sdks/packages/go v0.3.0 // indirect
 	golang.org/x/net v0.46.0 // indirect
 	golang.org/x/text v0.30.0 // indirect
 )

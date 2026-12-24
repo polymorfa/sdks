@@ -1,8 +1,8 @@
 {
   "language": "php",
   "package": "polymorfa/sdk",
-  "version": "0.2.0",
-  "install": "composer require polymorfa/sdk:^0.2.0",
+  "version": "0.3.0",
+  "install": "composer require polymorfa/sdk",
   "examples": {
     "acceptFeatureTerms": {
       "code": "<?php\n\ndeclare(strict_types=1);\n\nuse Polymorfa\\Client;\nuse Polymorfa\\Credential;\nuse Polymorfa\\PolymorfaException;\n\nrequire __DIR__ . '/vendor/autoload.php';\n\n$client = new Client(Credential::teamApiKey('{{POLYMORFA_API_KEY}}'), region: 'eu');\n\ntry {\n    $response = $client->featureTerms->accept('ban-credit-evidence-v1', [\n        'scope' => ['kind' => 'project', 'id' => '{{projectId}}'],\n        'version' => '{{termsVersion}}',\n        'textDigest' => '{{textDigest}}',\n        'locale' => 'en',\n    ]);\n\n    $featureTerms = $response->data;\n    echo \"ID: {$featureTerms['id']}\\n\";\n    echo \"Action: {$featureTerms['action']}\\n\";\n    echo \"Version: {$featureTerms['version']}\\n\";\n    echo 'Accepted at: ', $featureTerms['acceptedAt'] ?? 'none', \"\\n\";\n    echo 'Withdrawn at: ', $featureTerms['withdrawnAt'] ?? 'none', \"\\n\";\n} catch (PolymorfaException $error) {\n    fwrite(STDERR, \"{$error->getMessage()}\\n\");\n    fwrite(STDERR, \"HTTP status: {$error->status}, code: {$error->errorCode}\\n\");\n    fwrite(STDERR, \"Request ID: {$error->requestId}\\n\");\n    exit(1);\n}\n",

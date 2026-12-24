@@ -27,6 +27,10 @@ is already published.
 3. `publish.yml` checks, packs and publishes that commit. Nobody has to start or
    approve it, so push a tag only when the release is meant to go out.
 4. Raise the package versions, so later nightlies sort after the release.
+5. When all six registries serve the release, set its version in every
+   `scripts/doc-examples` generator, run them, and merge the result. The docs show
+   that version as the one their samples were tested with. Then run
+   `sync-sdk-examples.mjs` for the docs and the Console.
 
 The workflow stops before publishing when the commit is not in `main` or the tag
 differs from the package version. If a run fails partway, re-run its failed jobs.

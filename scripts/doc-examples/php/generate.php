@@ -13,7 +13,7 @@ use DocExamples\Types;
 
 require __DIR__ . '/vendor/autoload.php';
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 
 // Requests the published package sends differently. Any other difference fails the run.
 const KNOWN_DIFFERENCES = [
@@ -104,7 +104,7 @@ $document = [
     'language' => 'php',
     'package' => 'polymorfa/sdk',
     'version' => VERSION,
-    'install' => 'composer require polymorfa/sdk:^' . VERSION,
+    'install' => 'composer require polymorfa/sdk',
     'examples' => (object) $examples,
     'omitted' => (object) $omitted,
 ];

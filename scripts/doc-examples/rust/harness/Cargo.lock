@@ -744,9 +744,9 @@ checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "polymorfa-sdk"
-version = "0.2.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8a042a9d7d40f8b9ca0d892ad33df506a60fe1825b35c63d176dffde22335a9e"
+checksum = "f75ee6dc7531d4db2e296aa0766975c433a9eeacf440dca2f532d573408b6e73"
 dependencies = [
  "aes",
  "async-stream",
@@ -777,9 +777,9 @@ dependencies = [
 
 [[package]]
 name = "polymorfa-storage-core"
-version = "0.2.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d2893b8c9c05bdbea7fda9d8ec4fb13376e32fcb49383f361a15006efdc0fb2b"
+checksum = "74d5cf3c8cbc9f1dd0c25db19a771db6ea9c20a1ed66fd49e37bb5d2c1ec3268"
 dependencies = [
  "base64 0.22.1",
  "chrono",
