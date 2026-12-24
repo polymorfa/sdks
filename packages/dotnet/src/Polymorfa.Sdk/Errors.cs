@@ -33,7 +33,7 @@ public class PolymorfaException : Exception
                 foreach (var key in obj.Select(pair => pair.Key).ToArray())
                 {
                     var normalized = Regex.Replace(key.ToLowerInvariant(), "[^a-z0-9]", "");
-                    obj[key] = new[] { "authorization", "apikey", "projecttoken", "clienttoken", "credential", "token", "secret" }.Contains(normalized) ? JsonValue.Create("[REDACTED]") : Clean(obj[key]?.DeepClone());
+                    obj[key] = new[] { "authorization", "apikey", "projecttoken", "clienttoken", "credential", "token", "secret", "usernamekey" }.Contains(normalized) ? JsonValue.Create("[REDACTED]") : Clean(obj[key]?.DeepClone());
                 }
             }
             else if (node is JsonArray array) for (var i = 0; i < array.Count; i++) array[i] = Clean(array[i]?.DeepClone());

@@ -72,6 +72,13 @@ public sealed record GroupJoinRequest(string JoinRequestId, IdentityReference Us
 public sealed record GroupParticipantPayload(string Id, IReadOnlyList<IdentityReference>? Joined = null, IReadOnlyList<IdentityReference>? Left = null, IReadOnlyList<IdentityReference>? Promoted = null, IReadOnlyList<IdentityReference>? Demoted = null, string? Reason = null, string? InitiatedBy = null, string? RequestId = null, IReadOnlyList<FailedGroupParticipant>? FailedParticipants = null, IReadOnlyList<OfficialGroupError>? Errors = null, GroupJoinRequest? JoinRequest = null);
 public sealed record PresenceUpdatePayload(long ObservedAt, IdentityReference? From = null, IdentityReference? Sender = null, string? State = null, string? Media = null, bool? Unavailable = null, long? LastSeen = null);
 public sealed record ContactOptPayload(string Phone, string Source, string Keyword, string Connection, string? ProjectId = null);
+/// <summary>A person set, changed or removed their username.</summary>
+/// <param name="Id">The contact key. Another person can take a username.</param>
+/// <param name="Username">Null when the person removed it.</param>
+public sealed record ContactUsernameUpdatedPayload(string Id, string? Username, string? Bsuid = null, string? PhoneNumber = null);
+/// <summary>The Connection's own username changed. It never contains the key.</summary>
+/// <param name="Revoked">Whether WhatsApp took the username away.</param>
+public sealed record ProfileUsernameUpdatedPayload(string? Username, string? State, bool HasKey, bool Revoked);
 public sealed record ContactUpdatePayload(string Id, string? PhoneNumber = null, string? Bsuid = null, string? FullName = null, string? FirstName = null, string? PushName = null, string? OldPushName = null, string? BusinessName = null, string? OldBusinessName = null, string? PictureId = null, bool? PictureRemoved = null, string? Username = null, string? ParentBsuid = null, ContactIdentityChange? IdentityChange = null);
 public sealed record ChatArchivePayload(IdentityReference From, bool? Archive = null, bool? Pinned = null);
 public sealed record ChatMutePayload(IdentityReference From, bool Muted, long? MuteEndTimestamp = null);

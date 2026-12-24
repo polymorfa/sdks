@@ -264,6 +264,55 @@ while let Some(event) = events.try_next().await? {
 Some lists return a page with `next_cursor` instead. Pass that cursor in the next request.
 `raw_paginate` does the same for a raw route.
 
+## Usernames
+
+```rust,no_run
+# async fn run(client: &polymorfa_sdk::MessagingClient) -> polymorfa_sdk::Result<()> {
+use polymorfa_sdk::models::{ConversationReference, SendMessageRequest};
+
+let person = ConversationReference::username("example").with_username_key("AB12CD");
+client
+    .messages()
+    .send("support", &SendMessageRequest::text(person, "Hello"), Default::default())
+    .await?;
+# Ok(())
+# }
+```
+
+`username` works on Linked Devices Connections with usernames turned on. Send
+`username_key` only when the person protects their username with a key: 4
+digits, or 6 uppercase letters and digits. A username can move to another
+person, so store the `id` from the response and use it for later messages.
+
+Manage the Connection's own username through `profile()`:
+
+```rust,no_run
+# async fn run(client: &polymorfa_sdk::MessagingClient) -> polymorfa_sdk::Result<()> {
+use polymorfa_sdk::account::{SetProfileUsernameKeyRequest, SetProfileUsernameRequest};
+
+let profile = client.profile();
+let check = profile.check_username("support", "acme", Default::default()).await?;
+if check.data.data.available {
+    let body = SetProfileUsernameRequest { username: "acme".into() };
+    profile.set_username("support", &body, Default::default()).await?;
+}
+let body = SetProfileUsernameKeyRequest { key: "0042".into() };
+profile.set_username_key("support", &body, Default::default()).await?;
+# Ok(())
+# }
+```
+
+`get_username` reads the username and whether it has a key.
+`delete_username_key` removes the key. `delete_username` removes both.
+
+`identities().resolve` finds the ID behind a username. A missing key returns
+`username_key_required`, and too many wrong keys return
+`username_key_rate_limited`. Stop trying when you see that code.
+
+A username key works like a password. `UsernameKey` prints as redacted. Do not
+log it or put it in an error report. The API never returns it, so store the key
+you set.
+
 ## Webhooks
 
 Verify the exact bytes you received before you parse them. `construct_delivery` checks the

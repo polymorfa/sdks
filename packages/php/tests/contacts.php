@@ -5,7 +5,7 @@ declare(strict_types=1);
 $contact = ['id' => 'user_1','name' => 'Ada','pushName' => 'Ada','phoneNumber' => '+15551234567','bsuid' => '123'];
 $info = ['id' => 'user_1','status' => 'Available','pictureId' => 'p1','verifiedName' => 'Ada','devices' => [['id' => 'user_1','device' => 0]]];
 $business = ['id' => 'user_1','address' => 'Address','email' => 'ada@example.com','description' => 'Shop','websites' => [], 'coverPhotoId' => 'cover1','categories' => [['id' => '1','name' => 'Shop']],'options' => [],'hoursTimeZone' => 'UTC','hours' => []];
-$profile = ['name' => 'Ada','status' => 'Available','profilePicUrl' => 'https://example.com/picture'];
+$profile = ['name' => 'Ada','status' => 'Available','profilePicUrl' => 'https://example.com/picture','username' => 'acme'];
 $privacy = ['groupAdd' => 'contacts','lastSeen' => 'contacts','status' => 'contacts','profile' => 'contacts','readReceipts' => 'all','online' => 'match_last_seen','callAdd' => 'known','messages' => 'contacts','defense' => 'off','stickers' => 'contacts'];
 $label = ['id' => 'label1','name' => 'Inbox','color' => 1];
 $observation = ['policy' => 'cache','status' => 'fresh','labels' => [$label],'observedAt' => '2026-10-11T00:00:00Z'];

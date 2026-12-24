@@ -39,8 +39,8 @@ abstract class Resource
     protected function request(
         string $method,
         string $path,
-        mixed $body = null,
-        array $query = [],
+        #[\SensitiveParameter] mixed $body = null,
+        #[\SensitiveParameter] array $query = [],
         ?RequestOptions $options = null
     ): ApiResponse {
         $response = $this->transport->request($method, $path, $query, $body, $options);

@@ -352,6 +352,27 @@ type ContactOptPayload struct {
 	Connection string `json:"connection"`
 	ProjectID  string `json:"projectId,omitempty"`
 }
+
+// ContactUsernameUpdatedPayload reports that a person set, changed or removed
+// their username.
+type ContactUsernameUpdatedPayload struct {
+	webhookPayloadBase
+	// ID is the contact key. Another person can take a username.
+	ID          string `json:"id"`
+	BSUID       string `json:"bsuid,omitempty"`
+	PhoneNumber string `json:"phoneNumber,omitempty"`
+	// Username is nil when the person removed it.
+	Username *string `json:"username"`
+}
+
+// ProfileUsernameUpdatedPayload reports a change to the Connection's own
+// username. It never contains the key.
+type ProfileUsernameUpdatedPayload struct {
+	webhookPayloadBase
+	OwnUsername
+	// Revoked reports whether WhatsApp took the username away.
+	Revoked bool `json:"revoked"`
+}
 type ContactUpdatePayload struct {
 	IdentityChange *ContactIdentityChange `json:"identityChange,omitempty"`
 	ParentBSUID    string                 `json:"parentBsuid,omitempty"`
@@ -1131,6 +1152,10 @@ func (e WebhookEvent) TypedPayload() (KnownWebhookPayload, bool, error) {
 		v = &MarketingOnboardingUpdatedPayload{}
 	case "contact.marketing_preference_updated":
 		v = &ContactMarketingPreferencePayload{}
+	case "contact.username_updated":
+		v = &ContactUsernameUpdatedPayload{}
+	case "profile.username_updated":
+		v = &ProfileUsernameUpdatedPayload{}
 	case "contact.update":
 		v = &ContactUpdatePayload{}
 	case "chat.archive":

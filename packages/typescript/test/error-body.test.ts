@@ -220,7 +220,15 @@ describe("error codes", () => {
       "422 idempotency_conflict",
     );
     expect(replay.conversionDeduplication.responses["422"]).toBeDefined();
+    // Not on the API's main branch yet; see contracts/README.md.
+    const usernames = JSON.parse(
+      await readFile(
+        new URL("../../../contracts/usernames.candidate.json", import.meta.url),
+        "utf8",
+      ),
+    ) as { errorCodes: string[] };
     const published = new Set([
+      ...usernames.errorCodes,
       ...replay.errorCodes,
       ...round2.errorCodes,
       ...messaging.components.schemas.PublicError!.properties.error.properties

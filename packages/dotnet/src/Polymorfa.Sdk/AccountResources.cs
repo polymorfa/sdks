@@ -14,7 +14,10 @@ public sealed record MintClientTokenRequest(string EphemeralId, string? Connecti
 public sealed record ClientTokenValue(string Token, string ExpiresAt) { public override string ToString() => $"ClientTokenValue(redacted, expiresAt={ExpiresAt})"; }
 public sealed record ClientRules(string RecipientMode, string AllowedActions, int RateLimit, int MaxDaily, string AllowedOrigins, int ConversationTtlSeconds, int MaxConcurrency, int MaxSetupsPerMinute, string AllowedNumber, bool Enabled);
 public sealed record SetClientRulesRequest(string RecipientMode, bool Enabled, string? AllowedActions = null, int? RateLimit = null, int? MaxDaily = null, string? AllowedOrigins = null, int? ConversationTtlSeconds = null, int? MaxConcurrency = null, int? MaxSetupsPerMinute = null, string? AllowedNumber = null);
-public sealed record ResolveIdentityParameters(string? PhoneNumber = null, string? Id = null, string? Username = null, string? UsernameKey = null);
+public sealed record ResolveIdentityParameters(string? PhoneNumber = null, string? Id = null, string? Username = null, string? UsernameKey = null)
+{
+    public override string ToString() => $"ResolveIdentityParameters {{ PhoneNumber = {PhoneNumber}, Id = {Id}, Username = {Username}, UsernameKey = {(UsernameKey is null ? "" : "redacted")} }}";
+}
 public sealed record ResolveIdentityResult(string? Id = null, string? Bsuid = null, string? PhoneNumber = null, string? Username = null, bool? KeyRequired = null);
 public sealed record UserSecurityCode(string Id, string NumericCode, string QrCode, string? PhoneNumber = null, string? Username = null);
 
@@ -62,7 +65,11 @@ public sealed class ClientTokens : Resource
 public sealed class Identities : Resource
 {
     internal Identities(HttpTransport http) : base(http) { }
-    public Task<ApiResponse<SuccessEnvelope<ResolveIdentityResult>>> ResolveAsync(string connection, ResolveIdentityParameters parameters, RequestOptions? options = null) => Get<SuccessEnvelope<ResolveIdentityResult>>($"/messaging/{E(connection)}/identities/resolve", options, parameters);
+    public Task<ApiResponse<SuccessEnvelope<ResolveIdentityResult>>> ResolveAsync(string connection, ResolveIdentityParameters parameters, RequestOptions? options = null)
+    {
+        UsernameValidation.Lookup(parameters);
+        return Get<SuccessEnvelope<ResolveIdentityResult>>($"/messaging/{E(connection)}/identities/resolve", options, parameters);
+    }
 }
 public sealed class Users : Resource
 {

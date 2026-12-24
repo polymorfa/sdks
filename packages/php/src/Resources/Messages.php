@@ -8,6 +8,7 @@ use Polymorfa\ApiResponse;
 use Polymorfa\RequestOptions;
 use Polymorfa\Models;
 use Polymorfa\MessageModels;
+use Polymorfa\UsernameValidation;
 
 /**
  * @phpstan-import-type Success from Models
@@ -24,8 +25,9 @@ final class Messages extends Resource
  * @param MessageRequest $body
  *
  * @return ApiResponse<array{success:true,data:MessageResponse|Accepted}> */
-    public function send(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
+    public function send(string $connection, #[\SensitiveParameter] array $body, ?RequestOptions $options = null): ApiResponse
     {
+        UsernameValidation::conversation($body);
         [$body, $settings] = self::prepareDescriptors($body, $options ?? new RequestOptions());
         \Polymorfa\InteractiveMessageValidation::validate($body['content']);
         if (array_key_exists('requestPhoneNumber', $body['content'])) {
@@ -155,8 +157,9 @@ final class Messages extends Resource
  * @param array{conversation:Conversation,id:string,reaction:string,transport?:'auto'|'linked_devices'|'official_api'} $body
  *
  * @return ApiResponse<array{success:true,data:MessageReceipt|Accepted}> */
-    public function react(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
+    public function react(string $connection, #[\SensitiveParameter] array $body, ?RequestOptions $options = null): ApiResponse
     {
+        UsernameValidation::conversation($body);
         /** @var ApiResponse<array{success:true,data:MessageReceipt|Accepted}> */
         return $this->request(
             'POST',
@@ -170,8 +173,9 @@ final class Messages extends Resource
  * @param array{conversation:Conversation,id:string} $body
  *
  * @return ApiResponse<array{success:bool,data:array{status:string}|Accepted}> */
-    public function markSeen(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
+    public function markSeen(string $connection, #[\SensitiveParameter] array $body, ?RequestOptions $options = null): ApiResponse
     {
+        UsernameValidation::conversation($body);
         /** @var ApiResponse<array{success:bool,data:array{status:string}|Accepted}> */
         return $this->request('POST', '/messaging/' . self::segment($connection) . '/messages/seen', $body, options: $options);
     }
@@ -180,8 +184,9 @@ final class Messages extends Resource
  * @param array{conversation:Conversation,id?:string,state:'typing'|'recording'|'paused'} $body
  *
  * @return ApiResponse<array{success:bool,data:array{status:string}|Accepted}> */
-    public function setTyping(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
+    public function setTyping(string $connection, #[\SensitiveParameter] array $body, ?RequestOptions $options = null): ApiResponse
     {
+        UsernameValidation::conversation($body);
         /** @var ApiResponse<array{success:bool,data:array{status:string}|Accepted}> */
         return $this->request('POST', '/messaging/' . self::segment($connection) . '/messages/typing', $body, options: $options);
     }
@@ -190,8 +195,9 @@ final class Messages extends Resource
  * @param array{conversation:Conversation,id:string,star:bool} $body
  *
  * @return ApiResponse<array{success:bool,data:array{status:string}|Accepted}> */
-    public function star(string $connection, array $body, ?RequestOptions $options = null): ApiResponse
+    public function star(string $connection, #[\SensitiveParameter] array $body, ?RequestOptions $options = null): ApiResponse
     {
+        UsernameValidation::conversation($body);
         /** @var ApiResponse<array{success:bool,data:array{status:string}|Accepted}> */
         return $this->request('POST', '/messaging/' . self::segment($connection) . '/messages/star', $body, options: $options);
     }

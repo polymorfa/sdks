@@ -8,7 +8,7 @@ function redactErrorDetails(value: unknown): unknown {
     return Object.fromEntries(
       Object.entries(value).map(([key, child]) => [
         key,
-        /^(authorization|apikey|projecttoken|clienttoken|credential|token|secret)$/i.test(
+        /^(authorization|apikey|projecttoken|clienttoken|credential|token|secret|usernamekey)$/i.test(
           key.replace(/[^a-z0-9]/gi, ""),
         )
           ? "[REDACTED]"
@@ -125,6 +125,12 @@ export const POLYMORFA_ERROR_CODES = [
   "testing_simulator_unavailable",
   "unsupported_for_connection",
   "upstream_failure",
+  "username_change_blocked",
+  "username_change_limit",
+  "username_key_rate_limited",
+  "username_key_required",
+  "username_not_available",
+  "username_not_found",
   "voice_asset_in_use",
   "voice_asset_revision_conflict",
   "voice_not_enabled",

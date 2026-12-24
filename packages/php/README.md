@@ -259,9 +259,38 @@ $messaging->messages->markSeen('support', [
 
 Content can be text, an image, a video, a voice note, a file, a sticker, a location, a contact, a poll, products, buttons, a carousel, a list, a Flow, a template or a payment order. Some kinds work only on linked devices or only on the Official API. The API returns an error when the account cannot send one.
 
-A conversation is named by `id`, `phoneNumber` or `bsuid`.
+A conversation is named by `id`, `phoneNumber`, `bsuid` or `username`.
 
 `$messaging->stickers` lists saved stickers, changes favorites and recents, and asks the phone to upload a missing sticker again. `stickerPack` content sends a whole sticker pack.
+
+### Usernames
+
+```php
+$messaging->messages->send('support', [
+    'conversation' => ['username' => 'example', 'usernameKey' => 'AB12CD'],
+    'content' => ['text' => 'Hello'],
+]);
+```
+
+`username` works on Linked Devices Connections with usernames turned on. Send `usernameKey` only when the person protects their username with a key: 4 digits, or 6 uppercase letters and digits. A username can move to another person, so store the `id` from the response and use it for later messages.
+
+Manage the Connection's own username through `profile`:
+
+```php
+$check = $messaging->profile->checkUsername('support', 'acme');
+if ($check->data['data']['available']) {
+    $messaging->profile->setUsername('support', ['username' => 'acme']);
+}
+$messaging->profile->setUsernameKey('support', ['key' => '0042']);
+$own = $messaging->profile->getUsername('support');
+echo $own->data['data']['username'];
+```
+
+`deleteUsernameKey` removes the key. `deleteUsername` removes both.
+
+`identities->resolve` finds the ID behind a username. A missing key returns `username_key_required`, and too many wrong keys return `username_key_rate_limited`. Stop trying when you see that code.
+
+A username key works like a password. The SDK hides it in stack traces. Do not log it or put it in an error report. The API never returns it, so store the key you set.
 
 ### Chats and history
 

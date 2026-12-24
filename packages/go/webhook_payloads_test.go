@@ -54,6 +54,8 @@ func TestKnownWebhookPayloadFamilies(t *testing.T) {
 		{"contact.sync", "ContactsSyncPayload", `{"kind":"contacts","value":{"future":[1,2]}}`, "value.future"},
 		{"marketing.onboarding_updated", "MarketingOnboardingUpdatedPayload", `{"kind":"terms_signed","wabaId":"w","metaEvent":"MM_LITE_TERMS_SIGNED"}`, "wabaId"},
 		{"contact.marketing_preference_updated", "ContactMarketingPreferencePayload", `{"waId":"opaque","preference":"stop","category":"marketing_messages"}`, "waId"},
+		{"contact.username_updated", "ContactUsernameUpdatedPayload", `{"id":"x","phoneNumber":"+15551234567","username":null}`, "username"},
+		{"profile.username_updated", "ProfileUsernameUpdatedPayload", `{"username":"acme","state":"ACTIVE","hasKey":true,"revoked":false}`, "state"},
 		{"contact.update", "ContactUpdatePayload", `{"bsuid":"b","pictureRemoved":false}`, "pictureRemoved"},
 		{"customer.created customer.archived customer.restored", "CustomerEventPayload", `{"customerId":"c","actorKind":"project_token"}`, "actorKind"},
 		{"customer.archiving", "CustomerArchivingPayload", `{"customerId":"c","blockingConnectionCount":2}`, "blockingConnectionCount"},

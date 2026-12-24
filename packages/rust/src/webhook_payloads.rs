@@ -356,6 +356,29 @@ payload!(GroupParticipantPayload {id:String} {joined:Vec<ConversationIdentity>,l
 payload!(PresenceUpdatePayload {observed_at:u64} {from:ConversationIdentity,sender:ConversationIdentity,state:String,media:String,unavailable:bool,last_seen:u64});
 payload!(ContactOptPayload {phone:String,source:ContactOptSource,keyword:String,connection:String} {project_id:String});
 payload!(ContactUpdatePayload {id:String} {parent_bsuid:String,identity_change:crate::official_api::ContactIdentityChange,phone_number:String,bsuid:String,full_name:String,first_name:String,push_name:String,old_push_name:String,business_name:String,old_business_name:String,picture_id:String,picture_removed:bool,username:String});
+/// A person set, changed or removed their username.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ContactUsernameUpdatedPayload {
+    /// The contact key. Another person can take a username.
+    pub id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bsuid: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub phone_number: Option<String>,
+    /// `None` when the person removed it.
+    pub username: Option<String>,
+}
+/// The Connection's own username changed. It never contains the key.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProfileUsernameUpdatedPayload {
+    pub username: Option<String>,
+    pub state: Option<String>,
+    pub has_key: bool,
+    /// Whether WhatsApp took the username away.
+    pub revoked: bool,
+}
 payload!(ChatArchivePayload {from:ConversationIdentity} {archive:bool,pinned:bool});
 payload!(ChatMutePayload {from:ConversationIdentity,muted:bool} {mute_end_timestamp:u64});
 payload!(ChatReadPayload {from:ConversationIdentity,read:bool} {});
@@ -1026,6 +1049,10 @@ pub enum KnownWebhookPayload {
     ContactsSync(Box<ContactsSyncPayload>),
     #[serde(rename = "contact.update")]
     ContactUpdate(Box<ContactUpdatePayload>),
+    #[serde(rename = "contact.username_updated")]
+    ContactUsernameUpdated(Box<ContactUsernameUpdatedPayload>),
+    #[serde(rename = "profile.username_updated")]
+    ProfileUsernameUpdated(Box<ProfileUsernameUpdatedPayload>),
     #[serde(rename = "customer.archived")]
     CustomerArchived(Box<CustomerEventPayload>),
     #[serde(rename = "customer.archiving")]

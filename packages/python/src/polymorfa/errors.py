@@ -28,6 +28,7 @@ def redact_error(value: object) -> object:
                 "credential",
                 "token",
                 "secret",
+                "usernamekey",
             }
             else redact_error(child)
             for key, child in value.items()

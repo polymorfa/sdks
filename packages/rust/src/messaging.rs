@@ -1,6 +1,7 @@
 use crate::{
     models::*,
     transport::{encode, DownloadStream, HttpTransport},
+    usernames::validate_conversation,
     ApiResponse, ClientOptions, Credential, RequestOptions, Result,
 };
 use reqwest::Method;
@@ -329,12 +330,7 @@ impl Messages<'_> {
         mut options: RequestOptions,
     ) -> Result<ApiResponse<SuccessEnvelope<MessageResponse>>> {
         body.content.validate_interactive()?;
-        if body.conversation.id.is_none()
-            && body.conversation.phone_number.is_none()
-            && body.conversation.bsuid.is_none()
-        {
-            return Err(crate::transport::configuration("conversation"));
-        }
+        validate_conversation(&body.conversation)?;
         if let Some((descriptor, kind)) = body.content.descriptor_kind() {
             descriptor.validate(kind)?;
             if options.api_version.is_none() {
@@ -381,6 +377,7 @@ impl Messages<'_> {
         body: &SeenRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<SuccessEnvelope<StatusResult>>> {
+        validate_conversation(&body.conversation)?;
         self.0
             .request(
                 Method::POST,
@@ -397,6 +394,7 @@ impl Messages<'_> {
         body: &TypingRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<SuccessEnvelope<StatusResult>>> {
+        validate_conversation(&body.conversation)?;
         self.0
             .request(
                 Method::POST,
@@ -413,6 +411,7 @@ impl Messages<'_> {
         body: &ReactRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<SuccessEnvelope<MessageReceipt>>> {
+        validate_conversation(&body.conversation)?;
         self.0
             .request(
                 Method::POST,
@@ -429,6 +428,7 @@ impl Messages<'_> {
         body: &StarRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<SuccessEnvelope<StatusResult>>> {
+        validate_conversation(&body.conversation)?;
         self.0
             .request(
                 Method::POST,

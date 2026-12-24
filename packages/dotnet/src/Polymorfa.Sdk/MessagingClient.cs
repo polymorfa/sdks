@@ -74,7 +74,7 @@ public sealed class Messages
     public Task<ApiResponse<SuccessEnvelope<MessageResponse>>> SendAsync(string connection, SendMessageRequest body, RequestOptions? options = null)
     {
         InteractiveMessages.Validate(body.Content);
-        if (body.Conversation.Id is null && body.Conversation.PhoneNumber is null && body.Conversation.Bsuid is null && body.Conversation.Username is null) throw new PolymorfaValidationException("A conversation identifier is required.", "invalid_parameter");
+        UsernameValidation.Conversation(body.Conversation);
         var (media, kind) = body.Content switch
         {
             ImageContent c => (c.Image?.Descriptor, WhatsAppUploadMediaType.Image),
@@ -89,10 +89,26 @@ public sealed class Messages
         if (media is not null || body.Content is StickerPackContent { StickerPack.Descriptor: not null }) options = WhatsAppMediaResource.Version(options);
         return http.RequestAsync<SuccessEnvelope<MessageResponse>>(HttpMethod.Post, Path(connection, "send"), body, (options ?? new()).WithIdempotency());
     }
-    public Task<ApiResponse<SuccessEnvelope<StatusResult>>> MarkSeenAsync(string connection, SeenRequest body, RequestOptions? options = null) => http.RequestAsync<SuccessEnvelope<StatusResult>>(HttpMethod.Post, Path(connection, "seen"), body, options);
-    public Task<ApiResponse<SuccessEnvelope<StatusResult>>> SetTypingAsync(string connection, TypingRequest body, RequestOptions? options = null) => http.RequestAsync<SuccessEnvelope<StatusResult>>(HttpMethod.Post, Path(connection, "typing"), body, options);
-    public Task<ApiResponse<SuccessEnvelope<MessageReceipt>>> ReactAsync(string connection, ReactRequest body, RequestOptions? options = null) => http.RequestAsync<SuccessEnvelope<MessageReceipt>>(HttpMethod.Post, Path(connection, "react"), body, (options ?? new()).WithIdempotency());
-    public Task<ApiResponse<SuccessEnvelope<StatusResult>>> StarAsync(string connection, StarRequest body, RequestOptions? options = null) => http.RequestAsync<SuccessEnvelope<StatusResult>>(HttpMethod.Post, Path(connection, "star"), body, options);
+    public Task<ApiResponse<SuccessEnvelope<StatusResult>>> MarkSeenAsync(string connection, SeenRequest body, RequestOptions? options = null)
+    {
+        UsernameValidation.Conversation(body.Conversation);
+        return http.RequestAsync<SuccessEnvelope<StatusResult>>(HttpMethod.Post, Path(connection, "seen"), body, options);
+    }
+    public Task<ApiResponse<SuccessEnvelope<StatusResult>>> SetTypingAsync(string connection, TypingRequest body, RequestOptions? options = null)
+    {
+        UsernameValidation.Conversation(body.Conversation);
+        return http.RequestAsync<SuccessEnvelope<StatusResult>>(HttpMethod.Post, Path(connection, "typing"), body, options);
+    }
+    public Task<ApiResponse<SuccessEnvelope<MessageReceipt>>> ReactAsync(string connection, ReactRequest body, RequestOptions? options = null)
+    {
+        UsernameValidation.Conversation(body.Conversation);
+        return http.RequestAsync<SuccessEnvelope<MessageReceipt>>(HttpMethod.Post, Path(connection, "react"), body, (options ?? new()).WithIdempotency());
+    }
+    public Task<ApiResponse<SuccessEnvelope<StatusResult>>> StarAsync(string connection, StarRequest body, RequestOptions? options = null)
+    {
+        UsernameValidation.Conversation(body.Conversation);
+        return http.RequestAsync<SuccessEnvelope<StatusResult>>(HttpMethod.Post, Path(connection, "star"), body, options);
+    }
     public Task<ApiResponse<SuccessEnvelope<MessageOperation>>> OperationStatusAsync(string connection, string operationId, RequestOptions? options = null) { http.Credential.RequireServer(); return http.RequestAsync<SuccessEnvelope<MessageOperation>>(HttpMethod.Get, $"/messaging/{Uri.EscapeDataString(connection)}/operations/{Uri.EscapeDataString(operationId)}", null, options); }
 }
 /// <summary>Hosted links that pair a phone or an Official API number with a Connection.</summary>

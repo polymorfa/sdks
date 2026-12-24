@@ -7,6 +7,7 @@ import { validateStickerContent } from "../media/send-descriptor.js";
 import { validateInteractiveContent } from "../media/interactive-content.js";
 import { existingOptions } from "../campaign-existing-validation.js";
 import type { ApiResponse, RequestOptions } from "../transport/types.js";
+import { validateConversation } from "./username-validation.js";
 import type {
   ReactRequest,
   MessageOperationResponse,
@@ -116,6 +117,9 @@ export class MessagesResource {
     body: unknown,
     options: RequestOptions,
   ): Promise<ApiResponse<T>> {
+    validateConversation(
+      (body as { readonly conversation?: unknown } | null)?.conversation,
+    );
     return this.transport.request({
       method: "POST",
       path: `/messaging/${encodeURIComponent(connection)}/messages/${action}`,

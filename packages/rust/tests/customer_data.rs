@@ -347,6 +347,7 @@ async fn native_relay_direct_resume_refresh_multipart_and_redirect_do_not_leak_c
             phone_number: None,
             bsuid: None,
             username: None,
+            username_key: None,
         },
         "unused",
     );

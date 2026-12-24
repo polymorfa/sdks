@@ -15,6 +15,7 @@ checked by `node scripts/sync-contract.mjs --check`.
 | `functions/`                  | The Functions operations, pinned separately. Run `npm run check:functions`      |
 | `doc-examples/`               | A checked program for every operation. See [its README](doc-examples/README.md) |
 | `machine-credentials.v1.json` | Credential fixtures from the API. Run `npm run check:machine-credentials`       |
+| `usernames.candidate.json`    | WhatsApp username operations from an API commit that is not on `main` yet       |
 | Other `*.json` files          | Schemas and examples for one feature, read by that feature's tests              |
 
 `cloud-api-supplements.json` covers the typed Graph subset. Full Graph API
@@ -38,6 +39,18 @@ coverage is outside the ledger.
 A row is `covered`, `partial`, `missing` or `excluded`. Every row that is not
 covered states a reason. Exclude an operation only when an SDK credential cannot
 call it, or when another operation replaces it.
+
+## Usernames, until the API commit merges
+
+`usernames.candidate.json` holds the username operations, schemas, events and
+error codes that the pinned contract does not have. It is not an accepted
+contract and does not count as coverage. The TypeScript, Python and Rust tests read it
+beside the pinned files. When its commit is on the API's `main` branch:
+
+1. Move the pin with `scripts/sync-contract.mjs`.
+2. Copy the method names in `counterparts` into the coverage files.
+3. Add the doc examples for the six operations.
+4. Delete the file and the lines that read it in the tests.
 
 ## Release rules
 

@@ -53,6 +53,8 @@ public static partial class Webhooks
         "marketing.onboarding_updated" => Typed<MarketingOnboardingUpdatedPayload>(envelope),
         "contact.marketing_preference_updated" => Typed<ContactMarketingPreferencePayload>(envelope),
         "contact.update" => Typed<ContactUpdatePayload>(envelope),
+        "contact.username_updated" => Typed<ContactUsernameUpdatedPayload>(envelope),
+        "profile.username_updated" => Typed<ProfileUsernameUpdatedPayload>(envelope),
         "customer.created" or "customer.archived" or "customer.restored" => Typed<CustomerEventPayload>(envelope),
         "customer.updated" => Typed<CustomerUpdatedPayload>(envelope),
         "customer.enabled" => Typed<CustomerEnabledPayload>(envelope),

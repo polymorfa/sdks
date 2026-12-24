@@ -9,7 +9,10 @@ from .transport import Json
 
 
 class ConversationFields(TypedDict, total=False):
+    """``username`` beside another selector is informational."""
+
     username: str
+    usernameKey: str
 
 
 class ById(ConversationFields):
@@ -30,7 +33,18 @@ class ByBusinessId(ConversationFields):
     phoneNumber: NotRequired[str]
 
 
-ConversationReference = ById | ByPhone | ByBusinessId
+class ByUsername(TypedDict):
+    """Selects the person who has ``username`` now, on Linked Devices Connections.
+
+    A username can change owner, so store the ``id`` from the response.
+    ``usernameKey`` is 4 digits, or 6 uppercase letters and digits.
+    """
+
+    username: str
+    usernameKey: NotRequired[str]
+
+
+ConversationReference = ById | ByPhone | ByBusinessId | ByUsername
 
 
 class QuotedMessage(TypedDict):

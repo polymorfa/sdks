@@ -455,6 +455,14 @@ CASES = [
     ),
     (("contact.sync",), {"kind": "contacts", "value": {"future": True}}),
     (
+        ("contact.username_updated",),
+        {"id": "user_1", "bsuid": "US.1", "phoneNumber": "+1555", "username": None},
+    ),
+    (
+        ("profile.username_updated",),
+        {"username": "acme", "state": "ACTIVE", "hasKey": True, "revoked": False},
+    ),
+    (
         ("contact.update",),
         {
             **IDENTITY,
@@ -793,9 +801,13 @@ def test_known_payload_raw_signature_roundtrip_extra_fields_and_typed_guard(even
 
 
 def test_every_contract_event_has_a_guard_and_a_complete_payload_model():
-    schemas = json.loads(
-        (Path(__file__).resolve().parents[3] / "contracts/openapi.messaging.json").read_text()
-    )["components"]["schemas"]
+    contracts = Path(__file__).resolve().parents[3] / "contracts"
+    schemas = json.loads((contracts / "openapi.messaging.json").read_text())["components"][
+        "schemas"
+    ]
+    # The username events wait for an API merge; see contracts/README.md.
+    usernames = json.loads((contracts / "usernames.candidate.json").read_text())
+    schemas |= usernames["components"]["schemas"]
     required = {}
     for name, schema in schemas.items():
         event = schema.get("properties", {}).get("event", {})
@@ -805,7 +817,13 @@ def test_every_contract_event_has_a_guard_and_a_complete_payload_model():
         if "$ref" in payload:
             payload = schemas[payload["$ref"].rsplit("/", 1)[-1]]
         for event_type in event["enum"]:
-            required[event_type] = set(payload.get("required", []))
+            required[event_type] = {
+                key
+                for part in payload.get("allOf", [payload])
+                for key in schemas.get(part.get("$ref", "").rsplit("/", 1)[-1], part).get(
+                    "required", []
+                )
+            }
     mapped = {}
     for guard in get_overloads(is_event):
         hints = get_type_hints(guard)

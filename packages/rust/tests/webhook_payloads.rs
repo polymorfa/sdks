@@ -221,6 +221,22 @@ fn every_documented_event_has_a_typed_verified_payload_and_unknown_events_preser
                 json!({"fullName":"Pat","firstName":"Pat","pushName":"Pat","oldPushName":"P","businessName":"Shop","oldBusinessName":"Old shop","pictureId":"picture","pictureRemoved":false}),
             ),
         ),
+        (
+            "contact.username_updated",
+            json!({"id":"person","bsuid":"person","phoneNumber":"+15551234567","username":"pat"}),
+        ),
+        (
+            "contact.username_updated",
+            json!({"id":"person","username":null}),
+        ),
+        (
+            "profile.username_updated",
+            json!({"username":"acme","state":"ACTIVE","hasKey":true,"revoked":false}),
+        ),
+        (
+            "profile.username_updated",
+            json!({"username":null,"state":null,"hasKey":false,"revoked":true}),
+        ),
         ("customer.archived", customer()),
         (
             "customer.archiving",
@@ -388,6 +404,8 @@ fn every_documented_event_has_a_typed_verified_payload_and_unknown_events_preser
     let documented: BTreeSet<String> = [
         include_str!("../../../contracts/openapi.messaging.json"),
         include_str!("../../../contracts/openapi.platform.json"),
+        // Not in the pinned contract yet; see contracts/README.md.
+        include_str!("../../../contracts/usernames.candidate.json"),
     ]
     .into_iter()
     .flat_map(|contract| {

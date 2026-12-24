@@ -177,6 +177,7 @@ try
     await Group("MediaStreamTests", () => MediaStreamTests.RunAsync(root));
     await Group("ResourceTests", () => ResourceTests.RunAsync());
     await Group("AccountTests", () => AccountTests.RunAsync());
+    await Group("UsernameTests", () => UsernameTests.RunAsync());
     await Group("UsageTests", () => UsageTests.RunAsync());
     await Group("BanSafeTests", () => BanSafeTests.RunAsync());
     await Group("RawPaginationTests", () => RawPaginationTests.RunAsync());

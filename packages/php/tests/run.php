@@ -207,6 +207,7 @@ require __DIR__.'/call-consent.php';
 require __DIR__.'/graph.php';
 
 require __DIR__.'/webhook_models.php';
+require __DIR__.'/usernames.php';
 
 // Media and streaming fixtures are independent. Keep their temporary bodies and
 // HTTP-client closures local rather than retaining them for later native suites.
