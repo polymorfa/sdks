@@ -1,8 +1,8 @@
 {
   "language": "python",
   "package": "polymorfa-sdk",
-  "version": "0.2.0",
-  "install": "pip install polymorfa-sdk==0.2.0",
+  "version": "0.3.0",
+  "install": "pip install polymorfa-sdk",
   "examples": {
     "acceptFeatureTerms": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.feature_terms.accept(\n                \"ban-credit-evidence-v1\",\n                {\n                    \"scope\": {\"kind\": \"project\", \"id\": \"{{projectId}}\"},\n                    \"version\": \"{{termsVersion}}\",\n                    \"textDigest\": \"{{textDigest}}\",\n                    \"locale\": \"en\",\n                },\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        feature_term = response.data\n        print(\"Feature term ID:\", feature_term[\"id\"])\n        print(\"Action:\", feature_term[\"action\"])\n        print(\"Version:\", feature_term[\"version\"])\n        print(\"Accepted at:\", feature_term[\"acceptedAt\"])\n        print(\"Withdrawn at:\", feature_term[\"withdrawnAt\"])\n\n\nasyncio.run(main())\n",

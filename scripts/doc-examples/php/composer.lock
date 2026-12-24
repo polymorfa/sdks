@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1a35c55217468fdcd950548c677ff8d0",
+    "content-hash": "386b63b19700ebdf958ca33f7c0d2224",
     "packages": [
         {
             "name": "guzzlehttp/guzzle",
@@ -342,16 +342,16 @@
         },
         {
             "name": "polymorfa/sdk",
-            "version": "v0.2.0",
+            "version": "v0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/polymorfa/sdk-php.git",
-                "reference": "7f25835cdb430e1be5a57923787189a442d21a2f"
+                "reference": "bbfe04184566444b24833de5d949ee2975f1816e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/polymorfa/sdk-php/zipball/7f25835cdb430e1be5a57923787189a442d21a2f",
-                "reference": "7f25835cdb430e1be5a57923787189a442d21a2f",
+                "url": "https://api.github.com/repos/polymorfa/sdk-php/zipball/bbfe04184566444b24833de5d949ee2975f1816e",
+                "reference": "bbfe04184566444b24833de5d949ee2975f1816e",
                 "shasum": ""
             },
             "require": {
@@ -393,10 +393,10 @@
             "description": "Polymorfa server SDK for PHP",
             "support": {
                 "issues": "https://github.com/polymorfa/sdk-php/issues",
-                "source": "https://github.com/polymorfa/sdk-php/tree/v0.2.0"
+                "source": "https://github.com/polymorfa/sdk-php/tree/v0.3.0"
             },
-            "time": "2026-12-16T19:35:34+00:00",
-            "published-time": "2026-12-16T19:35:39+00:00"
+            "time": "2026-12-16T21:17:31+00:00",
+            "published-time": "2026-12-16T21:17:38+00:00"
         },
         {
             "name": "psr/http-client",

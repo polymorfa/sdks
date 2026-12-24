@@ -5,7 +5,7 @@
 //   node scripts/doc-examples/dotnet/generate.mjs --verify   compile and run every committed program
 //
 // Needs the .NET 8 SDK or later and the Node packages of this repository. Restores
-// Polymorfa.Sdk 0.2.0 from nuget.org. Every mode compiles each program with nullable
+// Polymorfa.Sdk 0.3.0 from nuget.org. Every mode compiles each program with nullable
 // analysis and warnings as errors, and runs it against a local recording server.
 import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";

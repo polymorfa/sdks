@@ -1,8 +1,8 @@
 {
   "language": "typescript",
   "package": "@polymorfa/sdk",
-  "version": "0.2.0",
-  "install": "npm install @polymorfa/sdk@0.2.0",
+  "version": "0.3.0",
+  "install": "npm install @polymorfa/sdk",
   "examples": {
     "acceptFeatureTerms": {
       "code": "import { Client, PolymorfaError } from \"@polymorfa/sdk\";\n\nconst platform = new Client({\n  credential: { type: \"teamApiKey\", value: \"{{POLYMORFA_API_KEY}}\" },\n  region: \"eu\",\n});\n\ntry {\n  const response = await platform.featureTerms.accept(\n    \"ban-credit-evidence-v1\",\n    {\n      scope: { kind: \"project\", id: \"{{projectId}}\" },\n      version: \"{{termsVersion}}\",\n      textDigest: \"{{textDigest}}\",\n      locale: \"en\",\n    },\n  );\n  const featureTerm = response.data;\n  console.log(\"Feature term ID:\", featureTerm.id);\n  console.log(\"Action:\", featureTerm.action);\n  console.log(\"Version:\", featureTerm.version);\n  console.log(\"Accepted at:\", featureTerm.acceptedAt);\n  console.log(\"Withdrawn at:\", featureTerm.withdrawnAt);\n} catch (error) {\n  if (!(error instanceof PolymorfaError)) throw error;\n  const { status, code, message, requestId } = error;\n  console.error(\"Request failed:\", { status, code, message, requestId });\n  process.exitCode = 1;\n}\n",

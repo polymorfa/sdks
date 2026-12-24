@@ -50,7 +50,7 @@ return problems.Count == 0 ? 0 : 1;
 
 Catalog Write()
 {
-    var written = new Catalog("dotnet", "Polymorfa.Sdk", "0.2.0", "dotnet add package Polymorfa.Sdk --version 0.2.0", new(StringComparer.Ordinal), new(StringComparer.Ordinal));
+    var written = new Catalog("dotnet", "Polymorfa.Sdk", "0.3.0", "dotnet add package Polymorfa.Sdk", new(StringComparer.Ordinal), new(StringComparer.Ordinal));
     foreach (var item in cases)
     {
         try { written.Examples[item.Id] = new(Programs.Render(item), null); }

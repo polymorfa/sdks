@@ -1,8 +1,8 @@
 {
   "language": "dotnet",
   "package": "Polymorfa.Sdk",
-  "version": "0.2.0",
-  "install": "dotnet add package Polymorfa.Sdk --version 0.2.0",
+  "version": "0.3.0",
+  "install": "dotnet add package Polymorfa.Sdk",
   "examples": {
     "acceptFeatureTerms": {
       "code": "using Polymorfa.Sdk;\n\nusing var team = new TeamClient(\n    Credential.TeamApiKey(\"{{POLYMORFA_API_KEY}}\"),\n    new ClientOptions { Region = MessagingRegions.Eu });\n\ntry\n{\n    var response = await team.FeatureTerms.AcceptAsync(\n        \"ban-credit-evidence-v1\",\n        new AcceptFeatureTermsRequest(\n            Scope: new FeatureTermsScope(\"project\", \"{{projectId}}\"),\n            Version: \"{{termsVersion}}\",\n            TextDigest: \"{{textDigest}}\",\n            Locale: \"en\"));\n\n    var acceptance = response.Data.Data;\n    Console.WriteLine($\"Acceptance ID: {acceptance.Id}\");\n    Console.WriteLine($\"Action: {acceptance.Action}\");\n    Console.WriteLine($\"Version: {acceptance.Version}\");\n    Console.WriteLine($\"Accepted at: {acceptance.AcceptedAt}\");\n    Console.WriteLine($\"Withdrawn at: {acceptance.WithdrawnAt}\");\n}\ncatch (PolymorfaException error) when (error.Status is not null)\n{\n    Console.Error.WriteLine($\"HTTP {error.Status} {error.Code}: {error.Message}\");\n    Console.Error.WriteLine($\"Request ID: {error.RequestId}\");\n}\n",

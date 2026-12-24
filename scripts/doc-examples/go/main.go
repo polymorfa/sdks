@@ -69,7 +69,7 @@ func run(contracts, write, committed string) error {
 	}
 	out := output{
 		Language: "go", Package: sdkPath, Version: sdkVersion,
-		Install:  "go get " + sdkPath + "@v" + sdkVersion,
+		Install:  "go get " + sdkPath,
 		Examples: map[string]example{}, Omitted: map[string]string{},
 	}
 	programs, resultTypes := map[string]string{}, map[string]types.Type{}

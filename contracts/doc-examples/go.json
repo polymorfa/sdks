@@ -1,8 +1,8 @@
 {
   "language": "go",
   "package": "github.com/polymorfa/sdks/packages/go",
-  "version": "0.2.0",
-  "install": "go get github.com/polymorfa/sdks/packages/go@v0.2.0",
+  "version": "0.3.0",
+  "install": "go get github.com/polymorfa/sdks/packages/go",
   "examples": {
     "acceptFeatureTerms": {
       "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.FeatureTerms().Accept(\n\t\tctx,\n\t\t\"ban-credit-evidence-v1\",\n\t\tpolymorfa.AcceptFeatureTermsRequest{\n\t\t\tScope: polymorfa.FeatureTermsScope{\n\t\t\t\tKind: polymorfa.FeatureTermsProject,\n\t\t\t\tID:   \"{{projectId}}\",\n\t\t\t},\n\t\t\tVersion:    \"{{termsVersion}}\",\n\t\t\tTextDigest: \"{{textDigest}}\",\n\t\t\tLocale:     \"en\",\n\t\t},\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tacceptance := response.Data\n\tfmt.Println(\"ID:\", acceptance.ID)\n\tfmt.Println(\"Action:\", acceptance.Action)\n\tfmt.Println(\"Version:\", acceptance.Version)\n\tif acceptance.AcceptedAt != nil {\n\t\tfmt.Println(\"Accepted at:\", *acceptance.AcceptedAt)\n\t}\n\tif acceptance.WithdrawnAt != nil {\n\t\tfmt.Println(\"Withdrawn at:\", *acceptance.WithdrawnAt)\n\t}\n}\n",

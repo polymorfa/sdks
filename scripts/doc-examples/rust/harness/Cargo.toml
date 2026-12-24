@@ -9,7 +9,7 @@ publish = false
 [dependencies]
 base64 = "0.22"
 futures-util = "0.3"
-polymorfa-sdk = "=0.2.0"
+polymorfa-sdk = "=0.3.0"
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 

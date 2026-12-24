@@ -48,8 +48,8 @@ const contents = await contractText(
   {
     language: "typescript",
     package: "@polymorfa/sdk",
-    version: "0.2.0",
-    install: "npm install @polymorfa/sdk@0.2.0",
+    version: "0.3.0",
+    install: "npm install @polymorfa/sdk",
   },
   programs.map(({ id, code }) => [
     id,
