@@ -60,6 +60,7 @@ export const POLYMORFA_ERROR_CODES = [
   "connection_restricted",
   "conversation_window_closed",
   "credential_verification_unavailable",
+  "dashboard_session_required",
   "entitlement_required",
   "feature_unavailable",
   "gate_limit_reached",

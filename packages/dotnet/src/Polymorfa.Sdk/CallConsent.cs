@@ -8,6 +8,7 @@ public sealed class CallRetentionResource : Resource
 {
     internal CallRetentionResource(HttpTransport http) : base(http) { }
     public async Task<ApiResponse<CallRetention>> RetrieveAsync(RequestOptions? options = null) { var r = await Get<DataEnvelope<CallRetention>>("/platform/call-retention", options); return new(r.Data.Data, r.Metadata); }
+    /// <summary>Deprecated. API keys can no longer change this setting: the API refuses updates with dashboard_session_required. A team owner or admin changes it in the Console.</summary>
     public async Task<ApiResponse<CallRetention>> UpdateAsync(UpdateCallRetentionRequest body, RequestOptions? options = null) { var r = await Put<DataEnvelope<CallRetention>>("/platform/call-retention", body, options); return new(r.Data.Data, r.Metadata); }
 }
 public sealed class TeamCallRetentionClient : IDisposable

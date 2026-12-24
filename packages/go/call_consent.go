@@ -50,6 +50,12 @@ func NewTeamCallRetentionClient(c Config) (*CallRetentionResource, error) {
 func (r *CallRetentionResource) Retrieve(ctx context.Context, o ...RequestOptions) (Response[CallRetention], error) {
 	return unwrapped[CallRetention](ctx, r.t, "GET", "/platform/call-retention", nil, nil, options(o))
 }
+
+// Update replaces the team's call data retention.
+//
+// Deprecated: API keys can no longer change this setting. The API refuses updates
+// with dashboard_session_required. A team owner or admin changes it in the
+// Console.
 func (r *CallRetentionResource) Update(ctx context.Context, b UpdateCallRetentionRequest, o ...RequestOptions) (Response[CallRetention], error) {
 	return unwrapped[CallRetention](ctx, r.t, "PUT", "/platform/call-retention", nil, b, options(o))
 }
