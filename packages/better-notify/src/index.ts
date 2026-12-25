@@ -78,7 +78,8 @@ function buildRequest(m: RenderedWhatsApp) {
             title,
             rows: rows.map(({ id, title, description }) => ({
               id,
-              title: description ? title + " — " + description : title,
+              title,
+              description,
             })),
           })),
         },

@@ -281,16 +281,24 @@ it("translates interactive buttons and lists", async () => {
     body: "Order",
     buttons: [{ type: "reply", id: "yes", text: "OK" }],
   });
+  const rows = [
+    { id: "1", title: "Beirut" },
+    {
+      id: "2",
+      title: "São Paulo",
+      description: "Collect your order from the downtown store",
+    },
+  ];
   await transport.send(
     {
       action: "interactive",
       to,
       body: "Select",
-      sections: [{ title: "Cities", rows: [{ id: "1", title: "Beirut" }] }],
+      sections: [{ title: "Cities", rows }],
     },
     ctx,
   );
-  expect(request(1).body.content.list.sections[0].rows[0].id).toBe("1");
+  expect(request(1).body.content.list.sections[0].rows).toEqual(rows);
 });
 it("supports optional approved templates", async () => {
   const { transport, request } = setup();
