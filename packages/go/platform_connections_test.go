@@ -3,7 +3,7 @@ package polymorfa
 import "context"
 
 var platformConnectionFixtures = []operationFixture{
-	{"TeamClient.Connections.List", "GET", "/platform/connections", "projectId=p", "", `{"data":[{"connectionId":"s","projectId":"p","name":"Support","phone":null,"platform":null,"tierOverride":null,"status":"connected","messageCount":12,"paidUntil":42}]}`, "data.0.paidUntil", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.Connections.List", "GET", "/platform/connections", "projectId=p", "", `{"data":[{"connectionId":"s","projectId":"p","name":"Support","phone":null,"platform":null,"homeRegion":"br","tierOverride":null,"status":"connected","messageCount":12,"paidUntil":42}]}`, "data.0.homeRegion", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Connections().List(ctx, "p"))
 	}},
 	{"TeamClient.Connections.Retrieve", "GET", "/platform/connections/s", "", "", `{"success":true,"data":{"connectionId":"s","name":"Support","tenantId":"team","type":"linked_devices","testMode":false,"status":"connected"}}`, "data.tenantId", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {

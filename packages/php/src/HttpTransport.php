@@ -112,7 +112,7 @@ final class HttpTransport
                     $request['headers']['Content-Type'] = 'application/json';
                 }
             } elseif ($body !== null) {
-                $request['json'] = $body;
+                $request['json'] = self::jsonBody($body);
             }
             if ($options->cancellation !== null) {
                 $request['progress'] = static function () use ($options): void {
@@ -425,6 +425,15 @@ final class HttpTransport
             $error['details'] ?? null,
             $text('param')
         );
+    }
+
+    /**
+     * Every JSON request body in the API is an object, so an empty PHP array is sent as `{}`, never `[]`.
+     * @internal
+     */
+    public static function jsonBody(mixed $body): mixed
+    {
+        return $body === [] ? new \stdClass() : $body;
     }
 
     /**

@@ -5,7 +5,7 @@ from __future__ import annotations
 import builtins
 from collections.abc import Mapping
 from dataclasses import replace
-from typing import cast
+from typing import TypeVar, cast
 
 from . import campaign_contract_models as M
 from . import campaign_contract_validation as V
@@ -319,6 +319,31 @@ def platform_campaign_response(
     )
 
 
+OperationResult = TypeVar(
+    "OperationResult", C.PlatformCampaignOperation, C.PlatformCampaignStopResult
+)
+
+
+def _campaign_operation(
+    response: ApiResponse[DataEnvelope[JsonObject]],
+    result_type: type[OperationResult],
+    action: str,
+) -> ApiResponse[DataEnvelope[OperationResult]]:
+    """Wraps a lifecycle result so `known` gives typed access to its documented fields."""
+    envelope = response.data
+    result = envelope.get("data") if isinstance(envelope, dict) else None
+    if not isinstance(result, dict):
+        raise ServerError(
+            f"Invalid campaign {action} response.",
+            code="invalid_response",
+            metadata=response.metadata,
+        )
+    return ApiResponse(
+        cast(DataEnvelope[OperationResult], {**envelope, "data": result_type(result)}),
+        response.metadata,
+    )
+
+
 class Campaigns(Resource):
     @checked
     async def get_reply_flow(
@@ -536,7 +561,7 @@ class Campaigns(Resource):
 
     async def delete(
         self, campaign_id: str, params: C.CampaignParams, *, options: RequestOptions = O
-    ) -> ApiResponse[DataEnvelope[JsonObject]]:
+    ) -> ApiResponse[DataEnvelope[C.PlatformCampaignRemoved]]:
         return await self._request(
             "DELETE",
             f"/platform/campaigns/{segment(campaign_id)}",
@@ -577,43 +602,47 @@ class Campaigns(Resource):
 
     async def reschedule(
         self, campaign_id: str, body: C.PlatformReschedule, *, options: RequestOptions = O
-    ) -> ApiResponse[DataEnvelope[JsonObject]]:
-        return await self._request(
+    ) -> ApiResponse[DataEnvelope[C.PlatformCampaignOperation]]:
+        response: ApiResponse[DataEnvelope[JsonObject]] = await self._request(
             "POST",
             f"/platform/campaigns/{segment(campaign_id)}/reschedule",
             body=body,
             options=options.with_idempotency_key(),
         )
+        return _campaign_operation(response, C.PlatformCampaignOperation, "reschedule")
 
     async def pause(
         self, campaign_id: str, body: JsonObject | None = None, *, options: RequestOptions = O
-    ) -> ApiResponse[DataEnvelope[JsonObject]]:
-        return await self._request(
+    ) -> ApiResponse[DataEnvelope[C.PlatformCampaignOperation]]:
+        response: ApiResponse[DataEnvelope[JsonObject]] = await self._request(
             "POST",
             f"/platform/campaigns/{segment(campaign_id)}/pause",
             body=body,
             options=options.with_idempotency_key(),
         )
+        return _campaign_operation(response, C.PlatformCampaignOperation, "pause")
 
     async def resume(
         self, campaign_id: str, body: JsonObject | None = None, *, options: RequestOptions = O
-    ) -> ApiResponse[DataEnvelope[JsonObject]]:
-        return await self._request(
+    ) -> ApiResponse[DataEnvelope[C.PlatformCampaignOperation]]:
+        response: ApiResponse[DataEnvelope[JsonObject]] = await self._request(
             "POST",
             f"/platform/campaigns/{segment(campaign_id)}/resume",
             body=body,
             options=options.with_idempotency_key(),
         )
+        return _campaign_operation(response, C.PlatformCampaignOperation, "resume")
 
     async def stop(
         self, campaign_id: str, body: JsonObject | None = None, *, options: RequestOptions = O
-    ) -> ApiResponse[DataEnvelope[JsonObject]]:
-        return await self._request(
+    ) -> ApiResponse[DataEnvelope[C.PlatformCampaignStopResult]]:
+        response: ApiResponse[DataEnvelope[JsonObject]] = await self._request(
             "POST",
             f"/platform/campaigns/{segment(campaign_id)}/stop",
             body=body,
             options=options.with_idempotency_key(),
         )
+        return _campaign_operation(response, C.PlatformCampaignStopResult, "stop")
 
     async def archive(
         self, campaign_id: str, body: JsonObject | None = None, *, options: RequestOptions = O
@@ -627,12 +656,17 @@ class Campaigns(Resource):
 
     async def duplicate(
         self, campaign_id: str, body: JsonObject | None = None, *, options: RequestOptions = O
-    ) -> ApiResponse[DataEnvelope[JsonObject]]:
-        return await self._request(
+    ) -> ApiResponse[DataEnvelope[C.PlatformCampaign]]:
+        response: ApiResponse[
+            DataEnvelope[C.Campaign | list[C.Campaign] | None]
+        ] = await self._request(
             "POST",
             f"/platform/campaigns/{segment(campaign_id)}/duplicate",
             body=body,
             options=options,
+        )
+        return cast(
+            ApiResponse[DataEnvelope[C.PlatformCampaign]], platform_campaign_response(response)
         )
 
     async def requeue(

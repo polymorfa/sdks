@@ -32,11 +32,14 @@ type PlatformConnection struct {
 	Platform     *string `json:"platform"`
 	IsBusiness   bool    `json:"isBusiness"`
 	TestMode     bool    `json:"testMode"`
-	TierOverride *string `json:"tierOverride"`
-	Status       string  `json:"status"`
-	StatusReason *string `json:"statusReason"`
-	MessageCount int64   `json:"messageCount"`
-	LastActiveAt *int64  `json:"lastActiveAt"`
+	// HomeRegion is the Messaging region that serves the Connection, or nil
+	// when none is assigned yet.
+	HomeRegion   *MessagingRegion `json:"homeRegion"`
+	TierOverride *string          `json:"tierOverride"`
+	Status       string           `json:"status"`
+	StatusReason *string          `json:"statusReason"`
+	MessageCount int64            `json:"messageCount"`
+	LastActiveAt *int64           `json:"lastActiveAt"`
 	// PaidUntil is the end of the charged window in Unix milliseconds.
 	PaidUntil *int64                      `json:"paidUntil"`
 	Customer  *PlatformConnectionCustomer `json:"customer"`
@@ -64,6 +67,12 @@ type ProjectIcon struct {
 	Color     string `json:"color,omitempty"`
 	StorageID string `json:"storageId,omitempty"`
 }
+type ProjectDeletionAccepted struct {
+	CommandID         string `json:"commandId"`
+	OperationID       string `json:"operationId"`
+	Status            string `json:"status"`
+	ConnectionsQueued int    `json:"connectionsQueued"`
+}
 type Project struct {
 	ID          string      `json:"id"`
 	TeamID      string      `json:"teamId"`
@@ -72,7 +81,6 @@ type Project struct {
 	Icon        ProjectIcon `json:"icon"`
 	DefaultTier string      `json:"defaultTier"`
 	IsActive    bool        `json:"isActive"`
-	Stage       string      `json:"stage"`
 }
 type ProjectWithStats struct {
 	ID                string      `json:"_id"`
@@ -83,7 +91,6 @@ type ProjectWithStats struct {
 	Icon              ProjectIcon `json:"icon"`
 	DefaultTier       string      `json:"defaultTier"`
 	IsActive          bool        `json:"isActive"`
-	Stage             string      `json:"stage"`
 	ActiveConnections int64       `json:"activeConnections"`
 	TotalConnections  int64       `json:"totalConnections"`
 	TotalMessages     int64       `json:"totalMessages"`
@@ -94,29 +101,6 @@ type CreateProjectRequest struct {
 	Name        string       `json:"name"`
 	Icon        *ProjectIcon `json:"icon,omitempty"`
 	DefaultTier string       `json:"defaultTier,omitempty"`
-}
-type ProductionBusiness struct {
-	Name         string `json:"name"`
-	Website      string `json:"website"`
-	SupportEmail string `json:"supportEmail"`
-}
-type ProductionEnrollmentRequest struct {
-	Business ProductionBusiness `json:"business"`
-}
-type ProductionEnrollmentResult struct {
-	ID               string `json:"id"`
-	TeamID           string `json:"teamId"`
-	Name             string `json:"name"`
-	Slug             string `json:"slug"`
-	Stage            string `json:"stage"`
-	OperationID      string `json:"operationId"`
-	EnrollmentStatus string `json:"enrollmentStatus"`
-	BillingMode      string `json:"billingMode"`
-}
-type ProductionEnrollmentCommandResult struct {
-	OperationID string `json:"operationId"`
-	Action      string `json:"action"`
-	Accepted    bool   `json:"accepted"`
 }
 type EncodedEventPayload struct {
 	Encoding    string `json:"encoding"`
@@ -380,6 +364,17 @@ type Operation struct {
 	UpdatedAt      string                   `json:"updatedAt"`
 	CompletedAt    *string                  `json:"completedAt"`
 }
+
+// ListOperationTransitionsParams selects a page of an operation's transitions.
+// AfterSequence returns only transitions after that sequence and cannot be
+// combined with Cursor. ProjectID limits a team client's lookup to one
+// project; a project client rejects it because its path selects the project.
+type ListOperationTransitionsParams struct {
+	ListParams
+	AfterSequence *int64
+	ProjectID     string
+}
+
 type ListOperationsParams struct {
 	ListParams
 	Status       string

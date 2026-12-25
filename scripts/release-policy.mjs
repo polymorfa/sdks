@@ -55,7 +55,11 @@ export function validateAcceptance(receipt, expected) {
  * unverified record instead of a production receipt. Every other stable version
  * needs the receipt.
  */
-export const unverifiedStableVersions = Object.freeze(["0.1.0"]);
+export const unverifiedStableVersions = Object.freeze([
+  "0.1.0",
+  "0.2.0",
+  "0.3.0",
+]);
 
 /** What a package records when no API deployment has accepted its contract. */
 export function validateUnverified(unverified) {

@@ -116,17 +116,8 @@ var operationFixtures = []operationFixture{
 	{"TeamClient.Projects.List", "GET", "/platform/projects", "", "", `{"data":[{"_id":"p","name":"Project","totalConnections":2}]}`, "data.0.totalConnections", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Projects().List(ctx))
 	}},
-	{"TeamClient.Projects.Create", "POST", "/platform/projects", "", `{"name":"Project","defaultTier":"standard"}`, `{"data":{"id":"p","name":"Project","stage":"development","defaultTier":"standard"}}`, "data.stage", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.Projects.Create", "POST", "/platform/projects", "", `{"name":"Project","defaultTier":"standard"}`, `{"data":{"id":"p","name":"Project","defaultTier":"standard"}}`, "data.defaultTier", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(o.Projects().Create(ctx, CreateProjectRequest{Name: "Project", DefaultTier: "standard"}))
-	}},
-	{"TeamClient.Projects.RequestProductionEnrollment", "POST", "/platform/projects/p/promote", "", `{"business":{"name":"Business","website":"https://example.com","supportEmail":"support@example.com"}}`, `{"data":{"id":"p","operationId":"op","billingMode":"payg","stage":"development","enrollmentStatus":"requested"}}`, "data.billingMode", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
-		return wireData(o.Projects().RequestProductionEnrollment(ctx, "p", ProductionEnrollmentRequest{Business: ProductionBusiness{"Business", "https://example.com", "support@example.com"}}))
-	}},
-	{"TeamClient.Projects.ApproveProductionEnrollment", "POST", "/platform/projects/p/production-enrollments/x/approve", "", "", `{"data":{"operationId":"x","action":"approve","accepted":true}}`, "data.action", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
-		return wireData(o.Projects().ApproveProductionEnrollment(ctx, "p", "x"))
-	}},
-	{"TeamClient.Projects.CancelProductionEnrollment", "POST", "/platform/projects/p/production-enrollments/x/cancel", "", "", `{"data":{"operationId":"x","action":"cancel","accepted":true}}`, "data.action", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
-		return wireData(o.Projects().CancelProductionEnrollment(ctx, "p", "x"))
 	}},
 	{"MessagingClient.Media.Retrieve", "GET", "/messaging/media/x/info", "", "", `{"success":true,"data":{"id":"x","connection":"s","messageId":"message","mimeType":"image/png","fileLength":64,"persisted":true}}`, "data.mimeType", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.Media().Retrieve(ctx, "x"))

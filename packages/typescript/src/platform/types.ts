@@ -689,12 +689,6 @@ export interface Project {
   readonly icon: ProjectIcon | Readonly<Record<string, unknown>>;
   readonly defaultTier: string;
   readonly isActive: boolean;
-  readonly stage: "development" | "production";
-}
-
-/** A project as returned by creation; new projects always start in development. */
-export interface CreatedProject extends Project {
-  readonly stage: "development";
 }
 
 export interface ProjectWithStats {
@@ -706,7 +700,6 @@ export interface ProjectWithStats {
   readonly icon: ProjectIcon | Readonly<Record<string, unknown>>;
   readonly defaultTier: string;
   readonly isActive: boolean;
-  readonly stage: "development" | "production";
   readonly activeConnections: number;
   readonly totalConnections: number;
   readonly totalMessages: number;
@@ -724,13 +717,20 @@ export interface ProjectIconInput {
   readonly storageId?: string;
 }
 
+export interface ProjectDeletionAccepted {
+  readonly commandId: string;
+  readonly operationId: string;
+  readonly status: "deleting";
+  readonly connectionsQueued: number;
+}
+
 export interface CreateProjectRequest {
   readonly name: string;
   readonly icon?: ProjectIconInput;
   readonly defaultTier?: ProjectDefaultTier;
 }
 
-/** The project returned by `projects.create`, always in development. */
+/** The project returned by `projects.create`. */
 export interface CreatedProject {
   readonly id: string;
   readonly teamId: string;
@@ -739,39 +739,12 @@ export interface CreatedProject {
   readonly icon: ProjectIcon;
   readonly defaultTier: ProjectDefaultTier;
   readonly isActive: boolean;
-  readonly stage: "development";
-}
-
-export interface ProductionBusiness {
-  readonly name: string;
-  readonly website: string;
-  readonly supportEmail: string;
-}
-
-export interface ProductionEnrollmentRequest {
-  readonly business: ProductionBusiness;
-}
-
-export interface ProductionEnrollmentResult {
-  readonly id: string;
-  readonly teamId: string;
-  readonly name: string;
-  readonly slug: string;
-  readonly stage: "development";
-  readonly operationId: string;
-  readonly enrollmentStatus:
-    "requested" | "approval_required" | "provisioning" | "ready";
-  /** The team's billing mode after the request; enrollment upgrades it. */
-  readonly billingMode: "payg";
-}
-
-export interface ProductionEnrollmentCommandResult {
-  readonly operationId: string;
-  readonly action: "approve" | "cancel";
-  readonly accepted: true;
 }
 
 export type ConnectionTier = "free" | "standard" | "pro" | "scale";
+
+/** Messaging region where a Connection runs. */
+export type ConnectionHomeRegion = "eu" | "br";
 
 export interface PlatformConnection {
   readonly _id: string;
@@ -783,6 +756,8 @@ export interface PlatformConnection {
   readonly platform: string | null;
   readonly isBusiness: boolean;
   readonly testMode: boolean;
+  /** Immutable home region of the Connection; null until it is placed. */
+  readonly homeRegion: ConnectionHomeRegion | null;
   readonly tierOverride: ConnectionTier | null;
   readonly status: string;
   /** Machine-readable reason for the status, when there is one. */

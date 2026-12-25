@@ -2431,7 +2431,7 @@
       "path": "/platform/projects/{projectId}",
       "status": "covered",
       "sdkMethod": "Client::projects.delete",
-      "testFile": "tests/data_rights.php"
+      "testFile": "tests/project_delete.php"
     },
     {
       "family": "platform",
@@ -3443,46 +3443,6 @@
     {
       "family": "platform",
       "method": "GET",
-      "path": "/platform/data/exports",
-      "status": "covered",
-      "sdkMethod": "Client::data.listExports",
-      "testFile": "tests/data_rights.php"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports/{exportId}",
-      "status": "covered",
-      "sdkMethod": "Client::data.getExport",
-      "testFile": "tests/data_rights.php"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
-      "status": "covered",
-      "sdkMethod": "Client::data.downloadPart",
-      "testFile": "tests/data_rights.php"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/inventory",
-      "status": "covered",
-      "sdkMethod": "Client::data.getInventory",
-      "testFile": "tests/data_rights.php"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/requests",
-      "status": "covered",
-      "sdkMethod": "Client::data.listRequests",
-      "testFile": "tests/data_rights.php"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
       "path": "/platform/events",
       "status": "covered",
       "sdkMethod": "Client::events.list",
@@ -4066,6 +4026,14 @@
     },
     {
       "family": "platform",
+      "method": "GET",
+      "path": "/public/sandbox/claim/{token}",
+      "status": "excluded",
+      "reason": "Anonymous preview of a claimable sandbox for the claim page and the CLI; it takes no SDK credential.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
       "method": "PATCH",
       "path": "/console/members/{memberId}",
       "status": "excluded",
@@ -4259,6 +4227,14 @@
       "family": "platform",
       "method": "POST",
       "path": "/api/account/legal/accept",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/api/account/sandboxes/claim",
       "status": "excluded",
       "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
       "milestone": "not-server-sdk"
@@ -4938,30 +4914,6 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/platform/data/exports",
-      "status": "covered",
-      "sdkMethod": "Client::data.createExport",
-      "testFile": "tests/data_rights.php"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
-      "status": "covered",
-      "sdkMethod": "Client::data.issueDownloadLink",
-      "testFile": "tests/data_rights.php"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/requests",
-      "status": "covered",
-      "sdkMethod": "Client::data.createRequest",
-      "testFile": "tests/data_rights.php"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
       "path": "/platform/events/{eventId}/replays",
       "status": "covered",
       "sdkMethod": "Client::events.replay",
@@ -5154,30 +5106,6 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/approve",
-      "status": "covered",
-      "sdkMethod": "Client::projects.approveProductionEnrollment",
-      "testFile": "tests/accounts.php"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/cancel",
-      "status": "covered",
-      "sdkMethod": "Client::projects.cancelProductionEnrollment",
-      "testFile": "tests/accounts.php"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/promote",
-      "status": "covered",
-      "sdkMethod": "Client::projects.requestProductionEnrollment",
-      "testFile": "tests/accounts.php"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
       "path": "/platform/projects/{projectId}/webhook-deliveries/{deliveryId}/retry",
       "status": "covered",
       "sdkMethod": "Client::webhookDeliveries.retry",
@@ -5310,6 +5238,22 @@
       "status": "covered",
       "sdkMethod": "Client::webhooks.test",
       "testFile": "tests/developer.php"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/public/sandbox",
+      "status": "excluded",
+      "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/public/sandbox/challenge",
+      "status": "excluded",
+      "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",

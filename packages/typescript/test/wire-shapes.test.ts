@@ -240,6 +240,7 @@ describe("response types match the API description", () => {
       platform: null,
       isBusiness: false,
       testMode: false,
+      homeRegion: null,
       tierOverride: null,
       status: "stopped",
       statusReason: null,
@@ -258,9 +259,20 @@ describe("response types match the API description", () => {
         claim: { claimed: true, claimedAt: "2026-12-01T00:00:00Z" },
       },
     };
+    const placed: readonly PlatformConnection[] = (["eu", "br"] as const).map(
+      (homeRegion) => ({ ...connection, homeRegion }),
+    );
     expect(
-      dataProblems("platform", "get", "/platform/connections", [connection]),
+      dataProblems("platform", "get", "/platform/connections", [
+        connection,
+        ...placed,
+      ]),
     ).toEqual([]);
+    expect(
+      dataProblems("platform", "get", "/platform/connections", [
+        { ...connection, homeRegion: "us" },
+      ]),
+    ).toEqual(['$[0].homeRegion="us" is outside the enum']);
   });
 
   it("stopped and paused campaigns", () => {

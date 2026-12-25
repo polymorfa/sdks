@@ -1,6 +1,6 @@
 {
   "name": "@polymorfa/nextjs",
-  "version": "0.2.0-dev.0",
+  "version": "0.4.0-dev.0",
   "description": "Server-only helpers for Polymorfa: one catch-all handler for Next.js, Express and Hono, client tokens, webhooks and media",
   "type": "module",
   "license": "MIT",
@@ -43,7 +43,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "peerDependencies": {
-    "@polymorfa/sdk": ">=0.2.0-dev.0 <1"
+    "@polymorfa/sdk": ">=0.4.0-dev.0 <1"
   },
   "peerDependenciesMeta": {
     "@polymorfa/sdk": {

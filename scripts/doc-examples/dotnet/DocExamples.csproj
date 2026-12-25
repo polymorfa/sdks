@@ -12,7 +12,7 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- The package the examples are written for, from nuget.org. -->
-    <PackageReference Include="Polymorfa.Sdk" Version="[0.1.0]" />
+    <PackageReference Include="Polymorfa.Sdk" Version="[0.3.0]" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.11.0" />
   </ItemGroup>
 </Project>

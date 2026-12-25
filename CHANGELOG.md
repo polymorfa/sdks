@@ -3,8 +3,56 @@
 This file covers every SDK in this repository. A version applies to all
 packages unless an entry names one.
 
-## Unreleased
+## 0.4.0
 
+### Breaking changes
+
+Projects no longer have stages. Every project behaves as a production project
+as soon as it is created, and its plan limits follow the team's upgrade to
+Pay-As-You-Go.
+
+- `stage` is removed from the project returned by `projects.create` and from
+  each project returned by `projects.list`, in every SDK.
+- The production enrollment methods are removed: TypeScript
+  `client.projects.requestProductionEnrollment`, `approveProductionEnrollment`
+  and `cancelProductionEnrollment`; Python `client.projects`
+  `request_production_enrollment`, `approve_production_enrollment` and
+  `cancel_production_enrollment`; Go `TeamClient.Projects()`
+  `RequestProductionEnrollment`, `ApproveProductionEnrollment` and
+  `CancelProductionEnrollment`; PHP `$client->projects`
+  `requestProductionEnrollment`, `approveProductionEnrollment` and
+  `cancelProductionEnrollment`; Rust `TeamClient::projects()`
+  `request_production_enrollment`, `approve_production_enrollment` and
+  `cancel_production_enrollment`; .NET `TeamClient.Projects`
+  `RequestProductionEnrollmentAsync`, `ApproveProductionEnrollmentAsync` and
+  `CancelProductionEnrollmentAsync`. Their request and result types are removed
+  with them.
+- The `production_enrollment` operation kind is removed. Operations and their
+  `kind` filter no longer accept or return it.
+
+### Other changes
+
+- Every SDK recognizes the `testing_connection_limit` error code.
+
+## 0.3.0
+
+### Breaking changes
+
+- Team data exports and privacy requests are now available only in the Console.
+  The `data` resource is removed from every SDK: TypeScript and Python
+  `client.data`, Go `TeamClient.Data()`, PHP `$client->data`, Rust
+  `TeamClient::data()` and .NET `TeamClient.Data`. Use the Data tab in the
+  Console to export team data or make a privacy request.
+- `projects.delete` is unchanged.
+
+## 0.2.0
+
+- Every SDK: Platform Connections include `homeRegion`.
+- Go and Rust: list responses and URL-encoded values decode correctly.
+- Go: `ListTransitions` accepts its query parameters, empty response bodies no
+  longer fail, and channel actions return `ChannelActionResponse`.
+- PHP: requests with an empty object body send `{}`, and Flows and Privacy
+  requests validate their input and return the documented shapes.
 - `@polymorfa/ui-kit`: `GroupDetails` no longer fails with
   "ContactDirectoryController is disposed." when it gets a `contacts` source
   under React `StrictMode` in development.

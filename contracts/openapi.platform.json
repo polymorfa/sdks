@@ -3,7 +3,7 @@
   "info": {
     "title": "Polymorfa Console & Management API",
     "version": "1.0.0",
-    "description": "Complete console/management surface. Resource-oriented REST: `{param}` path variables, single-word action sub-resources.\n\nNamespaces decide inclusion:\n- `/platform/…` — **public registry** (296 endpoints): each endpoint declares either a scoped `pmfa_` team key or a verified live dashboard JWT, or dashboard-only authorization when a specific user's authority is required. Only implemented handlers are published to customers and SDKs.\n- `/console/…` — **console-only** (138 endpoints): verified dashboard identity. EXCLUDED from the published spec; reason per endpoint.\n\nThe published customer spec = this document filtered to `x-audience: public` endpoints with an implemented runtime handler.\nMost transitional body/response schemas remain loose (`additionalProperties: true`); connection-control operations use explicit strict schemas."
+    "description": "Complete console/management surface. Resource-oriented REST: `{param}` path variables, single-word action sub-resources.\n\nNamespaces decide inclusion:\n- `/platform/…` — **public registry** (288 endpoints): each endpoint declares either a scoped `pmfa_` team key or a verified live dashboard JWT, or dashboard-only authorization when a specific user's authority is required. Only implemented handlers are published to customers and SDKs.\n- `/console/…` — **console-only** (139 endpoints): verified dashboard identity. EXCLUDED from the published spec; reason per endpoint.\n\nThe published customer spec = this document filtered to `x-audience: public` endpoints with an implemented runtime handler.\nMost transitional body/response schemas remain loose (`additionalProperties: true`); connection-control operations use explicit strict schemas."
   },
   "servers": [
     {
@@ -3101,6 +3101,1177 @@
                         },
                         "message": {
                           "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/sandbox/challenge": {
+      "post": {
+        "operationId": "createSandboxChallenge",
+        "summary": "Request a short-lived creation challenge for a temporary sandbox",
+        "description": "Issues a single-use, short-lived verification challenge required before provisioning a temporary simulated WhatsApp sandbox.",
+        "tags": [
+          "Sandbox"
+        ],
+        "x-audience": "public",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "challengeId",
+                        "nonce",
+                        "difficulty",
+                        "algorithm",
+                        "expiresAt"
+                      ],
+                      "properties": {
+                        "challengeId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "nonce": {
+                          "type": "string",
+                          "minLength": 16
+                        },
+                        "difficulty": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 32
+                        },
+                        "algorithm": {
+                          "type": "string",
+                          "enum": [
+                            "sha256"
+                          ]
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`forbidden`: cross-site browser requests cannot request a sandbox challenge.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`sandbox_rate_limited`: too many sandbox challenge requests from this client.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "`sandbox_unavailable`: temporary sandbox provisioning is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/sandbox": {
+      "post": {
+        "operationId": "createClaimableSandbox",
+        "summary": "Provision a temporary claimable WhatsApp sandbox",
+        "description": "Creates an isolated 72-hour simulated WhatsApp sandbox with two ready test connections (`sandbox-sender` and `sandbox-recipient`), a scoped `pmfa_sbx_` credential restricted to simulated test endpoints and `polymorfa listen`, regional Platform and Messaging endpoints, and a browser claim URL. Outbound HTTP webhooks and media uploads are disabled until claimed.",
+        "tags": [
+          "Sandbox"
+        ],
+        "x-audience": "public",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "challengeId",
+                  "solution"
+                ],
+                "properties": {
+                  "challengeId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "solution": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "description": "Optional display name for the sandbox project."
+                  },
+                  "region": {
+                    "type": "string",
+                    "enum": [
+                      "eu",
+                      "br"
+                    ],
+                    "default": "eu",
+                    "description": "Messaging region for simulated WhatsApp traffic."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "sandboxId",
+                        "projectId",
+                        "channel",
+                        "region",
+                        "endpoints",
+                        "apiKey",
+                        "keyPrefix",
+                        "claimUrl",
+                        "claimToken",
+                        "expiresAt",
+                        "connections",
+                        "env",
+                        "verification",
+                        "limits"
+                      ],
+                      "properties": {
+                        "sandboxId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "projectId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "channel": {
+                          "type": "string",
+                          "enum": [
+                            "whatsapp"
+                          ]
+                        },
+                        "region": {
+                          "type": "string",
+                          "enum": [
+                            "eu",
+                            "br"
+                          ]
+                        },
+                        "endpoints": {
+                          "type": "object",
+                          "required": [
+                            "platformBaseUrl",
+                            "messagingBaseUrl"
+                          ],
+                          "properties": {
+                            "platformBaseUrl": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "messagingBaseUrl": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        },
+                        "apiKey": {
+                          "type": "string",
+                          "description": "Scoped `pmfa_sbx_` credential shown once at creation; immediately revoked on claim or expiry."
+                        },
+                        "keyPrefix": {
+                          "type": "string",
+                          "enum": [
+                            "pmfa_sbx_"
+                          ]
+                        },
+                        "claimUrl": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "claimToken": {
+                          "type": "string"
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "connections": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "connectionId",
+                              "phone",
+                              "name",
+                              "role",
+                              "testMode",
+                              "method",
+                              "status"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "connectionId": {
+                                "type": "string"
+                              },
+                              "phone": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "role": {
+                                "type": "string",
+                                "enum": [
+                                  "sender",
+                                  "recipient"
+                                ]
+                              },
+                              "testMode": {
+                                "type": "boolean",
+                                "enum": [
+                                  true
+                                ]
+                              },
+                              "method": {
+                                "type": "string",
+                                "enum": [
+                                  "linked_device"
+                                ]
+                              },
+                              "status": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "env": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        },
+                        "verification": {
+                          "type": "object",
+                          "required": [
+                            "listenCommand",
+                            "sendMessageUrl",
+                            "simulateInboundUrl"
+                          ],
+                          "properties": {
+                            "listenCommand": {
+                              "type": "string"
+                            },
+                            "sendMessageUrl": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "simulateInboundUrl": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        },
+                        "limits": {
+                          "type": "object",
+                          "required": [
+                            "requestsPerMinute",
+                            "messagesPerMinute",
+                            "maxTotalMessages",
+                            "maxMessageBodyBytes",
+                            "webhooks"
+                          ],
+                          "properties": {
+                            "requestsPerMinute": {
+                              "type": "integer"
+                            },
+                            "messagesPerMinute": {
+                              "type": "integer"
+                            },
+                            "maxTotalMessages": {
+                              "type": "integer"
+                            },
+                            "maxMessageBodyBytes": {
+                              "type": "integer"
+                            },
+                            "webhooks": {
+                              "type": "string",
+                              "enum": [
+                                "cli_listen_only"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`sandbox_challenge_invalid`, `sandbox_pow_invalid`, or `invalid_parameter`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`forbidden`: cross-site browser requests cannot provision temporary sandboxes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "`sandbox_challenge_expired`: challenge expired before submission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`sandbox_rate_limited`: per-client or global creation quota reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "`sandbox_unavailable`: sandbox provisioning failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/sandbox/claim/{token}": {
+      "get": {
+        "operationId": "getClaimableSandboxPreview",
+        "summary": "Preview a claimable sandbox without credentials",
+        "description": "Returns non-secret metadata (status, region, project name, expiry, and simulated test connections while unclaimed) for a browser claim URL. Claimed and expired sandboxes return terminal status with an empty connection list and never read the claiming tenant.",
+        "tags": [
+          "Sandbox"
+        ],
+        "x-audience": "public",
+        "security": [],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 128
+            },
+            "description": "Opaque claim token from the browser claim URL."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "sandboxId",
+                        "status",
+                        "channel",
+                        "region",
+                        "projectName",
+                        "projectId",
+                        "connectionCount",
+                        "connections",
+                        "expiresAt",
+                        "createdAt",
+                        "claimedAt"
+                      ],
+                      "properties": {
+                        "sandboxId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "unclaimed",
+                            "claimed",
+                            "expired"
+                          ]
+                        },
+                        "channel": {
+                          "type": "string",
+                          "enum": [
+                            "whatsapp"
+                          ]
+                        },
+                        "region": {
+                          "type": "string",
+                          "enum": [
+                            "eu",
+                            "br"
+                          ]
+                        },
+                        "projectName": {
+                          "type": "string"
+                        },
+                        "projectId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "connectionCount": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "connections": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "connectionId",
+                              "phone",
+                              "name"
+                            ],
+                            "properties": {
+                              "connectionId": {
+                                "type": "string"
+                              },
+                              "phone": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "claimedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`sandbox_not_found`: claim token does not match any sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`sandbox_rate_limited`: too many preview requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/account/sandboxes/claim": {
+      "post": {
+        "operationId": "claimSandbox",
+        "summary": "Claim a temporary sandbox into a permanent team",
+        "description": "Transfers the sandbox project (preserving `projectId`, regional placement, and simulated test connections) into the authenticated owner or admin's active team on the standard Free tier (zero automatic promotional credit grant) and immediately revokes the temporary `pmfa_sbx_` key.",
+        "tags": [
+          "Account"
+        ],
+        "x-audience": "console",
+        "x-dashboard-only": true,
+        "x-excluded-reason": "Native dashboard route requiring live Better Auth team owner or admin membership; not an API-key operation.",
+        "security": [
+          {
+            "ConsoleSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-polymorfa-expected-team-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "claimToken"
+                ],
+                "properties": {
+                  "claimToken": {
+                    "type": "string",
+                    "minLength": 16,
+                    "maxLength": 128
+                  },
+                  "projectName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "sandboxId",
+                        "region",
+                        "teamId",
+                        "teamSlug",
+                        "tier",
+                        "creditGrantedCents",
+                        "projectId",
+                        "projectSlug",
+                        "projectName",
+                        "connections",
+                        "sandboxKeyRevoked",
+                        "claimedAt"
+                      ],
+                      "properties": {
+                        "sandboxId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "region": {
+                          "type": "string",
+                          "enum": [
+                            "eu",
+                            "br"
+                          ]
+                        },
+                        "teamId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "teamSlug": {
+                          "type": "string"
+                        },
+                        "tier": {
+                          "type": "string",
+                          "enum": [
+                            "free",
+                            "payg"
+                          ]
+                        },
+                        "creditGrantedCents": {
+                          "type": "integer",
+                          "enum": [
+                            0
+                          ]
+                        },
+                        "projectId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "projectSlug": {
+                          "type": "string"
+                        },
+                        "projectName": {
+                          "type": "string"
+                        },
+                        "connections": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "connectionId",
+                              "phone",
+                              "name"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "connectionId": {
+                                "type": "string"
+                              },
+                              "phone": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "sandboxKeyRevoked": {
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ]
+                        },
+                        "claimedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`sandbox_not_found`: request body is invalid JSON or claim token is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Dashboard authentication required"
+          },
+          "402": {
+            "description": "`sandbox_project_limit_reached`: target team reached its Free plan project limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`forbidden`: caller does not have owner or admin access on the target team.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`sandbox_not_found`: claim token does not match any sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`sandbox_already_claimed`: sandbox was already claimed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "`sandbox_expired`: sandbox expired before it was claimed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "`sandbox_unavailable`: sandbox claim failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Stable machine-readable error code."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
                         }
                       }
                     }
@@ -17944,7 +19115,7 @@
             }
           },
           "409": {
-            "description": "QuickLink state conflict",
+            "description": "QuickLink state conflict, Pay-As-You-Go required, or `testing_connection_limit` when the project has reached its test connection limit",
             "content": {
               "application/json": {
                 "schema": {
@@ -18686,1868 +19857,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformAccessPublicError"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          }
-        },
-        "x-audience": "public"
-      }
-    },
-    "/platform/data/inventory": {
-      "get": {
-        "operationId": "getTeamDataInventory",
-        "tags": [
-          "Data Rights"
-        ],
-        "summary": "Get team data inventory",
-        "description": "**Required scope:** `data:read`\n\nReturns the types of data Polymorfa holds for the team, with purpose, region, retention, and legal basis. Requires a live team API key with `data:read`.",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
-        "x-required-scope": "data:read",
-        "parameters": [
-          {
-            "schema": {
-              "allOf": [
-                {
-                  "$ref": "#/components/schemas/PlatformAccessDataRightsLocale"
-                },
-                {
-                  "description": "Response locale (`en` or `pt-BR`)."
-                }
-              ]
-            },
-            "required": false,
-            "description": "Response locale (`en` or `pt-BR`).",
-            "name": "locale",
-            "in": "query"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Team data inventory.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessGetTeamDataInventoryResponse"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request — request body or params failed validation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "invalid_parameter",
-                    "message": "Correct the invalid request field.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-parameter"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid authentication token",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "authentication_error",
-                    "code": "invalid_credential",
-                    "message": "Supply a valid credential.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-credential"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "403": {
-            "description": "Authenticated but not permitted (missing scope or rule violation)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "permission_error",
-                    "code": "permission_denied",
-                    "message": "The credential does not have access to this resource.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#permission-denied"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "resource_not_found",
-                    "message": "The resource is unavailable to this caller.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#resource-not-found"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "api_error",
-                    "code": "internal_error",
-                    "message": "An unexpected service failure occurred. Keep the request ID for support.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#internal-error"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          }
-        },
-        "x-audience": "public"
-      }
-    },
-    "/platform/data/exports": {
-      "get": {
-        "operationId": "listTeamDataExports",
-        "tags": [
-          "Data Rights"
-        ],
-        "summary": "List team data exports",
-        "description": "**Required scope:** `data:read`\n\nReturns the 20 newest team data exports and their regional parts. Requires a live team API key with `data:read`.",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
-        "x-required-scope": "data:read",
-        "responses": {
-          "200": {
-            "description": "Team data exports.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessListTeamDataExportsResponse"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request — request body or params failed validation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "invalid_parameter",
-                    "message": "Correct the invalid request field.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-parameter"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid authentication token",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "authentication_error",
-                    "code": "invalid_credential",
-                    "message": "Supply a valid credential.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-credential"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "403": {
-            "description": "Authenticated but not permitted (missing scope or rule violation)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "permission_error",
-                    "code": "permission_denied",
-                    "message": "The credential does not have access to this resource.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#permission-denied"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "resource_not_found",
-                    "message": "The resource is unavailable to this caller.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#resource-not-found"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "api_error",
-                    "code": "internal_error",
-                    "message": "An unexpected service failure occurred. Keep the request ID for support.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#internal-error"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          }
-        },
-        "x-audience": "public"
-      },
-      "post": {
-        "operationId": "createTeamDataExport",
-        "tags": [
-          "Data Rights"
-        ],
-        "summary": "Create a team data export",
-        "description": "**Required scope:** `data:export`\n\nStarts a new team data export. Requires a live team API key with `data:export`. Returns `409` if an export is already in progress.",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
-        "x-required-scope": "data:export",
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PlatformAccessCreateTeamDataExportRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "202": {
-            "description": "Team data export accepted.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessCreateTeamDataExportResponse"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request — request body or params failed validation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "invalid_parameter",
-                    "message": "Correct the invalid request field.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-parameter"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid authentication token",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "authentication_error",
-                    "code": "invalid_credential",
-                    "message": "Supply a valid credential.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-credential"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "403": {
-            "description": "Authenticated but not permitted (missing scope or rule violation)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "permission_error",
-                    "code": "permission_denied",
-                    "message": "The credential does not have access to this resource.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#permission-denied"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "resource_not_found",
-                    "message": "The resource is unavailable to this caller.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#resource-not-found"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "409": {
-            "description": "A team data export is already in progress.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "conflict_error",
-                    "code": "state_conflict",
-                    "message": "The request conflicts with the resource state.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#state-conflict"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "api_error",
-                    "code": "internal_error",
-                    "message": "An unexpected service failure occurred. Keep the request ID for support.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#internal-error"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          }
-        },
-        "x-audience": "public"
-      }
-    },
-    "/platform/data/exports/{exportId}": {
-      "get": {
-        "operationId": "getTeamDataExport",
-        "tags": [
-          "Data Rights"
-        ],
-        "summary": "Get a team data export",
-        "description": "**Required scope:** `data:read`\n\nReturns one team data export and its regional parts. Requires a live team API key with `data:read`.",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
-        "x-required-scope": "data:read",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "minLength": 1,
-              "format": "uuid"
-            },
-            "required": true,
-            "name": "exportId",
-            "in": "path"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Team data export details.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessGetTeamDataExportResponse"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request — request body or params failed validation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "invalid_parameter",
-                    "message": "Correct the invalid request field.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-parameter"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid authentication token",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "authentication_error",
-                    "code": "invalid_credential",
-                    "message": "Supply a valid credential.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-credential"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "403": {
-            "description": "Authenticated but not permitted (missing scope or rule violation)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "permission_error",
-                    "code": "permission_denied",
-                    "message": "The credential does not have access to this resource.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#permission-denied"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "resource_not_found",
-                    "message": "The resource is unavailable to this caller.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#resource-not-found"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "api_error",
-                    "code": "internal_error",
-                    "message": "An unexpected service failure occurred. Keep the request ID for support.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#internal-error"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          }
-        },
-        "x-audience": "public"
-      }
-    },
-    "/platform/data/exports/{exportId}/parts/{partId}/download-link": {
-      "post": {
-        "operationId": "issueTeamDataExportDownloadLink",
-        "tags": [
-          "Data Rights"
-        ],
-        "summary": "Issue a download link for an export part",
-        "description": "**Required scope:** `data:export`\n\nCreates a single-use download link for a ready export part. Requires a live team API key with `data:export`.",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
-        "x-required-scope": "data:export",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "minLength": 1,
-              "format": "uuid"
-            },
-            "required": true,
-            "name": "exportId",
-            "in": "path"
-          },
-          {
-            "schema": {
-              "type": "string",
-              "minLength": 1,
-              "format": "uuid"
-            },
-            "required": true,
-            "name": "partId",
-            "in": "path"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Single-use download link issued.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessIssueTeamDataExportDownloadLinkResponse"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request — request body or params failed validation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "invalid_parameter",
-                    "message": "Correct the invalid request field.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-parameter"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid authentication token",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "authentication_error",
-                    "code": "invalid_credential",
-                    "message": "Supply a valid credential.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-credential"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "403": {
-            "description": "Authenticated but not permitted (missing scope or rule violation)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "permission_error",
-                    "code": "permission_denied",
-                    "message": "The credential does not have access to this resource.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#permission-denied"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "resource_not_found",
-                    "message": "The resource is unavailable to this caller.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#resource-not-found"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "409": {
-            "description": "The export part is not ready yet.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "conflict_error",
-                    "code": "state_conflict",
-                    "message": "The request conflicts with the resource state.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#state-conflict"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "410": {
-            "description": "The export has expired.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "resource_gone",
-                    "message": "The requested retained resource has expired or was removed.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#resource-gone"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "api_error",
-                    "code": "internal_error",
-                    "message": "An unexpected service failure occurred. Keep the request ID for support.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#internal-error"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          }
-        },
-        "x-audience": "public"
-      }
-    },
-    "/platform/data/exports/{exportId}/parts/{partId}/download": {
-      "get": {
-        "operationId": "downloadTeamDataExportPart",
-        "tags": [
-          "Data Rights"
-        ],
-        "summary": "Download an export part archive",
-        "description": "**Required scope:** `data:export`\n\nConsumes a single-use download token and returns the ZIP archive for the export part. Requires a live team API key with `data:export`.",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
-        "x-required-scope": "data:export",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "minLength": 1,
-              "format": "uuid"
-            },
-            "required": true,
-            "name": "exportId",
-            "in": "path"
-          },
-          {
-            "schema": {
-              "type": "string",
-              "minLength": 1,
-              "format": "uuid"
-            },
-            "required": true,
-            "name": "partId",
-            "in": "path"
-          },
-          {
-            "schema": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Single-use download token from the download-link response."
-            },
-            "required": true,
-            "description": "Single-use download token from the download-link response.",
-            "name": "token",
-            "in": "query"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "ZIP export archive.",
-            "content": {
-              "application/zip": {
-                "schema": {
-                  "type": "string",
-                  "format": "binary"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request — request body or params failed validation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "invalid_parameter",
-                    "message": "Correct the invalid request field.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-parameter"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid authentication token",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "authentication_error",
-                    "code": "invalid_credential",
-                    "message": "Supply a valid credential.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-credential"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "403": {
-            "description": "Authenticated but not permitted (missing scope or rule violation)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "permission_error",
-                    "code": "permission_denied",
-                    "message": "The credential does not have access to this resource.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#permission-denied"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "resource_not_found",
-                    "message": "The resource is unavailable to this caller.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#resource-not-found"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "410": {
-            "description": "The download link was already used or has expired.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "resource_gone",
-                    "message": "The requested retained resource has expired or was removed.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#resource-gone"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "api_error",
-                    "code": "internal_error",
-                    "message": "An unexpected service failure occurred. Keep the request ID for support.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#internal-error"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "503": {
-            "description": "The regional export archive is temporarily unavailable.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "api_error",
-                    "code": "service_unavailable",
-                    "message": "A required service is unavailable. Check completion before repeating a write.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#service-unavailable"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          }
-        },
-        "x-audience": "public"
-      }
-    },
-    "/platform/data/requests": {
-      "get": {
-        "operationId": "listTeamDataRightsRequests",
-        "tags": [
-          "Data Rights"
-        ],
-        "summary": "List team privacy requests",
-        "description": "**Required scope:** `data:read`\n\nReturns the 50 newest privacy requests for the team. Requires a live team API key with `data:read`.",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
-        "x-required-scope": "data:read",
-        "responses": {
-          "200": {
-            "description": "Team privacy requests.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessListTeamDataRightsRequestsResponse"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request — request body or params failed validation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "invalid_parameter",
-                    "message": "Correct the invalid request field.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-parameter"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid authentication token",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "authentication_error",
-                    "code": "invalid_credential",
-                    "message": "Supply a valid credential.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-credential"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "403": {
-            "description": "Authenticated but not permitted (missing scope or rule violation)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "permission_error",
-                    "code": "permission_denied",
-                    "message": "The credential does not have access to this resource.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#permission-denied"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "resource_not_found",
-                    "message": "The resource is unavailable to this caller.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#resource-not-found"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "api_error",
-                    "code": "internal_error",
-                    "message": "An unexpected service failure occurred. Keep the request ID for support.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#internal-error"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          }
-        },
-        "x-audience": "public"
-      },
-      "post": {
-        "operationId": "createTeamDataRightsRequest",
-        "tags": [
-          "Data Rights"
-        ],
-        "summary": "Create a team privacy request",
-        "description": "**Required scope:** `data:export`\n\nSubmits a tracked GDPR or LGPD privacy request for the team. Requires a live team API key with `data:export`.",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
-        "x-required-scope": "data:export",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PlatformAccessCreateTeamDataRightsRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Privacy request created.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessCreateTeamDataRightsRequestResponse"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request — request body or params failed validation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "invalid_parameter",
-                    "message": "Correct the invalid request field.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-parameter"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid authentication token",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "authentication_error",
-                    "code": "invalid_credential",
-                    "message": "Supply a valid credential.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#invalid-credential"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "403": {
-            "description": "Authenticated but not permitted (missing scope or rule violation)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "permission_error",
-                    "code": "permission_denied",
-                    "message": "The credential does not have access to this resource.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#permission-denied"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "invalid_request_error",
-                    "code": "resource_not_found",
-                    "message": "The resource is unavailable to this caller.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#resource-not-found"
-                }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlatformAccessPublicError"
-                },
-                "example": {
-                  "error": {
-                    "type": "api_error",
-                    "code": "internal_error",
-                    "message": "An unexpected service failure occurred. Keep the request ID for support.",
-                    "param": null,
-                    "request_id": "5f0c2a8e-3b1d-4c6f-9e2a-7d4b1c8f6a30"
-                  },
-                  "data": null,
-                  "docs": "https://docs.polymorfa.com/api/errors#internal-error"
                 }
               }
             },
@@ -41364,7 +40673,7 @@
           "projects"
         ],
         "summary": "Create a project",
-        "description": "Creates a project in development. A Free team can have one active project; creating another returns `409` with code `payg_required` until the team upgrades to Pay-As-You-Go. Pay-As-You-Go teams have no project limit.\n\nTeam keys require `connections:manage`. Project tokens are not accepted.",
+        "description": "Creates a project. A Free team can have one active project; creating another returns `409` with code `payg_required` until the team upgrades to Pay-As-You-Go. Pay-As-You-Go teams have no project limit.\n\nTeam keys require `connections:manage`. Project tokens are not accepted.",
         "x-audience": "public",
         "x-polymorfa-resource-boundary": "team",
         "x-excluded-from-public": false,
@@ -44046,7 +43355,7 @@
           "projects"
         ],
         "summary": "Update project settings",
-        "description": "Updates the display name, icon, or default connection plan without changing the project ID, URL, stage, or individual connection overrides.\n\n**Hybrid Link.** A default plan without Hybrid Link returns `409` with code `hybrid_choice_required` while a Hybrid Link Connection inherits the project plan. Change each such Connection's tier first and choose which method it keeps.\n\nRequires a verified dashboard bearer and current team authorization. The signed-in member must be a team owner or admin. Team keys and project tokens are not accepted.",
+        "description": "Updates the display name, icon, or default connection plan without changing the project ID, URL, or individual connection overrides.\n\n**Hybrid Link.** A default plan without Hybrid Link returns `409` with code `hybrid_choice_required` while a Hybrid Link Connection inherits the project plan. Change each such Connection's tier first and choose which method it keeps.\n\nRequires a verified dashboard bearer and current team authorization. The signed-in member must be a team owner or admin. Team keys and project tokens are not accepted.",
         "x-audience": "console",
         "x-polymorfa-resource-boundary": "human_only",
         "x-excluded-from-public": true,
@@ -44170,106 +43479,6 @@
                           ]
                         }
                       }
-                    }
-                  },
-                  "required": [
-                    "data"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/Forbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFound"
-          },
-          "409": {
-            "$ref": "#/components/responses/Conflict"
-          }
-        }
-      }
-    },
-    "/platform/projects/{projectId}/promote": {
-      "post": {
-        "operationId": "requestProductionEnrollment",
-        "tags": [
-          "projects"
-        ],
-        "summary": "Request production enrollment",
-        "description": "Creates a durable production-enrollment operation. The team must be on Pay-As-You-Go; a Free team receives `409` with code `payg_required` and upgrades from Billing first. The project stays in development until provisioning succeeds. Poll the returned operationId for progress.\n\nRequires `connections:manage`. Project tokens only access resources in their own project.",
-        "x-audience": "public",
-        "x-polymorfa-resource-boundary": "project",
-        "x-excluded-from-public": false,
-        "x-required-scope": "connections:manage",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          },
-          {
-            "ConsoleSession": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProductionEnrollmentRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-Id": {
-                "schema": {
-                  "type": "string"
-                },
-                "description": "Stable request correlation identifier."
-              },
-              "X-Trace-Id": {
-                "schema": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{32}$"
-                },
-                "description": "W3C trace ID of this request. Your `traceparent` trace ID when you sent a valid one."
-              },
-              "Polymorfa-Version": {
-                "schema": {
-                  "type": "string"
-                },
-                "description": "API version applied to this response."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/ProductionEnrollmentResult"
                     }
                   },
                   "required": [
@@ -44483,220 +43692,6 @@
           },
           "422": {
             "$ref": "#/components/responses/IdempotencyKeyReused"
-          }
-        }
-      }
-    },
-    "/platform/projects/{projectId}/production-enrollments/{operationId}/approve": {
-      "post": {
-        "operationId": "approveProductionEnrollment",
-        "tags": [
-          "projects"
-        ],
-        "summary": "Approve production enrollment",
-        "description": "Resumes a production-enrollment operation that requires approval.\n\nRequires `connections:manage`. Project tokens only access resources in their own project.",
-        "x-audience": "public",
-        "x-polymorfa-resource-boundary": "project",
-        "x-excluded-from-public": false,
-        "x-required-scope": "connections:manage",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          },
-          {
-            "ConsoleSession": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "operationId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-Id": {
-                "schema": {
-                  "type": "string"
-                },
-                "description": "Stable request correlation identifier."
-              },
-              "X-Trace-Id": {
-                "schema": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{32}$"
-                },
-                "description": "W3C trace ID of this request. Your `traceparent` trace ID when you sent a valid one."
-              },
-              "Polymorfa-Version": {
-                "schema": {
-                  "type": "string"
-                },
-                "description": "API version applied to this response."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/ProductionEnrollmentCommandResult"
-                    }
-                  },
-                  "required": [
-                    "data"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/Forbidden"
-          },
-          "409": {
-            "$ref": "#/components/responses/Conflict"
-          }
-        }
-      }
-    },
-    "/platform/projects/{projectId}/production-enrollments/{operationId}/cancel": {
-      "post": {
-        "operationId": "cancelProductionEnrollment",
-        "tags": [
-          "projects"
-        ],
-        "summary": "Cancel production enrollment",
-        "description": "Requests cancellation of an active production-enrollment operation. Provisioned resources are compensated before cancellation completes.\n\nRequires `connections:manage`. Project tokens only access resources in their own project.",
-        "x-audience": "public",
-        "x-polymorfa-resource-boundary": "project",
-        "x-excluded-from-public": false,
-        "x-required-scope": "connections:manage",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          },
-          {
-            "ConsoleSession": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "operationId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-Id": {
-                "schema": {
-                  "type": "string"
-                },
-                "description": "Stable request correlation identifier."
-              },
-              "X-Trace-Id": {
-                "schema": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{32}$"
-                },
-                "description": "W3C trace ID of this request. Your `traceparent` trace ID when you sent a valid one."
-              },
-              "Polymorfa-Version": {
-                "schema": {
-                  "type": "string"
-                },
-                "description": "API version applied to this response."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/ProductionEnrollmentCommandResult"
-                    }
-                  },
-                  "required": [
-                    "data"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/Forbidden"
-          },
-          "409": {
-            "$ref": "#/components/responses/Conflict"
           }
         }
       }
@@ -48499,7 +47494,6 @@
                 "billing_reconciliation",
                 "auto_top_up",
                 "campaign",
-                "production_enrollment",
                 "retention_sweep",
                 "webhook_redrive"
               ]
@@ -48882,7 +47876,7 @@
           "operations"
         ],
         "summary": "Cancel an operation",
-        "description": "Requests cancellation after transactionally rechecking that the operation is cancellable. Only operations whose capabilities.cancellable is true accept cancellation: running or action-required campaign and production-enrollment operations. The operation moves to cancelling and later settles as cancelled or another terminal status. Other operations return 409 operation_conflict with the current operation. Retrying with the same Idempotency-Key replays the original receipt.\n\nRequires `operations:cancel`. Project tokens only access resources in their own project.",
+        "description": "Requests cancellation after transactionally rechecking that the operation is cancellable. Only operations whose capabilities.cancellable is true accept cancellation: running or action-required campaign operations. The operation moves to cancelling and later settles as cancelled or another terminal status. Other operations return 409 operation_conflict with the current operation. Retrying with the same Idempotency-Key replays the original receipt.\n\nRequires `operations:cancel`. Project tokens only access resources in their own project.",
         "x-audience": "public",
         "x-polymorfa-resource-boundary": "project",
         "x-excluded-from-public": false,
@@ -49039,7 +48033,6 @@
                 "billing_reconciliation",
                 "auto_top_up",
                 "campaign",
-                "production_enrollment",
                 "retention_sweep",
                 "webhook_redrive"
               ]
@@ -70743,6 +69736,16 @@
           "testMode": {
             "type": "boolean"
           },
+          "homeRegion": {
+            "type": "string",
+            "enum": [
+              "eu",
+              "br",
+              null
+            ],
+            "nullable": true,
+            "description": "Immutable Messaging home region where this Connection runs, or null when not yet placed."
+          },
           "tierOverride": {
             "type": "string",
             "enum": [
@@ -70874,6 +69877,7 @@
           "platform",
           "isBusiness",
           "testMode",
+          "homeRegion",
           "tierOverride",
           "status",
           "statusReason",
@@ -71076,97 +70080,6 @@
         "pattern": "^[1-9][0-9]{0,18}$",
         "description": "Opaque Connection ID. Keep it as a string; use testMode to identify Test Connections."
       },
-      "ProductionEnrollmentRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "business": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "name": {
-                "type": "string",
-                "minLength": 2,
-                "maxLength": 120
-              },
-              "website": {
-                "type": "string",
-                "format": "uri",
-                "pattern": "^https://",
-                "maxLength": 2048
-              },
-              "supportEmail": {
-                "type": "string",
-                "format": "email",
-                "maxLength": 320
-              }
-            },
-            "required": [
-              "name",
-              "website",
-              "supportEmail"
-            ]
-          }
-        },
-        "required": [
-          "business"
-        ]
-      },
-      "ProductionEnrollmentResult": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "id": {
-            "$ref": "#/components/schemas/ProjectId"
-          },
-          "teamId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string"
-          },
-          "slug": {
-            "type": "string"
-          },
-          "stage": {
-            "type": "string",
-            "enum": [
-              "development"
-            ]
-          },
-          "operationId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "enrollmentStatus": {
-            "type": "string",
-            "enum": [
-              "requested",
-              "approval_required",
-              "provisioning",
-              "ready"
-            ]
-          },
-          "billingMode": {
-            "type": "string",
-            "enum": [
-              "payg"
-            ],
-            "description": "The team's billing mode. Always Pay-As-You-Go, because only Pay-As-You-Go teams can request production."
-          }
-        },
-        "required": [
-          "id",
-          "teamId",
-          "name",
-          "slug",
-          "stage",
-          "operationId",
-          "enrollmentStatus",
-          "billingMode"
-        ]
-      },
       "CreatedProject": {
         "type": "object",
         "additionalProperties": false,
@@ -71222,12 +70135,6 @@
           },
           "isActive": {
             "type": "boolean"
-          },
-          "stage": {
-            "type": "string",
-            "enum": [
-              "development"
-            ]
           }
         },
         "required": [
@@ -71237,36 +70144,7 @@
           "slug",
           "icon",
           "defaultTier",
-          "isActive",
-          "stage"
-        ]
-      },
-      "ProductionEnrollmentCommandResult": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "operationId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "action": {
-            "type": "string",
-            "enum": [
-              "approve",
-              "cancel"
-            ]
-          },
-          "accepted": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          }
-        },
-        "required": [
-          "operationId",
-          "action",
-          "accepted"
+          "isActive"
         ]
       },
       "RecipientInput": {
@@ -80097,7 +78975,6 @@
               "billing_reconciliation",
               "auto_top_up",
               "campaign",
-              "production_enrollment",
               "retention_sweep",
               "webhook_redrive"
             ]
@@ -80228,7 +79105,6 @@
               "billing_reconciliation",
               "auto_top_up",
               "campaign",
-              "production_enrollment",
               "retention_sweep",
               "webhook_redrive"
             ]
@@ -81047,6 +79923,7 @@
                   "stream_connection_limit_reached",
                   "testing_method_unavailable",
                   "testing_method_requires_pro",
+                  "testing_connection_limit",
                   "testing_action_unavailable",
                   "testing_invalid_transition",
                   "testing_override_exists",
@@ -86020,7 +84897,8 @@
                   "ask",
                   "force_on",
                   "force_off"
-                ]
+                ],
+                "description": "Recipient history-sharing consent mode (`ask`, `force_on`, or `force_off`). Test connections (`configuration.testing`) do not support history sharing: omitted consent defaults to `force_off`, and setting `ask` or `force_on` returns `403` `permission_denied`."
               }
             },
             "additionalProperties": false
@@ -86401,577 +85279,6 @@
           "success",
           "data"
         ]
-      },
-      "PlatformAccessDataRightsLocale": {
-        "type": "string",
-        "enum": [
-          "en",
-          "pt-BR"
-        ]
-      },
-      "PlatformAccessTeamDataInventory": {
-        "type": "object",
-        "properties": {
-          "scope": {
-            "type": "string",
-            "enum": [
-              "team"
-            ]
-          },
-          "locale": {
-            "$ref": "#/components/schemas/PlatformAccessDataRightsLocale"
-          },
-          "activeRegions": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "categories": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": {}
-            }
-          },
-          "rights": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": {}
-            }
-          }
-        },
-        "required": [
-          "scope",
-          "locale",
-          "activeRegions",
-          "categories",
-          "rights"
-        ]
-      },
-      "PlatformAccessGetTeamDataInventoryResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          },
-          "data": {
-            "$ref": "#/components/schemas/PlatformAccessTeamDataInventory"
-          }
-        },
-        "required": [
-          "success",
-          "data"
-        ]
-      },
-      "PlatformAccessTeamDataExportPart": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "jobId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "region": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "queued",
-              "building",
-              "ready",
-              "failed",
-              "expired"
-            ]
-          },
-          "byteSize": {
-            "type": "integer",
-            "nullable": true,
-            "minimum": 0
-          },
-          "contentSha256": {
-            "type": "string",
-            "nullable": true
-          },
-          "recordCount": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "fileManifest": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": {}
-            }
-          },
-          "downloadCount": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "failureCode": {
-            "type": "string",
-            "nullable": true
-          },
-          "readyAt": {
-            "type": "string",
-            "nullable": true,
-            "format": "date-time"
-          },
-          "expiresAt": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
-        "required": [
-          "id",
-          "jobId",
-          "region",
-          "status",
-          "byteSize",
-          "contentSha256",
-          "recordCount",
-          "fileManifest",
-          "downloadCount",
-          "failureCode",
-          "readyAt",
-          "expiresAt"
-        ]
-      },
-      "PlatformAccessTeamDataExportJob": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "scope": {
-            "type": "string",
-            "enum": [
-              "account",
-              "team"
-            ]
-          },
-          "userId": {
-            "type": "string"
-          },
-          "teamId": {
-            "type": "string",
-            "nullable": true
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "queued",
-              "building",
-              "ready",
-              "partial",
-              "failed",
-              "expired"
-            ]
-          },
-          "locale": {
-            "$ref": "#/components/schemas/PlatformAccessDataRightsLocale"
-          },
-          "formatVersion": {
-            "type": "string"
-          },
-          "expectedRegions": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "failureCode": {
-            "type": "string",
-            "nullable": true
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "startedAt": {
-            "type": "string",
-            "nullable": true,
-            "format": "date-time"
-          },
-          "completedAt": {
-            "type": "string",
-            "nullable": true,
-            "format": "date-time"
-          },
-          "expiresAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "parts": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlatformAccessTeamDataExportPart"
-            }
-          }
-        },
-        "required": [
-          "id",
-          "scope",
-          "userId",
-          "teamId",
-          "status",
-          "locale",
-          "formatVersion",
-          "expectedRegions",
-          "failureCode",
-          "createdAt",
-          "startedAt",
-          "completedAt",
-          "expiresAt",
-          "parts"
-        ]
-      },
-      "PlatformAccessListTeamDataExportsResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          },
-          "data": {
-            "type": "object",
-            "properties": {
-              "items": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/PlatformAccessTeamDataExportJob"
-                }
-              }
-            },
-            "required": [
-              "items"
-            ]
-          }
-        },
-        "required": [
-          "success",
-          "data"
-        ]
-      },
-      "PlatformAccessCreateTeamDataExportResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          },
-          "data": {
-            "$ref": "#/components/schemas/PlatformAccessTeamDataExportJob"
-          }
-        },
-        "required": [
-          "success",
-          "data"
-        ]
-      },
-      "PlatformAccessCreateTeamDataExportRequest": {
-        "type": "object",
-        "properties": {
-          "locale": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PlatformAccessDataRightsLocale"
-              },
-              {
-                "description": "Response and README locale (`en` or `pt-BR`)."
-              }
-            ]
-          }
-        },
-        "additionalProperties": false
-      },
-      "PlatformAccessGetTeamDataExportResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          },
-          "data": {
-            "$ref": "#/components/schemas/PlatformAccessTeamDataExportJob"
-          }
-        },
-        "required": [
-          "success",
-          "data"
-        ]
-      },
-      "PlatformAccessTeamDataExportDownloadLink": {
-        "type": "object",
-        "properties": {
-          "downloadUrl": {
-            "type": "string"
-          },
-          "expiresAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "region": {
-            "type": "string"
-          },
-          "byteSize": {
-            "type": "integer",
-            "nullable": true,
-            "minimum": 0
-          },
-          "sha256": {
-            "type": "string",
-            "nullable": true
-          },
-          "singleUse": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          }
-        },
-        "required": [
-          "downloadUrl",
-          "expiresAt",
-          "region",
-          "byteSize",
-          "sha256",
-          "singleUse"
-        ]
-      },
-      "PlatformAccessIssueTeamDataExportDownloadLinkResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          },
-          "data": {
-            "$ref": "#/components/schemas/PlatformAccessTeamDataExportDownloadLink"
-          }
-        },
-        "required": [
-          "success",
-          "data"
-        ]
-      },
-      "PlatformAccessTeamDataRightsRequest": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "scope": {
-            "type": "string",
-            "enum": [
-              "account",
-              "team"
-            ]
-          },
-          "userId": {
-            "type": "string"
-          },
-          "teamId": {
-            "type": "string",
-            "nullable": true
-          },
-          "requestType": {
-            "type": "string",
-            "enum": [
-              "rectification",
-              "restriction",
-              "objection",
-              "consent_withdrawal",
-              "support_conversations_export",
-              "support_conversations_erasure",
-              "automated_decision_review",
-              "anonymization_or_blocking",
-              "third_party_sharing_info"
-            ]
-          },
-          "jurisdiction": {
-            "type": "string",
-            "enum": [
-              "gdpr",
-              "lgpd",
-              "other"
-            ]
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "open",
-              "in_review",
-              "completed",
-              "rejected",
-              "cancelled"
-            ]
-          },
-          "details": {
-            "type": "string"
-          },
-          "contactEmail": {
-            "type": "string"
-          },
-          "dueAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "resolutionNote": {
-            "type": "string",
-            "nullable": true
-          },
-          "handledByEmail": {
-            "type": "string",
-            "nullable": true
-          },
-          "handledAt": {
-            "type": "string",
-            "nullable": true,
-            "format": "date-time"
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
-        "required": [
-          "id",
-          "scope",
-          "userId",
-          "teamId",
-          "requestType",
-          "jurisdiction",
-          "status",
-          "details",
-          "contactEmail",
-          "dueAt",
-          "resolutionNote",
-          "handledByEmail",
-          "handledAt",
-          "createdAt",
-          "updatedAt"
-        ]
-      },
-      "PlatformAccessListTeamDataRightsRequestsResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          },
-          "data": {
-            "type": "object",
-            "properties": {
-              "items": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/PlatformAccessTeamDataRightsRequest"
-                }
-              }
-            },
-            "required": [
-              "items"
-            ]
-          }
-        },
-        "required": [
-          "success",
-          "data"
-        ]
-      },
-      "PlatformAccessCreateTeamDataRightsRequestResponse": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          },
-          "data": {
-            "$ref": "#/components/schemas/PlatformAccessTeamDataRightsRequest"
-          }
-        },
-        "required": [
-          "success",
-          "data"
-        ]
-      },
-      "PlatformAccessCreateTeamDataRightsRequest": {
-        "type": "object",
-        "properties": {
-          "requestType": {
-            "type": "string",
-            "enum": [
-              "rectification",
-              "restriction",
-              "objection",
-              "consent_withdrawal",
-              "support_conversations_export",
-              "support_conversations_erasure",
-              "automated_decision_review",
-              "anonymization_or_blocking",
-              "third_party_sharing_info"
-            ],
-            "description": "Privacy right exercised by the request."
-          },
-          "jurisdiction": {
-            "type": "string",
-            "enum": [
-              "gdpr",
-              "lgpd",
-              "other"
-            ],
-            "default": "gdpr",
-            "description": "Legal framework applied to statutory deadlines."
-          },
-          "details": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 4000,
-            "description": "Details of the request."
-          },
-          "locale": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PlatformAccessDataRightsLocale"
-              },
-              {
-                "description": "Locale for confirmation messages (`en` or `pt-BR`)."
-              }
-            ]
-          }
-        },
-        "required": [
-          "requestType",
-          "details"
-        ],
-        "additionalProperties": false
       },
       "PlatformAccessDeleteProjectAccepted": {
         "type": "object",

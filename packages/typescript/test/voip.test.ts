@@ -477,7 +477,7 @@ describe("VoipResource", () => {
       connectionId: "conn_0123456789",
       client: {
         sdk: "@polymorfa/ui-kit",
-        version: "0.2.0-dev.0",
+        version: "0.4.0-dev.0",
         platform: "browser",
       },
       quality: {

@@ -1,8 +1,8 @@
 {
   "language": "go",
   "package": "github.com/polymorfa/sdks/packages/go",
-  "version": "0.1.0",
-  "install": "go get github.com/polymorfa/sdks/packages/go@v0.1.0",
+  "version": "0.3.0",
+  "install": "go get github.com/polymorfa/sdks/packages/go",
   "examples": {
     "acceptFeatureTerms": {
       "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.FeatureTerms().Accept(\n\t\tctx,\n\t\t\"ban-credit-evidence-v1\",\n\t\tpolymorfa.AcceptFeatureTermsRequest{\n\t\t\tScope: polymorfa.FeatureTermsScope{\n\t\t\t\tKind: polymorfa.FeatureTermsProject,\n\t\t\t\tID:   \"{{projectId}}\",\n\t\t\t},\n\t\t\tVersion:    \"{{termsVersion}}\",\n\t\t\tTextDigest: \"{{textDigest}}\",\n\t\t\tLocale:     \"en\",\n\t\t},\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tacceptance := response.Data\n\tfmt.Println(\"ID:\", acceptance.ID)\n\tfmt.Println(\"Action:\", acceptance.Action)\n\tfmt.Println(\"Version:\", acceptance.Version)\n\tif acceptance.AcceptedAt != nil {\n\t\tfmt.Println(\"Accepted at:\", *acceptance.AcceptedAt)\n\t}\n\tif acceptance.WithdrawnAt != nil {\n\t\tfmt.Println(\"Withdrawn at:\", *acceptance.WithdrawnAt)\n\t}\n}\n",
@@ -169,15 +169,6 @@
         "idempotencyKey": true
       }
     },
-    "approveProductionEnrollment": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Projects().ApproveProductionEnrollment(\n\t\tctx,\n\t\t\"{{projectId}}\",\n\t\t\"{{operationId}}\",\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tresult := response.Data.Data\n\tfmt.Println(\"Operation ID:\", result.OperationID)\n\tfmt.Println(\"Action:\", result.Action)\n\tfmt.Println(\"Accepted:\", result.Accepted)\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/approve",
-        "query": {},
-        "idempotencyKey": false
-      }
-    },
     "archiveCampaign": {
       "code": "package main\n\nimport (\n\t\"context\"\n\t\"encoding/json\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Campaigns().Archive(ctx, \"{{campaignId}}\", polymorfa.PlatformPayload{\n\t\t\"projectId\": json.RawMessage(`\"{{projectId}}\"`),\n\t})\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfmt.Println(\"Request succeeded. HTTP status:\", response.Metadata.Status)\n}\n",
       "request": {
@@ -269,15 +260,6 @@
         "path": "/platform/operations/{{operationId}}/cancel",
         "query": {},
         "idempotencyKey": true
-      }
-    },
-    "cancelProductionEnrollment": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Projects().CancelProductionEnrollment(\n\t\tctx,\n\t\t\"{{projectId}}\",\n\t\t\"{{operationId}}\",\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tresult := response.Data.Data\n\tfmt.Println(\"Operation ID:\", result.OperationID)\n\tfmt.Println(\"Action:\", result.Action)\n\tfmt.Println(\"Accepted:\", result.Accepted)\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/cancel",
-        "query": {},
-        "idempotencyKey": false
       }
     },
     "cancelProjectOperation": {
@@ -517,6 +499,15 @@
             ]
           }
         },
+        "idempotencyKey": false
+      }
+    },
+    "createAudienceUploadUrl": {
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Audiences().CreateUpload(ctx, nil)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfmt.Println(\"Request succeeded. HTTP status:\", response.Metadata.Status)\n}\n",
+      "request": {
+        "method": "POST",
+        "path": "/platform/audiences/uploads",
+        "query": {},
         "idempotencyKey": false
       }
     },
@@ -1137,7 +1128,7 @@
       }
     },
     "createProject": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Projects().Create(ctx, polymorfa.CreateProjectRequest{\n\t\tName:        \"Order updates\",\n\t\tDefaultTier: \"standard\",\n\t})\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tproject := response.Data.Data\n\tfmt.Println(\"ID:\", project.ID)\n\tfmt.Println(\"Name:\", project.Name)\n\tfmt.Println(\"Slug:\", project.Slug)\n\tfmt.Println(\"Default tier:\", project.DefaultTier)\n\tfmt.Println(\"Stage:\", project.Stage)\n}\n",
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Projects().Create(ctx, polymorfa.CreateProjectRequest{\n\t\tName:        \"Order updates\",\n\t\tDefaultTier: \"standard\",\n\t})\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tproject := response.Data.Data\n\tfmt.Println(\"ID:\", project.ID)\n\tfmt.Println(\"Name:\", project.Name)\n\tfmt.Println(\"Slug:\", project.Slug)\n\tfmt.Println(\"Default tier:\", project.DefaultTier)\n}\n",
       "request": {
         "method": "POST",
         "path": "/platform/projects",
@@ -1640,6 +1631,19 @@
         "idempotencyKey": false
       }
     },
+    "deleteConnections": {
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Connections().DeleteMany(ctx, polymorfa.ConnectionBatchRequest{\n\t\tProjectID:     \"{{projectId}}\",\n\t\tConnectionIDs: []string{\"{{connectionId1}}\", \"{{connectionId2}}\"},\n\t})\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfmt.Println(\"Removed:\", response.Data.Data.Removed)\n}\n",
+      "request": {
+        "method": "POST",
+        "path": "/platform/connections/delete",
+        "query": {},
+        "body": {
+          "projectId": "{{projectId}}",
+          "connectionIds": ["{{connectionId1}}", "{{connectionId2}}"]
+        },
+        "idempotencyKey": false
+      }
+    },
     "deleteFlow": {
       "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewProjectClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t}, \"{{projectId}}\")\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Flows().Delete(ctx, \"{{flowId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfmt.Println(\"OK:\", response.Data.OK)\n}\n",
       "request": {
@@ -1743,11 +1747,38 @@
         "idempotencyKey": false
       }
     },
+    "deletePlatformConnection": {
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Connections().Delete(ctx, \"{{connectionId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tresult := response.Data.Data\n\tfmt.Println(\"Connection ID:\", result.ConnectionID)\n\tfmt.Println(\"Removed:\", result.Removed)\n}\n",
+      "request": {
+        "method": "DELETE",
+        "path": "/platform/connections/{{connectionId}}",
+        "query": {},
+        "idempotencyKey": false
+      }
+    },
+    "deletePlatformConnection--899fbfffbd": {
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Connections().Delete(ctx, \"{{connectionId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tresult := response.Data.Data\n\tfmt.Println(\"Connection ID:\", result.ConnectionID)\n\tfmt.Println(\"Removed:\", result.Removed)\n}\n",
+      "request": {
+        "method": "DELETE",
+        "path": "/platform/connections/{{connectionId}}",
+        "query": {},
+        "idempotencyKey": false
+      }
+    },
     "deleteProfilePicture": {
       "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Profile().DeletePicture(ctx, \"{{connection}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfmt.Println(\"Message:\", response.Data.Message)\n}\n",
       "request": {
         "method": "DELETE",
         "path": "/messaging/{{connection}}/profile/picture",
+        "query": {},
+        "idempotencyKey": false
+      }
+    },
+    "deleteProject": {
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Projects().Delete(ctx, \"{{projectId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tresult := response.Data.Data\n\tfmt.Println(\"Status:\", result.Status)\n\tfmt.Println(\"Operation ID:\", result.OperationID)\n\tfmt.Println(\"Command ID:\", result.CommandID)\n\tfmt.Println(\"Connections queued:\", result.ConnectionsQueued)\n}\n",
+      "request": {
+        "method": "DELETE",
+        "path": "/platform/projects/{{projectId}}",
         "query": {},
         "idempotencyKey": false
       }
@@ -2106,7 +2137,7 @@
       }
     },
     "followChannel": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Channels().Follow(ctx, \"{{connection}}\", \"{{channelId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tif accepted := response.Data.Data.Accepted; accepted != nil {\n\t\tfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\n\t\treturn\n\t}\n\tfmt.Println(\"Success:\", response.Data.Success)\n}\n",
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Channels().Follow(ctx, \"{{connection}}\", \"{{channelId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tif accepted := response.Data.Data.Accepted; accepted != nil {\n\t\tfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\n\t\treturn\n\t}\n\tfmt.Println(\"Success:\", response.Data.Success)\n\tif response.Data.Message != \"\" {\n\t\tfmt.Println(\"Message:\", response.Data.Message)\n\t}\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/{{connection}}/channels/{{channelId}}/follow",
@@ -2879,6 +2910,15 @@
       "request": {
         "method": "GET",
         "path": "/messaging/media/{{mediaId}}/info",
+        "query": {},
+        "idempotencyKey": false
+      }
+    },
+    "getMediaUrl": {
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Media().Retrieve(ctx, \"{{mediaId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfmt.Println(\"Request succeeded. HTTP status:\", response.Metadata.Status)\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/media/{{mediaId}}",
         "query": {},
         "idempotencyKey": false
       }
@@ -3715,6 +3755,15 @@
         "idempotencyKey": false
       }
     },
+    "listAudiences": {
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Audiences().List(ctx)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, item := range response.Data.Data {\n\t\tfor field, value := range item {\n\t\t\tfmt.Printf(\"%s: %s\\n\", field, value)\n\t\t}\n\t}\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/audiences",
+        "query": {},
+        "idempotencyKey": false
+      }
+    },
     "listAuditLogs": {
       "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.AuditLogs().List(ctx, polymorfa.ListAuditLogsParams{})\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, auditLog := range response.Data.Data {\n\t\tfmt.Printf(\"ID: %s, created at: %d, actor email: %s\\n\",\n\t\t\tauditLog.ID, auditLog.CreatedAt, auditLog.ActorEmail)\n\t}\n}\n",
       "request": {
@@ -3891,6 +3940,15 @@
         "method": "GET",
         "path": "/platform/calls",
         "query": { "outcome": "missed" },
+        "idempotencyKey": false
+      }
+    },
+    "listCampaignEvents": {
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Campaigns().Events(\n\t\tctx,\n\t\t\"{{campaignId}}\",\n\t\tpolymorfa.PlatformCampaignParams{ProjectID: \"{{projectId}}\"},\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, item := range response.Data.Data {\n\t\tfor field, value := range item {\n\t\t\tfmt.Printf(\"%s: %s\\n\", field, value)\n\t\t}\n\t}\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/campaigns/{{campaignId}}/events",
+        "query": { "projectId": "{{projectId}}" },
         "idempotencyKey": false
       }
     },
@@ -4250,6 +4308,15 @@
         "idempotencyKey": false
       }
     },
+    "listOptOuts": {
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.OptOuts().List(ctx)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, item := range response.Data.Data {\n\t\tfor field, value := range item {\n\t\t\tfmt.Printf(\"%s: %s\\n\", field, value)\n\t\t}\n\t}\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/optouts",
+        "query": {},
+        "idempotencyKey": false
+      }
+    },
     "listPlatformCampaigns": {
       "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Campaigns().List(ctx, polymorfa.ListCampaignsParams{\n\t\tProjectID: \"{{projectId}}\",\n\t})\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, campaign := range response.Data.Data {\n\t\tfmt.Printf(\"ID: %s, name: %s, status: %s, recipient count: %d, delivered count: %d\\n\",\n\t\t\tcampaign.ID, campaign.Name, campaign.Status, campaign.RecipientCount,\n\t\t\tcampaign.DeliveredCount)\n\t\tif campaign.ScheduledAt != nil {\n\t\t\tfmt.Println(\"  scheduled at:\", *campaign.ScheduledAt)\n\t\t}\n\t}\n}\n",
       "request": {
@@ -4260,7 +4327,7 @@
       }
     },
     "listPlatformConnections": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Connections().List(ctx, \"{{projectId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, connection := range response.Data.Data {\n\t\tfmt.Printf(\"Connection ID: %s, status: %s\\n\", connection.ConnectionID, connection.Status)\n\t\tif connection.Name != nil {\n\t\t\tfmt.Println(\"  name:\", *connection.Name)\n\t\t}\n\t\tif connection.Phone != nil {\n\t\t\tfmt.Println(\"  phone:\", *connection.Phone)\n\t\t}\n\t\tif connection.LastActiveAt != nil {\n\t\t\tfmt.Println(\"  last active at:\", *connection.LastActiveAt)\n\t\t}\n\t}\n}\n",
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Connections().List(ctx, \"{{projectId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, connection := range response.Data.Data {\n\t\tfmt.Printf(\"Connection ID: %s, status: %s\\n\", connection.ConnectionID, connection.Status)\n\t\tif connection.Name != nil {\n\t\t\tfmt.Println(\"  name:\", *connection.Name)\n\t\t}\n\t\tif connection.Phone != nil {\n\t\t\tfmt.Println(\"  phone:\", *connection.Phone)\n\t\t}\n\t\tif connection.LastActiveAt != nil {\n\t\t\tfmt.Println(\"  last active at:\", *connection.LastActiveAt)\n\t\t}\n\t\tif connection.HomeRegion != nil {\n\t\t\tfmt.Println(\"  home region:\", *connection.HomeRegion)\n\t\t}\n\t}\n}\n",
       "request": {
         "method": "GET",
         "path": "/platform/connections",
@@ -4269,7 +4336,7 @@
       }
     },
     "listPlatformConnections--2f46de160d": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Connections().List(ctx, \"\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, connection := range response.Data.Data {\n\t\tfmt.Printf(\"Connection ID: %s, status: %s\\n\", connection.ConnectionID, connection.Status)\n\t\tif connection.Name != nil {\n\t\t\tfmt.Println(\"  name:\", *connection.Name)\n\t\t}\n\t\tif connection.Phone != nil {\n\t\t\tfmt.Println(\"  phone:\", *connection.Phone)\n\t\t}\n\t\tif connection.LastActiveAt != nil {\n\t\t\tfmt.Println(\"  last active at:\", *connection.LastActiveAt)\n\t\t}\n\t}\n}\n",
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Connections().List(ctx, \"\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, connection := range response.Data.Data {\n\t\tfmt.Printf(\"Connection ID: %s, status: %s\\n\", connection.ConnectionID, connection.Status)\n\t\tif connection.Name != nil {\n\t\t\tfmt.Println(\"  name:\", *connection.Name)\n\t\t}\n\t\tif connection.Phone != nil {\n\t\t\tfmt.Println(\"  phone:\", *connection.Phone)\n\t\t}\n\t\tif connection.LastActiveAt != nil {\n\t\t\tfmt.Println(\"  last active at:\", *connection.LastActiveAt)\n\t\t}\n\t\tif connection.HomeRegion != nil {\n\t\t\tfmt.Println(\"  home region:\", *connection.HomeRegion)\n\t\t}\n\t}\n}\n",
       "request": {
         "method": "GET",
         "path": "/platform/connections",
@@ -4278,11 +4345,20 @@
       }
     },
     "listPlatformConnections--4165ef16a9": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Connections().List(ctx, \"{{projectId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, connection := range response.Data.Data {\n\t\tfmt.Printf(\"Connection ID: %s, status: %s\\n\", connection.ConnectionID, connection.Status)\n\t\tif connection.Name != nil {\n\t\t\tfmt.Println(\"  name:\", *connection.Name)\n\t\t}\n\t\tif connection.Phone != nil {\n\t\t\tfmt.Println(\"  phone:\", *connection.Phone)\n\t\t}\n\t\tif connection.LastActiveAt != nil {\n\t\t\tfmt.Println(\"  last active at:\", *connection.LastActiveAt)\n\t\t}\n\t}\n}\n",
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Connections().List(ctx, \"{{projectId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, connection := range response.Data.Data {\n\t\tfmt.Printf(\"Connection ID: %s, status: %s\\n\", connection.ConnectionID, connection.Status)\n\t\tif connection.Name != nil {\n\t\t\tfmt.Println(\"  name:\", *connection.Name)\n\t\t}\n\t\tif connection.Phone != nil {\n\t\t\tfmt.Println(\"  phone:\", *connection.Phone)\n\t\t}\n\t\tif connection.LastActiveAt != nil {\n\t\t\tfmt.Println(\"  last active at:\", *connection.LastActiveAt)\n\t\t}\n\t\tif connection.HomeRegion != nil {\n\t\t\tfmt.Println(\"  home region:\", *connection.HomeRegion)\n\t\t}\n\t}\n}\n",
       "request": {
         "method": "GET",
         "path": "/platform/connections",
         "query": { "projectId": "{{projectId}}" },
+        "idempotencyKey": false
+      }
+    },
+    "listPlatformOperationTransitions": {
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tpage, err := client.Operations().ListTransitions(\n\t\tctx,\n\t\t\"{{operationId}}\",\n\t\tpolymorfa.ListOperationTransitionsParams{\n\t\t\tProjectID:  \"{{projectId}}\",\n\t\t\tListParams: polymorfa.ListParams{Limit: 50},\n\t\t},\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, transition := range page.Items {\n\t\tfmt.Printf(\"Sequence: %d, to status: %s, occurred at: %s\\n\",\n\t\t\ttransition.Sequence, transition.ToStatus, transition.OccurredAt)\n\t\tif transition.FromStatus != nil {\n\t\t\tfmt.Println(\"  from status:\", *transition.FromStatus)\n\t\t}\n\t\tif transition.ReasonCode != nil {\n\t\t\tfmt.Println(\"  reason code:\", *transition.ReasonCode)\n\t\t}\n\t}\n\t// To read every page, range over page.All(ctx) instead.\n\tif page.NextCursor != \"\" {\n\t\tfmt.Println(\"Next page cursor:\", page.NextCursor)\n\t}\n}\n",
+      "request": {
+        "method": "GET",
+        "path": "/platform/operations/{{operationId}}/transitions",
+        "query": { "projectId": "{{projectId}}", "limit": 50 },
         "idempotencyKey": false
       }
     },
@@ -4364,7 +4440,7 @@
       }
     },
     "listProjectOperationTransitions": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewProjectClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t}, \"{{projectId}}\")\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tpage, err := client.Operations().ListTransitions(ctx, \"{{operationId}}\", polymorfa.ListParams{\n\t\tLimit: 50,\n\t}, nil)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, transition := range page.Items {\n\t\tfmt.Printf(\"Sequence: %d, to status: %s, occurred at: %s\\n\",\n\t\t\ttransition.Sequence, transition.ToStatus, transition.OccurredAt)\n\t\tif transition.FromStatus != nil {\n\t\t\tfmt.Println(\"  from status:\", *transition.FromStatus)\n\t\t}\n\t\tif transition.ReasonCode != nil {\n\t\t\tfmt.Println(\"  reason code:\", *transition.ReasonCode)\n\t\t}\n\t}\n\t// To read every page, range over page.All(ctx) instead.\n\tif page.NextCursor != \"\" {\n\t\tfmt.Println(\"Next page cursor:\", page.NextCursor)\n\t}\n}\n",
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewProjectClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t}, \"{{projectId}}\")\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tpage, err := client.Operations().ListTransitions(\n\t\tctx,\n\t\t\"{{operationId}}\",\n\t\tpolymorfa.ListOperationTransitionsParams{\n\t\t\tListParams: polymorfa.ListParams{Limit: 50},\n\t\t},\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tfor _, transition := range page.Items {\n\t\tfmt.Printf(\"Sequence: %d, to status: %s, occurred at: %s\\n\",\n\t\t\ttransition.Sequence, transition.ToStatus, transition.OccurredAt)\n\t\tif transition.FromStatus != nil {\n\t\t\tfmt.Println(\"  from status:\", *transition.FromStatus)\n\t\t}\n\t\tif transition.ReasonCode != nil {\n\t\t\tfmt.Println(\"  reason code:\", *transition.ReasonCode)\n\t\t}\n\t}\n\t// To read every page, range over page.All(ctx) instead.\n\tif page.NextCursor != \"\" {\n\t\tfmt.Println(\"Next page cursor:\", page.NextCursor)\n\t}\n}\n",
       "request": {
         "method": "GET",
         "path": "/platform/projects/{{projectId}}/operations/{{operationId}}/transitions",
@@ -4687,7 +4763,7 @@
       }
     },
     "markChannelMessageViewed": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Channels().MarkMessageViewed(\n\t\tctx,\n\t\t\"{{connection}}\",\n\t\t\"{{channelId}}\",\n\t\t\"{{messageId}}\",\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tif accepted := response.Data.Data.Accepted; accepted != nil {\n\t\tfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\n\t\treturn\n\t}\n\tfmt.Println(\"Success:\", response.Data.Success)\n}\n",
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Channels().MarkMessageViewed(\n\t\tctx,\n\t\t\"{{connection}}\",\n\t\t\"{{channelId}}\",\n\t\t\"{{messageId}}\",\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tif accepted := response.Data.Data.Accepted; accepted != nil {\n\t\tfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\n\t\treturn\n\t}\n\tfmt.Println(\"Success:\", response.Data.Success)\n\tif response.Data.Message != \"\" {\n\t\tfmt.Println(\"Message:\", response.Data.Message)\n\t}\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/{{connection}}/channels/{{channelId}}/messages/{{messageId}}/viewed",
@@ -4710,7 +4786,7 @@
       }
     },
     "muteChannel": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Channels().Mute(ctx, \"{{connection}}\", \"{{channelId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tif accepted := response.Data.Data.Accepted; accepted != nil {\n\t\tfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\n\t\treturn\n\t}\n\tfmt.Println(\"Success:\", response.Data.Success)\n}\n",
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Channels().Mute(ctx, \"{{connection}}\", \"{{channelId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tif accepted := response.Data.Data.Accepted; accepted != nil {\n\t\tfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\n\t\treturn\n\t}\n\tfmt.Println(\"Success:\", response.Data.Success)\n\tif response.Data.Message != \"\" {\n\t\tfmt.Println(\"Message:\", response.Data.Message)\n\t}\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/{{connection}}/channels/{{channelId}}/mute",
@@ -4945,7 +5021,7 @@
       }
     },
     "reactToChannelMessage": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Channels().ReactToMessage(\n\t\tctx,\n\t\t\"{{connection}}\",\n\t\t\"{{channelId}}\",\n\t\t\"{{messageId}}\",\n\t\tpolymorfa.ChannelReactionRequest{Reaction: \"❤️\"},\n\t\tpolymorfa.RequestOptions{IdempotencyKey: \"react-to-channel-message-1\"},\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tif accepted := response.Data.Data.Accepted; accepted != nil {\n\t\tfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\n\t\treturn\n\t}\n\tfmt.Println(\"Success:\", response.Data.Success)\n}\n",
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Channels().ReactToMessage(\n\t\tctx,\n\t\t\"{{connection}}\",\n\t\t\"{{channelId}}\",\n\t\t\"{{messageId}}\",\n\t\tpolymorfa.ChannelReactionRequest{Reaction: \"❤️\"},\n\t\tpolymorfa.RequestOptions{IdempotencyKey: \"react-to-channel-message-1\"},\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tif accepted := response.Data.Data.Accepted; accepted != nil {\n\t\tfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\n\t\treturn\n\t}\n\tfmt.Println(\"Success:\", response.Data.Success)\n\tif response.Data.Message != \"\" {\n\t\tfmt.Println(\"Message:\", response.Data.Message)\n\t}\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/{{connection}}/channels/{{channelId}}/messages/{{messageId}}/reaction",
@@ -5122,22 +5198,6 @@
         "path": "/messaging/{{connection}}/pair/code",
         "query": {},
         "body": { "phone": "+12025550100" },
-        "idempotencyKey": false
-      }
-    },
-    "requestProductionEnrollment": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewTeamClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Projects().RequestProductionEnrollment(\n\t\tctx,\n\t\t\"{{projectId}}\",\n\t\tpolymorfa.ProductionEnrollmentRequest{\n\t\t\tBusiness: polymorfa.ProductionBusiness{\n\t\t\t\tName:         \"Aurora Coffee\",\n\t\t\t\tWebsite:      \"https://example.com\",\n\t\t\t\tSupportEmail: \"support@example.com\",\n\t\t\t},\n\t\t},\n\t)\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tenrollment := response.Data.Data\n\tfmt.Println(\"ID:\", enrollment.ID)\n\tfmt.Println(\"Name:\", enrollment.Name)\n\tfmt.Println(\"Stage:\", enrollment.Stage)\n\tfmt.Println(\"Enrollment status:\", enrollment.EnrollmentStatus)\n\tfmt.Println(\"Operation ID:\", enrollment.OperationID)\n}\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/promote",
-        "query": {},
-        "body": {
-          "business": {
-            "name": "Aurora Coffee",
-            "website": "https://example.com",
-            "supportEmail": "support@example.com"
-          }
-        },
         "idempotencyKey": false
       }
     },
@@ -6275,7 +6335,7 @@
       }
     },
     "unfollowChannel": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Channels().Unfollow(ctx, \"{{connection}}\", \"{{channelId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tif accepted := response.Data.Data.Accepted; accepted != nil {\n\t\tfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\n\t\treturn\n\t}\n\tfmt.Println(\"Success:\", response.Data.Success)\n}\n",
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Channels().Unfollow(ctx, \"{{connection}}\", \"{{channelId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tif accepted := response.Data.Data.Accepted; accepted != nil {\n\t\tfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\n\t\treturn\n\t}\n\tfmt.Println(\"Success:\", response.Data.Success)\n\tif response.Data.Message != \"\" {\n\t\tfmt.Println(\"Message:\", response.Data.Message)\n\t}\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/{{connection}}/channels/{{channelId}}/unfollow",
@@ -6293,7 +6353,7 @@
       }
     },
     "unmuteChannel": {
-      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Channels().Unmute(ctx, \"{{connection}}\", \"{{channelId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tif accepted := response.Data.Data.Accepted; accepted != nil {\n\t\tfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\n\t\treturn\n\t}\n\tfmt.Println(\"Success:\", response.Data.Success)\n}\n",
+      "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\n\tpolymorfa \"github.com/polymorfa/sdks/packages/go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := polymorfa.NewMessagingClient(polymorfa.Config{\n\t\tCredential: polymorfa.Credential{\n\t\t\tKind:  polymorfa.TeamAPIKey,\n\t\t\tValue: \"{{POLYMORFA_API_KEY}}\",\n\t\t},\n\t\tRegion: polymorfa.RegionEU,\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresponse, err := client.Channels().Unmute(ctx, \"{{connection}}\", \"{{channelId}}\")\n\tif err != nil {\n\t\tvar apiErr *polymorfa.Error\n\t\tif errors.As(err, &apiErr) && apiErr.Status != 0 {\n\t\t\tlog.Fatalf(\"Polymorfa API error: HTTP %d, code %s: %s (request ID %s)\",\n\t\t\t\tapiErr.Status, apiErr.Code, apiErr.Message, apiErr.RequestID)\n\t\t}\n\t\tlog.Fatal(err)\n\t}\n\n\tif accepted := response.Data.Data.Accepted; accepted != nil {\n\t\tfmt.Println(\"Accepted. Request ID:\", accepted.RequestID)\n\t\treturn\n\t}\n\tfmt.Println(\"Success:\", response.Data.Success)\n\tif response.Data.Message != \"\" {\n\t\tfmt.Println(\"Message:\", response.Data.Message)\n\t}\n}\n",
       "request": {
         "method": "POST",
         "path": "/messaging/{{connection}}/channels/{{channelId}}/unmute",
@@ -7226,24 +7286,5 @@
       }
     }
   },
-  "omitted": {
-    "createAudienceUploadUrl": "the SDK sends the body null and the case has none",
-    "createTeamDataExport": "*polymorfa.TeamClient has no method Data",
-    "createTeamDataRightsRequest": "*polymorfa.TeamClient has no method Data",
-    "deleteConnections": "the SDK sends the request to eu.messaging.polymorfa.com, not eu.platform.polymorfa.com",
-    "deletePlatformConnection": "the SDK sends the request to eu.messaging.polymorfa.com, not eu.platform.polymorfa.com",
-    "deletePlatformConnection--899fbfffbd": "the SDK sends the request to eu.messaging.polymorfa.com, not eu.platform.polymorfa.com",
-    "deleteProject": "*polymorfa.Projects has no method Delete",
-    "downloadTeamDataExportPart": "*polymorfa.TeamClient has no method Data",
-    "getMediaUrl": "the SDK decodes data as a JSON object and the API returns another type, so the call always fails: The Polymorfa API returned invalid JSON.",
-    "getTeamDataExport": "*polymorfa.TeamClient has no method Data",
-    "getTeamDataInventory": "*polymorfa.TeamClient has no method Data",
-    "issueTeamDataExportDownloadLink": "*polymorfa.TeamClient has no method Data",
-    "listAudiences": "the SDK decodes data as a JSON object and the API returns another type, so the call always fails: The Polymorfa API returned invalid JSON.",
-    "listCampaignEvents": "the SDK decodes data as a JSON object and the API returns another type, so the call always fails: The Polymorfa API returned invalid JSON.",
-    "listOptOuts": "the SDK decodes data as a JSON object and the API returns another type, so the call always fails: The Polymorfa API returned invalid JSON.",
-    "listPlatformOperationTransitions": "polymorfa.ListParams has no field for projectId",
-    "listTeamDataExports": "*polymorfa.TeamClient has no method Data",
-    "listTeamDataRightsRequests": "*polymorfa.TeamClient has no method Data"
-  }
+  "omitted": {}
 }

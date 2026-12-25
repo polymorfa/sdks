@@ -88,6 +88,16 @@ type ChannelLiveUpdates struct {
 type ChannelActionResult struct {
 	Status string `json:"status"`
 }
+
+// ChannelActionResponse is the reply to a channel or channel message action.
+// The contract documents success and an optional message. The service may
+// also return data with the resulting status, or a requestId when the caller
+// asked for asynchronous processing with Prefer: respond-async.
+type ChannelActionResponse struct {
+	Success bool                             `json:"success"`
+	Message string                           `json:"message,omitempty"`
+	Data    AsyncResult[ChannelActionResult] `json:"data"`
+}
 type Channels struct{ t *transport }
 
 func (c *MessagingClient) Channels() *Channels { return &Channels{c.t} }
@@ -124,31 +134,31 @@ func (r *Channels) ListMessageUpdates(ctx context.Context, s, id string, p Chann
 	}
 	return request[Envelope[[]ChannelMessage]](ctx, r.t, "GET", channelPath(s, id)+"/message-updates", q, nil, options(o))
 }
-func (r *Channels) MarkMessageViewed(ctx context.Context, s, id, messageID string, o ...RequestOptions) (Response[Envelope[AsyncResult[ChannelActionResult]]], error) {
-	return request[Envelope[AsyncResult[ChannelActionResult]]](ctx, r.t, "POST", channelPath(s, id)+"/messages/"+escaped(messageID)+"/viewed", nil, nil, options(o))
+func (r *Channels) MarkMessageViewed(ctx context.Context, s, id, messageID string, o ...RequestOptions) (Response[ChannelActionResponse], error) {
+	return request[ChannelActionResponse](ctx, r.t, "POST", channelPath(s, id)+"/messages/"+escaped(messageID)+"/viewed", nil, nil, options(o))
 }
-func (r *Channels) ReactToMessage(ctx context.Context, s, id, messageID string, b ChannelReactionRequest, o ...RequestOptions) (Response[Envelope[AsyncResult[ChannelActionResult]]], error) {
+func (r *Channels) ReactToMessage(ctx context.Context, s, id, messageID string, b ChannelReactionRequest, o ...RequestOptions) (Response[ChannelActionResponse], error) {
 	opts, err := idempotent(options(o))
 	if err != nil {
-		return Response[Envelope[AsyncResult[ChannelActionResult]]]{}, err
+		return Response[ChannelActionResponse]{}, err
 	}
-	return request[Envelope[AsyncResult[ChannelActionResult]]](ctx, r.t, "POST", channelPath(s, id)+"/messages/"+escaped(messageID)+"/reaction", nil, b, opts)
+	return request[ChannelActionResponse](ctx, r.t, "POST", channelPath(s, id)+"/messages/"+escaped(messageID)+"/reaction", nil, b, opts)
 }
 func (r *Channels) SubscribeToLiveUpdates(ctx context.Context, s, id string, o ...RequestOptions) (Response[Envelope[AsyncResult[ChannelLiveUpdates]]], error) {
 	return request[Envelope[AsyncResult[ChannelLiveUpdates]]](ctx, r.t, "POST", channelPath(s, id)+"/live-updates", nil, nil, options(o))
 }
-func (r *Channels) Follow(ctx context.Context, s, id string, o ...RequestOptions) (Response[Envelope[AsyncResult[ChannelActionResult]]], error) {
+func (r *Channels) Follow(ctx context.Context, s, id string, o ...RequestOptions) (Response[ChannelActionResponse], error) {
 	return r.action(ctx, s, id, "follow", options(o))
 }
-func (r *Channels) Unfollow(ctx context.Context, s, id string, o ...RequestOptions) (Response[Envelope[AsyncResult[ChannelActionResult]]], error) {
+func (r *Channels) Unfollow(ctx context.Context, s, id string, o ...RequestOptions) (Response[ChannelActionResponse], error) {
 	return r.action(ctx, s, id, "unfollow", options(o))
 }
-func (r *Channels) Mute(ctx context.Context, s, id string, o ...RequestOptions) (Response[Envelope[AsyncResult[ChannelActionResult]]], error) {
+func (r *Channels) Mute(ctx context.Context, s, id string, o ...RequestOptions) (Response[ChannelActionResponse], error) {
 	return r.action(ctx, s, id, "mute", options(o))
 }
-func (r *Channels) Unmute(ctx context.Context, s, id string, o ...RequestOptions) (Response[Envelope[AsyncResult[ChannelActionResult]]], error) {
+func (r *Channels) Unmute(ctx context.Context, s, id string, o ...RequestOptions) (Response[ChannelActionResponse], error) {
 	return r.action(ctx, s, id, "unmute", options(o))
 }
-func (r *Channels) action(ctx context.Context, s, id, action string, o RequestOptions) (Response[Envelope[AsyncResult[ChannelActionResult]]], error) {
-	return request[Envelope[AsyncResult[ChannelActionResult]]](ctx, r.t, "POST", channelPath(s, id)+"/"+action, nil, nil, o)
+func (r *Channels) action(ctx context.Context, s, id, action string, o RequestOptions) (Response[ChannelActionResponse], error) {
+	return request[ChannelActionResponse](ctx, r.t, "POST", channelPath(s, id)+"/"+action, nil, nil, o)
 }

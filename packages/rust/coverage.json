@@ -2431,7 +2431,7 @@
       "path": "/platform/projects/{projectId}",
       "status": "covered",
       "sdkMethod": "TeamClient.projects.delete",
-      "testFile": "tests/data_rights.rs"
+      "testFile": "tests/project_delete.rs"
     },
     {
       "family": "platform",
@@ -3443,46 +3443,6 @@
     {
       "family": "platform",
       "method": "GET",
-      "path": "/platform/data/exports",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.list_exports",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports/{exportId}",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.get_export",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.download_part",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/inventory",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.get_inventory",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/requests",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.list_requests",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
       "path": "/platform/events",
       "status": "covered",
       "sdkMethod": "TeamClient.events.list",
@@ -4066,6 +4026,14 @@
     },
     {
       "family": "platform",
+      "method": "GET",
+      "path": "/public/sandbox/claim/{token}",
+      "status": "excluded",
+      "reason": "Anonymous preview of a claimable sandbox for the claim page and the CLI; it takes no SDK credential.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
       "method": "PATCH",
       "path": "/console/members/{memberId}",
       "status": "excluded",
@@ -4259,6 +4227,14 @@
       "family": "platform",
       "method": "POST",
       "path": "/api/account/legal/accept",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/api/account/sandboxes/claim",
       "status": "excluded",
       "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
       "milestone": "not-server-sdk"
@@ -4938,30 +4914,6 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/platform/data/exports",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.create_export",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.issue_download_link",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/requests",
-      "status": "covered",
-      "sdkMethod": "TeamClient.data.create_request",
-      "testFile": "tests/data_rights.rs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
       "path": "/platform/events/{eventId}/replays",
       "status": "covered",
       "sdkMethod": "TeamClient.events.replay",
@@ -5154,30 +5106,6 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/approve",
-      "status": "covered",
-      "sdkMethod": "TeamClient.projects.approve_production_enrollment",
-      "testFile": "tests/resources.rs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/cancel",
-      "status": "covered",
-      "sdkMethod": "TeamClient.projects.cancel_production_enrollment",
-      "testFile": "tests/resources.rs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/promote",
-      "status": "covered",
-      "sdkMethod": "TeamClient.projects.request_production_enrollment",
-      "testFile": "tests/resources.rs"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
       "path": "/platform/projects/{projectId}/webhook-deliveries/{deliveryId}/retry",
       "status": "covered",
       "sdkMethod": "ProjectClient.webhook_deliveries.retry",
@@ -5310,6 +5238,22 @@
       "status": "covered",
       "sdkMethod": "TeamClient.webhooks.test",
       "testFile": "tests/developer.rs"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/public/sandbox",
+      "status": "excluded",
+      "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/public/sandbox/challenge",
+      "status": "excluded",
+      "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",

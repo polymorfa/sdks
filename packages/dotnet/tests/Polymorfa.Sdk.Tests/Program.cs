@@ -169,7 +169,7 @@ try
     await Group("StickerTests", () => StickerTests.RunAsync());
     await Group("QuickLinkTests", () => QuickLinkTests.RunAsync());
     await Group("FeatureTermsTests", () => FeatureTermsTests.RunAsync());
-    await Group("DataRightsTests", () => DataRightsTests.RunAsync());
+    await Group("ProjectDeleteTests", () => ProjectDeleteTests.RunAsync());
     await Group("RequiredIdempotencyTests", () => RequiredIdempotencyTests.RunAsync(root));
     await Group("SystemTests", () => SystemTests.RunAsync());
     await Group("MediaTests", () => MediaTests.RunAsync(root));

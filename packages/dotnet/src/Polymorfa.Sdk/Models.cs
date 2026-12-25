@@ -17,7 +17,8 @@ public sealed record InspectorClaim(bool Claimed, string? ClaimedAt);
 public sealed record ConnectionClaim(string Kind, string? DisplayName = null, string? AvatarUrl = null, string? AvatarSeed = null, long? ClaimedAt = null);
 public sealed record ConnectionCustomer(string Id, string? Name, bool IsDefault);
 public sealed record NewChatCapping(bool? Enabled, bool Pacing, string? Status, bool Capped, long? Limit, long? Used, long? Remaining, string? CycleStartsAt, string? ResetsAt, string ObservedAt);
-public sealed record PlatformConnection([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string ProjectId, string ConnectionId, string? Name, string? Phone, string? Platform, bool IsBusiness, bool TestMode, string? TierOverride, string Status, string? StatusReason, long MessageCount, long? LastActiveAt, long? PaidUntil, ConnectionCustomer? Customer, ConnectionClaim Claim, ConnectionInspector Inspector);
+/// <summary><c>HomeRegion</c> is the Messaging region where the Connection runs: <c>eu</c> or <c>br</c>. It is null until the Connection is placed.</summary>
+public sealed record PlatformConnection([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string ProjectId, string ConnectionId, string? Name, string? Phone, string? Platform, bool IsBusiness, bool TestMode, string? TierOverride, string Status, string? StatusReason, long MessageCount, long? LastActiveAt, long? PaidUntil, ConnectionCustomer? Customer, ConnectionClaim Claim, ConnectionInspector Inspector, string? HomeRegion = null);
 public sealed record ConnectionStartResult(bool Starting, string ConnectionId);
 public sealed record ConnectionStopResult(bool Stopping, string ConnectionId);
 public sealed record ConnectionRemoveResult(bool Removed, string ConnectionId, bool? Deleting = null, bool? Immediate = null, string? OperationId = null);
@@ -98,12 +99,9 @@ public sealed record UpdateWebhookRequest(string? Url = null, IReadOnlyList<stri
 
 public sealed record ProjectIcon(string Type, string Value, string? Color = null, string? StorageId = null);
 public sealed record CreateProjectRequest(string Name, ProjectIcon? Icon = null, string? DefaultTier = null);
-public sealed record CreatedProject(string Id, string TeamId, string Name, string Slug, ProjectIcon Icon, string DefaultTier, bool IsActive, string Stage);
-public sealed record ProjectWithStats([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string TeamId, string Name, string Slug, ProjectIcon Icon, string DefaultTier, bool IsActive, string Stage, long ActiveConnections, long TotalConnections, long TotalMessages, long? LastActivity, string? IconUrl);
-public sealed record ProductionBusiness(string Name, string Website, string SupportEmail);
-public sealed record ProductionEnrollmentRequest(ProductionBusiness Business);
-public sealed record ProductionEnrollmentResult(string Id, string TeamId, string Name, string Slug, string Stage, string OperationId, string EnrollmentStatus, string BillingMode);
-public sealed record ProductionEnrollmentCommandResult(string OperationId, string Action, bool Accepted);
+public sealed record ProjectDeletionAccepted(string CommandId, string OperationId, string Status, int ConnectionsQueued);
+public sealed record CreatedProject(string Id, string TeamId, string Name, string Slug, ProjectIcon Icon, string DefaultTier, bool IsActive);
+public sealed record ProjectWithStats([property: JsonPropertyName("_id")] string Id, [property: JsonPropertyName("_creationTime")] long CreationTime, string TeamId, string Name, string Slug, ProjectIcon Icon, string DefaultTier, bool IsActive, long ActiveConnections, long TotalConnections, long TotalMessages, long? LastActivity, string? IconUrl);
 
 public sealed record EventRecord(string Id, string TeamId, string? ProjectId, string Type, string Source, string Environment, string CreatedAt, string PayloadAvailability, EncodedEventPayload? Payload, string? ReplayableUntil, string MetadataExpiresAt);
 public sealed record EncodedEventPayload(string Encoding, string Data, string ContentType = "application/json");

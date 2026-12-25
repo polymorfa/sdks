@@ -481,7 +481,7 @@ async fn platform_campaign_drafts_open_fields_and_recipient_contracts_native_wir
         "GET",
         "/platform/campaigns/campaign/events?projectId=project",
         None,
-        json!({"data":{"events":[{"type":"sent"}]}}),
+        json!({"data":[{"id":"event","kind":"launched","at":1000,"actorUserId":null,"payload":{"recipientCount":2}}]}),
         client
             .campaigns()
             .events("campaign", &params, RequestOptions::default())

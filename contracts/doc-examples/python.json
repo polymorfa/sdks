@@ -1,8 +1,8 @@
 {
   "language": "python",
   "package": "polymorfa-sdk",
-  "version": "0.1.0",
-  "install": "pip install polymorfa-sdk==0.1.0",
+  "version": "0.3.0",
+  "install": "pip install polymorfa-sdk",
   "examples": {
     "acceptFeatureTerms": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.feature_terms.accept(\n                \"ban-credit-evidence-v1\",\n                {\n                    \"scope\": {\"kind\": \"project\", \"id\": \"{{projectId}}\"},\n                    \"version\": \"{{termsVersion}}\",\n                    \"textDigest\": \"{{textDigest}}\",\n                    \"locale\": \"en\",\n                },\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        feature_term = response.data\n        print(\"Feature term ID:\", feature_term[\"id\"])\n        print(\"Action:\", feature_term[\"action\"])\n        print(\"Version:\", feature_term[\"version\"])\n        print(\"Accepted at:\", feature_term[\"acceptedAt\"])\n        print(\"Withdrawn at:\", feature_term[\"withdrawnAt\"])\n\n\nasyncio.run(main())\n",
@@ -161,14 +161,6 @@
         "idempotencyKey": "approve-coffee-club-batch-1"
       }
     },
-    "approveProductionEnrollment": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.projects.approve_production_enrollment(\n                \"{{projectId}}\", \"{{operationId}}\"\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        production_enrollment = response.data[\"data\"]\n        print(\"Operation ID:\", production_enrollment[\"operationId\"])\n        print(\"Action:\", production_enrollment[\"action\"])\n        print(\"Accepted:\", production_enrollment[\"accepted\"])\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/approve",
-        "query": {}
-      }
-    },
     "archiveCampaign": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.archive(\n                \"{{campaignId}}\", {\"projectId\": \"{{projectId}}\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        print(\"HTTP status:\", response.metadata.status)\n\n\nasyncio.run(main())\n",
       "request": {
@@ -254,14 +246,6 @@
         "path": "/platform/operations/{{operationId}}/cancel",
         "query": {},
         "idempotencyKey": "cancel-{{operationId}}"
-      }
-    },
-    "cancelProductionEnrollment": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.projects.cancel_production_enrollment(\n                \"{{projectId}}\", \"{{operationId}}\"\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        production_enrollment = response.data[\"data\"]\n        print(\"Operation ID:\", production_enrollment[\"operationId\"])\n        print(\"Action:\", production_enrollment[\"action\"])\n        print(\"Accepted:\", production_enrollment[\"accepted\"])\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/production-enrollments/{{operationId}}/cancel",
-        "query": {}
       }
     },
     "cancelProjectOperation": {
@@ -1084,7 +1068,7 @@
       }
     },
     "createProject": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.projects.create(\n                {\"name\": \"Order updates\", \"defaultTier\": \"standard\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        project = response.data[\"data\"]\n        print(\"Project ID:\", project[\"id\"])\n        print(\"Name:\", project[\"name\"])\n        print(\"Slug:\", project[\"slug\"])\n        print(\"Default tier:\", project[\"defaultTier\"])\n        print(\"Stage:\", project[\"stage\"])\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.projects.create(\n                {\"name\": \"Order updates\", \"defaultTier\": \"standard\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        project = response.data[\"data\"]\n        print(\"Project ID:\", project[\"id\"])\n        print(\"Name:\", project[\"name\"])\n        print(\"Slug:\", project[\"slug\"])\n        print(\"Default tier:\", project[\"defaultTier\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/platform/projects",
@@ -1541,7 +1525,7 @@
       }
     },
     "deleteCampaign": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.delete(\n                \"{{campaignId}}\", {\"projectId\": \"{{projectId}}\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        print(\"Removed:\", response.data[\"data\"].get(\"removed\"))\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.delete(\n                \"{{campaignId}}\", {\"projectId\": \"{{projectId}}\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        print(\"Removed:\", response.data[\"data\"][\"removed\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "DELETE",
         "path": "/platform/campaigns/{{campaignId}}",
@@ -1694,6 +1678,14 @@
         "query": {}
       }
     },
+    "deleteProject": {
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.projects.delete(\"{{projectId}}\")\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        result = response.data[\"data\"]\n        print(\"Status:\", result[\"status\"])\n        print(\"Operation ID:\", result[\"operationId\"])\n        print(\"Command ID:\", result[\"commandId\"])\n        print(\"Connections queued:\", result[\"connectionsQueued\"])\n\n\nasyncio.run(main())\n",
+      "request": {
+        "method": "DELETE",
+        "path": "/platform/projects/{{projectId}}",
+        "query": {}
+      }
+    },
     "deleteProjectTemplate": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.templates.delete(\n                \"{{projectSlug}}\", \"{{templateId}}\"\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        print(\"Success:\", response.data.get(\"success\"))\n        print(\"Message:\", response.data.get(\"message\"))\n\n\nasyncio.run(main())\n",
       "request": {
@@ -1821,7 +1813,7 @@
       }
     },
     "duplicateCampaign": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.duplicate(\n                \"{{campaignId}}\",\n                {\"projectId\": \"{{projectId}}\", \"name\": \"Summer menu launch\"},\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        campaign = response.data[\"data\"]\n        print(\"Campaign ID:\", campaign.get(\"id\"))\n        print(\"Name:\", campaign.get(\"name\"))\n        print(\"Status:\", campaign.get(\"status\"))\n        print(\"Recipient count:\", campaign.get(\"recipientCount\"))\n        print(\"Created at:\", campaign.get(\"createdAt\"))\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.duplicate(\n                \"{{campaignId}}\",\n                {\"projectId\": \"{{projectId}}\", \"name\": \"Summer menu launch\"},\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        campaign = response.data[\"data\"].known\n        print(\"Campaign ID:\", campaign[\"id\"])\n        print(\"Name:\", campaign[\"name\"])\n        print(\"Status:\", campaign[\"status\"])\n        print(\"Recipient count:\", campaign[\"recipientCount\"])\n        print(\"Created at:\", campaign[\"createdAt\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/duplicate",
@@ -3953,7 +3945,7 @@
       }
     },
     "listPlatformConnections": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.connections.list(project_id=\"{{projectId}}\")\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for connection in response.data[\"data\"]:\n            print(\n                f\"Connection {connection['connectionId']}: \"\n                f\"name {connection['name']}, \"\n                f\"phone {connection['phone']}, \"\n                f\"status {connection['status']}, \"\n                f\"last active at {connection['lastActiveAt']}\"\n            )\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.connections.list(project_id=\"{{projectId}}\")\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for connection in response.data[\"data\"]:\n            print(\n                f\"Connection {connection['connectionId']}: \"\n                f\"name {connection['name']}, \"\n                f\"phone {connection['phone']}, \"\n                f\"status {connection['status']}, \"\n                f\"last active at {connection['lastActiveAt']}, \"\n                f\"home region {connection['homeRegion']}\"\n            )\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "GET",
         "path": "/platform/connections",
@@ -3961,7 +3953,7 @@
       }
     },
     "listPlatformConnections--2f46de160d": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.connections.list()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for connection in response.data[\"data\"]:\n            print(\n                f\"Connection {connection['connectionId']}: \"\n                f\"name {connection['name']}, \"\n                f\"phone {connection['phone']}, \"\n                f\"status {connection['status']}, \"\n                f\"last active at {connection['lastActiveAt']}\"\n            )\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.connections.list()\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for connection in response.data[\"data\"]:\n            print(\n                f\"Connection {connection['connectionId']}: \"\n                f\"name {connection['name']}, \"\n                f\"phone {connection['phone']}, \"\n                f\"status {connection['status']}, \"\n                f\"last active at {connection['lastActiveAt']}, \"\n                f\"home region {connection['homeRegion']}\"\n            )\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "GET",
         "path": "/platform/connections",
@@ -3969,7 +3961,7 @@
       }
     },
     "listPlatformConnections--4165ef16a9": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.connections.list(project_id=\"{{projectId}}\")\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for connection in response.data[\"data\"]:\n            print(\n                f\"Connection {connection['connectionId']}: \"\n                f\"name {connection['name']}, \"\n                f\"phone {connection['phone']}, \"\n                f\"status {connection['status']}, \"\n                f\"last active at {connection['lastActiveAt']}\"\n            )\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.connections.list(project_id=\"{{projectId}}\")\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        for connection in response.data[\"data\"]:\n            print(\n                f\"Connection {connection['connectionId']}: \"\n                f\"name {connection['name']}, \"\n                f\"phone {connection['phone']}, \"\n                f\"status {connection['status']}, \"\n                f\"last active at {connection['lastActiveAt']}, \"\n                f\"home region {connection['homeRegion']}\"\n            )\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "GET",
         "path": "/platform/connections",
@@ -4391,7 +4383,7 @@
       }
     },
     "pausePlatformCampaign": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.pause(\n                \"{{campaignId}}\",\n                {\"projectId\": \"{{projectId}}\"},\n                options=RequestOptions(idempotency_key=\"spring-menu-launch-pause-1\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        campaign = response.data[\"data\"]\n        print(\"Campaign ID:\", campaign.get(\"id\"))\n        print(\"Status:\", campaign.get(\"status\"))\n        print(\"Operation ID:\", campaign.get(\"operationId\"))\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.pause(\n                \"{{campaignId}}\",\n                {\"projectId\": \"{{projectId}}\"},\n                options=RequestOptions(idempotency_key=\"spring-menu-launch-pause-1\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        campaign = response.data[\"data\"].known\n        print(\"Campaign ID:\", campaign[\"id\"])\n        print(\"Status:\", campaign[\"status\"])\n        print(\"Operation ID:\", campaign[\"operationId\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/pause",
@@ -4744,21 +4736,6 @@
         "body": { "phone": "+12025550100" }
       }
     },
-    "requestProductionEnrollment": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.projects.request_production_enrollment(\n                \"{{projectId}}\",\n                {\n                    \"business\": {\n                        \"name\": \"Aurora Coffee\",\n                        \"website\": \"https://example.com\",\n                        \"supportEmail\": \"support@example.com\",\n                    }\n                },\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        production_enrollment = response.data[\"data\"]\n        print(\"Production enrollment ID:\", production_enrollment[\"id\"])\n        print(\"Name:\", production_enrollment[\"name\"])\n        print(\"Stage:\", production_enrollment[\"stage\"])\n        print(\"Enrollment status:\", production_enrollment[\"enrollmentStatus\"])\n        print(\"Operation ID:\", production_enrollment[\"operationId\"])\n\n\nasyncio.run(main())\n",
-      "request": {
-        "method": "POST",
-        "path": "/platform/projects/{{projectId}}/promote",
-        "query": {},
-        "body": {
-          "business": {
-            "name": "Aurora Coffee",
-            "website": "https://example.com",
-            "supportEmail": "support@example.com"
-          }
-        }
-      }
-    },
     "requestStickerReupload": {
       "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.stickers.request_reupload(\n                \"{{connection}}\",\n                [\n                    \"cn8DvbmGwEBStwCOAtHcaPvE99/qYFW4YjBI+oxF930=\",\n                    \"m4q6yF5TAx0nOcKMDhbQEz5G1QwKBw0PoMGOa6NwHEU=\",\n                ],\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        request = response.data[\"data\"]\n        print(\"Request ID:\", request[\"requestId\"])\n        print(\"Status:\", request[\"status\"])\n\n\nasyncio.run(main())\n",
       "request": {
@@ -4802,7 +4779,7 @@
       }
     },
     "reschedulePlatformCampaign": {
-      "code": "import asyncio\nimport sys\nfrom datetime import datetime, timezone\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.reschedule(\n                \"{{campaignId}}\",\n                {\n                    \"projectId\": \"{{projectId}}\",\n                    \"scheduledAt\": int(\n                        datetime(2027, 3, 4, 14, 0, tzinfo=timezone.utc).timestamp()\n                        * 1000\n                    ),\n                },\n                options=RequestOptions(idempotency_key=\"spring-menu-launch-move-1\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        campaign = response.data[\"data\"]\n        print(\"Campaign ID:\", campaign.get(\"id\"))\n        print(\"Status:\", campaign.get(\"status\"))\n        print(\"Operation ID:\", campaign.get(\"operationId\"))\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\nfrom datetime import datetime, timezone\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.reschedule(\n                \"{{campaignId}}\",\n                {\n                    \"projectId\": \"{{projectId}}\",\n                    \"scheduledAt\": int(\n                        datetime(2027, 3, 4, 14, 0, tzinfo=timezone.utc).timestamp()\n                        * 1000\n                    ),\n                },\n                options=RequestOptions(idempotency_key=\"spring-menu-launch-move-1\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        campaign = response.data[\"data\"].known\n        print(\"Campaign ID:\", campaign[\"id\"])\n        print(\"Status:\", campaign[\"status\"])\n        print(\"Operation ID:\", campaign[\"operationId\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/reschedule",
@@ -4865,7 +4842,7 @@
       }
     },
     "resumePlatformCampaign": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.resume(\n                \"{{campaignId}}\",\n                {\"projectId\": \"{{projectId}}\"},\n                options=RequestOptions(idempotency_key=\"spring-menu-launch-resume-1\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        campaign = response.data[\"data\"]\n        print(\"Campaign ID:\", campaign.get(\"id\"))\n        print(\"Status:\", campaign.get(\"status\"))\n        print(\"Operation ID:\", campaign.get(\"operationId\"))\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.resume(\n                \"{{campaignId}}\",\n                {\"projectId\": \"{{projectId}}\"},\n                options=RequestOptions(idempotency_key=\"spring-menu-launch-resume-1\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        campaign = response.data[\"data\"].known\n        print(\"Campaign ID:\", campaign[\"id\"])\n        print(\"Status:\", campaign[\"status\"])\n        print(\"Operation ID:\", campaign[\"operationId\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/resume",
@@ -5576,7 +5553,7 @@
       }
     },
     "stopPlatformCampaign": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.stop(\n                \"{{campaignId}}\",\n                {\"projectId\": \"{{projectId}}\"},\n                options=RequestOptions(idempotency_key=\"spring-menu-launch-stop-1\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        campaign = response.data[\"data\"]\n        print(\"Campaign ID:\", campaign.get(\"id\"))\n        print(\"Status:\", campaign.get(\"status\"))\n        print(\"Operation ID:\", campaign.get(\"operationId\"))\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncClient, Credential, PolymorfaError, RequestOptions\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncClient(credential, region=\"eu\") as platform:\n        try:\n            response = await platform.campaigns.stop(\n                \"{{campaignId}}\",\n                {\"projectId\": \"{{projectId}}\"},\n                options=RequestOptions(idempotency_key=\"spring-menu-launch-stop-1\"),\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        campaign = response.data[\"data\"].known\n        print(\"Campaign ID:\", campaign[\"id\"])\n        print(\"Status:\", campaign[\"status\"])\n        print(\"Operation ID:\", campaign[\"operationId\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/platform/campaigns/{{campaignId}}/stop",
@@ -5633,7 +5610,7 @@
       }
     },
     "submitProjectTemplateToMeta": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.templates.submit(\n                \"{{projectSlug}}\", \"{{templateId}}\", {\"connection\": \"{{connectionId}}\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        template = response.data[\"data\"]\n        print(\"Template ID:\", template.get(\"id\"))\n        print(\"Name:\", template.get(\"name\"))\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.templates.submit(\n                \"{{projectSlug}}\", \"{{templateId}}\", {\"connection\": \"{{connectionId}}\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        template = response.data[\"data\"]\n        print(\"Template ID:\", template[\"id\"])\n        print(\"Name:\", template[\"name\"])\n        print(\"Submission status:\", template[\"submission\"][\"status\"])\n        print(\"Submission auto approved:\", template[\"submission\"][\"autoApproved\"])\n        print(\"Submission meta template ID:\", template[\"submission\"][\"metaTemplateId\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}/submit",
@@ -5642,7 +5619,7 @@
       }
     },
     "submitProjectTemplateToMeta--c76514b8e2": {
-      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.templates.submit(\n                \"{{projectSlug}}\", \"{{templateId}}\", {\"connection\": \"{{connectionId}}\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        template = response.data[\"data\"]\n        print(\"Template ID:\", template.get(\"id\"))\n        print(\"Name:\", template.get(\"name\"))\n\n\nasyncio.run(main())\n",
+      "code": "import asyncio\nimport sys\n\nfrom polymorfa import AsyncMessagingClient, Credential, PolymorfaError\n\n\nasync def main() -> None:\n    credential = Credential(\"team_api_key\", \"{{POLYMORFA_API_KEY}}\")\n    async with AsyncMessagingClient(credential, region=\"eu\") as messaging:\n        try:\n            response = await messaging.templates.submit(\n                \"{{projectSlug}}\", \"{{templateId}}\", {\"connection\": \"{{connectionId}}\"}\n            )\n        except PolymorfaError as error:\n            sys.exit(\n                f\"Request failed: {error}\\n\"\n                f\"Status {error.status}, code {error.code}, request ID {error.request_id}\"\n            )\n\n        template = response.data[\"data\"]\n        print(\"Template ID:\", template[\"id\"])\n        print(\"Name:\", template[\"name\"])\n        print(\"Submission status:\", template[\"submission\"][\"status\"])\n        print(\"Submission auto approved:\", template[\"submission\"][\"autoApproved\"])\n        print(\"Submission meta template ID:\", template[\"submission\"][\"metaTemplateId\"])\n\n\nasyncio.run(main())\n",
       "request": {
         "method": "POST",
         "path": "/messaging/projects/{{projectSlug}}/templates/{{templateId}}/submit",
@@ -6700,15 +6677,6 @@
   },
   "omitted": {
     "createMediaUploadGrant": "whatsapp_media.upload encrypts the file with a new random key and computes fileEncSha256 itself, so a program cannot send the value in this request.",
-    "createTeamDataExport": "AsyncClient.data.create_export is not in the package.",
-    "createTeamDataRightsRequest": "AsyncClient.data.create_request is not in the package.",
-    "deleteProject": "AsyncClient.projects.delete is not in the package.",
-    "downloadTeamDataExportPart": "AsyncClient.data.download_part is not in the package.",
-    "getTeamDataExport": "AsyncClient.data.get_export is not in the package.",
-    "getTeamDataInventory": "AsyncClient.data.get_inventory is not in the package.",
-    "issueTeamDataExportDownloadLink": "AsyncClient.data.issue_download_link is not in the package.",
-    "listTeamDataExports": "AsyncClient.data.list_exports is not in the package.",
-    "listTeamDataRightsRequests": "AsyncClient.data.list_requests is not in the package.",
     "uploadEncryptedMedia": "whatsapp_media.upload encrypts the file with a new random key and computes fileEncSha256 itself, so a program cannot send the value in this request."
   }
 }

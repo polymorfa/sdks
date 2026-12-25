@@ -119,6 +119,20 @@ pub struct PlatformConnection {
     pub customer: Option<ConnectionCustomer>,
     pub claim: Option<ConnectionClaim>,
     pub inspector: Option<ConnectionInspector>,
+    /// Messaging region where this Connection runs. `None` until it is placed.
+    #[serde(default)]
+    pub home_region: Option<ConnectionHomeRegion>,
+}
+/// Messaging region a Connection runs in. It never changes once set.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+#[non_exhaustive]
+pub enum ConnectionHomeRegion {
+    Eu,
+    Br,
+    /// A value newer than this SDK.
+    #[serde(untagged)]
+    Unrecognized(String),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -909,6 +923,15 @@ pub struct UpdateWebhookRequest {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct ProjectDeletionAccepted {
+    pub command_id: String,
+    pub operation_id: String,
+    pub status: String,
+    pub connections_queued: u32,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ProjectIcon {
     #[serde(rename = "type")]
     pub icon_type: String,
@@ -948,7 +971,6 @@ pub struct CreatedProject {
     pub icon: ProjectIcon,
     pub default_tier: ProjectDefaultTier,
     pub is_active: bool,
-    pub stage: String,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -963,42 +985,11 @@ pub struct ProjectWithStats {
     pub icon: ProjectIcon,
     pub default_tier: String,
     pub is_active: bool,
-    pub stage: String,
     pub active_connections: u64,
     pub total_connections: u64,
     pub total_messages: u64,
     pub last_activity: Option<u64>,
     pub icon_url: Option<String>,
-}
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ProductionBusiness {
-    pub name: String,
-    pub website: String,
-    pub support_email: String,
-}
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct ProductionEnrollmentRequest {
-    pub business: ProductionBusiness,
-}
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ProductionEnrollmentResult {
-    pub id: String,
-    pub team_id: String,
-    pub name: String,
-    pub slug: String,
-    pub stage: String,
-    pub operation_id: String,
-    pub enrollment_status: String,
-    pub billing_mode: String,
-}
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ProductionEnrollmentCommandResult {
-    pub operation_id: String,
-    pub action: String,
-    pub accepted: bool,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

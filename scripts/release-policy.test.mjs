@@ -107,8 +107,8 @@ test("an unverified release cannot claim acceptance or run from another branch",
     assert.throws(() => validateReleaseAuthorization(receipt));
   }
 });
-test("only the named first stable version may ship without a production receipt", () => {
-  assert.deepEqual(unverifiedStableVersions, ["0.1.0"]);
+test("only the named stable versions may ship without a production receipt", () => {
+  assert.deepEqual(unverifiedStableVersions, ["0.1.0", "0.2.0", "0.3.0"]);
   const stable = () => {
     const receipt = fixture();
     receipt.channel = "stable";
@@ -137,7 +137,9 @@ test("only the named first stable version may ship without a production receipt"
     "refs/heads/main",
   ])
     assert.throws(() => validateReleaseAuthorization(tagged(ref)));
-  for (const version of ["0.1.1", "0.2.0", "1.0.0"])
+  validateReleaseAuthorization({ ...stable(), packageVersion: "0.2.0" });
+  validateReleaseAuthorization({ ...stable(), packageVersion: "0.3.0" });
+  for (const version of ["0.1.1", "0.2.1", "0.3.1", "0.4.0", "1.0.0"])
     assert.throws(
       () =>
         validateReleaseAuthorization({ ...stable(), packageVersion: version }),

@@ -70,8 +70,8 @@ Pushing a tag `vx.y.z` on a merged commit publishes that stable version without
 further approval. Push one only when the owner has asked for that release.
 
 A nightly may publish without a staging API acceptance receipt. A stable version
-needs a production receipt, except `0.1.0`, which the owner chose to release
-before production existed. Do not add a version to that exception without a new
+needs a production receipt, except `0.1.0`, `0.2.0` and `0.3.0`, which the owner chose to
+release before production existed (owner decisions, 2026-12-14 and 2026-12-16). Do not add a version to that exception without a new
 owner decision. A package without a receipt must record that its API is
 unverified, and it does not establish that an API feature is deployed. Never
 fabricate an acceptance receipt. See [releasing](docs/releasing.md).

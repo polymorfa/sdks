@@ -114,8 +114,8 @@ const contents = await contractText(
   {
     language: "python",
     package: "polymorfa-sdk",
-    version: "0.1.0",
-    install: "pip install polymorfa-sdk==0.1.0",
+    version: "0.3.0",
+    install: "pip install polymorfa-sdk",
   },
   examples,
   Object.entries(omitted),

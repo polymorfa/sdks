@@ -13,9 +13,6 @@ impl TeamClient {
     pub fn feature_terms(&self) -> crate::feature_terms::FeatureTermsResource<'_> {
         crate::feature_terms::FeatureTermsResource(&self.http)
     }
-    pub fn data(&self) -> crate::data_rights::DataRightsResource<'_> {
-        crate::data_rights::DataRightsResource(&self.http)
-    }
     pub fn request_logs(&self) -> crate::request_logs::RequestLogs {
         crate::request_logs::RequestLogs {
             http: self.http.clone(),
@@ -377,67 +374,11 @@ impl Projects<'_> {
         &self,
         project_id: &str,
         options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<crate::data_rights::ProjectDeletionAccepted>>> {
+    ) -> Result<ApiResponse<DataEnvelope<ProjectDeletionAccepted>>> {
         self.0
             .request::<_, ()>(
                 Method::DELETE,
                 &format!("/platform/projects/{}", encode(project_id)),
-                &[],
-                None,
-                options,
-            )
-            .await
-    }
-    pub async fn request_production_enrollment(
-        &self,
-        project_id: &str,
-        body: &ProductionEnrollmentRequest,
-        options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<ProductionEnrollmentResult>>> {
-        self.0
-            .request(
-                Method::POST,
-                &format!("/platform/projects/{}/promote", encode(project_id)),
-                &[],
-                Some(body),
-                options,
-            )
-            .await
-    }
-    pub async fn approve_production_enrollment(
-        &self,
-        project_id: &str,
-        operation_id: &str,
-        options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<ProductionEnrollmentCommandResult>>> {
-        self.0
-            .request::<_, ()>(
-                Method::POST,
-                &format!(
-                    "/platform/projects/{}/production-enrollments/{}/approve",
-                    encode(project_id),
-                    encode(operation_id)
-                ),
-                &[],
-                None,
-                options,
-            )
-            .await
-    }
-    pub async fn cancel_production_enrollment(
-        &self,
-        project_id: &str,
-        operation_id: &str,
-        options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<ProductionEnrollmentCommandResult>>> {
-        self.0
-            .request::<_, ()>(
-                Method::POST,
-                &format!(
-                    "/platform/projects/{}/production-enrollments/{}/cancel",
-                    encode(project_id),
-                    encode(operation_id)
-                ),
                 &[],
                 None,
                 options,

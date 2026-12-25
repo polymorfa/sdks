@@ -230,3 +230,43 @@ async fn reviewed_quote_confirmation_rejects_ambiguous_or_missing_choice_before_
         polymorfa_sdk::ErrorKind::Configuration
     );
 }
+#[tokio::test]
+async fn connection_list_reads_home_region_native_wire() {
+    use polymorfa_sdk::models::{ConnectionHomeRegion, PlatformConnection};
+    let placed = json!({"_id":"number","_creationTime":1,"projectId":"project","connectionId":"s","name":"Support","isBusiness":true,"testMode":false,"status":"CONNECTED","messageCount":2,"homeRegion":"br"});
+    let unplaced = json!({"_id":"other","_creationTime":2,"projectId":"project","connectionId":"t","name":null,"isBusiness":false,"testMode":false,"status":"PENDING","messageCount":0,"homeRegion":null});
+    let (base, server) = support::wire(
+        "GET",
+        "/platform/connections",
+        None,
+        json!({"data":[placed, unplaced]}),
+    )
+    .await;
+    let client = support::team(base);
+    let response = client
+        .connections()
+        .list(
+            &ConnectionProjectContext::default(),
+            RequestOptions::default(),
+        )
+        .await
+        .unwrap();
+    server.await.unwrap();
+    let rows = response.data.data;
+    assert_eq!(rows[0].home_region, Some(ConnectionHomeRegion::Br));
+    assert_eq!(rows[1].home_region, None);
+    assert_eq!(serde_json::to_value(&rows[0]).unwrap()["homeRegion"], "br");
+    let older: PlatformConnection = serde_json::from_value(
+        json!({"_id":"n","_creationTime":1,"projectId":"p","connectionId":"c","isBusiness":false,"testMode":false,"status":"CONNECTED","messageCount":0}),
+    )
+    .unwrap();
+    assert_eq!(older.home_region, None);
+    let newer: PlatformConnection = serde_json::from_value(
+        json!({"_id":"n","_creationTime":1,"projectId":"p","connectionId":"c","isBusiness":false,"testMode":false,"status":"CONNECTED","messageCount":0,"homeRegion":"us"}),
+    )
+    .unwrap();
+    assert_eq!(
+        newer.home_region,
+        Some(ConnectionHomeRegion::Unrecognized("us".into()))
+    );
+}

@@ -53,9 +53,7 @@ from .platform_core import (
     CreatedProject,
     CreateProject,
     HybridMergeCandidate,
-    ProductionEnrollment,
-    ProductionEnrollmentCommand,
-    ProductionEnrollmentResult,
+    ProjectDeletionAccepted,
     ProjectWithStats,
     TierConfirmation,
     TierQuoteRequest,
@@ -212,7 +210,7 @@ class Projects(Resource):
 
     async def delete(
         self, project_id: str, *, options: RequestOptions = O
-    ) -> ApiResponse[DataEnvelope[dict[str, object]]]:
+    ) -> ApiResponse[DataEnvelope[ProjectDeletionAccepted]]:
         return await self._request(
             "DELETE", f"/platform/projects/{segment(project_id)}", options=options
         )
@@ -288,31 +286,6 @@ class Projects(Resource):
         return await self._request(
             "GET",
             f"/platform/projects/{segment(project_id)}/hybrid-merge-candidates",
-            options=options,
-        )
-
-    async def request_production_enrollment(
-        self, project_id: str, body: ProductionEnrollment, *, options: RequestOptions = O
-    ) -> ApiResponse[DataEnvelope[ProductionEnrollmentResult]]:
-        return await self._request(
-            "POST", f"/platform/projects/{segment(project_id)}/promote", body=body, options=options
-        )
-
-    async def approve_production_enrollment(
-        self, project_id: str, operation_id: str, *, options: RequestOptions = O
-    ) -> ApiResponse[DataEnvelope[ProductionEnrollmentCommand]]:
-        return await self._request(
-            "POST",
-            f"/platform/projects/{segment(project_id)}/production-enrollments/{segment(operation_id)}/approve",
-            options=options,
-        )
-
-    async def cancel_production_enrollment(
-        self, project_id: str, operation_id: str, *, options: RequestOptions = O
-    ) -> ApiResponse[DataEnvelope[ProductionEnrollmentCommand]]:
-        return await self._request(
-            "POST",
-            f"/platform/projects/{segment(project_id)}/production-enrollments/{segment(operation_id)}/cancel",
             options=options,
         )
 

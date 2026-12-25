@@ -6,7 +6,7 @@ use serde_json::json;
 #[tokio::test]
 async fn connection_resource_wire_contracts() {
     let connection = json!({"connectionId":"s","name":"Support","tenantId":"team","type":"whatsapp","method":"linked_device","testMode":false,"status":"CONNECTED","createdAt":"2026-10-11T12:00:00Z","updatedAt":"2026-10-11T12:00:00Z"});
-    let platform = json!({"_id":"number","_creationTime":1,"projectId":"project","connectionId":"s","name":"Support","isBusiness":true,"testMode":false,"status":"CONNECTED","messageCount":2});
+    let platform = json!({"_id":"number","_creationTime":1,"projectId":"project","connectionId":"s","name":"Support","isBusiness":true,"testMode":false,"status":"CONNECTED","messageCount":2,"homeRegion":"eu"});
     wire_messaging!(
         client,
         "GET",
@@ -307,7 +307,7 @@ async fn webhook_resource_wire_contracts() {
 }
 #[tokio::test]
 async fn project_resource_wire_contracts() {
-    let project = json!({"id":"project","teamId":"team","name":"Support","slug":"support","icon":{"type":"emoji","value":"🦀"},"defaultTier":"standard","isActive":true,"stage":"development"});
+    let project = json!({"id":"project","teamId":"team","name":"Support","slug":"support","icon":{"type":"emoji","value":"🦀"},"defaultTier":"standard","isActive":true});
     let mut stats = project.clone();
     stats.as_object_mut().unwrap().remove("id");
     stats["_id"] = json!("project");
@@ -335,50 +335,6 @@ async fn project_resource_wire_contracts() {
                 icon: None,
                 default_tier: Some(ProjectDefaultTier::Standard)
             },
-            RequestOptions::default()
-        )
-    );
-    wire_team!(
-        client,
-        "POST",
-        "/platform/projects/project/promote",
-        Some(
-            json!({"business":{"name":"Support","website":"https://example.test","supportEmail":"support@example.test"}})
-        ),
-        json!({"data":{"id":"project","teamId":"team","name":"Support","slug":"support","stage":"development","operationId":"operation","enrollmentStatus":"requested","billingMode":"payg"}}),
-        client.projects().request_production_enrollment(
-            "project",
-            &ProductionEnrollmentRequest {
-                business: ProductionBusiness {
-                    name: "Support".into(),
-                    website: "https://example.test".into(),
-                    support_email: "support@example.test".into()
-                }
-            },
-            RequestOptions::default()
-        )
-    );
-    wire_team!(
-        client,
-        "POST",
-        "/platform/projects/project/production-enrollments/operation/approve",
-        None,
-        json!({"data":{"operationId":"operation","action":"approve","accepted":true}}),
-        client.projects().approve_production_enrollment(
-            "project",
-            "operation",
-            RequestOptions::default()
-        )
-    );
-    wire_team!(
-        client,
-        "POST",
-        "/platform/projects/project/production-enrollments/operation/cancel",
-        None,
-        json!({"data":{"operationId":"operation","action":"cancel","accepted":true}}),
-        client.projects().cancel_production_enrollment(
-            "project",
-            "operation",
             RequestOptions::default()
         )
     );

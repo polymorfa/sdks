@@ -219,23 +219,6 @@ export type {
   UpdateBusinessProductResponse,
   UpdateBusinessProfileResponse,
 } from "./messaging/types.js";
-export {
-  DataRightsResource,
-  type CreateDataExportRequest,
-  type CreateDataRightsRequest,
-  type DataExportDownloadLink,
-  type DataExportJob,
-  type DataExportPart,
-  type DataExportPartStatus,
-  type DataExportStatus,
-  type DataInventory,
-  type DataRightsJurisdiction,
-  type DataRightsLocale,
-  type DataRightsRequest,
-  type DataRightsRequestStatus,
-  type DataRightsRequestType,
-  type ProjectDeletionAccepted,
-} from "./platform/data-rights.js";
 export { ClientTokensResource } from "./messaging/client-tokens.js";
 export { ContactsResource } from "./messaging/contacts.js";
 export { GroupsResource } from "./messaging/groups.js";
@@ -1042,12 +1025,9 @@ export type {
   TeamMemberRole,
   PlatformConnection,
   PlatformPayload,
-  ProductionBusiness,
-  ProductionEnrollmentCommandResult,
-  ProductionEnrollmentRequest,
-  ProductionEnrollmentResult,
   CreatedProject,
   Project,
+  ProjectDeletionAccepted,
   ProjectDefaultTier,
   ProjectIcon,
   ProjectIconInput,
@@ -1065,6 +1045,7 @@ export type {
   ConnectionStartResult,
   ConnectionStopResult,
   ConnectionTier,
+  ConnectionHomeRegion,
   ConnectionTierOverrideRequest,
   HybridKeepResolution,
   HybridMerge,

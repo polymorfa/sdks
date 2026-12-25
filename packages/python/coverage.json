@@ -2431,7 +2431,7 @@
       "path": "/platform/projects/{projectId}",
       "status": "covered",
       "sdkMethod": "AsyncClient.projects.delete",
-      "testFile": "tests/test_data_rights.py"
+      "testFile": "tests/test_project_delete.py"
     },
     {
       "family": "platform",
@@ -3443,46 +3443,6 @@
     {
       "family": "platform",
       "method": "GET",
-      "path": "/platform/data/exports",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.list_exports",
-      "testFile": "tests/test_data_rights.py"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports/{exportId}",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.get_export",
-      "testFile": "tests/test_data_rights.py"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/exports/{exportId}/parts/{partId}/download",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.download_part",
-      "testFile": "tests/test_data_rights.py"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/inventory",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.get_inventory",
-      "testFile": "tests/test_data_rights.py"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
-      "path": "/platform/data/requests",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.list_requests",
-      "testFile": "tests/test_data_rights.py"
-    },
-    {
-      "family": "platform",
-      "method": "GET",
       "path": "/platform/events",
       "status": "covered",
       "sdkMethod": "AsyncClient.events.list",
@@ -4066,6 +4026,14 @@
     },
     {
       "family": "platform",
+      "method": "GET",
+      "path": "/public/sandbox/claim/{token}",
+      "status": "excluded",
+      "reason": "Anonymous preview of a claimable sandbox for the claim page and the CLI; it takes no SDK credential.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
       "method": "PATCH",
       "path": "/console/members/{memberId}",
       "status": "excluded",
@@ -4259,6 +4227,14 @@
       "family": "platform",
       "method": "POST",
       "path": "/api/account/legal/accept",
+      "status": "excluded",
+      "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/api/account/sandboxes/claim",
       "status": "excluded",
       "reason": "Dashboard-identity Console or account route; it grants no server SDK authority.",
       "milestone": "not-server-sdk"
@@ -4938,30 +4914,6 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/platform/data/exports",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.create_export",
-      "testFile": "tests/test_data_rights.py"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/exports/{exportId}/parts/{partId}/download-link",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.issue_download_link",
-      "testFile": "tests/test_data_rights.py"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/data/requests",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.data.create_request",
-      "testFile": "tests/test_data_rights.py"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
       "path": "/platform/events/{eventId}/replays",
       "status": "covered",
       "sdkMethod": "AsyncClient.events.replay",
@@ -5154,30 +5106,6 @@
     {
       "family": "platform",
       "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/approve",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.projects.approve_production_enrollment",
-      "testFile": "tests/test_platform_core.py"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/production-enrollments/{operationId}/cancel",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.projects.cancel_production_enrollment",
-      "testFile": "tests/test_platform_core.py"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
-      "path": "/platform/projects/{projectId}/promote",
-      "status": "covered",
-      "sdkMethod": "AsyncClient.projects.request_production_enrollment",
-      "testFile": "tests/test_platform_core.py"
-    },
-    {
-      "family": "platform",
-      "method": "POST",
       "path": "/platform/projects/{projectId}/webhook-deliveries/{deliveryId}/retry",
       "status": "covered",
       "sdkMethod": "AsyncProjectClient.webhook_deliveries.retry",
@@ -5310,6 +5238,22 @@
       "status": "covered",
       "sdkMethod": "AsyncClient.webhooks.test",
       "testFile": "tests/test_developer_resources.py"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/public/sandbox",
+      "status": "excluded",
+      "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+      "milestone": "not-server-sdk"
+    },
+    {
+      "family": "platform",
+      "method": "POST",
+      "path": "/public/sandbox/challenge",
+      "status": "excluded",
+      "reason": "Anonymous sandbox creation behind a proof-of-work challenge, for the CLI and the claim page; it takes no SDK credential.",
+      "milestone": "not-server-sdk"
     },
     {
       "family": "platform",

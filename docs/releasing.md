@@ -27,6 +27,10 @@ is already published.
 3. `publish.yml` checks, packs and publishes that commit. Nobody has to start or
    approve it, so push a tag only when the release is meant to go out.
 4. Raise the package versions, so later nightlies sort after the release.
+5. When all six registries serve the release, set its version in every
+   `scripts/doc-examples` generator, run them, and merge the result. The docs show
+   that version as the one their samples were tested with. Then run
+   `sync-sdk-examples.mjs` for the docs and the Console.
 
 The workflow stops before publishing when the commit is not in `main` or the tag
 differs from the package version. If a run fails partway, re-run its failed jobs.
@@ -43,9 +47,9 @@ The workflow looks for an API acceptance receipt from `polymorfa/polymorfa`'s
 and specification hashes: staging for a nightly, production for stable.
 
 - A nightly publishes with or without a receipt.
-- A stable release needs a production receipt. The one exception is `0.1.0`,
-  which the owner chose to release before production existed. It is listed in
-  `unverifiedStableVersions` in `scripts/release-policy.mjs`.
+- A stable release needs a production receipt. The exceptions are `0.1.0`,
+  `0.2.0` and `0.3.0`, which the owner chose to release before production existed. They are
+  listed in `unverifiedStableVersions` in `scripts/release-policy.mjs`.
 
 A package without a receipt says so: its `release-contract.json` has
 `acceptance: null` and an `unverified` record naming the API commit, the coverage

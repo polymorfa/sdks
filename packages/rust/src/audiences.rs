@@ -114,10 +114,11 @@ fn audience(id: &str) -> String {
     format!("/platform/audiences/{}", encode(id))
 }
 impl Audiences<'_> {
+    /// Every audience in the team, newest first.
     pub async fn list(
         &self,
         options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<AudiencePayload>>> {
+    ) -> Result<ApiResponse<DataEnvelope<Vec<AudiencePayload>>>> {
         self.0.get("/platform/audiences", options).await
     }
     pub async fn create(
@@ -151,11 +152,12 @@ impl Audiences<'_> {
             .request::<_, ()>(Method::DELETE, &audience(id), &[], None, options)
             .await
     }
+    /// Returns the URL to upload an audience file to.
     pub async fn create_upload(
         &self,
         body: Option<&AudiencePayload>,
         options: RequestOptions,
-    ) -> Result<ApiResponse<DataEnvelope<AudiencePayload>>> {
+    ) -> Result<ApiResponse<DataEnvelope<String>>> {
         self.0
             .request(
                 Method::POST,
