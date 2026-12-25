@@ -117,7 +117,7 @@ ${ai ? "OPENAI_API_KEY=\nOPENAI_MODEL=gpt-4.1-mini\n" : ""}`;
       ) + "\n";
   files["README.md"] = `# ${name}
 
-WhatsApp ${template} using ${spec.label}, ${spec.stack} and Polymorfa SDK 0.1.0. Use ${spec.requires}. Run commands in the project directory.
+WhatsApp ${template} using ${spec.label}, ${spec.stack} and Polymorfa SDK 0.3.0. Use ${spec.requires}. Run commands in the project directory.
 
 \`\`\`sh
 ${spec.install.join(" ")}

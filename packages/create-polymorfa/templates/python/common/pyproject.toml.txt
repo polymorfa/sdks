@@ -3,7 +3,7 @@ name = "polymorfa-app"
 version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = [
-  "polymorfa-sdk==0.1.0",
+  "polymorfa-sdk==0.3.0",
   "fastapi>=0.115,<1",
   "uvicorn>=0.34,<1",
   "python-dotenv>=1,<2",

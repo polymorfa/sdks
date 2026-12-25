@@ -5,7 +5,7 @@ edition = "2021"
 publish = false
 
 [dependencies]
-polymorfa-sdk = "=0.1.0"
+polymorfa-sdk = "=0.3.0"
 axum = "0.8"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time", "fs"] }
 dotenvy = "0.15"
