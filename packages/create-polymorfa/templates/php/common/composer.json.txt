@@ -1,0 +1,9 @@
+{
+  "name": "app/polymorfa-webhook",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "polymorfa/sdk": "0.3.0",
+    "guzzlehttp/guzzle": "^7.9"
+  }
+}

@@ -1,0 +1,29 @@
+import { createHmac } from "node:crypto";
+import { expect, it } from "vitest";
+import { handle } from "../lib/handler.js";
+import { memoryStore } from "../lib/receipts.js";
+
+it("verifies a signed message, replies once and rejects tampering", async () => {
+  const body = JSON.stringify({
+    id: "event-1", connection: "demo", event: "message.received",
+    timestamp: new Date().toISOString(),
+    payload: { type: "text", id: "42", conversation: { id: "123" }, text: "/ping" },
+  });
+  const secret = "local-test";
+  const signature = createHmac("sha256", secret).update(body).digest("hex");
+  const sent: string[] = [];
+  const store = memoryStore();
+  async function receive(data: string) {
+    return handle(new Request("http://localhost/api/webhooks/polymorfa", {
+      method: "POST", headers: { "X-Webhook-Signature": signature }, body: data,
+    }), {
+      connection: "demo", secret, store,
+      generate: async () => "Pong!",
+      send: async (id, text) => { sent.push(id + " received " + text); },
+    });
+  }
+  expect((await receive(body + " ")).status).toBe(401);
+  expect((await receive(body)).status).toBe(200);
+  expect((await receive(body)).status).toBe(200);
+  expect(sent).toEqual(["123 received Pong!"]);
+});

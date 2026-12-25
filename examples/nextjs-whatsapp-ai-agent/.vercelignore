@@ -1,0 +1,6 @@
+.env*
+*.secret
+coverage/
+test/
+integration/
+*.tsbuildinfo

@@ -1,0 +1,8 @@
+module example.com/__PROJECT__
+
+go 1.24.0
+
+require (
+ github.com/polymorfa/sdks/packages/go v0.3.0
+ github.com/joho/godotenv v1.5.1
+)

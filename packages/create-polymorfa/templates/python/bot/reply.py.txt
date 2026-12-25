@@ -1,0 +1,7 @@
+AGENT = False
+
+
+async def reply(text: str) -> str:
+    return {"/ping": "Pong!", "/help": "Send /ping to test the bot."}.get(
+        text.strip().lower(), "Hi! Send /help for commands."
+    )
