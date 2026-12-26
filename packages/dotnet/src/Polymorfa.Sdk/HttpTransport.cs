@@ -224,7 +224,8 @@ internal sealed class HttpTransport : IDisposable
     {
         if (timeout <= TimeSpan.Zero || timeout.TotalMilliseconds > uint.MaxValue - 1 || retries < 0) throw new PolymorfaConfigurationException("Invalid timeout or maxNetworkRetries.");
     }
-    private static bool IsRetryable(int status) => status is 408 or 409 or 429 or >= 500;
+    /// <summary>501 means the server does not offer this request, so another attempt cannot succeed.</summary>
+    private static bool IsRetryable(int status) => status is 408 or 409 or 429 or 500 or > 501;
     private static TimeSpan Delay(HttpResponseMessage? response, int attempt)
     {
         var header = response is null ? null : Header(response, "retry-after");

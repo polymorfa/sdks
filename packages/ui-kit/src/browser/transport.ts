@@ -478,8 +478,14 @@ function isIdempotentReplay(response: Response): boolean {
   return response.headers.get("idempotent-replayed") === "true";
 }
 
+/** 501 means the server does not offer this request, so another attempt cannot succeed. */
 function isRetryableStatus(status: number): boolean {
-  return status === 408 || status === 409 || status === 429 || status >= 500;
+  return (
+    status === 408 ||
+    status === 409 ||
+    status === 429 ||
+    (status >= 500 && status !== 501)
+  );
 }
 
 function retryDelay(

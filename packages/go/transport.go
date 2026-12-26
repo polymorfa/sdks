@@ -439,7 +439,8 @@ func (t *transport) open(ctx context.Context, method, path string, q url.Values,
 			timer.Stop()
 		}
 		md := metadata(resp, attempt)
-		retryable := resp.StatusCode == 408 || resp.StatusCode == 409 || resp.StatusCode == 429 || resp.StatusCode >= 500
+		// 501 means the server does not offer this request, so another attempt cannot succeed.
+		retryable := resp.StatusCode == 408 || resp.StatusCode == 409 || resp.StatusCode == 429 || (resp.StatusCode >= 500 && resp.StatusCode != 501)
 		if safe && retryable && attempt <= retries && resp.Header.Get("Idempotent-Replayed") != "true" && len(resp.Header.Values("X-Polymorfa-Operation-Id")) == 0 {
 			delay := retryDelay(resp, attempt)
 			io.Copy(io.Discard, io.LimitReader(resp.Body, 65536))

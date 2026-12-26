@@ -433,6 +433,19 @@ describe("HttpTransport", () => {
     expect(server.requests).toHaveLength(2);
   });
 
+  it("does not repeat a request the server does not offer", async () => {
+    const server = await serverFor(() => ({
+      status: 501,
+      body: '{"error":{"code":"regional_storage_not_configured"}}',
+    }));
+    const error = await makeTransport(server.url, { maxNetworkRetries: 2 })
+      .request({ method: "GET", path: "/not-offered" })
+      .catch((cause: unknown) => cause);
+    expect(error).toBeInstanceOf(PolymorfaServerError);
+    expect(error).toMatchObject({ code: "regional_storage_not_configured" });
+    expect(server.requests).toHaveLength(1);
+  });
+
   it("does not retry an unsafe request without an idempotency key", async () => {
     const server = await serverFor((_request, index) =>
       index === 0

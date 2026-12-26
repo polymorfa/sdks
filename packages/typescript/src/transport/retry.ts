@@ -13,8 +13,9 @@ export function canRetryRequest(
   );
 }
 
+/** 501 means the server does not offer this request, so another attempt cannot succeed. */
 export function isRetryableStatus(status: number): boolean {
-  return RETRYABLE_STATUSES.has(status) || status >= 500;
+  return RETRYABLE_STATUSES.has(status) || (status >= 500 && status !== 501);
 }
 
 /**

@@ -502,6 +502,23 @@ func TestSharedWireFixtures(t *testing.T) {
 	}
 }
 
+func TestRequestTheServerDoesNotOfferIsSentOnce(t *testing.T) {
+	attempts := 0
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		attempts++
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Retry-After", "0")
+		w.WriteHeader(501)
+		io.WriteString(w, `{"error":{"code":"regional_storage_not_configured","message":"Not available"}}`)
+	}))
+	defer s.Close()
+	_, err := mustMessaging(t, s.URL).Raw(context.Background(), RawRequest{Method: "GET", Path: "/not-offered"})
+	var e *Error
+	if !errors.As(err, &e) || e.Status != 501 || attempts != 1 {
+		t.Fatal(attempts, err)
+	}
+}
+
 func TestOperationAdmissionIsFinal(t *testing.T) {
 	for _, code := range []int{409, 429, 503} {
 		t.Run(http.StatusText(code), func(t *testing.T) {
