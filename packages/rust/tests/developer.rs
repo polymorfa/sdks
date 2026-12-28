@@ -166,24 +166,10 @@ async fn team_and_project_webhook_public_methods_native_wire_contracts() {
             )
         );
     }
-    let team = support::team("http://localhost:1".into());
-    let error = team
-        .webhooks()
-        .test(
-            "hook",
-            &TestWebhookRequest::Custom {
-                body: polymorfa_sdk::models::EncodedEventPayload {
-                    encoding: "base64".into(),
-                    content_type: "application/json".into(),
-                    data: "e30=".into(),
-                },
-                connection_id: "s".into(),
-                event_type: None,
-            },
-            RequestOptions::default(),
-        )
-        .await;
-    assert!(error.is_err());
+    assert!(
+        serde_json::from_value::<TestWebhookRequest>(json!({"body": {}, "connectionId": "s"}))
+            .is_err()
+    );
 }
 
 #[tokio::test]

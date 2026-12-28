@@ -600,12 +600,12 @@ class PlatformWebhooks(PlatformResource):
     async def test(
         self,
         webhook_id: str,
-        body: D.TestWebhook | D.TestWebhookPayload | None = None,
+        body: D.TestWebhook | None = None,
         *,
         options: RequestOptions = O,
     ) -> ApiResponse[D.ReplayReceipt]:
-        if self._prefix == "/platform" and body and ("body" in body or "connectionId" in body):
-            raise ValidationError("Team tests do not accept body or connectionId.")
+        if body and ("body" in body or "connectionId" in body):
+            raise ValidationError("Webhook tests do not accept body or connectionId.")
         return await self._unwrapped(
             "POST",
             self._prefix + "/webhooks/" + segment(webhook_id) + "/tests",

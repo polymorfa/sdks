@@ -226,7 +226,7 @@ describe("project raw confinement", () => {
 });
 
 describe("durable developer resources", () => {
-  it("keeps team webhook tests separate from project body tests", async () => {
+  it("accepts only eventType on team and project webhook tests", async () => {
     const { client, requests } = await testClient();
     if (client.owner !== "team") throw new Error("unexpected owner");
     const project = client.project("project/a");
@@ -238,17 +238,13 @@ describe("durable developer resources", () => {
       TestProjectWebhookInput | undefined
     >();
 
-    const body = {
-      encoding: "base64",
-      contentType: "application/json",
-      data: "e30=",
-    } as const;
-    await expect(
-      client.webhooks.test("team-hook", {
-        body,
-        connectionId: "session-id",
-      } as unknown as TestTeamWebhookInput),
-    ).rejects.toBeInstanceOf(PolymorfaValidationError);
+    for (const resource of [client.webhooks, project.webhooks]) {
+      for (const field of ["body", "connectionId"]) {
+        await expect(
+          resource.test("hook", { [field]: null }),
+        ).rejects.toBeInstanceOf(PolymorfaValidationError);
+      }
+    }
     expect(requests).toEqual([]);
 
     await client.webhooks.test(
@@ -258,7 +254,7 @@ describe("durable developer resources", () => {
     );
     await project.webhooks.test(
       "project-hook",
-      { eventType: "message.received", body, connectionId: "session-id" },
+      { eventType: "message.received" },
       { idempotencyKey: "project-test-1" },
     );
 
@@ -268,7 +264,7 @@ describe("durable developer resources", () => {
     ]);
     expect(requests.map(({ body }) => JSON.parse(body))).toEqual([
       { eventType: "customer.created" },
-      { eventType: "message.received", body, connectionId: "session-id" },
+      { eventType: "message.received" },
     ]);
     expect(requests.map(({ headers }) => headers["idempotency-key"])).toEqual([
       "team-test-1",

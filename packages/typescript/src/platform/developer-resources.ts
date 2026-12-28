@@ -57,8 +57,7 @@ import type {
   ReplayEventInput,
   RetrieveEventParams,
   RotateWebhookSecretInput,
-  TestTeamWebhookInput,
-  TestProjectWebhookInput,
+  TestWebhookInput,
   UpdateTeamWebhookInput,
   UpdateProjectWebhookInput,
 } from "./developer-types.js";
@@ -114,9 +113,6 @@ type WebhookRotationFor<O extends ClientOwner> = O extends "project"
 type WebhookTestFor<O extends ClientOwner> = O extends "project"
   ? ProjectWebhookTestReceipt
   : TeamWebhookTestReceipt;
-type WebhookTestInputFor<O extends ClientOwner> = O extends "project"
-  ? TestProjectWebhookInput
-  : TestTeamWebhookInput;
 type DeliveryFor<O extends ClientOwner> = O extends "project"
   ? ProjectWebhookDelivery
   : TeamWebhookDelivery;
@@ -429,16 +425,13 @@ export class WebhooksResource<O extends ClientOwner> extends ResourceBase {
   }
   test(
     webhookId: string,
-    input: WebhookTestInputFor<O> = {} as WebhookTestInputFor<O>,
+    input: TestWebhookInput = {},
     options: RequestOptions = {},
   ): Promise<ApiResponse<WebhookTestFor<O>>> {
-    if (
-      this.prefix === "/platform" &&
-      ("body" in input || "connectionId" in input)
-    ) {
+    if ("body" in input || "connectionId" in input) {
       return Promise.reject(
         new PolymorfaValidationError(
-          "Team webhook tests do not accept body or connectionId.",
+          "Webhook tests do not accept body or connectionId.",
         ),
       );
     }

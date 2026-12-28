@@ -391,8 +391,9 @@ async def test_webhook_test_owner_and_operation_wait_guards():
             "pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k",
         )
     ) as client:
-        with pytest.raises(ValidationError):
-            await client.webhooks.test("hook_1", {"body": PAYLOAD, "connectionId": "support"})
+        for owner in (client, client.project("project_1")):
+            with pytest.raises(ValidationError):
+                await owner.webhooks.test("hook_1", {"body": PAYLOAD, "connectionId": "support"})
         for wait in [True, -1, 31, 1.5]:
             from polymorfa import ConfigurationError
 
