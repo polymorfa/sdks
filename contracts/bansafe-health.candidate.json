@@ -1,0 +1,77 @@
+{
+  "sourceCommit": "2a61113eb9d843b76e5ba00e16be3d896783b882",
+  "schemas": {
+    "BanSafeHealthThresholdPayload": {
+      "type": "object",
+      "properties": {
+        "connectionId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Connection whose present Health crossed the project threshold."
+        },
+        "projectId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Project whose Health rule produced this action."
+        },
+        "health": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Present Health; higher is healthier."
+        },
+        "threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Configured project threshold crossed by this evaluation."
+        },
+        "healthSource": {
+          "type": "string",
+          "enum": ["rules_v1"],
+          "description": "Estimator family used by the evaluation."
+        },
+        "estimatorVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Estimator version used by the evaluation."
+        },
+        "evaluatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Evaluation time in ISO 8601 format."
+        },
+        "policyVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "Project Health rule version evaluated."
+        },
+        "episodeId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Stable below-threshold episode identifier."
+        },
+        "actionId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Stable event identity used for retries."
+        }
+      },
+      "required": [
+        "connectionId",
+        "projectId",
+        "health",
+        "threshold",
+        "healthSource",
+        "estimatorVersion",
+        "evaluatedAt",
+        "policyVersion",
+        "episodeId",
+        "actionId"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

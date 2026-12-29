@@ -7,7 +7,7 @@ import (
 )
 
 var banSafeFixtures = []operationFixture{
-	{"TeamClient.BanSafe.ListHealth", "GET", "/platform/bansafe/health", "limit=2&projectId=p", "", `{"data":[{"connectionId":"s","health":81,"healthProbabilities":{"healthy":0.8,"limited":0.2,"restricted":0,"banned":0}}],"page":{"nextCursor":null}}`, "data.0.healthProbabilities.healthy", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.BanSafe.ListHealth", "GET", "/platform/bansafe/health", "limit=2&projectId=p", "", `{"data":[{"connectionId":"s","health":81,"healthSource":"rules_v1","healthEstimatorVersion":"rules-v1.0","healthReliability":"rules_based"}],"page":{"nextCursor":null}}`, "data.0.healthEstimatorVersion", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wirePage(o.BanSafe().ListHealth(ctx, ListBanSafeHealthParams{ListParams: ListParams{Limit: 2}, ProjectID: "p"}))
 	}},
 	{"TeamClient.BanSafe.GetHealth", "GET", "/platform/bansafe/health/s", "", "", `{"data":{"connectionId":"s","warmup":{"enabled":true,"curve":[{"day":1,"allowance":20}]}}}`, "data.warmup.curve.0.allowance", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
@@ -28,7 +28,7 @@ var banSafeFixtures = []operationFixture{
 	{"TeamClient.BanSafe.ListCollection", "GET", "/platform/bansafe/collection", "projectId=p", "", `{"data":[{"connectionId":"s","collection":{"state":"unsupported","recordVersion":null}}],"page":{"nextCursor":null}}`, "data.0.collection.state", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wirePage(o.BanSafe().ListCollection(ctx, ListBanSafeCollectionParams{ProjectID: "p"}))
 	}},
-	{"TeamClient.BanSafe.ListHealthActions", "GET", "/platform/bansafe/health-actions", "connection=s&status=pending", "", `{"data":[{"id":"a","action":"slow_down","slowDownMps":0.2}],"page":{"nextCursor":null}}`, "data.0.slowDownMps", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+	{"TeamClient.BanSafe.ListHealthActions", "GET", "/platform/bansafe/health-actions", "connection=s&status=pending", "", `{"data":[{"id":"a","action":"slow_down","healthSource":"rules_v1","estimatorVersion":"rules-v1.0","slowDownMps":0.2}],"page":{"nextCursor":null}}`, "data.0.slowDownMps", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wirePage(o.BanSafe().ListHealthActions(ctx, ListBanSafeHealthActionsParams{Connection: "s", Status: "pending"}))
 	}},
 	{"TeamClient.BanSafe.ListFindings", "GET", "/platform/bansafe/findings", "connection=s&severity=warning&status=open", "", `{"data":[{"key":"delivery","severity":"warning","evidence":{"ratio":0.25}}],"page":{"nextCursor":null}}`, "data.0.evidence.ratio", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {

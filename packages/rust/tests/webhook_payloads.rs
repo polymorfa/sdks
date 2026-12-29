@@ -56,7 +56,7 @@ fn every_documented_event_has_a_typed_verified_payload_and_unknown_events_preser
         ),
         (
             "bansafe.health_threshold",
-            json!({"connectionId":"s","projectId":"project","health":50.0,"threshold":60.0,"healthSource":"rules_v1","estimatorVersion":"1","modelVersion":null,"evaluatedAt":"2026-10-11","policyVersion":1,"episodeId":"episode","actionId":"action"}),
+            json!({"connectionId":"s","projectId":"project","health":50.0,"threshold":60.0,"healthSource":"rules_v1","estimatorVersion":"rules-v1.0","evaluatedAt":"2026-10-11","policyVersion":1,"episodeId":"episode","actionId":"action"}),
         ),
         (
             "bansafe.incident",

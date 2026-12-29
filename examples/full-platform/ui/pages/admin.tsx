@@ -98,14 +98,7 @@ function Cell({
   );
 }
 
-const STATUS_KEYS = new Set([
-  "status",
-  "state",
-  "band",
-  "severity",
-  "role",
-  "mostLikelyHealthState",
-]);
+const STATUS_KEYS = new Set(["status", "state", "band", "severity", "role"]);
 
 function tone(value: unknown) {
   const text = String(value).toLowerCase();
@@ -583,7 +576,7 @@ function Panel({ tab }: { readonly tab: string }) {
                     "phoneNumber",
                     "health",
                     "band",
-                    "mostLikelyHealthState",
+                    "healthSource",
                   ]}
                 />
               </Card>

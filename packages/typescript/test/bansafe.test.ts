@@ -99,6 +99,24 @@ describe("Client BanSafe resources", () => {
 
     expectTypeOf(health).toEqualTypeOf<ApiResponse<BanSafeHealthEnvelope>>();
     expectTypeOf(detail.data.data).toHaveProperty("healthEstimatorVersion");
+    expectTypeOf(detail.data.data).not.toHaveProperty("healthModelVersion");
+    expectTypeOf(detail.data.data).not.toHaveProperty("healthProbabilities");
+    expectTypeOf(detail.data.data).not.toHaveProperty("mostLikelyHealthState");
+    expectTypeOf<BanSafeHealthPoint["healthSource"]>().toEqualTypeOf<
+      "rules_v1" | "unavailable"
+    >();
+    expectTypeOf<BanSafeHealthPoint["healthReliability"]>().toEqualTypeOf<
+      "rules_based" | "unavailable"
+    >();
+    expectTypeOf<BanSafeHealthPoint["healthUnavailableReason"]>().toEqualTypeOf<
+      "insufficient_fresh_features" | null
+    >();
+    expectTypeOf<
+      BanSafeHealthActionsEnvelope["data"][number]
+    >().not.toHaveProperty("modelVersion");
+    expectTypeOf<
+      BanSafeHealthActionsEnvelope["data"][number]["healthSource"]
+    >().toEqualTypeOf<"rules_v1">();
     expectTypeOf(history).toEqualTypeOf<
       ApiResponse<DataEnvelope<BanSafeHealthHistory>>
     >();

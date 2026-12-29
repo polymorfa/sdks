@@ -12,11 +12,9 @@ from .transport import ApiResponse, QueryValue, RequestOptions, Transport
 
 HealthBand = Literal["good", "fair", "poor", "failing", "unknown"]
 HealthState = Literal["healthy", "limited", "restricted", "banned"]
-HealthSource = Literal["rules_v1", "ml_model", "unavailable"]
-Reliability = Literal["rules_based", "validated", "unavailable"]
-UnavailableReason = Literal[
-    "no_active_model", "invalid_active_model", "insufficient_fresh_features"
-]
+HealthSource = Literal["rules_v1", "unavailable"]
+Reliability = Literal["rules_based", "unavailable"]
+UnavailableReason = Literal["insufficient_fresh_features"]
 EnforcementRung = Literal["none", "notify", "throttle", "block_cold", "suspend"]
 AppealState = Literal["none", "requested", "granted", "denied"]
 ExplanationGroup = Literal["direct_condition", "delivery", "method", "conduct", "cadence"]
@@ -56,13 +54,6 @@ HealthActionOutcome = Literal[
 ]
 
 
-class HealthProbabilities(TypedDict):
-    healthy: float
-    limited: float
-    restricted: float
-    banned: float
-
-
 class ExplanationFactor(TypedDict):
     group: ExplanationGroup
     key: str
@@ -96,12 +87,9 @@ class HealthCommon(TypedDict):
     health: float | None
     healthSource: HealthSource
     healthEstimatorVersion: str | None
-    healthModelVersion: str | None
     healthFeatureCoverage: float | None
     healthReliability: Reliability
     healthUnavailableReason: UnavailableReason | None
-    healthProbabilities: HealthProbabilities | None
-    mostLikelyHealthState: HealthState | None
     healthExplanation: HealthExplanation | None
     observedAccountState: ObservedAccountState | None
 
@@ -348,9 +336,8 @@ class HealthAction(TypedDict):
     status: HealthActionStatus
     health: float
     threshold: float
-    healthSource: Literal["rules_v1", "ml_model"]
+    healthSource: Literal["rules_v1"]
     estimatorVersion: str
-    modelVersion: str | None
     slowDownMps: float | None
     evaluatedAt: str
     createdAt: str

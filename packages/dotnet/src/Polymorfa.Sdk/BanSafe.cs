@@ -3,7 +3,6 @@ using System.Text.Json.Serialization;
 
 namespace Polymorfa.Sdk;
 
-public sealed record BanSafeHealthProbabilities(decimal Healthy, decimal Limited, decimal Restricted, decimal Banned);
 public sealed record BanSafeHealthPenalties(decimal Conduct, decimal Delivery, decimal Method, decimal Restriction, decimal Total);
 public sealed record BanSafeHealthFactor(string Group, string Key, decimal Penalty, decimal ObservedValue, long SampleSize);
 public sealed record BanSafeHealthExplanation(BanSafeHealthPenalties Penalties, IReadOnlyList<BanSafeHealthFactor> Factors, IReadOnlyList<string> MeasuredGroups, IReadOnlyList<string> MissingGroups);
@@ -14,13 +13,10 @@ public record BanSafeHealthProjection
     public string? Band { get; init; }
     public string HealthSource { get; init; } = null!;
     public string? HealthEstimatorVersion { get; init; }
-    public string? HealthModelVersion { get; init; }
     public string? HealthEvaluatedAt { get; init; }
     public decimal? HealthFeatureCoverage { get; init; }
     public string HealthReliability { get; init; } = null!;
     public string? HealthUnavailableReason { get; init; }
-    public BanSafeHealthProbabilities? HealthProbabilities { get; init; }
-    public string? MostLikelyHealthState { get; init; }
     public BanSafeHealthExplanation? HealthExplanation { get; init; }
     public BanSafeObservedAccountState? ObservedAccountState { get; init; }
 }
@@ -91,7 +87,7 @@ public sealed record BanSafeCollectionStatus(string State, string? LatestFlushed
 public sealed record BanSafeTelemetrySnapshot(string BucketStart, string FlushedAt, string ReceivedAt, bool Partial, long? RecordVersion, IReadOnlyList<BanSafeSignal> Signals);
 public sealed record BanSafeCollectionConnection(string ConnectionId, string Connection, string ProjectId, BanSafeCollectionStatus Collection);
 public sealed record BanSafeTelemetryDetail(string ConnectionId, string Connection, string ProjectId, BanSafeCollectionStatus Collection, BanSafeTelemetrySnapshot? Snapshot);
-public sealed record BanSafeHealthAction(string Id, string ConnectionId, string Connection, string ProjectId, string Mode, string Action, string Status, decimal Health, decimal Threshold, string HealthSource, string EstimatorVersion, string? ModelVersion, decimal? SlowDownMps, string EvaluatedAt, string CreatedAt, string? CompletedAt, string? Outcome);
+public sealed record BanSafeHealthAction(string Id, string ConnectionId, string Connection, string ProjectId, string Mode, string Action, string Status, decimal Health, decimal Threshold, string HealthSource, string EstimatorVersion, decimal? SlowDownMps, string EvaluatedAt, string CreatedAt, string? CompletedAt, string? Outcome);
 public sealed record ListBanSafeHealthParameters(string? ProjectId = null, string? Cursor = null, int? Limit = null);
 public sealed record ListBanSafeHistoryParameters(string? Since = null, int? Limit = null);
 public sealed record ListBanSafeFindingsParameters(string? ProjectId = null, string? Cursor = null, int? Limit = null, string? Connection = null, string? Status = null, string? Severity = null);

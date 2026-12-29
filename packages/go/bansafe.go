@@ -7,12 +7,6 @@ import (
 	"net/url"
 )
 
-type BanSafeHealthProbabilities struct {
-	Healthy    float64 `json:"healthy"`
-	Limited    float64 `json:"limited"`
-	Restricted float64 `json:"restricted"`
-	Banned     float64 `json:"banned"`
-}
 type BanSafeHealthExplanationFactor struct {
 	Group         string  `json:"group"`
 	Key           string  `json:"key"`
@@ -43,13 +37,10 @@ type BanSafeHealthProjection struct {
 	Band                    string                       `json:"band"`
 	HealthSource            string                       `json:"healthSource"`
 	HealthEstimatorVersion  *string                      `json:"healthEstimatorVersion"`
-	HealthModelVersion      *string                      `json:"healthModelVersion"`
 	HealthEvaluatedAt       *string                      `json:"healthEvaluatedAt"`
 	HealthFeatureCoverage   *float64                     `json:"healthFeatureCoverage"`
 	HealthReliability       string                       `json:"healthReliability"`
 	HealthUnavailableReason *string                      `json:"healthUnavailableReason"`
-	HealthProbabilities     *BanSafeHealthProbabilities  `json:"healthProbabilities"`
-	MostLikelyHealthState   *string                      `json:"mostLikelyHealthState"`
 	HealthExplanation       *BanSafeHealthExplanation    `json:"healthExplanation"`
 	ObservedAccountState    *BanSafeObservedAccountState `json:"observedAccountState"`
 }
@@ -326,7 +317,6 @@ type BanSafeHealthAction struct {
 	Threshold        float64  `json:"threshold"`
 	HealthSource     string   `json:"healthSource"`
 	EstimatorVersion string   `json:"estimatorVersion"`
-	ModelVersion     *string  `json:"modelVersion"`
 	SlowDownMPS      *float64 `json:"slowDownMps"`
 	EvaluatedAt      string   `json:"evaluatedAt"`
 	CreatedAt        string   `json:"createdAt"`

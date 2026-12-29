@@ -8328,7 +8328,7 @@
         "connection",
         "health",
         "band",
-        "mostLikelyHealthState",
+        "healthEstimatorVersion",
         "enforcement.rung",
         "healthEvaluatedAt"
       ],
@@ -8391,7 +8391,7 @@
       "fields": [
         "health",
         "band",
-        "mostLikelyHealthState",
+        "healthEstimatorVersion",
         "warmup.sentToday",
         "warmup.allowance",
         "liftRequires"
@@ -8420,7 +8420,12 @@
       "status": "200",
       "kind": "list",
       "at": "data.points",
-      "fields": ["health", "band", "mostLikelyHealthState", "healthEvaluatedAt"]
+      "fields": [
+        "health",
+        "band",
+        "healthEstimatorVersion",
+        "healthEvaluatedAt"
+      ]
     }
   },
   {

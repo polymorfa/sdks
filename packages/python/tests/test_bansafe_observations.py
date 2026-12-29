@@ -21,15 +21,12 @@ from polymorfa.transport import Credential, RequestOptions
 HEALTH = {
     "health": 91.5,
     "band": "good",
-    "healthSource": "ml_model",
-    "healthEstimatorVersion": "rules1",
-    "healthModelVersion": "model1",
+    "healthSource": "rules_v1",
+    "healthEstimatorVersion": "rules-v1.0",
     "healthEvaluatedAt": "now",
     "healthFeatureCoverage": 0.9,
-    "healthReliability": "validated",
+    "healthReliability": "rules_based",
     "healthUnavailableReason": None,
-    "healthProbabilities": {"healthy": 0.9, "limited": 0.08, "restricted": 0.01, "banned": 0.01},
-    "mostLikelyHealthState": "healthy",
     "healthExplanation": {
         "penalties": {
             "conduct": 1.0,
@@ -212,8 +209,7 @@ ACTION = {
     "health": 51.0,
     "threshold": 55.0,
     "healthSource": "rules_v1",
-    "estimatorVersion": "rules1",
-    "modelVersion": None,
+    "estimatorVersion": "rules-v1.0",
     "slowDownMps": 1.0,
     "evaluatedAt": "then",
     "createdAt": "then",
