@@ -281,28 +281,26 @@ export class CallsSignalingClient implements CallsSignaling {
 
 /**
  * Turn a `409 call_claimed` HTTP failure into {@link CallClaimedError} and a
- * `403 calls_disabled` one into {@link CallsDisabledError}.
+ * `calls_disabled` one, whatever its status, into {@link CallsDisabledError}.
  */
 export function claimedError(cause: unknown): unknown {
   const message = cause instanceof Error ? cause.message : undefined;
   if (isCallClaimed(cause)) return new CallClaimedError(message);
-  if (hasFailureCode(cause, 403, "calls_disabled")) {
+  if (hasFailureCode(cause, "calls_disabled")) {
     return cause instanceof CallsDisabledError
       ? cause
-      : new CallsDisabledError(message);
+      : new CallsDisabledError(message, (cause as { status?: number }).status);
   }
   return cause;
 }
 
-function hasFailureCode(cause: unknown, status: number, code: string): boolean {
+function hasFailureCode(cause: unknown, code: string): boolean {
   const failure = cause as {
-    status?: unknown;
     code?: unknown;
     details?: unknown;
   } | null;
-  if (failure?.status !== status) return false;
-  if (failure.code === code) return true;
-  const details = failure.details as Record<string, unknown> | undefined;
+  if (failure?.code === code) return true;
+  const details = failure?.details as Record<string, unknown> | undefined;
   const error = details?.["error"] as Record<string, unknown> | undefined;
   return error?.["code"] === code || details?.["code"] === code;
 }

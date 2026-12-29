@@ -1038,38 +1038,43 @@ describe("BrowserCallsApi", () => {
     );
     await expect(api.accept("c1", {})).rejects.toBeInstanceOf(CallClaimedError);
   });
-  it("maps calls_disabled refusals to CallsDisabledError", async () => {
-    const api = new BrowserCallsApi(
-      new BrowserTransport({
-        getClientToken: async () => "pmfa_ct_test",
-        maxNetworkRetries: 0,
-        fetch: async () =>
-          Response.json(
-            {
-              error: {
-                code: "calls_disabled",
-                message: "Calling is turned off for this number.",
+  it.each([400, 403])(
+    "maps a %i calls_disabled refusal to CallsDisabledError",
+    async (status) => {
+      const api = new BrowserCallsApi(
+        new BrowserTransport({
+          getClientToken: async () => "pmfa_ct_test",
+          maxNetworkRetries: 0,
+          fetch: async () =>
+            Response.json(
+              {
+                error: {
+                  code: "calls_disabled",
+                  message: "Calling is turned off for this number.",
+                },
               },
-            },
-            { status: 403 },
-          ),
-      }),
-    );
-    const input = {
-      connection: "support",
-      to: "+15550100",
-      video: false,
-      idempotencyKey: "test",
-    };
-    await expect(api.place(input)).rejects.toBeInstanceOf(CallsDisabledError);
-    await expect(api.accept("c1", {})).rejects.toBeInstanceOf(
-      CallsDisabledError,
-    );
-    await expect(api.addParticipant("c1", "+15550101")).rejects.toMatchObject({
-      code: "calls_disabled",
-      status: 403,
-    });
-  });
+              { status },
+            ),
+        }),
+      );
+      const input = {
+        connection: "support",
+        to: "+15550100",
+        video: false,
+        idempotencyKey: "test",
+      };
+      await expect(api.place(input)).rejects.toBeInstanceOf(CallsDisabledError);
+      await expect(api.accept("c1", {})).rejects.toBeInstanceOf(
+        CallsDisabledError,
+      );
+      await expect(api.addParticipant("c1", "+15550101")).rejects.toMatchObject(
+        {
+          code: "calls_disabled",
+          status,
+        },
+      );
+    },
+  );
   it("rejects malformed successful placement responses", async () => {
     const api = new BrowserCallsApi(
       new BrowserTransport({

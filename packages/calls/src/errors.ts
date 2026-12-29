@@ -36,8 +36,11 @@ export class CallClaimedError extends CallsApiError {
  * turned back on; calls in progress continue.
  */
 export class CallsDisabledError extends CallsApiError {
-  constructor(message = "Calling is turned off for this number.") {
-    super(403, "calls_disabled", message);
+  constructor(
+    message = "Calling is turned off for this number.",
+    status = 403,
+  ) {
+    super(status, "calls_disabled", message);
     this.name = "CallsDisabledError";
   }
 }
