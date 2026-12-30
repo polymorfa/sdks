@@ -212,8 +212,6 @@ describe("MessagingClient groups", () => {
       options,
     );
     await client.groups.revokeInviteCode(connection, groupId, options);
-    const groupPic = await client.groups.getPicture(connection, groupId, options);
-    expect(groupPic.status).toBe(200);
     await client.groups.setPicture(
       connection,
       groupId,
@@ -274,6 +272,15 @@ describe("MessagingClient groups", () => {
       "group-settings",
       "group-settings",
       "group-settings",
+    ]);
+  });
+
+  it("reads a group's profile picture URL", async () => {
+    const { client, requests } = await groupsServer();
+    await client.groups.getPicture("support", "120363@g.us");
+
+    expect(requests.map(({ method, path }) => `${method} ${path}`)).toEqual([
+      "GET /messaging/support/groups/120363%40g.us/picture",
     ]);
   });
 });
