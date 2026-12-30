@@ -1097,7 +1097,6 @@ export type {
   BanSafeHealthExplanationGroup,
   BanSafeHealthHistory,
   BanSafeHealthPoint,
-  BanSafeHealthProbabilities,
   BanSafeHealthProjection,
   BanSafeHealthReliability,
   BanSafeHealthSource,

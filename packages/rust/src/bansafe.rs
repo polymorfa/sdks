@@ -11,9 +11,9 @@ macro_rules! enumeration { ($name:ident {$($variant:ident => $value:literal),+ $
 macro_rules! model { ($name:ident {$($field:ident : $kind:ty),* $(,)?}) => { #[derive(Clone,Debug,Serialize,Deserialize)] #[serde(rename_all="camelCase")] pub struct $name { $(pub $field:$kind),* } }; }
 enumeration!(HealthBand {Good=>"good",Fair=>"fair",Poor=>"poor",Failing=>"failing",Unknown=>"unknown"});
 enumeration!(HealthState {Healthy=>"healthy",Limited=>"limited",Restricted=>"restricted",Banned=>"banned"});
-enumeration!(HealthSource {RulesV1=>"rules_v1",MlModel=>"ml_model",Unavailable=>"unavailable"});
-enumeration!(HealthReliability {RulesBased=>"rules_based",Validated=>"validated",Unavailable=>"unavailable"});
-enumeration!(HealthUnavailableReason {NoActiveModel=>"no_active_model",InvalidActiveModel=>"invalid_active_model",InsufficientFreshFeatures=>"insufficient_fresh_features"});
+enumeration!(HealthSource {RulesV1=>"rules_v1",Unavailable=>"unavailable"});
+enumeration!(HealthReliability {RulesBased=>"rules_based",Unavailable=>"unavailable"});
+enumeration!(HealthUnavailableReason {InsufficientFreshFeatures=>"insufficient_fresh_features"});
 enumeration!(EnforcementRung {None=>"none",Notify=>"notify",Throttle=>"throttle",BlockCold=>"block_cold",Suspend=>"suspend"});
 enumeration!(AppealState {None=>"none",Requested=>"requested",Granted=>"granted",Denied=>"denied"});
 enumeration!(ExplanationGroup {DirectCondition=>"direct_condition",Delivery=>"delivery",Method=>"method",Conduct=>"conduct",Cadence=>"cadence"});
@@ -36,13 +36,7 @@ enumeration!(HealthActionMode {Apply=>"apply",Clear=>"clear"});
 enumeration!(HealthActionKind {Stop=>"stop",SlowDown=>"slow_down",LogOut=>"log_out",Email=>"email",Webhook=>"webhook"});
 enumeration!(HealthActionStatus {Pending=>"pending",Running=>"running",Succeeded=>"succeeded",Failed=>"failed",Cancelled=>"cancelled"});
 enumeration!(HealthActionOutcome {Applied=>"applied",Cleared=>"cleared",NotificationQueued=>"notification_queued",Superseded=>"superseded",Expired=>"expired",NotApplied=>"not_applied",DeliveryFailed=>"delivery_failed"});
-enumeration!(HealthActionSource {RulesV1=>"rules_v1",MlModel=>"ml_model"});
-model!(HealthProbabilities {
-    healthy: f64,
-    limited: f64,
-    restricted: f64,
-    banned: f64
-});
+enumeration!(HealthActionSource {RulesV1=>"rules_v1"});
 model!(ExplanationFactor {
     group: ExplanationGroup,
     key: String,
@@ -63,7 +57,7 @@ model!(ObservedAccountState {
     observed_at: String,
     source: ObservedSource
 });
-model!(HealthProjection {health:Option<f64>,band:HealthBand,health_source:HealthSource,health_estimator_version:Option<String>,health_model_version:Option<String>,health_evaluated_at:Option<String>,health_feature_coverage:Option<f64>,health_reliability:HealthReliability,health_unavailable_reason:Option<HealthUnavailableReason>,health_probabilities:Option<HealthProbabilities>,most_likely_health_state:Option<HealthState>,health_explanation:Option<HealthExplanation>,observed_account_state:Option<ObservedAccountState>});
+model!(HealthProjection {health:Option<f64>,band:HealthBand,health_source:HealthSource,health_estimator_version:Option<String>,health_evaluated_at:Option<String>,health_feature_coverage:Option<f64>,health_reliability:HealthReliability,health_unavailable_reason:Option<HealthUnavailableReason>,health_explanation:Option<HealthExplanation>,observed_account_state:Option<ObservedAccountState>});
 model!(ConnectionEnforcement {rung:EnforcementRung,previous_rung:EnforcementRung,team_floor:EnforcementRung,reason:String,source:EnforcementSource,throughput_per_minute:Option<f64>,blocks_unsolicited:bool,suspended:bool,started_at:String,eligible_lift_at:Option<String>,exit_progress:f64,blocking_findings:Vec<String>,operator_hold:bool,appeal_state:AppealState,state:EnforcementState});
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -87,7 +81,7 @@ pub struct ConnectionDetail {
     pub lift_requires: Option<String>,
     pub appeal_state: AppealState,
 }
-model!(HealthPoint {health:Option<f64>,band:Option<HealthBand>,health_source:HealthSource,health_estimator_version:Option<String>,health_model_version:Option<String>,health_evaluated_at:String,health_feature_coverage:Option<f64>,health_reliability:HealthReliability,health_unavailable_reason:Option<HealthUnavailableReason>,health_probabilities:Option<HealthProbabilities>,most_likely_health_state:Option<HealthState>,health_explanation:Option<HealthExplanation>,observed_account_state:Option<ObservedAccountState>});
+model!(HealthPoint {health:Option<f64>,band:Option<HealthBand>,health_source:HealthSource,health_estimator_version:Option<String>,health_evaluated_at:String,health_feature_coverage:Option<f64>,health_reliability:HealthReliability,health_unavailable_reason:Option<HealthUnavailableReason>,health_explanation:Option<HealthExplanation>,observed_account_state:Option<ObservedAccountState>});
 model!(HealthHistory {connection_id:String,connection:String,points:Vec<HealthPoint>});
 model!(Finding {id:Option<String>,key:String,title:String,summary:String,fix:String,status:FindingStatus,severity:Option<FindingSeverity>,occurrences:u64,reopened_count:u64,evidence:BTreeMap<String,f64>,connection_id:String,connection:String,phone_number:String,first_seen_at:Option<String>,last_seen_at:Option<String>,acknowledged_at:Option<String>,acknowledged_by:Option<String>,acknowledgement_note:Option<String>,snoozed_until:Option<String>,resolved_at:Option<String>,resolve_reason:Option<ResolveReason>});
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -181,7 +175,7 @@ pub struct TelemetryDetail {
     pub connection: CollectionConnection,
     pub snapshot: Option<TelemetrySnapshot>,
 }
-model!(HealthAction {id:String,connection_id:String,connection:String,project_id:String,mode:HealthActionMode,action:HealthActionKind,status:HealthActionStatus,health:f64,threshold:f64,health_source:HealthActionSource,estimator_version:String,model_version:Option<String>,slow_down_mps:Option<f64>,evaluated_at:String,created_at:String,completed_at:Option<String>,outcome:Option<HealthActionOutcome>});
+model!(HealthAction {id:String,connection_id:String,connection:String,project_id:String,mode:HealthActionMode,action:HealthActionKind,status:HealthActionStatus,health:f64,threshold:f64,health_source:HealthActionSource,estimator_version:String,slow_down_mps:Option<f64>,evaluated_at:String,created_at:String,completed_at:Option<String>,outcome:Option<HealthActionOutcome>});
 macro_rules! parameters {($name:ident {$($field:ident:$kind:ty),* $(,)?})=>{#[derive(Clone,Debug,Default,Serialize)] #[serde(rename_all="camelCase")] pub struct $name {$(#[serde(skip_serializing_if="Option::is_none")] pub $field:Option<$kind>),*}};}
 parameters!(ListHealthParameters {
     project_id: String,

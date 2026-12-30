@@ -1027,21 +1027,12 @@ export type BanSafeHealthBand =
   "good" | "fair" | "poor" | "failing" | "unknown";
 export type BanSafeHealthState =
   "healthy" | "limited" | "restricted" | "banned";
-export type BanSafeHealthSource = "rules_v1" | "ml_model" | "unavailable";
-export type BanSafeHealthReliability =
-  "rules_based" | "validated" | "unavailable";
-export type BanSafeHealthUnavailableReason =
-  "no_active_model" | "invalid_active_model" | "insufficient_fresh_features";
+export type BanSafeHealthSource = "rules_v1" | "unavailable";
+export type BanSafeHealthReliability = "rules_based" | "unavailable";
+export type BanSafeHealthUnavailableReason = "insufficient_fresh_features";
 export type BanSafeEnforcementRung =
   "none" | "notify" | "throttle" | "block_cold" | "suspend";
 export type BanSafeAppealState = "none" | "requested" | "granted" | "denied";
-
-export interface BanSafeHealthProbabilities {
-  readonly healthy: number;
-  readonly limited: number;
-  readonly restricted: number;
-  readonly banned: number;
-}
 
 export type BanSafeHealthExplanationGroup =
   "direct_condition" | "delivery" | "method" | "conduct" | "cadence";
@@ -1079,13 +1070,10 @@ export interface BanSafeHealthProjection {
   readonly band: BanSafeHealthBand;
   readonly healthSource: BanSafeHealthSource;
   readonly healthEstimatorVersion: string | null;
-  readonly healthModelVersion: string | null;
   readonly healthEvaluatedAt: string | null;
   readonly healthFeatureCoverage: number | null;
   readonly healthReliability: BanSafeHealthReliability;
   readonly healthUnavailableReason: BanSafeHealthUnavailableReason | null;
-  readonly healthProbabilities: BanSafeHealthProbabilities | null;
-  readonly mostLikelyHealthState: BanSafeHealthState | null;
   readonly healthExplanation: BanSafeHealthExplanation | null;
   readonly observedAccountState: BanSafeObservedAccountState | null;
 }
@@ -1438,7 +1426,6 @@ export interface BanSafeHealthAction {
   readonly threshold: number;
   readonly healthSource: Exclude<BanSafeHealthSource, "unavailable">;
   readonly estimatorVersion: string;
-  readonly modelVersion: string | null;
   readonly slowDownMps: number | null;
   readonly evaluatedAt: string;
   readonly createdAt: string;

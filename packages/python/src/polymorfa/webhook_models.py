@@ -775,9 +775,8 @@ class BanSafeHealthThresholdPayload(TypedDict):
     projectId: str
     health: float
     threshold: float
-    healthSource: Literal["rules_v1", "ml_model"]
+    healthSource: Literal["rules_v1"]
     estimatorVersion: str
-    modelVersion: str | None
     evaluatedAt: str
     policyVersion: float
     episodeId: str

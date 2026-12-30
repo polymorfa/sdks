@@ -3,7 +3,7 @@ mod support;
 use polymorfa_sdk::{bansafe::*, RequestOptions};
 use serde_json::{json, Value};
 fn health() -> Value {
-    json!({"health":91.5,"band":"good","healthSource":"ml_model","healthEstimatorVersion":"rules1","healthModelVersion":"model1","healthEvaluatedAt":"now","healthFeatureCoverage":0.9,"healthReliability":"validated","healthUnavailableReason":null,"healthProbabilities":{"healthy":0.9,"limited":0.08,"restricted":0.01,"banned":0.01},"mostLikelyHealthState":"healthy","healthExplanation":{"penalties":{"conduct":1.0,"delivery":2.0,"method":0.0,"restriction":0.0,"total":3.0},"factors":[{"group":"delivery","key":"failed","penalty":2.0,"observedValue":0.1,"sampleSize":20}],"measuredGroups":["delivery","method"],"missingGroups":["conduct"]},"observedAccountState":{"state":"healthy","observedAt":"now","source":"account_check"}})
+    json!({"health":91.5,"band":"good","healthSource":"rules_v1","healthEstimatorVersion":"rules-v1.0","healthEvaluatedAt":"now","healthFeatureCoverage":0.9,"healthReliability":"rules_based","healthUnavailableReason":null,"healthExplanation":{"penalties":{"conduct":1.0,"delivery":2.0,"method":0.0,"restriction":0.0,"total":3.0},"factors":[{"group":"delivery","key":"failed","penalty":2.0,"observedValue":0.1,"sampleSize":20}],"measuredGroups":["delivery","method"],"missingGroups":["conduct"]},"observedAccountState":{"state":"healthy","observedAt":"now","source":"account_check"}})
 }
 fn enforcement() -> Value {
     json!({"rung":"notify","previousRung":"none","teamFloor":"none","reason":"health","source":"automatic","throughputPerMinute":10.0,"blocksUnsolicited":false,"suspended":false,"startedAt":"now","eligibleLiftAt":null,"exitProgress":0.5,"blockingFindings":["delivery"],"operatorHold":false,"appealState":"none","state":"applied"})
@@ -137,7 +137,7 @@ async fn health_explanations_findings_enforcement_and_telemetry_native_wire() {
         "/platform/bansafe/health-actions?connection=support&status=succeeded",
         None,
         page(
-            json!({"id":"action","connectionId":"sid","connection":"support","projectId":"project","mode":"apply","action":"slow_down","status":"succeeded","health":51.0,"threshold":55.0,"healthSource":"rules_v1","estimatorVersion":"rules1","modelVersion":null,"slowDownMps":1.0,"evaluatedAt":"then","createdAt":"then","completedAt":"now","outcome":"applied"})
+            json!({"id":"action","connectionId":"sid","connection":"support","projectId":"project","mode":"apply","action":"slow_down","status":"succeeded","health":51.0,"threshold":55.0,"healthSource":"rules_v1","estimatorVersion":"rules-v1.0","slowDownMps":1.0,"evaluatedAt":"then","createdAt":"then","completedAt":"now","outcome":"applied"})
         ),
         client.ban_safe().list_health_actions(
             &ListHealthActionsParameters {

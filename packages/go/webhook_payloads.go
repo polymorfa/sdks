@@ -673,7 +673,6 @@ type BanSafeHealthThresholdPayload struct {
 	Threshold        float64 `json:"threshold"`
 	HealthSource     string  `json:"healthSource"`
 	EstimatorVersion string  `json:"estimatorVersion"`
-	ModelVersion     *string `json:"modelVersion"`
 	EvaluatedAt      string  `json:"evaluatedAt"`
 	PolicyVersion    int64   `json:"policyVersion"`
 	EpisodeID        string  `json:"episodeId"`

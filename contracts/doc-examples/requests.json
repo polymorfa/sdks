@@ -1543,7 +1543,7 @@
       "fields": [
         "health",
         "band",
-        "mostLikelyHealthState",
+        "healthEstimatorVersion",
         "warmup.sentToday",
         "warmup.allowance",
         "liftRequires"
@@ -2881,7 +2881,7 @@
         "connection",
         "health",
         "band",
-        "mostLikelyHealthState",
+        "healthEstimatorVersion",
         "enforcement.rung",
         "healthEvaluatedAt"
       ]
@@ -2904,7 +2904,7 @@
       "limit": 168
     },
     "read": {
-      "fields": ["health", "band", "mostLikelyHealthState", "healthEvaluatedAt"]
+      "fields": ["health", "band", "healthEstimatorVersion", "healthEvaluatedAt"]
     }
   },
   "listBanSafeIncidents": {

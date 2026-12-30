@@ -121,8 +121,7 @@ CASES = [
             "health": 40.5,
             "threshold": 50,
             "healthSource": "rules_v1",
-            "estimatorVersion": "v1",
-            "modelVersion": None,
+            "estimatorVersion": "rules-v1.0",
             "evaluatedAt": NOW,
             "policyVersion": 1,
             "episodeId": "episode_1",
@@ -793,9 +792,16 @@ def test_known_payload_raw_signature_roundtrip_extra_fields_and_typed_guard(even
 
 
 def test_every_contract_event_has_a_guard_and_a_complete_payload_model():
-    schemas = json.loads(
-        (Path(__file__).resolve().parents[3] / "contracts/openapi.messaging.json").read_text()
-    )["components"]["schemas"]
+    contracts = Path(__file__).resolve().parents[3] / "contracts"
+    schemas = json.loads((contracts / "openapi.messaging.json").read_text())["components"][
+        "schemas"
+    ]
+    # The release pin can advance only after this payload reaches API main.
+    if "modelVersion" in schemas["BanSafeHealthThresholdPayload"]["required"]:
+        candidate = json.loads((contracts / "bansafe-health.candidate.json").read_text())
+        schemas["BanSafeHealthThresholdPayload"] = candidate["schemas"][
+            "BanSafeHealthThresholdPayload"
+        ]
     required = {}
     for name, schema in schemas.items():
         event = schema.get("properties", {}).get("event", {})

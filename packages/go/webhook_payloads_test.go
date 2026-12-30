@@ -16,7 +16,7 @@ func TestKnownWebhookPayloadFamilies(t *testing.T) {
 	families := []struct{ events, kind, body, field string }{
 		{"bansafe.action", "BanSafeActionPayload", `{"rung":"throttle","health":null,"requires":[{"findingKey":"risk","severity":"warning"}]}`, "requires.0.findingKey"},
 		{"bansafe.claim", "BanSafeClaimPayload", `{"amountCents":0.123456,"decidedAt":null}`, "amountCents"},
-		{"bansafe.health_threshold", "BanSafeHealthThresholdPayload", `{"policyVersion":2,"healthSource":"ml_model","modelVersion":null}`, "policyVersion"},
+		{"bansafe.health_threshold", "BanSafeHealthThresholdPayload", `{"policyVersion":2,"healthSource":"rules_v1","estimatorVersion":"rules-v1.0"}`, "estimatorVersion"},
 		{"bansafe.incident", "BanSafeIncidentPayload", `{"belief":0.2,"endsAt":null}`, "belief"},
 		{"blocklist.update", "BlocklistUpdatePayload", `{"changes":[{"id":"x","bsuid":"b"}]}`, "changes.0.bsuid"},
 		{"business.quick_reply.update", "BusinessQuickReplyUpdatePayload", `{"shortcut":"reply","deleted":false,"keywords":["hello"]}`, "shortcut"},

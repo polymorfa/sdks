@@ -1003,9 +1003,8 @@ export interface BanSafeHealthThresholdPayload {
   /** Health from 0 to 100. */
   readonly health: number;
   readonly threshold: number;
-  readonly healthSource: "rules_v1" | "ml_model";
+  readonly healthSource: "rules_v1";
   readonly estimatorVersion: string;
-  readonly modelVersion: string | null;
   readonly evaluatedAt: string;
   readonly policyVersion: number;
   readonly episodeId: string;

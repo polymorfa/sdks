@@ -801,7 +801,7 @@ pub struct CustomerConnectionDisconnectedPayload {
     pub connection_id: String,
     pub reason: String,
 }
-payload!(BanSafeHealthThresholdPayload {connection_id:String,project_id:String,health:f64,threshold:f64,health_source:BanSafeHealthSource,estimator_version:String,model_version:Option<String>,evaluated_at:String,policy_version:u64,episode_id:String,action_id:String} {});
+payload!(BanSafeHealthThresholdPayload {connection_id:String,project_id:String,health:f64,threshold:f64,health_source:BanSafeHealthSource,estimator_version:String,evaluated_at:String,policy_version:u64,episode_id:String,action_id:String} {});
 payload!(BanSafeRequiredFinding {finding_key:String,title:String,severity:BanSafeSeverity} {});
 payload!(BanSafeActionPayload {phone_number:String,action:BanSafeActionKind,scope:BanSafeScope,rung:BanSafeEventRung,previous_rung:Option<BanSafeEventRung>,reason:BanSafeActionReason,health:Option<f64>,health_band:BanSafeHealthBand,requires:Vec<BanSafeRequiredFinding>,throughput_per_minute:Option<f64>,eligible_lift_at:Option<String>,lift_requires:String,appeal_url:String,started_at:String,docs:String} {});
 payload!(BanSafeIncidentPayload {id:String,phone_number:String,kind:BanSafeIncidentKind,source:BanSafeIncidentSource,started_at:String,ends_at:Option<String>,belief:f64,resolution:BanSafeIncidentResolution,claim_id:Option<String>,closed_at:Option<String>} {});
@@ -1184,7 +1184,6 @@ pub enum MessageEchoSource {
 #[non_exhaustive]
 pub enum BanSafeHealthSource {
     RulesV1,
-    MlModel,
     /// A value newer than this SDK.
     #[serde(untagged)]
     Unrecognized(String),

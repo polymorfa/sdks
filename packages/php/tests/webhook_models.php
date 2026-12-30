@@ -9,6 +9,7 @@ $customer = ['eventId' => 'event','occurredAt' => 'now','teamId' => 'team','proj
 $payment = ['reportedBy' => 'whatsapp','providerEventId' => 'provider','referenceId' => 'order','conversation' => ['phoneNumber' => '+15555555555']];
 $recipientEvent = ['campaignId' => 'campaign','recipientId' => 'recipient','phone' => '+15555555555','connectionKey' => 'support'];
 $cases = [
+ ['bansafe.health_threshold',['connectionId' => 'connection','projectId' => 'project','health' => 41.5,'threshold' => 45,'healthSource' => 'rules_v1','estimatorVersion' => 'rules-v1.0','evaluatedAt' => 'now','policyVersion' => 4,'episodeId' => 'episode','actionId' => 'action']],
  ['campaign.recipient_delivered',$recipientEvent + ['externalMessageId' => 'wamid.fixture','deliveredAt' => 1]],
  ['campaign.recipient_read',$recipientEvent + ['externalMessageId' => 'wamid.fixture','readAt' => 1]],
  ['campaign.recipient_replied',$recipientEvent + ['externalMessageId' => null,'repliedAt' => 2,'responseMs' => 1000]],

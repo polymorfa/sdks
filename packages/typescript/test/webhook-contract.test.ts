@@ -24,13 +24,37 @@ import {
   root,
   violations,
   type OpenApiDocument,
+  type Schema,
 } from "./support/openapi.js";
 
 const baselineMessaging = load("messaging");
 const abpropsContract = JSON.parse(
   readFileSync(resolve(root, "contracts/abprops-capabilities.json"), "utf8"),
 ) as OpenApiDocument;
-const messaging = baselineMessaging;
+// The release pin can advance only after this payload reaches API main.
+const healthCandidate: { schemas: { BanSafeHealthThresholdPayload: Schema } } =
+  JSON.parse(
+    readFileSync(
+      resolve(root, "contracts/bansafe-health.candidate.json"),
+      "utf8",
+    ),
+  );
+const pinnedSchemas = baselineMessaging.components.schemas;
+const messaging =
+  pinnedSchemas.BanSafeHealthThresholdPayload?.required?.includes(
+    "modelVersion",
+  )
+    ? {
+        ...baselineMessaging,
+        components: {
+          schemas: {
+            ...pinnedSchemas,
+            BanSafeHealthThresholdPayload:
+              healthCandidate.schemas.BanSafeHealthThresholdPayload,
+          },
+        },
+      }
+    : baselineMessaging;
 const platform = load("platform");
 
 type RequiredKeys<T> = {
@@ -299,9 +323,8 @@ const PAYLOADS: {
       projectId: IDS.project,
       health: 41.5,
       threshold: 45,
-      healthSource: "ml_model",
-      estimatorVersion: "estimator-3",
-      modelVersion: null,
+      healthSource: "rules_v1",
+      estimatorVersion: "rules-v1.0",
       evaluatedAt: AT,
       policyVersion: 4,
       episodeId: IDS.event,
@@ -314,7 +337,6 @@ const PAYLOADS: {
       "threshold",
       "healthSource",
       "estimatorVersion",
-      "modelVersion",
       "evaluatedAt",
       "policyVersion",
       "episodeId",
