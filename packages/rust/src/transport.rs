@@ -924,8 +924,9 @@ fn validate_download_target(url: &Url) -> Result<()> {
     }
     Ok(())
 }
+/// 501 means the server does not offer this request, so another attempt cannot succeed.
 fn retryable(status: u16) -> bool {
-    matches!(status, 408 | 409 | 429 | 500..=599)
+    matches!(status, 408 | 409 | 429 | 500 | 502..=599)
 }
 fn delay(headers: Option<&HeaderMap>, attempt: u32) -> Duration {
     if let Some(value) = headers

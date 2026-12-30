@@ -262,6 +262,20 @@ async def test_typed_resource_routes() -> None:
             assert response.metadata.status == 200
 
 
+async def test_a_request_the_server_does_not_offer_is_sent_once() -> None:
+    seen = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(501, json={"error": {"code": "regional_storage_not_configured"}})
+
+    async with AsyncMessagingClient(KEY, http_transport=transport(handler)) as client:
+        with pytest.raises(ServerError) as raised:
+            await client.connections.list()
+    assert raised.value.code == "regional_storage_not_configured"
+    assert len(seen) == 1
+
+
 async def test_retry_safety_replay_and_immutable_overrides() -> None:
     seen = []
 

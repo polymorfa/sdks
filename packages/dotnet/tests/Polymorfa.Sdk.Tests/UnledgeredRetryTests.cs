@@ -72,6 +72,14 @@ internal static class UnledgeredRetryTests
             else await client.Profile.GetAsync("s", options);
             Check(peer.Requests.Count == 2, "Established " + operation + " retry lost");
         }
+        await using (var peer = new Peer(501))
+        {
+            using var client = new MessagingClient(Credential.TeamApiKey("pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k"), new() { BaseUrl = peer.Url, MaxNetworkRetries = 1 });
+            PolymorfaException? error = null;
+            try { await client.Profile.GetAsync("s"); }
+            catch (PolymorfaException failure) { error = failure; }
+            Check(error?.Status == 501 && peer.Requests.Count == 1, "A request the server does not offer was repeated");
+        }
         Console.WriteLine("PASS 54 unledgered submissions and established send/GET retry controls");
     }
     private static async Task CaseAsync(string operation, int status, string policy)

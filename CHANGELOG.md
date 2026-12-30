@@ -33,6 +33,9 @@ Pay-As-You-Go.
 ### Other changes
 
 - Every SDK recognizes the `testing_connection_limit` error code.
+- No SDK repeats a request that was answered with status 501. It means the
+  server does not offer that request, so another attempt gives the same answer.
+  This also applies to `@polymorfa/ui-kit`.
 
 ## 0.3.0
 

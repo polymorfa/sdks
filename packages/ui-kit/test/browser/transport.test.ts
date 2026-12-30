@@ -183,6 +183,22 @@ describe("BrowserTransport", () => {
     },
   );
 
+  it("does not repeat a request the server does not offer", async () => {
+    const fetch = vi
+      .fn<typeof globalThis.fetch>()
+      .mockResolvedValue(new Response('{"error":{}}', { status: 501 }));
+    const transport = new BrowserTransport({
+      getClientToken: async () => "pmfa_ct_Zml4dHVyZQ",
+      fetch,
+      maxNetworkRetries: 2,
+      sleep: async () => undefined,
+    });
+    await expect(
+      transport.request({ method: "GET", path: "/client/state" }),
+    ).rejects.toBeInstanceOf(BrowserHttpError);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
   it("retries safe requests but requires an idempotency key for mutations", async () => {
     const getFetch = vi
       .fn<typeof fetch>()

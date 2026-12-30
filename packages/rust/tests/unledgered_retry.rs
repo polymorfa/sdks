@@ -183,3 +183,24 @@ async fn established_send_and_get_retry() {
         assert_eq!(wire.captured().len(), 2);
     }
 }
+
+#[tokio::test]
+async fn a_request_the_server_does_not_offer_is_sent_once() {
+    let wire = support41::Wire::raw(vec![(
+        501,
+        json!({"error":{"code":"regional_storage_not_configured"}}).to_string(),
+        vec![("retry-after".into(), "0".into())],
+    )])
+    .await;
+    let options = RequestOptions {
+        max_network_retries: Some(1),
+        ..Default::default()
+    };
+    let error = client(wire.base.clone())
+        .profile()
+        .get("s", options)
+        .await
+        .unwrap_err();
+    assert_eq!(error.status, Some(501));
+    assert_eq!(wire.captured().len(), 1);
+}
