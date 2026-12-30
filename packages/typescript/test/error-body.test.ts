@@ -240,6 +240,9 @@ describe("error codes", () => {
       "campaign_variables_missing",
       "zero_knowledge_connection",
     ];
+    // The API returns this for changes only a signed-in person can make. It
+    // joins the pinned contract at the next refresh.
+    const consoleOnlyCodes = ["dashboard_session_required"];
     const supplement = await readFile(
       new URL(
         "../../../contracts/campaign-custody-20261014.json",
@@ -249,7 +252,14 @@ describe("error codes", () => {
     );
     for (const code of additiveCodes) expect(supplement).toContain(`"${code}"`);
     expect([...POLYMORFA_ERROR_CODES].sort()).toEqual(
-      [...new Set([...published, ...legacyCodes, ...additiveCodes])].sort(),
+      [
+        ...new Set([
+          ...published,
+          ...legacyCodes,
+          ...additiveCodes,
+          ...consoleOnlyCodes,
+        ]),
+      ].sort(),
     );
     expect(isKnownPolymorfaErrorCode("premium_required")).toBe(true);
     expect(isKnownPolymorfaErrorCode("idempotency_completed")).toBe(true);

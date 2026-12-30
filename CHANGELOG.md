@@ -3,6 +3,16 @@
 This file covers every SDK in this repository. A version applies to all
 packages unless an entry names one.
 
+## Unreleased
+
+### Deprecated
+
+- `callRetention.update` is deprecated in all six SDKs. The API refuses it for
+  every API key with `dashboard_session_required`, which is now a known error
+  code in each SDK. Change call data retention in the Console; reading it still
+  works. Accepting feature terms and raising or removing a spending limit
+  return the same error.
+
 ## 0.4.0
 
 ### Breaking changes

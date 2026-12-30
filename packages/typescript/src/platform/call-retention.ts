@@ -101,7 +101,7 @@ export function createTeamCallRetentionClient(
 
 /**
  * The team's call data retention. It is one setting per team: project clients
- * read the same value as their team. Changing it requires a team API key.
+ * read the same value as their team. It can only be changed in the Console.
  */
 export class CallRetentionResource {
   constructor(private readonly transport: HttpTransport) {}
@@ -118,8 +118,11 @@ export class CallRetentionResource {
   }
 
   /**
-   * Replaces the team's call data retention. Requires a team API key; project
-   * tokens receive `PolymorfaAuthorizationError`.
+   * Replaces the team's call data retention.
+   *
+   * @deprecated API keys can no longer change this setting. The API refuses the
+   * update, and this method throws `PolymorfaAuthorizationError` with
+   * `dashboard_session_required`. A team owner or admin changes it in the Console.
    *
    * Once deletion runs, a shorter period also applies to call data already
    * stored, and deleted data cannot be recovered. Until Polymorfa announces
