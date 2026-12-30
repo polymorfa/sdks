@@ -7,6 +7,18 @@ WhatsApp numbers, send and receive messages, handle calls and run campaigns.
 - [Quickstart](https://docs.polymorfa.com/get-started/quickstart)
 - [Changelog](CHANGELOG.md)
 
+## Start a WhatsApp project
+
+[create-polymorfa](packages/create-polymorfa) scaffolds a WhatsApp bot or AI agent in TypeScript, Go, Python, PHP, Rust or C# (.NET). Choose a region, then try a signed message locally without credentials.
+
+## WhatsApp integrations
+
+- [Vercel Chat SDK adapter](packages/chat-sdk) handles signed WhatsApp events, group conversations, replies and reactions.
+- [Better-Notify transport](packages/better-notify) sends WhatsApp notifications from a typed catalog.
+- [Next.js AI agent starter](examples/nextjs-whatsapp-ai-agent) connects a signed webhook to an AI SDK tool loop and deduplicates deliveries with Redis.
+
+The integrations are available from source. Their guides cover local packages and deployment.
+
 ## Server SDKs
 
 | Language                                    | Install                                        | Needs                                       |

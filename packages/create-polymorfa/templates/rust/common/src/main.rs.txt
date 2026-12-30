@@ -1,0 +1,269 @@
+mod reply;
+
+use axum::{
+    body::Bytes,
+    extract::{DefaultBodyLimit, State},
+    http::{HeaderMap, StatusCode},
+    routing::post,
+    Router,
+};
+use hmac::{Hmac, Mac};
+use polymorfa_sdk::{
+    models::{ConversationReference, SendMessageRequest},
+    webhooks::verify_signature,
+    ClientOptions, Credential, MessagingClient, MessagingRegion, RequestOptions,
+};
+use serde_json::Value;
+use sha2::{Digest, Sha256};
+use std::{
+    env,
+    path::PathBuf,
+    sync::{
+        atomic::{AtomicUsize, Ordering},
+        Arc,
+    },
+    time::Duration,
+};
+use tokio::fs;
+type Error = Box<dyn std::error::Error + Send + Sync>;
+struct App {
+    connection: String,
+    secret: String,
+    dev: bool,
+    root: PathBuf,
+    client: Option<MessagingClient>,
+    simulated: AtomicUsize,
+}
+async fn verified(app: &App, h: &HeaderMap, body: &[u8]) -> bool {
+    if let Some(header) = h.get("polymorfa-local-signature") {
+        if !app.dev {
+            return false;
+        }
+        let Some((stamp, sig)) = header
+            .to_str()
+            .ok()
+            .and_then(|v| v.strip_prefix("t="))
+            .and_then(|v| v.split_once(",v1="))
+        else {
+            return false;
+        };
+        let Ok(seconds) = stamp.parse::<u64>() else {
+            return false;
+        };
+        if seconds.abs_diff(chrono::Utc::now().timestamp() as u64) > 300 {
+            return false;
+        }
+        let Ok(secret) = fs::read_to_string("local-forwarding.secret").await else {
+            return false;
+        };
+        return verify_signature(&[stamp.as_bytes(), b".", body].concat(), sig, secret.trim());
+    }
+    !app.secret.is_empty()
+        && verify_signature(
+            body,
+            h.get("x-webhook-signature")
+                .and_then(|v| v.to_str().ok())
+                .unwrap_or(""),
+            &app.secret,
+        )
+}
+async fn send(app: &App, id: &str, text: &str, key: String) -> Result<(), Error> {
+    if let Some(client) = &app.client {
+        let answer = reply::reply(text).await?;
+        let message = SendMessageRequest::text(ConversationReference::id(id), answer);
+        client
+            .messages()
+            .send(
+                &app.connection,
+                &message,
+                RequestOptions {
+                    idempotency_key: Some(key),
+                    ..Default::default()
+                },
+            )
+            .await?;
+    } else {
+        assert_eq!((id, text), ("123", "/ping"));
+        if !reply::AGENT {
+            assert_eq!(reply::reply(text).await?, "Pong!");
+        }
+        app.simulated.fetch_add(1, Ordering::SeqCst);
+    }
+    Ok(())
+}
+async fn receive(State(app): State<Arc<App>>, h: HeaderMap, body: Bytes) -> StatusCode {
+    if !verified(&app, &h, &body).await {
+        return StatusCode::UNAUTHORIZED;
+    }
+    let Ok(data) = serde_json::from_slice::<Value>(&body) else {
+        return StatusCode::BAD_REQUEST;
+    };
+    let events = if data["object"] == "event_batch" {
+        let Some(items) = data["events"].as_array() else {
+            return StatusCode::BAD_REQUEST;
+        };
+        if data["version"] != 1 || !(1..=100).contains(&items.len()) {
+            return StatusCode::BAD_REQUEST;
+        }
+        items.as_slice()
+    } else {
+        std::slice::from_ref(&data)
+    };
+    for event in events {
+        if ["id", "connection", "event"]
+            .iter()
+            .any(|k| event[*k].as_str().unwrap_or("").is_empty())
+        {
+            return StatusCode::BAD_REQUEST;
+        }
+        let p = &event["payload"];
+        if event["connection"] != app.connection
+            || event["event"] != "message.received"
+            || p["type"] != "text"
+            || p["fromMe"] == true
+            || p["unavailable"] == true
+            || p["isGroup"]
+                .as_bool()
+                .unwrap_or(!p["conversation"]["sender"].is_null())
+        {
+            continue;
+        }
+        let id = p["conversation"]["id"].as_str().unwrap_or("");
+        let text = p["text"].as_str().unwrap_or("");
+        if id.is_empty()
+            || id.len() > 19
+            || id.starts_with('0')
+            || !id.bytes().all(|c| c.is_ascii_digit())
+            || text.trim().is_empty()
+            || text.chars().count() > 16000
+        {
+            return StatusCode::BAD_REQUEST;
+        }
+        let key = hex::encode(Sha256::digest(
+            format!("{}\n{}", app.connection, event["id"].as_str().unwrap()).as_bytes(),
+        ));
+        let path = app.root.join(&key);
+        if let Err(err) = fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(&path)
+            .await
+        {
+            if err.kind() != std::io::ErrorKind::AlreadyExists {
+                return StatusCode::SERVICE_UNAVAILABLE;
+            }
+            if fs::read_to_string(&path).await.unwrap_or_default() == "sent" {
+                continue;
+            }
+            return StatusCode::CONFLICT;
+        }
+        if !matches!(
+            tokio::time::timeout(Duration::from_secs(25), send(&app, id, text, key)).await,
+            Ok(Ok(()))
+        ) || fs::write(path, "sent").await.is_err()
+        {
+            return StatusCode::SERVICE_UNAVAILABLE;
+        }
+    }
+    StatusCode::OK
+}
+async fn demo() -> Result<(), Error> {
+    let dir = tempfile::tempdir()?;
+    let app = Arc::new(App {
+        connection: "demo".into(),
+        secret: "demo".into(),
+        dev: false,
+        root: dir.path().into(),
+        client: None,
+        simulated: AtomicUsize::new(0),
+    });
+    let body = fs::read("demo.json").await?;
+    let mut mac = Hmac::<Sha256>::new_from_slice(b"demo")?;
+    mac.update(&body);
+    let mut h = HeaderMap::new();
+    h.insert(
+        "x-webhook-signature",
+        hex::encode(mac.finalize().into_bytes()).parse()?,
+    );
+    for (bytes, status) in [
+        ([body.as_slice(), b" "].concat(), 401),
+        (body.clone(), 200),
+        (body, 200),
+    ] {
+        assert_eq!(
+            receive(State(app.clone()), h.clone(), bytes.into())
+                .await
+                .as_u16(),
+            status
+        );
+    }
+    assert_eq!(app.simulated.load(Ordering::SeqCst), 1);
+    println!("Rust SDK: signature verified, tampering rejected, 2 deliveries, 1 simulated reply");
+    Ok(())
+}
+fn required(name: &str) -> Result<String, Error> {
+    env::var(name)
+        .ok()
+        .filter(|v| !v.trim().is_empty())
+        .ok_or_else(|| format!("Missing {name}").into())
+}
+#[tokio::main]
+async fn main() -> Result<(), Error> {
+    let mode = env::args().nth(1).unwrap_or_else(|| "start".into());
+    match mode.as_str() {
+        "demo" => return demo().await,
+        "doctor" | "dev" => {
+            let _ = dotenvy::from_filename(".env.local");
+        }
+        "start" => {
+            required("POLYMORFA_WEBHOOK_SECRET")?;
+        }
+        _ => return Err("Use demo, dev, doctor or start".into()),
+    }
+    let region = match required("POLYMORFA_REGION")?.as_str() {
+        "eu" => MessagingRegion::Eu,
+        "br" => MessagingRegion::Br,
+        _ => return Err("Invalid region".into()),
+    };
+    if reply::AGENT {
+        required("OPENAI_API_KEY")?;
+    }
+    let key = required("POLYMORFA_API_KEY")?;
+    let credential = if key.starts_with("pmfa_pt_") {
+        Credential::project_token(key)?
+    } else {
+        Credential::team_api_key(key)?
+    };
+    let client = MessagingClient::new(
+        credential,
+        ClientOptions {
+            region,
+            ..Default::default()
+        },
+    )?;
+    let connection = required("POLYMORFA_CONNECTION_ID")?;
+    if mode == "doctor" {
+        println!("Configuration ready");
+        return Ok(());
+    }
+    fs::create_dir_all(".receipts").await?;
+    let app = Arc::new(App {
+        connection,
+        secret: env::var("POLYMORFA_WEBHOOK_SECRET").unwrap_or_default(),
+        dev: mode == "dev",
+        client: Some(client),
+        root: ".receipts".into(),
+        simulated: AtomicUsize::new(0),
+    });
+    let router = Router::new()
+        .route("/api/webhooks/polymorfa", post(receive))
+        .layer(DefaultBodyLimit::max(2 << 20))
+        .with_state(app);
+    println!("Listening on http://127.0.0.1:3000");
+    axum::serve(
+        tokio::net::TcpListener::bind("127.0.0.1:3000").await?,
+        router,
+    )
+    .await?;
+    Ok(())
+}

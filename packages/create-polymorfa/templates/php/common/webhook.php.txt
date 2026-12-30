@@ -1,0 +1,64 @@
+<?php
+declare(strict_types=1);
+use Polymorfa\{Credential, MessagingClient, RequestOptions, Webhooks};
+require_once __DIR__.'/vendor/autoload.php';
+require_once __DIR__.'/reply.php';
+
+function setting(string $name): string {
+    return trim((string)getenv($name));
+}
+function configure(bool $dev): MessagingClient {
+    if ($dev && is_file('.env.local')) {
+        foreach (file('.env.local', FILE_IGNORE_NEW_LINES) as $line) {
+            if (preg_match('/^((?:POLYMORFA|OPENAI)_[A-Z_]+)=(.*)$/D', $line, $m) && getenv($m[1]) === false) {
+                putenv($m[1].'='.trim($m[2]));
+            }
+        }
+    }
+    $needed = ['POLYMORFA_API_KEY','POLYMORFA_CONNECTION_ID','POLYMORFA_REGION'];
+    if (!$dev) $needed[] = 'POLYMORFA_WEBHOOK_SECRET';
+    if (AGENT) $needed[] = 'OPENAI_API_KEY';
+    foreach ($needed as $name) if (setting($name)==='') throw new RuntimeException('Missing '.$name);
+    $key=setting('POLYMORFA_API_KEY');
+    $credential=str_starts_with($key,'pmfa_pt_') ? Credential::projectToken($key) : Credential::teamApiKey($key);
+    return new MessagingClient($credential, region:setting('POLYMORFA_REGION'));
+}
+
+function receive(string $body, string $signature, ?string $local, bool $dev, string $secret, string $connection, string $root, callable $send): int {
+    if ($local!==null) {
+        if (!$dev || !preg_match('/^t=([0-9]{1,12}),v1=([a-f0-9]{64})$/D',$local,$m)
+            || abs(time()-(int)$m[1])>300 || !is_file('local-forwarding.secret')) return 401;
+        $secret=trim((string)file_get_contents('local-forwarding.secret'));
+        if (!Webhooks::verifySignature($m[1].'.'.$body,$m[2],$secret)) return 401;
+    } elseif (!Webhooks::verifySignature($body,$signature,$secret)) return 401;
+
+    $data=json_decode($body,true);
+    if (!is_array($data)) return 400;
+    $batch=($data['object']??null)==='event_batch';
+    $events=$batch ? ($data['events']??null) : [$data];
+    if (($batch && ($data['version']??null)!==1) || !is_array($events) || !array_is_list($events) || !$events || count($events)>100) return 400;
+    foreach ($events as $event) {
+        foreach (['id','event','connection'] as $k) if (!is_string($event[$k]??null) || $event[$k]==='') return 400;
+        if ($event['connection']!==$connection || $event['event']!=='message.received') continue;
+        $p=$event['payload']??[];
+        if (($p['type']??null)!=='text' || !empty($p['fromMe']) || !empty($p['unavailable']) ||
+            ($p['isGroup']??isset($p['conversation']['sender']))) continue;
+        $id=$p['conversation']['id']??null;
+        $text=$p['text']??null;
+        if (!is_string($id) || !preg_match('/^[1-9][0-9]{0,18}$/D',$id) || !is_string($text) || trim($text)==='' || strlen($text)>16000) return 400;
+        $key=hash('sha256',$connection."\n".$event['id']);
+        $path=$root.'/'.$key;
+        $handle=@fopen($path,'x');
+        if (!$handle) {
+            if (!is_file($path)) return 503;
+            if (file_get_contents($path)==='sent') continue;
+            return 409;
+        }
+        fclose($handle);
+        try {
+            $send($id,$text,$key);
+            if (file_put_contents($path,'sent')!==4) return 503;
+        } catch (Throwable) { return 503; }
+    }
+    return 200;
+}

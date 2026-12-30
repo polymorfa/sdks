@@ -1,0 +1,50 @@
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+import httpx
+
+AGENT = True
+
+
+async def reply(text: str) -> str:
+    messages = [
+        {
+            "role": "system",
+            "content": "Reply briefly in the sender's language. Use utc_time for the current time.",
+        },
+        {"role": "user", "content": text},
+    ]
+    tool = json.loads(Path("tool.json").read_text())
+    async with httpx.AsyncClient(timeout=10) as client:
+        for _ in range(3):
+            result = await client.post(
+                "https://api.openai.com/v1/chat/completions",
+                headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]},
+                json={
+                    "model": os.getenv("OPENAI_MODEL") or "gpt-4.1-mini",
+                    "tools": [tool],
+                    "messages": messages,
+                    "max_completion_tokens": 500,
+                    "parallel_tool_calls": False,
+                },
+            )
+            result.raise_for_status()
+            msg = result.json()["choices"][0]["message"]
+            calls = msg.get("tool_calls") or []
+            if not calls and msg.get("content"):
+                return msg["content"]
+            if len(calls) != 1 or calls[0]["function"]["name"] != "utc_time":
+                break
+            messages.extend(
+                [
+                    msg,
+                    {
+                        "role": "tool",
+                        "tool_call_id": calls[0]["id"],
+                        "content": datetime.now(timezone.utc).isoformat(),
+                    },
+                ]
+            )
+    raise RuntimeError("No answer")

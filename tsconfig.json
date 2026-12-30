@@ -56,5 +56,6 @@
     "packages/dotnet/examples/**/*.ts",
     "examples/**/*.tsx",
     "vitest.config.ts"
-  ]
+  ],
+  "exclude": ["examples/nextjs-whatsapp-ai-agent"]
 }

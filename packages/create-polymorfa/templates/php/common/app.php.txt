@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+chdir(__DIR__);
+require 'webhook.php';
+$mode=$argv[1]??'start';
+if ($mode==='demo') {
+    $body=file_get_contents('demo.json');
+    $signature=hash_hmac('sha256',$body,'demo');
+    $root=sys_get_temp_dir().'/bot-'.bin2hex(random_bytes(12));
+    mkdir($root,0700);
+    $sent=[];
+    $send=function($id,$text,$key) use (&$sent) {
+        if (!AGENT && reply($text)!=='Pong!') throw new RuntimeException('Wrong reply');
+        $sent[]=[$id,$text,strlen($key)];
+    };
+    $codes=[];
+    foreach ([$body.' ',$body,$body] as $raw) $codes[]=receive($raw,$signature,null,false,'demo','demo',$root,$send);
+    foreach (glob($root.'/*') as $file) unlink($file);
+    rmdir($root);
+    if ($codes!==[401,200,200] || $sent!==[['123','/ping',64]]) throw new RuntimeException('Demo failed');
+    echo "PHP SDK: signature verified, tampering rejected, 2 deliveries, 1 simulated reply\n";
+    exit;
+}
+if (!in_array($mode,['dev','doctor','start'],true)) exit(1);
+try { configure($mode!=='start'); }
+catch (Throwable) { fwrite(STDERR,"Check region, connection ID and credentials\n"); exit(1); }
+if ($mode==='doctor') { echo "Configuration ready\n"; exit; }
+putenv('POLYMORFA_DEV='.($mode==='dev'?'1':'0'));
+passthru(escapeshellarg(PHP_BINARY).' -S 127.0.0.1:3000 -t public public/index.php',$code);
+exit($code);

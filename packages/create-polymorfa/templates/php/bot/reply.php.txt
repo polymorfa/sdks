@@ -1,0 +1,10 @@
+<?php
+declare(strict_types=1);
+const AGENT=false;
+function reply(string $text): string {
+    return match(strtolower(trim($text))) {
+        '/ping'=>'Pong!',
+        '/help'=>'Send /ping to test the bot.',
+        default=>'Hi! Send /help for commands.'
+    };
+}

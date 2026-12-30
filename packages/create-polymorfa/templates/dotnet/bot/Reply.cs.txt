@@ -1,0 +1,11 @@
+static class Reply
+{
+    public static bool Agent => false;
+    public static Task<string> Generate(string text, CancellationToken ct) =>
+        Task.FromResult(text.Trim().ToLowerInvariant() switch
+        {
+            "/ping" => "Pong!",
+            "/help" => "Send /ping to test the bot.",
+            _ => "Hi! Send /help for commands."
+        });
+}

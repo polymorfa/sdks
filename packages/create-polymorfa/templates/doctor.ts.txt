@@ -1,0 +1,24 @@
+import { configuration } from "../lib/config";
+import { health } from "../lib/polymorfa";
+
+async function doctor() {
+  const production = process.argv.includes("--production");
+  const config = configuration({ ...process.env, NODE_ENV: production ? "production" : "development" });
+  console.log(production ? "Production webhook" : "Local development");
+  let missing = 0;
+  for (const [name, set] of Object.entries(config.checks)) {
+    const fallback = config.memory && name.startsWith("UPSTASH_")
+      ? "in memory"
+      : config.local && name === "POLYMORFA_WEBHOOK_SECRET" ? "use polymorfa listen" : undefined;
+    console.log(name, set ? "set" : fallback ?? "missing or invalid");
+    if (!set && !fallback) missing++;
+  }
+  if (process.argv.includes("--live") && config.messaging) {
+    const status = await health(config.messaging);
+    console.log(status);
+    if (status !== "Profile reachable") missing++;
+  }
+  if (missing) process.exitCode = 1;
+  else console.log("Configuration ready. Run the server and send a test message.");
+}
+void doctor();

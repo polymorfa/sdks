@@ -1,0 +1,217 @@
+package main
+
+import (
+	"context"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"github.com/joho/godotenv"
+	sdk "github.com/polymorfa/sdks/packages/go"
+	"io"
+	"log"
+	"net/http"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strconv"
+	"strings"
+	"time"
+)
+
+type Event struct {
+	ID, Connection, Event string
+	Payload               struct {
+		Type, Text          string
+		FromMe, Unavailable bool
+		IsGroup             *bool
+		Conversation        struct {
+			ID     string
+			Sender any
+		}
+	}
+}
+
+var localPattern = regexp.MustCompile("^t=([0-9]{1,12}),v1=([a-f0-9]{64})$")
+var idPattern = regexp.MustCompile("^[1-9][0-9]{0,18}$")
+
+func verified(body []byte, header http.Header, secret string, dev bool) bool {
+	if local := header.Get("Polymorfa-Local-Signature"); local != "" {
+		match := localPattern.FindStringSubmatch(local)
+		if !dev || match == nil {
+			return false
+		}
+		t, _ := strconv.ParseInt(match[1], 10, 64)
+		diff := time.Now().Unix() - t
+		file, err := os.ReadFile("local-forwarding.secret")
+		return err == nil && diff >= -300 && diff <= 300 && sdk.VerifyWebhookSignature(append([]byte(match[1]+"."), body...), match[2], strings.TrimSpace(string(file)))
+	}
+	return secret != "" && sdk.VerifyWebhookSignature(body, header.Get("X-Webhook-Signature"), secret)
+}
+
+type App struct {
+	connection, secret, root string
+	dev                      bool
+	send                     func(context.Context, string, string, string) error
+}
+
+func (a App) receive(ctx context.Context, body []byte, h http.Header) int {
+	if !verified(body, h, a.secret, a.dev) {
+		return 401
+	}
+	var envelope struct {
+		Event
+		Object  string
+		Version int
+		Events  []Event
+	}
+	if json.Unmarshal(body, &envelope) != nil {
+		return 400
+	}
+	events := []Event{envelope.Event}
+	if envelope.Object == "event_batch" {
+		events = envelope.Events
+		if envelope.Version != 1 || len(events) == 0 || len(events) > 100 {
+			return 400
+		}
+	}
+	for _, e := range events {
+		if e.ID == "" || e.Event == "" || e.Connection == "" {
+			return 400
+		}
+		p := e.Payload
+		if e.Event != "message.received" || e.Connection != a.connection || p.Type != "text" || p.FromMe || p.Unavailable || (p.IsGroup != nil && *p.IsGroup) || (p.IsGroup == nil && p.Conversation.Sender != nil) {
+			continue
+		}
+		if !idPattern.MatchString(p.Conversation.ID) || strings.TrimSpace(p.Text) == "" || len([]rune(p.Text)) > 16000 {
+			return 400
+		}
+		key := fmt.Sprintf("%x", sha256.Sum256([]byte(a.connection+"\n"+e.ID)))
+		path := filepath.Join(a.root, key)
+		f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+		if errors.Is(err, os.ErrExist) {
+			existing, _ := os.ReadFile(path)
+			if string(existing) == "sent" {
+				continue
+			}
+			return 409
+		}
+		if err != nil {
+			return 503
+		}
+		f.Close()
+		if err = a.send(ctx, p.Conversation.ID, p.Text, key); err != nil {
+			return 503
+		}
+		if os.WriteFile(path, []byte("sent"), 0600) != nil {
+			return 503
+		}
+	}
+	return 200
+}
+func demo() {
+	body, err := os.ReadFile("demo.json")
+	if err != nil {
+		log.Fatal(err)
+	}
+	root, err := os.MkdirTemp("", "demo")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer os.RemoveAll(root)
+	mac := hmac.New(sha256.New, []byte("demo"))
+	mac.Write(body)
+	h := http.Header{}
+	h.Set("X-Webhook-Signature", hex.EncodeToString(mac.Sum(nil)))
+	sends := 0
+	a := App{"demo", "demo", root, false, func(_ context.Context, id, text, key string) error {
+		if id != "123" || text != "/ping" || len(key) != 64 {
+			panic("wrong message")
+		}
+		if !agent {
+			answer, err := reply(context.Background(), text)
+			if err != nil || answer != "Pong!" {
+				panic("wrong reply")
+			}
+		}
+		sends++
+		return nil
+	}}
+	ctx := context.Background()
+	if a.receive(ctx, append(body, ' '), h) != 401 || a.receive(ctx, body, h) != 200 || a.receive(ctx, body, h) != 200 || sends != 1 {
+		log.Fatal("Demo failed")
+	}
+	fmt.Println("Go SDK: signature verified, tampering rejected, 2 deliveries, 1 simulated reply")
+}
+func main() {
+	mode := "start"
+	if len(os.Args) > 1 {
+		mode = os.Args[1]
+	}
+	if mode == "demo" {
+		demo()
+		return
+	}
+	if mode == "dev" || mode == "doctor" {
+		_ = godotenv.Load(".env.local")
+	}
+	required := []string{"POLYMORFA_API_KEY", "POLYMORFA_CONNECTION_ID", "POLYMORFA_REGION"}
+	if agent {
+		required = append(required, "OPENAI_API_KEY")
+	}
+	if mode == "start" {
+		required = append(required, "POLYMORFA_WEBHOOK_SECRET")
+	}
+	for _, k := range required {
+		if strings.TrimSpace(os.Getenv(k)) == "" {
+			log.Fatal("Missing ", k)
+		}
+	}
+	region := os.Getenv("POLYMORFA_REGION")
+	if region != "eu" && region != "br" {
+		log.Fatal("Invalid region")
+	}
+	key := os.Getenv("POLYMORFA_API_KEY")
+	kind := sdk.TeamAPIKey
+	if strings.HasPrefix(key, "pmfa_pt_") {
+		kind = sdk.ProjectToken
+	}
+	client, err := sdk.NewMessagingClient(sdk.Config{Credential: sdk.Credential{Kind: kind, Value: key}, Region: sdk.MessagingRegion(region)})
+	if err != nil {
+		log.Fatal("Invalid messaging configuration")
+	}
+	if mode == "doctor" {
+		fmt.Println("Configuration ready")
+		return
+	}
+	if mode != "dev" && mode != "start" {
+		log.Fatal("Use dev, start, doctor or demo")
+	}
+	connection := os.Getenv("POLYMORFA_CONNECTION_ID")
+	if err = os.MkdirAll(".receipts", 0700); err != nil {
+		log.Fatal(err)
+	}
+	app := App{connection, os.Getenv("POLYMORFA_WEBHOOK_SECRET"), ".receipts", mode == "dev", func(ctx context.Context, id, text, k string) error {
+		answer, err := reply(ctx, text)
+		if err != nil {
+			return err
+		}
+		_, err = client.Messages().Send(ctx, connection, sdk.SendMessageRequest{Conversation: sdk.ConversationReference{ID: id}, Content: sdk.MessageContent{Text: &answer}}, sdk.RequestOptions{IdempotencyKey: k})
+		return err
+	}}
+	http.HandleFunc("POST /api/webhooks/polymorfa", func(w http.ResponseWriter, r *http.Request) {
+		b, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 2<<20))
+		if err != nil {
+			w.WriteHeader(413)
+			return
+		}
+		ctx, cancel := context.WithTimeout(r.Context(), 25*time.Second)
+		defer cancel()
+		w.WriteHeader(app.receive(ctx, b, r.Header))
+	})
+	log.Println("Listening on http://127.0.0.1:3000")
+	server := http.Server{Addr: "127.0.0.1:3000", ReadTimeout: 10 * time.Second, WriteTimeout: 30 * time.Second}
+	log.Fatal(server.ListenAndServe())
+}

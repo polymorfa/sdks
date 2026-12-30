@@ -1,0 +1,9 @@
+pub const AGENT: bool = false;
+pub async fn reply(text: &str) -> Result<String, super::Error> {
+    Ok(match text.trim().to_lowercase().as_str() {
+        "/ping" => "Pong!",
+        "/help" => "Send /ping to test the bot.",
+        _ => "Hi! Send /help for commands.",
+    }
+    .into())
+}

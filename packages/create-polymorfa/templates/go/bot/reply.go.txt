@@ -1,0 +1,19 @@
+package main
+
+import (
+	"context"
+	"strings"
+)
+
+const agent = false
+
+func reply(_ context.Context, text string) (string, error) {
+	switch strings.ToLower(strings.TrimSpace(text)) {
+	case "/ping":
+		return "Pong!", nil
+	case "/help":
+		return "Send /ping to test the bot.", nil
+	default:
+		return "Hi! Send /help for commands.", nil
+	}
+}
