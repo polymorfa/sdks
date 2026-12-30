@@ -191,8 +191,7 @@ export function callsHttpError(
 ): CallsApiError {
   if (status === 409 && code === "call_claimed")
     return new CallClaimedError(message);
-  if (status === 403 && code === "calls_disabled")
-    return new CallsDisabledError(message);
+  if (code === "calls_disabled") return new CallsDisabledError(message, status);
   return new CallsApiError(status, code ?? `http_${status}`, message);
 }
 

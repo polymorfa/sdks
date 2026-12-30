@@ -33,6 +33,10 @@ Pay-As-You-Go.
 ### Other changes
 
 - Every SDK recognizes the `testing_connection_limit` error code.
+- `@polymorfa/sdk/calls` and `@polymorfa/ui-kit`: a call that is refused because
+  calling is turned off for the Connection throws `CallsDisabledError` whatever
+  the HTTP status is. `error.status` is the status the API sent. Before, only a
+  `403` was recognized.
 
 ## 0.3.0
 

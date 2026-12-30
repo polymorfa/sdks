@@ -11,13 +11,19 @@ describe("callsHttpError", () => {
     expect(callsHttpError(409, "call_claimed", "Claimed")).toBeInstanceOf(
       CallClaimedError,
     );
-    const disabled = callsHttpError(403, "calls_disabled", "Calling is off");
-    expect(disabled).toBeInstanceOf(CallsDisabledError);
-    expect(disabled).toMatchObject({
-      status: 403,
-      code: "calls_disabled",
-      message: "Calling is off",
-    });
+    for (const status of [400, 403]) {
+      const disabled = callsHttpError(
+        status,
+        "calls_disabled",
+        "Calling is off",
+      );
+      expect(disabled).toBeInstanceOf(CallsDisabledError);
+      expect(disabled).toMatchObject({
+        status,
+        code: "calls_disabled",
+        message: "Calling is off",
+      });
+    }
     expect(new CallsDisabledError().message).toBe(
       "Calling is turned off for this number.",
     );
