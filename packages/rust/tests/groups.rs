@@ -193,6 +193,16 @@ async fn group_membership_and_settings_native_wire_contracts() {
     );
     wire_messaging!(
         client,
+        "GET",
+        "/messaging/s/groups/group/picture",
+        None,
+        json!({"success":true,"data":{"url":"https://pps.whatsapp.net/v/group.jpg"}}),
+        client
+            .groups()
+            .get_picture("s", "group", RequestOptions::default())
+    );
+    wire_messaging!(
+        client,
         "PUT",
         "/messaging/s/groups/group/picture",
         Some(json!({"base64":"AAAA"})),

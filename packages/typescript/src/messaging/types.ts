@@ -806,6 +806,7 @@ export interface BusinessProfile extends ConversationIdentity {
   readonly description: string;
   readonly websites: readonly string[];
   readonly coverPhotoId: string;
+  readonly coverPhotoUrl?: string;
   readonly categories: readonly BusinessProfileCategory[];
   readonly options: Readonly<Record<string, string>>;
   readonly hoursTimeZone: string;
@@ -1401,6 +1402,7 @@ export type CheckContactsResponse = SuccessEnvelope<
 >;
 export type GetContactResponse = SuccessEnvelope<Contact>;
 export type GetContactPictureResponse = SuccessEnvelope<ContactProfilePicture>;
+export type GetGroupPictureResponse = SuccessEnvelope<ContactProfilePicture>;
 export type GetBlocklistResponse = SuccessEnvelope<ContactBlocklist>;
 export type GetUserInfoResponse = SuccessEnvelope<ContactUserInfo>;
 /**

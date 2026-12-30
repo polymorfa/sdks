@@ -36,6 +36,7 @@ internal static class ResourceTests
         await Messaging("POST", "/messaging/s/groups/g/participants/remove", "{\"participants\":[\"u\"]}", Success, async c => True((await c.Groups.RemoveParticipantsAsync("s", "g", new(["u"]))).Data.Success));
         await Messaging("POST", "/messaging/s/groups/g/admin/promote", "{\"participants\":[\"u\"]}", Success, async c => True((await c.Groups.PromoteParticipantsAsync("s", "g", new(["u"]))).Data.Success));
         await Messaging("POST", "/messaging/s/groups/g/admin/demote", "{\"participants\":[\"u\"]}", Success, async c => True((await c.Groups.DemoteParticipantsAsync("s", "g", new(["u"]))).Data.Success));
+        await Messaging("GET", "/messaging/s/groups/g/picture", null, "{\"success\":true,\"data\":{\"url\":\"https://pps.whatsapp.net/v/group.jpg\"}}", async c => Equal((await c.Groups.GetPictureAsync("s", "g")).Data.Data.Url, "https://pps.whatsapp.net/v/group.jpg"));
         await Messaging("PUT", "/messaging/s/groups/g/picture", "{\"url\":\"https://example.invalid/picture\"}", Success, async c => True((await c.Groups.SetPictureAsync("s", "g", new(Url: "https://example.invalid/picture"))).Data.Success));
         await Messaging("PUT", "/messaging/s/groups/g/settings/info-edit", "{\"adminsOnly\":true}", Success, async c => True((await c.Groups.SetInfoEditingAsync("s", "g", new(true))).Data.Success));
         await Messaging("PUT", "/messaging/s/groups/g/settings/messages", "{\"adminsOnly\":false}", Success, async c => True((await c.Groups.SetMessagingAsync("s", "g", new(false))).Data.Success));

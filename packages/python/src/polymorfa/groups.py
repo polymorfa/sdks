@@ -8,6 +8,7 @@ from .campaign_contract_response import acknowledged
 from .messaging import O, Resource, segment
 from .models import (
     AdminOnly,
+    ContactPicture,
     Envelope,
     Group,
     GroupCapabilities,
@@ -171,6 +172,13 @@ class Groups(Resource):
     ) -> ApiResponse[Success]:
         return await self._request(
             "POST", group_path(connection, group_id) + "/admin/demote", body=body, options=options
+        )
+
+    async def get_picture(
+        self, connection: str, group_id: str, *, options: RequestOptions = O
+    ) -> ApiResponse[Envelope[ContactPicture]]:
+        return await self._request(
+            "GET", group_path(connection, group_id) + "/picture", options=options
         )
 
     async def set_picture(

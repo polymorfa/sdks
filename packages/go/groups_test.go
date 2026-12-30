@@ -54,6 +54,9 @@ var groupFixtures = []operationFixture{
 	{"MessagingClient.Groups.DemoteParticipants", "POST", "/messaging/s/groups/g/admin/demote", "", `{"participants":["u"]}`, `{"success":true}`, "success", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.Groups().DemoteParticipants(ctx, "s", "g", GroupParticipantsRequest{[]string{"u"}}))
 	}},
+	{"MessagingClient.Groups.GetPicture", "GET", "/messaging/s/groups/g/picture", "", "", `{"success":true,"data":{"url":"https://pps.whatsapp.net/v/group.jpg"}}`, "data.url", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
+		return wireData(m.Groups().GetPicture(ctx, "s", "g"))
+	}},
 	{"MessagingClient.Groups.SetPicture", "PUT", "/messaging/s/groups/g/picture", "", `{"url":"https://example.com/picture"}`, `{"success":true}`, "success", func(ctx context.Context, m *MessagingClient, o *TeamClient, p *ProjectClient) (any, error) {
 		return wireData(m.Groups().SetPicture(ctx, "s", "g", PictureRequest{URL: "https://example.com/picture"}))
 	}},

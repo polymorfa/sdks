@@ -8,6 +8,7 @@ import type {
   GetGroupInviteCodeResponse,
   GetGroupJoinInfoResponse,
   GetGroupParticipantsResponse,
+  GetGroupPictureResponse,
   GetGroupResponse,
   GetGroupCapabilitiesResponse,
   GroupAdminOnlySettingRequest,
@@ -206,6 +207,14 @@ export class GroupsResource {
     options: RequestOptions = {},
   ): Promise<ApiResponse<SuccessResponse>> {
     return this.adminAction(connection, groupId, "demote", body, options);
+  }
+
+  getPicture(
+    connection: string,
+    groupId: string,
+    options: RequestOptions = {},
+  ): Promise<ApiResponse<GetGroupPictureResponse>> {
+    return this.get(`${groupPath(connection, groupId)}/picture`, options);
   }
 
   setPicture(

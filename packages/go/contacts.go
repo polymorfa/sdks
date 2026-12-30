@@ -55,6 +55,7 @@ type BusinessProfile struct {
 	Description   string                    `json:"description"`
 	Websites      []string                  `json:"websites"`
 	CoverPhotoID  string                    `json:"coverPhotoId"`
+	CoverPhotoURL string                    `json:"coverPhotoUrl,omitempty"`
 	Categories    []BusinessProfileCategory `json:"categories"`
 	Options       map[string]string         `json:"options"`
 	HoursTimeZone string                    `json:"hoursTimeZone"`

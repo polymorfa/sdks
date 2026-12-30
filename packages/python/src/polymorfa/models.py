@@ -295,6 +295,7 @@ class BusinessProfile(TypedDict):
     description: str
     websites: list[str]
     coverPhotoId: str
+    coverPhotoUrl: NotRequired[str]
     categories: list[BusinessCategory]
     options: dict[str, str]
     hoursTimeZone: str
