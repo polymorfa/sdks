@@ -125,6 +125,12 @@ final class Groups extends Resource
         /** @var ApiResponse<Success> */
         return $this->request('POST', $this->path($connection, $groupId).'/admin/demote', $body, options:$options);
     }
+    /** @return ApiResponse<array{success:true,data:array{url:string}}> */
+    public function getPicture(string $connection, string $groupId, ?RequestOptions $options = null): ApiResponse
+    {
+        /** @var ApiResponse<array{success:true,data:array{url:string}}> */
+        return $this->request('GET', $this->path($connection, $groupId).'/picture', options:$options);
+    }
     /** @param array{url?:string,base64?:string} $body
      * @return ApiResponse<Success> */
     public function setPicture(string $connection, string $groupId, array $body, ?RequestOptions $options = null): ApiResponse

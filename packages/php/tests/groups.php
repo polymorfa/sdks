@@ -26,6 +26,7 @@ $cases = [
  ['POST','/group_1/participants/remove',['participants' => ['user_1']],$ok,fn ($g) => $g->removeParticipants('support', 'group_1', ['participants' => ['user_1']])],
  ['POST','/group_1/admin/promote',['participants' => ['user_1']],$ok,fn ($g) => $g->promoteParticipants('support', 'group_1', ['participants' => ['user_1']])],
  ['POST','/group_1/admin/demote',['participants' => ['user_1']],$ok,fn ($g) => $g->demoteParticipants('support', 'group_1', ['participants' => ['user_1']])],
+ ['GET','/group_1/picture',null,$env(['url' => 'https://pps.whatsapp.net/v/group.jpg']),fn ($g) => $g->getPicture('support', 'group_1')],
  ['PUT','/group_1/picture',['base64' => 'aGVsbG8='],$ok,fn ($g) => $g->setPicture('support', 'group_1', ['base64' => 'aGVsbG8='])],
  ['PUT','/group_1/settings/info-edit',['adminsOnly' => true],$ok,fn ($g) => $g->setInfoEditing('support', 'group_1', ['adminsOnly' => true])],
  ['PUT','/group_1/settings/messages',['adminsOnly' => true],$ok,fn ($g) => $g->setMessaging('support', 'group_1', ['adminsOnly' => true])],

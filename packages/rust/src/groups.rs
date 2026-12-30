@@ -348,6 +348,16 @@ impl Groups<'_> {
         self.mutate(connection, id, "admin/demote", body, options)
             .await
     }
+    pub async fn get_picture(
+        &self,
+        connection: &str,
+        id: &str,
+        options: RequestOptions,
+    ) -> Result<ApiResponse<SuccessEnvelope<crate::account::ContactProfilePicture>>> {
+        self.0
+            .get(&format!("{}/picture", path(connection, id)), options)
+            .await
+    }
     pub async fn set_picture(
         &self,
         connection: &str,

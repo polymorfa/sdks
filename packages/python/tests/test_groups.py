@@ -122,6 +122,13 @@ CASES = [
         lambda g: g.demote_participants("support", "group_1", {"participants": ["user_1"]}),
     ),
     (
+        "GET",
+        "/group_1/picture",
+        None,
+        {"success": True, "data": {"url": "https://pps.whatsapp.net/v/group.jpg"}},
+        lambda g: g.get_picture("support", "group_1"),
+    ),
+    (
         "PUT",
         "/group_1/picture",
         {"base64": "aGVsbG8="},

@@ -79,6 +79,8 @@ pub struct BusinessProfile {
     pub description: String,
     pub websites: Vec<String>,
     pub cover_photo_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cover_photo_url: Option<String>,
     pub categories: Vec<BusinessProfileCategory>,
     pub options: BTreeMap<String, String>,
     pub hours_time_zone: String,

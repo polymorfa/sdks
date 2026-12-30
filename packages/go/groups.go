@@ -112,6 +112,9 @@ func (r *Groups) PromoteParticipants(ctx context.Context, s, id string, b GroupP
 func (r *Groups) DemoteParticipants(ctx context.Context, s, id string, b GroupParticipantsRequest, o ...RequestOptions) (Response[Success], error) {
 	return request[Success](ctx, r.t, "POST", groupPath(s, id)+"/admin/demote", nil, b, options(o))
 }
+func (r *Groups) GetPicture(ctx context.Context, s, id string, o ...RequestOptions) (Response[Envelope[ContactPicture]], error) {
+	return request[Envelope[ContactPicture]](ctx, r.t, "GET", groupPath(s, id)+"/picture", nil, nil, options(o))
+}
 func (r *Groups) SetPicture(ctx context.Context, s, id string, b PictureRequest, o ...RequestOptions) (Response[Success], error) {
 	return request[Success](ctx, r.t, "PUT", groupPath(s, id)+"/picture", nil, b, options(o))
 }
