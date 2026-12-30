@@ -1,8 +1,7 @@
 //! Platform webhook management and delivery evidence for immutable owner scopes.
 use crate::{
     models::{
-        DataEnvelope, EncodedEventPayload, EventReplayReceipt, IdempotencyReceipt, Query,
-        QueryPrimitive, QueryValue,
+        DataEnvelope, EventReplayReceipt, IdempotencyReceipt, Query, QueryPrimitive, QueryValue,
     },
     pagination::CursorPage,
     transport::{configuration, encode, HttpTransport},
@@ -113,15 +112,8 @@ pub struct RotateWebhookSecretRequest {
     pub overlap_seconds: Option<u32>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(untagged)]
+#[serde(untagged, deny_unknown_fields)]
 pub enum TestWebhookRequest {
-    Custom {
-        body: EncodedEventPayload,
-        #[serde(rename = "connectionId")]
-        connection_id: String,
-        #[serde(rename = "eventType", skip_serializing_if = "Option::is_none")]
-        event_type: Option<String>,
-    },
     Fixture {
         #[serde(rename = "eventType", skip_serializing_if = "Option::is_none")]
         event_type: Option<String>,
@@ -242,9 +234,6 @@ impl PlatformWebhooks<'_> {
         body: &TestWebhookRequest,
         options: RequestOptions,
     ) -> Result<ApiResponse<EventReplayReceipt>> {
-        if self.prefix == "/platform" && matches!(body, TestWebhookRequest::Custom { .. }) {
-            return Err(configuration("team webhook test: custom body unavailable"));
-        }
         request(
             self.http,
             Method::POST,

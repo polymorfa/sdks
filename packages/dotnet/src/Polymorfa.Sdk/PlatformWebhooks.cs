@@ -13,8 +13,8 @@ public sealed record CreatePlatformWebhookInput(string Url, IReadOnlyList<string
 public sealed record UpdatePlatformWebhookInput(string? Url = null, IReadOnlyList<string>? EventTypes = null, bool? Enabled = null, string? Format = null, WebhookRetryPolicy? RetryPolicy = null, IReadOnlyList<WebhookHeaderInput>? Headers = null, WebhookBatchingInput? Batching = null, int? PhoneOfflineStartDay = null);
 public sealed record ListPlatformWebhooksParameters(string? EventType = null, bool? Enabled = null, int? Limit = null, string? Cursor = null);
 public sealed record RotateWebhookSecretInput(int? OverlapSeconds = null);
-public record TestPlatformWebhookInput(string? EventType = null);
-public sealed record TestProjectWebhookPayloadInput(EncodedEventPayload Body, string ConnectionId, string? EventType = null) : TestPlatformWebhookInput(EventType);
+public sealed record TestPlatformWebhookInput(string? EventType = null);
+
 public sealed record WebhookCreationReceipt(PlatformWebhook Webhook, string? OperationId, IdempotencyReceipt Idempotency, string? Secret, bool SecretAvailable)
 {
     public override string ToString() => $"WebhookCreationReceipt {{ WebhookId = {Webhook.Id}, SecretAvailable = {SecretAvailable}, Secret = [REDACTED] }}";
@@ -36,8 +36,7 @@ public sealed record WebhookDeliveryRetryReceipt(string DeliveryId, string Attem
 public sealed class PlatformWebhooks : Resource
 {
     private readonly string prefix;
-    private readonly bool project;
-    internal PlatformWebhooks(HttpTransport http, string? projectId) : base(http) { project = projectId is not null; prefix = project ? "/platform/projects/" + E(projectId!) : "/platform"; }
+    internal PlatformWebhooks(HttpTransport http, string? projectId) : base(http) => prefix = projectId is null ? "/platform" : "/platform/projects/" + E(projectId);
     private string Path(string? id = null) => prefix + "/webhooks" + (id is null ? "" : "/" + E(id));
     private async Task<ApiResponse<T>> Unwrap<T>(HttpMethod method, string path, object? body, RequestOptions? options)
     {
@@ -51,7 +50,6 @@ public sealed class PlatformWebhooks : Resource
     public Task<ApiResponse<WebhookDeletionReceipt>> DeleteAsync(string webhookId, RequestOptions? options = null) => Unwrap<WebhookDeletionReceipt>(HttpMethod.Delete, Path(webhookId), null, (options ?? new()).WithIdempotency());
     public Task<ApiResponse<EventReplayReceipt>> TestAsync(string webhookId, TestPlatformWebhookInput? body = null, RequestOptions? options = null)
     {
-        if (!project && body is TestProjectWebhookPayloadInput) throw new PolymorfaValidationException("Team webhook tests do not accept body or connectionId.", "invalid_parameter");
         return Unwrap<EventReplayReceipt>(HttpMethod.Post, Path(webhookId) + "/tests", body ?? new(), (options ?? new()).WithIdempotency());
     }
     public Task<ApiResponse<WebhookSecretRotationReceipt>> RotateSecretAsync(string webhookId, RotateWebhookSecretInput? body = null, RequestOptions? options = null) => Unwrap<WebhookSecretRotationReceipt>(HttpMethod.Post, Path(webhookId) + "/secret-rotations", body ?? new(), (options ?? new()).WithIdempotency());

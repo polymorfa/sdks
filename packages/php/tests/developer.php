@@ -54,6 +54,9 @@ foreach (['/platform','/platform/projects/project'] as $prefix) {
         $ack = ['streamId' => 'stream','acknowledgedCursor' => 'cursor','sequence' => 4,'replayed' => true];
         $cases[] = ['POST',$prefix.'/events/stream/stream/ack',['cursor' => 'cursor','sequence' => 4],['data' => $ack],fn ($c) => $c->events->acknowledgeStream('stream', 'cursor', 4),$ack];
     }
+    $client = new Polymorfa\Client($credential);
+    $owner = $project ? $client->project('project') : $client;
+    raises(fn () => $owner->webhooks->test('webhook', ['body' => [], 'connectionId' => 'c']), Polymorfa\ValidationException::class);
     nativeCases($cases, fn ($credential, $url) => $project ? (new Polymorfa\Client($credential, baseUrl:$url))->project('project') : new Polymorfa\Client($credential, baseUrl:$url));
 }
 foreach (['01','-1','9223372036854775808','1.0'] as $offset) {

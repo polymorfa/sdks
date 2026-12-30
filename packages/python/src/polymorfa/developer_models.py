@@ -180,12 +180,6 @@ class TestWebhook(TypedDict, total=False):
     eventType: str
 
 
-class TestWebhookPayload(TypedDict):
-    eventType: NotRequired[str]
-    body: EncodedPayload
-    connectionId: str
-
-
 class WebhookCreated(TypedDict):
     webhook: Webhook
     operationId: None

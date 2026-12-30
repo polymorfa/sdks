@@ -254,9 +254,7 @@ type WebhookRotationReceipt struct {
 	Idempotency     IdempotencyReceipt    `json:"idempotency"`
 }
 type TestWebhookRequest struct {
-	EventType    string               `json:"eventType,omitempty"`
-	Body         *EncodedEventPayload `json:"body,omitempty"`
-	ConnectionID string               `json:"connectionId,omitempty"`
+	EventType string `json:"eventType,omitempty"`
 }
 type WebhookDelivery struct {
 	ID           string  `json:"id"`

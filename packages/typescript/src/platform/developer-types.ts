@@ -205,21 +205,8 @@ export interface RotateWebhookSecretInput {
 }
 export interface TeamWebhookTestInput {
   readonly eventType?: string;
-  readonly body?: never;
-  readonly connectionId?: never;
 }
-export type TestWebhookInput =
-  | {
-      readonly eventType?: string;
-      readonly body?: never;
-      readonly connectionId?: never;
-    }
-  | {
-      readonly eventType?: string;
-      readonly body: EncodedEventPayload;
-      readonly connectionId: string;
-    };
-
+export type TestWebhookInput = TeamWebhookTestInput;
 export type TestTeamWebhookInput = TeamWebhookTestInput;
 export type TestProjectWebhookInput = TestWebhookInput;
 

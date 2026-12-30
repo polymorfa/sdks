@@ -26,17 +26,15 @@ it("sends only the allowed team webhook test body", async () => {
   });
 });
 
-it("keeps project webhook test body authority separate", () => {
+it("rejects removed fields on team and project webhook test inputs", () => {
   const client = new Client({
     credential: { type: "teamApiKey", value: TEAM_API_KEY },
   });
-  const invalidTeamBody = () => {
-    client.webhooks.test("hook-1", {
-      // @ts-expect-error team webhook tests reject supplied bodies
-      body: { event: "x" },
-      // @ts-expect-error team webhook tests reject connection IDs
-      connectionId: "session-1",
-    });
+  const invalidTests = () => {
+    // @ts-expect-error webhook tests reject supplied bodies
+    client.webhooks.test("hook-1", { body: { event: "x" } });
+    // @ts-expect-error webhook tests reject Connection IDs
+    client.project("project").webhooks.test("hook-1", { connectionId: "c" });
   };
-  expect(invalidTeamBody).toBeTypeOf("function");
+  expect(invalidTests).toBeTypeOf("function");
 });
