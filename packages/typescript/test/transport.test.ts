@@ -4,6 +4,7 @@ import {
   PolymorfaAuthenticationError,
   PolymorfaCancelledError,
   PolymorfaConfigurationError,
+  PolymorfaConflictError,
   PolymorfaConnectionError,
   PolymorfaRateLimitError,
   PolymorfaServerError,
@@ -544,6 +545,49 @@ describe("HttpTransport", () => {
     await expect(
       transport.request({ method: "GET", path: "https://example.com/steal" }),
     ).rejects.toBeInstanceOf(PolymorfaValidationError);
+  });
+
+  it("retries 409 only when the response carries Retry-After", async () => {
+    const withHeader = await serverFor((_request, index) =>
+      index === 0
+        ? {
+            status: 409,
+            headers: { "retry-after": "0" },
+            body: '{"error":{"code":"idempotency_in_progress","message":"in progress"}}',
+          }
+        : { body: '{"ok":true}' },
+    );
+    const ok = await makeTransport(withHeader.url, {
+      maxNetworkRetries: 1,
+      sleep: async () => undefined,
+    }).request<{ ok: boolean }>({
+      method: "POST",
+      path: "/messaging/s/messages/send",
+      body: { text: "hi" },
+      idempotencyKey: "k-409-retry",
+    });
+    expect(ok.data).toEqual({ ok: true });
+    expect(ok.metadata.attempts).toBe(2);
+    expect(withHeader.requests).toHaveLength(2);
+
+    const withoutHeader = await serverFor(() => ({
+      status: 409,
+      body: '{"error":{"code":"idempotency_replay_unavailable","message":"not available"}}',
+    }));
+    const error = await makeTransport(withoutHeader.url, {
+      maxNetworkRetries: 2,
+      sleep: async () => undefined,
+    })
+      .request({
+        method: "POST",
+        path: "/messaging/s/messages/send",
+        body: { text: "hi" },
+        idempotencyKey: "k-409-terminal",
+      })
+      .catch((caught) => caught);
+    expect(error).toBeInstanceOf(PolymorfaConflictError);
+    expect(error.metadata.attempts).toBe(1);
+    expect(withoutHeader.requests).toHaveLength(1);
   });
 
   it("maps unreachable hosts to a connection error", async () => {

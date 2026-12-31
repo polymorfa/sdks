@@ -663,7 +663,7 @@ impl HttpTransport {
             {
                 if eligible
                     && attempt <= retries
-                    && retryable(metadata.status)
+                    && retryable(metadata.status, response.headers())
                     && metadata.operation_id.is_none()
                     && response
                         .headers()
@@ -924,8 +924,13 @@ fn validate_download_target(url: &Url) -> Result<()> {
     }
     Ok(())
 }
-fn retryable(status: u16) -> bool {
-    matches!(status, 408 | 409 | 429 | 500..=599)
+fn retryable(status: u16, headers: &HeaderMap) -> bool {
+    matches!(status, 408 | 429 | 500..=599)
+        || (status == 409
+            && headers
+                .get("retry-after")
+                .and_then(|v| v.to_str().ok())
+                .is_some_and(|v| !v.trim().is_empty()))
 }
 fn delay(headers: Option<&HeaderMap>, attempt: u32) -> Duration {
     if let Some(value) = headers

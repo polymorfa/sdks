@@ -74,7 +74,22 @@ try {
         $records = json_decode($control->get('/__state')->getBody()->getContents(), true, flags:JSON_THROW_ON_ERROR);
         check(count($records) === 2, 'Established '.$operation.' retry retained');
     }
-    echo "PASS 54 unledgered submissions and established send/GET retry controls\n";
+    // 409 retries only when Retry-After is present.
+    $control->get('/__reset');
+    $client->messages->send('s', ['conversation' => ['phoneNumber' => '+15550001111'], 'content' => ['text' => 'fixture']], new Polymorfa\RequestOptions(maxNetworkRetries:2, idempotencyKey:'k-409-retry', headers:['x-outcome' => '409', 'x-control' => 'yes']));
+    $records = json_decode($control->get('/__state')->getBody()->getContents(), true, flags:JSON_THROW_ON_ERROR);
+    check(count($records) === 2, '409 with Retry-After retries once; got '.count($records));
+
+    $control->get('/__reset');
+    $conflictError = null;
+    try {
+        $client->messages->send('s', ['conversation' => ['phoneNumber' => '+15550001111'], 'content' => ['text' => 'fixture']], new Polymorfa\RequestOptions(maxNetworkRetries:2, idempotencyKey:'k-409-terminal', headers:['x-outcome' => '409', 'x-no-retry-after' => 'yes']));
+    } catch (Polymorfa\ConflictException $failure) {
+        $conflictError = $failure;
+    }
+    $records = json_decode($control->get('/__state')->getBody()->getContents(), true, flags:JSON_THROW_ON_ERROR);
+    check($conflictError !== null && count($records) === 1 && $conflictError->metadata->attempts === 1, '409 without Retry-After must not retry; got '.count($records));
+    echo "PASS 54 unledgered submissions and established send/GET/409 retry controls\n";
 } finally {
     proc_terminate($process);
     foreach ($pipes as $pipe) {

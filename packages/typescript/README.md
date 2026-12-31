@@ -240,8 +240,9 @@ Error messages and details never contain your credential.
 
 ## Retries and idempotency
 
-The SDK retries connection failures, timeouts and 408, 409, 429 and 5xx
-responses with a growing delay, and follows `Retry-After`. It retries:
+The SDK retries connection failures, timeouts, 408, 429, and 5xx responses,
+and 409 responses that carry a `Retry-After` header, with a growing delay, and
+follows `Retry-After`. It retries:
 
 - every read
 - a write that has an idempotency key

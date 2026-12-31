@@ -1,7 +1,7 @@
 import type { HttpMethod } from "./types.js";
 
 const SAFE_METHODS = new Set<HttpMethod>(["GET", "HEAD", "OPTIONS"]);
-const RETRYABLE_STATUSES = new Set([408, 409, 429]);
+const RETRYABLE_STATUSES = new Set([408, 429]);
 
 export function canRetryRequest(
   method: HttpMethod,
@@ -13,7 +13,18 @@ export function canRetryRequest(
   );
 }
 
-export function isRetryableStatus(status: number): boolean {
+export function isRetryableStatus(
+  status: number,
+  response?: Response,
+): boolean {
+  if (status === 409) {
+    const retryAfter = response?.headers.get("retry-after");
+    return (
+      retryAfter !== null &&
+      retryAfter !== undefined &&
+      retryAfter.trim().length > 0
+    );
+  }
   return RETRYABLE_STATUSES.has(status) || status >= 500;
 }
 

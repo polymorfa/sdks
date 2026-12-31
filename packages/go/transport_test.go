@@ -588,6 +588,57 @@ func TestRetryResponseBodyReadPreservesSafeWriteIdentity(t *testing.T) {
 		})
 	}
 }
+func TestConflict409RetriesOnlyWithRetryAfter(t *testing.T) {
+	withAttempts := 0
+	sWith := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		withAttempts++
+		w.Header().Set("Content-Type", "application/json")
+		if withAttempts == 1 {
+			w.Header().Set("Retry-After", "0")
+			w.WriteHeader(http.StatusConflict)
+			w.Write([]byte(`{"error":{"code":"idempotency_in_progress","message":"in progress"}}`))
+			return
+		}
+		w.Write([]byte(`{"data":{"ok":true}}`))
+	}))
+	defer sWith.Close()
+	cfg := teamConfig(sWith.URL)
+	retries := 2
+	cfg.MaxNetworkRetries = &retries
+	m, _ := NewMessagingClient(cfg)
+	r, err := m.Raw(context.Background(), RawRequest{
+		Method:  "POST",
+		Path:    "/messaging/s/messages/send",
+		Body:    map[string]any{"text": "hi"},
+		Options: RequestOptions{IdempotencyKey: "k-409-retry"},
+	})
+	if err != nil || withAttempts != 2 || r.Metadata.Attempts != 2 {
+		t.Fatalf("expected 409 with Retry-After to retry once: err=%v attempts=%d md=%+v", err, withAttempts, r.Metadata)
+	}
+
+	withoutAttempts := 0
+	sWithout := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		withoutAttempts++
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusConflict)
+		w.Write([]byte(`{"error":{"code":"idempotency_replay_unavailable","message":"not available"}}`))
+	}))
+	defer sWithout.Close()
+	cfg2 := teamConfig(sWithout.URL)
+	cfg2.MaxNetworkRetries = &retries
+	m2, _ := NewMessagingClient(cfg2)
+	_, err = m2.Raw(context.Background(), RawRequest{
+		Method:  "POST",
+		Path:    "/messaging/s/messages/send",
+		Body:    map[string]any{"text": "hi"},
+		Options: RequestOptions{IdempotencyKey: "k-409-terminal"},
+	})
+	var ce *Error
+	if !errors.As(err, &ce) || ce.Kind != ConflictError || withoutAttempts != 1 || ce.Metadata.Attempts != 1 {
+		t.Fatalf("expected 409 without Retry-After not to retry: err=%v attempts=%d", err, withoutAttempts)
+	}
+}
+
 func TestMalformedJSONKeepsProtocolClassification(t *testing.T) {
 	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")

@@ -13,7 +13,7 @@ internal static class UnledgeredRetryTests
         private readonly Task serving;
         public readonly ConcurrentQueue<(string Path, Dictionary<string, string> Headers, int Length)> Requests = new();
         public Uri Url { get; }
-        public Peer(int status, bool control = false)
+        public Peer(int status, bool control = false, bool includeRetryAfter = true)
         {
             listener.Start(); Url = new Uri($"http://127.0.0.1:{((IPEndPoint)listener.LocalEndpoint).Port}");
             serving = Task.Run(async () =>
@@ -38,7 +38,8 @@ internal static class UnledgeredRetryTests
                         if (status == 0) continue; // Disconnect after the complete effect-bearing request.
                         var actual = control && Requests.Count > 1 ? 200 : status;
                         var json = actual == 200 ? "{\"success\":true,\"data\":{\"id\":\"message\",\"status\":\"sent\"}}" : "{\"error\":{\"code\":\"fixture_failure\",\"message\":\"unknown outcome\"}}";
-                        await stream.WriteAsync(Encoding.ASCII.GetBytes($"HTTP/1.1 {actual} Fixture\r\ncontent-type: application/json\r\nretry-after: 0\r\nx-request-id: unledgered\r\ncontent-length: {json.Length}\r\nconnection: close\r\n\r\n{json}"), stop.Token);
+                        var retryAfterHeader = includeRetryAfter ? "retry-after: 0\r\n" : "";
+                        await stream.WriteAsync(Encoding.ASCII.GetBytes($"HTTP/1.1 {actual} Fixture\r\ncontent-type: application/json\r\n{retryAfterHeader}x-request-id: unledgered\r\ncontent-length: {json.Length}\r\nconnection: close\r\n\r\n{json}"), stop.Token);
                     }
                 }
                 catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
@@ -72,7 +73,22 @@ internal static class UnledgeredRetryTests
             else await client.Profile.GetAsync("s", options);
             Check(peer.Requests.Count == 2, "Established " + operation + " retry lost");
         }
-        Console.WriteLine("PASS 54 unledgered submissions and established send/GET retry controls");
+        // 409 retries only when Retry-After is present.
+        await using (var peerWith = new Peer(409, control: true, includeRetryAfter: true))
+        {
+            using var client = new MessagingClient(Credential.TeamApiKey("pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k"), new() { BaseUrl = peerWith.Url, MaxNetworkRetries = 2 });
+            await client.Messages.SendAsync("s", new(new() { PhoneNumber = "+15550001111" }, new TextContent("fixture")), new RequestOptions { IdempotencyKey = "k-409-retry", MaxNetworkRetries = 2 });
+            Check(peerWith.Requests.Count == 2, "409 with Retry-After must retry once: " + peerWith.Requests.Count);
+        }
+        await using (var peerWithout = new Peer(409, control: true, includeRetryAfter: false))
+        {
+            using var client = new MessagingClient(Credential.TeamApiKey("pmfa_AAECAwQFBgcICQoLDA0ODxAREhM73f-k"), new() { BaseUrl = peerWithout.Url, MaxNetworkRetries = 2 });
+            PolymorfaConflictException? conflict = null;
+            try { await client.Messages.SendAsync("s", new(new() { PhoneNumber = "+15550001111" }, new TextContent("fixture")), new RequestOptions { IdempotencyKey = "k-409-terminal", MaxNetworkRetries = 2 }); }
+            catch (PolymorfaConflictException ex) { conflict = ex; }
+            Check(conflict is not null && peerWithout.Requests.Count == 1 && conflict.Metadata?.Attempts == 1, "409 without Retry-After must not retry: " + peerWithout.Requests.Count);
+        }
+        Console.WriteLine("PASS 54 unledgered submissions and established send/GET/409 retry controls");
     }
     private static async Task CaseAsync(string operation, int status, string policy)
     {

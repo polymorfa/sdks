@@ -168,7 +168,7 @@ export class BrowserTransport {
         if (
           retryableMethod &&
           attempt <= retries &&
-          isRetryableStatus(response.status) &&
+          isRetryableStatus(response.status, response) &&
           !isIdempotentReplay(response) &&
           metadata.operationId === undefined
         ) {
@@ -478,8 +478,16 @@ function isIdempotentReplay(response: Response): boolean {
   return response.headers.get("idempotent-replayed") === "true";
 }
 
-function isRetryableStatus(status: number): boolean {
-  return status === 408 || status === 409 || status === 429 || status >= 500;
+function isRetryableStatus(status: number, response?: Response): boolean {
+  if (status === 409) {
+    const retryAfter = response?.headers.get("retry-after");
+    return (
+      retryAfter !== null &&
+      retryAfter !== undefined &&
+      retryAfter.trim().length > 0
+    );
+  }
+  return status === 408 || status === 429 || status >= 500;
 }
 
 function retryDelay(

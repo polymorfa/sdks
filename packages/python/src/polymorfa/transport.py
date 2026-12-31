@@ -197,6 +197,13 @@ def _query(values: Mapping[str, QueryValue]) -> str:
     return urlencode(pairs)
 
 
+def is_retryable_status(status_code: int, headers: Mapping[str, str]) -> bool:
+    if status_code == 409:
+        value = headers.get("retry-after")
+        return value is not None and value.strip() != ""
+    return status_code in (408, 429) or status_code >= 500
+
+
 def retry_delay(headers: Mapping[str, str], attempt: int) -> float:
     value = headers.get("retry-after")
     if value is not None:
@@ -418,7 +425,7 @@ class Transport:
                 and attempt <= retries
                 and response.headers.get("idempotent-replayed") != "true"
                 and "x-polymorfa-operation-id" not in response.headers
-                and (response.status_code in (408, 409, 429) or response.status_code >= 500)
+                and is_retryable_status(response.status_code, response.headers)
             ):
                 await response.aclose()
                 await asyncio.sleep(retry_delay(response.headers, attempt))
