@@ -93,7 +93,7 @@ async function messagesServer(): Promise<{
       "content-type": "application/json",
       "x-request-id": "req_messages",
     },
-    body: '{"success":true,"data":{"id":"message-1","timestamp":"2026-08-19T19:00:00.000Z","status":"sent","senderLid":"sender@lid","fromLid":"sender@lid"}}',
+    body: '{"success":true,"data":{"id":"message-1","timestamp":"2026-08-19T19:00:00.000Z","status":"sent"}}',
   }));
   servers.push(server);
   return {
