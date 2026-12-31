@@ -467,6 +467,65 @@ describe("BrowserTransport", () => {
       message: "WhatsApp is limiting requests from this number.",
     });
   });
+
+  it("retries 409 only when the response carries Retry-After", async () => {
+    let withAttempts = 0;
+    const withTransport = new BrowserTransport({
+      getClientToken: async () => "pmfa_ct_Zml4dHVyZQ",
+      fetch: async () => {
+        withAttempts += 1;
+        if (withAttempts === 1) {
+          return Response.json(
+            { error: { code: "idempotency_in_progress", message: "busy" } },
+            { status: 409, headers: { "retry-after": "0" } },
+          );
+        }
+        return Response.json({ ok: true });
+      },
+      maxNetworkRetries: 1,
+      sleep: async () => undefined,
+    });
+    const ok = await withTransport.request<{ ok: boolean }>({
+      method: "POST",
+      path: "/messaging/s/messages/send",
+      body: { text: "hi" },
+      idempotencyKey: "k-browser-409-retry",
+    });
+    expect(ok.data).toEqual({ ok: true });
+    expect(ok.metadata.attempts).toBe(2);
+    expect(withAttempts).toBe(2);
+
+    let withoutAttempts = 0;
+    const withoutTransport = new BrowserTransport({
+      getClientToken: async () => "pmfa_ct_Zml4dHVyZQ",
+      fetch: async () => {
+        withoutAttempts += 1;
+        return Response.json(
+          {
+            error: {
+              code: "idempotency_replay_unavailable",
+              message: "not available",
+            },
+          },
+          { status: 409 },
+        );
+      },
+      maxNetworkRetries: 2,
+      sleep: async () => undefined,
+    });
+    const failure = await withoutTransport
+      .request({
+        method: "POST",
+        path: "/messaging/s/messages/send",
+        body: { text: "hi" },
+        idempotencyKey: "k-browser-409-terminal",
+      })
+      .catch((error: unknown) => error);
+    expect(failure).toBeInstanceOf(BrowserHttpError);
+    expect(failure).toMatchObject({ category: "conflict", status: 409 });
+    expect((failure as BrowserHttpError).metadata?.attempts).toBe(1);
+    expect(withoutAttempts).toBe(1);
+  });
 });
 
 describe("BrowserTransport fetch receiver", () => {

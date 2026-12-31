@@ -183,3 +183,58 @@ async fn established_send_and_get_retry() {
         assert_eq!(wire.captured().len(), 2);
     }
 }
+
+#[tokio::test]
+async fn conflict_409_retries_only_with_retry_after() {
+    let ok_body = json!({"success":true,"data":{"id":"message","status":"sent","type":"text","timestamp":"now","name":"fixture","whatsapp_ids":{},"conversation":{"id":"recipient","type":"individual"}}}).to_string();
+    let conflict_body =
+        json!({"error":{"code":"idempotency_in_progress","message":"in progress"}}).to_string();
+
+    let wire_with = support41::Wire::raw(vec![
+        (
+            409,
+            conflict_body.clone(),
+            vec![("retry-after".into(), "0".into())],
+        ),
+        (200, ok_body, vec![]),
+    ])
+    .await;
+    let c_with = client(wire_with.base.clone());
+    c_with
+        .messages()
+        .send(
+            "s",
+            &SendMessageRequest::text(ConversationReference::id("recipient"), "fixture"),
+            RequestOptions {
+                max_network_retries: Some(2),
+                idempotency_key: Some("k-409-retry".into()),
+                ..Default::default()
+            },
+        )
+        .await
+        .unwrap();
+    assert_eq!(wire_with.captured().len(), 2);
+
+    let wire_without = support41::Wire::raw(vec![
+        (409, conflict_body.clone(), vec![]),
+        (409, conflict_body, vec![]),
+    ])
+    .await;
+    let c_without = client(wire_without.base.clone());
+    let err = c_without
+        .messages()
+        .send(
+            "s",
+            &SendMessageRequest::text(ConversationReference::id("recipient"), "fixture"),
+            RequestOptions {
+                max_network_retries: Some(2),
+                idempotency_key: Some("k-409-terminal".into()),
+                ..Default::default()
+            },
+        )
+        .await
+        .unwrap_err();
+    assert_eq!(err.kind, ErrorKind::Conflict);
+    assert_eq!(wire_without.captured().len(), 1);
+    assert_eq!(err.metadata.as_ref().map(|m| m.attempts), Some(1));
+}

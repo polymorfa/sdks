@@ -254,7 +254,7 @@ export class HttpTransport {
             if (
               eligible &&
               attempt <= retries &&
-              isRetryableStatus(response.status)
+              isRetryableStatus(response.status, response)
             ) {
               await this.#sleep(
                 retryDelayMs(response, attempt, this.#random),
@@ -283,7 +283,7 @@ export class HttpTransport {
         if (
           eligible &&
           attempt <= retries &&
-          isRetryableStatus(response.status)
+          isRetryableStatus(response.status, response)
         ) {
           await this.#sleep(
             retryDelayMs(response, attempt, this.#random),
@@ -484,7 +484,7 @@ export class HttpTransport {
         if (
           eligible &&
           attempt <= retries &&
-          isRetryableStatus(response.status) &&
+          isRetryableStatus(response.status, response) &&
           !isIdempotentReplay(response) &&
           !response.headers.has("x-polymorfa-operation-id")
         ) {

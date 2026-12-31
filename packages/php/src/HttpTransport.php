@@ -164,7 +164,7 @@ final class HttpTransport
             $status = $response->getStatusCode();
             $metadata = ResponseMetadata::fromResponse($response, $attempt);
             if ($safe && $attempt <= $retries && !$response->hasHeader('x-polymorfa-operation-id') && $response->getHeaderLine('Idempotent-Replayed') !== 'true'
-                && (in_array($status, [408, 409, 429], true) || $status >= 500)) {
+                && self::isRetryableStatus($status, trim($response->getHeaderLine('Retry-After')) !== '')) {
                 $response->getBody()->close();
                 self::sleep(self::retryDelay($response, $attempt), $options);
                 continue;
@@ -255,7 +255,7 @@ final class HttpTransport
                 return new ApiResponse($body, $metadata);
             } catch (PolymorfaException $error) {
                 $admitted = isset($error->metadata?->headers['x-polymorfa-operation-id']);
-                $retryable = $error instanceof ConnectionException || $error instanceof TimeoutException || in_array($error->status, [408,409,429], true) || ($error->status ?? 0) >= 500;
+                $retryable = $error instanceof ConnectionException || $error instanceof TimeoutException || self::isRetryableStatus($error->status, trim($error->metadata?->headers['retry-after'] ?? '') !== '');
                 if ($attempt <= $retries && !$admitted && $retryable) {
                     self::sleep(self::retryDelay(null, $attempt), $options);
                     continue;
@@ -291,7 +291,7 @@ final class HttpTransport
             try {
                 [$response, $metadata] = $this->openStream('GET', $path, options:$once, accept:'application/octet-stream');
             } catch (PolymorfaException $error) {
-                if ($attempt <= $retries && !isset($error->metadata?->headers['x-polymorfa-operation-id']) && ($error instanceof ConnectionException || $error instanceof TimeoutException || in_array($error->status, [408,409,429], true) || ($error->status ?? 0) >= 500)) {
+                if ($attempt <= $retries && !isset($error->metadata?->headers['x-polymorfa-operation-id']) && ($error instanceof ConnectionException || $error instanceof TimeoutException || self::isRetryableStatus($error->status, trim($error->metadata?->headers['retry-after'] ?? '') !== ''))) {
                     self::sleep(self::retryDelay(null, $attempt), $options);
                     continue;
                 }
@@ -337,7 +337,7 @@ final class HttpTransport
                 }
                 if ($response->getStatusCode() >= 300) {
                     $response->getBody()->close();
-                    if ($attempt <= $retries && !isset($metadata->headers['x-polymorfa-operation-id']) && (in_array($response->getStatusCode(), [408,409,429], true) || $response->getStatusCode() >= 500)) {
+                    if ($attempt <= $retries && !isset($metadata->headers['x-polymorfa-operation-id']) && self::isRetryableStatus($response->getStatusCode(), trim($response->getHeaderLine('Retry-After')) !== '')) {
                         self::sleep(self::retryDelay($response, $attempt), $options);
                         continue;
                     }
@@ -453,6 +453,11 @@ final class HttpTransport
             }
         }
         return implode('&', $pairs);
+    }
+
+    private static function isRetryableStatus(?int $status, bool $hasRetryAfter): bool
+    {
+        return in_array($status, [408, 429], true) || ($status ?? 0) >= 500 || ($status === 409 && $hasRetryAfter);
     }
 
     public static function retryDelay(?ResponseInterface $response, int $attempt): float

@@ -154,7 +154,7 @@ A route newer than your SDK version goes to the Messaging host. Pass `service: '
 
 ## Retries and idempotency
 
-The SDK retries after a connection failure, a timeout, or status 408, 409, 429 or 5xx. It waits between attempts and follows `Retry-After`. Only two kinds of request are retried:
+The SDK retries after a connection failure, a timeout, status 408, 429 or 5xx, or status 409 when the response carries a `Retry-After` header. It waits between attempts and follows `Retry-After`. Only two kinds of request are retried:
 
 - Reads.
 - Writes that carry an idempotency key.

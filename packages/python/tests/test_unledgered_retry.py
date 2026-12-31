@@ -124,3 +124,59 @@ async def test_established_send_and_get_retry(unused_tcp_port):
         assert list(counts.values()) == [2, 2]
     finally:
         await runner.cleanup()
+
+
+async def test_conflict_409_retries_only_with_retry_after(unused_tcp_port):
+    from polymorfa.errors import ConflictError
+
+    counts = Counter()
+
+    async def handle(request):
+        await request.read()
+        key = request.headers.get("Idempotency-Key", request.path)
+        counts[key] += 1
+        if key == "conflict-with-retry-after" and counts[key] == 1:
+            return web.json_response(
+                {"error": {"code": "idempotency_in_progress", "message": "in progress"}},
+                status=409,
+                headers={"Retry-After": "0"},
+            )
+        if key == "conflict-without-retry-after":
+            return web.json_response(
+                {"error": {"code": "idempotency_replay_unavailable", "message": "not available"}},
+                status=409,
+            )
+        return web.json_response({"success": True, "data": {"id": "message", "status": "sent"}})
+
+    app = web.Application()
+    app.router.add_route("*", "/{path:.*}", handle)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    await web.TCPSite(runner, "127.0.0.1", unused_tcp_port).start()
+    try:
+        async with AsyncMessagingClient(
+            KEY, base_url=f"http://127.0.0.1:{unused_tcp_port}", max_network_retries=2
+        ) as sdk:
+            await sdk.messages.send(
+                "s",
+                {"conversation": {"phoneNumber": "+15550001111"}, "content": {"text": "fixture"}},
+                options=RequestOptions(
+                    idempotency_key="conflict-with-retry-after", max_network_retries=2
+                ),
+            )
+            with pytest.raises(ConflictError) as failure:
+                await sdk.messages.send(
+                    "s",
+                    {
+                        "conversation": {"phoneNumber": "+15550001111"},
+                        "content": {"text": "fixture"},
+                    },
+                    options=RequestOptions(
+                        idempotency_key="conflict-without-retry-after", max_network_retries=2
+                    ),
+                )
+        assert counts["conflict-with-retry-after"] == 2
+        assert counts["conflict-without-retry-after"] == 1
+        assert failure.value.metadata.attempts == 1
+    finally:
+        await runner.cleanup()

@@ -151,7 +151,7 @@ internal sealed class HttpTransport : IDisposable
                     transferred = allowMediaRedirect;
                     return new(response, metadata, transferred ? linked : null);
                 }
-                if (safe && attempt <= retries && IsRetryable(metadata.Status) && Header(response, "idempotent-replayed") != "true" && metadata.OperationId is null)
+                if (safe && attempt <= retries && IsRetryable(metadata.Status, response) && Header(response, "idempotent-replayed") != "true" && metadata.OperationId is null)
                 {
                     var delay = Delay(response, attempt); response.Dispose();
                     await WaitAsync(delay, options.CancellationToken).ConfigureAwait(false); continue;
@@ -224,7 +224,8 @@ internal sealed class HttpTransport : IDisposable
     {
         if (timeout <= TimeSpan.Zero || timeout.TotalMilliseconds > uint.MaxValue - 1 || retries < 0) throw new PolymorfaConfigurationException("Invalid timeout or maxNetworkRetries.");
     }
-    private static bool IsRetryable(int status) => status is 408 or 409 or 429 or >= 500;
+    private static bool IsRetryable(int status, HttpResponseMessage response) =>
+        status is 408 or 429 or >= 500 || (status == 409 && !string.IsNullOrWhiteSpace(Header(response, "retry-after")));
     private static TimeSpan Delay(HttpResponseMessage? response, int attempt)
     {
         var header = response is null ? null : Header(response, "retry-after");

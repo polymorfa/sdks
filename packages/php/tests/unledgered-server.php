@@ -45,7 +45,8 @@ while (($socket = stream_socket_accept($listener, 30)) !== false) {
         $result = $status === 200 ? ['success' => true, 'data' => ['id' => 'message', 'status' => 'sent']] : ['error' => ['code' => 'fixture_failure', 'message' => 'unknown outcome']];
     }
     $wire = json_encode($result, JSON_THROW_ON_ERROR);
-    fwrite($socket, "HTTP/1.1 $status Fixture\r\nContent-Type: application/json\r\nRetry-After: 0\r\nX-Request-Id: unledgered\r\nContent-Length: ".strlen($wire)."\r\nConnection: close\r\n\r\n".$wire);
+    $retryAfter = ($headers['x-no-retry-after'] ?? '') === 'yes' ? '' : "Retry-After: 0\r\n";
+    fwrite($socket, "HTTP/1.1 $status Fixture\r\nContent-Type: application/json\r\n{$retryAfter}X-Request-Id: unledgered\r\nContent-Length: ".strlen($wire)."\r\nConnection: close\r\n\r\n".$wire);
     fclose($socket);
 }
 fclose($listener);

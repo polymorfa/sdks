@@ -173,7 +173,8 @@ let result = client
 
 ## Retries and uncertain outcomes
 
-The SDK retries connection failures, timeouts and the statuses 408, 409, 429 and 5xx. It
+The SDK retries connection failures, timeouts, the statuses 408, 429 and 5xx, and
+status 409 when the response carries a `Retry-After` header. It
 retries only:
 
 - reads
